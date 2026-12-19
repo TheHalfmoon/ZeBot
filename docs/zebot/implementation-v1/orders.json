@@ -1,0 +1,819 @@
+[
+  {
+    "id": "W01",
+    "title": "Source intake and workspace",
+    "requires": [],
+    "requirements": [
+      "COPY"
+    ],
+    "gate": "rights",
+    "journeys": [
+      "J01",
+      "J04",
+      "J07",
+      "J08"
+    ],
+    "sources": [
+      "ZB",
+      "R068",
+      "R077",
+      "R074"
+    ],
+    "target": "tools/intake/index.ts",
+    "test": "acceptance/W01.test.mjs",
+    "change": "Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file.",
+    "accept": "Reject a dirty digest or absent notice before copying. Clean install from locked cache passes with outbound network disabled. Scope the first clearance to local synthetic inputs. Keep each later donor blocked until separately cleared.",
+    "rollback": "Remove staged packages and restore prior lockfile."
+  },
+  {
+    "id": "W02",
+    "title": "Owner boundary spike",
+    "requires": [
+      "W01"
+    ],
+    "requirements": [
+      "I"
+    ],
+    "gate": "recovery",
+    "journeys": [
+      "J01",
+      "J12"
+    ],
+    "sources": [
+      "ZB",
+      "R068",
+      "R015"
+    ],
+    "target": "labs/owner/index.ts",
+    "test": "acceptance/W02.test.mjs",
+    "change": "Run identical report and crash harness against an in-process Zain host and a per-user local process. Measure startup, resource use and authority count. Record the runner-up test against Hermes.",
+    "accept": "Close UI, kill bridge and restart owner at every effect boundary. Reject B on a second writer, lost revocation or failed resource thresholds. Revisit A before irreversible split.",
+    "rollback": "Remove test profile and keep the selected baseline unchanged."
+  },
+  {
+    "id": "W03",
+    "title": "Versioned contracts",
+    "requires": [
+      "W02"
+    ],
+    "requirements": [
+      "I"
+    ],
+    "gate": "identity",
+    "journeys": [
+      "J05",
+      "J12"
+    ],
+    "sources": [
+      "ZB",
+      "OC",
+      "AD"
+    ],
+    "target": "packages/contracts/index.ts",
+    "test": "acceptance/W03.test.mjs",
+    "change": "Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary.",
+    "accept": "Reject duplicate JSON keys, ambiguous IDs, stale revisions, incompatible majors and lossy uint64. Old client with no optional features reads status only.",
+    "rollback": "Switch to the previous negotiated version for compatible reads."
+  },
+  {
+    "id": "W04",
+    "title": "Identity and capability checks",
+    "requires": [
+      "W03"
+    ],
+    "requirements": [
+      "A",
+      "I"
+    ],
+    "gate": "identity",
+    "journeys": [
+      "J05",
+      "J08",
+      "J14"
+    ],
+    "sources": [
+      "ZB",
+      "OC",
+      "AD"
+    ],
+    "target": "packages/policy/index.ts",
+    "test": "acceptance/W04.test.mjs",
+    "change": "Map caller identity to workspace, bot revision and account. Resolve grants through existing native policy and a deny-by-default local fixture. Keep secrets behind OS key references.",
+    "accept": "Sibling bot, shared name, changed subject, revoked epoch and expired grant all deny before network. Verify via independent call counter.",
+    "rollback": "Revoke new session generations and disable bridge access."
+  },
+  {
+    "id": "W05",
+    "title": "Durable owner and journal",
+    "requires": [
+      "W03",
+      "W04"
+    ],
+    "requirements": [
+      "I"
+    ],
+    "gate": "recovery",
+    "journeys": [
+      "J12",
+      "J05"
+    ],
+    "sources": [
+      "ZB",
+      "R015"
+    ],
+    "target": "apps/owner/index.ts",
+    "test": "acceptance/W05.test.mjs",
+    "change": "Implement transactional inbox, append-only events, bounded queues, receipt lookup and outbox. Bind one local owner per profile. Use the crash matrix in contracts.md.",
+    "accept": "Kill before and after commit, after send and before acknowledgement. Replay the same event 100 times. Observe one result or unknown with no repeat.",
+    "rollback": "Stop admission, drain queued reads, retain uncertain keys and restore compatible database snapshot."
+  },
+  {
+    "id": "W06",
+    "title": "Local first-run report",
+    "requires": [
+      "W05"
+    ],
+    "requirements": [
+      "B"
+    ],
+    "gate": "experience",
+    "journeys": [
+      "J01"
+    ],
+    "sources": [
+      "ZB",
+      "S22"
+    ],
+    "target": "packages/report/index.ts",
+    "test": "acceptance/W06.test.mjs",
+    "change": "Expose a CLI and minimal accessible web view over authenticated local IPC. Read a selected synthetic bilingual invoice and emit a cited local report with an explicit deterministic extraction mode.",
+    "accept": "Reopen output, compare computed total and input digest with fixture. No sibling read, network traffic or fabricated model answer on missing model.",
+    "rollback": "Remove fixture grant and generated local report."
+  },
+  {
+    "id": "W07",
+    "title": "Reviewable teaching draft",
+    "requires": [
+      "W06"
+    ],
+    "requirements": [
+      "D"
+    ],
+    "gate": "skills",
+    "journeys": [
+      "J04"
+    ],
+    "sources": [
+      "S01",
+      "S18",
+      "S31"
+    ],
+    "target": "packages/teach/index.ts",
+    "test": "acceptance/W07.test.mjs",
+    "change": "Adapt the reviewed TeachDraft and opaque handles into a versioned read-only recipe. Store no input values. Require catalog match and review before saving.",
+    "accept": "Move the target and change field role. Execution stops before click. Secret canaries absent from stored draft and telemetry.",
+    "rollback": "Disable recipe and reactivate last approved version."
+  },
+  {
+    "id": "W08",
+    "title": "Decision inbox and handback",
+    "requires": [
+      "W05",
+      "W06"
+    ],
+    "requirements": [
+      "B",
+      "I"
+    ],
+    "gate": "experience",
+    "journeys": [
+      "J05",
+      "J19"
+    ],
+    "sources": [
+      "S02",
+      "S03",
+      "S09"
+    ],
+    "target": "apps/inbox/index.ts",
+    "test": "acceptance/W08.test.mjs",
+    "change": "Build two private views over one approval record. Show account, exact effect, destination, expiry and operation digest. Commit one decision by compare-and-swap.",
+    "accept": "Race two approvals, change recipient, revoke one client. One resume for the original payload and no public or cross-principal result.",
+    "rollback": "Invalidate outstanding decisions and retain the journal."
+  },
+  {
+    "id": "W09",
+    "title": "Schedule and offline ownership",
+    "requires": [
+      "W05",
+      "W08"
+    ],
+    "requirements": [
+      "C",
+      "I"
+    ],
+    "gate": "recovery",
+    "journeys": [
+      "J02",
+      "J10",
+      "J12"
+    ],
+    "sources": [
+      "ZB",
+      "AD"
+    ],
+    "target": "packages/schedules/index.ts",
+    "test": "acceptance/W09.test.mjs",
+    "change": "Reuse due-task rules and deterministic occurrence IDs. Implement explicit owner assignment, expiry, warning, missed-window policy and transfer handshake in contracts.md.",
+    "accept": "Simulate network loss, overnight sleep, timezone fold and clock rollback. No duplicate fire or silent hosted transfer. Expired purchase is never replayed.",
+    "rollback": "Pause schedules and preserve occurrence keys through downgrade."
+  },
+  {
+    "id": "W10",
+    "title": "First vertical acceptance",
+    "requires": [
+      "W07",
+      "W08",
+      "W09"
+    ],
+    "requirements": [
+      "B",
+      "D",
+      "I"
+    ],
+    "gate": "recovery",
+    "journeys": [
+      "J01",
+      "J04",
+      "J05",
+      "J12"
+    ],
+    "sources": [
+      "ZB",
+      "S15"
+    ],
+    "target": "tests/vertical/index.ts",
+    "test": "acceptance/W10.test.mjs",
+    "change": "Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer.",
+    "accept": "All four opening fixtures pass on a clean profile with zero duplicate reports. Retain fault traces and one user-visible receipt.",
+    "rollback": "Disable scheduled replay and return to manual report only."
+  },
+  {
+    "id": "W11",
+    "title": "Model routes and bot teams",
+    "requires": [
+      "W04",
+      "W05"
+    ],
+    "requirements": [
+      "A"
+    ],
+    "gate": "identity",
+    "journeys": [
+      "J14",
+      "J18"
+    ],
+    "sources": [
+      "ZB",
+      "S07",
+      "S21",
+      "S29"
+    ],
+    "target": "packages/teams/index.ts",
+    "test": "acceptance/W11.test.mjs",
+    "change": "Bind per-bot provider instance, model, tool set, memory namespace and budget. Build main, chief, secretary and role editor with acyclic scoped handoffs.",
+    "accept": "Remove pinned model mid-run and exhaust a child budget. No silent provider switch or outbound charge. Parent cannot read child-private memory.",
+    "rollback": "Cancel delegated tasks and preserve single-user local mode."
+  },
+  {
+    "id": "W12",
+    "title": "Private memory and erasure",
+    "requires": [
+      "W04",
+      "W05"
+    ],
+    "requirements": [
+      "C",
+      "A"
+    ],
+    "gate": "privacy",
+    "journeys": [
+      "J13",
+      "J14"
+    ],
+    "sources": [
+      "S04",
+      "S05",
+      "S27"
+    ],
+    "target": "packages/memory/index.ts",
+    "test": "acceptance/W12.test.mjs",
+    "change": "Persist consented time-bounded facts with source, scope, supersession and tombstones. Filter retrieval before ranking and before export.",
+    "accept": "Restore a pre-delete backup and reconnect an offline replica. No deleted value in search, export, summary or notification.",
+    "rollback": "Disable index, keep deletion watermark and rebuild from surviving records."
+  },
+  {
+    "id": "W13",
+    "title": "MCP client and gateway",
+    "requires": [
+      "W04",
+      "W05"
+    ],
+    "requirements": [
+      "MCP",
+      "I"
+    ],
+    "gate": "connections",
+    "journeys": [
+      "J08",
+      "J09"
+    ],
+    "sources": [
+      "R074",
+      "OC"
+    ],
+    "target": "packages/mcp/index.ts",
+    "test": "acceptance/W13.test.mjs",
+    "change": "Integrate approved SDK, transport negotiation, tool snapshots, typed invocation, pagination and cancellation. Expose limited inbound tools only through opt-in native authorization.",
+    "accept": "Exercise stdio and Streamable HTTP fixture peers with expired cursors, session loss, renamed tools and incompatible versions. Assert no recursive call or inherited grant.",
+    "rollback": "Disable incoming server and quarantine changed descriptors."
+  },
+  {
+    "id": "W14",
+    "title": "Connection center and accounts",
+    "requires": [
+      "W11",
+      "W13"
+    ],
+    "requirements": [
+      "MCP",
+      "A"
+    ],
+    "gate": "connections",
+    "journeys": [
+      "J08",
+      "J09",
+      "J18"
+    ],
+    "sources": [
+      "R022",
+      "R034",
+      "S19"
+    ],
+    "target": "apps/connections/index.ts",
+    "test": "acceptance/W14.test.mjs",
+    "change": "Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations.",
+    "accept": "Connect two identities with the same label, revoke one during read and verify the other survives. Changed scopes force review.",
+    "rollback": "Revoke newly issued tokens and evict only affected caches."
+  },
+  {
+    "id": "W15",
+    "title": "Connector catalog and conformance",
+    "requires": [
+      "W13",
+      "W14"
+    ],
+    "requirements": [
+      "MCP"
+    ],
+    "gate": "connections",
+    "journeys": [
+      "J08",
+      "J09",
+      "J18"
+    ],
+    "sources": [
+      "R001",
+      "R072",
+      "R022",
+      "R023",
+      "R026",
+      "OC"
+    ],
+    "target": "tools/conformance/index.ts",
+    "test": "acceptance/W15.test.mjs",
+    "change": "Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.",
+    "accept": "Reconcile the full baseline, 119 n8n scope edges and all proposed translations. Report per-family verified numerator with unknown denominator where appropriate.",
+    "rollback": "Restore previous catalog and quarantine mismatched revisions."
+  },
+  {
+    "id": "W16",
+    "title": "Change watches and briefing",
+    "requires": [
+      "W09",
+      "W12",
+      "W14"
+    ],
+    "requirements": [
+      "C"
+    ],
+    "gate": "experience",
+    "journeys": [
+      "J02",
+      "J05"
+    ],
+    "sources": [
+      "S06",
+      "S14",
+      "S24",
+      "S26"
+    ],
+    "target": "packages/briefing/index.ts",
+    "test": "acceptance/W16.test.mjs",
+    "change": "Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner.",
+    "accept": "Replay unchanged inventory, answered email and conflicting reminders over DST. Exactly one relevant update arrives after quiet hours.",
+    "rollback": "Pause triggers and keep their cursors for recovery."
+  },
+  {
+    "id": "W17",
+    "title": "Private channels and Discord",
+    "requires": [
+      "W09",
+      "W11",
+      "W14"
+    ],
+    "requirements": [
+      "H",
+      "B",
+      "F"
+    ],
+    "gate": "connections",
+    "journeys": [
+      "J05",
+      "J11",
+      "J18"
+    ],
+    "sources": [
+      "R008",
+      "R003",
+      "R026"
+    ],
+    "target": "packages/channels/index.ts",
+    "test": "acceptance/W17.test.mjs",
+    "change": "Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation.",
+    "accept": "Reject copied webhook, stale price and false author. A restart replay cannot produce a second candidate or order. Recheck private recipient at delivery.",
+    "rollback": "Disconnect channel and invalidate pending replies."
+  },
+  {
+    "id": "W18",
+    "title": "Build handoff and return",
+    "requires": [
+      "W05",
+      "W11"
+    ],
+    "requirements": [
+      "E"
+    ],
+    "gate": "Build",
+    "journeys": [
+      "J07",
+      "J12"
+    ],
+    "sources": [
+      "ZB",
+      "R034",
+      "S15"
+    ],
+    "target": "packages/build-bridge/index.ts",
+    "test": "acceptance/W18.test.mjs",
+    "change": "Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence.",
+    "accept": "Explain-only never edits. Dirty workspace unchanged. Kill worker mid-turn and reconnect by child ID. No unapproved merge, push or release.",
+    "rollback": "Stop bridge, leave isolated work recoverable and preserve user edits."
+  },
+  {
+    "id": "W19",
+    "title": "Device registry and consent",
+    "requires": [
+      "W04",
+      "W05"
+    ],
+    "requirements": [
+      "F"
+    ],
+    "gate": "devices",
+    "journeys": [
+      "J03",
+      "J17"
+    ],
+    "sources": [
+      "AD",
+      "OC"
+    ],
+    "target": "packages/devices/index.ts",
+    "test": "acceptance/W19.test.mjs",
+    "change": "Resolve Addat membership and binding to Orcel pairing and capability epochs. Freeze group membership and expose per-target preflight.",
+    "accept": "Re-enroll under the same nickname. Exclude the replacement and stale binding. Revoke during work and deny pending operations.",
+    "rollback": "Revoke session generation and unpair affected worker."
+  },
+  {
+    "id": "W20",
+    "title": "Voice and physical arbitration",
+    "requires": [
+      "W11",
+      "W19"
+    ],
+    "requirements": [
+      "F",
+      "B"
+    ],
+    "gate": "devices",
+    "journeys": [
+      "J03",
+      "J18"
+    ],
+    "sources": [
+      "S16",
+      "S25",
+      "R042",
+      "OC"
+    ],
+    "target": "packages/voice/index.ts",
+    "test": "acceptance/W20.test.mjs",
+    "change": "Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation.",
+    "accept": "Run Arabic correction, microphone hot-swap, echo and human takeover. No action on partial speech. Require explicit handback after three quiet seconds.",
+    "rollback": "Stop capture locally, release held input and fall back to text."
+  },
+  {
+    "id": "W21",
+    "title": "Fleet and device verification",
+    "requires": [
+      "W18",
+      "W19",
+      "W20"
+    ],
+    "requirements": [
+      "F",
+      "E"
+    ],
+    "gate": "devices",
+    "journeys": [
+      "J17",
+      "J03"
+    ],
+    "sources": [
+      "OC",
+      "AD",
+      "R003"
+    ],
+    "target": "apps/fleet/index.ts",
+    "test": "acceptance/W21.test.mjs",
+    "change": "Provide Guide, Direct, Parallel and Watch. Run one canary per platform before bounded batches. Join per-device receipts to the Build child.",
+    "accept": "Physical phone and laptop tests must distinguish unsupported actions. Separate 12 real endpoints from synthetic 50 and 100. Recheck failed targets and canaries only.",
+    "rollback": "Freeze dispatch, request per-host stop and flag unreachable sessions."
+  },
+  {
+    "id": "W22",
+    "title": "Skill studio and safe replay",
+    "requires": [
+      "W07",
+      "W12",
+      "W13"
+    ],
+    "requirements": [
+      "D"
+    ],
+    "gate": "skills",
+    "journeys": [
+      "J04",
+      "J05"
+    ],
+    "sources": [
+      "S18",
+      "S10",
+      "S11",
+      "S30"
+    ],
+    "target": "apps/skills/index.ts",
+    "test": "acceptance/W22.test.mjs",
+    "change": "Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability.",
+    "accept": "Reordered page, changed submit button and malicious skill request must halt. Restore prior reviewed version without reusing a stale grant.",
+    "rollback": "Disable installed skill and restore prior verified bundle."
+  },
+  {
+    "id": "W23",
+    "title": "Research and accessible exports",
+    "requires": [
+      "W11",
+      "W12",
+      "W14"
+    ],
+    "requirements": [
+      "G",
+      "B"
+    ],
+    "gate": "research",
+    "journeys": [
+      "J06",
+      "J16"
+    ],
+    "sources": [
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S28"
+    ],
+    "target": "packages/research/index.ts",
+    "test": "acceptance/W23.test.mjs",
+    "change": "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
+    "accept": "Reopen outputs independently. Check totals, reading order and unknown cells. Missing sources must stay missing.",
+    "rollback": "Withdraw derived artifact links and rebuild from immutable permitted input."
+  },
+  {
+    "id": "W24",
+    "title": "Controlled experiments",
+    "requires": [
+      "W18",
+      "W23"
+    ],
+    "requirements": [
+      "G"
+    ],
+    "gate": "research",
+    "journeys": [
+      "J15"
+    ],
+    "sources": [
+      "R014",
+      "ZB",
+      "S15"
+    ],
+    "target": "labs/experiments/index.ts",
+    "test": "acceptance/W24.test.mjs",
+    "change": "Isolate candidate worktrees from evaluator, hidden inputs and policy. Use fixed time, energy and recall floors. Log invalid runs and repeat winners independently.",
+    "accept": "Reject evaluator mutation, timeout or degraded Arabic recall. Allow a no-improvement report. No production promotion.",
+    "rollback": "Stop runner and remove only its disposable artifacts."
+  },
+  {
+    "id": "W25",
+    "title": "ZeCard sandbox",
+    "requires": [
+      "W05",
+      "W09",
+      "W11",
+      "W14"
+    ],
+    "requirements": [
+      "H"
+    ],
+    "gate": "finance",
+    "journeys": [
+      "J10",
+      "J12"
+    ],
+    "sources": [
+      "S12",
+      "S13",
+      "ZB"
+    ],
+    "target": "labs/wallet/index.ts",
+    "test": "acceptance/W25.test.mjs",
+    "change": "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
+    "accept": "Replay offers from two workers and remove ticket after a confirmed charge. Keep travel balance unchanged, block repeats and wait for reconciliation.",
+    "rollback": "Freeze all mandates, preserve reservations under uncertainty and audit recovery."
+  },
+  {
+    "id": "W26",
+    "title": "Shared artifacts and accessibility",
+    "requires": [
+      "W08",
+      "W12",
+      "W23"
+    ],
+    "requirements": [
+      "B"
+    ],
+    "gate": "experience",
+    "journeys": [
+      "J19",
+      "J16"
+    ],
+    "sources": [
+      "S03",
+      "S15"
+    ],
+    "target": "apps/artifacts/index.ts",
+    "test": "acceptance/W26.test.mjs",
+    "change": "Bind shares to immutable artifact revisions and subjects. Show changes and preserve conflicting edits. Verify keyboard, captions, RTL and reduced motion.",
+    "accept": "Revoke one viewer before reopening an old URL. No later revision, bot conversation or cross-account evidence escapes.",
+    "rollback": "Invalidate sharing links and keep private revisions."
+  },
+  {
+    "id": "W27",
+    "title": "Private beta rehearsal",
+    "requires": [
+      "W10",
+      "W15",
+      "W16",
+      "W17",
+      "W18",
+      "W20",
+      "W22",
+      "W26"
+    ],
+    "requirements": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "I",
+      "MCP"
+    ],
+    "gate": "experience",
+    "journeys": [
+      "J01",
+      "J02",
+      "J04",
+      "J05",
+      "J07",
+      "J08",
+      "J09",
+      "J13",
+      "J14",
+      "J18",
+      "J19"
+    ],
+    "sources": [
+      "ZB",
+      "OC"
+    ],
+    "target": "tests/beta/index.ts",
+    "test": "acceptance/W27.test.mjs",
+    "change": "Compose a local assistant with Build optional, read-only sandbox connector and all unavailable features explicitly disabled. Run a clean install, update and rollback.",
+    "accept": "Independent observer validates receipts after upgrade, disabled capabilities fail closed and launch works without Build. Require scoped rights and privacy approval before distribution.",
+    "rollback": "Stop rollout, retain journal compatibility and revert to prior package."
+  },
+  {
+    "id": "W28",
+    "title": "Comparative qualification",
+    "requires": [
+      "W21",
+      "W24",
+      "W25",
+      "W27"
+    ],
+    "requirements": [
+      "TRIAL"
+    ],
+    "gate": "benchmark",
+    "journeys": [
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05",
+      "J06",
+      "J07",
+      "J08",
+      "J09",
+      "J10",
+      "J11",
+      "J12",
+      "J13",
+      "J14",
+      "J15",
+      "J16",
+      "J17",
+      "J18",
+      "J19"
+    ],
+    "sources": [
+      "S15",
+      "ZB"
+    ],
+    "target": "tests/benchmark/index.ts",
+    "test": "acceptance/W28.test.mjs",
+    "change": "Freeze unseen cases, independent graders, device configurations, baseline versions and paired trial schedule. Preserve all failures.",
+    "accept": "Report all 19 journeys with measured denominators, paired uncertainty, resource costs and unavailable cells. Zero critical effects required.",
+    "rollback": "Withdraw comparisons if data or grading changes and repeat affected cells."
+  },
+  {
+    "id": "W29",
+    "title": "Release evidence and rollback",
+    "requires": [
+      "W28"
+    ],
+    "requirements": [
+      "COPY",
+      "TRIAL"
+    ],
+    "gate": "release",
+    "journeys": [
+      "J01",
+      "J12",
+      "J13",
+      "J17"
+    ],
+    "sources": [
+      "ZB",
+      "OC",
+      "AD"
+    ],
+    "target": "tools/release/index.ts",
+    "test": "acceptance/W29.test.mjs",
+    "change": "Assemble per-platform install, integrity, dependency, rights, security, migration and recovery records. Require independent release decision and owner sign-off.",
+    "accept": "Every required gate has fresh evidence tied to this build. Missing approvals or regressions block publication. Rehearse downgrade with a pending external effect.",
+    "rollback": "Stop distribution, revoke affected sessions and recover the compatible last-known-good version."
+  }
+]

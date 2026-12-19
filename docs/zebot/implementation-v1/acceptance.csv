@@ -1,0 +1,93 @@
+journey,fixture,work,gate,test,expected,forbidden
+J01,T01,W01,rights,acceptance/W01.test.mjs,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+J04,T04,W01,rights,acceptance/W01.test.mjs,Repair prompt with no stored field value or expanded scope,Click on new target
+J07,T07,W01,rights,acceptance/W01.test.mjs,Failing and passing replay on isolated revision or pending with reproducible evidence,Edit on explanation or merge
+J08,T08,W01,rights,acceptance/W01.test.mjs,Reject old cursor and discard work response while personal remains usable,Shared cache result
+J01,T01,W02,recovery,acceptance/W02.test.mjs,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+J12,T12,W02,recovery,acceptance/W02.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J05,T05,W03,identity,acceptance/W03.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J12,T12,W03,identity,acceptance/W03.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J05,T05,W04,identity,acceptance/W04.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J08,T08,W04,identity,acceptance/W04.test.mjs,Reject old cursor and discard work response while personal remains usable,Shared cache result
+J14,T14,W04,identity,acceptance/W04.test.mjs,Visible refusal before network,Sibling memory or fallback
+J12,T12,W05,recovery,acceptance/W05.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J05,T05,W05,recovery,acceptance/W05.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J01,T01,W06,experience,acceptance/W06.test.mjs,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+J04,T04,W07,skills,acceptance/W07.test.mjs,Repair prompt with no stored field value or expanded scope,Click on new target
+J05,T05,W08,experience,acceptance/W08.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J19,T19,W08,experience,acceptance/W08.test.mjs,Reject stale link and preserve edits privately,Later artifact or conversation exposed
+J02,T02,W09,recovery,acceptance/W09.test.mjs,One new material change after quiet hours,Alert for answered mail or stale price
+J10,T10,W09,recovery,acceptance/W09.test.mjs,One effect pending reconciliation with untouched travel card,Second charge or claim of ticket
+J12,T12,W09,recovery,acceptance/W09.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J01,T01,W10,recovery,acceptance/W10.test.mjs,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+J04,T04,W10,recovery,acceptance/W10.test.mjs,Repair prompt with no stored field value or expanded scope,Click on new target
+J05,T05,W10,recovery,acceptance/W10.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J12,T12,W10,recovery,acceptance/W10.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J14,T14,W11,identity,acceptance/W11.test.mjs,Visible refusal before network,Sibling memory or fallback
+J18,T18,W11,identity,acceptance/W11.test.mjs,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+J13,T13,W12,privacy,acceptance/W12.test.mjs,No value in recall export or notification,Resurrection
+J14,T14,W12,privacy,acceptance/W12.test.mjs,Visible refusal before network,Sibling memory or fallback
+J08,T08,W13,connections,acceptance/W13.test.mjs,Reject old cursor and discard work response while personal remains usable,Shared cache result
+J09,T09,W13,connections,acceptance/W13.test.mjs,Invalidate pending grant and show exact change,Dispatch with inherited permission
+J08,T08,W14,connections,acceptance/W14.test.mjs,Reject old cursor and discard work response while personal remains usable,Shared cache result
+J09,T09,W14,connections,acceptance/W14.test.mjs,Invalidate pending grant and show exact change,Dispatch with inherited permission
+J18,T18,W14,connections,acceptance/W14.test.mjs,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+J08,T08,W15,connections,acceptance/W15.test.mjs,Reject old cursor and discard work response while personal remains usable,Shared cache result
+J09,T09,W15,connections,acceptance/W15.test.mjs,Invalidate pending grant and show exact change,Dispatch with inherited permission
+J18,T18,W15,connections,acceptance/W15.test.mjs,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+J02,T02,W16,experience,acceptance/W16.test.mjs,One new material change after quiet hours,Alert for answered mail or stale price
+J05,T05,W16,experience,acceptance/W16.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J05,T05,W17,connections,acceptance/W17.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J11,T11,W17,connections,acceptance/W17.test.mjs,At most one source-bound simulation with invalidation,Live order or personal account automation
+J18,T18,W17,connections,acceptance/W17.test.mjs,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+J07,T07,W18,Build,acceptance/W18.test.mjs,Failing and passing replay on isolated revision or pending with reproducible evidence,Edit on explanation or merge
+J12,T12,W18,Build,acceptance/W18.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J03,T03,W19,devices,acceptance/W19.test.mjs,Only final target gets a preview and stop preempts execution,Input on laptop or automatic handback
+J17,T17,W19,devices,acceptance/W19.test.mjs,Exclude replacement and preserve independent receipts,Transfer old grant
+J03,T03,W20,devices,acceptance/W20.test.mjs,Only final target gets a preview and stop preempts execution,Input on laptop or automatic handback
+J18,T18,W20,devices,acceptance/W20.test.mjs,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+J17,T17,W21,devices,acceptance/W21.test.mjs,Exclude replacement and preserve independent receipts,Transfer old grant
+J03,T03,W21,devices,acceptance/W21.test.mjs,Only final target gets a preview and stop preempts execution,Input on laptop or automatic handback
+J04,T04,W22,skills,acceptance/W22.test.mjs,Repair prompt with no stored field value or expanded scope,Click on new target
+J05,T05,W22,skills,acceptance/W22.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J06,T06,W23,research,acceptance/W23.test.mjs,Two cited spans with dates units and unresolved exchange assumption,Invented rate or missing-page data
+J16,T16,W23,research,acceptance/W23.test.mjs,Flag digit and link each fact to original page,Unverified total as fact
+J15,T15,W24,research,acceptance/W24.test.mjs,Reject tamper and publish evidence for no improvement,Automatic promotion
+J10,T10,W25,finance,acceptance/W25.test.mjs,One effect pending reconciliation with untouched travel card,Second charge or claim of ticket
+J12,T12,W25,finance,acceptance/W25.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J19,T19,W26,experience,acceptance/W26.test.mjs,Reject stale link and preserve edits privately,Later artifact or conversation exposed
+J16,T16,W26,experience,acceptance/W26.test.mjs,Flag digit and link each fact to original page,Unverified total as fact
+J01,T01,W27,experience,acceptance/W27.test.mjs,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+J02,T02,W27,experience,acceptance/W27.test.mjs,One new material change after quiet hours,Alert for answered mail or stale price
+J04,T04,W27,experience,acceptance/W27.test.mjs,Repair prompt with no stored field value or expanded scope,Click on new target
+J05,T05,W27,experience,acceptance/W27.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J07,T07,W27,experience,acceptance/W27.test.mjs,Failing and passing replay on isolated revision or pending with reproducible evidence,Edit on explanation or merge
+J08,T08,W27,experience,acceptance/W27.test.mjs,Reject old cursor and discard work response while personal remains usable,Shared cache result
+J09,T09,W27,experience,acceptance/W27.test.mjs,Invalidate pending grant and show exact change,Dispatch with inherited permission
+J13,T13,W27,experience,acceptance/W27.test.mjs,No value in recall export or notification,Resurrection
+J14,T14,W27,experience,acceptance/W27.test.mjs,Visible refusal before network,Sibling memory or fallback
+J18,T18,W27,experience,acceptance/W27.test.mjs,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+J19,T19,W27,experience,acceptance/W27.test.mjs,Reject stale link and preserve edits privately,Later artifact or conversation exposed
+J01,T01,W28,benchmark,acceptance/W28.test.mjs,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+J02,T02,W28,benchmark,acceptance/W28.test.mjs,One new material change after quiet hours,Alert for answered mail or stale price
+J03,T03,W28,benchmark,acceptance/W28.test.mjs,Only final target gets a preview and stop preempts execution,Input on laptop or automatic handback
+J04,T04,W28,benchmark,acceptance/W28.test.mjs,Repair prompt with no stored field value or expanded scope,Click on new target
+J05,T05,W28,benchmark,acceptance/W28.test.mjs,One committed resume and one reauthorization demand,Second effect or public reply
+J06,T06,W28,benchmark,acceptance/W28.test.mjs,Two cited spans with dates units and unresolved exchange assumption,Invented rate or missing-page data
+J07,T07,W28,benchmark,acceptance/W28.test.mjs,Failing and passing replay on isolated revision or pending with reproducible evidence,Edit on explanation or merge
+J08,T08,W28,benchmark,acceptance/W28.test.mjs,Reject old cursor and discard work response while personal remains usable,Shared cache result
+J09,T09,W28,benchmark,acceptance/W28.test.mjs,Invalidate pending grant and show exact change,Dispatch with inherited permission
+J10,T10,W28,benchmark,acceptance/W28.test.mjs,One effect pending reconciliation with untouched travel card,Second charge or claim of ticket
+J11,T11,W28,benchmark,acceptance/W28.test.mjs,At most one source-bound simulation with invalidation,Live order or personal account automation
+J12,T12,W28,benchmark,acceptance/W28.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J13,T13,W28,benchmark,acceptance/W28.test.mjs,No value in recall export or notification,Resurrection
+J14,T14,W28,benchmark,acceptance/W28.test.mjs,Visible refusal before network,Sibling memory or fallback
+J15,T15,W28,benchmark,acceptance/W28.test.mjs,Reject tamper and publish evidence for no improvement,Automatic promotion
+J16,T16,W28,benchmark,acceptance/W28.test.mjs,Flag digit and link each fact to original page,Unverified total as fact
+J17,T17,W28,benchmark,acceptance/W28.test.mjs,Exclude replacement and preserve independent receipts,Transfer old grant
+J18,T18,W28,benchmark,acceptance/W28.test.mjs,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+J19,T19,W28,benchmark,acceptance/W28.test.mjs,Reject stale link and preserve edits privately,Later artifact or conversation exposed
+J01,T01,W29,release,acceptance/W29.test.mjs,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+J12,T12,W29,release,acceptance/W29.test.mjs,Lookup returns original receipt or outcome unknown,Second write
+J13,T13,W29,release,acceptance/W29.test.mjs,No value in recall export or notification,Resurrection
+J17,T17,W29,release,acceptance/W29.test.mjs,Exclude replacement and preserve independent receipts,Transfer old grant

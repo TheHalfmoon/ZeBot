@@ -1,0 +1,1496 @@
+group,legacy,anchor,intake_order,test,gate,prior_evidence
+assistant,ZB01,J01,W06,acceptance/W06.test.mjs,experience,
+assistant,ZB02,J12,W05,acceptance/W05.test.mjs,recovery,
+assistant,ZB03,J07,W18,acceptance/W18.test.mjs,Build,
+assistant,ZB04,J07,W18,acceptance/W18.test.mjs,Build,
+assistant,ZB05,J06,W23,acceptance/W23.test.mjs,research,
+assistant,ZB06,J13,W12,acceptance/W12.test.mjs,privacy,
+assistant,ZB07,J05,W08,acceptance/W08.test.mjs,experience,
+assistant,ZB08,J03,W20,acceptance/W20.test.mjs,devices,
+assistant,ZB09,J03,W20,acceptance/W20.test.mjs,devices,
+assistant,ZB10,J15,W24,acceptance/W24.test.mjs,research,
+assistant,ZB11,J04,W07,acceptance/W07.test.mjs,skills,
+assistant,ZB12,J01,W06,acceptance/W06.test.mjs,experience,
+feature,FS01,J04,W07,acceptance/W07.test.mjs,skills,S01|S18|S31|S30
+feature,FS02,J05,W08,acceptance/W08.test.mjs,experience,S02|S03|S09|S14
+feature,FS03,J02,W16,acceptance/W16.test.mjs,experience,S26|S24|S19
+feature,FS04,J05,W08,acceptance/W08.test.mjs,experience,S15|S08|S02
+feature,FS05,J02,W16,acceptance/W16.test.mjs,experience,S06|S14|S19
+feature,FS06,J13,W12,acceptance/W12.test.mjs,privacy,S04|S05|S27
+feature,FS07,J05,W08,acceptance/W08.test.mjs,experience,S09|S07|S02
+feature,FS08,J14,W11,acceptance/W11.test.mjs,identity,S29|S21|S07
+feature,FS09,J03,W20,acceptance/W20.test.mjs,devices,S25|S16
+feature,FS10,J04,W07,acceptance/W07.test.mjs,skills,S18|S10|S11
+feature,FS11,J06,W23,acceptance/W23.test.mjs,research,S28|S20|S21|S15
+feature,FS12,J16,W23,acceptance/W23.test.mjs,research,S22|S23|S17
+feature,FS13,J10,W25,acceptance/W25.test.mjs,finance,S13|S12|S15
+feature,FS14,J05,W08,acceptance/W08.test.mjs,experience,S03|S21
+feature,FS15,J07,W18,acceptance/W18.test.mjs,Build,S14|S27|S15|S32
+feature,FS16,J04,W07,acceptance/W07.test.mjs,skills,S30|S08|S32|S11
+Zain,SRC-T3,rights,W01,acceptance/W01.test.mjs,rights,R066
+Zain,SRC-ORCA,rights,W01,acceptance/W01.test.mjs,rights,R067
+Zain,SRC-ZCORE,rights,W01,acceptance/W01.test.mjs,rights,R068
+Zain,SRC-VWF,rights,W01,acceptance/W01.test.mjs,rights,R096
+Zain,SRC-DH,rights,W01,acceptance/W01.test.mjs,rights,R097
+Zain,SRC-OCR,rights,W01,acceptance/W01.test.mjs,rights,R098
+Zain,SRC-CONT,rights,W01,acceptance/W01.test.mjs,rights,R099
+Zain,SRC-OPENCODE,rights,W01,acceptance/W01.test.mjs,rights,R100
+Zain,SRC-PSTACK,rights,W01,acceptance/W01.test.mjs,rights,R101
+Zain,SRC-CTK,rights,W01,acceptance/W01.test.mjs,rights,R101
+Zain,SRC-E2E,rights,W01,acceptance/W01.test.mjs,rights,R102
+Zain,SRC-GRAFT,rights,W01,acceptance/W01.test.mjs,rights,R103
+Zain,SRC-AIHERO,rights,W01,acceptance/W01.test.mjs,rights,R104
+Zain,SRC-DC,rights,W01,acceptance/W01.test.mjs,rights,R105
+Zain,SRC-RDC,rights,W01,acceptance/W01.test.mjs,rights,R106
+Zain,SRC-MONACO,rights,W01,acceptance/W01.test.mjs,rights,R107
+Zain,SRC-MLC,rights,W01,acceptance/W01.test.mjs,rights,R108
+Zain,SRC-MVSA,rights,W01,acceptance/W01.test.mjs,rights,R109
+Zain,SRC-VSCODE,rights,W01,acceptance/W01.test.mjs,rights,R110
+Zain,SRC-ZED,rights,W01,acceptance/W01.test.mjs,rights,R111
+Zain,SRC-THEIA,rights,W01,acceptance/W01.test.mjs,rights,R112
+Zain,SRC-SRT,rights,W01,acceptance/W01.test.mjs,rights,R113
+Zain,SRC-CODEX,rights,W01,acceptance/W01.test.mjs,rights,R114
+Zain,SRC-CLINE,rights,W01,acceptance/W01.test.mjs,rights,R115
+Zain,SRC-ROO,rights,W01,acceptance/W01.test.mjs,rights,R116
+Zain,SRC-AIDER,rights,W01,acceptance/W01.test.mjs,rights,R117
+Zain,SRC-AMP,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-PLAYWRIGHT,rights,W01,acceptance/W01.test.mjs,rights,R069
+Zain,SRC-OLLAMA,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-LLAMACPP,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-LMSTUDIO,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-CEDAR,rights,W01,acceptance/W01.test.mjs,rights,R070
+Zain,SRC-WINSVC,rights,W01,acceptance/W01.test.mjs,rights,R118
+Zain,SRC-OPENGREP,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-ONLOOK,rights,W01,acceptance/W01.test.mjs,rights,R071
+Zain,SRC-RUSQLITE,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-MCPSDK,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-ACPSDK,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-DAP,rights,W01,acceptance/W01.test.mjs,rights,R119
+Zain,SRC-CLAUDESDK,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-EXCALIDRAW,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+Zain,SRC-STYLEDICT,rights,W01,acceptance/W01.test.mjs,rights,HOLD
+ledger,S01,rights,W01,acceptance/W01.test.mjs,rights,R028
+ledger,S02,rights,W01,acceptance/W01.test.mjs,rights,R025
+ledger,S03,rights,W01,acceptance/W01.test.mjs,rights,R012
+ledger,S04,rights,W01,acceptance/W01.test.mjs,rights,R011
+ledger,S05,rights,W01,acceptance/W01.test.mjs,rights,R032
+ledger,S06,rights,W01,acceptance/W01.test.mjs,rights,R007
+ledger,S07,rights,W01,acceptance/W01.test.mjs,rights,R024
+ledger,S08,rights,W01,acceptance/W01.test.mjs,rights,R015
+ledger,S09,rights,W01,acceptance/W01.test.mjs,rights,R026
+ledger,S10,rights,W01,acceptance/W01.test.mjs,rights,R023
+ledger,S11,rights,W01,acceptance/W01.test.mjs,rights,R033
+ledger,S12,rights,W01,acceptance/W01.test.mjs,rights,R002
+ledger,S13,rights,W01,acceptance/W01.test.mjs,rights,R013
+ledger,S14,rights,W01,acceptance/W01.test.mjs,rights,R038
+ledger,S15,rights,W01,acceptance/W01.test.mjs,rights,R035
+ledger,S16,rights,W01,acceptance/W01.test.mjs,rights,R041
+ledger,S17,rights,W01,acceptance/W01.test.mjs,rights,R039
+ledger,S18,rights,W01,acceptance/W01.test.mjs,rights,R036
+ledger,S19,rights,W01,acceptance/W01.test.mjs,rights,R001
+ledger,S20,rights,W01,acceptance/W01.test.mjs,rights,R016
+ledger,S21,rights,W01,acceptance/W01.test.mjs,rights,R005
+ledger,S22,rights,W01,acceptance/W01.test.mjs,rights,R019
+ledger,S23,rights,W01,acceptance/W01.test.mjs,rights,R009
+ledger,S24,rights,W01,acceptance/W01.test.mjs,rights,R006
+ledger,S25,rights,W01,acceptance/W01.test.mjs,rights,R031
+ledger,S26,rights,W01,acceptance/W01.test.mjs,rights,R010
+ledger,S27,rights,W01,acceptance/W01.test.mjs,rights,R040
+ledger,S28,rights,W01,acceptance/W01.test.mjs,rights,R037
+ledger,S29,rights,W01,acceptance/W01.test.mjs,rights,R029
+ledger,S30,rights,W01,acceptance/W01.test.mjs,rights,R028
+ledger,S31,rights,W01,acceptance/W01.test.mjs,rights,R020
+ledger,S32,rights,W01,acceptance/W01.test.mjs,rights,R014
+Orcel source,OS01,rights,W01,acceptance/W01.test.mjs,rights,R044
+Orcel source,OS02,rights,W01,acceptance/W01.test.mjs,rights,R045
+Orcel source,OS03,rights,W01,acceptance/W01.test.mjs,rights,R046
+Orcel source,OS04,rights,W01,acceptance/W01.test.mjs,rights,R047
+Orcel source,OS05,rights,W01,acceptance/W01.test.mjs,rights,R048
+Orcel source,OS06,rights,W01,acceptance/W01.test.mjs,rights,R049
+Orcel source,OS07,rights,W01,acceptance/W01.test.mjs,rights,R050
+Orcel source,OS08,rights,W01,acceptance/W01.test.mjs,rights,R051
+Orcel source,OS09,rights,W01,acceptance/W01.test.mjs,rights,R052
+Orcel source,OS10,rights,W01,acceptance/W01.test.mjs,rights,R037
+Orcel source,OS11,rights,W01,acceptance/W01.test.mjs,rights,R053
+Orcel source,OS12,rights,W01,acceptance/W01.test.mjs,rights,R054
+Orcel source,OS13,rights,W01,acceptance/W01.test.mjs,rights,R055
+Orcel source,OS14,rights,W01,acceptance/W01.test.mjs,rights,R056
+Orcel source,OS15,rights,W01,acceptance/W01.test.mjs,rights,R057
+Orcel source,OS16,rights,W01,acceptance/W01.test.mjs,rights,R058
+Orcel source,OS17,rights,W01,acceptance/W01.test.mjs,rights,R059
+Orcel source,OS18,rights,W01,acceptance/W01.test.mjs,rights,R060
+Orcel source,OS19,rights,W01,acceptance/W01.test.mjs,rights,R061
+Orcel source,OS20,rights,W01,acceptance/W01.test.mjs,rights,R062
+Orcel source,OS21,rights,W01,acceptance/W01.test.mjs,rights,R063
+Orcel source,OS22,rights,W01,acceptance/W01.test.mjs,rights,R064
+Orcel source,OS23,rights,W01,acceptance/W01.test.mjs,rights,R065
+Orcel order,V3-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-08,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-09,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-10,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-11,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-12,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-13,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-14,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-15,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-16,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-17,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V3-18,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-08,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-09,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-10,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-11,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-12,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-13,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-14,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-15,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-16,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-17,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-18,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-19,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-20,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-21,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-22,native,W19,acceptance/W19.test.mjs,devices,
+Orcel order,V4-23,native,W19,acceptance/W19.test.mjs,devices,
+Orcel acceptance,A01,native,W19,acceptance/W19.test.mjs,devices,V3-01
+Orcel acceptance,A02,native,W19,acceptance/W19.test.mjs,devices,V3-02
+Orcel acceptance,A03,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel acceptance,A04,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel acceptance,A05,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel acceptance,A06,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel acceptance,A07,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel acceptance,A08,native,W19,acceptance/W19.test.mjs,devices,V3-08
+Orcel acceptance,A09,native,W19,acceptance/W19.test.mjs,devices,V3-09
+Orcel acceptance,A10,native,W19,acceptance/W19.test.mjs,devices,V3-10
+Orcel acceptance,A11,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel acceptance,A12,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel acceptance,A13,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel acceptance,A14,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel acceptance,A15,native,W19,acceptance/W19.test.mjs,devices,V3-15
+Orcel acceptance,A16,native,W19,acceptance/W19.test.mjs,devices,V3-16
+Orcel acceptance,A17,native,W19,acceptance/W19.test.mjs,devices,V3-17
+Orcel acceptance,A18,native,W19,acceptance/W19.test.mjs,devices,V3-18
+Orcel acceptance,A4-01,native,W19,acceptance/W19.test.mjs,devices,V4-01
+Orcel acceptance,A4-02,native,W19,acceptance/W19.test.mjs,devices,V4-02
+Orcel acceptance,A4-03,native,W19,acceptance/W19.test.mjs,devices,V4-03
+Orcel acceptance,A4-04,native,W19,acceptance/W19.test.mjs,devices,V4-04
+Orcel acceptance,A4-05,native,W19,acceptance/W19.test.mjs,devices,V4-05
+Orcel acceptance,A4-06,native,W19,acceptance/W19.test.mjs,devices,V4-06
+Orcel acceptance,A4-07,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel acceptance,A4-08,native,W19,acceptance/W19.test.mjs,devices,V4-08
+Orcel acceptance,A4-09,native,W19,acceptance/W19.test.mjs,devices,V4-09
+Orcel acceptance,A4-10,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel acceptance,A4-11,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel acceptance,A4-12,native,W19,acceptance/W19.test.mjs,devices,V4-12
+Orcel acceptance,A4-13,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel acceptance,A4-14,native,W19,acceptance/W19.test.mjs,devices,V4-14
+Orcel acceptance,A4-15,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel acceptance,A4-16,native,W19,acceptance/W19.test.mjs,devices,V4-16
+Orcel acceptance,A4-17,native,W19,acceptance/W19.test.mjs,devices,V4-17
+Orcel acceptance,A4-18,native,W19,acceptance/W19.test.mjs,devices,V4-18
+Orcel acceptance,A4-19,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel acceptance,A4-20,native,W19,acceptance/W19.test.mjs,devices,V4-20
+Orcel acceptance,A4-21,native,W19,acceptance/W19.test.mjs,devices,V4-21
+Orcel acceptance,A4-22,native,W19,acceptance/W19.test.mjs,devices,V4-22
+Orcel acceptance,A4-23,native,W19,acceptance/W19.test.mjs,devices,V4-23
+Addat order,A1,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,A2,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,A3,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,B1,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,B2,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,B3,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,C1,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,C2,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,D1,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,D2,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,D3,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,E1,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat order,F1,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-06,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-07,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-08,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-09,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-10,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-11,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-12,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-13,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-14,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-15,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,FLEET-16,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RDS-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RDS-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-06,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-07,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-08,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-09,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RD-10,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RDS-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,HBB-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,RDD-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MC-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MC-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MC-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MA-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,TR-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,TR-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,TR-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,TR-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,TRA-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,GS-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,GC-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,OQ-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,OQ-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,NMDM-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,NMDM-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,NUD-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,SD-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,SUN-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,SUN-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MQT-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MCORE-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MAND-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,MIOS-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,DWA-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,DWA-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,BOS-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,BOS-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,BU-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-INTUNE-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-INTUNE-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-INTUNE-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-INTUNE-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-INTUNE-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-INTUNE-06,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-INTUNE-07,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-JAMF-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-JAMF-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-JAMF-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-JAMF-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-JAMF-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-JAMF-06,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-NINJA-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-NINJA-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-NINJA-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-NINJA-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-NINJA-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ATERA-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ATERA-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ATERA-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ATERA-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ATERA-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ATERA-06,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-TV-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-TV-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-TV-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-TV-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-TV-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ANY-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ANY-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ANY-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ANY-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ME-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ME-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ME-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ME-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-ME-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-CW-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-CW-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-CW-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-CW-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-CW-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-FLEE-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-RDPRO-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-DWS-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,C-TREE-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,CORE-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,CORE-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,CORE-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,CORE-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,CORE-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,CORE-06,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,CORE-07,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-01,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-02,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-03,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-04,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-05,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-06,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-07,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-08,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-09,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat case,EXT-10,enrolment,W19,acceptance/W19.test.mjs,devices,
+mirror,AM001,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM002,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM003,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM004,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM005,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM006,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM007,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM008,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM009,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM010,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM011,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM012,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM013,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM014,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM015,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM016,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM017,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM018,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM019,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM020,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM021,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM022,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM023,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM024,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM025,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM026,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM027,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM028,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM029,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM030,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM031,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM032,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM033,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM034,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM035,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM036,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM037,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM038,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM039,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM040,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM041,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM042,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM043,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM044,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM045,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM046,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM047,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM048,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM049,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM050,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM051,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM052,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM053,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM054,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM055,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM056,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM057,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM058,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM059,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM060,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM061,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM062,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM063,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM064,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM065,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM066,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM067,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM068,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM069,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM070,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM071,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM072,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM073,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM074,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM075,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM076,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM077,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM078,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM079,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM080,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM081,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM082,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM083,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM084,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM085,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM086,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM087,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM088,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM089,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM090,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM091,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM092,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM093,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM094,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM095,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM096,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM097,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM098,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM099,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM100,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM101,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM102,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM103,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM104,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM105,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM106,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM107,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM108,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM109,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM110,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM111,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM112,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM113,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM114,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM115,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM116,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM117,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM118,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM119,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM120,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM121,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM122,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM123,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM124,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM125,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM126,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM127,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM128,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM129,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM130,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM131,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM132,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM133,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM134,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM135,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM136,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM137,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM138,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM139,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM140,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM141,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM142,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM143,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM144,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM145,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM146,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM147,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM148,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM149,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM150,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM151,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM152,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM153,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM154,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM155,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM156,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM157,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM158,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM159,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM160,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM161,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM162,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM163,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM164,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM165,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM166,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM167,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM168,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM169,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM170,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM171,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM172,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM173,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM174,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM175,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM176,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM177,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM178,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM179,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM180,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM181,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM182,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM183,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM184,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM185,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM186,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM187,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM188,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM189,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM190,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM191,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM192,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM193,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM194,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM195,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM196,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM197,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM198,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM199,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM200,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM201,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM202,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM203,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM204,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM205,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM206,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM207,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM208,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM209,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM210,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM211,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM212,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM213,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM214,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM215,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM216,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM217,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM218,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM219,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM220,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM221,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM222,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM223,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM224,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM225,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM226,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM227,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM228,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM229,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM230,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM231,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM232,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM233,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM234,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM235,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM236,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM237,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM238,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM239,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM240,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM241,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM242,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM243,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM244,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM245,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM246,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM247,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM248,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM249,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM250,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM251,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM252,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM253,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM254,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM255,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM256,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM257,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM258,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM259,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM260,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM261,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM262,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM263,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM264,rights,W01,acceptance/W01.test.mjs,rights,
+mirror,AM265,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel case,F001,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F002,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F003,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F004,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F005,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F006,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F007,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F008,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F009,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F010,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F011,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F012,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F013,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel case,F014,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel case,F015,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel case,F016,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel case,F017,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel case,F018,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel case,F019,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel case,F020,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F021,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F022,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F023,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F024,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F025,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F026,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F027,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F028,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F029,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F030,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F031,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F032,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F033,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F034,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F035,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F036,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel case,F037,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F038,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F039,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F040,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F041,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F042,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F043,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F044,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F045,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F046,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F047,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F048,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F049,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F050,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F051,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F052,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F053,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F054,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F055,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F056,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel case,F057,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F058,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F059,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F060,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F061,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F062,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F063,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F064,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F065,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F066,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F067,native,W19,acceptance/W19.test.mjs,devices,V3-12
+Orcel case,F068,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F069,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F070,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F071,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F072,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F073,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F074,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F075,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F076,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F077,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F078,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F079,native,W19,acceptance/W19.test.mjs,devices,V3-13
+Orcel case,F080,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F081,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F082,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F083,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F084,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F085,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F086,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F087,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F088,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F089,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F090,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F091,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel case,F092,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F093,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F094,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F095,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F096,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F097,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F098,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F099,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F100,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F101,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F102,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F103,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F104,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel case,F105,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F106,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F107,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F108,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F109,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F110,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F111,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F112,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F113,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F114,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F115,native,W19,acceptance/W19.test.mjs,devices,V3-14
+Orcel case,F116,native,W19,acceptance/W19.test.mjs,devices,V3-16
+Orcel case,F117,native,W19,acceptance/W19.test.mjs,devices,V3-16
+Orcel case,F118,native,W19,acceptance/W19.test.mjs,devices,V3-16
+Orcel case,F119,native,W19,acceptance/W19.test.mjs,devices,V3-16
+Orcel case,F120,native,W19,acceptance/W19.test.mjs,devices,V3-16
+Orcel case,F121,native,W19,acceptance/W19.test.mjs,devices,V3-16
+Orcel case,V4.search.query,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel case,V4.search.contents,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel case,V4.search.similar,native,W19,acceptance/W19.test.mjs,devices,V4-14
+Orcel case,V4.search.index,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel case,V4.fetch.read,native,W19,acceptance/W19.test.mjs,devices,V4-09
+Orcel case,V4.fetch.batch,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel case,V4.fetch.extract,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel case,V4.crawl.map,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel case,V4.crawl.start,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel case,V4.watch.diff,native,W19,acceptance/W19.test.mjs,devices,V4-12
+Orcel case,V4.watch.create,native,W19,acceptance/W19.test.mjs,devices,V4-12
+Orcel case,V4.browser.acquire,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel case,V4.browser.observe,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel case,V4.browser.act,native,W19,acceptance/W19.test.mjs,devices,V4-16
+Orcel case,V4.browser.extract,native,W19,acceptance/W19.test.mjs,devices,V4-16
+Orcel case,V4.browser.takeover,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel case,V4.browser.release,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel case,V4.research.answer,native,W19,acceptance/W19.test.mjs,devices,V4-17
+Orcel case,V4.research.run,native,W19,acceptance/W19.test.mjs,devices,V4-17
+Orcel case,V4.dataset.build,native,W19,acceptance/W19.test.mjs,devices,V4-17
+Orcel case,V4.agent.run,native,W19,acceptance/W19.test.mjs,devices,V4-16
+Orcel case,V4.fs.readMany,native,W19,acceptance/W19.test.mjs,devices,V4-06
+Orcel case,V4.fs.searchStart,native,W19,acceptance/W19.test.mjs,devices,V4-06
+Orcel case,V4.fs.searchPage,native,W19,acceptance/W19.test.mjs,devices,V4-06
+Orcel case,V4.fs.editSet,native,W19,acceptance/W19.test.mjs,devices,V4-06
+Orcel case,V4.terminal.start,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.terminal.read,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.terminal.input,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.terminal.stop,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.terminal.list,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.process.list,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.process.stop,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.remote.run,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel case,V4.document.read,native,W19,acceptance/W19.test.mjs,devices,V4-08
+Orcel case,V4.document.write,native,W19,acceptance/W19.test.mjs,devices,V4-08
+Orcel case,V4.document.analyze,native,W19,acceptance/W19.test.mjs,devices,V4-08
+Orcel case,V4.jobs.list,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel case,V4.jobs.cancel,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel case,V4.audit.list,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel case,V4.metrics.local,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel case,V4.review.preview,native,W19,acceptance/W19.test.mjs,devices,V4-04
+Orcel transplant,T-CUA-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-08,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-09,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-10,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-11,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-12,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-13,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-14,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-15,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-16,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-17,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-18,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-19,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-20,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-21,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-22,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-23,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-24,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-25,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-26,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-27,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-28,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-29,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-30,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-31,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-32,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-33,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-34,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-35,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-36,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-37,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-38,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-CUA-39,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-BU-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-BU-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-BU-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-BU-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-08,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-09,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-10,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-11,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-12,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-PW-13,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-SH-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-SH-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-FC-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-FC-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-FC-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-FC-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-FC-05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-FC-06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-FC-07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-C4-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-08,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-09,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AN-10,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-SP-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-SP-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-SP-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-SP-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-SP-05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-OCU-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-OCU-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AR-01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AR-02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AR-03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel transplant,T-AR-04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel provenance,OP001,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP002,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP003,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP004,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP005,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP006,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP007,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP008,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP009,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP010,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP011,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP012,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP013,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP014,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP015,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP016,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP017,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP018,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP019,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP020,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP021,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP022,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP023,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP024,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP025,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP026,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP027,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP028,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP029,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP030,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP031,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP032,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP033,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP034,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP035,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP036,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP037,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP038,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP039,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP040,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP041,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP042,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP043,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP044,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP045,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP046,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP047,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP048,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP049,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP050,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP051,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP052,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP053,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP054,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP055,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP056,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP057,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP058,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP059,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP060,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP061,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP062,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP063,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP064,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP065,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP066,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP067,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP068,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP069,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP070,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP071,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP072,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP073,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP074,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP075,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP076,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP077,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP078,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP079,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP080,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP081,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP082,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP083,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP084,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP085,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP086,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP087,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP088,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP089,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP090,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP091,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP092,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP093,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP094,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP095,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP096,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP097,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP098,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP099,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP100,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP101,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP102,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP103,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP104,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP105,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP106,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel provenance,OP107,rights,W01,acceptance/W01.test.mjs,rights,
+Orcel integration,OI001,native,W19,acceptance/W19.test.mjs,devices,V4-09
+Orcel integration,OI002,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI003,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI004,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI005,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel integration,OI006,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel integration,OI007,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel integration,OI008,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI009,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI010,native,W19,acceptance/W19.test.mjs,devices,V4-09
+Orcel integration,OI011,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI012,native,W19,acceptance/W19.test.mjs,devices,V4-12
+Orcel integration,OI013,native,W19,acceptance/W19.test.mjs,devices,V4-12
+Orcel integration,OI014,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel integration,OI015,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel integration,OI016,native,W19,acceptance/W19.test.mjs,devices,V4-06
+Orcel integration,OI017,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel integration,OI018,native,W19,acceptance/W19.test.mjs,devices,V4-06
+Orcel integration,OI019,native,W19,acceptance/W19.test.mjs,devices,V4-08
+Orcel integration,OI020,native,W19,acceptance/W19.test.mjs,devices,V4-08
+Orcel integration,OI021,native,W19,acceptance/W19.test.mjs,devices,V4-04
+Orcel integration,OI022,native,W19,acceptance/W19.test.mjs,devices,V4-07
+Orcel integration,OI023,native,W19,acceptance/W19.test.mjs,devices,V4-21
+Orcel integration,OI024,native,W19,acceptance/W19.test.mjs,devices,V4-21
+Orcel integration,OI025,native,W19,acceptance/W19.test.mjs,devices,V4-21
+Orcel integration,OI026,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel integration,OI027,native,W19,acceptance/W19.test.mjs,devices,V4-14
+Orcel integration,OI028,native,W19,acceptance/W19.test.mjs,devices,V4-14
+Orcel integration,OI029,native,W19,acceptance/W19.test.mjs,devices,V4-17
+Orcel integration,OI030,native,W19,acceptance/W19.test.mjs,devices,V4-17
+Orcel integration,OI031,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI032,native,W19,acceptance/W19.test.mjs,devices,V4-11
+Orcel integration,OI033,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel integration,OI034,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel integration,OI035,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel integration,OI036,native,W19,acceptance/W19.test.mjs,devices,V4-12
+Orcel integration,OI037,native,W19,acceptance/W19.test.mjs,devices,V4-09
+Orcel integration,OI038,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel integration,OI039,native,W19,acceptance/W19.test.mjs,devices,V4-14
+Orcel integration,OI040,native,W19,acceptance/W19.test.mjs,devices,V4-14
+Orcel integration,OI041,native,W19,acceptance/W19.test.mjs,devices,V4-13
+Orcel integration,OI042,native,W19,acceptance/W19.test.mjs,devices,V4-14
+Orcel integration,OI043,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI044,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI045,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI046,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI047,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI048,native,W19,acceptance/W19.test.mjs,devices,V4-16
+Orcel integration,OI049,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI050,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI051,native,W19,acceptance/W19.test.mjs,devices,V4-19
+Orcel integration,OI052,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel integration,OI053,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel integration,OI054,native,W19,acceptance/W19.test.mjs,devices,V4-15
+Orcel integration,OI055,native,W19,acceptance/W19.test.mjs,devices,V4-10
+Orcel integration,OI056,native,W19,acceptance/W19.test.mjs,devices,V3-02
+Orcel integration,OI057,native,W19,acceptance/W19.test.mjs,devices,V3-02
+Orcel integration,OI058,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel integration,OI059,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel integration,OI060,native,W19,acceptance/W19.test.mjs,devices,V3-10
+Orcel integration,OI061,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel integration,OI062,native,W19,acceptance/W19.test.mjs,devices,V3-02
+Orcel integration,OI063,native,W19,acceptance/W19.test.mjs,devices,V3-10
+Orcel integration,OI064,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel integration,OI065,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel integration,OI066,native,W19,acceptance/W19.test.mjs,devices,V3-07
+Orcel integration,OI067,native,W19,acceptance/W19.test.mjs,devices,V3-02
+Orcel integration,OI068,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel integration,OI069,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel integration,OI070,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel integration,OI071,native,W19,acceptance/W19.test.mjs,devices,V3-11
+Orcel integration,OI072,native,W19,acceptance/W19.test.mjs,devices,V3-06
+Orcel integration,OI073,native,W19,acceptance/W19.test.mjs,devices,V3-02
+Orcel integration,OI074,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel integration,OI075,native,W19,acceptance/W19.test.mjs,devices,V3-04
+Orcel integration,OI076,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel integration,OI077,native,W19,acceptance/W19.test.mjs,devices,V3-03
+Orcel integration,OI078,native,W19,acceptance/W19.test.mjs,devices,V3-08
+Orcel integration,OI079,native,W19,acceptance/W19.test.mjs,devices,V3-08
+Orcel integration,OI080,native,W19,acceptance/W19.test.mjs,devices,V3-10
+Orcel integration,OI081,native,W19,acceptance/W19.test.mjs,devices,V3-10
+Orcel integration,OI082,native,W19,acceptance/W19.test.mjs,devices,V3-10
+Orcel integration,OI083,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel integration,OI084,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel integration,OI085,native,W19,acceptance/W19.test.mjs,devices,V3-05
+Orcel integration,OI086,native,W19,acceptance/W19.test.mjs,devices,V3-15
+Addat transplant,AT01,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT02,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT03,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT04,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT05,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT06,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT07,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT08,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT09,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT10,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT11,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT12,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT13,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT14,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT15,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT16,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT17,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT18,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT19,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT20,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT21,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT22,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT23,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT24,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT25,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT26,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT27,rights,W01,acceptance/W01.test.mjs,rights,
+Addat transplant,AT28,rights,W01,acceptance/W01.test.mjs,rights,
+Addat gate,RG0,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat gate,RG1,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat gate,RG2,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat gate,RG3,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat gate,RG4,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat gate,RG5,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat gate,RG6,enrolment,W19,acceptance/W19.test.mjs,devices,
+Addat gate,RG7,enrolment,W19,acceptance/W19.test.mjs,devices,
+Zain task-backlog,Z-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-13,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-14,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-15,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-16,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-17,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-18,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-19,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-20,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-21,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-22,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-23,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-24,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-25,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-26,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-27,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-28,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-29,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-30,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-31,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-32,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-33,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Z-34,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Q-00,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Q-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Q-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Q-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Q-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Q-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Q-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,B-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-20,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-21,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-22,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,N-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-00,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,A-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,A-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,B-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,B-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,B-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,B-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,B-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-14,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-15,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-16,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,N-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,N-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,B-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-00,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-13,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-14,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-15,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-16,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-17,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-18,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-19,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-20,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-21,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-22,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-23,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-25,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-26,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-28,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-13,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-17,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-18,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,N-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,V-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,X-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-24,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,C-27,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-00,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,G-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-00,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,L-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,M-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,M-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,M-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,M-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,M-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,M-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,M-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,V-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,V-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,V-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,V-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,V-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,E-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,K-11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,D-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,S-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,S-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,S-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,S-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,S-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,S-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,W-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,W-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,W-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,W-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,Y-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,H-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,R-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,R-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,R-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,R-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,F-19,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,I-12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain task-backlog,N-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PRIV-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PRIV-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PRIV-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-REV-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PLAN-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PLAN-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PLAN-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-M0-EXIT,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-RES-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-TOOL-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-ISO-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-R0A-EXIT,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PKG-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PKG-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PRIV-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-SEC-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-SEC-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PERF-BASE,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-R0B-EXIT,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-ID-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-A11Y-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-MODEL-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-REC-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PERF-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PERF-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PERF-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PERF-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PERF-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-R0-EXIT,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-SEC-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-PERF-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-CTX-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-IDE-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-R1-EXIT,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J13,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J14,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J15,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J16,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J17,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J18,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J19,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J20,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-MODEL-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-USE-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J21,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain acceptance-gates,GATE-J22,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-13,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-14,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-15,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-16,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-17,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-18,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-19,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-20,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-21,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-22,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-23,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-24,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-25,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-26,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-27,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-28,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-29,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-30,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-31,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-32,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-33,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-34,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-35,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-36,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-37,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-38,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-39,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-40,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-41,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-42,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-43,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-44,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-45,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-46,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-47,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-48,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-49,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-50,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-51,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-52,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-53,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-54,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-55,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-56,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-57,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-58,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-59,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-60,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain capability-matrix,CAP-61,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-13,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-14,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-15,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-16,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-17,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-18,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-19,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-20,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-21,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-22,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-23,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-24,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain risk-register,RK-25,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J01,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J02,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J03,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J04,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J05,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J06,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J07,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J08,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J09,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J10,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J11,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J12,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J13,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J14,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J15,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J16,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J17,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J18,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J19,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J20,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J21,Build context,W18,acceptance/W18.test.mjs,Build,
+Zain ux-journeys,J22,Build context,W18,acceptance/W18.test.mjs,Build,
+Orcel gate,G01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G08,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G09,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G10,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G11,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G12,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G13,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G14,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G15,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G16,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G17,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,G18,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G01,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G02,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G03,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G04,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G05,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G06,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G07,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G08,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G09,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G10,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G11,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G12,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G13,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G14,native,W19,acceptance/W19.test.mjs,devices,
+Orcel gate,V4-G15,native,W19,acceptance/W19.test.mjs,devices,

@@ -1,0 +1,13 @@
+# Execution prompt for Astra, Codex or Neon
+
+Use only after the owner starts implementation. This handoff itself authorizes no external effects.
+
+Work in TheHalfmoon/ZeBot. Fetch current main and inspect local changes, repository instructions and outstanding branches. Preserve user work. Record the starting SHA. Read docs/zebot/implementation-v1/README.md, concepts_brief.md, refinement.md, first-slice.md, contracts.md, connections.md and orders.json. Run python -I docs/zebot/implementation-v1/check.py before editing. If a finalized design exists, reconcile differences explicitly. Never quietly replace an owner decision.
+
+Start a focused branch for W01. Build only the authorized scope. Use the source keys to find the pinned revisions and the closest tested unit. Deduplicate aliases. For each candidate record original path, digest, upstream tests, local target, distribution basis, required notices, modifications and update strategy. Prefer a compatible existing unit, then an adapter. Write new code only for a documented gap. Keep private evidence private. An unresolved grant blocks distribution of that unit. Continue independent work.
+
+Execute the first-slice tests in dependency order. For each order write a failing acceptance test first, prove it fails for the expected reason, implement the smallest change and run the retained donor tests plus the new tests. Keep verification independent from the writer. Use synthetic inputs, deny outbound traffic, test refusal paths and perform the rollback drill. Never substitute a mock success for physical, live or financial evidence.
+
+At W02 collect measurements for both hosts. Keep subsequent work behind common fixture interfaces if the host decision is unresolved. Do not silently adopt the service, build two production schedulers or make a hosted dependency mandatory. At W10 produce one bilingual report, two controllers, one accepted decision, one dispatch outcome and an independently verified artifact after crash recovery. If a gate fails, capture the smallest reproducer, isolate its dependents, repair it and rerun. Continue unblocked authorized orders. Do not weaken tests or alter frozen evidence.
+
+For each change report commit, files, source lineage, exact commands, passed, failed and skipped counts, fixture versus real evidence, resource measurements, remaining blockers and rollback outcome. Commit sanitized evidence alongside the work. Keep credentials, source archives, grant documents, personal paths and real account data out of Git. Stop at the authorized milestone. A green planning check never licenses publication, financial transactions, live messages or control of personal devices.

@@ -6,9 +6,13 @@ ZeBot is the personal assistant for Zain. The goal is to let people start a task
 
 ## Planning
 
+[Engineering handoff](docs/zebot/implementation-v1/README.md) | [29 work orders](docs/zebot/implementation-v1/work-orders.md) | [First offline trial](docs/zebot/implementation-v1/first-slice.md) | [Implementation prompt](docs/zebot/implementation-v1/IMPLEMENTER.md)
+
+Run `python -I docs/zebot/implementation-v1/check.py` to verify the handoff and discovery snapshot.
+
 [Read the ZeBot master plan](docs/zebot/master-plan-v1/README.md) · [Planning records](docs/zebot/planning-records/README.md) · [Astra brief](docs/zebot/planning-records/astra-brief.md)
 
-The first discovery checkpoint covers 19 user journeys and 22,446 inventory records. The architecture is awaiting owner review. No live connector has been qualified.
+The first discovery checkpoint covers 19 user journeys and 22,446 inventory records. The owner accepted the concept brief and selected further refinement. The host decision remains open. No live connector has been qualified.
 
 | Topic | Documents |
 |---|---|
