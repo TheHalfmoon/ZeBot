@@ -4,7 +4,13 @@ ZeBot is the personal assistant for Zain. The goal is to let people start a task
 
 **Status** · Design and research. This repository does not yet contain a runnable release.
 
-## Planning
+## Final engineering plan
+
+Start with [ZeBot master plan v2](docs/zebot/master-plan-v2/README.md), [architecture](docs/zebot/master-plan-v2/design_draft.md), [46 engineering orders](docs/zebot/master-plan-v2/WORK-ORDERS.json) and [implementation prompt](docs/zebot/master-plan-v2/IMPLEMENTATION-PROMPT.md).
+
+Run `python -I docs/zebot/master-plan-v2/validate.py` for the complete offline planning audit. [Readiness and risks](docs/zebot/master-plan-v2/readiness.md) distinguish an engineering start from integration and release.
+
+## Earlier planning records
 
 [Engineering handoff](docs/zebot/implementation-v1/README.md) | [29 work orders](docs/zebot/implementation-v1/work-orders.md) | [First offline trial](docs/zebot/implementation-v1/first-slice.md) | [Implementation prompt](docs/zebot/implementation-v1/IMPLEMENTER.md)
 

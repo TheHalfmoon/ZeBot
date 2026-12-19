@@ -1,0 +1,303 @@
+id,requirement,order,design,value,success,units,requires,points,test
+A01,Unified personal conversation,W30,product.md,Clean start,"One thread and two explicit handles survive reconnect, with original text direction and locale.",C08|C09,W06|W08,5,PA01
+A02,"Text, voice, files, images and screen context",W30,product.md,Clean start,"One thread and two explicit handles survive reconnect, with original text direction and locale.",C08|C09,W06|W08,5,PA02
+A03,Arabic and English,W30,product.md,Clean start,"One thread and two explicit handles survive reconnect, with original text direction and locale.",C08|C09,W06|W08,5,PA03
+A04,Mixed-language conversations,W30,product.md,Clean start,"One thread and two explicit handles survive reconnect, with original text direction and locale.",C08|C09,W06|W08,5,PA04
+A05,Conversation continuity,W30,product.md,Clean start,"One thread and two explicit handles survive reconnect, with original text direction and locale.",C08|C09,W06|W08,5,PA05
+A06,Task history,W30,product.md,Clean start,"History retains both revisions, live status follows revision 4, rev 3 is ineligible.",C08|C09,W06|W08,5,PA06
+A07,Visible progress,W30,product.md,Clean start,"History retains both revisions, live status follows revision 4, rev 3 is ineligible.",C08|C09,W06|W08,5,PA07
+A08,Interactive corrections,W08,product.md,Cross-channel approval,"History retains both revisions, live status follows revision 4, rev 3 is ineligible.",C15|C29,W05|W06,5,PA08
+A09,Background work,W09,product.md,Morning brief,"History retains both revisions, live status follows revision 4, rev 3 is ineligible.",C13|C18|C26|C68|C76,W05|W08|W46,5,PA09
+A10,"Interrupt, pause, resume and cancel",W08,product.md,Cross-channel approval,Unsent work stays stopped and only the independent reader can verify the matching report.,C15|C29,W05|W06,5,PA10
+A11,Independent result verification,W10,product.md,Clean start,Unsent work stays stopped and only the independent reader can verify the matching report.,C14|C16|C42,W07|W08|W09|W30,3,PA11
+A12,Inspectable artifacts,W26,product.md,Work together on an artifact,Unsent work stays stopped and only the independent reader can verify the matching report.,C23|C30|C42,W08|W12|W23|W30,5,PA12
+A13,User takeover,W42,product.md,Correct a spoken command,Unsent work stays stopped and only the independent reader can verify the matching report.,C03|C19|C20|C21|C22,W19|W20|W46,8,PA13
+B01,"Ze, the primary assistant",W11,product.md,Separate two specialists,"Select Ze, the primary assistant and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB01
+B02,Chief of Staff,W11,product.md,Separate two specialists,"Select Chief of Staff and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB02
+B03,Secretary,W11,product.md,Separate two specialists,"Select Secretary and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB03
+B04,Researcher,W23,product.md,Compare conflicting evidence,"Select Researcher and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C07|C42|C46|C48|C49,W11|W12|W14,5,PB04
+B05,Personal assistant,W11,product.md,Separate two specialists,"Select Personal assistant and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB05
+B06,Coding coordinator,W18,product.md,Fix checkout,"Select Coding coordinator and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C08|C09|C16|C42,W05|W11|W30,8,PB06
+B07,Financial assistant,W25,product.md,Ticket overnight,"Select Financial assistant and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C06|C11|C39,W05|W09|W11|W14|W46,5,PB07
+B08,Travel assistant,W11,product.md,Separate two specialists,"Select Travel assistant and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB08
+B09,Shopping assistant,W11,product.md,Separate two specialists,"Select Shopping assistant and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB09
+B10,Operations assistant,W11,product.md,Separate two specialists,"Select Operations assistant and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB10
+B11,Custom user-created bots,W11,product.md,Separate two specialists,"Select Custom user-created bots and verify its role, bound profile, isolated context and one scoped handoff. No grant inherited from the template.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB11
+B12,Independent bot personalities,W11,product.md,Separate two specialists,"B keeps its own persona, key reference and model. No destination outside B profile.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB12
+B13,Individual provider selection,W31,product.md,Separate two specialists,"B keeps its own persona, key reference and model. No destination outside B profile.",C02|C11|C12,W11|W30,8,PB13
+B14,Individual model selection,W31,product.md,Separate two specialists,"B keeps its own persona, key reference and model. No destination outside B profile.",C02|C11|C12,W11|W30,8,PB14
+B15,Individual API credentials,W31,product.md,Separate two specialists,"B keeps its own persona, key reference and model. No destination outside B profile.",C02|C11|C12,W11|W30,8,PB15
+B16,Local models,W31,product.md,Separate two specialists,"B keeps its own persona, key reference and model. No destination outside B profile.",C02|C11|C12,W11|W30,8,PB16
+B17,Separate and shared memory,W12,product.md,Forget preference,"At most three reservations, one redacted reply and zero private facts across scopes.",C23|C31|C32|C53,W04|W05,5,PB17
+B18,Delegation,W11,product.md,Separate two specialists,"At most three reservations, one redacted reply and zero private facts across scopes.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB18
+B19,Parallel work,W11,product.md,Separate two specialists,"At most three reservations, one redacted reply and zero private facts across scopes.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB19
+B20,Shared task coordination,W11,product.md,Separate two specialists,"At most three reservations, one redacted reply and zero private facts across scopes.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB20
+B21,Bot-to-bot communication,W11,product.md,Separate two specialists,"At most three reservations, one redacted reply and zero private facts across scopes.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB21
+B22,Per-bot budgets,W11,product.md,Separate two specialists,"At most three reservations, one redacted reply and zero private facts across scopes.",C02|C11|C12|C34|C47|C54,W04|W05,8,PB22
+B23,Scoped permissions,W04,product.md,Cross-channel approval,"At most three reservations, one redacted reply and zero private facts across scopes.",C19|C23|C26,W03,5,PB23
+B24,Private workspaces,W38,product.md,Separate two specialists,"At most three reservations, one redacted reply and zero private facts across scopes.",C02|C25,W11|W12|W26|W31,5,PB24
+B25,Bot templates,W38,product.md,Separate two specialists,"Role graph survives without grants, both edits remain visible to authorized resolver.",C02|C25,W11|W12|W26|W31,5,PB25
+B26,Import and export,W38,product.md,Separate two specialists,"Role graph survives without grants, both edits remain visible to authorized resolver.",C02|C25,W11|W12|W26|W31,5,PB26
+B27,Team creation,W38,product.md,Separate two specialists,"Role graph survives without grants, both edits remain visible to authorized resolver.",C02|C25,W11|W12|W26|W31,5,PB27
+B28,Conflict resolution,W38,product.md,Separate two specialists,"Role graph survives without grants, both edits remain visible to authorized resolver.",C02|C25,W11|W12|W26|W31,5,PB28
+C01,OpenAI,W31,product.md,Separate two specialists,"Probe OpenAI, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC01
+C02,Anthropic,W31,product.md,Separate two specialists,"Probe Anthropic, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC02
+C03,Google,W31,product.md,Separate two specialists,"Probe Google, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC03
+C04,DeepSeek,W31,product.md,Separate two specialists,"Probe DeepSeek, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC04
+C05,xAI,W31,product.md,Separate two specialists,"Probe xAI, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC05
+C06,OpenRouter,W31,product.md,Separate two specialists,"Probe OpenRouter, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC06
+C07,Ollama,W31,product.md,Separate two specialists,"Probe Ollama, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC07
+C08,Local inference providers,W31,product.md,Separate two specialists,"Probe Local inference providers, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC08
+C09,OpenAI-compatible endpoints,W31,product.md,Separate two specialists,"Probe OpenAI-compatible endpoints, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC09
+C10,Other useful providers already supported by donor code,W31,product.md,Separate two specialists,"Probe Other useful providers already supported by donor code, check model, dialect, usage and privacy. Exercise one supported completion and one denied scope. Retain unsupported flags.",C02|C11|C12,W11|W30,8,PC10
+C11,Bring your own API key,W31,product.md,Separate two specialists,Only explicitly authorized destinations appear and restricted content stays local.,C02|C11|C12,W11|W30,8,PC11
+C12,Individual provider profiles,W31,product.md,Separate two specialists,Only explicitly authorized destinations appear and restricted content stays local.,C02|C11|C12,W11|W30,8,PC12
+C13,Capability-based routing,W31,product.md,Separate two specialists,Only explicitly authorized destinations appear and restricted content stays local.,C02|C11|C12,W11|W30,8,PC13
+C14,Explicit model pinning,W31,product.md,Separate two specialists,Only explicitly authorized destinations appear and restricted content stays local.,C02|C11|C12,W11|W30,8,PC14
+C15,User-authorized fallback,W31,product.md,Separate two specialists,Only explicitly authorized destinations appear and restricted content stays local.,C02|C11|C12,W11|W30,8,PC15
+C16,Streaming,W31,product.md,Separate two specialists,"One schema-valid proposal, preserved hard constraints and no invocation from incomplete stream.",C02|C11|C12,W11|W30,8,PC16
+C17,Tool calling,W31,product.md,Separate two specialists,"One schema-valid proposal, preserved hard constraints and no invocation from incomplete stream.",C02|C11|C12,W11|W30,8,PC17
+C18,Structured outputs,W31,product.md,Separate two specialists,"One schema-valid proposal, preserved hard constraints and no invocation from incomplete stream.",C02|C11|C12,W11|W30,8,PC18
+C19,Multimodal support,W31,product.md,Separate two specialists,"One schema-valid proposal, preserved hard constraints and no invocation from incomplete stream.",C02|C11|C12,W11|W30,8,PC19
+C20,Context management,W31,product.md,Separate two specialists,"One schema-valid proposal, preserved hard constraints and no invocation from incomplete stream.",C02|C11|C12,W11|W30,8,PC20
+C21,Cost visibility,W31,product.md,Separate two specialists,"One reservation, outstanding cost visible and no second funded attempt while uncertain.",C02|C11|C12,W11|W30,8,PC21
+C22,Shared request budgets,W31,product.md,Separate two specialists,"One reservation, outstanding cost visible and no second funded attempt while uncertain.",C02|C11|C12,W11|W30,8,PC22
+C23,Usage limits,W31,product.md,Separate two specialists,"One reservation, outstanding cost visible and no second funded attempt while uncertain.",C02|C11|C12,W11|W30,8,PC23
+C24,Provider failure recovery,W31,product.md,Separate two specialists,"One reservation, outstanding cost visible and no second funded attempt while uncertain.",C02|C11|C12,W11|W30,8,PC24
+D01,Windows,W42,product.md,Correct a spoken command,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C03|C19|C20|C21|C22,W19|W20|W46,8,PD01
+D02,macOS,W42,product.md,Correct a spoken command,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C03|C19|C20|C21|C22,W19|W20|W46,8,PD02
+D03,Linux,W42,product.md,Correct a spoken command,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C03|C19|C20|C21|C22,W19|W20|W46,8,PD03
+D04,Android,W35,product.md,Cross-channel approval,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C24|C25|C26|C27|C63,W19|W30|W46,8,PD04
+D05,iOS where supported by authorized platform interfaces,W35,product.md,Cross-channel approval,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C24|C25|C26|C27|C63,W19|W30|W46,8,PD05
+D06,Browser sessions,W42,product.md,Correct a spoken command,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C03|C19|C20|C21|C22,W19|W20|W46,8,PD06
+D07,Remote computers,W21,product.md,Fleet recovery,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD07
+D08,Multiple phones,W21,product.md,Fleet recovery,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD08
+D09,Multiple laptops,W21,product.md,Fleet recovery,"Only advertised actions run on the selected seat, unsupported actions show Guide, revoke blocks next input.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD09
+D10,Device enrollment,W19,product.md,Correct a spoken command,Registry distinguishes both epochs and requires new target consent.,C03|C19|C24|C25|C26|C27,W04|W05,5,PD10
+D11,Device inventory,W19,product.md,Correct a spoken command,Registry distinguishes both epochs and requires new target consent.,C03|C19|C24|C25|C26|C27,W04|W05,5,PD11
+D12,Device selection,W19,product.md,Correct a spoken command,Registry distinguishes both epochs and requires new target consent.,C03|C19|C24|C25|C26|C27,W04|W05,5,PD12
+D13,App opening,W42,product.md,Correct a spoken command,First supported operation has a target receipt. Subsequent stale operations halt.,C03|C19|C20|C21|C22,W19|W20|W46,8,PD13
+D14,Application interaction,W42,product.md,Correct a spoken command,First supported operation has a target receipt. Subsequent stale operations halt.,C03|C19|C20|C21|C22,W19|W20|W46,8,PD14
+D15,Browser operation,W42,product.md,Correct a spoken command,First supported operation has a target receipt. Subsequent stale operations halt.,C03|C19|C20|C21|C22,W19|W20|W46,8,PD15
+D16,File operations,W42,product.md,Correct a spoken command,First supported operation has a target receipt. Subsequent stale operations halt.,C03|C19|C20|C21|C22,W19|W20|W46,8,PD16
+D17,Screen understanding,W42,product.md,Correct a spoken command,First supported operation has a target receipt. Subsequent stale operations halt.,C03|C19|C20|C21|C22,W19|W20|W46,8,PD17
+D18,Keyboard and pointer interaction,W42,product.md,Correct a spoken command,First supported operation has a target receipt. Subsequent stale operations halt.,C03|C19|C20|C21|C22,W19|W20|W46,8,PD18
+D19,Voice-driven actions,W41,product.md,Correct a spoken command,First supported operation has a target receipt. Subsequent stale operations halt.,C05|C10|C43,W20|W30|W31,8,PD19
+D20,Parallel execution across isolated devices,W21,product.md,Fleet recovery,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD20
+D21,Sequential workflows,W21,product.md,Fleet recovery,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD21
+D22,Device-to-device handoff,W21,product.md,Fleet recovery,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD22
+D23,Foreground operation,W42,product.md,Correct a spoken command,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C19|C20|C21|C22,W19|W20|W46,8,PD23
+D24,Background operation where supported,W42,product.md,Correct a spoken command,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C19|C20|C21|C22,W19|W20|W46,8,PD24
+D25,User interruption priority,W20,product.md,Correct a spoken command,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C05|C10|C21|C51,W11|W19,5,PD25
+D26,Remote session recovery,W21,product.md,Fleet recovery,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD26
+D27,Permission revocation,W19,product.md,Correct a spoken command,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C19|C24|C25|C26|C27,W04|W05,5,PD27
+D28,Live progress and execution evidence,W21,product.md,Fleet recovery,"Unrelated seat remains separate, dependent step waits for proof and no stale key resumes.",C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PD28
+E01,Owner-selected execution device,W09,contracts.md,Morning brief,No activation without returned signed preparation. Warning is visible and no automatic host switch occurs.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE01
+E02,Laptop or dedicated personal server mode,W09,contracts.md,Morning brief,No activation without returned signed preparation. Warning is visible and no automatic host switch occurs.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE02
+E03,Scheduled tasks,W09,contracts.md,Morning brief,No activation without returned signed preparation. Warning is visible and no automatic host switch occurs.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE03
+E04,Webhooks,W43,contracts.md,Morning brief,Only fresh authentic changes reach the deduplicated queue.,C04|C67,W16|W17|W34,5,PE04
+E05,Event listeners,W43,contracts.md,Morning brief,Only fresh authentic changes reach the deduplicated queue.,C04|C67,W16|W17|W34,5,PE05
+E06,Conditional monitoring,W16,contracts.md,Morning brief,Only fresh authentic changes reach the deduplicated queue.,C04|C13|C33|C41|C50|C52|C76,W09|W12|W14,3,PE06
+E07,Background watches,W16,contracts.md,Morning brief,Only fresh authentic changes reach the deduplicated queue.,C04|C13|C33|C41|C50|C52|C76,W09|W12|W14,3,PE07
+E08,Durable queues,W05,contracts.md,Reboot after write,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C14|C15|C16|C18|C35|C75,W03|W04,8,PE08
+E09,Offline recovery,W46,contracts.md,Morning brief,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C14|C18|C26,W05,8,PE09
+E10,Readiness checks,W09,contracts.md,Morning brief,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE10
+E11,Advance warnings,W09,contracts.md,Morning brief,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE11
+E12,Execution windows,W09,contracts.md,Morning brief,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE12
+E13,Expiring authority,W04,contracts.md,Cross-channel approval,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C19|C23|C26,W03,5,PE13
+E14,Missed-task handling,W09,contracts.md,Morning brief,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE14
+E15,Explicit ownership transfer,W46,contracts.md,Morning brief,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C14|C18|C26,W05,8,PE15
+E16,Duplicate prevention,W05,contracts.md,Reboot after write,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C14|C15|C16|C18|C35|C75,W03|W04,8,PE16
+E17,Crash recovery,W05,contracts.md,Reboot after write,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C14|C15|C16|C18|C35|C75,W03|W04,8,PE17
+E18,Sleep and restart handling,W09,contracts.md,Morning brief,Occurrence recorded once. Expired slot remains missed and no prior owner can run it.,C13|C18|C26|C68|C76,W05|W08|W46,5,PE18
+F01,All 768 previously inventoried Orcel connector contracts,W34,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF01
+F02,Nod integrations,W34,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF02
+F03,n8n integrations and MCP capabilities,W34,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF03
+F04,Activepieces integrations,W34,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF04
+F05,Composio integrations,W34,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF05
+F06,Official MCP SDKs,W13,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C24|C58|C59|C62|C70,W04|W05,8,PF06
+F07,Community MCP servers,W33,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C44|C58|C59|C60|C69,W13|W14,5,PF07
+F08,Relevant first-party connectors,W34,connections.md,Connect two accounts,"Reconcile all source IDs in the family, report missing and unavailable cells, and prove one scoped fixture without inflating live counts.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF08
+F09,MCP client,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF09
+F10,MCP server,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF10
+F11,MCP gateway,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF11
+F12,Local and remote transports,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF12
+F13,Capability negotiation,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF13
+F14,Tool discovery,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF14
+F15,Resources,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF15
+F16,Prompts,W13,connections.md,Connect two accounts,Exactly the advertised subset is exposed. Incompatible requests fail before dispatch.,C24|C58|C59|C62|C70,W04|W05,8,PF16
+F17,Authentication,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF17
+F18,OAuth,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF18
+F19,Multi-account support,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF19
+F20,Connection search,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF20
+F21,Connection installation,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF21
+F22,Connection testing,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF22
+F23,Permission management,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF23
+F24,Connection health,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF24
+F25,Version management,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF25
+F26,Schema updates,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF26
+F27,Credential revocation,W14,connections.md,Connect two accounts,Revoked result and cursor discarded. Other account needs consent for the larger scope.,C58|C59|C60|C61|C63,W11|W13|W30,5,PF27
+F28,Connector development kit,W33,connections.md,Connect two accounts,"Only reviewed versions execute. Blocked nodes stay visible, limits and P4 hold.",C44|C58|C59|C60|C69,W13|W14,5,PF28
+F29,Custom user connectors,W33,connections.md,Connect two accounts,"Only reviewed versions execute. Blocked nodes stay visible, limits and P4 hold.",C44|C58|C59|C60|C69,W13|W14,5,PF29
+F30,Workflow import and export,W39,connections.md,Teach a weekly report,"Only reviewed versions execute. Blocked nodes stay visible, limits and P4 hold.",C01|C13|C44|C65|C76,W09|W22|W33,8,PF30
+F31,Connection marketplace architecture,W33,connections.md,Connect two accounts,"Only reviewed versions execute. Blocked nodes stay visible, limits and P4 hold.",C44|C58|C59|C60|C69,W13|W14,5,PF31
+F32,Adapter isolation,W33,connections.md,Connect two accounts,"Only reviewed versions execute. Blocked nodes stay visible, limits and P4 hold.",C44|C58|C59|C60|C69,W13|W14,5,PF32
+F33,Rate-limit handling,W34,connections.md,Connect two accounts,"Only reviewed versions execute. Blocked nodes stay visible, limits and P4 hold.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF33
+F34,Tool selection for very large catalogs,W15,connections.md,Connect two accounts,"Only reviewed versions execute. Blocked nodes stay visible, limits and P4 hold.",C60|C61|C62|C63|C64|C65|C66|C67|C69,W13|W14,5,PF34
+F35,Catalog entries,W15,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C60|C61|C62|C63|C64|C65|C66|C67|C69,W13|W14,5,PF35
+F36,Unique integrations,W15,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C60|C61|C62|C63|C64|C65|C66|C67|C69,W13|W14,5,PF36
+F37,Operations,W15,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C60|C61|C62|C63|C64|C65|C66|C67|C69,W13|W14,5,PF37
+F38,Mapped capabilities,W15,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C60|C61|C62|C63|C64|C65|C66|C67|C69,W13|W14,5,PF38
+F39,Implemented adapters,W34,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF39
+F40,Fixture-tested adapters,W34,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF40
+F41,Sandbox-qualified adapters,W34,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF41
+F42,Live-qualified adapters,W34,connections.md,Connect two accounts,"One canonical action, two catalog rows and zero sandbox and live passes.",C45|C60|C61|C62|C64|C65|C66|C70,W15|W33,8,PF42
+G01,Coding intent classification,W18,product.md,Fix checkout,"No edit on explain, picker on ambiguity and isolated worktree only after binding.",C08|C09|C16|C42,W05|W11|W30,8,PG01
+G02,Repository selection,W18,product.md,Fix checkout,"No edit on explain, picker on ambiguity and isolated worktree only after binding.",C08|C09|C16|C42,W05|W11|W30,8,PG02
+G03,Project discovery,W18,product.md,Fix checkout,"No edit on explain, picker on ambiguity and isolated worktree only after binding.",C08|C09|C16|C42,W05|W11|W30,8,PG03
+G04,Context transfer,W18,product.md,Fix checkout,"No edit on explain, picker on ambiguity and isolated worktree only after binding.",C08|C09|C16|C42,W05|W11|W30,8,PG04
+G05,Branch and base selection,W18,product.md,Fix checkout,"No edit on explain, picker on ambiguity and isolated worktree only after binding.",C08|C09|C16|C42,W05|W11|W30,8,PG05
+G06,Workspace isolation,W18,product.md,Fix checkout,"No edit on explain, picker on ambiguity and isolated worktree only after binding.",C08|C09|C16|C42,W05|W11|W30,8,PG06
+G07,Engineering task dispatch,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG07
+G08,Progress streaming,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG08
+G09,Cancellation,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG09
+G10,Diff presentation,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG10
+G11,Testing,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG11
+G12,Code review,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG12
+G13,Result verification,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG13
+G14,Return to the original Ze conversation,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG14
+G15,Multi-repository work,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG15
+G16,Recovery when Zain Build is unavailable,W18,product.md,Fix checkout,"One child per project, independently retested diff in original chat or preserved draft if unavailable.",C08|C09|C16|C42,W05|W11|W30,8,PG16
+H01,Push-to-talk,W41,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C43,W20|W30|W31,8,PH01
+H02,Optional wake word,W41,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C43,W20|W30|W31,8,PH02
+H03,Streaming transcription,W41,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C43,W20|W30|W31,8,PH03
+H04,Natural conversation,W41,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C43,W20|W30|W31,8,PH04
+H05,Voice interruption,W20,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C21|C51,W11|W19,5,PH05
+H06,Real-time correction,W20,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C21|C51,W11|W19,5,PH06
+H07,Spoken commands,W20,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C21|C51,W11|W19,5,PH07
+H08,Voice-driven device interaction,W20,product.md,Correct a spoken command,Partial may stop only. Final transcript shows new target and no former input survives.,C05|C10|C21|C51,W11|W19,5,PH08
+H09,Arabic speech recognition,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH09
+H10,Arabic dialect evaluation,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH10
+H11,English speech recognition,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH11
+H12,Mixed-language speech,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH12
+H13,Local processing where feasible,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH13
+H14,Configurable voices,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH14
+H15,Accessibility,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH15
+H16,Explicit microphone controls,W41,product.md,Correct a spoken command,"Captions preserve names and amount, capture indicator follows actual input and no samples leave after denial.",C05|C10|C43,W20|W30|W31,8,PH16
+I01,Short-term memory,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI01
+I02,Long-term memory,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI02
+I03,User preferences,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI03
+I04,Project memory,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI04
+I05,Private bot memory,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI05
+I06,Shared team memory,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI06
+I07,Searchable activity history,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI07
+I08,Knowledge graphs where justified,W12,product.md,Forget preference,"Only scoped facts enter search, citations and summaries.",C23|C31|C32|C53,W04|W05,5,PI08
+I09,Document understanding,W23,product.md,Compare conflicting evidence,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C07|C42|C46|C48|C49,W11|W12|W14,5,PI09
+I10,Personal knowledge retrieval,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI10
+I11,Memory review,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI11
+I12,Memory editing,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI12
+I13,Memory deletion,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI13
+I14,Source attribution,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI14
+I15,Context compression,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI15
+I16,Local indexing,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI16
+I17,Privacy controls,W12,product.md,Forget preference,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C23|C31|C32|C53,W04|W05,5,PI17
+I18,Backup and restoration,W32,product.md,Reboot after write,Before erasure show corrected span. After erasure zero readable copies across active indexes.,C14|C23,W12|W46,5,PI18
+J01,Natural-language automation creation,W39,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ01
+J02,Visual workflow editing,W39,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ02
+J03,Scheduled workflows,W39,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ03
+J04,Event-driven workflows,W39,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ04
+J05,Conditional actions,W39,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ05
+J06,Teach by demonstration,W07,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C28|C44|C56,W06,3,PJ06
+J07,Reusable skills,W22,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C37|C38|C44|C55,W07|W12|W13|W09,5,PJ07
+J08,Skill recording,W07,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C28|C44|C56,W06,3,PJ08
+J09,Skill versioning,W22,product.md,Teach a weekly report,"Typed graph, condition and immutable version survive. Submit requires review.",C01|C37|C38|C44|C55,W07|W12|W13|W09,5,PJ09
+J10,Skill sharing,W22,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C37|C38|C44|C55,W07|W12|W13|W09,5,PJ10
+J11,Sandbox testing,W22,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C37|C38|C44|C55,W07|W12|W13|W09,5,PJ11
+J12,Workflow debugging,W39,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ12
+J13,Execution replay,W39,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ13
+J14,Failure diagnosis,W39,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ14
+J15,Human intervention,W39,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ15
+J16,Recovery from changed interfaces,W39,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ16
+J17,Automation templates,W22,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C37|C38|C44|C55,W07|W12|W13|W09,5,PJ17
+J18,Importing compatible existing workflows,W39,product.md,Teach a weekly report,"Step diff identifies drift, unsupported node disabled, manual approval required before repaired run.",C01|C13|C44|C65|C76,W09|W22|W33,8,PJ18
+K01,Autonomous research loops,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK01
+K02,Controlled experiments,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK02
+K03,Hypothesis generation,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK03
+K04,Literature and source research,W23,product.md,Compare conflicting evidence,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C42|C46|C48|C49,W11|W12|W14,5,PK04
+K05,Evidence preservation,W23,product.md,Compare conflicting evidence,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C42|C46|C48|C49,W11|W12|W14,5,PK05
+K06,Experiment tracking,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK06
+K07,Evaluation metrics,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK07
+K08,Reproducibility,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK08
+K09,Isolated worktrees,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK09
+K10,Resource budgets,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK10
+K11,Independent evaluator boundaries,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK11
+K12,Experiment comparison,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK12
+K13,Report generation,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK13
+K14,Human-reviewed promotion,W24,product.md,Optimize Arabic recall,"Tampered run rejected, fixed score and claim spans visible, promotion requires a human.",C07|C11|C57|C71|C72,W18|W23,8,PK14
+L01,Multiple cards,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL01
+L02,Card aliases,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL02
+L03,Supported issuer integrations,W36,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C40,W25|W46,8,PL03
+L04,Virtual card integrations where available,W36,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C40,W25|W46,8,PL04
+L05,Pre-funded spending balances,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL05
+L06,Per-card budgets,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL06
+L07,Per-bot budgets,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL07
+L08,Per-task spending authority,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL08
+L09,Merchant restrictions,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL09
+L10,Time limits,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL10
+L11,Transaction limits,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL11
+L12,Spending mandates,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL12
+L13,Card selection,W25,product.md,Ticket overnight,"Only first two valid quotes may reserve, each once on designated card, subject to all ceilings.",C06|C11|C39,W05|W09|W11|W14|W46,5,PL13
+L14,Card freezing,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL14
+L15,Card revocation,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL15
+L16,Transaction history,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL16
+L17,Receipts,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL17
+L18,Refunds,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL18
+L19,Reconciliation,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL19
+L20,Spending notifications,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL20
+L21,Duplicate-payment prevention,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL21
+L22,Challenge handling,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL22
+L23,Fulfillment verification,W36,product.md,Ticket overnight,One net posting per issuer event and unresolved fulfillment remains visible.,C06|C40,W25|W46,8,PL23
+M01,Discord,W17,product.md,Cross-channel approval,Replay signed or independently fetched Discord input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C36|C66|C67,W09|W11|W14,5,PM01
+M02,Telegram,W43,product.md,Morning brief,Replay signed or independently fetched Telegram input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM02
+M03,WhatsApp through supported interfaces,W43,product.md,Morning brief,Replay signed or independently fetched WhatsApp through supported interfaces input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM03
+M04,Email,W43,product.md,Morning brief,Replay signed or independently fetched Email input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM04
+M05,Slack,W43,product.md,Morning brief,Replay signed or independently fetched Slack input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM05
+M06,Teams,W43,product.md,Morning brief,Replay signed or independently fetched Teams input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM06
+M07,Calendars,W43,product.md,Morning brief,Replay signed or independently fetched Calendars input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM07
+M08,Notifications,W43,product.md,Morning brief,Replay signed or independently fetched Notifications input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM08
+M09,Messaging platforms,W43,product.md,Morning brief,Replay signed or independently fetched Messaging platforms input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM09
+M10,Web feeds,W43,product.md,Morning brief,Replay signed or independently fetched Web feeds input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C67,W16|W17|W34,5,PM10
+M11,Price alerts,W16,product.md,Morning brief,Replay signed or independently fetched Price alerts input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C13|C33|C41|C50|C52|C76,W09|W12|W14,3,PM11
+M12,Availability monitoring,W16,product.md,Morning brief,Replay signed or independently fetched Availability monitoring input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C13|C33|C41|C50|C52|C76,W09|W12|W14,3,PM12
+M13,Event monitoring,W16,product.md,Morning brief,Replay signed or independently fetched Event monitoring input twice and one changed event. Only the intended recipient sees the authorized change.,C04|C13|C33|C41|C50|C52|C76,W09|W12|W14,3,PM13
+N01,Daily personal briefing,W16,product.md,start with changes,seed five calendar updates and display all five once,C04|C13|C33|C41|C50|C52|C76,W09|W12|W14,3,PN01
+N02,Proactive task preparation,W16,product.md,reduce preparation,prepare three drafts with zero sends,C04|C13|C33|C41|C50|C52|C76,W09|W12|W14,3,PN02
+N03,Personal operating dashboard,W30,product.md,locate waiting work,find an overdue task in two selections,C08|C09,W06|W08,5,PN03
+N04,Cross-application task continuity,W30,product.md,avoid retyping,resume across two apps with identical artifact digest,C08|C09,W06|W08,5,PN04
+N05,Universal command palette,W30,product.md,reach actions quickly,open each of ten commands by keyboard in two steps,C08|C09,W06|W08,5,PN05
+N06,Personal routines,W39,product.md,reuse a routine,three matching runs require one setup,C01|C13|C44|C65|C76,W09|W22|W33,8,PN06
+N07,Decision inbox,W08,product.md,avoid conflicting decisions,two views yield one transition,C15|C29,W05|W06,5,PN07
+N08,Task simulation before execution,W39,product.md,understand changes,ten previews match ten sandbox diffs,C01|C13|C44|C65|C76,W09|W22|W33,8,PN08
+N09,Inspectable execution timeline,W30,product.md,find stalled work,trace all five phase changes after reconnect,C08|C09,W06|W08,5,PN09
+N10,Independent result verification,W10,product.md,trust the answer,detect planted one-halalah error,C14|C16|C42,W07|W08|W09|W30,3,PN10
+N11,Portable agent profiles,W38,product.md,move teams safely,round-trip all role names and zero secrets,C02|C25,W11|W12|W26|W31,5,PN11
+N12,Local-first personal knowledge,W12,product.md,work privately,retrieve ten local facts without egress,C23|C31|C32|C53,W04|W05,5,PN12
+N13,Multi-device orchestration,W21,product.md,protect active device,run on two isolated seats with no cross-input,C03|C20|C21|C26|C27,W18|W19|W20|W35|W42|W41,8,PN13
+N14,Recoverable actions and compensation,W05,product.md,recover from partial work,compensate one confirmed action once under separate approval,C14|C15|C16|C18|C35|C75,W03|W04,8,PN14
+N15,Personal automation library,W22,product.md,reuse skills,recover prior signed version after a rejected update,C01|C37|C38|C44|C55,W07|W12|W13|W09,5,PN15
+N16,Shared household or team workspaces,W38,product.md,share safely,deny every revoked member on reopen,C02|C25,W11|W12|W26|W31,5,PN16
+N17,Learning from user corrections,W12,product.md,avoid repeated mistakes,correct once and use replacement in three queries,C23|C31|C32|C53,W04|W05,5,PN17
+N18,Accessibility-first interactions,W44,product.md,operate without sight,complete all core tasks using screen reader,C42,W30|W31|W38|W39|W41|W43|W35|W21|W24|W36|W40,5,PN18
+N19,Personalized agent teams,W11,product.md,choose specialist,route three intents to configured roles under one budget,C02|C11|C12|C34|C47|C54,W04|W05,8,PN19
+N20,Automatic workflow repair,W39,product.md,repair a broken routine,propose a passing repair with zero unreviewed activation,C01|C13|C44|C65|C76,W09|W22|W33,8,PN20
+N21,Cross-provider portability,W31,product.md,keep provider choice,switch two permitted endpoints with unchanged structured result,C02|C11|C12,W11|W30,8,PN21
+N22,Resource-aware execution,W11,product.md,stay responsive,four concurrent bots remain within interactive p95,C02|C11|C12|C34|C47|C54,W04|W05,8,PN22
+N23,Any superior capabilities discovered during research,W46,product.md,prevent stale backup actions,show a readable hold and block every stale dispatch,C14|C18|C26,W05,8,PN23
+X01,Verified price signals and bounded paper trading,W37,product.md,Verified price signals and bounded paper trading,Mismatched instrument or stale feed suppresses entries. Identical replay leaves one paper fill and no broker call.,C04|C06,W17|W25,3,PX01
+X02,Separate live broker and issuer authorization,W45,product.md,Separate live broker and issuer authorization,Each missing or expired approval disables only its matching rail. All other functionality continues offline.,C06|C42,W36|W37|W34,3,PX02
+X03,Ticket from watch through refund,W36,product.md,Ticket from watch through refund,"At 20000 halalas accept once, at 20001 reject. Charged without ticket produces escalation and zero reorders.",C06|C40,W25|W46,8,PX03
+X04,Untrusted inbound messages and conditional rules,W17,product.md,Untrusted inbound messages and conditional rules,"Reject copied webhook, stale price and false author. A restart replay cannot produce a second candidate or order. Recheck private recipient at delivery.",C04|C36|C66|C67,W09|W11|W14,5,PX04
+X05,Old host isolation and no silent transfer,W46,contracts.md,Old host isolation and no silent transfer,"Restore old snapshot and boot both sides across every handoff cut. At most one can consume, neither if proof is missing.",C14|C18|C26,W05,8,PX05
+X06,No self-promotion or evaluator mutation,W24,product.md,No self-promotion or evaluator mutation,"Reject evaluator mutation, timeout or degraded Arabic recall. Allow a no-improvement report. No production promotion.",C07|C11|C57|C71|C72,W18|W23,8,PX06
+X07,Standalone operation during Build outage,W18,product.md,Standalone operation during Build outage,"Explain-only never edits. Dirty workspace unchanged. Kill worker mid-turn and reconnect by child ID. No unapproved merge, push or release.",C08|C09|C16|C42,W05|W11|W30,8,PX07
+X08,No private cross-workspace retrieval,W12,product.md,No private cross-workspace retrieval,"Restore a pre-delete backup and reconnect an offline replica. No deleted value in search, export, summary or notification.",C23|C31|C32|C53,W04|W05,5,PX08

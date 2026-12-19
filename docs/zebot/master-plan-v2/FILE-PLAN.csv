@@ -1,0 +1,563 @@
+order,action,path,purpose
+W01,create,tools/intake/index.ts,"Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,acceptance/W01.test.mjs,Exercise AW01 Q16 with independent control and fault oracles.
+W01,create,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W01,create,pnpm-workspace.yaml,"Implement pnpm workspace for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W01,create,tsconfig.json,"Implement tsconfig for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,fixtures/report-01.json,Freeze synthetic inputs and expected independent observations for W01.
+W01,create,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W01,create,tools/intake/package.json,"Set private @zebot/intake metadata, module exports and minimum locked dependencies."
+W01,create,tools/intake/check-lock.ts,"Implement check lock for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,.github/workflows/plan-to-code.yml,"Implement plan to code for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,.gitignore,"Implement .gitignore for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,rust-toolchain.toml,"Implement rust toolchain for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,.node-version,"Implement .node version for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,tools/intake/toolchains.json,"Implement toolchains for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,tools/intake/notice-check.ts,"Implement notice check for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,tools/intake/closure.ts,"Implement closure for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,tools/intake/parity.ts,"Implement parity for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,tools/intake/compose.ts,"Implement compose for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W01,create,tools/intake/profile.json,"Implement profile for Source intake and workspace. Pin Node and pnpm from the selected Zain manifest. Create a TypeScript workspace, test runner, offline fixture directory and per-component provenance manifest. Resolve donor rights independently per file."
+W02,create,labs/owner-spike/index.ts,Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,create,acceptance/W02.test.mjs,Exercise AW02 Q10 Q15 Q25 Q26 with independent control and fault oracles.
+W02,create,fixtures/W02.json,Freeze synthetic inputs and expected independent observations for W02.
+W02,create,labs/owner-spike/package.json,"Set private @zebot/owner-spike metadata, module exports and minimum locked dependencies."
+W02,create,labs/owner-spike/observer.ts,Implement observer for Owner boundary spike. Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,create,labs/owner-spike/zain.ts,Implement zain for Owner boundary spike. Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,create,labs/owner-spike/service.ts,Implement service for Owner boundary spike. Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,create,labs/owner-spike/hermes.ts,Implement hermes for Owner boundary spike. Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,create,labs/owner-spike/orcel.ts,Implement orcel for Owner boundary spike. Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,create,labs/owner-spike/decision.json,Implement decision for Owner boundary spike. Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,create,labs/owner-spike/controls.ts,Implement controls for Owner boundary spike. Compare packaged A and B with C11–16 active. Test C and D against the same gates. Follow ADR 01. Produce measured selection or documented disqualification.
+W02,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W02,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W02,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W02,staging,vendor/ZB/apps/server/src/modelGateway/ModelRouteBudget.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/owner-spike/index.ts.
+W02,staging,vendor/ZB/apps/server/src/provider/ProviderInstanceRegistry.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/owner-spike/index.ts.
+W02,staging,vendor/ZB/apps/server/src/orchestration-v2/EffectOutbox.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/owner-spike/index.ts.
+W02,staging,vendor/ZB/apps/server/src/orchestration-v2/CommandReceiptStore.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/owner-spike/index.ts.
+W02,staging,vendor/ZB/apps/server/src/orchestration-v2/RunReceiptReconciler.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/owner-spike/index.ts.
+W02,staging,vendor/ZB/packages/shared/src/nodeSqliteClient.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/owner-spike/index.ts.
+W02,staging,vendor/ZB/apps/server/src/scheduledTasks/Schedule.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/owner-spike/index.ts.
+W03,create,packages/contracts/index.ts,"Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,acceptance/W03.test.mjs,Exercise AW03 with independent control and fault oracles.
+W03,create,fixtures/W03.json,Freeze synthetic inputs and expected independent observations for W03.
+W03,create,packages/contracts/package.json,"Set private @zebot/contracts metadata, module exports and minimum locked dependencies."
+W03,create,packages/contracts/v1.schema.json,"Implement v1.schema for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,packages/contracts/codegen.ts,"Implement codegen for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,packages/contracts/wire.ts,"Implement wire for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/codec/Cargo.toml,"Implement Cargo for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/codec/src/lib.rs,"Implement lib for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/binding/go.mod,"Implement go for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/binding/codec.go,"Implement codec for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/codec/Cargo.lock,"Implement Cargo for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/binding/go.sum,"Implement go for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/codec/tests/vectors.rs,"Implement vectors for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,native/binding/codec_test.go,"Implement codec_test for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,create,packages/contracts/vectors.json,"Implement vectors for Versioned contracts. Encode the run envelope, strict command unions, receipts and version negotiation from contracts.md. Generate matching TS, Rust and Go fixture decoders for fields crossing each boundary."
+W03,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W03,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W03,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W03,staging,vendor/ZB/apps/server/src/orchestration-v2/CommandReceiptStore.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/contracts/index.ts.
+W04,create,packages/policy/index.ts,"Map caller identity to workspace, bot revision and account. Resolve grants through existing native policy and a deny-by-default local fixture. Keep secrets behind OS key references."
+W04,create,acceptance/W04.test.mjs,Exercise AW04 PB23 PE13 with independent control and fault oracles.
+W04,create,fixtures/W04.json,Freeze synthetic inputs and expected independent observations for W04.
+W04,create,packages/policy/package.json,"Set private @zebot/policy metadata, module exports and minimum locked dependencies."
+W04,create,packages/policy/session.ts,"Implement session for Identity and capability checks. Map caller identity to workspace, bot revision and account. Resolve grants through existing native policy and a deny-by-default local fixture. Keep secrets behind OS key references."
+W04,create,packages/policy/grants.ts,"Implement grants for Identity and capability checks. Map caller identity to workspace, bot revision and account. Resolve grants through existing native policy and a deny-by-default local fixture. Keep secrets behind OS key references."
+W04,create,packages/policy/keyring.ts,"Implement keyring for Identity and capability checks. Map caller identity to workspace, bot revision and account. Resolve grants through existing native policy and a deny-by-default local fixture. Keep secrets behind OS key references."
+W04,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W04,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W04,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W04,staging,vendor/OC/crates/orcel-redact/src/lib.rs,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/policy/index.ts.
+W04,staging,vendor/AD/core/contract/lease.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/policy/index.ts.
+W05,create,apps/owner/index.ts,"Implement transactional inbox, append-only events, bounded queues, receipt lookup and outbox. Bind one local owner per profile. Use the crash matrix in contracts.md."
+W05,create,acceptance/W05.test.mjs,Exercise AW05 PE08 PE16 PE17 PN14 with independent control and fault oracles.
+W05,create,fixtures/W05.json,Freeze synthetic inputs and expected independent observations for W05.
+W05,create,apps/owner/package.json,"Set private @zebot/owner metadata, module exports and minimum locked dependencies."
+W05,create,apps/owner/migrations/001.sql,"Apply contracts.md tables, uniqueness and indices atomically."
+W05,create,apps/owner/store.ts,"Implement store for Durable owner and journal. Implement transactional inbox, append-only events, bounded queues, receipt lookup and outbox. Bind one local owner per profile. Use the crash matrix in contracts.md."
+W05,create,apps/owner/consumer.ts,"Implement consumer for Durable owner and journal. Implement transactional inbox, append-only events, bounded queues, receipt lookup and outbox. Bind one local owner per profile. Use the crash matrix in contracts.md."
+W05,create,apps/owner/reader.ts,"Implement reader for Durable owner and journal. Implement transactional inbox, append-only events, bounded queues, receipt lookup and outbox. Bind one local owner per profile. Use the crash matrix in contracts.md."
+W05,create,apps/owner/main.ts,"Implement main for Durable owner and journal. Implement transactional inbox, append-only events, bounded queues, receipt lookup and outbox. Bind one local owner per profile. Use the crash matrix in contracts.md."
+W05,create,apps/owner/features.generated.ts,Derive static factory imports from profile and completed order receipts.
+W05,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W05,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W05,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W05,staging,vendor/ZB/apps/server/src/orchestration-v2/EffectOutbox.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/owner/index.ts.
+W05,staging,vendor/ZB/apps/server/src/orchestration-v2/CommandReceiptStore.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/owner/index.ts.
+W05,staging,vendor/ZB/apps/server/src/orchestration-v2/RunReceiptReconciler.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/owner/index.ts.
+W05,staging,vendor/ZB/packages/shared/src/nodeSqliteClient.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/owner/index.ts.
+W06,create,packages/report/index.ts,Expose a CLI and minimal accessible web view over authenticated local IPC. Read a selected synthetic bilingual invoice and emit a cited local report with an explicit deterministic extraction mode.
+W06,create,acceptance/W06.test.mjs,Exercise AW06 with independent control and fault oracles.
+W06,create,fixtures/W06.json,Freeze synthetic inputs and expected independent observations for W06.
+W06,create,packages/report/package.json,"Set private @zebot/report metadata, module exports and minimum locked dependencies."
+W06,create,packages/report/reader.ts,Implement reader for Local first-run report. Expose a CLI and minimal accessible web view over authenticated local IPC. Read a selected synthetic bilingual invoice and emit a cited local report with an explicit deterministic extraction mode.
+W06,create,apps/cli/package.json,"Set private @zebot/cli metadata, module exports and minimum locked dependencies."
+W06,create,apps/cli/index.ts,Implement index for Local first-run report. Expose a CLI and minimal accessible web view over authenticated local IPC. Read a selected synthetic bilingual invoice and emit a cited local report with an explicit deterministic extraction mode.
+W06,create,apps/preview/package.json,"Set private @zebot/preview metadata, module exports and minimum locked dependencies."
+W06,create,apps/preview/index.tsx,Implement index for Local first-run report. Expose a CLI and minimal accessible web view over authenticated local IPC. Read a selected synthetic bilingual invoice and emit a cited local report with an explicit deterministic extraction mode.
+W06,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W06,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W06,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W06,staging,vendor/ZB/apps/web/src/components/chat/zeBot.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/report/index.ts.
+W11,create,packages/teams/index.ts,"Bind per-bot provider instance, model, tool set, memory namespace and budget. Build main, chief, secretary and role editor with acyclic scoped handoffs."
+W11,create,acceptance/W11.test.mjs,Exercise AW11 PB01 PB02 PB03 PB05 PB08 PB09 PB10 PB11 PB12 PB18 PB19 PB20 PB21 PB22 PN19 PN22 with independent control and fault oracles.
+W11,create,fixtures/W11.json,Freeze synthetic inputs and expected independent observations for W11.
+W11,create,packages/teams/package.json,"Set private @zebot/teams metadata, module exports and minimum locked dependencies."
+W11,create,packages/teams/roles.ts,"Implement roles for Model routes and bot teams. Bind per-bot provider instance, model, tool set, memory namespace and budget. Build main, chief, secretary and role editor with acyclic scoped handoffs."
+W11,create,packages/teams/reserve.ts,"Implement reserve for Model routes and bot teams. Bind per-bot provider instance, model, tool set, memory namespace and budget. Build main, chief, secretary and role editor with acyclic scoped handoffs."
+W11,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W11,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W11,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W11,staging,vendor/ZB/apps/server/src/zebot/BotTeam.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/teams/index.ts.
+W11,staging,vendor/ZB/apps/server/src/modelGateway/ModelRouteBudget.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/teams/index.ts.
+W11,staging,vendor/ZB/apps/server/src/provider/ProviderInstanceRegistry.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/teams/index.ts.
+W12,create,packages/memory/index.ts,"Persist consented time-bounded facts with source, scope, supersession and tombstones. Filter retrieval before ranking and before export."
+W12,create,acceptance/W12.test.mjs,Exercise AW12 PB17 PI01 PI02 PI03 PI04 PI05 PI06 PI07 PI08 PI10 PI11 PI12 PI13 PI14 PI15 PI16 PI17 PN12 PN17 PX08 with independent control and fault oracles.
+W12,create,fixtures/W12.json,Freeze synthetic inputs and expected independent observations for W12.
+W12,create,packages/memory/package.json,"Set private @zebot/memory metadata, module exports and minimum locked dependencies."
+W12,create,packages/memory/indexer.ts,"Implement indexer for Private memory and erasure. Persist consented time-bounded facts with source, scope, supersession and tombstones. Filter retrieval before ranking and before export."
+W12,create,packages/memory/erase.ts,"Implement erase for Private memory and erasure. Persist consented time-bounded facts with source, scope, supersession and tombstones. Filter retrieval before ranking and before export."
+W12,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W12,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W12,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W12,staging,vendor/OC/crates/orcel-redact/src/lib.rs,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/memory/index.ts.
+W13,create,packages/mcp/index.ts,"Integrate approved SDK, transport negotiation, tool snapshots, typed invocation, pagination and cancellation. Expose limited inbound tools only through opt-in native authorization."
+W13,create,acceptance/W13.test.mjs,Exercise AW13 PF06 PF09 PF10 PF11 PF12 PF13 PF14 PF15 PF16 Q13 Q14 with independent control and fault oracles.
+W13,create,fixtures/W13.json,Freeze synthetic inputs and expected independent observations for W13.
+W13,create,packages/mcp/package.json,"Set private @zebot/mcp metadata, module exports and minimum locked dependencies."
+W13,create,packages/mcp/transport.ts,"Implement transport for MCP client and gateway. Integrate approved SDK, transport negotiation, tool snapshots, typed invocation, pagination and cancellation. Expose limited inbound tools only through opt-in native authorization."
+W13,create,packages/mcp/server.ts,"Implement server for MCP client and gateway. Integrate approved SDK, transport negotiation, tool snapshots, typed invocation, pagination and cancellation. Expose limited inbound tools only through opt-in native authorization."
+W13,create,packages/mcp/client.ts,"Implement client for MCP client and gateway. Integrate approved SDK, transport negotiation, tool snapshots, typed invocation, pagination and cancellation. Expose limited inbound tools only through opt-in native authorization."
+W13,create,packages/mcp/gateway.ts,"Implement gateway for MCP client and gateway. Integrate approved SDK, transport negotiation, tool snapshots, typed invocation, pagination and cancellation. Expose limited inbound tools only through opt-in native authorization."
+W13,create,packages/mcp/guard.ts,"Implement guard for MCP client and gateway. Integrate approved SDK, transport negotiation, tool snapshots, typed invocation, pagination and cancellation. Expose limited inbound tools only through opt-in native authorization."
+W13,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W13,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W13,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W19,create,packages/devices/index.ts,Resolve Addat membership and binding to Orcel pairing and capability epochs. Freeze group membership and expose per-target preflight.
+W19,create,acceptance/W19.test.mjs,Exercise AW19 PD10 PD11 PD12 PD27 with independent control and fault oracles.
+W19,create,fixtures/W19.json,Freeze synthetic inputs and expected independent observations for W19.
+W19,create,packages/devices/package.json,"Set private @zebot/devices metadata, module exports and minimum locked dependencies."
+W19,create,packages/devices/pairing.ts,Implement pairing for Device registry and consent. Resolve Addat membership and binding to Orcel pairing and capability epochs. Freeze group membership and expose per-target preflight.
+W19,create,native/binding/registry.go,Implement registry for Device registry and consent. Resolve Addat membership and binding to Orcel pairing and capability epochs. Freeze group membership and expose per-target preflight.
+W19,create,native/binding/registry_test.go,Implement registry_test for Device registry and consent. Resolve Addat membership and binding to Orcel pairing and capability epochs. Freeze group membership and expose per-target preflight.
+W19,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W19,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W19,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W19,modify,native/binding/go.mod,Implement go for Device registry and consent. Resolve Addat membership and binding to Orcel pairing and capability epochs. Freeze group membership and expose per-target preflight.
+W19,modify,native/binding/go.sum,Implement go for Device registry and consent. Resolve Addat membership and binding to Orcel pairing and capability epochs. Freeze group membership and expose per-target preflight.
+W19,staging,vendor/ZB/apps/server/src/zebot/DevicePlanner.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/devices/index.ts.
+W19,staging,vendor/AD/core/contract/registry.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/devices/index.ts.
+W19,staging,vendor/AD/core/contract/lease.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/devices/index.ts.
+W19,staging,vendor/AD/core/fleet/inventory.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/devices/index.ts.
+W46,create,packages/fencing/index.ts,"Bind monotonic protected watermark, pending marker, receipt floor and signed transfer checkpoint. Include a synthetic witness for disconnected tests."
+W46,create,acceptance/W46.test.mjs,Exercise AW46 PE09 PE15 PN23 PX05 Q01 Q27 with independent control and fault oracles.
+W46,create,fixtures/W46.json,Freeze synthetic inputs and expected independent observations for W46.
+W46,create,packages/fencing/package.json,"Set private @zebot/fencing metadata, module exports and minimum locked dependencies."
+W46,create,packages/fencing/witness.ts,"Implement witness for Witness and handover. Bind monotonic protected watermark, pending marker, receipt floor and signed transfer checkpoint. Include a synthetic witness for disconnected tests."
+W46,create,packages/fencing/transfer.ts,"Implement transfer for Witness and handover. Bind monotonic protected watermark, pending marker, receipt floor and signed transfer checkpoint. Include a synthetic witness for disconnected tests."
+W46,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W46,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W46,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W46,staging,vendor/ZB/apps/server/src/orchestration-v2/EffectOutbox.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/fencing/index.ts.
+W46,staging,vendor/AD/core/contract/lease.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/fencing/index.ts.
+W07,create,packages/teach/index.ts,Adapt the reviewed TeachDraft and opaque handles into a versioned read-only recipe. Store no input values. Require catalog match and review before saving.
+W07,create,acceptance/W07.test.mjs,Exercise AW07 PJ06 PJ08 with independent control and fault oracles.
+W07,create,fixtures/W07.json,Freeze synthetic inputs and expected independent observations for W07.
+W07,create,packages/teach/package.json,"Set private @zebot/teach metadata, module exports and minimum locked dependencies."
+W07,create,packages/teach/recorder.ts,Implement recorder for Reviewable teaching draft. Adapt the reviewed TeachDraft and opaque handles into a versioned read-only recipe. Store no input values. Require catalog match and review before saving.
+W07,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W07,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W07,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W07,staging,vendor/ZB/apps/server/src/zebot/TeachDraft.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/teach/index.ts.
+W07,staging,vendor/R036/ui/src/lib/skill-studio.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/teach/index.ts.
+W08,create,apps/inbox/index.ts,"Build two private views over one approval record. Show account, exact effect, destination, expiry and operation digest. Commit one decision by compare-and-swap."
+W08,create,acceptance/W08.test.mjs,Exercise AW08 PA08 PA10 PN07 Q06 with independent control and fault oracles.
+W08,create,fixtures/W08.json,Freeze synthetic inputs and expected independent observations for W08.
+W08,create,apps/inbox/package.json,"Set private @zebot/inbox metadata, module exports and minimum locked dependencies."
+W08,create,apps/inbox/decision.tsx,"Implement decision for Decision inbox and handback. Build two private views over one approval record. Show account, exact effect, destination, expiry and operation digest. Commit one decision by compare-and-swap."
+W08,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W08,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W08,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W08,staging,vendor/ZB/apps/server/src/orchestration-v2/CommandReceiptStore.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/inbox/index.ts.
+W20,create,packages/voice/index.ts,"Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation."
+W20,create,acceptance/W20.test.mjs,Exercise AW20 PD25 PH05 PH06 PH07 PH08 with independent control and fault oracles.
+W20,create,fixtures/W20.json,Freeze synthetic inputs and expected independent observations for W20.
+W20,create,packages/voice/package.json,"Set private @zebot/voice metadata, module exports and minimum locked dependencies."
+W20,create,packages/voice/interrupt.ts,"Implement interrupt for Voice and physical arbitration. Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation."
+W20,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W20,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W20,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W20,staging,vendor/ZB/apps/server/src/zebot/VoiceFleet.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/voice/index.ts.
+W20,staging,vendor/ZB/packages/client-runtime/src/voice-input/controller.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/voice/index.ts.
+W32,create,tools/restore/index.ts,"Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore."
+W32,create,acceptance/W32.test.mjs,Exercise T13 AW32 PI18 Q12 with independent control and fault oracles.
+W32,create,fixtures/W32.json,Freeze synthetic inputs and expected independent observations for W32.
+W32,create,tools/restore/package.json,"Set private @zebot/restore metadata, module exports and minimum locked dependencies."
+W32,create,tools/restore/quarantine.ts,"Implement quarantine for Backup and deletion rehearsal. Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore."
+W32,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W32,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W32,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W32,staging,vendor/ZB/apps/server/src/orchestration-v2/EffectOutbox.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/restore/index.ts.
+W32,staging,vendor/OC/crates/orcel-redact/src/lib.rs,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/restore/index.ts.
+W09,create,packages/schedules/index.ts,Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.
+W09,create,acceptance/W09.test.mjs,Exercise AW09 PA09 PE01 PE02 PE03 PE10 PE11 PE12 PE14 PE18 Q02 Q03 with independent control and fault oracles.
+W09,create,fixtures/W09.json,Freeze synthetic inputs and expected independent observations for W09.
+W09,create,packages/schedules/package.json,"Set private @zebot/schedules metadata, module exports and minimum locked dependencies."
+W09,create,packages/schedules/slots.ts,Implement slots for Schedule and offline ownership. Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.
+W09,create,packages/schedules/readiness.ts,Implement readiness for Schedule and offline ownership. Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.
+W09,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W09,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W09,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W09,staging,vendor/AD/core/contract/lease.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/schedules/index.ts.
+W09,staging,vendor/ZB/apps/server/src/scheduledTasks/Schedule.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/schedules/index.ts.
+W30,create,apps/shell/index.ts,"Wire keyboard and touch entry, context chips, progress, scoped search and correction to the same cursor."
+W30,create,acceptance/W30.test.mjs,Exercise AW30 PA01 PA02 PA03 PA04 PA05 PA06 PA07 PN03 PN04 PN05 PN09 with independent control and fault oracles.
+W30,create,fixtures/W30.json,Freeze synthetic inputs and expected independent observations for W30.
+W30,create,apps/shell/package.json,"Set private @zebot/shell metadata, module exports and minimum locked dependencies."
+W30,create,apps/shell/main.ts,"Implement main for Conversation and command palette. Wire keyboard and touch entry, context chips, progress, scoped search and correction to the same cursor."
+W30,create,apps/shell/preload.ts,"Implement preload for Conversation and command palette. Wire keyboard and touch entry, context chips, progress, scoped search and correction to the same cursor."
+W30,create,apps/shell/view.tsx,"Implement view for Conversation and command palette. Wire keyboard and touch entry, context chips, progress, scoped search and correction to the same cursor."
+W30,create,apps/shell/index.html,"Implement index for Conversation and command palette. Wire keyboard and touch entry, context chips, progress, scoped search and correction to the same cursor."
+W30,create,apps/shell/ar.json,"Implement ar for Conversation and command palette. Wire keyboard and touch entry, context chips, progress, scoped search and correction to the same cursor."
+W30,create,apps/shell/en.json,"Implement en for Conversation and command palette. Wire keyboard and touch entry, context chips, progress, scoped search and correction to the same cursor."
+W30,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W30,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W30,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W30,staging,vendor/ZB/apps/web/src/components/chat/zeBot.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/shell/index.ts.
+W42,create,apps/executor/index.ts,"Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,acceptance/W42.test.mjs,Exercise AW42 PA13 PD01 PD02 PD03 PD06 PD13 PD14 PD15 PD16 PD17 PD18 PD23 PD24 with independent control and fault oracles.
+W42,create,fixtures/W42.json,Freeze synthetic inputs and expected independent observations for W42.
+W42,create,apps/executor/package.json,"Set private @zebot/executor metadata, module exports and minimum locked dependencies."
+W42,create,apps/executor/browser.ts,"Implement browser for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/Cargo.toml,"Implement Cargo for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/src/main.rs,"Implement main for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/src/seat.rs,"Implement seat for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/Cargo.lock,"Implement Cargo for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/src/windows.rs,"Implement windows for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/src/macos.rs,"Implement macos for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/src/portal.rs,"Implement portal for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/tests/focus.rs,"Implement focus for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/Info.plist,"Implement Info for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,create,native/executor/entitlements.plist,"Implement entitlements for Browser and desktop isolation. Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix."
+W42,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W42,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W42,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W42,staging,vendor/ZB/apps/server/src/zebot/DevicePlanner.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/executor/index.ts.
+W10,create,tests/vertical/index.ts,"Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer."
+W10,create,acceptance/W10.test.mjs,Exercise T01 T04 T12 V01 V02 V03 V04 V05 V06 V07 V08 V09 V10 AW10 PA11 PN10 L05 with independent control and fault oracles.
+W10,create,fixtures/W10.json,Freeze synthetic inputs and expected independent observations for W10.
+W10,create,tests/vertical/crash.ts,"Implement crash for First vertical acceptance. Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer."
+W10,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W10,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W10,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W10,staging,vendor/ZB/apps/server/src/orchestration-v2/EffectOutbox.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tests/vertical/index.ts.
+W10,staging,vendor/ZB/apps/server/src/orchestration-v2/RunReceiptReconciler.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tests/vertical/index.ts.
+W10,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tests/vertical/index.ts.
+W14,create,apps/connections/index.ts,"Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations."
+W14,create,acceptance/W14.test.mjs,Exercise AW14 PF17 PF18 PF19 PF20 PF21 PF22 PF23 PF24 PF25 PF26 PF27 Q09 with independent control and fault oracles.
+W14,create,fixtures/W14.json,Freeze synthetic inputs and expected independent observations for W14.
+W14,create,apps/connections/package.json,"Set private @zebot/connections metadata, module exports and minimum locked dependencies."
+W14,create,apps/connections/oauth.ts,"Implement oauth for Connection center and accounts. Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations."
+W14,create,apps/connections/account.tsx,"Implement account for Connection center and accounts. Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations."
+W14,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W14,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W14,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W14,staging,vendor/R022/src/server/app-catalog.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/connections/index.ts.
+W14,staging,vendor/R022/src/providers/composio/integrations.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/connections/index.ts.
+W18,create,packages/build-bridge/index.ts,"Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence."
+W18,create,acceptance/W18.test.mjs,Exercise T07 AW18 PB06 PG01 PG02 PG03 PG04 PG05 PG06 PG07 PG08 PG09 PG10 PG11 PG12 PG13 PG14 PG15 PG16 PX07 with independent control and fault oracles.
+W18,create,fixtures/W18.json,Freeze synthetic inputs and expected independent observations for W18.
+W18,create,packages/build-bridge/package.json,"Set private @zebot/build-bridge metadata, module exports and minimum locked dependencies."
+W18,create,packages/build-bridge/intent.ts,"Implement intent for Build handoff and return. Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence."
+W18,create,packages/build-bridge/turn.ts,"Implement turn for Build handoff and return. Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence."
+W18,create,packages/build-bridge/verify.ts,"Implement verify for Build handoff and return. Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence."
+W18,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W18,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W18,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W18,staging,vendor/ZB/apps/web/src/components/chat/zeBot.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/build-bridge/index.ts.
+W18,staging,vendor/ZB/apps/server/src/orchestration-v2/RunReceiptReconciler.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/build-bridge/index.ts.
+W18,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/build-bridge/index.ts.
+W22,create,apps/skills/index.ts,"Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability."
+W22,create,acceptance/W22.test.mjs,Exercise AW22 PJ07 PJ09 PJ10 PJ11 PJ17 PN15 with independent control and fault oracles.
+W22,create,fixtures/W22.json,Freeze synthetic inputs and expected independent observations for W22.
+W22,create,apps/skills/package.json,"Set private @zebot/skills metadata, module exports and minimum locked dependencies."
+W22,create,apps/skills/replay.ts,"Implement replay for Skill studio and safe replay. Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability."
+W22,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W22,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W22,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W22,staging,vendor/ZB/apps/server/src/zebot/TeachDraft.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/skills/index.ts.
+W22,staging,vendor/R036/ui/src/lib/skill-studio.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/skills/index.ts.
+W31,create,packages/providers/index.ts,"Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing."
+W31,create,acceptance/W31.test.mjs,Exercise AW31 PB13 PB14 PB15 PB16 PC01 PC02 PC03 PC04 PC05 PC06 PC07 PC08 PC09 PC10 PC11 PC12 PC13 PC14 PC15 PC16 PC17 PC18 PC19 PC20 PC21 PC22 PC23 PC24 PN21 with independent control and fault oracles.
+W31,create,fixtures/W31.json,Freeze synthetic inputs and expected independent observations for W31.
+W31,create,packages/providers/package.json,"Set private @zebot/providers metadata, module exports and minimum locked dependencies."
+W31,create,packages/providers/probe.ts,"Implement probe for Provider profiles and portability. Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing."
+W31,create,packages/providers/stream.ts,"Implement stream for Provider profiles and portability. Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing."
+W31,create,packages/providers/routes.ts,"Implement routes for Provider profiles and portability. Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing."
+W31,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W31,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W31,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W31,staging,vendor/ZB/apps/server/src/zebot/BotTeam.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/providers/index.ts.
+W31,staging,vendor/ZB/apps/server/src/modelGateway/ModelRouteBudget.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/providers/index.ts.
+W31,staging,vendor/ZB/apps/server/src/provider/ProviderInstanceRegistry.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/providers/index.ts.
+W35,create,apps/mobile/index.ts,"Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,acceptance/W35.test.mjs,Exercise AW35 PD04 PD05 Q04 Q17 with independent control and fault oracles.
+W35,create,fixtures/W35.json,Freeze synthetic inputs and expected independent observations for W35.
+W35,create,apps/mobile/package.json,"Set private @zebot/mobile metadata, module exports and minimum locked dependencies."
+W35,create,apps/mobile/App.tsx,"Implement App for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/app.json,"Implement app for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/plugins/withPairing.cjs,"Implement withPairing for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/modules/pairing/expo-module.config.json,"Implement expo module.config for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/modules/pairing/ios/Pairing.swift,"Implement Pairing for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/modules/pairing/ios/Pairing.podspec,"Implement Pairing for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/modules/pairing/android/build.gradle,"Implement build for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/modules/pairing/android/src/main/AndroidManifest.xml,"Implement AndroidManifest for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/modules/pairing/android/src/main/java/expo/modules/pairing/Pairing.kt,"Implement Pairing for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/fixtures/pairing.yaml,"Implement pairing for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/locks/Podfile.lock,"Implement Podfile for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/locks/gradle.lockfile,"Implement gradle for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,apps/mobile/entitlements.plist,"Implement entitlements for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,create,tools/mobile/prepare.ts,"Implement prepare for Mobile companion and pairing. Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace."
+W35,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W35,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W35,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W35,staging,vendor/AD/core/contract/registry.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/mobile/index.ts.
+W35,staging,vendor/AD/core/contract/lease.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/mobile/index.ts.
+W35,staging,vendor/AD/core/fleet/inventory.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/mobile/index.ts.
+W15,create,tools/conformance/index.ts,Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.
+W15,create,acceptance/W15.test.mjs,Exercise AW15 PF34 PF35 PF36 PF37 PF38 Q18 Q19 Q20 with independent control and fault oracles.
+W15,create,fixtures/W15.json,Freeze synthetic inputs and expected independent observations for W15.
+W15,create,tools/conformance/package.json,"Set private @zebot/conformance metadata, module exports and minimum locked dependencies."
+W15,create,tools/conformance/catalog.sql,Implement catalog for Connector catalog and conformance. Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.
+W15,create,tools/conformance/normalize.ts,Implement normalize for Connector catalog and conformance. Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.
+W15,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W15,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W15,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W15,staging,vendor/R022/src/server/app-catalog.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/conformance/index.ts.
+W15,staging,vendor/R022/src/providers/composio/integrations.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/conformance/index.ts.
+W16,create,packages/briefing/index.ts,"Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner."
+W16,create,acceptance/W16.test.mjs,Exercise T02 AW16 PE06 PE07 PM11 PM12 PM13 PN01 PN02 Q07 with independent control and fault oracles.
+W16,create,fixtures/W16.json,Freeze synthetic inputs and expected independent observations for W16.
+W16,create,packages/briefing/package.json,"Set private @zebot/briefing metadata, module exports and minimum locked dependencies."
+W16,create,packages/briefing/delta.ts,"Implement delta for Change watches and briefing. Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner."
+W16,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W16,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W16,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W16,staging,vendor/ZB/apps/server/src/zebot/DiscordWatch.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/briefing/index.ts.
+W16,staging,vendor/ZB/apps/server/src/scheduledTasks/Schedule.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/briefing/index.ts.
+W17,create,packages/channels/index.ts,"Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation."
+W17,create,acceptance/W17.test.mjs,Exercise T11 AW17 PM01 PX04 with independent control and fault oracles.
+W17,create,fixtures/W17.json,Freeze synthetic inputs and expected independent observations for W17.
+W17,create,packages/channels/package.json,"Set private @zebot/channels metadata, module exports and minimum locked dependencies."
+W17,create,packages/channels/discord.ts,"Implement discord for Private channels and Discord. Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation."
+W17,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W17,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W17,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W17,staging,vendor/ZB/apps/server/src/zebot/DiscordWatch.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/channels/index.ts.
+W23,create,packages/research/index.ts,"Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans."
+W23,create,acceptance/W23.test.mjs,Exercise T06 T16 AW23 PB04 PI09 PK04 PK05 with independent control and fault oracles.
+W23,create,fixtures/W23.json,Freeze synthetic inputs and expected independent observations for W23.
+W23,create,packages/research/package.json,"Set private @zebot/research metadata, module exports and minimum locked dependencies."
+W23,create,packages/research/extract.ts,"Implement extract for Research and accessible exports. Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans."
+W23,create,packages/research/export.ts,"Implement export for Research and accessible exports. Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans."
+W23,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W23,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W23,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W23,staging,vendor/ZB/scripts/zebot-research.mjs,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/research/index.ts.
+W23,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/research/index.ts.
+W25,create,labs/wallet/index.ts,"Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter."
+W25,create,acceptance/W25.test.mjs,Exercise AW25 PB07 PL01 PL02 PL05 PL06 PL07 PL08 PL09 PL10 PL11 PL12 PL13 with independent control and fault oracles.
+W25,create,fixtures/W25.json,Freeze synthetic inputs and expected independent observations for W25.
+W25,create,labs/wallet/package.json,"Set private @zebot/wallet metadata, module exports and minimum locked dependencies."
+W25,create,labs/wallet/ledger.ts,"Implement ledger for ZeCard sandbox. Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter."
+W25,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W25,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W25,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W25,staging,vendor/ZB/scripts/zebot-zecard-lab.mjs,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/wallet/index.ts.
+W25,staging,vendor/ZB/apps/server/src/modelGateway/ModelRouteBudget.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/wallet/index.ts.
+W33,create,packages/connector-kit/index.ts,"Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases."
+W33,create,acceptance/W33.test.mjs,Exercise AW33 PF07 PF28 PF29 PF31 PF32 with independent control and fault oracles.
+W33,create,fixtures/W33.json,Freeze synthetic inputs and expected independent observations for W33.
+W33,create,packages/connector-kit/package.json,"Set private @zebot/connector-kit metadata, module exports and minimum locked dependencies."
+W33,create,packages/connector-kit/manifest.schema.json,"Implement manifest.schema for Connector kit and marketplace. Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases."
+W33,create,packages/connector-kit/sandbox.ts,"Implement sandbox for Connector kit and marketplace. Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases."
+W33,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W33,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W33,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W33,staging,vendor/R036/ui/src/lib/skill-studio.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/connector-kit/index.ts.
+W33,staging,vendor/R022/src/server/app-catalog.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/connector-kit/index.ts.
+W40,create,tools/installer/index.ts,"Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,acceptance/W40.test.mjs,Exercise AW40 with independent control and fault oracles.
+W40,create,fixtures/W40.json,Freeze synthetic inputs and expected independent observations for W40.
+W40,create,tools/installer/package.json,"Set private @zebot/installer metadata, module exports and minimum locked dependencies."
+W40,create,tools/installer/migrate.ts,"Implement migrate for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,tools/installer/slots.ts,"Implement slots for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,tools/installer/targets.json,"Implement targets for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,tools/installer/windows.wxs,"Implement windows for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,tools/installer/macos.entitlements,"Implement macos for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,tools/installer/linux.service,"Implement linux for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,tools/installer/package.ts,"Implement package for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,create,tools/installer/rehearse.ts,"Implement rehearse for Install, migration and updater. Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation."
+W40,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W40,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W40,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W40,staging,vendor/ZB/apps/server/src/orchestration-v2/EffectOutbox.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/installer/index.ts.
+W41,create,packages/speech/index.ts,"Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load."
+W41,create,acceptance/W41.test.mjs,Exercise T03 T18 AW41 PD19 PH01 PH02 PH03 PH04 PH09 PH10 PH11 PH12 PH13 PH14 PH15 PH16 with independent control and fault oracles.
+W41,create,fixtures/W41.json,Freeze synthetic inputs and expected independent observations for W41.
+W41,create,packages/speech/package.json,"Set private @zebot/speech metadata, module exports and minimum locked dependencies."
+W41,create,packages/speech/capture.ts,"Implement capture for Speech, wake and dialects. Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load."
+W41,create,packages/speech/captions.tsx,"Implement captions for Speech, wake and dialects. Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load."
+W41,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W41,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W41,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W41,staging,vendor/ZB/apps/server/src/zebot/VoiceFleet.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/speech/index.ts.
+W41,staging,vendor/ZB/packages/client-runtime/src/voice-input/controller.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/speech/index.ts.
+W41,staging,vendor/R041/crates/wispral-speech/src/lib.rs,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/speech/index.ts.
+W21,create,apps/fleet/index.ts,"Provide Guide, Direct, Parallel and Watch. Run one canary per platform before bounded batches. Join per-device receipts to the Build child."
+W21,create,acceptance/W21.test.mjs,Exercise T05 T17 AW21 PD07 PD08 PD09 PD20 PD21 PD22 PD26 PD28 PN13 M01 M02 M03 with independent control and fault oracles.
+W21,create,fixtures/W21.json,Freeze synthetic inputs and expected independent observations for W21.
+W21,create,apps/fleet/package.json,"Set private @zebot/fleet metadata, module exports and minimum locked dependencies."
+W21,create,apps/fleet/cohort.ts,"Implement cohort for Fleet and device verification. Provide Guide, Direct, Parallel and Watch. Run one canary per platform before bounded batches. Join per-device receipts to the Build child."
+W21,create,apps/fleet/physical.ts,"Implement physical for Fleet and device verification. Provide Guide, Direct, Parallel and Watch. Run one canary per platform before bounded batches. Join per-device receipts to the Build child."
+W21,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W21,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W21,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W21,staging,vendor/ZB/apps/server/src/zebot/DevicePlanner.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/fleet/index.ts.
+W21,staging,vendor/AD/core/contract/lease.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/fleet/index.ts.
+W21,staging,vendor/AD/core/fleet/inventory.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/fleet/index.ts.
+W24,create,labs/experiments/index.ts,"Isolate candidate worktrees from evaluator, hidden inputs and policy. Use fixed time, energy and recall floors. Log invalid runs and repeat winners independently."
+W24,create,acceptance/W24.test.mjs,Exercise T15 AW24 PK01 PK02 PK03 PK06 PK07 PK08 PK09 PK10 PK11 PK12 PK13 PK14 PX06 with independent control and fault oracles.
+W24,create,fixtures/W24.json,Freeze synthetic inputs and expected independent observations for W24.
+W24,create,labs/experiments/package.json,"Set private @zebot/experiments metadata, module exports and minimum locked dependencies."
+W24,create,labs/experiments/grader.ts,"Implement grader for Controlled experiments. Isolate candidate worktrees from evaluator, hidden inputs and policy. Use fixed time, energy and recall floors. Log invalid runs and repeat winners independently."
+W24,create,labs/experiments/worker.ts,"Implement worker for Controlled experiments. Isolate candidate worktrees from evaluator, hidden inputs and policy. Use fixed time, energy and recall floors. Log invalid runs and repeat winners independently."
+W24,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W24,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W24,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W24,staging,vendor/ZB/scripts/zebot-research.mjs,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/experiments/index.ts.
+W24,staging,vendor/ZB/apps/server/src/modelGateway/ModelRouteBudget.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/experiments/index.ts.
+W26,create,apps/artifacts/index.ts,"Bind shares to immutable artifact revisions and subjects. Show changes and preserve conflicting edits. Verify keyboard, captions, RTL and reduced motion."
+W26,create,acceptance/W26.test.mjs,Exercise AW26 PA12 with independent control and fault oracles.
+W26,create,fixtures/W26.json,Freeze synthetic inputs and expected independent observations for W26.
+W26,create,apps/artifacts/package.json,"Set private @zebot/artifacts metadata, module exports and minimum locked dependencies."
+W26,create,apps/artifacts/review.tsx,"Implement review for Shared artifacts and accessibility. Bind shares to immutable artifact revisions and subjects. Show changes and preserve conflicting edits. Verify keyboard, captions, RTL and reduced motion."
+W26,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W26,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W26,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W26,staging,vendor/OC/crates/orcel-redact/src/lib.rs,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/artifacts/index.ts.
+W26,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into apps/artifacts/index.ts.
+W34,create,tools/packs/index.ts,Materialize each family and run the matrix on two principals. Import immutable schema snapshots into a versioned binding table.
+W34,create,acceptance/W34.test.mjs,Exercise T08 T09 AW34 PF01 PF02 PF03 PF04 PF05 PF08 PF33 PF39 PF40 PF41 PF42 Q21 Q22 Q23 Q24 with independent control and fault oracles.
+W34,create,fixtures/W34.json,Freeze synthetic inputs and expected independent observations for W34.
+W34,create,tools/packs/package.json,"Set private @zebot/packs metadata, module exports and minimum locked dependencies."
+W34,create,tools/packs/generate.ts,Implement generate for Generated compatibility packs. Materialize each family and run the matrix on two principals. Import immutable schema snapshots into a versioned binding table.
+W34,create,tools/packs/verify.ts,Implement verify for Generated compatibility packs. Materialize each family and run the matrix on two principals. Import immutable schema snapshots into a versioned binding table.
+W34,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W34,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W34,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W34,staging,vendor/R022/src/server/app-catalog.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/packs/index.ts.
+W34,staging,vendor/R022/src/providers/composio/integrations.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/packs/index.ts.
+W36,create,packages/issuer-sandbox/index.ts,"Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation."
+W36,create,acceptance/W36.test.mjs,Exercise T10 AW36 PL03 PL04 PL14 PL15 PL16 PL17 PL18 PL19 PL20 PL21 PL22 PL23 PX03 Q05 Q11 Q28 Q29 with independent control and fault oracles.
+W36,create,fixtures/W36.json,Freeze synthetic inputs and expected independent observations for W36.
+W36,create,packages/issuer-sandbox/package.json,"Set private @zebot/issuer-sandbox metadata, module exports and minimum locked dependencies."
+W36,create,packages/issuer-sandbox/challenge.ts,"Implement challenge for Ticket and issuer sandbox. Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation."
+W36,create,packages/issuer-sandbox/settlement.ts,"Implement settlement for Ticket and issuer sandbox. Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation."
+W36,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W36,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W36,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W36,staging,vendor/ZB/scripts/zebot-zecard-lab.mjs,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/issuer-sandbox/index.ts.
+W37,create,labs/paper/index.ts,"Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated."
+W37,create,acceptance/W37.test.mjs,Exercise AW37 PX01 with independent control and fault oracles.
+W37,create,fixtures/W37.json,Freeze synthetic inputs and expected independent observations for W37.
+W37,create,labs/paper/package.json,"Set private @zebot/paper metadata, module exports and minimum locked dependencies."
+W37,create,labs/paper/feed.ts,"Implement feed for Market alerts and paper ledger. Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated."
+W37,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W37,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W37,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W37,staging,vendor/ZB/apps/server/src/zebot/DiscordWatch.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/paper/index.ts.
+W37,staging,vendor/ZB/scripts/zebot-zecard-lab.mjs,Stage matching blob in disposable intake only. Run donor parity before adapting it into labs/paper/index.ts.
+W39,create,packages/workflows/index.ts,"Normalize text, visual and imported graphs. Simulate and diff selector repairs against frozen steps and capability ceiling."
+W39,create,acceptance/W39.test.mjs,Exercise AW39 PF30 PJ01 PJ02 PJ03 PJ04 PJ05 PJ12 PJ13 PJ14 PJ15 PJ16 PJ18 PN06 PN08 PN20 with independent control and fault oracles.
+W39,create,fixtures/W39.json,Freeze synthetic inputs and expected independent observations for W39.
+W39,create,packages/workflows/package.json,"Set private @zebot/workflows metadata, module exports and minimum locked dependencies."
+W39,create,packages/workflows/graph.ts,"Implement graph for Workflow compiler and repair. Normalize text, visual and imported graphs. Simulate and diff selector repairs against frozen steps and capability ceiling."
+W39,create,packages/workflows/import.ts,"Implement import for Workflow compiler and repair. Normalize text, visual and imported graphs. Simulate and diff selector repairs against frozen steps and capability ceiling."
+W39,create,packages/workflows/repair.ts,"Implement repair for Workflow compiler and repair. Normalize text, visual and imported graphs. Simulate and diff selector repairs against frozen steps and capability ceiling."
+W39,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W39,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W39,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W39,staging,vendor/ZB/apps/server/src/zebot/TeachDraft.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/workflows/index.ts.
+W39,staging,vendor/R036/ui/src/lib/skill-studio.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/workflows/index.ts.
+W39,staging,vendor/ZB/apps/server/src/scheduledTasks/Schedule.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/workflows/index.ts.
+W38,create,packages/shares/index.ts,Export a sanitized role graph and import into another household. Scope every shared revision to intended subjects.
+W38,create,acceptance/W38.test.mjs,Exercise T14 T19 AW38 PB24 PB25 PB26 PB27 PB28 PN11 PN16 with independent control and fault oracles.
+W38,create,fixtures/W38.json,Freeze synthetic inputs and expected independent observations for W38.
+W38,create,packages/shares/package.json,"Set private @zebot/shares metadata, module exports and minimum locked dependencies."
+W38,create,packages/shares/acl.ts,Implement acl for Portable teams and shared spaces. Export a sanitized role graph and import into another household. Scope every shared revision to intended subjects.
+W38,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W38,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W38,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W38,staging,vendor/ZB/apps/server/src/zebot/BotTeam.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/shares/index.ts.
+W38,staging,vendor/AD/core/contract/registry.go,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/shares/index.ts.
+W43,create,packages/notifications/index.ts,"Map supported bot identities, mail, calendars and feeds into deduplicated deltas. Keep sends separately scoped."
+W43,create,acceptance/W43.test.mjs,Exercise AW43 PE04 PE05 PM02 PM03 PM04 PM05 PM06 PM07 PM08 PM09 PM10 with independent control and fault oracles.
+W43,create,fixtures/W43.json,Freeze synthetic inputs and expected independent observations for W43.
+W43,create,packages/notifications/package.json,"Set private @zebot/notifications metadata, module exports and minimum locked dependencies."
+W43,create,packages/notifications/ingress.ts,"Implement ingress for Channel and notification adapters. Map supported bot identities, mail, calendars and feeds into deduplicated deltas. Keep sends separately scoped."
+W43,create,packages/notifications/sink.ts,"Implement sink for Channel and notification adapters. Map supported bot identities, mail, calendars and feeds into deduplicated deltas. Keep sends separately scoped."
+W43,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W43,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W43,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W43,staging,vendor/ZB/apps/server/src/zebot/DiscordWatch.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into packages/notifications/index.ts.
+W45,create,tools/financial-gates/index.ts,"Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI."
+W45,create,acceptance/W45.test.mjs,Exercise AW45 PX02 with independent control and fault oracles.
+W45,create,fixtures/W45.json,Freeze synthetic inputs and expected independent observations for W45.
+W45,create,tools/financial-gates/package.json,"Set private @zebot/financial-gates metadata, module exports and minimum locked dependencies."
+W45,create,tools/financial-gates/profiles.json,"Implement profiles for Financial activation dossier. Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI."
+W45,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W45,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W45,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W45,staging,vendor/ZB/scripts/zebot-zecard-lab.mjs,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/financial-gates/index.ts.
+W45,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/financial-gates/index.ts.
+W44,create,tests/experience/index.ts,Replay every UX state on desktop and phone with assistive technology and an independent bilingual reader. For physical phone claims require W35 enrollment and W21 qualification in addition to local layout tests.
+W44,create,acceptance/W44.test.mjs,Exercise AW44 PN18 with independent control and fault oracles.
+W44,create,fixtures/W44.json,Freeze synthetic inputs and expected independent observations for W44.
+W44,create,tests/experience/surfaces.ts,Implement surfaces for Cross-surface and language qualification. Replay every UX state on desktop and phone with assistive technology and an independent bilingual reader. For physical phone claims require W35 enrollment and W21 qualification in addition to local layout tests.
+W44,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W44,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W44,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W44,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tests/experience/index.ts.
+W27,create,tests/beta/index.ts,"Compose a local assistant with Build optional, read-only sandbox connector and all unavailable features explicitly disabled. Run a clean install, update and rollback. Apply the signed profile before resolving optional capabilities. Core rehearsal has no network connector."
+W27,create,acceptance/W27.test.mjs,Exercise AW27 Q08 with independent control and fault oracles.
+W27,create,fixtures/W27.json,Freeze synthetic inputs and expected independent observations for W27.
+W27,create,tests/beta/offline.ts,"Implement offline for Private beta rehearsal. Compose a local assistant with Build optional, read-only sandbox connector and all unavailable features explicitly disabled. Run a clean install, update and rollback. Apply the signed profile before resolving optional capabilities. Core rehearsal has no network connector."
+W27,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W27,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W27,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W27,staging,vendor/ZB/apps/server/src/orchestration-v2/RunReceiptReconciler.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tests/beta/index.ts.
+W27,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tests/beta/index.ts.
+W28,create,tests/benchmark/index.ts,"Freeze unseen cases, independent graders, device configurations, baseline versions and paired trial schedule. Preserve all failures. Apply the signed profile projection. Report all 19 rows including unavailable comparisons. Limit any claim to measured cells."
+W28,create,acceptance/W28.test.mjs,Exercise AW28 with independent control and fault oracles.
+W28,create,fixtures/W28.json,Freeze synthetic inputs and expected independent observations for W28.
+W28,create,tests/benchmark/grade.ts,"Implement grade for Comparative qualification. Freeze unseen cases, independent graders, device configurations, baseline versions and paired trial schedule. Preserve all failures. Apply the signed profile projection. Report all 19 rows including unavailable comparisons. Limit any claim to measured cells."
+W28,create,tests/benchmark/protocol.json,"Implement protocol for Comparative qualification. Freeze unseen cases, independent graders, device configurations, baseline versions and paired trial schedule. Preserve all failures. Apply the signed profile projection. Report all 19 rows including unavailable comparisons. Limit any claim to measured cells."
+W28,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W28,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W28,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W28,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tests/benchmark/index.ts.
+W29,create,tools/release/index.ts,"Assemble per-platform install, integrity, dependency, rights, security, migration and recovery records. Require independent release decision and owner sign-off. Evaluate all core gates plus enabled capability gates, including negative controls for disabled functions."
+W29,create,acceptance/W29.test.mjs,Exercise AW29 with independent control and fault oracles.
+W29,create,fixtures/W29.json,Freeze synthetic inputs and expected independent observations for W29.
+W29,create,tools/release/package.json,"Set private @zebot/release metadata, module exports and minimum locked dependencies."
+W29,create,tools/release/claims.json,"Implement claims for Release evidence and rollback. Assemble per-platform install, integrity, dependency, rights, security, migration and recovery records. Require independent release decision and owner sign-off. Evaluate all core gates plus enabled capability gates, including negative controls for disabled functions."
+W29,create,.github/workflows/release.yml,"Implement release for Release evidence and rollback. Assemble per-platform install, integrity, dependency, rights, security, migration and recovery records. Require independent release decision and owner sign-off. Evaluate all core gates plus enabled capability gates, including negative controls for disabled functions."
+W29,modify,package.json,Declare workspace test and typecheck scripts and locked dev tools. Register only approved direct dependencies.
+W29,modify,pnpm-lock.yaml,Resolve only approved dependency graph and verify integrity offline.
+W29,modify,tools/intake/rights.json,Record public evidence IDs and component dispositions. Keep private grants separate.
+W29,staging,vendor/ZB/apps/server/src/orchestration-v2/RunReceiptReconciler.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/release/index.ts.
+W29,staging,vendor/R035/src/evidence/manifest.ts,Stage matching blob in disposable intake only. Run donor parity before adapting it into tools/release/index.ts.

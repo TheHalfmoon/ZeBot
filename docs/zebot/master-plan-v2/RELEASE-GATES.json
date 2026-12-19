@@ -1,0 +1,148 @@
+[
+  {
+    "id": "rights",
+    "depends": [],
+    "require": "Per-file grant obligations dependency closure and notice review",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "core"
+  },
+  {
+    "id": "identity",
+    "depends": [
+      "rights"
+    ],
+    "require": "Principal workspace bot and account separation under revocation",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "core"
+  },
+  {
+    "id": "privacy",
+    "depends": [
+      "identity"
+    ],
+    "require": "Erasure through index restore logs notifications and exports",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "core"
+  },
+  {
+    "id": "recovery",
+    "depends": [
+      "identity"
+    ],
+    "require": "Crash matrix with independent external object counts",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "core"
+  },
+  {
+    "id": "connections",
+    "depends": [
+      "recovery",
+      "privacy"
+    ],
+    "require": "Full reconciled operation denominators and observed per-peer evidence",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "connector operations"
+  },
+  {
+    "id": "experience",
+    "depends": [
+      "privacy",
+      "recovery"
+    ],
+    "require": "Saudi Arabic English mixed accessibility and channel handback",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "core"
+  },
+  {
+    "id": "skills",
+    "depends": [
+      "experience",
+      "recovery"
+    ],
+    "require": "Isolated replay drift rejection and signed version rollback",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "workflow publication"
+  },
+  {
+    "id": "devices",
+    "depends": [
+      "identity",
+      "recovery"
+    ],
+    "require": "Per-platform installed proof physical fleet and synthetic load separated",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "native or remote input"
+  },
+  {
+    "id": "Build",
+    "depends": [
+      "identity",
+      "recovery"
+    ],
+    "require": "Independent reproduction retest and dirty work preservation",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "coding"
+  },
+  {
+    "id": "research",
+    "depends": [
+      "privacy"
+    ],
+    "require": "Span citations blind evaluation protected holdout and accessible exports",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "research tools",
+    "conditional": [
+      "Build"
+    ]
+  },
+  {
+    "id": "finance",
+    "depends": [
+      "connections",
+      "recovery"
+    ],
+    "require": "Issuer authorization merchant eligibility sandbox and reconciliation review",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "issuer, merchant or broker separately"
+  },
+  {
+    "id": "benchmark",
+    "depends": [
+      "experience"
+    ],
+    "require": "Independent paired trials and safety confidence bounds",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "core",
+    "conditional": [
+      "finance",
+      "Build",
+      "devices",
+      "connections",
+      "skills",
+      "research"
+    ]
+  },
+  {
+    "id": "release",
+    "depends": [
+      "benchmark",
+      "rights"
+    ],
+    "require": "Owner authorization and independent security packaging rollback and evidence review",
+    "status": "unqualified",
+    "fail": "block affected claim and dependent release",
+    "profile": "core"
+  }
+]

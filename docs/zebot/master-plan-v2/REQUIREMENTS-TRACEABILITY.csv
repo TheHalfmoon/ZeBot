@@ -1,0 +1,1982 @@
+scope,id,requirement,order,definition,test,gate
+feature,A01,Unified personal conversation,W30,product.md,PA01,experience
+feature,A02,"Text, voice, files, images and screen context",W30,product.md,PA02,experience
+feature,A03,Arabic and English,W30,product.md,PA03,experience
+feature,A04,Mixed-language conversations,W30,product.md,PA04,experience
+feature,A05,Conversation continuity,W30,product.md,PA05,experience
+feature,A06,Task history,W30,product.md,PA06,experience
+feature,A07,Visible progress,W30,product.md,PA07,experience
+feature,A08,Interactive corrections,W08,product.md,PA08,experience
+feature,A09,Background work,W09,product.md,PA09,recovery
+feature,A10,"Interrupt, pause, resume and cancel",W08,product.md,PA10,experience
+feature,A11,Independent result verification,W10,product.md,PA11,recovery
+feature,A12,Inspectable artifacts,W26,product.md,PA12,experience
+feature,A13,User takeover,W42,product.md,PA13,devices
+feature,B01,"Ze, the primary assistant",W11,product.md,PB01,identity
+feature,B02,Chief of Staff,W11,product.md,PB02,identity
+feature,B03,Secretary,W11,product.md,PB03,identity
+feature,B04,Researcher,W23,product.md,PB04,research
+feature,B05,Personal assistant,W11,product.md,PB05,identity
+feature,B06,Coding coordinator,W18,product.md,PB06,Build
+feature,B07,Financial assistant,W25,product.md,PB07,finance
+feature,B08,Travel assistant,W11,product.md,PB08,identity
+feature,B09,Shopping assistant,W11,product.md,PB09,identity
+feature,B10,Operations assistant,W11,product.md,PB10,identity
+feature,B11,Custom user-created bots,W11,product.md,PB11,identity
+feature,B12,Independent bot personalities,W11,product.md,PB12,identity
+feature,B13,Individual provider selection,W31,product.md,PB13,identity
+feature,B14,Individual model selection,W31,product.md,PB14,identity
+feature,B15,Individual API credentials,W31,product.md,PB15,identity
+feature,B16,Local models,W31,product.md,PB16,identity
+feature,B17,Separate and shared memory,W12,product.md,PB17,privacy
+feature,B18,Delegation,W11,product.md,PB18,identity
+feature,B19,Parallel work,W11,product.md,PB19,identity
+feature,B20,Shared task coordination,W11,product.md,PB20,identity
+feature,B21,Bot-to-bot communication,W11,product.md,PB21,identity
+feature,B22,Per-bot budgets,W11,product.md,PB22,identity
+feature,B23,Scoped permissions,W04,product.md,PB23,identity
+feature,B24,Private workspaces,W38,product.md,PB24,privacy
+feature,B25,Bot templates,W38,product.md,PB25,privacy
+feature,B26,Import and export,W38,product.md,PB26,privacy
+feature,B27,Team creation,W38,product.md,PB27,privacy
+feature,B28,Conflict resolution,W38,product.md,PB28,privacy
+feature,C01,OpenAI,W31,product.md,PC01,identity
+feature,C02,Anthropic,W31,product.md,PC02,identity
+feature,C03,Google,W31,product.md,PC03,identity
+feature,C04,DeepSeek,W31,product.md,PC04,identity
+feature,C05,xAI,W31,product.md,PC05,identity
+feature,C06,OpenRouter,W31,product.md,PC06,identity
+feature,C07,Ollama,W31,product.md,PC07,identity
+feature,C08,Local inference providers,W31,product.md,PC08,identity
+feature,C09,OpenAI-compatible endpoints,W31,product.md,PC09,identity
+feature,C10,Other useful providers already supported by donor code,W31,product.md,PC10,identity
+feature,C11,Bring your own API key,W31,product.md,PC11,identity
+feature,C12,Individual provider profiles,W31,product.md,PC12,identity
+feature,C13,Capability-based routing,W31,product.md,PC13,identity
+feature,C14,Explicit model pinning,W31,product.md,PC14,identity
+feature,C15,User-authorized fallback,W31,product.md,PC15,identity
+feature,C16,Streaming,W31,product.md,PC16,identity
+feature,C17,Tool calling,W31,product.md,PC17,identity
+feature,C18,Structured outputs,W31,product.md,PC18,identity
+feature,C19,Multimodal support,W31,product.md,PC19,identity
+feature,C20,Context management,W31,product.md,PC20,identity
+feature,C21,Cost visibility,W31,product.md,PC21,identity
+feature,C22,Shared request budgets,W31,product.md,PC22,identity
+feature,C23,Usage limits,W31,product.md,PC23,identity
+feature,C24,Provider failure recovery,W31,product.md,PC24,identity
+feature,D01,Windows,W42,product.md,PD01,devices
+feature,D02,macOS,W42,product.md,PD02,devices
+feature,D03,Linux,W42,product.md,PD03,devices
+feature,D04,Android,W35,product.md,PD04,devices
+feature,D05,iOS where supported by authorized platform interfaces,W35,product.md,PD05,devices
+feature,D06,Browser sessions,W42,product.md,PD06,devices
+feature,D07,Remote computers,W21,product.md,PD07,devices
+feature,D08,Multiple phones,W21,product.md,PD08,devices
+feature,D09,Multiple laptops,W21,product.md,PD09,devices
+feature,D10,Device enrollment,W19,product.md,PD10,devices
+feature,D11,Device inventory,W19,product.md,PD11,devices
+feature,D12,Device selection,W19,product.md,PD12,devices
+feature,D13,App opening,W42,product.md,PD13,devices
+feature,D14,Application interaction,W42,product.md,PD14,devices
+feature,D15,Browser operation,W42,product.md,PD15,devices
+feature,D16,File operations,W42,product.md,PD16,devices
+feature,D17,Screen understanding,W42,product.md,PD17,devices
+feature,D18,Keyboard and pointer interaction,W42,product.md,PD18,devices
+feature,D19,Voice-driven actions,W41,product.md,PD19,experience
+feature,D20,Parallel execution across isolated devices,W21,product.md,PD20,devices
+feature,D21,Sequential workflows,W21,product.md,PD21,devices
+feature,D22,Device-to-device handoff,W21,product.md,PD22,devices
+feature,D23,Foreground operation,W42,product.md,PD23,devices
+feature,D24,Background operation where supported,W42,product.md,PD24,devices
+feature,D25,User interruption priority,W20,product.md,PD25,devices
+feature,D26,Remote session recovery,W21,product.md,PD26,devices
+feature,D27,Permission revocation,W19,product.md,PD27,devices
+feature,D28,Live progress and execution evidence,W21,product.md,PD28,devices
+feature,E01,Owner-selected execution device,W09,contracts.md,PE01,recovery
+feature,E02,Laptop or dedicated personal server mode,W09,contracts.md,PE02,recovery
+feature,E03,Scheduled tasks,W09,contracts.md,PE03,recovery
+feature,E04,Webhooks,W43,contracts.md,PE04,connections
+feature,E05,Event listeners,W43,contracts.md,PE05,connections
+feature,E06,Conditional monitoring,W16,contracts.md,PE06,experience
+feature,E07,Background watches,W16,contracts.md,PE07,experience
+feature,E08,Durable queues,W05,contracts.md,PE08,recovery
+feature,E09,Offline recovery,W46,contracts.md,PE09,recovery
+feature,E10,Readiness checks,W09,contracts.md,PE10,recovery
+feature,E11,Advance warnings,W09,contracts.md,PE11,recovery
+feature,E12,Execution windows,W09,contracts.md,PE12,recovery
+feature,E13,Expiring authority,W04,contracts.md,PE13,identity
+feature,E14,Missed-task handling,W09,contracts.md,PE14,recovery
+feature,E15,Explicit ownership transfer,W46,contracts.md,PE15,recovery
+feature,E16,Duplicate prevention,W05,contracts.md,PE16,recovery
+feature,E17,Crash recovery,W05,contracts.md,PE17,recovery
+feature,E18,Sleep and restart handling,W09,contracts.md,PE18,recovery
+feature,F01,All 768 previously inventoried Orcel connector contracts,W34,connections.md,PF01,connections
+feature,F02,Nod integrations,W34,connections.md,PF02,connections
+feature,F03,n8n integrations and MCP capabilities,W34,connections.md,PF03,connections
+feature,F04,Activepieces integrations,W34,connections.md,PF04,connections
+feature,F05,Composio integrations,W34,connections.md,PF05,connections
+feature,F06,Official MCP SDKs,W13,connections.md,PF06,connections
+feature,F07,Community MCP servers,W33,connections.md,PF07,connections
+feature,F08,Relevant first-party connectors,W34,connections.md,PF08,connections
+feature,F09,MCP client,W13,connections.md,PF09,connections
+feature,F10,MCP server,W13,connections.md,PF10,connections
+feature,F11,MCP gateway,W13,connections.md,PF11,connections
+feature,F12,Local and remote transports,W13,connections.md,PF12,connections
+feature,F13,Capability negotiation,W13,connections.md,PF13,connections
+feature,F14,Tool discovery,W13,connections.md,PF14,connections
+feature,F15,Resources,W13,connections.md,PF15,connections
+feature,F16,Prompts,W13,connections.md,PF16,connections
+feature,F17,Authentication,W14,connections.md,PF17,connections
+feature,F18,OAuth,W14,connections.md,PF18,connections
+feature,F19,Multi-account support,W14,connections.md,PF19,connections
+feature,F20,Connection search,W14,connections.md,PF20,connections
+feature,F21,Connection installation,W14,connections.md,PF21,connections
+feature,F22,Connection testing,W14,connections.md,PF22,connections
+feature,F23,Permission management,W14,connections.md,PF23,connections
+feature,F24,Connection health,W14,connections.md,PF24,connections
+feature,F25,Version management,W14,connections.md,PF25,connections
+feature,F26,Schema updates,W14,connections.md,PF26,connections
+feature,F27,Credential revocation,W14,connections.md,PF27,connections
+feature,F28,Connector development kit,W33,connections.md,PF28,connections
+feature,F29,Custom user connectors,W33,connections.md,PF29,connections
+feature,F30,Workflow import and export,W39,connections.md,PF30,skills
+feature,F31,Connection marketplace architecture,W33,connections.md,PF31,connections
+feature,F32,Adapter isolation,W33,connections.md,PF32,connections
+feature,F33,Rate-limit handling,W34,connections.md,PF33,connections
+feature,F34,Tool selection for very large catalogs,W15,connections.md,PF34,connections
+feature,F35,Catalog entries,W15,connections.md,PF35,connections
+feature,F36,Unique integrations,W15,connections.md,PF36,connections
+feature,F37,Operations,W15,connections.md,PF37,connections
+feature,F38,Mapped capabilities,W15,connections.md,PF38,connections
+feature,F39,Implemented adapters,W34,connections.md,PF39,connections
+feature,F40,Fixture-tested adapters,W34,connections.md,PF40,connections
+feature,F41,Sandbox-qualified adapters,W34,connections.md,PF41,connections
+feature,F42,Live-qualified adapters,W34,connections.md,PF42,connections
+feature,G01,Coding intent classification,W18,product.md,PG01,Build
+feature,G02,Repository selection,W18,product.md,PG02,Build
+feature,G03,Project discovery,W18,product.md,PG03,Build
+feature,G04,Context transfer,W18,product.md,PG04,Build
+feature,G05,Branch and base selection,W18,product.md,PG05,Build
+feature,G06,Workspace isolation,W18,product.md,PG06,Build
+feature,G07,Engineering task dispatch,W18,product.md,PG07,Build
+feature,G08,Progress streaming,W18,product.md,PG08,Build
+feature,G09,Cancellation,W18,product.md,PG09,Build
+feature,G10,Diff presentation,W18,product.md,PG10,Build
+feature,G11,Testing,W18,product.md,PG11,Build
+feature,G12,Code review,W18,product.md,PG12,Build
+feature,G13,Result verification,W18,product.md,PG13,Build
+feature,G14,Return to the original Ze conversation,W18,product.md,PG14,Build
+feature,G15,Multi-repository work,W18,product.md,PG15,Build
+feature,G16,Recovery when Zain Build is unavailable,W18,product.md,PG16,Build
+feature,H01,Push-to-talk,W41,product.md,PH01,experience
+feature,H02,Optional wake word,W41,product.md,PH02,experience
+feature,H03,Streaming transcription,W41,product.md,PH03,experience
+feature,H04,Natural conversation,W41,product.md,PH04,experience
+feature,H05,Voice interruption,W20,product.md,PH05,devices
+feature,H06,Real-time correction,W20,product.md,PH06,devices
+feature,H07,Spoken commands,W20,product.md,PH07,devices
+feature,H08,Voice-driven device interaction,W20,product.md,PH08,devices
+feature,H09,Arabic speech recognition,W41,product.md,PH09,experience
+feature,H10,Arabic dialect evaluation,W41,product.md,PH10,experience
+feature,H11,English speech recognition,W41,product.md,PH11,experience
+feature,H12,Mixed-language speech,W41,product.md,PH12,experience
+feature,H13,Local processing where feasible,W41,product.md,PH13,experience
+feature,H14,Configurable voices,W41,product.md,PH14,experience
+feature,H15,Accessibility,W41,product.md,PH15,experience
+feature,H16,Explicit microphone controls,W41,product.md,PH16,experience
+feature,I01,Short-term memory,W12,product.md,PI01,privacy
+feature,I02,Long-term memory,W12,product.md,PI02,privacy
+feature,I03,User preferences,W12,product.md,PI03,privacy
+feature,I04,Project memory,W12,product.md,PI04,privacy
+feature,I05,Private bot memory,W12,product.md,PI05,privacy
+feature,I06,Shared team memory,W12,product.md,PI06,privacy
+feature,I07,Searchable activity history,W12,product.md,PI07,privacy
+feature,I08,Knowledge graphs where justified,W12,product.md,PI08,privacy
+feature,I09,Document understanding,W23,product.md,PI09,research
+feature,I10,Personal knowledge retrieval,W12,product.md,PI10,privacy
+feature,I11,Memory review,W12,product.md,PI11,privacy
+feature,I12,Memory editing,W12,product.md,PI12,privacy
+feature,I13,Memory deletion,W12,product.md,PI13,privacy
+feature,I14,Source attribution,W12,product.md,PI14,privacy
+feature,I15,Context compression,W12,product.md,PI15,privacy
+feature,I16,Local indexing,W12,product.md,PI16,privacy
+feature,I17,Privacy controls,W12,product.md,PI17,privacy
+feature,I18,Backup and restoration,W32,product.md,PI18,privacy
+feature,J01,Natural-language automation creation,W39,product.md,PJ01,skills
+feature,J02,Visual workflow editing,W39,product.md,PJ02,skills
+feature,J03,Scheduled workflows,W39,product.md,PJ03,skills
+feature,J04,Event-driven workflows,W39,product.md,PJ04,skills
+feature,J05,Conditional actions,W39,product.md,PJ05,skills
+feature,J06,Teach by demonstration,W07,product.md,PJ06,skills
+feature,J07,Reusable skills,W22,product.md,PJ07,skills
+feature,J08,Skill recording,W07,product.md,PJ08,skills
+feature,J09,Skill versioning,W22,product.md,PJ09,skills
+feature,J10,Skill sharing,W22,product.md,PJ10,skills
+feature,J11,Sandbox testing,W22,product.md,PJ11,skills
+feature,J12,Workflow debugging,W39,product.md,PJ12,skills
+feature,J13,Execution replay,W39,product.md,PJ13,skills
+feature,J14,Failure diagnosis,W39,product.md,PJ14,skills
+feature,J15,Human intervention,W39,product.md,PJ15,skills
+feature,J16,Recovery from changed interfaces,W39,product.md,PJ16,skills
+feature,J17,Automation templates,W22,product.md,PJ17,skills
+feature,J18,Importing compatible existing workflows,W39,product.md,PJ18,skills
+feature,K01,Autonomous research loops,W24,product.md,PK01,research
+feature,K02,Controlled experiments,W24,product.md,PK02,research
+feature,K03,Hypothesis generation,W24,product.md,PK03,research
+feature,K04,Literature and source research,W23,product.md,PK04,research
+feature,K05,Evidence preservation,W23,product.md,PK05,research
+feature,K06,Experiment tracking,W24,product.md,PK06,research
+feature,K07,Evaluation metrics,W24,product.md,PK07,research
+feature,K08,Reproducibility,W24,product.md,PK08,research
+feature,K09,Isolated worktrees,W24,product.md,PK09,research
+feature,K10,Resource budgets,W24,product.md,PK10,research
+feature,K11,Independent evaluator boundaries,W24,product.md,PK11,research
+feature,K12,Experiment comparison,W24,product.md,PK12,research
+feature,K13,Report generation,W24,product.md,PK13,research
+feature,K14,Human-reviewed promotion,W24,product.md,PK14,research
+feature,L01,Multiple cards,W25,product.md,PL01,finance
+feature,L02,Card aliases,W25,product.md,PL02,finance
+feature,L03,Supported issuer integrations,W36,product.md,PL03,finance
+feature,L04,Virtual card integrations where available,W36,product.md,PL04,finance
+feature,L05,Pre-funded spending balances,W25,product.md,PL05,finance
+feature,L06,Per-card budgets,W25,product.md,PL06,finance
+feature,L07,Per-bot budgets,W25,product.md,PL07,finance
+feature,L08,Per-task spending authority,W25,product.md,PL08,finance
+feature,L09,Merchant restrictions,W25,product.md,PL09,finance
+feature,L10,Time limits,W25,product.md,PL10,finance
+feature,L11,Transaction limits,W25,product.md,PL11,finance
+feature,L12,Spending mandates,W25,product.md,PL12,finance
+feature,L13,Card selection,W25,product.md,PL13,finance
+feature,L14,Card freezing,W36,product.md,PL14,finance
+feature,L15,Card revocation,W36,product.md,PL15,finance
+feature,L16,Transaction history,W36,product.md,PL16,finance
+feature,L17,Receipts,W36,product.md,PL17,finance
+feature,L18,Refunds,W36,product.md,PL18,finance
+feature,L19,Reconciliation,W36,product.md,PL19,finance
+feature,L20,Spending notifications,W36,product.md,PL20,finance
+feature,L21,Duplicate-payment prevention,W36,product.md,PL21,finance
+feature,L22,Challenge handling,W36,product.md,PL22,finance
+feature,L23,Fulfillment verification,W36,product.md,PL23,finance
+feature,M01,Discord,W17,product.md,PM01,connections
+feature,M02,Telegram,W43,product.md,PM02,connections
+feature,M03,WhatsApp through supported interfaces,W43,product.md,PM03,connections
+feature,M04,Email,W43,product.md,PM04,connections
+feature,M05,Slack,W43,product.md,PM05,connections
+feature,M06,Teams,W43,product.md,PM06,connections
+feature,M07,Calendars,W43,product.md,PM07,connections
+feature,M08,Notifications,W43,product.md,PM08,connections
+feature,M09,Messaging platforms,W43,product.md,PM09,connections
+feature,M10,Web feeds,W43,product.md,PM10,connections
+feature,M11,Price alerts,W16,product.md,PM11,experience
+feature,M12,Availability monitoring,W16,product.md,PM12,experience
+feature,M13,Event monitoring,W16,product.md,PM13,experience
+feature,N01,Daily personal briefing,W16,product.md,PN01,experience
+feature,N02,Proactive task preparation,W16,product.md,PN02,experience
+feature,N03,Personal operating dashboard,W30,product.md,PN03,experience
+feature,N04,Cross-application task continuity,W30,product.md,PN04,experience
+feature,N05,Universal command palette,W30,product.md,PN05,experience
+feature,N06,Personal routines,W39,product.md,PN06,skills
+feature,N07,Decision inbox,W08,product.md,PN07,experience
+feature,N08,Task simulation before execution,W39,product.md,PN08,skills
+feature,N09,Inspectable execution timeline,W30,product.md,PN09,experience
+feature,N10,Independent result verification,W10,product.md,PN10,recovery
+feature,N11,Portable agent profiles,W38,product.md,PN11,privacy
+feature,N12,Local-first personal knowledge,W12,product.md,PN12,privacy
+feature,N13,Multi-device orchestration,W21,product.md,PN13,devices
+feature,N14,Recoverable actions and compensation,W05,product.md,PN14,recovery
+feature,N15,Personal automation library,W22,product.md,PN15,skills
+feature,N16,Shared household or team workspaces,W38,product.md,PN16,privacy
+feature,N17,Learning from user corrections,W12,product.md,PN17,privacy
+feature,N18,Accessibility-first interactions,W44,product.md,PN18,experience
+feature,N19,Personalized agent teams,W11,product.md,PN19,identity
+feature,N20,Automatic workflow repair,W39,product.md,PN20,skills
+feature,N21,Cross-provider portability,W31,product.md,PN21,identity
+feature,N22,Resource-aware execution,W11,product.md,PN22,identity
+feature,N23,Any superior capabilities discovered during research,W46,product.md,PN23,recovery
+feature,X01,Verified price signals and bounded paper trading,W37,product.md,PX01,finance
+feature,X02,Separate live broker and issuer authorization,W45,product.md,PX02,finance
+feature,X03,Ticket from watch through refund,W36,product.md,PX03,finance
+feature,X04,Untrusted inbound messages and conditional rules,W17,product.md,PX04,connections
+feature,X05,Old host isolation and no silent transfer,W46,contracts.md,PX05,recovery
+feature,X06,No self-promotion or evaluator mutation,W24,product.md,PX06,research
+feature,X07,Standalone operation during Build outage,W18,product.md,PX07,Build
+feature,X08,No private cross-workspace retrieval,W12,product.md,PX08,privacy
+lineage,assistant/ZB01,ZB01,W06,../implementation-v1/lineage-map.csv,AW06,experience
+lineage,assistant/ZB02,ZB02,W05,../implementation-v1/lineage-map.csv,AW05,recovery
+lineage,assistant/ZB03,ZB03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,assistant/ZB04,ZB04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,assistant/ZB05,ZB05,W23,../implementation-v1/lineage-map.csv,AW23,research
+lineage,assistant/ZB06,ZB06,W12,../implementation-v1/lineage-map.csv,AW12,privacy
+lineage,assistant/ZB07,ZB07,W08,../implementation-v1/lineage-map.csv,AW08,experience
+lineage,assistant/ZB08,ZB08,W20,../implementation-v1/lineage-map.csv,AW20,devices
+lineage,assistant/ZB09,ZB09,W20,../implementation-v1/lineage-map.csv,AW20,devices
+lineage,assistant/ZB10,ZB10,W24,../implementation-v1/lineage-map.csv,AW24,research
+lineage,assistant/ZB11,ZB11,W07,../implementation-v1/lineage-map.csv,AW07,skills
+lineage,assistant/ZB12,ZB12,W06,../implementation-v1/lineage-map.csv,AW06,experience
+lineage,feature/FS01,FS01,W07,../implementation-v1/lineage-map.csv,AW07,skills
+lineage,feature/FS02,FS02,W08,../implementation-v1/lineage-map.csv,AW08,experience
+lineage,feature/FS03,FS03,W16,../implementation-v1/lineage-map.csv,AW16,experience
+lineage,feature/FS04,FS04,W08,../implementation-v1/lineage-map.csv,AW08,experience
+lineage,feature/FS05,FS05,W16,../implementation-v1/lineage-map.csv,AW16,experience
+lineage,feature/FS06,FS06,W12,../implementation-v1/lineage-map.csv,AW12,privacy
+lineage,feature/FS07,FS07,W08,../implementation-v1/lineage-map.csv,AW08,experience
+lineage,feature/FS08,FS08,W11,../implementation-v1/lineage-map.csv,AW11,identity
+lineage,feature/FS09,FS09,W20,../implementation-v1/lineage-map.csv,AW20,devices
+lineage,feature/FS10,FS10,W07,../implementation-v1/lineage-map.csv,AW07,skills
+lineage,feature/FS11,FS11,W23,../implementation-v1/lineage-map.csv,AW23,research
+lineage,feature/FS12,FS12,W23,../implementation-v1/lineage-map.csv,AW23,research
+lineage,feature/FS13,FS13,W25,../implementation-v1/lineage-map.csv,AW25,finance
+lineage,feature/FS14,FS14,W08,../implementation-v1/lineage-map.csv,AW08,experience
+lineage,feature/FS15,FS15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,feature/FS16,FS16,W07,../implementation-v1/lineage-map.csv,AW07,skills
+lineage,Zain/SRC-T3,SRC-T3,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-ORCA,SRC-ORCA,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-ZCORE,SRC-ZCORE,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-VWF,SRC-VWF,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-DH,SRC-DH,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-OCR,SRC-OCR,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-CONT,SRC-CONT,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-OPENCODE,SRC-OPENCODE,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-PSTACK,SRC-PSTACK,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-CTK,SRC-CTK,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-E2E,SRC-E2E,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-GRAFT,SRC-GRAFT,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-AIHERO,SRC-AIHERO,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-DC,SRC-DC,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-RDC,SRC-RDC,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-MONACO,SRC-MONACO,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-MLC,SRC-MLC,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-MVSA,SRC-MVSA,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-VSCODE,SRC-VSCODE,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-ZED,SRC-ZED,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-THEIA,SRC-THEIA,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-SRT,SRC-SRT,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-CODEX,SRC-CODEX,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-CLINE,SRC-CLINE,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-ROO,SRC-ROO,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-AIDER,SRC-AIDER,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-AMP,SRC-AMP,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-PLAYWRIGHT,SRC-PLAYWRIGHT,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-OLLAMA,SRC-OLLAMA,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-LLAMACPP,SRC-LLAMACPP,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-LMSTUDIO,SRC-LMSTUDIO,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-CEDAR,SRC-CEDAR,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-WINSVC,SRC-WINSVC,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-OPENGREP,SRC-OPENGREP,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-ONLOOK,SRC-ONLOOK,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-RUSQLITE,SRC-RUSQLITE,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-MCPSDK,SRC-MCPSDK,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-ACPSDK,SRC-ACPSDK,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-DAP,SRC-DAP,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-CLAUDESDK,SRC-CLAUDESDK,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-EXCALIDRAW,SRC-EXCALIDRAW,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Zain/SRC-STYLEDICT,SRC-STYLEDICT,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S01,S01,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S02,S02,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S03,S03,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S04,S04,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S05,S05,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S06,S06,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S07,S07,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S08,S08,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S09,S09,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S10,S10,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S11,S11,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S12,S12,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S13,S13,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S14,S14,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S15,S15,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S16,S16,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S17,S17,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S18,S18,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S19,S19,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S20,S20,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S21,S21,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S22,S22,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S23,S23,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S24,S24,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S25,S25,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S26,S26,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S27,S27,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S28,S28,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S29,S29,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S30,S30,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S31,S31,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,ledger/S32,S32,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS01,OS01,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS02,OS02,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS03,OS03,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS04,OS04,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS05,OS05,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS06,OS06,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS07,OS07,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS08,OS08,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS09,OS09,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS10,OS10,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS11,OS11,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS12,OS12,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS13,OS13,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS14,OS14,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS15,OS15,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS16,OS16,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS17,OS17,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS18,OS18,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS19,OS19,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS20,OS20,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS21,OS21,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS22,OS22,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel source/OS23,OS23,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel order/V3-01,V3-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-02,V3-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-03,V3-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-04,V3-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-05,V3-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-06,V3-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-07,V3-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-08,V3-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-09,V3-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-10,V3-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-11,V3-11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-12,V3-12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-13,V3-13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-14,V3-14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-15,V3-15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-16,V3-16,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-17,V3-17,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V3-18,V3-18,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-01,V4-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-02,V4-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-03,V4-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-04,V4-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-05,V4-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-06,V4-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-07,V4-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-08,V4-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-09,V4-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-10,V4-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-11,V4-11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-12,V4-12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-13,V4-13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-14,V4-14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-15,V4-15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-16,V4-16,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-17,V4-17,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-18,V4-18,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-19,V4-19,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-20,V4-20,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-21,V4-21,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-22,V4-22,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel order/V4-23,V4-23,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A01,A01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A02,A02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A03,A03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A04,A04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A05,A05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A06,A06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A07,A07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A08,A08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A09,A09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A10,A10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A11,A11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A12,A12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A13,A13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A14,A14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A15,A15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A16,A16,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A17,A17,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A18,A18,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-01,A4-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-02,A4-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-03,A4-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-04,A4-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-05,A4-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-06,A4-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-07,A4-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-08,A4-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-09,A4-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-10,A4-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-11,A4-11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-12,A4-12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-13,A4-13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-14,A4-14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-15,A4-15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-16,A4-16,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-17,A4-17,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-18,A4-18,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-19,A4-19,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-20,A4-20,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-21,A4-21,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-22,A4-22,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel acceptance/A4-23,A4-23,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/A1,A1,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/A2,A2,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/A3,A3,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/B1,B1,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/B2,B2,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/B3,B3,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/C1,C1,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/C2,C2,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/D1,D1,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/D2,D2,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/D3,D3,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/E1,E1,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat order/F1,F1,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-01,FLEET-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-02,FLEET-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-03,FLEET-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-04,FLEET-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-05,FLEET-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-06,FLEET-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-07,FLEET-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-08,FLEET-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-09,FLEET-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-10,FLEET-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-11,FLEET-11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-12,FLEET-12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-13,FLEET-13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-14,FLEET-14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-15,FLEET-15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/FLEET-16,FLEET-16,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-01,RD-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-02,RD-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-03,RD-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RDS-01,RDS-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RDS-02,RDS-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-04,RD-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-05,RD-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-06,RD-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-07,RD-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-08,RD-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-09,RD-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RD-10,RD-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RDS-03,RDS-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/HBB-01,HBB-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/RDD-01,RDD-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MC-01,MC-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MC-02,MC-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MC-03,MC-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MA-01,MA-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/TR-01,TR-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/TR-02,TR-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/TR-03,TR-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/TR-04,TR-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/TRA-01,TRA-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/GS-01,GS-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/GC-01,GC-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/OQ-01,OQ-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/OQ-02,OQ-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/NMDM-01,NMDM-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/NMDM-02,NMDM-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/NUD-01,NUD-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/SD-01,SD-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/SUN-01,SUN-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/SUN-02,SUN-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MQT-01,MQT-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MCORE-01,MCORE-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MAND-01,MAND-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/MIOS-01,MIOS-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/DWA-01,DWA-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/DWA-02,DWA-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/BOS-01,BOS-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/BOS-02,BOS-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/BU-01,BU-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-INTUNE-01,C-INTUNE-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-INTUNE-02,C-INTUNE-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-INTUNE-03,C-INTUNE-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-INTUNE-04,C-INTUNE-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-INTUNE-05,C-INTUNE-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-INTUNE-06,C-INTUNE-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-INTUNE-07,C-INTUNE-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-JAMF-01,C-JAMF-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-JAMF-02,C-JAMF-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-JAMF-03,C-JAMF-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-JAMF-04,C-JAMF-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-JAMF-05,C-JAMF-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-JAMF-06,C-JAMF-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-NINJA-01,C-NINJA-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-NINJA-02,C-NINJA-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-NINJA-03,C-NINJA-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-NINJA-04,C-NINJA-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-NINJA-05,C-NINJA-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ATERA-01,C-ATERA-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ATERA-02,C-ATERA-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ATERA-03,C-ATERA-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ATERA-04,C-ATERA-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ATERA-05,C-ATERA-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ATERA-06,C-ATERA-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-TV-01,C-TV-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-TV-02,C-TV-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-TV-03,C-TV-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-TV-04,C-TV-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-TV-05,C-TV-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ANY-01,C-ANY-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ANY-02,C-ANY-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ANY-03,C-ANY-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ANY-04,C-ANY-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ME-01,C-ME-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ME-02,C-ME-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ME-03,C-ME-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ME-04,C-ME-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-ME-05,C-ME-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-CW-01,C-CW-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-CW-02,C-CW-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-CW-03,C-CW-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-CW-04,C-CW-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-CW-05,C-CW-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-FLEE-01,C-FLEE-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-RDPRO-01,C-RDPRO-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-DWS-01,C-DWS-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/C-TREE-01,C-TREE-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/CORE-01,CORE-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/CORE-02,CORE-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/CORE-03,CORE-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/CORE-04,CORE-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/CORE-05,CORE-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/CORE-06,CORE-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/CORE-07,CORE-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-01,EXT-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-02,EXT-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-03,EXT-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-04,EXT-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-05,EXT-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-06,EXT-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-07,EXT-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-08,EXT-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-09,EXT-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat case/EXT-10,EXT-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,mirror/AM001,AM001,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM002,AM002,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM003,AM003,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM004,AM004,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM005,AM005,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM006,AM006,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM007,AM007,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM008,AM008,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM009,AM009,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM010,AM010,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM011,AM011,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM012,AM012,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM013,AM013,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM014,AM014,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM015,AM015,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM016,AM016,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM017,AM017,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM018,AM018,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM019,AM019,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM020,AM020,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM021,AM021,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM022,AM022,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM023,AM023,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM024,AM024,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM025,AM025,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM026,AM026,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM027,AM027,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM028,AM028,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM029,AM029,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM030,AM030,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM031,AM031,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM032,AM032,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM033,AM033,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM034,AM034,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM035,AM035,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM036,AM036,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM037,AM037,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM038,AM038,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM039,AM039,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM040,AM040,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM041,AM041,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM042,AM042,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM043,AM043,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM044,AM044,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM045,AM045,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM046,AM046,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM047,AM047,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM048,AM048,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM049,AM049,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM050,AM050,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM051,AM051,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM052,AM052,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM053,AM053,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM054,AM054,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM055,AM055,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM056,AM056,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM057,AM057,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM058,AM058,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM059,AM059,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM060,AM060,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM061,AM061,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM062,AM062,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM063,AM063,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM064,AM064,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM065,AM065,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM066,AM066,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM067,AM067,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM068,AM068,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM069,AM069,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM070,AM070,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM071,AM071,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM072,AM072,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM073,AM073,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM074,AM074,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM075,AM075,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM076,AM076,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM077,AM077,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM078,AM078,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM079,AM079,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM080,AM080,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM081,AM081,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM082,AM082,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM083,AM083,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM084,AM084,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM085,AM085,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM086,AM086,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM087,AM087,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM088,AM088,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM089,AM089,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM090,AM090,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM091,AM091,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM092,AM092,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM093,AM093,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM094,AM094,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM095,AM095,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM096,AM096,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM097,AM097,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM098,AM098,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM099,AM099,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM100,AM100,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM101,AM101,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM102,AM102,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM103,AM103,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM104,AM104,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM105,AM105,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM106,AM106,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM107,AM107,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM108,AM108,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM109,AM109,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM110,AM110,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM111,AM111,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM112,AM112,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM113,AM113,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM114,AM114,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM115,AM115,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM116,AM116,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM117,AM117,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM118,AM118,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM119,AM119,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM120,AM120,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM121,AM121,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM122,AM122,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM123,AM123,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM124,AM124,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM125,AM125,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM126,AM126,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM127,AM127,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM128,AM128,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM129,AM129,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM130,AM130,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM131,AM131,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM132,AM132,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM133,AM133,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM134,AM134,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM135,AM135,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM136,AM136,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM137,AM137,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM138,AM138,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM139,AM139,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM140,AM140,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM141,AM141,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM142,AM142,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM143,AM143,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM144,AM144,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM145,AM145,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM146,AM146,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM147,AM147,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM148,AM148,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM149,AM149,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM150,AM150,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM151,AM151,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM152,AM152,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM153,AM153,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM154,AM154,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM155,AM155,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM156,AM156,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM157,AM157,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM158,AM158,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM159,AM159,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM160,AM160,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM161,AM161,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM162,AM162,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM163,AM163,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM164,AM164,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM165,AM165,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM166,AM166,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM167,AM167,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM168,AM168,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM169,AM169,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM170,AM170,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM171,AM171,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM172,AM172,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM173,AM173,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM174,AM174,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM175,AM175,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM176,AM176,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM177,AM177,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM178,AM178,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM179,AM179,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM180,AM180,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM181,AM181,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM182,AM182,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM183,AM183,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM184,AM184,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM185,AM185,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM186,AM186,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM187,AM187,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM188,AM188,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM189,AM189,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM190,AM190,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM191,AM191,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM192,AM192,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM193,AM193,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM194,AM194,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM195,AM195,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM196,AM196,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM197,AM197,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM198,AM198,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM199,AM199,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM200,AM200,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM201,AM201,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM202,AM202,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM203,AM203,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM204,AM204,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM205,AM205,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM206,AM206,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM207,AM207,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM208,AM208,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM209,AM209,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM210,AM210,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM211,AM211,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM212,AM212,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM213,AM213,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM214,AM214,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM215,AM215,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM216,AM216,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM217,AM217,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM218,AM218,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM219,AM219,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM220,AM220,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM221,AM221,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM222,AM222,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM223,AM223,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM224,AM224,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM225,AM225,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM226,AM226,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM227,AM227,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM228,AM228,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM229,AM229,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM230,AM230,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM231,AM231,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM232,AM232,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM233,AM233,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM234,AM234,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM235,AM235,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM236,AM236,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM237,AM237,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM238,AM238,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM239,AM239,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM240,AM240,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM241,AM241,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM242,AM242,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM243,AM243,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM244,AM244,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM245,AM245,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM246,AM246,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM247,AM247,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM248,AM248,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM249,AM249,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM250,AM250,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM251,AM251,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM252,AM252,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM253,AM253,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM254,AM254,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM255,AM255,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM256,AM256,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM257,AM257,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM258,AM258,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM259,AM259,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM260,AM260,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM261,AM261,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM262,AM262,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM263,AM263,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM264,AM264,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,mirror/AM265,AM265,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel case/F001,F001,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F002,F002,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F003,F003,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F004,F004,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F005,F005,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F006,F006,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F007,F007,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F008,F008,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F009,F009,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F010,F010,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F011,F011,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F012,F012,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F013,F013,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F014,F014,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F015,F015,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F016,F016,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F017,F017,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F018,F018,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F019,F019,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F020,F020,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F021,F021,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F022,F022,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F023,F023,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F024,F024,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F025,F025,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F026,F026,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F027,F027,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F028,F028,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F029,F029,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F030,F030,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F031,F031,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F032,F032,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F033,F033,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F034,F034,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F035,F035,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F036,F036,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F037,F037,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F038,F038,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F039,F039,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F040,F040,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F041,F041,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F042,F042,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F043,F043,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F044,F044,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F045,F045,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F046,F046,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F047,F047,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F048,F048,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F049,F049,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F050,F050,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F051,F051,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F052,F052,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F053,F053,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F054,F054,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F055,F055,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F056,F056,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F057,F057,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F058,F058,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F059,F059,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F060,F060,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F061,F061,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F062,F062,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F063,F063,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F064,F064,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F065,F065,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F066,F066,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F067,F067,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F068,F068,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F069,F069,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F070,F070,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F071,F071,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F072,F072,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F073,F073,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F074,F074,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F075,F075,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F076,F076,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F077,F077,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F078,F078,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F079,F079,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F080,F080,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F081,F081,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F082,F082,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F083,F083,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F084,F084,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F085,F085,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F086,F086,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F087,F087,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F088,F088,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F089,F089,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F090,F090,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F091,F091,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F092,F092,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F093,F093,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F094,F094,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F095,F095,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F096,F096,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F097,F097,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F098,F098,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F099,F099,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F100,F100,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F101,F101,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F102,F102,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F103,F103,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F104,F104,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F105,F105,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F106,F106,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F107,F107,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F108,F108,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F109,F109,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F110,F110,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F111,F111,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F112,F112,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F113,F113,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F114,F114,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F115,F115,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F116,F116,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F117,F117,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F118,F118,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F119,F119,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F120,F120,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/F121,F121,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.search.query,V4.search.query,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.search.contents,V4.search.contents,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.search.similar,V4.search.similar,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.search.index,V4.search.index,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.fetch.read,V4.fetch.read,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.fetch.batch,V4.fetch.batch,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.fetch.extract,V4.fetch.extract,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.crawl.map,V4.crawl.map,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.crawl.start,V4.crawl.start,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.watch.diff,V4.watch.diff,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.watch.create,V4.watch.create,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.browser.acquire,V4.browser.acquire,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.browser.observe,V4.browser.observe,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.browser.act,V4.browser.act,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.browser.extract,V4.browser.extract,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.browser.takeover,V4.browser.takeover,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.browser.release,V4.browser.release,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.research.answer,V4.research.answer,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.research.run,V4.research.run,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.dataset.build,V4.dataset.build,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.agent.run,V4.agent.run,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.fs.readMany,V4.fs.readMany,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.fs.searchStart,V4.fs.searchStart,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.fs.searchPage,V4.fs.searchPage,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.fs.editSet,V4.fs.editSet,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.terminal.start,V4.terminal.start,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.terminal.read,V4.terminal.read,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.terminal.input,V4.terminal.input,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.terminal.stop,V4.terminal.stop,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.terminal.list,V4.terminal.list,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.process.list,V4.process.list,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.process.stop,V4.process.stop,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.remote.run,V4.remote.run,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.document.read,V4.document.read,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.document.write,V4.document.write,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.document.analyze,V4.document.analyze,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.jobs.list,V4.jobs.list,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.jobs.cancel,V4.jobs.cancel,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.audit.list,V4.audit.list,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.metrics.local,V4.metrics.local,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel case/V4.review.preview,V4.review.preview,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-01,T-CUA-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-02,T-CUA-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-03,T-CUA-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-04,T-CUA-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-05,T-CUA-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-06,T-CUA-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-07,T-CUA-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-08,T-CUA-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-09,T-CUA-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-10,T-CUA-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-11,T-CUA-11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-12,T-CUA-12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-13,T-CUA-13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-14,T-CUA-14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-15,T-CUA-15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-16,T-CUA-16,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-17,T-CUA-17,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-18,T-CUA-18,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-19,T-CUA-19,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-20,T-CUA-20,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-21,T-CUA-21,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-22,T-CUA-22,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-23,T-CUA-23,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-24,T-CUA-24,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-25,T-CUA-25,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-26,T-CUA-26,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-27,T-CUA-27,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-28,T-CUA-28,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-29,T-CUA-29,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-30,T-CUA-30,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-31,T-CUA-31,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-32,T-CUA-32,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-33,T-CUA-33,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-34,T-CUA-34,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-35,T-CUA-35,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-36,T-CUA-36,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-37,T-CUA-37,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-38,T-CUA-38,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-CUA-39,T-CUA-39,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-BU-01,T-BU-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-BU-02,T-BU-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-BU-03,T-BU-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-BU-04,T-BU-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-01,T-PW-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-02,T-PW-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-03,T-PW-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-04,T-PW-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-05,T-PW-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-06,T-PW-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-07,T-PW-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-08,T-PW-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-09,T-PW-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-10,T-PW-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-11,T-PW-11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-12,T-PW-12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-PW-13,T-PW-13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-SH-01,T-SH-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-SH-02,T-SH-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-FC-01,T-FC-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-FC-02,T-FC-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-FC-03,T-FC-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-FC-04,T-FC-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-FC-05,T-FC-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-FC-06,T-FC-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-FC-07,T-FC-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-C4-01,T-C4-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-01,T-AN-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-02,T-AN-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-03,T-AN-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-04,T-AN-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-05,T-AN-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-06,T-AN-06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-07,T-AN-07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-08,T-AN-08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-09,T-AN-09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AN-10,T-AN-10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-SP-01,T-SP-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-SP-02,T-SP-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-SP-03,T-SP-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-SP-04,T-SP-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-SP-05,T-SP-05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-OCU-01,T-OCU-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-OCU-02,T-OCU-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AR-01,T-AR-01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AR-02,T-AR-02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AR-03,T-AR-03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel transplant/T-AR-04,T-AR-04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel provenance/OP001,OP001,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP002,OP002,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP003,OP003,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP004,OP004,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP005,OP005,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP006,OP006,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP007,OP007,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP008,OP008,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP009,OP009,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP010,OP010,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP011,OP011,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP012,OP012,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP013,OP013,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP014,OP014,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP015,OP015,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP016,OP016,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP017,OP017,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP018,OP018,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP019,OP019,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP020,OP020,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP021,OP021,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP022,OP022,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP023,OP023,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP024,OP024,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP025,OP025,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP026,OP026,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP027,OP027,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP028,OP028,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP029,OP029,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP030,OP030,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP031,OP031,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP032,OP032,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP033,OP033,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP034,OP034,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP035,OP035,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP036,OP036,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP037,OP037,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP038,OP038,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP039,OP039,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP040,OP040,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP041,OP041,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP042,OP042,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP043,OP043,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP044,OP044,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP045,OP045,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP046,OP046,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP047,OP047,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP048,OP048,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP049,OP049,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP050,OP050,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP051,OP051,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP052,OP052,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP053,OP053,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP054,OP054,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP055,OP055,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP056,OP056,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP057,OP057,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP058,OP058,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP059,OP059,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP060,OP060,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP061,OP061,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP062,OP062,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP063,OP063,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP064,OP064,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP065,OP065,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP066,OP066,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP067,OP067,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP068,OP068,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP069,OP069,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP070,OP070,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP071,OP071,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP072,OP072,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP073,OP073,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP074,OP074,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP075,OP075,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP076,OP076,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP077,OP077,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP078,OP078,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP079,OP079,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP080,OP080,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP081,OP081,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP082,OP082,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP083,OP083,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP084,OP084,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP085,OP085,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP086,OP086,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP087,OP087,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP088,OP088,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP089,OP089,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP090,OP090,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP091,OP091,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP092,OP092,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP093,OP093,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP094,OP094,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP095,OP095,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP096,OP096,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP097,OP097,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP098,OP098,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP099,OP099,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP100,OP100,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP101,OP101,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP102,OP102,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP103,OP103,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP104,OP104,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP105,OP105,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP106,OP106,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel provenance/OP107,OP107,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Orcel integration/OI001,OI001,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI002,OI002,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI003,OI003,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI004,OI004,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI005,OI005,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI006,OI006,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI007,OI007,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI008,OI008,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI009,OI009,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI010,OI010,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI011,OI011,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI012,OI012,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI013,OI013,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI014,OI014,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI015,OI015,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI016,OI016,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI017,OI017,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI018,OI018,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI019,OI019,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI020,OI020,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI021,OI021,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI022,OI022,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI023,OI023,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI024,OI024,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI025,OI025,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI026,OI026,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI027,OI027,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI028,OI028,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI029,OI029,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI030,OI030,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI031,OI031,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI032,OI032,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI033,OI033,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI034,OI034,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI035,OI035,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI036,OI036,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI037,OI037,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI038,OI038,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI039,OI039,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI040,OI040,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI041,OI041,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI042,OI042,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI043,OI043,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI044,OI044,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI045,OI045,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI046,OI046,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI047,OI047,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI048,OI048,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI049,OI049,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI050,OI050,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI051,OI051,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI052,OI052,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI053,OI053,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI054,OI054,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI055,OI055,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI056,OI056,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI057,OI057,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI058,OI058,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI059,OI059,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI060,OI060,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI061,OI061,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI062,OI062,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI063,OI063,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI064,OI064,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI065,OI065,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI066,OI066,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI067,OI067,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI068,OI068,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI069,OI069,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI070,OI070,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI071,OI071,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI072,OI072,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI073,OI073,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI074,OI074,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI075,OI075,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI076,OI076,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI077,OI077,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI078,OI078,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI079,OI079,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI080,OI080,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI081,OI081,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI082,OI082,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI083,OI083,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI084,OI084,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI085,OI085,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel integration/OI086,OI086,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat transplant/AT01,AT01,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT02,AT02,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT03,AT03,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT04,AT04,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT05,AT05,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT06,AT06,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT07,AT07,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT08,AT08,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT09,AT09,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT10,AT10,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT11,AT11,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT12,AT12,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT13,AT13,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT14,AT14,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT15,AT15,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT16,AT16,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT17,AT17,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT18,AT18,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT19,AT19,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT20,AT20,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT21,AT21,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT22,AT22,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT23,AT23,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT24,AT24,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT25,AT25,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT26,AT26,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT27,AT27,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat transplant/AT28,AT28,W01,../implementation-v1/lineage-map.csv,AW01,rights
+lineage,Addat gate/RG0,RG0,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat gate/RG1,RG1,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat gate/RG2,RG2,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat gate/RG3,RG3,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat gate/RG4,RG4,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat gate/RG5,RG5,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat gate/RG6,RG6,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Addat gate/RG7,RG7,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Zain task-backlog/Z-01,Z-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-02,Z-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-03,Z-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-04,Z-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-05,Z-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-06,Z-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-07,Z-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-08,Z-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-09,Z-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-10,Z-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-11,Z-11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-12,Z-12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-13,Z-13,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-14,Z-14,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-15,Z-15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-16,Z-16,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-17,Z-17,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-18,Z-18,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-19,Z-19,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-20,Z-20,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-21,Z-21,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-22,Z-22,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-23,Z-23,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-24,Z-24,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-25,Z-25,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-26,Z-26,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-27,Z-27,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-28,Z-28,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-29,Z-29,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-30,Z-30,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-31,Z-31,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-32,Z-32,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-33,Z-33,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Z-34,Z-34,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Q-00,Q-00,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Q-01,Q-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Q-02,Q-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Q-03,Q-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Q-04,Q-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Q-05,Q-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Q-06,Q-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/B-06,B-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-05,F-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-06,F-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-07,F-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-11,F-11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-20,F-20,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-21,F-21,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-22,F-22,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/N-01,N-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-00,Y-00,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/A-01,A-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/A-02,A-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/B-01,B-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/B-02,B-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/B-03,B-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/B-04,B-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/B-07,B-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-01,F-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-02,F-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-03,F-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-04,F-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-08,F-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-09,F-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-12,F-12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-14,F-14,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-15,F-15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-16,F-16,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-01,G-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-02,G-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-03,G-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-05,G-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-06,G-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-07,G-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-08,G-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-01,L-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/N-02,N-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/N-03,N-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/B-05,B-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-00,C-00,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-01,C-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-02,C-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-03,C-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-04,C-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-05,C-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-06,C-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-07,C-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-08,C-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-09,C-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-10,C-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-11,C-11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-12,C-12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-13,C-13,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-14,C-14,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-15,C-15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-16,C-16,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-17,C-17,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-18,C-18,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-19,C-19,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-20,C-20,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-21,C-21,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-22,C-22,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-23,C-23,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-25,C-25,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-26,C-26,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-28,C-28,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-10,F-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-13,F-13,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-17,F-17,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-18,F-18,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-08,H-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-04,K-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-05,K-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-08,K-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/N-04,N-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/V-01,V-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/X-01,X-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-01,Y-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-24,C-24,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/C-27,C-27,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-00,E-00,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-01,E-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-02,E-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-03,E-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-04,E-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-05,E-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-07,E-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/G-04,G-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-00,H-00,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-01,H-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-02,H-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-03,H-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-05,H-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-06,K-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-07,K-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-02,L-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-03,L-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-04,L-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-05,L-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-06,L-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-07,L-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-08,L-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-09,L-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/L-10,L-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/M-01,M-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/M-02,M-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/M-03,M-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/M-04,M-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/M-05,M-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/M-06,M-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/M-07,M-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/V-04,V-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/V-05,V-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/V-06,V-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/V-07,V-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/V-08,V-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-02,Y-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-03,Y-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-04,Y-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-05,Y-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-06,Y-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-07,Y-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-08,Y-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-10,Y-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/E-06,E-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-04,H-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-07,H-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-02,I-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-03,I-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-04,I-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-05,I-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-06,I-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-07,I-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-08,I-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-09,I-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-10,I-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-11,I-11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-01,K-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-02,K-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-03,K-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-09,K-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-10,K-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/K-11,K-11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-01,D-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-02,D-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-03,D-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-04,D-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-05,D-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-06,D-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-07,D-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/D-08,D-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/S-01,S-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/S-02,S-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/S-03,S-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/S-04,S-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/S-05,S-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/S-06,S-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/W-01,W-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/W-02,W-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/W-03,W-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/W-05,W-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/Y-09,Y-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/H-06,H-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/R-01,R-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/R-02,R-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/R-03,R-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/R-04,R-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/F-19,F-19,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/I-12,I-12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain task-backlog/N-05,N-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PRIV-01,GATE-PRIV-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PRIV-02,GATE-PRIV-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PRIV-03,GATE-PRIV-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-REV-01,GATE-REV-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PLAN-01,GATE-PLAN-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PLAN-02,GATE-PLAN-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PLAN-03,GATE-PLAN-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-M0-EXIT,GATE-M0-EXIT,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-RES-01,GATE-RES-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-TOOL-01,GATE-TOOL-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-ISO-01,GATE-ISO-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-R0A-EXIT,GATE-R0A-EXIT,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PKG-01,GATE-PKG-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PKG-02,GATE-PKG-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PRIV-04,GATE-PRIV-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-SEC-01,GATE-SEC-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-SEC-02,GATE-SEC-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PERF-BASE,GATE-PERF-BASE,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-R0B-EXIT,GATE-R0B-EXIT,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-ID-01,GATE-ID-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-A11Y-01,GATE-A11Y-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-MODEL-01,GATE-MODEL-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-REC-01,GATE-REC-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PERF-01,GATE-PERF-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PERF-02,GATE-PERF-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PERF-03,GATE-PERF-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PERF-04,GATE-PERF-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PERF-05,GATE-PERF-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-R0-EXIT,GATE-R0-EXIT,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-SEC-03,GATE-SEC-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-PERF-07,GATE-PERF-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-CTX-01,GATE-CTX-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-IDE-01,GATE-IDE-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-R1-EXIT,GATE-R1-EXIT,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J01,GATE-J01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J02,GATE-J02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J03,GATE-J03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J04,GATE-J04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J05,GATE-J05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J06,GATE-J06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J07,GATE-J07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J08,GATE-J08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J09,GATE-J09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J10,GATE-J10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J11,GATE-J11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J12,GATE-J12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J13,GATE-J13,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J14,GATE-J14,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J15,GATE-J15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J16,GATE-J16,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J17,GATE-J17,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J18,GATE-J18,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J19,GATE-J19,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J20,GATE-J20,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-MODEL-02,GATE-MODEL-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-USE-01,GATE-USE-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J21,GATE-J21,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain acceptance-gates/GATE-J22,GATE-J22,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-01,CAP-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-02,CAP-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-03,CAP-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-04,CAP-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-05,CAP-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-06,CAP-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-07,CAP-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-08,CAP-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-09,CAP-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-10,CAP-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-11,CAP-11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-12,CAP-12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-13,CAP-13,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-14,CAP-14,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-15,CAP-15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-16,CAP-16,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-17,CAP-17,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-18,CAP-18,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-19,CAP-19,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-20,CAP-20,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-21,CAP-21,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-22,CAP-22,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-23,CAP-23,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-24,CAP-24,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-25,CAP-25,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-26,CAP-26,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-27,CAP-27,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-28,CAP-28,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-29,CAP-29,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-30,CAP-30,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-31,CAP-31,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-32,CAP-32,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-33,CAP-33,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-34,CAP-34,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-35,CAP-35,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-36,CAP-36,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-37,CAP-37,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-38,CAP-38,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-39,CAP-39,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-40,CAP-40,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-41,CAP-41,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-42,CAP-42,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-43,CAP-43,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-44,CAP-44,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-45,CAP-45,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-46,CAP-46,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-47,CAP-47,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-48,CAP-48,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-49,CAP-49,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-50,CAP-50,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-51,CAP-51,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-52,CAP-52,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-53,CAP-53,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-54,CAP-54,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-55,CAP-55,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-56,CAP-56,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-57,CAP-57,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-58,CAP-58,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-59,CAP-59,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-60,CAP-60,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain capability-matrix/CAP-61,CAP-61,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-01,RK-01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-02,RK-02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-03,RK-03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-04,RK-04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-05,RK-05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-06,RK-06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-07,RK-07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-08,RK-08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-09,RK-09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-10,RK-10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-11,RK-11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-12,RK-12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-13,RK-13,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-14,RK-14,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-15,RK-15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-16,RK-16,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-17,RK-17,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-18,RK-18,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-19,RK-19,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-20,RK-20,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-21,RK-21,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-22,RK-22,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-23,RK-23,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-24,RK-24,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain risk-register/RK-25,RK-25,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J01,J01,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J02,J02,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J03,J03,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J04,J04,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J05,J05,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J06,J06,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J07,J07,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J08,J08,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J09,J09,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J10,J10,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J11,J11,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J12,J12,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J13,J13,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J14,J14,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J15,J15,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J16,J16,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J17,J17,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J18,J18,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J19,J19,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J20,J20,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J21,J21,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Zain ux-journeys/J22,J22,W18,../implementation-v1/lineage-map.csv,AW18,Build
+lineage,Orcel gate/G01,G01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G02,G02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G03,G03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G04,G04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G05,G05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G06,G06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G07,G07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G08,G08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G09,G09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G10,G10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G11,G11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G12,G12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G13,G13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G14,G14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G15,G15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G16,G16,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G17,G17,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/G18,G18,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G01,V4-G01,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G02,V4-G02,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G03,V4-G03,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G04,V4-G04,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G05,V4-G05,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G06,V4-G06,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G07,V4-G07,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G08,V4-G08,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G09,V4-G09,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G10,V4-G10,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G11,V4-G11,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G12,V4-G12,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G13,V4-G13,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G14,V4-G14,W19,../implementation-v1/lineage-map.csv,AW19,devices
+lineage,Orcel gate/V4-G15,V4-G15,W19,../implementation-v1/lineage-map.csv,AW19,devices
+prior,A/W04,Main chat and private specialist teams with pinned routes grants budgets cancellation and scoped delegation,W04,../master-plan-v1/requirements.csv,AW04,identity
+prior,A/W11,Main chat and private specialist teams with pinned routes grants budgets cancellation and scoped delegation,W11,../master-plan-v1/requirements.csv,AW11,identity
+prior,A/W12,Main chat and private specialist teams with pinned routes grants budgets cancellation and scoped delegation,W12,../master-plan-v1/requirements.csv,AW12,privacy
+prior,A/W14,Main chat and private specialist teams with pinned routes grants budgets cancellation and scoped delegation,W14,../master-plan-v1/requirements.csv,AW14,connections
+prior,A/W27,Main chat and private specialist teams with pinned routes grants budgets cancellation and scoped delegation,W27,../master-plan-v1/requirements.csv,AW27,experience
+prior,B/W06,Bilingual accessible cross-device input and collaborative verifiable output,W06,../master-plan-v1/requirements.csv,AW06,experience
+prior,B/W08,Bilingual accessible cross-device input and collaborative verifiable output,W08,../master-plan-v1/requirements.csv,AW08,experience
+prior,B/W20,Bilingual accessible cross-device input and collaborative verifiable output,W20,../master-plan-v1/requirements.csv,AW20,devices
+prior,B/W10,Bilingual accessible cross-device input and collaborative verifiable output,W10,../master-plan-v1/requirements.csv,AW10,recovery
+prior,B/W17,Bilingual accessible cross-device input and collaborative verifiable output,W17,../master-plan-v1/requirements.csv,AW17,connections
+prior,B/W23,Bilingual accessible cross-device input and collaborative verifiable output,W23,../master-plan-v1/requirements.csv,AW23,research
+prior,B/W26,Bilingual accessible cross-device input and collaborative verifiable output,W26,../master-plan-v1/requirements.csv,AW26,experience
+prior,B/W27,Bilingual accessible cross-device input and collaborative verifiable output,W27,../master-plan-v1/requirements.csv,AW27,experience
+prior,C/W12,Provenance and erasure with relevant changes commitments and quiet hours,W12,../master-plan-v1/requirements.csv,AW12,privacy
+prior,C/W09,Provenance and erasure with relevant changes commitments and quiet hours,W09,../master-plan-v1/requirements.csv,AW09,recovery
+prior,C/W16,Provenance and erasure with relevant changes commitments and quiet hours,W16,../master-plan-v1/requirements.csv,AW16,experience
+prior,C/W27,Provenance and erasure with relevant changes commitments and quiet hours,W27,../master-plan-v1/requirements.csv,AW27,experience
+prior,D/W07,Teach once and review isolate version repair and roll back,W07,../master-plan-v1/requirements.csv,AW07,skills
+prior,D/W10,Teach once and review isolate version repair and roll back,W10,../master-plan-v1/requirements.csv,AW10,recovery
+prior,D/W22,Teach once and review isolate version repair and roll back,W22,../master-plan-v1/requirements.csv,AW22,skills
+prior,D/W27,Teach once and review isolate version repair and roll back,W27,../master-plan-v1/requirements.csv,AW27,experience
+prior,E/W18,Route unaddressed engineering work and return verified evidence without release,W18,../master-plan-v1/requirements.csv,AW18,Build
+prior,E/W21,Route unaddressed engineering work and return verified evidence without release,W21,../master-plan-v1/requirements.csv,AW21,devices
+prior,E/W27,Route unaddressed engineering work and return verified evidence without release,W27,../master-plan-v1/requirements.csv,AW27,experience
+prior,F/W19,Guide direct parallel watch with interruption per-seat arbitration and fleet proof,W19,../master-plan-v1/requirements.csv,AW19,devices
+prior,F/W20,Guide direct parallel watch with interruption per-seat arbitration and fleet proof,W20,../master-plan-v1/requirements.csv,AW20,devices
+prior,F/W17,Guide direct parallel watch with interruption per-seat arbitration and fleet proof,W17,../master-plan-v1/requirements.csv,AW17,connections
+prior,F/W21,Guide direct parallel watch with interruption per-seat arbitration and fleet proof,W21,../master-plan-v1/requirements.csv,AW21,devices
+prior,G/W23,Separate cited research and independent immutable experiments including documents,W23,../master-plan-v1/requirements.csv,AW23,research
+prior,G/W24,Separate cited research and independent immutable experiments including documents,W24,../master-plan-v1/requirements.csv,AW24,research
+prior,H/W17,Multi-card spending mandates and official monitored alerts with no unauthorized execution,W17,../master-plan-v1/requirements.csv,AW17,connections
+prior,H/W25,Multi-card spending mandates and official monitored alerts with no unauthorized execution,W25,../master-plan-v1/requirements.csv,AW25,finance
+prior,I/W02,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W02,../master-plan-v1/requirements.csv,AW02,recovery
+prior,I/W03,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W03,../master-plan-v1/requirements.csv,AW03,identity
+prior,I/W04,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W04,../master-plan-v1/requirements.csv,AW04,identity
+prior,I/W05,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W05,../master-plan-v1/requirements.csv,AW05,recovery
+prior,I/W13,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W13,../master-plan-v1/requirements.csv,AW13,connections
+prior,I/W08,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W08,../master-plan-v1/requirements.csv,AW08,experience
+prior,I/W09,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W09,../master-plan-v1/requirements.csv,AW09,recovery
+prior,I/W10,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W10,../master-plan-v1/requirements.csv,AW10,recovery
+prior,I/W27,One durable identity cancellation uncertain writes offline reconciliation and redacted receipts,W27,../master-plan-v1/requirements.csv,AW27,experience
+prior,MCP/W13,Complete native manual community hosted and scoped inbound and outbound coverage,W13,../master-plan-v1/requirements.csv,AW13,connections
+prior,MCP/W14,Complete native manual community hosted and scoped inbound and outbound coverage,W14,../master-plan-v1/requirements.csv,AW14,connections
+prior,MCP/W15,Complete native manual community hosted and scoped inbound and outbound coverage,W15,../master-plan-v1/requirements.csv,AW15,connections
+prior,MCP/W27,Complete native manual community hosted and scoped inbound and outbound coverage,W27,../master-plan-v1/requirements.csv,AW27,experience
+prior,COPY/W01,Copy-first with exact evidence and distinct permissions,W01,../master-plan-v1/requirements.csv,AW01,rights
+prior,COPY/W29,Copy-first with exact evidence and distinct permissions,W29,../master-plan-v1/requirements.csv,AW29,release
+prior,TRIAL/W28,Reproducible matched and default comparison with disclosed failures,W28,../master-plan-v1/requirements.csv,AW28,benchmark
+prior,TRIAL/W29,Reproducible matched and default comparison with disclosed failures,W29,../master-plan-v1/requirements.csv,AW29,release
+surface,UX01,Onboarding,W06,UX.csv,AW06,experience
+surface,UX02,Main chat,W30,UX.csv,AW30,experience
+surface,UX03,Bot switcher,W11,UX.csv,AW11,identity
+surface,UX04,Bot creation,W11,UX.csv,AW11,identity
+surface,UX05,Chief of Staff,W11,UX.csv,AW11,identity
+surface,UX06,Provider management,W31,UX.csv,AW31,identity
+surface,UX07,Device center,W19,UX.csv,AW19,devices
+surface,UX08,Live device session,W21,UX.csv,AW21,devices
+surface,UX09,Connection center,W14,UX.csv,AW14,connections
+surface,UX10,Automation studio,W39,UX.csv,AW39,skills
+surface,UX11,Skills library,W22,UX.csv,AW22,skills
+surface,UX12,Research lab,W24,UX.csv,AW24,research
+surface,UX13,Task center,W30,UX.csv,AW30,experience
+surface,UX14,Decision inbox,W08,UX.csv,AW08,experience
+surface,UX15,Memory center,W12,UX.csv,AW12,privacy
+surface,UX16,ZeCard wallet,W36,UX.csv,AW36,finance
+surface,UX17,Activity history,W30,UX.csv,AW30,experience
+surface,UX18,Settings,W30,UX.csv,AW30,experience
+surface,UX19,Privacy controls,W32,UX.csv,AW32,privacy
+surface,UX20,Diagnostics,W40,UX.csv,AW40,recovery
+surface,UX21,Updates,W40,UX.csv,AW40,recovery
+surface,UX22,Error and recovery,W46,UX.csv,AW46,recovery
+founder,D01,independent of Build,W02,README.md,AW02,recovery
+founder,D02,part of Zain,W18,README.md,AW18,Build
+founder,D03,automatic scoped coding,W18,README.md,AW18,Build
+founder,D04,local by default,W06,README.md,AW06,experience
+founder,D05,no mandatory paid infrastructure,W27,README.md,AW27,experience
+founder,D06,no mandatory proprietary cloud,W27,README.md,AW27,experience
+founder,D07,optional hosted BYOK,W31,README.md,AW31,identity
+founder,D08,personal overnight host,W09,README.md,AW09,recovery
+founder,D09,advance warning and deferral,W09,README.md,AW09,recovery
+founder,D10,no implicit transfer,W46,README.md,AW46,recovery
+founder,D11,English and Arabic,W44,README.md,AW44,experience
+founder,D12,copy and rename with provenance,W01,README.md,AW01,rights
+founder,D13,fresh independent EGM reviews,W01,README.md,AW01,rights
+founder,D14,"planning only, commit push integrate and verify checkout",W01,README.md,AW01,rights
+founder,D15,no fabricated evidence,W29,README.md,AW29,release
+founder,D16,approved concepts and delegated decisions,W01,README.md,AW01,rights
+section7,7-1,Identity.,W04,design_draft.md,AW04,identity
+section7,7-2,Devices.,W19,design_draft.md,AW19,devices
+section7,7-3,Provider routing.,W31,design_draft.md,AW31,identity
+section7,7-4,Conversations.,W30,design_draft.md,AW30,experience
+section7,7-5,Memory.,W12,design_draft.md,AW12,privacy
+section7,7-6,Permissions.,W04,design_draft.md,AW04,identity
+section7,7-7,Credentials.,W04,design_draft.md,AW04,identity
+section7,7-8,Scheduling.,W09,design_draft.md,AW09,recovery
+section7,7-9,Execution.,W05,design_draft.md,AW05,recovery
+section7,7-10,Browser control.,W42,design_draft.md,AW42,devices
+section7,7-11,Native device interaction.,W42,design_draft.md,AW42,devices
+section7,7-12,Financial mandates.,W25,design_draft.md,AW25,finance
+section7,7-13,Audit.,W05,design_draft.md,AW05,recovery
+section7,7-14,Notifications.,W43,design_draft.md,AW43,connections
+section7,7-15,Updates.,W40,design_draft.md,AW40,recovery
+section7,7-16,Recovery.,W46,design_draft.md,AW46,recovery
+section9,9-1,Repository structure.,W01,contracts.md,AW01,rights
+section9,9-2,Languages and frameworks.,W01,contracts.md,AW01,rights
+section9,9-3,Runtime boundaries.,W02,contracts.md,AW02,recovery
+section9,9-4,Processes and services.,W02,contracts.md,AW02,recovery
+section9,9-5,Package ownership.,W03,contracts.md,AW03,identity
+section9,9-6,Data models.,W05,contracts.md,AW05,recovery
+section9,9-7,Storage engines.,W05,contracts.md,AW05,recovery
+section9,9-8,Database schemas.,W05,contracts.md,AW05,recovery
+section9,9-9,Migration strategy.,W40,contracts.md,AW40,recovery
+section9,9-10,API contracts.,W03,contracts.md,AW03,identity
+section9,9-11,IPC contracts.,W03,contracts.md,AW03,identity
+section9,9-12,Event schemas.,W03,contracts.md,AW03,identity
+section9,9-13,Task lifecycle.,W05,contracts.md,AW05,recovery
+section9,9-14,Agent lifecycle.,W11,contracts.md,AW11,identity
+section9,9-15,Device lifecycle.,W19,contracts.md,AW19,devices
+section9,9-16,Connector lifecycle.,W14,contracts.md,AW14,connections
+section9,9-17,Permission lifecycle.,W04,contracts.md,AW04,identity
+section9,9-18,Authentication.,W04,contracts.md,AW04,identity
+section9,9-19,Credential storage.,W04,contracts.md,AW04,identity
+section9,9-20,Scheduling.,W09,contracts.md,AW09,recovery
+section9,9-21,Concurrency.,W05,contracts.md,AW05,recovery
+section9,9-22,Resource locking.,W05,contracts.md,AW05,recovery
+section9,9-23,Durable execution.,W05,contracts.md,AW05,recovery
+section9,9-24,Failure recovery.,W46,contracts.md,AW46,recovery
+section9,9-25,Observability.,W40,contracts.md,AW40,recovery
+section9,9-26,Installation.,W40,contracts.md,AW40,recovery
+section9,9-27,Updates.,W40,contracts.md,AW40,recovery
+section9,9-28,Rollback.,W40,contracts.md,AW40,recovery
+section9,9-29,Backup and restoration.,W32,contracts.md,AW32,privacy
+section9,9-30,Cross-platform packaging.,W40,contracts.md,AW40,recovery
+section9,9-31,Dependency management.,W01,contracts.md,AW01,rights
+section9,9-32,CI/CD.,W29,contracts.md,AW29,release
+section9,9-33,Testing architecture.,W28,contracts.md,AW28,benchmark
+section9,9-34,Duplicate events.,W05,contracts.md,AW05,recovery
+section9,9-35,Lost receipts.,W05,contracts.md,AW05,recovery
+section9,9-36,Concurrent approval.,W08,contracts.md,AW08,experience
+section9,9-37,Stale permissions.,W04,contracts.md,AW04,identity
+section9,9-38,Replayed commands.,W05,contracts.md,AW05,recovery
+section9,9-39,Disconnected devices.,W19,contracts.md,AW19,devices
+section9,9-40,Interrupted upgrades.,W40,contracts.md,AW40,recovery
+section9,9-41,Ownership conflicts.,W46,contracts.md,AW46,recovery
+section9,9-42,Expired actions.,W09,contracts.md,AW09,recovery
+section9,9-43,Partial execution.,W21,contracts.md,AW21,devices
+section9,9-44,Provider outages.,W31,contracts.md,AW31,identity
+section9,9-45,Account confusion.,W14,contracts.md,AW14,connections
+section9,9-46,Changed connector schemas.,W14,contracts.md,AW14,connections
+section9,9-47,Incorrect model outputs.,W31,contracts.md,AW31,identity
+section9,9-48,Resource exhaustion.,W05,contracts.md,AW05,recovery
+section9,9-49,Unavailable integrations.,W34,contracts.md,AW34,connections
+section12,12-1,Cold startup.,W02,qualification.md,AW02,recovery
+section12,12-2,Warm startup.,W02,qualification.md,AW02,recovery
+section12,12-3,Idle RAM.,W02,qualification.md,AW02,recovery
+section12,12-4,Idle CPU.,W02,qualification.md,AW02,recovery
+section12,12-5,Battery impact.,W02,qualification.md,AW02,recovery
+section12,12-6,Local command latency.,W06,qualification.md,AW06,experience
+section12,12-7,Voice latency.,W41,qualification.md,AW41,experience
+section12,12-8,Tool discovery.,W15,qualification.md,AW15,connections
+section12,12-9,Connector startup.,W13,qualification.md,AW13,connections
+section12,12-10,Device interaction latency.,W42,qualification.md,AW42,devices
+section12,12-11,Cross-device synchronization.,W35,qualification.md,AW35,devices
+section12,12-12,Crash recovery.,W46,qualification.md,AW46,recovery
+section12,12-13,Task recovery.,W05,qualification.md,AW05,recovery
+section12,12-14,Search latency.,W30,qualification.md,AW30,experience
+section12,12-15,Memory retrieval.,W12,qualification.md,AW12,privacy
+section12,12-16,Large conversation handling.,W30,qualification.md,AW30,experience
+section12,12-17,Large connector catalogs.,W15,qualification.md,AW15,connections
+section12,12-18,Concurrent bot execution.,W11,qualification.md,AW11,identity
+section12,12-19,Concurrent device operation.,W21,qualification.md,AW21,devices
+section12,12-20,Verified completion rate.,W28,qualification.md,AW28,benchmark
+section12,12-21,Unauthorized action rate.,W28,qualification.md,AW28,benchmark
+section12,12-22,Duplicate action rate.,W28,qualification.md,AW28,benchmark
+section12,12-23,Recovery success.,W28,qualification.md,AW28,benchmark
+section12,12-24,User corrections.,W28,qualification.md,AW28,benchmark
+section12,12-25,Time to completion.,W28,qualification.md,AW28,benchmark
+section12,12-26,User effort.,W28,qualification.md,AW28,benchmark
+section12,12-27,Provider cost.,W28,qualification.md,AW28,benchmark
+section12,12-28,Resource consumption.,W28,qualification.md,AW28,benchmark
+section12,12-29,Arabic quality.,W28,qualification.md,AW28,benchmark
+section12,12-30,English quality.,W28,qualification.md,AW28,benchmark
+section12,12-31,Accessibility.,W28,qualification.md,AW28,benchmark
+section12,12-32,Privacy and data exposure.,W28,qualification.md,AW28,benchmark
