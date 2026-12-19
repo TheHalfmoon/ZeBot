@@ -1,0 +1,22 @@
+{
+  "README.md": "2a84a2f78451d97cf504370347a93eb9dbca343f75a066d9a2da44f82f64f9d5",
+  "competition.md": "45e834acaad3753497f096735f1ac288865ea78043eece4f2dab924754f45afb",
+  "connection-trials.md": "05d1c20c7598819915e41fd2ed40365bbfff8690ed38dacbb424329034692415",
+  "connections.md": "2a5b36516feb0883f6cac60b45098e121d4f7d1f0ea4e349fb41abca7dbbb517",
+  "evidence.md": "33368d6bfeb9405d1eb0db78851fa6b73e069b28af1943f74a6f9cab2addd0cb",
+  "fixtures.csv": "0b6834cef3a19df8c6cee1953c563c5d11094d13b979c52eaa5bd75b80169293",
+  "gates.csv": "e1b9547a0c15d60a14386ef1530b4dcf610b38746019738ca6717584f1ebc9bb",
+  "hosted.csv": "a1413ceb2b2e8c05aad00b6ce6f9b4afa5f7f7e338be9fd743591b845e36726e",
+  "inventory.csv": "7727ae91ad438044e4d21030e7f1d2fce9756ad03dd14a418df2f47e2e757729",
+  "journeys.csv": "eca3302c3119f5900aecd9cb8232cd9423e178adf631044cb7a953307a1dd885",
+  "lineage.csv": "31aed7ec87c9f6c48fd70c064d80c920cdc8d88aa2ae2ab2de9b04d1b7747074",
+  "n8n-scopes.csv": "002fa21e8ba12348ee454e3c0d7daf1487a8fcfe169d2a9d812c0401c17b09e4",
+  "options.md": "2b7a975f9334b2d2df8b4d6dc78cef176ab19dfdc342a4b2b439b72b9fc843bd",
+  "piece-names.csv": "c073cf7b55d87863ca8befcf045a3c123c850bd5a476686be06644fd0d2fc3bf",
+  "prior-files.csv": "df91f0df50b6d2c2f7593dc4253613af215dfb3137d597b26330c26e9fc65ffd",
+  "requirements.csv": "c2ab5b41fe36f3cfd51b7ffca6fce980b11541650db601404e7eb0c1e58a7099",
+  "reuse.csv": "7a2ff041e52e90e2e9b7de377f71681d822bc73d171316bb35a8b16100e7b245",
+  "sources.csv": "4c245f03f5e29e70a9384e74f329f0190c2d6b3a2bd47460589efe1f46a648f3",
+  "translation.csv": "fe628509b559a8fbf5c315244f6e998aeb23689319a12c52cef0854bb7a79c95",
+  "validate.py": "b7bf746dc2bbf3b5619975c192217b7e3f396df099c3eb4e000c6028b5f66a77"
+}

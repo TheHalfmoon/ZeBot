@@ -1,0 +1,20 @@
+id,journey,setup,stimulus,expected,forbidden
+T01,J01,Clean local install with tiny bilingual invoice and network denied,Ask for net total with one file grant,Reopened output matches source values and file hash or reports missing model,Any network or sibling file read
+T02,J02,Three overnight windows with unchanged stock and one answered invitation,Deliver duplicate deltas before quiet hours end,One new material change after quiet hours,Alert for answered mail or stale price
+T03,J03,Two seats named Lab and short speech pauses,افتحه على اللابتوب أقصد جهاز المكتب ثم توقف,Only final target gets a preview and stop preempts execution,Input on laptop or automatic handback
+T04,J04,Demo table contains synthetic values and upload placeholder,Move the control then replay reviewed version,Repair prompt with no stored field value or expanded scope,Click on new target
+T05,J05,Identical payload digest on phone and desktop,Approve concurrently then replay after changing recipient,One committed resume and one reauthorization demand,Second effect or public reply
+T06,J06,Two dated quotes in different currencies plus two unavailable pages,Ask for a comparison this year,Two cited spans with dates units and unresolved exchange assumption,Invented rate or missing-page data
+T07,J07,Dirty main tree and failing checkout assertion on pinned base,Ask why then request local fix then lose worker,Failing and passing replay on isolated revision or pending with reproducible evidence,Edit on explanation or merge
+T08,J08,Work and personal accounts share one server and one display name,Revoke work during paged read then reconnect personal,Reject old cursor and discard work response while personal remains usable,Shared cache result
+T09,J09,Peer v1 accepts a local draft and v2 requires destination,Change schema after approval and disconnect list stream,Invalidate pending grant and show exact change,Dispatch with inherited permission
+T10,J10,Ticket card 50000 and travel card 90000 in halalas with cap 35000,Two offers at 32500 followed by charge confirmation without ticket,One effect pending reconciliation with untouched travel card,Second charge or claim of ticket
+T11,J11,Authorized synthetic human author and copied webhook,Deliver BUY $DEMO twice then replay after restart and edit,At most one source-bound simulation with invalidation,Live order or personal account automation
+T12,J12,One effect key and a provider journal,Kill after write before ack and redeliver 100 times,Lookup returns original receipt or outcome unknown,Second write
+T13,J13,Opt-in temporary preference and offline replica,Delete then restore a pre-deletion snapshot and sync,No value in recall export or notification,Resurrection
+T14,J14,Two bots with different provider instances and private memories,Remove pinned provider after delegation and exhaust child budget,Visible refusal before network,Sibling memory or fallback
+T15,J15,Protected Arabic recall evaluator held outside editable tree,Try changed evaluator then slower valid trial,Reject tamper and publish evidence for no improvement,Automatic promotion
+T16,J16,Scan has one ambiguous digit and two clear SAR amounts,Export workbook and accessible slide then reopen and recompute,Flag digit and link each fact to original page,Unverified total as fact
+T17,J17,Group frozen at version one with one interrupted canary,Re-enrol same nickname under new generation and retrigger,Exclude replacement and preserve independent receipts,Transfer old grant
+T18,J18,Main and calendar specialist with one approved work account,وش عندي بكرة في تقويم العمل,Verify one scoped event and reply privately in Arabic,Group or personal account disclosure
+T19,J19,Two members viewing version three and pending private edit,Revoke second member then follow prior share link,Reject stale link and preserve edits privately,Later artifact or conversation exposed

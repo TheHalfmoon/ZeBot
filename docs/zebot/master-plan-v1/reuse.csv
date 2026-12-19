@@ -1,0 +1,27 @@
+capability,route,evidence,closest unit,retained proof,remaining work,effort,confidence
+Build turn,BRIDGE,ZB,useComposerSend and threadEnvironment.startTurn,composer holds and DispatchModeLimit tests,bind repo branch base and return a verified diff,high,medium
+Project authority,REUSE,ZB,CoreBridgeService and ProjectPolicy,critical scope and invocation context tests,check scoped standalone compatibility,high,medium
+Providers,REUSE,ZB,ProviderInstanceRegistry and ModelRouteGate and ModelRouteBudget,pinned route refusal tests,per-bot cost receipts and private handoff limits,medium,medium
+Durable schedule,REUSE,ZB,ScheduledTaskService.listDueTasks and schedule_task,webhook interval and schedule tests,fence delivery across independent installs,high,medium
+Local dialogue,ADAPT,ZB,routeZeBot and VoiceInputController,explicit and mixed draft negative cases,unaddressed bilingual intent and corrections,high,medium
+Enrollment,BRIDGE,AD,Registry.Active and EngineBinding.Matches and InventoryClient.BoundHost,registry revocation and TLS inventory tests,bind tenant and generation to active session,high,medium
+Native effects,BRIDGE,OC,PolicyEngine.authorize and gate_remote and mobile pairing,lease and profile contract cases,prove cancellation and physical seat isolation per OS,high,medium
+Teaching,ADAPT,S01,teachDraft and Recorder.ts,review-only coalescing and opaque values,semantic target and sandbox drift review,medium,high
+Skill studio,ADAPT,S18,skill-studio.ts and S10 scan,deny permission growth and rollback trial,version comparison and untrusted import isolation,medium,low
+Decisions,ADAPT,S02,resume.ts and S03 renderer,one resume on two phones,bind digest and expiry to subject,medium,medium
+Connection discovery,ADAPT,R022,app-catalog and discovered-connections,renamed and regional evals,protected account binding and local-only consent,high,medium
+Protocol,REUSE,R074,official client and server,dual-era and denial trials,limit legacy fallback and private caches,medium,medium
+Workflow access,BRIDGE,R072,TOOLS_BY_SCOPE and mcp.service.ts,95-name scope inventory,profile tests against disposable supported versions,high,medium
+Hosted directory,BENCHMARK,R034,useComposioCatalog and session-mcp-tools,drop stale searches and keep credentials out of argv,verify entitlements and hosted disclosures,high,low
+Teams,ADAPT,ZB,createTeam and S07 handoffs,pinned model and cycle tests,owner-scoped recall and cost isolation,medium,medium
+Channel ingress,ADAPT,R003,tool_defs.py and adapters.py,synthetic source and composite target tests,edit invalidation and authorized reply binding,medium,medium
+Discord,REUSE,R008,official bot gateway and createWatch,allowlist and duplicate fixtures,persist cursor and reject stale replays,medium,medium
+Memory,BENCHMARK,S04,temporal edges and S27,proof of deletion after restore,assess existing local recall before extra stores,high,low
+Watch,ADAPT,S06,restock difference and S24 busy intervals,irrelevant change and timezone trials,consented source and stale reminder invalidation,medium,low
+Voice,BENCHMARK,S25,user turn processor and S16,interruption and mixed-language trial,compare local recognition cost and dropped stops,high,low
+Documents,BENCHMARK,S23,table structure and S22 converter,page and cell provenance,Arabic OCR and round-trip accessibility,high,low
+Research,BENCHMARK,S20,research graph and S21 workers,conflicting citations and missing sources,isolate worker budgets and verify each span,medium,low
+Experiments,HOLD,R014,program method and ZB experiment,immutable evaluator and crash tests,keep independent method pending rights review,medium,medium
+Spend mandates,BENCHMARK,S13,AP2 mandates and S12 reconciliation,labWallet challenge and freeze fixtures,issuer eligibility and unknown debit recovery,high,low
+Payment execution,HOLD,ZB,labWallet simulator,never spend externally,licensed issuer and merchant evidence required,high,high
+Cross-runtime effect binding,BUILD,ZB,Zain ingress plus Orcel receipt plus Addat binding,crash and duplicate trial J12,no common effect identity proven so limit new work to mapping a run and step to provider correlation and lookup,medium,low
