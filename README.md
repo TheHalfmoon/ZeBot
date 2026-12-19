@@ -1,6 +1,22 @@
 # ZeBot
 
-ZeBot is the personal assistant for Zain. The goal is to let people start a task in one conversation, coordinate specialist bots across their own devices, and check the result without chasing progress across different apps.
+ZeBot is a personal AI assistant for desktop and phone. People talk to **Ze** by text or voice, delegate tasks to specialist bots and check results in one conversation. Both apps are primary ways to use Ze.
+
+## Product direction · 20 December 2026
+
+**Ze and Zain Build** are separate products in the same ecosystem. Ze handles everyday requests. When a request includes programming, Ze routes the authorized coding work to Zain Build and brings progress, changes and test results back to the original conversation. The user can keep working in Ze without installing Build. If Build is unavailable, show which step is waiting and let unrelated tasks continue.
+
+**Product references.** Use Grok Bot and Dots to study the everyday assistant experience. Use the Grok Bot and Grok Build pairing as the reference for the relationship between Ze and Zain Build. Study OpenBot, Nod, Orca, Hermes and other candidates for reusable features. Select components through the copy-first review. No single donor dictates Ze's product identity, interface or runtime.
+
+### Acceptance criteria added after V2
+
+Apply these criteria alongside the frozen V2 plan. The mobile companion scope in W35 covers pairing only as one part of the full phone experience.
+
+- **W06, W30, W35** — On a fresh phone with no paired computer or Build installation, start a conversation, choose a bot and complete a supported task using an available model or local capability. Repeat on desktop with no paired phone. Make device and provider requirements visible before dispatch.
+- **W08, W20, W44** — Start by voice on one device, correct the request by text on another linked device and verify a single result in the same thread. Test both directions in Arabic and English. Each app must support starting, inspecting and stopping work within the permissions of its platform.
+- **W18** — Ask Ze to summarize a report and fix a bug in a selected project. Only the authorized engineering context goes to Build. Verify the summary still arrives if Build disconnects, then reconnect and verify one coding task and one result.
+- **W09, W19, W46** — Pairing enables cross-device access. It does not silently move ownership. Overnight work still requires acknowledgement from the selected always-on device. Warn and defer when it is unavailable.
+
 
 **Status** · Design and research. This repository does not yet contain a runnable release.
 
