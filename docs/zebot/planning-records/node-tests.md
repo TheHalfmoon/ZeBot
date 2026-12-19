@@ -1,0 +1,94 @@
+# Historical test cases · node-tests
+
+Passed in the discovery run. The optional Windows suite overlaps with the primary suite. This record contains test names only.
+
+- one physical cursor, parallel isolated worker and phone
+- human takeover revokes instantly and requires idle plus handback
+- expired leases and clock rollback
+- stop revokes all workers
+- no automatic money or message execution
+- one simulated signal per event, never an order
+- Arabic signal
+- ignore {"guild":"100000000000000003"}
+- ignore {"channel":"100000000000000001"}
+- ignore {"author":"100000000000000002"}
+- ignore {"kind":"MESSAGE_UPDATE"}
+- ignore {"human":false}
+- ignore {"original":false}
+- ignore {"id":"x"}
+- ignore {"sentMs":2001}
+- ignore {"text":"BUY OTHER"}
+- ignore {"text":"BUY DEMO and pay"}
+- ignore {"text":"BUY DEMO\nBUY XYZ"}
+- ignore {"text":"Do not BUY DEMO"}
+- ignore {"text":"BUY DЕMO"}
+- ignore {"text":"BUY DEMO https://example.org"}
+- expired on arrival
+- conflicting isolation cannot bypass pause or create parallel cursors
+- twelve scoped previews
+- Arabic phone group and English laptops
+- unknown and low-confidence transcripts clarify
+- tenant boundary and duplicate devices
+- partial results isolate busy and offline targets
+- stop cancels reservations
+- cancelled transcription never reaches inventory
+- reject {"device_epoch":0}
+- reject {"device_id":"dev-0000000000000002"}
+- reject {"os":"ios"}
+- reject {"explicit_pairing_consent":false}
+- reject {"allow_implicit_repair":true}
+- reject {"capability":{"mobile_os":"android","implicit_input_enabled":true}}
+- preview cannot bind a mode or revoke a dedicated lease
+- edits collapse without carrying typed values or raw metadata
+- separate fields, file inputs and bounded waits
+- review stops at first declared submission
+- reject missing, excessive and malformed steps
+- cross-provider delegation, no key or shared bot memory
+- no fallback, cycles or unauthorized edges
+- release automatically consumes one reserved ticket, returning unused cap
+- poor balance never spills to another card
+- freeze releases only the selected card
+- expiry and cancellation are idempotent
+- challenge waits, different bot denied, duplicate event rolls back
+- reject {"quantity":2}
+- reject {"zone":"B"}
+- reject {"merchant":"reseller"}
+- reject {"currency":"USD"}
+- reject {"extras":true}
+- reject {"recurring":true}
+- reject {"event":"other"}
+- reject {"primarySale":false}
+- reject {"allIn":35001}
+- reject {"validUntil":1500}
+- reject {"available":false}
+- reject fractional or negative money
+- restart and two connections cannot double spend
+- unfreezing cannot restore old orders
+- a pending challenge expires without spending
+- ZeBot, fix failing tests
+- ZeBot, fix email validation tests
+- ZeBot, implement push notifications in the app
+- Ze: build an app
+- /ze review the PR
+- زيبوت، أصلح الخطأ في الكود
+- ZeBot, build: adjust the spacing
+- RTL
+- ZeBot,
+- /ze build: order pizza using the app
+- /ze build: order me a pizza
+- ZeBot, fix tests then upload the repo to Dropbox
+- /ze /side foo
+- Ze, read my phone
+- ZeBot, fix tests and push
+- /ze build: /feedback
+- زيبوت، ارسل الكود
+- /ze explain this
+- ZeBot, run autoresearch
+- Zephyr
+- fix tests
+- /side ZeBot, fix tests
+- /zero
+- Quote: ZeBot, fix tests
+- trials enforce budget, reject regressions and ties
+- missing baseline stops the run
+- maximize and recover after candidate crash

@@ -1,0 +1,69 @@
+# Historical test cases · optional
+
+Passed in the discovery run. The optional Windows suite overlaps with the primary suite. This record contains test names only.
+
+- one physical cursor, parallel isolated worker and phone
+- human takeover revokes instantly and requires idle plus handback
+- expired leases and clock rollback
+- stop revokes all workers
+- no automatic money or message execution
+- one simulated signal per event, never an order
+- Arabic signal
+- ignore {"guild":"100000000000000003"}
+- ignore {"channel":"100000000000000001"}
+- ignore {"author":"100000000000000002"}
+- ignore {"kind":"MESSAGE_UPDATE"}
+- ignore {"human":false}
+- ignore {"original":false}
+- ignore {"id":"x"}
+- ignore {"sentMs":2001}
+- ignore {"text":"BUY OTHER"}
+- ignore {"text":"BUY DEMO and pay"}
+- ignore {"text":"BUY DEMO\nBUY XYZ"}
+- ignore {"text":"Do not BUY DEMO"}
+- ignore {"text":"BUY DЕMO"}
+- ignore {"text":"BUY DEMO https://example.org"}
+- expired on arrival
+- conflicting isolation cannot bypass pause or create parallel cursors
+- twelve scoped previews
+- Arabic phone group and English laptops
+- unknown and low-confidence transcripts clarify
+- tenant boundary and duplicate devices
+- partial results isolate busy and offline targets
+- stop cancels reservations
+- cancelled transcription never reaches inventory
+- reject {"device_epoch":0}
+- reject {"device_id":"dev-0000000000000002"}
+- reject {"os":"ios"}
+- reject {"explicit_pairing_consent":false}
+- reject {"allow_implicit_repair":true}
+- reject {"capability":{"mobile_os":"android","implicit_input_enabled":true}}
+- eight mobile fixtures validate against Orcel schema
+- preview cannot bind a mode or revoke a dedicated lease
+- ZeBot, fix failing tests
+- ZeBot, fix email validation tests
+- ZeBot, implement push notifications in the app
+- Ze: build an app
+- /ze review the PR
+- زيبوت، أصلح الخطأ في الكود
+- ZeBot, build: adjust the spacing
+- RTL
+- ZeBot,
+- /ze build: order pizza using the app
+- /ze build: order me a pizza
+- ZeBot, fix tests then upload the repo to Dropbox
+- /ze /side foo
+- Ze, read my phone
+- ZeBot, fix tests and push
+- /ze build: /feedback
+- زيبوت، ارسل الكود
+- /ze explain this
+- ZeBot, run autoresearch
+- Zephyr
+- fix tests
+- /side ZeBot, fix tests
+- /zero
+- Quote: ZeBot, fix tests
+- trials enforce budget, reject regressions and ties
+- missing baseline stops the run
+- maximize and recover after candidate crash

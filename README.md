@@ -4,6 +4,20 @@ ZeBot is the personal assistant for Zain. The goal is to let people start a task
 
 **Status** · Design and research. This repository does not yet contain a runnable release.
 
+## Planning
+
+[Read the ZeBot master plan](docs/zebot/master-plan-v1/README.md) · [Planning records](docs/zebot/planning-records/README.md) · [Astra brief](docs/zebot/planning-records/astra-brief.md)
+
+The first discovery checkpoint covers 19 user journeys and 22,446 inventory records. The architecture is awaiting owner review. No live connector has been qualified.
+
+| Topic | Documents |
+|---|---|
+| Architecture and competition | [Options](docs/zebot/master-plan-v1/options.md) · [Competitive study](docs/zebot/master-plan-v1/competition.md) |
+| MCP and integrations | [Connections](docs/zebot/master-plan-v1/connections.md) · [Trials](docs/zebot/master-plan-v1/connection-trials.md) |
+| Prior work and verification | [Evidence index](docs/zebot/planning-records/evidence-key.md) · [Requirements](docs/zebot/master-plan-v1/requirements.csv) · [Gates](docs/zebot/master-plan-v1/gates.csv) |
+
+Run `python -I docs/zebot/master-plan-v1/validate.py` from the repository root to verify the discovery snapshot.
+
 ## What we are designing
 
 - A main conversation with a Chief of Staff and specialist bots. Each bot can use a different model and a separate set of permissions.
