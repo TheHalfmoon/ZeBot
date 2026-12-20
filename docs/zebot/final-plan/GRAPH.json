@@ -1,0 +1,611 @@
+{
+  "authority": "Frozen W edges and offline projection retained. Supplemental edges from engineering. Full-scope dossier joins do not change the engineering graph or waive prerequisites.",
+  "edges": {
+    "W01": [],
+    "W02": [
+      "W01"
+    ],
+    "W03": [
+      "W02"
+    ],
+    "W04": [
+      "W03"
+    ],
+    "W05": [
+      "W03",
+      "W04"
+    ],
+    "W06": [
+      "W05"
+    ],
+    "W11": [
+      "W04",
+      "W05"
+    ],
+    "W12": [
+      "W04",
+      "W05"
+    ],
+    "W13": [
+      "W04",
+      "W05"
+    ],
+    "W19": [
+      "W04",
+      "W05"
+    ],
+    "W46": [
+      "W05"
+    ],
+    "W07": [
+      "W06"
+    ],
+    "W08": [
+      "W05",
+      "W06"
+    ],
+    "W20": [
+      "W11",
+      "W19"
+    ],
+    "W32": [
+      "W12",
+      "W46"
+    ],
+    "W09": [
+      "W05",
+      "W08",
+      "W46"
+    ],
+    "W30": [
+      "W06",
+      "W08"
+    ],
+    "W42": [
+      "W19",
+      "W20",
+      "W46"
+    ],
+    "W10": [
+      "W07",
+      "W08",
+      "W09",
+      "W30"
+    ],
+    "W14": [
+      "W11",
+      "W13",
+      "W30"
+    ],
+    "W18": [
+      "W05",
+      "W11",
+      "W30"
+    ],
+    "W22": [
+      "W07",
+      "W12",
+      "W13",
+      "W09"
+    ],
+    "W31": [
+      "W11",
+      "W30"
+    ],
+    "W35": [
+      "W19",
+      "W30",
+      "W46"
+    ],
+    "W15": [
+      "W13",
+      "W14"
+    ],
+    "W16": [
+      "W09",
+      "W12",
+      "W14"
+    ],
+    "W17": [
+      "W09",
+      "W11",
+      "W14"
+    ],
+    "W23": [
+      "W11",
+      "W12",
+      "W14"
+    ],
+    "W25": [
+      "W05",
+      "W09",
+      "W11",
+      "W14",
+      "W46"
+    ],
+    "W33": [
+      "W13",
+      "W14"
+    ],
+    "W40": [
+      "W10",
+      "W32"
+    ],
+    "W41": [
+      "W20",
+      "W30",
+      "W31"
+    ],
+    "W21": [
+      "W18",
+      "W19",
+      "W20",
+      "W35",
+      "W42",
+      "W41"
+    ],
+    "W24": [
+      "W18",
+      "W23"
+    ],
+    "W26": [
+      "W08",
+      "W12",
+      "W23",
+      "W30"
+    ],
+    "W34": [
+      "W15",
+      "W33"
+    ],
+    "W36": [
+      "W25",
+      "W46"
+    ],
+    "W37": [
+      "W17",
+      "W25"
+    ],
+    "W39": [
+      "W09",
+      "W22",
+      "W33"
+    ],
+    "W38": [
+      "W11",
+      "W12",
+      "W26",
+      "W31"
+    ],
+    "W43": [
+      "W16",
+      "W17",
+      "W34"
+    ],
+    "W45": [
+      "W36",
+      "W37",
+      "W34"
+    ],
+    "W44": [
+      "W30",
+      "W31",
+      "W38",
+      "W39",
+      "W41",
+      "W43",
+      "W35",
+      "W21",
+      "W24",
+      "W36",
+      "W40"
+    ],
+    "W27": [
+      "W10",
+      "W15",
+      "W16",
+      "W17",
+      "W18",
+      "W20",
+      "W22",
+      "W26",
+      "W40",
+      "W44",
+      "W34",
+      "W32"
+    ],
+    "W28": [
+      "W21",
+      "W24",
+      "W25",
+      "W27",
+      "W45"
+    ],
+    "W29": [
+      "W28"
+    ],
+    "S01": [
+      "W11",
+      "W23",
+      "W26",
+      "W30",
+      "W31",
+      "W35"
+    ],
+    "S02": [
+      "W13",
+      "W14",
+      "W15",
+      "W33",
+      "W34",
+      "W38"
+    ],
+    "S03": [
+      "W09",
+      "W17",
+      "W20",
+      "W25",
+      "W35",
+      "W43",
+      "W46"
+    ],
+    "S04": [
+      "W11",
+      "W30",
+      "W31",
+      "W35",
+      "W38"
+    ]
+  },
+  "waves": [
+    [
+      "W01"
+    ],
+    [
+      "W02"
+    ],
+    [
+      "W03"
+    ],
+    [
+      "W04"
+    ],
+    [
+      "W05"
+    ],
+    [
+      "W06",
+      "W11",
+      "W12",
+      "W13",
+      "W19",
+      "W46"
+    ],
+    [
+      "W07",
+      "W08",
+      "W20",
+      "W32"
+    ],
+    [
+      "W09",
+      "W30",
+      "W42"
+    ],
+    [
+      "W10",
+      "W14",
+      "W18",
+      "W22",
+      "W31",
+      "W35"
+    ],
+    [
+      "W15",
+      "W16",
+      "W17",
+      "W23",
+      "W25",
+      "W33",
+      "W40",
+      "W41"
+    ],
+    [
+      "W21",
+      "W24",
+      "W26",
+      "W34",
+      "W36",
+      "W37",
+      "W39"
+    ],
+    [
+      "W38",
+      "W43",
+      "W45",
+      "S01"
+    ],
+    [
+      "W44",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    [
+      "W27"
+    ],
+    [
+      "W28"
+    ],
+    [
+      "W29"
+    ]
+  ],
+  "critical": [
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W08",
+    "W30",
+    "W31",
+    "W41",
+    "W21",
+    "W44",
+    "W27",
+    "W28",
+    "W29"
+  ],
+  "weightedLength": 86,
+  "criticalScope": "46 weighted V2 orders only. S orders unestimated, no schedule claim.",
+  "supplementalJoin": {
+    "fullOnly": true,
+    "prerequisites": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "W44"
+    ],
+    "before": "W27",
+    "rule": "W44 base fixtures may run alongside S02–04. Repeat affected W44 cells on integrated candidate after all S receipts. Hold full beta and successors for unresolved scope. No reverse S dependency on W44."
+  },
+  "offlineCore": {
+    "W27": [
+      "W10",
+      "W40",
+      "W32"
+    ],
+    "W28": [
+      "W27"
+    ],
+    "W29": [
+      "W28"
+    ],
+    "W10": [
+      "W07",
+      "W08",
+      "W09",
+      "W30"
+    ],
+    "W07": [
+      "W06"
+    ],
+    "W06": [
+      "W05"
+    ],
+    "W05": [
+      "W03",
+      "W04"
+    ],
+    "W03": [
+      "W02"
+    ],
+    "W02": [
+      "W01"
+    ],
+    "W01": [],
+    "W04": [
+      "W03"
+    ],
+    "W08": [
+      "W05",
+      "W06"
+    ],
+    "W09": [
+      "W05",
+      "W08",
+      "W46"
+    ],
+    "W46": [
+      "W05"
+    ],
+    "W30": [
+      "W06",
+      "W08"
+    ],
+    "W40": [
+      "W10",
+      "W32"
+    ],
+    "W32": [
+      "W12",
+      "W46"
+    ],
+    "W12": [
+      "W04",
+      "W05"
+    ]
+  },
+  "coreTrials": [
+    "J01",
+    "J04",
+    "J05",
+    "J12",
+    "J13"
+  ],
+  "profileVariants": {
+    "offlineCore": [
+      "L05",
+      "PE01",
+      "PE02",
+      "PE03"
+    ],
+    "physical": [
+      "T05",
+      "M01",
+      "M02",
+      "M03"
+    ]
+  },
+  "gates": [
+    {
+      "id": "rights",
+      "depends": [],
+      "require": "Per-file grant obligations dependency closure and notice review",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "core"
+    },
+    {
+      "id": "identity",
+      "depends": [
+        "rights"
+      ],
+      "require": "Principal workspace bot and account separation under revocation",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "core"
+    },
+    {
+      "id": "privacy",
+      "depends": [
+        "identity"
+      ],
+      "require": "Erasure through index restore logs notifications and exports",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "core"
+    },
+    {
+      "id": "recovery",
+      "depends": [
+        "identity"
+      ],
+      "require": "Crash matrix with independent external object counts",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "core"
+    },
+    {
+      "id": "connections",
+      "depends": [
+        "recovery",
+        "privacy"
+      ],
+      "require": "Full reconciled operation denominators and observed per-peer evidence",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "connector operations"
+    },
+    {
+      "id": "experience",
+      "depends": [
+        "privacy",
+        "recovery"
+      ],
+      "require": "Saudi Arabic English mixed accessibility and channel handback",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "core"
+    },
+    {
+      "id": "skills",
+      "depends": [
+        "experience",
+        "recovery"
+      ],
+      "require": "Isolated replay drift rejection and signed version rollback",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "workflow publication"
+    },
+    {
+      "id": "devices",
+      "depends": [
+        "identity",
+        "recovery"
+      ],
+      "require": "Per-platform installed proof physical fleet and synthetic load separated",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "native or remote input"
+    },
+    {
+      "id": "Build",
+      "depends": [
+        "identity",
+        "recovery"
+      ],
+      "require": "Independent reproduction retest and dirty work preservation",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "coding"
+    },
+    {
+      "id": "research",
+      "depends": [
+        "privacy"
+      ],
+      "require": "Span citations blind evaluation protected holdout and accessible exports",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "research tools",
+      "conditional": [
+        "Build"
+      ]
+    },
+    {
+      "id": "finance",
+      "depends": [
+        "connections",
+        "recovery"
+      ],
+      "require": "Issuer authorization merchant eligibility sandbox and reconciliation review",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "issuer, merchant or broker separately"
+    },
+    {
+      "id": "benchmark",
+      "depends": [
+        "experience"
+      ],
+      "require": "Independent paired trials and safety confidence bounds",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "core",
+      "conditional": [
+        "finance",
+        "Build",
+        "devices",
+        "connections",
+        "skills",
+        "research"
+      ]
+    },
+    {
+      "id": "release",
+      "depends": [
+        "benchmark",
+        "rights"
+      ],
+      "require": "Owner authorization and independent security packaging rollback and evidence review",
+      "status": "unqualified",
+      "fail": "block affected claim and dependent release",
+      "profile": "core"
+    }
+  ]
+}
