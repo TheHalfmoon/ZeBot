@@ -1,6 +1,6 @@
 {
   "mandate": "6013f7c348ce1e2f3bff16178c22f77710a8f091",
-  "stage": "application comparison",
+  "stage": "W02 evidence blocked",
   "pins": {
     "R018": [
       "made-to-fit-ai/OpenBot",
@@ -544,7 +544,7 @@
   },
   "host": {
     "selected": null,
-    "state": "W02 in progress",
+    "state": "blocked by missing P1 measurements",
     "candidates": [
       {
         "candidate": "A",
@@ -558,7 +558,142 @@
           "disposition": "reference only"
         },
         "command": "node labs/owner-spike/index.ts trial --candidate A --offline --profile report-01",
-        "qualified": false
+        "qualified": false,
+        "entry": "labs/owner-spike/service.ts",
+        "description": "Minimal Zain Layer.launch with in-process view ports",
+        "reason": "Synthetic pass, no physical P1",
+        "maintenance": "Five adapted shared donor modules and one reduced activation graph. No separate app-to-owner protocol.",
+        "observations": [
+          {
+            "run": "final-compare",
+            "platform": "win32",
+            "host": "A",
+            "states": {
+              "empty": 10,
+              "verified": 60,
+              "held": 30,
+              "cancelled": 10,
+              "conflict": 40,
+              "revoked": 10,
+              "expired": 10,
+              "rejected": 10
+            },
+            "duplicates": 0,
+            "revokedAttempts": 0,
+            "samples": {
+              "startMs": {
+                "n": 180,
+                "min": 372.86,
+                "median": 456.465,
+                "p95": 591.83,
+                "max": 1236.13
+              },
+              "ackMs": {
+                "n": 170,
+                "min": 4.36,
+                "median": 6.225,
+                "p95": 8.25,
+                "max": 12.82
+              },
+              "reopenMs": {
+                "n": 180,
+                "min": 354.23,
+                "median": 436.755,
+                "p95": 667.59,
+                "max": 746.52
+              },
+              "settleMs": {
+                "n": 180,
+                "min": 1.66,
+                "median": 4.605,
+                "p95": 14.52,
+                "max": 843.11
+              },
+              "rssBytes": {
+                "n": 180,
+                "min": 102834176,
+                "median": 105736192.0,
+                "p95": 107380736,
+                "max": 108023808
+              },
+              "recoveryPeakKiB": {
+                "n": 180,
+                "min": 104024,
+                "median": 106958.0,
+                "p95": 110684,
+                "max": 111348
+              }
+            }
+          },
+          {
+            "run": "wsl",
+            "platform": "linux",
+            "host": "A",
+            "states": {
+              "empty": 10,
+              "verified": 60,
+              "held": 30,
+              "cancelled": 10,
+              "conflict": 40,
+              "revoked": 10,
+              "expired": 10,
+              "rejected": 10
+            },
+            "duplicates": 0,
+            "revokedAttempts": 0,
+            "samples": {
+              "startMs": {
+                "n": 180,
+                "min": 382,
+                "median": 433.49,
+                "p95": 524.85,
+                "max": 567.48
+              },
+              "ackMs": {
+                "n": 170,
+                "min": 4.63,
+                "median": 6.835,
+                "p95": 11.16,
+                "max": 17.37
+              },
+              "reopenMs": {
+                "n": 180,
+                "min": 381.63,
+                "median": 440.915,
+                "p95": 533.65,
+                "max": 599.77
+              },
+              "settleMs": {
+                "n": 180,
+                "min": 2.3,
+                "median": 4.94,
+                "p95": 10.9,
+                "max": 19.42
+              },
+              "rssBytes": {
+                "n": 180,
+                "min": 118792192,
+                "median": 129126400.0,
+                "p95": 130953216,
+                "max": 131670016
+              },
+              "recoveryPeakKiB": {
+                "n": 180,
+                "min": 121800,
+                "median": 129686.0,
+                "p95": 132372,
+                "max": 133356
+              }
+            }
+          }
+        ],
+        "duplicateEffects": 0,
+        "recovery": "18 cases x 10, including held grants",
+        "revocation": "zero attempts",
+        "evidence": "W02.json",
+        "sourceRevision": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+        "verifiedEntry": "node labs/owner-spike/index.ts trial --candidate A --offline --profile report-01",
+        "failureMode": "missing P1"
       },
       {
         "candidate": "B",
@@ -572,7 +707,142 @@
           "disposition": "reviewed for W02 synthetic host only"
         },
         "command": "node labs/owner-spike/index.ts trial --candidate B --offline --profile report-01",
-        "qualified": false
+        "qualified": false,
+        "entry": "labs/owner-spike/service.ts",
+        "description": "Local Effect service with two external IPC views",
+        "reason": "Synthetic pass, no physical P1",
+        "maintenance": "Same five adapted modules and one local message interface. Product protocol remains unversioned.",
+        "observations": [
+          {
+            "run": "final-compare",
+            "platform": "win32",
+            "host": "B",
+            "states": {
+              "empty": 10,
+              "verified": 60,
+              "held": 30,
+              "cancelled": 10,
+              "conflict": 40,
+              "revoked": 10,
+              "expired": 10,
+              "rejected": 10
+            },
+            "duplicates": 0,
+            "revokedAttempts": 0,
+            "samples": {
+              "startMs": {
+                "n": 180,
+                "min": 356.79,
+                "median": 399.725,
+                "p95": 449.36,
+                "max": 521.52
+              },
+              "ackMs": {
+                "n": 170,
+                "min": 4.22,
+                "median": 5.53,
+                "p95": 8,
+                "max": 9.61
+              },
+              "reopenMs": {
+                "n": 180,
+                "min": 347.92,
+                "median": 376.685,
+                "p95": 425.02,
+                "max": 451.27
+              },
+              "settleMs": {
+                "n": 180,
+                "min": 1.67,
+                "median": 3.815,
+                "p95": 13.41,
+                "max": 19.1
+              },
+              "rssBytes": {
+                "n": 180,
+                "min": 104779776,
+                "median": 105633792.0,
+                "p95": 106340352,
+                "max": 106790912
+              },
+              "recoveryPeakKiB": {
+                "n": 180,
+                "min": 104312,
+                "median": 106740.0,
+                "p95": 109708,
+                "max": 110516
+              }
+            }
+          },
+          {
+            "run": "wsl",
+            "platform": "linux",
+            "host": "B",
+            "states": {
+              "empty": 10,
+              "verified": 60,
+              "held": 30,
+              "cancelled": 10,
+              "conflict": 40,
+              "revoked": 10,
+              "expired": 10,
+              "rejected": 10
+            },
+            "duplicates": 0,
+            "revokedAttempts": 0,
+            "samples": {
+              "startMs": {
+                "n": 180,
+                "min": 386.48,
+                "median": 449.005,
+                "p95": 545,
+                "max": 616.21
+              },
+              "ackMs": {
+                "n": 170,
+                "min": 5.27,
+                "median": 8.025,
+                "p95": 15.18,
+                "max": 23.07
+              },
+              "reopenMs": {
+                "n": 180,
+                "min": 385.3,
+                "median": 449.875,
+                "p95": 573.69,
+                "max": 700.81
+              },
+              "settleMs": {
+                "n": 180,
+                "min": 2.1,
+                "median": 5.065,
+                "p95": 11.92,
+                "max": 18.66
+              },
+              "rssBytes": {
+                "n": 180,
+                "min": 118378496,
+                "median": 128618496.0,
+                "p95": 131026944,
+                "max": 131952640
+              },
+              "recoveryPeakKiB": {
+                "n": 180,
+                "min": 121616,
+                "median": 129424.0,
+                "p95": 132712,
+                "max": 133392
+              }
+            }
+          }
+        ],
+        "duplicateEffects": 0,
+        "recovery": "18 cases x 10, including held grants",
+        "revocation": "zero attempts",
+        "evidence": "W02.json",
+        "sourceRevision": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+        "verifiedEntry": "node labs/owner-spike/index.ts trial --candidate B --offline --profile report-01",
+        "failureMode": "missing P1"
       },
       {
         "candidate": "C",
@@ -586,7 +856,19 @@
           "disposition": "reference only"
         },
         "command": "node labs/owner-spike/index.ts trial --candidate C --offline --profile report-01",
-        "qualified": false
+        "qualified": false,
+        "entry": "labs/owner-spike/hermes.ts",
+        "description": "Hermes start_gateway preflight",
+        "reason": "Automatic cron off. The bootstrap retains cron_run_now_verb on the control socket. No live gateway started.",
+        "maintenance": "Would require removing the manual control path and integrating the session writer. Uncosted.",
+        "observations": null,
+        "duplicateEffects": null,
+        "recovery": "not graded",
+        "revocation": "not graded",
+        "evidence": "W02.json",
+        "sourceRevision": "2819be45678626c000b584c6755068c55085e5bd",
+        "verifiedEntry": "node labs/owner-spike/index.ts trial --candidate C --offline --profile report-01",
+        "failureMode": "screen-rejected"
       },
       {
         "candidate": "D",
@@ -600,8 +882,36 @@
           "disposition": "reference only"
         },
         "command": "node labs/owner-spike/index.ts trial --candidate D --offline --profile report-01",
-        "qualified": false
+        "qualified": false,
+        "entry": "labs/owner-spike/orcel.ts",
+        "description": "Orcel JobStore persist_and_apply",
+        "reason": "Three offline durable_jobs tests passed. append_shared persists a separate journal outside the SQLite decision.",
+        "maintenance": "Would require replacing the journal transaction boundary. Uncosted.",
+        "observations": null,
+        "duplicateEffects": null,
+        "recovery": "not graded",
+        "revocation": "not graded",
+        "evidence": "W02.json",
+        "sourceRevision": "de38c940dab9c067828168f4408f14f3dda63654",
+        "verifiedEntry": "node labs/owner-spike/index.ts trial --candidate D --offline --profile report-01",
+        "failureMode": "screen-rejected"
       }
-    ]
+    ],
+    "requires": [
+      "Windows 11 i5-1135G7 8 GiB",
+      "MacBook Air M1 8 GiB"
+    ],
+    "evidence": [
+      "W02.json",
+      "W02-observations.csv"
+    ],
+    "ranking": [
+      "changed donor modules plus maintained protocol interfaces",
+      "worst installed bytes",
+      "worst cold p95",
+      "A B D C"
+    ],
+    "reopen": "Complete independent recovery review and both physical P1 profiles. No downstream owner work until a measured pass.",
+    "independentReview": "Passed synthetic scope only. Physical review pending."
   }
 }

@@ -1,0 +1,66 @@
+"""Reconcile the recorded W02 observer data. Run after the lab, never as a grader of a real machine."""
+import collections
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+from statistics import median
+
+base = Path(__file__).resolve().parent
+repo = base.parents[2]
+lab = repo / 'labs/owner-spike'
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+def check(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+record = load(base / 'W02.json')
+config = load(repo / 'fixtures/W02.json')
+decision = load(base / 'base-decision.json')
+orders = load(base / 'status.json')['orders']
+check(orders['W02']['testedCommit'] == record['commit'], 'revision drift')
+digest = hashlib.sha256()
+names = sorted(p.name for p in lab.iterdir() if p.suffix in {'.ts', '.json'})
+for name in names + ['../../fixtures/report-01.json', '../../fixtures/W02.json', '../../pnpm-lock.yaml']:
+    digest.update((name + '\0').encode())
+    digest.update((lab / name).read_bytes())
+check(digest.hexdigest() == record['harness'], 'harness drift')
+check(decision['host']['selected'] is None and orders['W03']['state'] == 'blocked',
+      'physical evidence is missing')
+check(sorted(c['candidate'] for c in decision['host']['candidates']) == list('ABCD'), 'shortlist')
+for host in 'CD':
+    check(record['screens']['final-compare-' + host]['state'] == 'screen-rejected', host)
+
+groups = collections.defaultdict(list)
+with (base / 'W02-observations.csv').open(encoding='utf-8', newline='') as stream:
+    for row in csv.DictReader(stream):
+        if row['harness'] == record['harness']:
+            groups[row['run'], row['host']].append(row)
+expected = {(run, host) for host in 'AB' for run in ['final-' + host, 'final-compare', 'wsl']}
+check(set(groups) == expected, 'missing or extra comparison')
+for (run, host), data in sorted(groups.items()):
+    check(collections.Counter(x['cut'] for x in data) == {k: config['repeats'] for k in config['cases']},
+          'missing cut or repetition')
+    summary, = [s for s in record['runs'] if s['host'] == host and s['run'] == run]
+    check(collections.Counter(x['state'] for x in data) == summary['states'], 'state counts')
+    for x in data:
+        cut = x['cut']
+        state = config['cases'][cut]
+        sent = state in ['verified', 'rejected'] or cut in ['no-lookup', 'lost-result']
+        check(x['platform'] == ('linux' if run == 'wsl' else 'win32'), 'platform')
+        check(x['state'] == state and x['writers'] == '1' and x['bridgeLost'] == 'True', cut)
+        check(x['viewsClosed'] == str(cut != 'before-decision'), 'view evidence')
+        check(x['decisions'] == x['outbox'] == str(int(state != 'empty')), 'decision')
+        check(int(x['spent']) == int(sent or cut == 'after-consume'), 'budget')
+        check(int(x['attempts']) == int(sent), 'peer attempts')
+        check(int(x['receipts']) == int(sent and cut != 'no-lookup'), 'receipt')
+        check(int(x['replays']) == config['replays'] == 100, 'delivery count')
+    for metric, values in summary['samples'].items():
+        sample = sorted(float(x[metric]) for x in data if x[metric])
+        check(values == dict(n=len(sample), min=sample[0], max=sample[-1],
+                             median=round(median(sample), 3), p95=sample[math.ceil(.95*len(sample))-1]),
+              'sample drift ' + metric)
+print(f"{sum(map(len, groups.values()))} current cases across {len(groups)} runs. Physical P1 pending.")
