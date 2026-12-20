@@ -1,0 +1,161 @@
+app,kind,name,contract,sourceEvidence,urls,permission,qualification
+linear,tool,get_issue,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,list_comments,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,list_issue_labels,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,list_issue_statuses,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,list_issues,True,contract example|evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/linear/io.n8n.nod/contract.json|https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,list_projects,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,list_teams,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,list_users,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,save_comment,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+linear,tool,save_issue,False,evaluation only,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/linear.ts,unclassified until negotiated,none
+n8n,tool,add_data_table_column,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,add_data_table_rows,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,archive_workflow,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,call_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,create_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,create_data_table,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,create_skill,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,create_workflow_from_code,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,delete_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,delete_data_table_column,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,delete_skill,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,discover_agent_assets,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,discover_skill_source,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,execute_workflow,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,expand_instance_activity,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,explore_node_resources,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_agent_builder_reference,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_agent_session,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_instance_activity,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_instance_context,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_node_types,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_node_usage,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_skill,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_user_preferences,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_workflow_best_practices,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_workflow_details,True,contract example|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/n8n/io.n8n.nod/contract.json|https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_workflow_execution,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_workflow_history,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_workflow_sdk_reference,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_workflow_version,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,get_workflow_versions_diff,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,import_skills_from_source,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,list_agent_sessions,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,list_agent_versions,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,list_credentials,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,list_skill_sources,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,list_workflow_tags,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,mutate_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,resource,n8n://agents/reference,False,resource,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,resource,n8n://instance/context,False,resource,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,prepare_workflow_pin_data,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,publish_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,publish_workflow,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,rename_data_table,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,rename_data_table_column,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,restore_workflow_version,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,revert_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,save_user_preference,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_agents,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_data_tables,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_folders,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_n8n_skills,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_nodes,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_projects,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_workflow_executions,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,search_workflows,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,test_workflow,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,undo_user_preference,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,unpublish_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,unpublish_workflow,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,update_agent_integration,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,update_credential_description,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,update_skill,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,update_user_preference,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,update_workflow,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,validate_agent,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,validate_node_config,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,validate_workflow,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+n8n,tool,verify_agent_mcp_server,False,vendor reference,https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference.md,unclassified until negotiated,none
+notion,tool,notion-ai-search,False,vendor reference,https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-cancel-events,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-create-events,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-list-calendar-resources,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-list-calendars,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-list-contacts,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-list-coworkers-events,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-list-events,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-calendar-update-events,False,vendor reference,https://developers.notion.com/guides/mcp/tools-calendars.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-connector-search,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-convert-page-to-skill,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-attachment,False,vendor reference,https://developers.notion.com/guides/mcp/tools-files.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-comment,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-database,False,vendor reference,https://developers.notion.com/guides/mcp/tools-databases.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-file-upload,False,vendor reference,https://developers.notion.com/guides/mcp/tools-files.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-folder,False,vendor reference,https://developers.notion.com/guides/mcp/tools-files.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-pages,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-pages.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-suggested-edit,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-create-view,False,vendor reference,https://developers.notion.com/guides/mcp/tools-databases.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-delete-comment,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-delete-databases,False,vendor reference,https://developers.notion.com/guides/mcp/tools-databases.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-delete-pages,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-pages.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-download-attachment,False,vendor reference,https://developers.notion.com/guides/mcp/tools-files.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-download-skill,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-duplicate-page,False,vendor reference,https://developers.notion.com/guides/mcp/tools-pages.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-fetch,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-async-task,False,vendor reference,https://developers.notion.com/guides/mcp/tools-pages.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-comments,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-enabled-skills,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-file-content,False,vendor reference,https://developers.notion.com/guides/mcp/tools-files.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-file-download-urls,False,vendor reference,https://developers.notion.com/guides/mcp/tools-files.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-groups,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-self,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-session-status,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-suggested-edit,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-teams,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-tool-access,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-users,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-get-version-changes,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-list-page-backlinks,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-list-pages,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-list-session-events,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-memory-search,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-move-pages,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-pages.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-query-data-sources,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-databases.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-query-meeting-notes,False,vendor reference,https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-query-sessions,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-read-session-event,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-resolve-suggested-edit,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-restore-pages,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-restore-version,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-search,True,contract example|evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/notion/io.n8n.nod/contract.json|https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-search.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-search-agents,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-search-sessions,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-send-message-to-session,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-set-comment-reaction,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-set-discussion-resolved,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-spawn-session,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-stop-session,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-update-comment,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-update-data-source,False,vendor reference,https://developers.notion.com/guides/mcp/tools-databases.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-update-enabled-skills,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-update-folder,False,vendor reference,https://developers.notion.com/guides/mcp/tools-files.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-update-page,False,evaluation only|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/evals/src/world/notion.ts|https://developers.notion.com/guides/mcp/tools-pages.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-update-view,False,vendor reference,https://developers.notion.com/guides/mcp/tools-databases.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-upload-skill,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-view-version,False,vendor reference,https://developers.notion.com/guides/mcp/tools-comments.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+notion,tool,notion-wait-session,False,vendor reference,https://developers.notion.com/guides/mcp/tools-skills-agents.md|https://developers.notion.com/guides/mcp/tools-faqs.md,unclassified until negotiated,none
+qontext,tool,qontext_cat,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_create_file,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_find,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_get_folder_rules,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_grep,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_ls,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_mkdir,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_mv,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_rm,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,qontext_write,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,retrieval-tool,True,contract example|vendor reference,https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/qontext/io.n8n.nod/contract.json|https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none
+qontext,tool,send_feedback,False,vendor reference,https://docs.qontext.ai/interfaces/MCP.md,unclassified until negotiated,none

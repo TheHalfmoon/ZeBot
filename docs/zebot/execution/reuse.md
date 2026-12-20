@@ -2,6 +2,8 @@
 
 ## W02
 
+The follow-up review reproduced a missing target after verification and a null input that consumed a reservation. The 18-case runner rechecks successful evidence at startup, refuses missing or invalid input before spending and separately delivers every duplicate even when approval was lost. All 18 cases plus four additional cases passed independent in-memory review. The earlier 14-case runner is retained only as historical evidence.
+
 The seven Zain runtime entries and two donor test files are recorded in [rights.json](../../../tools/intake/rights.json). Each unit joins to the commit, path, symbol and donor Git blob by unit ID. Admission checks cover the actual extracted files, test suite and notices. The private review inspected the Zain NOTICE and pinned T3 Code at [v0.1.7](https://github.com/pingdotgg/t3code/tree/322f6544dfad0a3c8a0c8cbecf2c7f7874b14268), copyright 2026 T3 Tools Inc. Retain the [MIT notice](../../../labs/owner-spike/notices/T3-Code-LICENSE.txt) and [Effect 4.1.2 license](../../../labs/owner-spike/notices/Effect-LICENSE.txt). Authorization covers this synthetic comparison. No product data enters Node SQLite.
 
 | Units | What runs and how to reproduce it |

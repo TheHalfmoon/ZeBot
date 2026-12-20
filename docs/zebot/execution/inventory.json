@@ -1,0 +1,64 @@
+{
+  "asOf": "2026-12-20",
+  "review": "Initial public discovery. No authenticated account inspection.",
+  "frozen": {
+    "rows": 22446,
+    "orcel": 768
+  },
+  "direct": {
+    "apps": 4,
+    "samples": 4,
+    "tools": 158,
+    "resources": 2,
+    "live": null
+  },
+  "composio": {
+    "fallback": [
+      "gmail",
+      "googlecalendar",
+      "googledrive",
+      "googlesheets",
+      "googledocs",
+      "slack",
+      "outlook"
+    ],
+    "candidates": 2573,
+    "advertisedTools": 146385,
+    "advertisedTriggers": 740,
+    "namedTools": 1158,
+    "namedTriggers": 75,
+    "servicesWithNames": [
+      "gmail",
+      "googlecalendar",
+      "googledocs",
+      "googledrive",
+      "googlesheets",
+      "linear",
+      "notion",
+      "outlook",
+      "sentry",
+      "slack"
+    ],
+    "eligible": null
+  },
+  "rows": 6766,
+  "product": {
+    "Grok": 324,
+    "Grok Bot": 634,
+    "Nod": 894,
+    "OpenBot": 225,
+    "Orca Bots": 14,
+    "Orca": 39,
+    "Hermes": 15,
+    "Dots": 20,
+    "MCP": 20,
+    "ZeBot": 775,
+    "Composio": 3806
+  },
+  "status": {
+    "untested": 2370,
+    "provider-dependent": 4207,
+    "unsupported": 25,
+    "unverified discovery": 164
+  }
+}

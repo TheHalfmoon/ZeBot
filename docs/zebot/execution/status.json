@@ -72,8 +72,8 @@
         "C75",
         "C76"
       ],
-      "state": "eligible",
-      "testedCommit": null,
+      "state": "blocked-qualification",
+      "testedCommit": "0d21a05c33c5defc6ce3a53e3fcd77673f891628",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -84,17 +84,32 @@
         "node labs/owner-spike/index.ts trial --candidate B --offline --profile report-01",
         "node labs/owner-spike/index.ts trial --candidate C --offline --profile report-01",
         "node labs/owner-spike/index.ts trial --candidate D --offline --profile report-01",
-        "node tools/intake/parity.ts --order W02 --offline"
+        "node tools/intake/parity.ts --order W02 --offline",
+        "python -I docs/zebot/execution/check-recovery.py",
+        "python -I docs/zebot/execution/check-coverage.py"
       ],
-      "results": null,
-      "failures": [],
+      "results": "Windows and disconnected WSL each passed 35/35. 180 comparisons per host in each environment with zero duplicates. No qualified host. Repeated independent synthetic checks passed, including 4 additional probes. Both production-dependency-only lab packages ran 18 cases per candidate.",
+      "failures": [
+        "C retained manual execution. D lacks one atomic decision.",
+        "Initial control and IPC issues corrected and rerun.",
+        "Superseded harness missed artifact loss and invalid JSON. Fixed and retested in the 18-case harness."
+      ],
       "skipped": [
-        "not run"
+        "Native packaged application, physical reference machines, battery and real service calls"
       ],
-      "receipts": [],
+      "receipts": [
+        "W02.json",
+        "W02-observations.csv",
+        "BASE-DECISION.md",
+        "base-decision.json",
+        "reuse.md"
+      ],
       "rollback": "Remove test profile and keep the selected baseline unchanged.",
-      "blockers": [],
-      "next": "Start independent controls"
+      "blockers": [
+        "Two P1 physical profiles with full UI",
+        "Independent confirmation of P1 resources and packaged recovery"
+      ],
+      "next": "Finish W02 on both physical targets under ADR 01 before W03."
     },
     "W03": {
       "order": "W03",
@@ -2280,5 +2295,10 @@
     "fixture": 0,
     "sandbox": 0,
     "live": 0
-  }
+  },
+  "mandate": "6013f7c348ce1e2f3bff16178c22f77710a8f091",
+  "supplement": "supplemental-orders.json",
+  "base": "base-decision.json",
+  "featureCoverage": "feature-parity.csv",
+  "inventory": "inventory.json"
 }

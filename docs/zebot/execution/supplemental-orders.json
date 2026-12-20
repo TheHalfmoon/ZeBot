@@ -1,0 +1,62 @@
+{
+  "mandate": "6013f7c348ce1e2f3bff16178c22f77710a8f091",
+  "policy": "Additional obligations outside frozen V2. A prerequisite must have a verified receipt. Never qualify an entire platform from a donor probe.",
+  "orders": [
+    {
+      "id": "S01",
+      "title": "Provider-specific research, creative work and living pages",
+      "requires": ["W11","W23","W26","W30","W31","W35"],
+      "state": "blocked",
+      "donors": ["C02","C11","C12","C34","C47"],
+      "accept": "Exercise each S01 feature-parity case with an enabled and a disabled capability on phone and desktop. Inspect citations, asset provenance, edit history, sharing and revocation. Show a precise unavailable state when the capability is absent.",
+      "negative": "Disable media support after upload and verify that the file is neither transferred to another provider nor published.",
+      "rollback": "Disable the capability and retain existing local originals."
+    },
+    {
+      "id": "S02",
+      "title": "Organization connectors, interactive apps and private deployment controls",
+      "requires": ["W13","W14","W15","W33","W34","W38"],
+      "state": "blocked",
+      "donors": ["C60","C61","C62","C19"],
+      "accept": "Verify every S02 feature-parity case in an isolated organization with explicit administrator and member roles. Include private infrastructure, scoped app surfaces, session refresh and revocation. Record unresolved deployment differences.",
+      "negative": "Untrusted app content requests a broader scope. Deny it without a second execution path or leaked account details.",
+      "rollback": "Withdraw the app session and remove access grants without changing the local owner."
+    },
+    {
+      "id": "S03",
+      "title": "Personal host continuity, communication and plan differences",
+      "requires": ["W09","W17","W20","W25","W35","W43","W46"],
+      "state": "blocked",
+      "donors": ["C03","C05","C10","C25","C26"],
+      "accept": "Use isolated test destinations and paper transactions for every S03 case. Demonstrate explicit local host preparation, eligible phone features, interruption and plan-specific unavailability. Report hosted-only differences.",
+      "negative": "Sleep the designated owner before acknowledgement. No call, booking, purchase or substitute owner may appear.",
+      "rollback": "Cancel pending work and withdraw synthetic permissions."
+    },
+    {
+      "id": "S04",
+      "title": "Provider-specific agent session portability",
+      "requires": ["W11","W30","W31","W35","W38"],
+      "state": "blocked",
+      "donors": ["C02","C11","C12"],
+      "accept": "Resume each S04 session type where its protocol is supported. Separate scopes, account storage, working files and plugin policy. Record unsupported protocol features.",
+      "negative": "Refuse resume after a principal change or a capability reduction with no implicit network fallback.",
+      "rollback": "Detach the adapter, preserve the conversation and revoke only its device handle."
+    }
+  ],
+  "providerGate": {
+    "orders": ["W11","W30","W31","W35"],
+    "cases": ["B12","B13","B14","B15","B16","B17","B22","C11","C12","C13","C14","C15","C21","C24"],
+    "targets": ["Windows","macOS","Linux","Android","iOS"],
+    "routes": [
+      {"bot":"Ze","provider":"synthetic-A","account":"a1","model":"same"},
+      {"bot":"Chief of Staff","provider":"synthetic-A","account":"a2","model":"same"},
+      {"bot":"Secretary","provider":"synthetic-B","account":"b1","model":"other"},
+      {"bot":"Custom","provider":"local","account":"local-only","model":"offline"}
+    ],
+    "fields": ["provider","account","model","endpoint","secretReference","capabilities","contextLimit","budget","toolScope","memoryScope","fallbackPolicy"],
+    "actions": ["start four concurrent runs with independent redacted endpoint logs","change only Secretary and require explicit history consent","restart with one in-flight change and reconnect a phone","disable one provider","revoke one account key","exhaust a delegated budget","remove a required tool","restore a previous selection","verify task override and actual responder","inspect export and transcript for secret leakage"],
+    "forbid": ["cross-account requests","cross-bot context leakage","unconsented history transfer","unapproved fallback","repeated effects","device secrets outside the protected store"],
+    "state": "blocked",
+    "liveQualified": []
+  }
+}

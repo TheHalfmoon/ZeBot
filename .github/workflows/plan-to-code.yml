@@ -15,6 +15,10 @@ jobs:
           persist-credentials: false
       - name: Check frozen plan
         run: python3 -I docs/zebot/master-plan-v2/validate.py
+      - name: Reconcile host evidence and coverage
+        run: |
+          python3 -I docs/zebot/execution/check-coverage.py
+          python3 -I docs/zebot/execution/check-recovery.py
       - name: Acquire pinned tools
         shell: bash
         run: |
@@ -41,3 +45,4 @@ jobs:
           pnpm exec tsc --noEmit
           node --test "acceptance/*.test.mjs"
           node tools/intake/parity.ts --order W01 --offline
+          node tools/intake/parity.ts --order W02 --offline
