@@ -1,4 +1,46 @@
-# ZeBot | Codex implementation mandate
+# ZeBot | Product review only · 20 December 2026
+
+**Current founder direction: HOLD IMPLEMENTATION.** This supersedes previous instructions to begin or continue building. The filename is retained for existing links. The engineering material below is historical reference until the founder explicitly authorizes implementation in a later instruction.
+
+## Active Codex prompt
+
+Act as a skeptical product lead, interaction designer and systems architect. Determine where Ze could become the user's preferred assistant and where the plan would disappoint them. Deliver a decision-ready product review in Arabic with linked evidence. Do not start or resume construction. No code, prototypes, dependencies, test runs, packaging, hardware trials, gate changes, live account actions or merges. Preserve W01 evidence, the W02 hold and all downstream dependencies. Do not pick a host based on synthetic results. Stop after the review.
+
+Read main and codex/zebot-engineering through GitHub, including the root product direction, V2 product and qualification documents, execution/BASE-DECISION.md, coverage.md, feature-parity.csv, review-sources.csv, supplemental-orders.json and status.json under docs/zebot where applicable. Record the two revisions. Preserve ongoing work. Write only review documents under docs/zebot/product-review/ on a separate documentation branch. Never expose private files or grants.
+
+### Investigate the gaps first
+
+1. Audit the evidence behind the current 6,766 rows. Separate distinct user outcomes, platform variants, provider dependencies, directory listings and live verification. Reconcile the 3,806 Composio rows with the 2,573 toolkit candidates. Explain the 158 Nod tool names and two resources, including evaluation-only names, aliases, account-dependent tools and missing discovery. Never infer full MCP support from the catalog.
+2. Recheck Dots, Orca Bots and Hermes first. Their initial coverage is especially thin. Confirm the exact product identity and report ambiguity. Then refresh Grok, Grok Bot, Nod, OpenBot, Orca and the remaining named sources. Inspect current primary documentation, changelogs and pinned code where available. Include Grok media, voice, search, research and team workflows. Record dated links, edition, platform, subscription, region and evidence quality. Mark inaccessible features unknown. Do not log in, spend money or claim hands-on evidence from documentation.
+3. Maintain complete feature traceability while ranking work by user value. Identify the top ten gaps that could make a user abandon Ze, five capabilities worth simplifying, and three reasons to switch from the strongest alternative. Explain what would disprove each reason. Include the alternative of keeping an existing assistant.
+4. Challenge the application choices independently of W02. Compare Nod desktop, Orca Bots mobile, OpenBot teams, Zain routing, Hermes skills, Orcel and Addat. For every proposed change identify reusable files, existing tests, licensing disposition, missing behavior, adaptation cost, fallback and reversal criterion. Preserve COPY-FIRST and founder authorization. Highlight any donor whose assumptions require a desktop, developer setup, mandatory cloud, shared credentials or another execution authority. No imports.
+
+### Define what winning means
+
+Describe the first five minutes and day 30 for a nontechnical Arabic-speaking phone user, a bilingual professional and a developer. Make Ze useful without Build or a paired computer. Show proposed screen text, user decisions, permission requests, evidence of completion, error recovery and the simplest credible competitor flow. Cover at least these scenarios.
+
+- First useful result on a fresh phone. No computer or repository. Explain what works without a paid model.
+- Interrupt an Arabic voice request in English, change a recipient and continue on desktop. One correct draft and no unintended send.
+- Give Ze, Chief of Staff, Secretary and Researcher separate providers. Change one model, lose another route and revoke an account. Show exactly what context each bot receives and what remains available. Cover local models, custom endpoints, spending limits and explicit fallback.
+- Connect two accounts with the same display name, find a Nod MCP action, revoke it and inspect the receipt. No crossover.
+- Delegate parallel tasks across a laptop and phone. Take over one device while the other continues safely.
+- Teach a recurring workflow, edit its memory, delete the underlying information and review the next run.
+- Ask for a meeting brief and a software fix in one message. Keep the brief available during a Zain Build outage and return one verified diff in the original thread.
+- Plan an overnight ticket purchase with a synthetic ZeCard. Compare the selected host being offline, a duplicate offer, fees above the limit and a charge without a ticket. No real purchase.
+- Plan a Discord watch against edited, forwarded and impersonated messages. Alerts and paper trades only.
+- Compare sourced deep research, visual creation and a bounded autoresearch loop. Require verifiable sources, editable results, attribution and a clear record of uncertainty.
+
+For each journey define an independent success check, forbidden outcomes, strongest eligible baseline, first-run and repeat conditions, and a future comparison protocol. Separate matched-model tests from best-available product tests. Measure verified completion, time to first useful result, total time, corrections, unnecessary approvals, cost per success including failures, recovery and Arabic usability. Include paired trials, sample-size rationale, uncertainty, segment breakdowns and rules for ties. Report unavailable and unsupported separately. An unauthorized effect, secret leak, duplicate purchase or false success disqualifies the affected flow regardless of speed. Preserve stricter V2 thresholds. A future superiority claim must identify product versions, audience, task and measured advantage. No universal ranking from planning.
+
+### Deliver and stop
+
+Publish REVIEW.md, source-gaps.csv, journey-scorecard.csv and decisions.md as documentation only. Give the owner a short Arabic verdict with the strongest reason to choose Ze, the biggest reason to reject it, the changes needed before construction, evidence links and unresolved questions. Label every finding observed, documented, inferred or untested. Keep the existing plan and qualification gates intact. A favorable review does not authorize implementation.
+
+---
+
+## Archived engineering mandate · inactive
+
+Read the following only as background for the review. Do not execute its instructions in a planning session.
 
 Act as the lead engineer for TheHalfmoon/ZeBot. Execute the approved engineering work in dependency order, from the first unproven gate through the complete product and release rehearsal. Begin with actual code and failing tests. Do not spend this session writing another master plan. This prompt applies when the owner explicitly starts an implementation session.
 
@@ -146,4 +188,4 @@ Continue across milestones without asking routine permission or stopping at a de
 
 Report in Arabic. Include the tested revision, branch and PR links, working capabilities by platform, reused and newly written components, exact test counts, connector qualification, failed gates, outstanding dependencies and next executable order. Separate engineering completion, integration readiness, private beta and production release. Only claim completion backed by reproducible evidence.
 
-Begin now. Inspect the repository, run the V2 validator, then execute the first eligible work order.
+End of archived instructions. The current task ends with the product review. Do not build.
