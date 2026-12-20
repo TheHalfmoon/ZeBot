@@ -5,7 +5,120 @@
     "node": "26.12.1",
     "packageManager": "pnpm@12.14.0"
   },
-  "publicImports": [],
+  "publicImports": [
+    {
+      "unit": "C11",
+      "destination": "labs/owner-spike/budget.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/modelGateway/ModelRouteBudget.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Unchanged budget tracker. Caller restores the one-unit fixture reservation from the transaction.",
+      "sha256": "183003ee056d1efa58b15d5f477ba3b37bf9b71de635bced07284a74275abdbd",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C12",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/provider/ProviderInstanceRegistry.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Extract resolveEntryEnabled and replace discovery with the sole local profile.",
+      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C14",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/orchestration-v2/Orchestrator.migration.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Adapt effect status and lease transitions. Only a consumed running row becomes unknown on process loss.",
+      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C15",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/orchestration-v2/RunReceiptCompaction.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Extract accepted/rejected receipt schema and insert-if-absent semantics. Bind principal and content.",
+      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C16",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/orchestration-v2/RunReceiptCompaction.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Adapt applied dispatch reconciliation to the independent synthetic peer and require principal and grant.",
+      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C75",
+      "destination": "labs/owner-spike/sqlite.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "packages/shared/src/nodeSqliteClient.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Unchanged Effect SQL adapter including read and checkpoint workers. Synthetic SQLite only.",
+      "sha256": "e62a4f0df2ae16c407097f47499dce59eded8e05c6fbd917a2e4ddf74092b2a8",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C76",
+      "destination": "labs/owner-spike/schedule.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/scheduledTasks/Schedule.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Replace the Build contracts import with local schedule variant types. Retain date arithmetic.",
+      "sha256": "e217f77b0979c0971fc53071686ad5bbf7b8f9e954f5cbd3edc79bf21a53c5d5",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    }
+  ],
   "units": {
     "C01": {
       "key": "ZB",
@@ -104,7 +217,7 @@
       "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
       "symbol": "ModelRouteBudgetTracker",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W02 synthetic host only"
     },
     "C12": {
       "key": "ZB",
@@ -113,7 +226,7 @@
       "blob": "8909410b571428186042af76563cc30bc6542911",
       "symbol": "ProviderInstanceRegistry",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W02 synthetic host only"
     },
     "C13": {
       "key": "ZB",
@@ -131,7 +244,7 @@
       "blob": "c20a76125e06431a708ad635eb47947e5add8069",
       "symbol": "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W02 synthetic host only"
     },
     "C15": {
       "key": "ZB",
@@ -140,7 +253,7 @@
       "blob": "c2b4ea238d5b5f3dcbf4e0dbaf396586a5d66e96",
       "symbol": "CommandReceiptStoreV2",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W02 synthetic host only"
     },
     "C16": {
       "key": "ZB",
@@ -149,7 +262,7 @@
       "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
       "symbol": "reconcileOrphanedRunReceipts",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W02 synthetic host only"
     },
     "C17": {
       "key": "ZB",
@@ -680,7 +793,7 @@
       "blob": "a5f58e66773f162473b212e3e4f5f313fcbb95bb",
       "symbol": "SqliteClientConfig|layer",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W02 synthetic host only"
     },
     "C76": {
       "key": "ZB",
@@ -689,7 +802,7 @@
       "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
       "symbol": "nextScheduledRunAt|isMissedFixedTimeRun",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W02 synthetic host only"
     }
   },
   "adaptations": [
@@ -715,6 +828,55 @@
         "AW01",
         "Q16"
       ]
+    }
+  ],
+  "dependencyNotices": [
+    {
+      "package": "effect@4.1.2",
+      "notice": "labs/owner-spike/notices/Effect-LICENSE.txt",
+      "noticeSha256": "774c3bc5924ad8ae6c5a75f1c53db13feb238ade15989625c513d07b60dedf30"
+    }
+  ],
+  "testImports": [
+    {
+      "unit": "C11",
+      "destination": "acceptance/W02.donor.test.mjs",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/modelGateway/ModelRouteBudget.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "Preserve test bodies with node:test assertion shim",
+      "changes": "Test imports and assertion runner only",
+      "sha256": "2e67a1664ac15c0436201251e42b5a393dc629b5f6027adaaa4d8d5bfd3c25eb",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.test.ts",
+      "blob": "5bf1759299bdcce101697e5941be82b3d2e625f9",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "symbol": "ModelRouteBudget test suite"
+    },
+    {
+      "unit": "C76",
+      "destination": "acceptance/W02.donor.test.mjs",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/scheduledTasks/Schedule.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "Preserve test bodies with node:test assertion shim",
+      "changes": "Test imports and assertion runner only",
+      "sha256": "2e67a1664ac15c0436201251e42b5a393dc629b5f6027adaaa4d8d5bfd3c25eb",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43",
+      "path": "apps/server/src/scheduledTasks/Schedule.test.ts",
+      "blob": "0941c7392ff94adc127bad8e612254817deb83ce",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "symbol": "Schedule test suite"
     }
   ]
 }

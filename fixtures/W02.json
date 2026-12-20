@@ -1,0 +1,24 @@
+{
+  "schema":1,
+  "inputs":"report-01",
+  "cases":{
+    "before-decision":"empty",
+    "after-outbox":"verified",
+    "after-consume":"held",
+    "after-write":"verified",
+    "before-receipt":"verified",
+    "after-receipt":"verified",
+    "before-verify":"verified",
+    "after-verify":"verified",
+    "cancelled":"cancelled",
+    "changed-input":"conflict",
+    "no-lookup":"held",
+    "revoked":"revoked",
+    "expired":"expired",
+    "forged-total":"rejected"
+  },
+  "repeats":10,
+  "replays":100,
+  "now":"2026-07-03T17:00:00.000Z",
+  "deadline":"2026-07-03T17:01:00.000Z"
+}

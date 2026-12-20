@@ -33,10 +33,10 @@ export function rejectHooks(root:string){
   }
 }
 export function verifyRights(raw:string){
-  if(sha(raw)!=='e4b90ffacdd58f44e6e714e26e2f138f6bdc90d58a9fb7af112a98ce586a3440')throw Error('rights digest')
+  if(sha(raw)!=='5566ea1c2d1fdb13c30f9f95e63b738c6595c3a8c4f7747976ffdd6196a87b20')throw Error('rights digest')
   const rights=JSON.parse(raw)
   assert.equal(rights.scope,'synthetic')
-  assert.equal(rights.publicImports.length,0)
+  assert.equal(rights.publicImports.length,7)
   assert.equal(Object.keys(rights.units).length,76)
   return rights
 }
@@ -52,6 +52,12 @@ export function check(root:string) {
   verifyManifests(root,['pnpm-lock.yaml','package.json','pnpm-workspace.yaml',
     ...projects.map(p=>p.path+'/package.json')])
   const rights=verifyRights(text('tools/intake/rights.json'))
+  for(const record of [...rights.publicImports,...rights.testImports,...rights.dependencyNotices]){
+    assert.equal(sha(readOrdinary(root,record.notice)),record.noticeSha256,'changed notice')
+    if(record.destination){
+      assert.equal(sha(readOrdinary(root,record.destination)),record.sha256,'changed extraction')
+    }
+  }
   for(const record of rights.adaptations) {
     assert.ok(readOrdinary(root,record.notice).toString().includes(record.blob), 'missing provenance notice')
     readOrdinary(root,record.destination)

@@ -1,7 +1,7 @@
 import {strict as assert} from 'node:assert'
 import {readFileSync} from 'node:fs'
 import {check} from './index.ts'
-import {blob} from './notice-check.ts'
+import {blob,readOrdinary} from './notice-check.ts'
 import {execFileSync} from 'node:child_process'
 import {resolve} from 'node:path'
 const json=(file:string)=>JSON.parse(readFileSync(file,'utf8'))
@@ -19,12 +19,18 @@ export function parity(order:string){
     const pin=src.pin??rights.units[src.unit]
     assert.equal(pin.path,src.sourcePath)
     assert.equal(pin.commit,src.sha)
+    const files=process.env['ZEBOT_FILES_'+pin.key]
     const local=process.env['ZEBOT_SOURCE_'+pin.key]
+    if(files&&['R023','R191'].includes(pin.key)){
+      assert.equal(blob(readOrdinary(resolve(files),pin.path)),pin.blob,src.unit)
+      compared.push(src.unit)
+      continue
+    }
     if (local) {
       const bytes=execFileSync('git',['-C',resolve(local),'show',pin.commit+':'+pin.path],{maxBuffer:8_000_000})
       assert.equal(blob(bytes),pin.blob,src.unit)
       compared.push(src.unit)
-    } else if(process.env.ZEBOT_REQUIRE_SOURCE==='1' && ['ZB','AD'].includes(pin.key))throw Error('missing donor '+pin.key)
+    } else if(process.env.ZEBOT_REQUIRE_SOURCE==='1' && (order==='W02'||['ZB','AD'].includes(pin.key)))throw Error('missing donor '+pin.key)
   }
   const p=json('package.json')
   assert.equal(p.packageManager,rights.toolPins.packageManager)

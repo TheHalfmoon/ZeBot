@@ -1,0 +1,8 @@
+{
+  "profile":"report-01",
+  "selected":null,
+  "requires":["Windows 11 i5-1135G7 8 GiB","MacBook Air M1 8 GiB"],
+  "missing":["rebooted and warm launch cells","paired idle with one open view","paired eight-hour battery measurements","independent recovery sign-off"],
+  "ranking":["changed donor modules plus maintained protocol interfaces","worst installed bytes","worst cold p95","A B D C"],
+  "measurements":"Development CLI samples only. Never promote from this harness alone."
+}

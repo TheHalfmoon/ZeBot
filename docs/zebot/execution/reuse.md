@@ -1,5 +1,21 @@
 # Intake and reuse log
 
+## W02
+
+The seven Zain runtime entries and two donor test files are recorded in [rights.json](../../../tools/intake/rights.json). Each unit joins to the commit, path, symbol and donor Git blob by unit ID. Admission checks cover the actual extracted files, test suite and notices. The private review inspected the Zain NOTICE and pinned T3 Code at [v0.1.7](https://github.com/pingdotgg/t3code/tree/322f6544dfad0a3c8a0c8cbecf2c7f7874b14268), copyright 2026 T3 Tools Inc. Retain the [MIT notice](../../../labs/owner-spike/notices/T3-Code-LICENSE.txt) and [Effect 4.1.2 license](../../../labs/owner-spike/notices/Effect-LICENSE.txt). Authorization covers this synthetic comparison. No product data enters Node SQLite.
+
+| Units | What runs and how to reproduce it |
+|---|---|
+| C11 and C76 | ModelRouteBudget and the scheduling calculation drive one reserved unit and the due time. Only the schedule contract import changed. W02.donor.test.mjs retains five budget and two schedule tests with a Node assertion adapter. |
+| C12 and C15 | The raw disable flag and typed receipt fields were narrowed to one local profile. Check disabled routes and two concurrently offered approvals in W02.test.mjs. |
+| C14 and C16 | Carry forward conditional lease transitions and applied dispatch reconciliation. The synthetic peer stores the original identity. Reject a changed recipient, scope or total. Test recovery after each cut, including an absent permit. |
+| C75 | The entire unchanged SQL client runs with both worker options. The tests inspect WAL state before recovery, migrate version 1 to 2 and reverse the additive column without rolling back a committed effect. |
+| C13 and C73 | Reference the due query and launch graph. The lab uses a synthetic task projection and a minimal Effect launch scope. The full server pulls ProjectStore, ProcessHost, CoreBridgeService and relay layers. It is excluded from the distribution. |
+| C17, C18, C68, C74 | Verify lock and donor identity. Run OC durability tests privately. Inspect NanoClaw recurrence as a reference. Run the Hermes sessions-only switch and verify the retained control handler before allowing any gateway start. |
+
+FoundationPersistence and ScheduledTaskService tests informed the transaction and due cases. The complete donor server suites were not executed. Neither donor provides an independent ZeBot target observer, two comparable fixture launches, a non-idempotent external peer or a crash controller. These new pieces live only under labs/owner-spike and acceptance. Q10 checks observer polarity. Q25 and Q26 check consumed grants and lost acknowledgements. AW02 checks single ownership and replay. The original in-process control did not exercise a real bridge, and an early runner could miss the last IPC message. The replacement routes the decisions through a process, kills it with the result pending and drains queued IPC replies. Re-run every cut after updating a pin. Discard only the temporary synthetic profiles to reverse the experiment.
+
+
 The founder confirms authorization for supplied and portfolio sources. The scope here is synthetic engineering. Keep paid dependencies, user credentials, private grants and full mirrors out of this repository. Changes require another review of exact object identity, inherited licenses, notices, tests and the complete dependency graph. Revert the corresponding implementation commit to withdraw the adaptation and discard only disposable staging directories.
 
 ## W01

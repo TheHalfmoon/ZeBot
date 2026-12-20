@@ -1,9 +1,10 @@
 {
   "manifests": {
-    "pnpm-lock.yaml": "310006ad6f62ff2bb07665a3fb027f2aeb4eab7805446e38e51baf47183e4470",
+    "pnpm-lock.yaml": "92ad43662324569fa9f8f6f0f525b327eee53d66e91df7164402b8719220e6be",
     "package.json": "6e92e954d22a123d55205d1367d879765d07a86429c86b497127884efa4916bc",
     "pnpm-workspace.yaml": "99358af33d925a803a83426de0cd6011bb2487a88cdc38fbb85ed4eadd930b2e",
-    "tools/intake/package.json": "b466b322bbce831c865421544a199f0643780abe62ab809bb0fe399ff946939d"
+    "tools/intake/package.json": "b466b322bbce831c865421544a199f0643780abe62ab809bb0fe399ff946939d",
+    "labs/owner-spike/package.json": "45fa94e5de1306965f62f06a9c9f507a2f68f29a29f15f2f570b8beb8016d283"
   },
   "devDependencies": {
     "@types/node": "24.12.4",
@@ -11,7 +12,8 @@
   },
   "roots": [
     "@types/node@24.12.4",
-    "typescript@6.0.3"
+    "typescript@6.0.3",
+    "effect@4.1.2"
   ],
   "closure": [
     {
@@ -20,6 +22,11 @@
       "needs": [
         "undici-types@7.16.0"
       ]
+    },
+    {
+      "id": "effect@4.1.2",
+      "integrity": "sha512-d3Oah1WyKxFLFh19yWheS5IXIVaITzxZ71JkE1rkUozq/6EcJSU5nPk5bF2QrSygZ3SQoiNQB8TsxFriyMeMaQ==",
+      "needs": []
     },
     {
       "id": "typescript@6.0.3",
