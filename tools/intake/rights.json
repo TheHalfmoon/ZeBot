@@ -35,7 +35,7 @@
       "rollback": "revert W02 and discard disposable profiles",
       "parity": "acceptance/W02.test.mjs",
       "changes": "Extract resolveEntryEnabled and replace discovery with the sole local profile.",
-      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
       "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
     },
     {
@@ -51,7 +51,7 @@
       "rollback": "revert W02 and discard disposable profiles",
       "parity": "acceptance/W02.test.mjs",
       "changes": "Adapt effect status and lease transitions. Only a consumed running row becomes unknown on process loss.",
-      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
       "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
     },
     {
@@ -67,7 +67,7 @@
       "rollback": "revert W02 and discard disposable profiles",
       "parity": "acceptance/W02.test.mjs",
       "changes": "Extract accepted/rejected receipt schema and insert-if-absent semantics. Bind principal and content.",
-      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
       "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
     },
     {
@@ -83,7 +83,7 @@
       "rollback": "revert W02 and discard disposable profiles",
       "parity": "acceptance/W02.test.mjs",
       "changes": "Adapt applied dispatch reconciliation to the independent synthetic peer and require principal and grant.",
-      "sha256": "cc18f92e455edd96a85db08c17b6d82a1084fe81eb429dceb2c17e4abf36e28b",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
       "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
     },
     {

@@ -112,10 +112,10 @@ export async function runCase(host:Host,cut:Cut){
     assert.equal(initial.version,1)
     const decided=Number(cut!=='before-decision')
     const consumed=['after-consume','after-write','before-receipt','after-receipt',
-      'before-verify','after-verify','no-lookup','forged-total'].includes(cut)
+      'before-verify','after-verify','no-lookup','forged-total','lost-result'].includes(cut)
     const submitted=Number(consumed&&cut!=='after-consume')
-    const recorded=Number(['after-receipt','before-verify','after-verify','forged-total'].includes(cut))
-    const status=cut==='after-verify'?'succeeded':cut==='forged-total'?'failed':
+    const recorded=Number(['after-receipt','before-verify','after-verify','forged-total','lost-result'].includes(cut))
+    const status=cut==='after-verify'||cut==='lost-result'?'succeeded':cut==='forged-total'?'failed':
       consumed?'running':decided?'pending':'empty'
     assert.deepEqual([initial.decisions,initial.outbox,initial.status,initial.spent,initial.leased,
       initial.receipts,initial.revoked,inspect(join(root,'peer.sqlite')),readdirSync(target).length],
@@ -123,6 +123,10 @@ export async function runCase(host:Host,cut:Cut){
         recorded,Number(['revoked','cancelled'].includes(cut)),submitted,submitted],cut)
     // Reconciliation and denial must still work after the source disappears.
     if(!['after-outbox','changed-input'].includes(cut))unlinkSync(join(root,'selected.json'))
+    if(cut==='null-input'||cut==='malformed-input'){
+      writeFileSync(join(root,'selected.json'),cut==='null-input'?'null':'[',{flag:'wx'})
+    }
+    if(cut==='lost-result')unlinkSync(join(target,readdirSync(target)[0]!))
     const restart=performance.now()
     const second=launch('service.ts',root,host,cut,'recover')
     const reopened=await second.next()
@@ -147,7 +151,7 @@ export async function runCase(host:Host,cut:Cut){
     assert.equal(final.spent,snapshot.spent)
     if(final.status==='cancelled')assert.equal(final.reason,state)
     observe(target,{...snapshot,writers},state,cut==='no-lookup')
-    const delivered=state==='verified'||state==='rejected'||cut==='no-lookup'
+    const delivered=state==='verified'||state==='rejected'||cut==='no-lookup'||cut==='lost-result'
     assert.equal(attempts,Number(delivered))
     assert.equal(final.receipts,Number(delivered&&cut!=='no-lookup'))
     assert.equal(snapshot.spent,Number(delivered||cut==='after-consume'))

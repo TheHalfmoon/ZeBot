@@ -87,27 +87,28 @@ const session=Effect.gen(function*(){
         phase(cut)
       }
       if(cut==='expired')phase(cut)
+      if(cut.endsWith('-input'))phase(cut)
       yield* api.settle(config.now,true,cut==='forged-total')
+      phase('lost-result')
       phase('forged-total')
       throw Error('missing fault injection '+cut)
     }
     const time=cut==='expired'?config.deadline:config.now
     const lookup=cut!=='no-lookup'
     const started=performance.now()
-    yield* api.settle(time,lookup)
+    yield* api.settle(time,lookup,false,true)
     const first=yield* api.snapshot
     const settled=performance.now()-started
+    let replays=0
     for(let i=0;i<config.replays;i++){
-      if(first.decisions){
-        assert.equal(yield* api.decide(proposal(i%2?'ar':'en')),'duplicate')
-        assert.equal(yield* api.decide({...proposal('en'),binding:'changed'}),'conflict')
-      }
-      // Deliveries cannot mint a missing approval, even on first boot after rollback.
-      yield* api.settle(time,lookup)
+      const request=proposal(i%2?'ar':'en')
+      assert.equal(yield* api.deliver(request,time,lookup),first.decisions?'duplicate':'unapproved')
+      replays++
+      assert.equal(yield* api.deliver({...request,binding:'changed'},time,lookup),'conflict')
     }
     const final=yield* api.snapshot
     assert.deepEqual(final,first)
-    send({type:'final',...final,replays:config.replays,settled,peakKiB:process.resourceUsage().maxRSS})
+    send({type:'final',...final,replays,settled,peakKiB:process.resourceUsage().maxRSS})
     assert.equal(yield* Effect.promise(receive),'observed')
   }finally{api.close()}
 })

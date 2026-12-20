@@ -2,7 +2,7 @@
 // and notices/T3-Code-LICENSE.txt. Only the pinned synthetic profile is valid.
 import assert from 'node:assert/strict'
 import {createHash,randomUUID} from 'node:crypto'
-import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import {readFileSync,writeFileSync,readdirSync,lstatSync} from 'node:fs'
 import {join} from 'node:path'
 import {DatabaseSync} from 'node:sqlite'
 import * as DateTime from 'effect/DateTime'
@@ -85,6 +85,7 @@ function peer(root:string){
       assert.equal(files.length,1,'ambiguous dispatch')
       const file=files[0]!
       const found=db.prepare('SELECT body,evidence FROM journal WHERE dispatch=?').get(file)
+      if(!lstatSync(join(target,file)).isFile())return
       const body=readFileSync(join(target,file),'utf8')
       if(!found||found.body!==body)return
       return {...JSON.parse(String(found.evidence)) as Evidence,content:JSON.parse(body) as Report}
@@ -108,7 +109,13 @@ export function applied(line:Evidence){
 export function owner(sql:SqlClient,root:string,phase:Phase){
   const input=join(root,'selected.json')
   const sink=peer(root)
-  const read=()=>JSON.parse(readFileSync(input,'utf8')) as typeof fixture.rows
+  const read=()=>{
+    try{
+      if(!lstatSync(input).isFile())return null
+      const value:unknown=JSON.parse(readFileSync(input,'utf8'))
+      return Array.isArray(value)?value as typeof fixture.rows:null
+    }catch{return null}
+  }
   const valid=(rows:typeof fixture.rows)=>hash(JSON.stringify({event,selected:fixture.selected,rows}))===binding
   const initialize=Effect.gen(function*(){
     yield* sql`PRAGMA journal_mode=WAL`
@@ -167,7 +174,7 @@ export function owner(sql:SqlClient,root:string,phase:Phase){
       now>=row.deadline?'expired':row.binding!==binding?'conflict':
       !canSpend(row.spent)?'budget':null
     const rows=reason?null:read()
-    if(rows&&!valid(rows))reason='conflict'
+    if(!reason&&(!rows||!valid(rows)))reason='conflict'
     if(reason){
       yield* sql`UPDATE orchestration_v2_effect_outbox SET status='cancelled',
         reason=${reason},lease_owner=NULL WHERE effect_id=${id} AND status='pending'`
@@ -181,7 +188,7 @@ export function owner(sql:SqlClient,root:string,phase:Phase){
     yield* sql`UPDATE scheduled_tasks SET last_run_status='running' WHERE task_id=${id}`
     return rows
   }))
-  function settle(now:string,lookup=true,forge=false){
+  function settle(now:string,lookup=true,forge=false,reopen=false){
     return Effect.gen(function*(){
       const rows=yield* consume(now)
       if(rows){
@@ -194,12 +201,15 @@ export function owner(sql:SqlClient,root:string,phase:Phase){
         phase('no-lookup')
       }
       const [row]=yield* state()
-      if(!row||!['running','unknown_outcome'].includes(row.status))return
+      if(!row||!(['running','unknown_outcome'].includes(row.status)||reopen&&row.status==='succeeded'))return
       const evidence=lookup?sink.lookup():undefined
-      if(!evidence||!applied(evidence)){
+      const [saved]=yield* sql`SELECT payload FROM reports WHERE effect_id=${id}`
+      if(!evidence||!applied(evidence)||row.status==='succeeded'&&
+          (!saved||saved.payload!==JSON.stringify(evidence.content)||
+           saved.payload!==JSON.stringify(calculate(fixture.rows)))){
         yield* sql`UPDATE orchestration_v2_effect_outbox
           SET status='unknown_outcome',lease_owner=NULL
-          WHERE effect_id=${id} AND status IN ('pending','running')`
+          WHERE effect_id=${id} AND status IN ('running','succeeded')`
         return
       }
       phase('before-receipt')
@@ -225,5 +235,19 @@ export function owner(sql:SqlClient,root:string,phase:Phase){
       row.status==='cancelled'?row.reason:row.status==='unknown_outcome'?'held':row.status
     return {decisions,receipts,state:stateName,spent:row?.spent??0}
   })
-  return {initialize,decide,invalidate,settle,snapshot,close:sink.close}
+  function deliver(view:View,now:string,lookup:boolean){
+    return Effect.gen(function*(){
+      if(view.id!==id||view.binding!==binding||view.workspace!==event.workspace||
+        view.epoch!==event.epoch||view.principal!==event.principal||view.revision!==event.revision||
+        view.file!=='selected.json'||view.channel!==event.channel||
+        !Object.values(fixture.commands).includes(view.command))return 'conflict'
+      const [approved]=yield* sql`SELECT binding FROM receipts WHERE command_id=${view.id}
+        AND workspace=${view.workspace} AND principal=${view.principal}`
+      if(!approved)return 'unapproved'
+      if(approved.binding!==view.binding)return 'conflict'
+      yield* settle(now,lookup)
+      return 'duplicate'
+    })
+  }
+  return {initialize,decide,invalidate,settle,deliver,snapshot,close:sink.close}
 }

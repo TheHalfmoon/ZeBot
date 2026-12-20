@@ -39,11 +39,11 @@ for(const candidate of ['A','B']){
   test('AW02 Q25 Q26 '+candidate+' crashes, authority and exactly one observable result',async()=>{
     const {trial}=await import('../labs/owner-spike/controls.ts')
     const rows=await trial(candidate,1)
-    assert.equal(rows.length,14)
+    assert.equal(rows.length,18)
     for(const row of rows){
       assert.equal(row.writers,1)
       assert.equal(row.replays,100)
-      assert.equal(row.receipts,row.state==='verified'||row.state==='rejected'?1:0)
+      assert.equal(row.receipts,row.state==='verified'||row.state==='rejected'||row.cut==='lost-result'?1:0)
       assert.equal(row.decisions,row.state==='empty'?0:1)
     }
     const byCut=Object.fromEntries(rows.map(row=>[row.cut,row]))
@@ -54,6 +54,13 @@ for(const candidate of ['A','B']){
     assert.equal(byCut['no-lookup'].state,'held')
     assert.equal(byCut['revoked'].attempts,0)
     assert.equal(byCut['changed-input'].attempts,0)
+    for(const cut of ['null-input','malformed-input','missing-input']){
+      assert.equal(byCut[cut].spent,0)
+      assert.equal(byCut[cut].attempts,0)
+      assert.equal(byCut[cut].state,'conflict')
+    }
+    assert.equal(byCut['lost-result'].attempts,1)
+    assert.equal(byCut['lost-result'].state,'held')
     assert.equal(byCut['expired'].attempts,0)
     assert.equal(byCut['cancelled'].attempts,0)
     assert.equal(byCut['forged-total'].state,'rejected')
