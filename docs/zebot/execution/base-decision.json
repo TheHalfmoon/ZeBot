@@ -1,6 +1,6 @@
 {
   "mandate": "6013f7c348ce1e2f3bff16178c22f77710a8f091",
-  "stage": "shortlist",
+  "stage": "application comparison",
   "pins": {
     "R018": [
       "made-to-fit-ai/OpenBot",
@@ -33,18 +33,513 @@
   },
   "application": {
     "primary": null,
-    "choices": [
-      "OpenBot",
-      "Orca / Orca Bots",
-      "Nod",
-      "Hermes",
-      "Zain"
+    "selected": "layered reuse",
+    "layers": [
+      {
+        "layer": "Desktop",
+        "donor": "Nod",
+        "files": [
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/web/pages/bot-chat.tsx",
+            "blob": "3c1b225d32ac1e43498c0d3b5939019e1e34e9a4",
+            "symbol": "BotChat"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/web/pages/chat.tsx",
+            "blob": "e8a5a95dcbe7a514f8539988a4e644d0f1ae33ce",
+            "symbol": "Chat"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/web/lib/streams.ts",
+            "blob": "afc30dfed7e1710f469b93556b9ab0d77cb375b2",
+            "symbol": "streamsForChat"
+          }
+        ],
+        "reason": "BotChat filters history and active turns by bot and supports returning to a message. Orca desktop separately needs project detection, host mirrors and window ownership.",
+        "extract": "Keep history, progress, attachments and result navigation. Replace direct API requests and the module cache keyed by bot.id with a local client partitioned by workspace, principal, bot and thread.",
+        "verify": "W30 and W44. Switch between accounts with the same bot ID and reopen an Arabic thread with Build offline."
+      },
+      {
+        "layer": "Phone",
+        "donor": "Orca Bots",
+        "files": [
+          {
+            "unit": "additional candidate",
+            "source": "R034",
+            "path": "mobile/src/bots/MobileBotChatRows.tsx",
+            "blob": "14386269e621e891dd7dea62fbd808e23d558695",
+            "symbol": "MobileBotChatRow"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R034",
+            "path": "mobile/src/bots/use-mobile-bot-group-composer.tsx",
+            "blob": "71ef266f914951ab49b0ed813fa79f2da7d0b6a7",
+            "symbol": "useMobileBotGroupComposer"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R034",
+            "path": "mobile/src/bots/bot-group-room-host.ts",
+            "blob": "89cf7a33ed55498dd860971a9099b9bd91478085",
+            "symbol": "botGroupRoomKey"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R034",
+            "path": "mobile/src/bots/bot-group-room-host.test.ts",
+            "blob": "3cf3887d274dddb137cf21bece9db4dda5e261b6",
+            "symbol": "identity-tests"
+          }
+        ],
+        "reason": "The React Native rows, draft audience, mentions, photos and room identities are separable. The complete screen imports a workspace execution host.",
+        "extract": "Extract presentation and recipient preview. Replace first-member upload targeting and host navigation with explicit destinations and a local seat. Keep C63 reference-only.",
+        "verify": "W35 and W44. Start without a peer, inspect a local result, then pair, revoke and test RTL."
+      },
+      {
+        "layer": "Conversations and Build",
+        "donor": "Zain and Nod",
+        "files": [
+          {
+            "unit": "C08",
+            "source": "ZB",
+            "path": "apps/web/src/components/chat/zeBot.ts",
+            "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
+            "symbol": "routeZeBot"
+          },
+          {
+            "unit": "C09",
+            "source": "ZB",
+            "path": "apps/web/src/components/chat/useComposerSend.ts",
+            "blob": "8cfafb501ad09b253671ce7f3218f6d5acd9606d",
+            "symbol": "useComposerSend"
+          },
+          {
+            "unit": "C10",
+            "source": "ZB",
+            "path": "packages/client-runtime/src/voice-input/controller.ts",
+            "blob": "968ae7b215e5358f3c59f0b5a456430333d85d4e",
+            "symbol": "VoiceInputController"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/web/pages/bot-chat.tsx",
+            "blob": "3c1b225d32ac1e43498c0d3b5939019e1e34e9a4",
+            "symbol": "BotChat"
+          }
+        ],
+        "reason": "The bilingual prefix classifier recognizes code requests and holds mixed actions. Its coding-only fallback cannot own ordinary chat.",
+        "extract": "Carry send lifecycle, voice interruption and intent hints into the Nod view. Add a correction ID, scoped consent for mixed tasks and a local fallback. Keep ordinary history out of Build.",
+        "verify": "W08, W18, W20 and W30. Correct speech by text across devices. Complete the report while coding is deferred."
+      },
+      {
+        "layer": "Persistent teams",
+        "donor": "Zain",
+        "files": [
+          {
+            "unit": "C02",
+            "source": "ZB",
+            "path": "apps/server/src/zebot/BotTeam.ts",
+            "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
+            "symbol": "createTeam"
+          },
+          {
+            "unit": "C11",
+            "source": "ZB",
+            "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+            "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+            "symbol": "ModelRouteBudgetTracker"
+          },
+          {
+            "unit": "C15",
+            "source": "ZB",
+            "path": "apps/server/src/orchestration-v2/CommandReceiptStore.ts",
+            "blob": "c2b4ea238d5b5f3dcbf4e0dbaf396586a5d66e96",
+            "symbol": "CommandReceiptStoreV2"
+          }
+        ],
+        "reason": "createTeam checks delegation edges and a named instance and emits a workspace and bot scope. It rejects an unavailable route.",
+        "extract": "Keep role checks and budget logic. Persist profile revisions, membership, ownership and delegated reservations in the chosen owner. Partition by principal, account and channel.",
+        "verify": "W11, W31 and W38. Race reassignment with a queued send. Refuse stale role and profile revisions."
+      },
+      {
+        "layer": "Memory",
+        "donor": "Nod",
+        "files": [
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/server/memory-ops.ts",
+            "blob": "55e8823b81b3a740e8477a6fc4269369c5d6e050",
+            "symbol": "applyOps"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/server/memory-tree.ts",
+            "blob": "9c931c187a01771808096b44796dd5133262f2b8",
+            "symbol": "personalSecret"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/web/pages/memory.tsx",
+            "blob": "935c92fbab1b687e399496468711fb15e3f86e9e",
+            "symbol": "Memory"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "tests/memory-application.test.ts",
+            "blob": "229c3ad7aa69f51cdc4c12605a5de086d344a98c",
+            "symbol": "memory-tests"
+          }
+        ],
+        "reason": "The edit path already rejects bad sources, incorrect quotes, secrets and capacity overruns. OpenBot projections depend on its channel database.",
+        "extract": "Extract validation and review UI. Substitute owner storage, scoped recall, consent, expiry and deletion. Source quotes grant no authority.",
+        "verify": "W12 and W32. Refuse an invented citation and test erasure after restore."
+      },
+      {
+        "layer": "Tools and connections",
+        "donor": "Nod and Hermes",
+        "files": [
+          {
+            "unit": "C60",
+            "source": "R022",
+            "path": "src/server/app-catalog.ts",
+            "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+            "symbol": "loadAppCatalog"
+          },
+          {
+            "unit": "C61",
+            "source": "R022",
+            "path": "src/providers/composio/integrations.ts",
+            "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+            "symbol": "catalogItem"
+          },
+          {
+            "unit": "C62",
+            "source": "R023",
+            "path": "tools/mcp/policy.py",
+            "blob": "7546e749acef6d2a722fa0ef80b8836556bfe3c0",
+            "symbol": "classify_retry_safety"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/providers/discovered/remote.ts",
+            "blob": "fe76e355dd57c3829c589ab36b4099d879dc3bd0",
+            "symbol": "createDiscoveredTransport"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/web/components/manual-mcp-dialog.tsx",
+            "blob": "820e0852c2768d5853c5cc77301b6f666143bab1",
+            "symbol": "ManualMcpDialog"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "tests/integrations.test.ts",
+            "blob": "85d33c3caad92100af7058e0c45f761d8b8774ad",
+            "symbol": "connection-tests"
+          }
+        ],
+        "reason": "Nod separates contract samples from paginated discovery. Hermes supplies retry classification.",
+        "extract": "Retain approved manifest readers, connection views, cursor handling and retry classification. Isolate SDK sessions, recheck scope at dispatch and verify each write. Exclude implicit hosted access and autonomous retries.",
+        "verify": "W13–15, W33 and W34. Test read and write separately per account. Reject schema changes after approval."
+      },
+      {
+        "layer": "Provider routing",
+        "donor": "Zain",
+        "files": [
+          {
+            "unit": "C02",
+            "source": "ZB",
+            "path": "apps/server/src/zebot/BotTeam.ts",
+            "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
+            "symbol": "createTeam"
+          },
+          {
+            "unit": "C11",
+            "source": "ZB",
+            "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+            "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+            "symbol": "ModelRouteBudgetTracker"
+          },
+          {
+            "unit": "C12",
+            "source": "ZB",
+            "path": "apps/server/src/provider/ProviderInstanceRegistry.ts",
+            "blob": "8909410b571428186042af76563cc30bc6542911",
+            "symbol": "ProviderInstanceRegistry"
+          }
+        ],
+        "reason": "Separate instance IDs can use the same model. Disabled raw configuration overrides an enabled entry. A provider selector alone proves no secret isolation.",
+        "extract": "Resolve bot credentials locally, pin a route per run and expose the actual responder and cost. Require consent for private history and explicit fallback.",
+        "verify": "W11, W30, W31 and W35. Run four bots with separate routes including a local endpoint and two accounts on one provider."
+      },
+      {
+        "layer": "Device control",
+        "donor": "Addat and Orcel",
+        "files": [
+          {
+            "unit": "C03",
+            "source": "ZB",
+            "path": "apps/server/src/zebot/DevicePlanner.ts",
+            "blob": "cdf87bd86a0e823af50bd0641771f3d207ef2c45",
+            "symbol": "DevicePlanner"
+          },
+          {
+            "unit": "C19",
+            "source": "OC",
+            "path": "crates/orcel-policy/src/lib.rs",
+            "blob": "0a46edf29c2efbf87c7a9053c4bf91f8cbb48eca",
+            "symbol": "PolicyEngine"
+          },
+          {
+            "unit": "C20",
+            "source": "OC",
+            "path": "crates/orcel-provider-browser/src/lib.rs",
+            "blob": "247dbe6f9cd9a3f31e2f66029b3d4f6ff418f9cb",
+            "symbol": "ValidatedDestination"
+          },
+          {
+            "unit": "C21",
+            "source": "OC",
+            "path": "crates/orcel-provider-uia/src/lib.rs",
+            "blob": "ddbc4a57d0d66838424a183735e06b6c2f145003",
+            "symbol": "DesktopShapeQualification"
+          },
+          {
+            "unit": "C25",
+            "source": "AD",
+            "path": "core/contract/registry.go",
+            "blob": "60438a6b82eaf2bc0c58f92b79ddea83007b883f",
+            "symbol": "Registry"
+          },
+          {
+            "unit": "C26",
+            "source": "AD",
+            "path": "core/contract/lease.go",
+            "blob": "df2e392f4503daa8d62cbc0c757c3b245ca9ede6",
+            "symbol": "LeaseWindow|WithAuthority"
+          },
+          {
+            "unit": "C27",
+            "source": "AD",
+            "path": "core/fleet/inventory.go",
+            "blob": "f1b5ace28922196b0cc31e7930f235f0367c6bb8",
+            "symbol": "BoundHost"
+          }
+        ],
+        "reason": "Addat provides identity and leases. Orcel can check the final native target. Chat transport alone cannot do either.",
+        "extract": "Retain planning, registry, lease, browser destination and final policy checks. Bind authority to a task and epoch. Require independent readback and exclude the JobStore writer.",
+        "verify": "W19, W21, W42 and W46. Reject a lost device and stop on focus change."
+      }
     ],
-    "state": "pending flow comparison",
+    "excluded": [
+      {
+        "layer": "Whole application",
+        "donor": "OpenBot",
+        "files": [
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "src/renderer/src/features/conversation/ConversationComposer.tsx",
+            "blob": "ea6f753a946cb98d3ebd0c74aeb574c567b86215",
+            "symbol": "ConversationComposer"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "src/renderer/src/features/conversation/AgentSettingsPanel.tsx",
+            "blob": "b58dffe8819c843f8caf3361b6936231185d3702",
+            "symbol": "AgentSettingsPanel"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "src/backend/agent/profile-save.ts",
+            "blob": "56a2d92361b9047ca4b48b448597016e3bf34655",
+            "symbol": "standingProfileChanged"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "src/backend/agent/profile-clients.ts",
+            "blob": "3274fb39d6d32c786cb49f2554a6c9d9e6764619",
+            "symbol": "ProfileClients"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "src/backend/channel-service.ts",
+            "blob": "5632afc015a5761c98901660c2f7c505a140c2f8",
+            "symbol": "ChannelService"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "src/backend/channel-memory-store.ts",
+            "blob": "e1beedde5436598128ca30791eaf848c0e6b8f80",
+            "symbol": "ChannelMemoryStore"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "apps/mobile/src/features/chat/components/chat-composer.tsx",
+            "blob": "19534aab0131b5ffe0c50afb0da39351798138e9",
+            "symbol": "ChatComposer"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R018",
+            "path": "apps/mobile/src/features/chat/screens/agent-chat-screen.tsx",
+            "blob": "a9f72c4d0ee27f06ef3ac116dfdd2e963312180f",
+            "symbol": "AgentChatScreen"
+          }
+        ],
+        "reason": "Keep agent spaces, profile editing and channel coordination as behavioral targets. The phone binds an agent to a server ID. Some joined-server integrations transfer keys to the host. The public PolyForm Noncommercial terms require a separate commercial distribution disposition. Founder authorization recorded. No OpenBot code imported.",
+        "extract": "",
+        "verify": ""
+      },
+      {
+        "layer": "Whole application",
+        "donor": "Orca",
+        "files": [
+          {
+            "unit": "additional candidate",
+            "source": "R034",
+            "path": "src/renderer/src/components/bots/BotHomeChat.tsx",
+            "blob": "310122506afc8bae0a68c3b31edc911fe4d0496b",
+            "symbol": "BotHomeChat"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R034",
+            "path": "src/renderer/src/components/bots/BotGroupMessageList.tsx",
+            "blob": "a402f721294a610bf9e17c7a4dcee549149314e4",
+            "symbol": "BotGroupMessageList"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R034",
+            "path": "mobile/src/bots/MobileBotGroupChat.tsx",
+            "blob": "05c6c330781afddacb09afd7d3762a912c47c230",
+            "symbol": "MobileBotGroupChat"
+          }
+        ],
+        "reason": "BotHomeChat depends on worktree detection. MobileBotGroupChat imports workspace clients and reconnect hooks. Keep the phone presentation subset. Orca Bots is a feature in this pinned tree.",
+        "extract": "",
+        "verify": ""
+      },
+      {
+        "layer": "Whole application",
+        "donor": "Nod",
+        "files": [
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/web/pages/bot-chat.tsx",
+            "blob": "3c1b225d32ac1e43498c0d3b5939019e1e34e9a4",
+            "symbol": "BotChat"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R022",
+            "path": "src/server/memory-ops.ts",
+            "blob": "55e8823b81b3a740e8477a6fc4269369c5d6e050",
+            "symbol": "applyOps"
+          }
+        ],
+        "reason": "Avoid its bot-only cache key, existing runtime and implicit account assumptions. Retain its independent client and validation paths.",
+        "extract": "",
+        "verify": ""
+      },
+      {
+        "layer": "Gateway",
+        "donor": "Hermes",
+        "files": [
+          {
+            "unit": "C74",
+            "source": "R023",
+            "path": "gateway/run.py",
+            "blob": "88ab8b4a1e422a99da19ae2ab9c67acdd089ecb5",
+            "symbol": "start_gateway"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R023",
+            "path": "gateway/run_bootstrap.py",
+            "blob": "307c782086b0ead040866d5a1477d6d0117c4510",
+            "symbol": "start_gateway"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R023",
+            "path": "gateway/run_sessions_only.py",
+            "blob": "6e9a67e0b6b34d37aa8acb28ad1d8e312409c4bc",
+            "symbol": "apply_sessions_only"
+          },
+          {
+            "unit": "additional candidate",
+            "source": "R023",
+            "path": "gateway/cron_fire.py",
+            "blob": "7388e4f8b51c6a7e25b514fba504c15b59a35410",
+            "symbol": "cron_run_now_verb"
+          }
+        ],
+        "reason": "Sessions-only still installs a manual execution handler. Keep individually reviewed policy functions.",
+        "extract": "",
+        "verify": ""
+      },
+      {
+        "layer": "Whole application",
+        "donor": "Zain",
+        "files": [
+          {
+            "unit": "C73",
+            "source": "ZB",
+            "path": "apps/server/src/server.ts",
+            "blob": "883d0cc044585749ac3464ba911412625b9c6418",
+            "symbol": "runServer"
+          },
+          {
+            "unit": "C08",
+            "source": "ZB",
+            "path": "apps/web/src/components/chat/zeBot.ts",
+            "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
+            "symbol": "routeZeBot"
+          }
+        ],
+        "reason": "Build-oriented activation and the coding-only fallback would make a poor entry point for ordinary chat.",
+        "extract": "",
+        "verify": ""
+      }
+    ],
+    "qualified": false,
     "benchmarks": [
-      "Grok",
-      "Grok Bot",
-      "Dots"
+      "https://grok.com/product/grok",
+      "https://docs.grok.com/grok-bot/overview",
+      "https://chatgpt.com/dots/"
+    ],
+    "reopen": "Reverse a layer if it needs an IDE or peer, transfers a local secret, adds a writer or fails its device tests. Preserve user records with the owner.",
+    "evidence": "inspect-app-donors.mjs",
+    "missing": [
+      "phone startup",
+      "second-provider request isolation",
+      "cross-device correction",
+      "visual RTL",
+      "Build outage end to end"
     ]
   },
   "host": {
