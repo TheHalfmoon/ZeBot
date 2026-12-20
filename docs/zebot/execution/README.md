@@ -1,0 +1,5 @@
+# ZeBot engineering checkpoint
+
+W01 cleared for synthetic work at 99c6e81. Next is W02. Use [status](status.json) for dependencies and exact commands, [W01 evidence](W01.json) for the clean-room result, [source record](reuse.md) for attribution and [standalone product checks](readme-acceptance.json) for the requirements added after V2.
+
+Start from the remote codex/zebot-engineering branch. Verify a clean checkout and run python -I docs/zebot/master-plan-v2/validate.py. Pin the binaries in tools/intake/toolchains.json. Run node tools/intake/index.ts check --offline before invoking pnpm. Seed the reviewed lock in a separate disposable directory with pnpm install --ignore-scripts --ignore-pnpmfile --frozen-lockfile. Install in the clean checkout with the same options plus --offline. Run pnpm exec tsc --noEmit and node --test "acceptance/*.test.mjs". Supply approved donor Git roots using ZEBOT_SOURCE_ZB, ZEBOT_SOURCE_AD and ZEBOT_SOURCE_OC for strict source verification. No personal account, product integration, beta or release is authorized by these results.
