@@ -1,0 +1,112 @@
+{
+  "mandate": "6013f7c348ce1e2f3bff16178c22f77710a8f091",
+  "stage": "shortlist",
+  "pins": {
+    "R018": [
+      "made-to-fit-ai/OpenBot",
+      "3b384b21bba953e76c42ccf3a5487db5a0caf902"
+    ],
+    "R022": [
+      "n8n-io/nod",
+      "0e04b9c609823b5c6092ea695623b1bbf8008700"
+    ],
+    "R023": [
+      "NousResearch/hermes-agent",
+      "2819be45678626c000b584c6755068c55085e5bd"
+    ],
+    "R034": [
+      "stablyai/orca",
+      "722a7adc9dba4f39e99c08256b2c108075e22e20"
+    ],
+    "ZB": [
+      "TheHalfmoon/Zain",
+      "dac15f2df131f5e6c1074fd84d999c76ee749e29"
+    ],
+    "OC": [
+      "TheHalfmoon/Orcel",
+      "de38c940dab9c067828168f4408f14f3dda63654"
+    ],
+    "AD": [
+      "TheHalfmoon/addat",
+      "0b4aef79e66d0433f2479ca5dbef3eeea121d561"
+    ]
+  },
+  "application": {
+    "primary": null,
+    "choices": [
+      "OpenBot",
+      "Orca / Orca Bots",
+      "Nod",
+      "Hermes",
+      "Zain"
+    ],
+    "state": "pending flow comparison",
+    "benchmarks": [
+      "Grok",
+      "Grok Bot",
+      "Dots"
+    ]
+  },
+  "host": {
+    "selected": null,
+    "state": "W02 in progress",
+    "candidates": [
+      {
+        "candidate": "A",
+        "source": {
+          "key": "ZB",
+          "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+          "path": "apps/server/src/server.ts",
+          "blob": "883d0cc044585749ac3464ba911412625b9c6418",
+          "symbol": "runServer",
+          "strategy": "reference",
+          "disposition": "reference only"
+        },
+        "command": "node labs/owner-spike/index.ts trial --candidate A --offline --profile report-01",
+        "qualified": false
+      },
+      {
+        "candidate": "B",
+        "source": {
+          "key": "ZB",
+          "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+          "path": "packages/shared/src/nodeSqliteClient.ts",
+          "blob": "a5f58e66773f162473b212e3e4f5f313fcbb95bb",
+          "symbol": "SqliteClientConfig|layer",
+          "strategy": "adapt",
+          "disposition": "reviewed for W02 synthetic host only"
+        },
+        "command": "node labs/owner-spike/index.ts trial --candidate B --offline --profile report-01",
+        "qualified": false
+      },
+      {
+        "candidate": "C",
+        "source": {
+          "key": "R023",
+          "commit": "2819be45678626c000b584c6755068c55085e5bd",
+          "path": "gateway/run.py",
+          "blob": "88ab8b4a1e422a99da19ae2ab9c67acdd089ecb5",
+          "symbol": "start_gateway",
+          "strategy": "reference",
+          "disposition": "reference only"
+        },
+        "command": "node labs/owner-spike/index.ts trial --candidate C --offline --profile report-01",
+        "qualified": false
+      },
+      {
+        "candidate": "D",
+        "source": {
+          "key": "OC",
+          "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+          "path": "crates/orcel-jobs/src/lib.rs",
+          "blob": "3abf0ce2a627941716053beeb9ecabf8129210b8",
+          "symbol": "JobStore|DurableWorkflowState|OutboxState",
+          "strategy": "reference",
+          "disposition": "reference only"
+        },
+        "command": "node labs/owner-spike/index.ts trial --candidate D --offline --profile report-01",
+        "qualified": false
+      }
+    ]
+  }
+}
