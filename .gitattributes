@@ -1,0 +1,8 @@
+/pnpm*.yaml text eol=lf
+/package.json text eol=lf
+/tools/** text eol=lf
+/labs/** text eol=lf
+/fixtures/** text eol=lf
+/acceptance/** text eol=lf
+/docs/zebot/implementation-v1/trial-vectors.json text eol=lf
+/docs/zebot/execution/** text eol=lf

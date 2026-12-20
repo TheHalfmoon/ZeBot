@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.env
+.env.*
+evidence/
+*.sqlite*
+*.db*
+vendor/
+*.log
+coverage/
+dist/
+*.tsbuildinfo

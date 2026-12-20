@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target":"ES2024", "module":"NodeNext", "strict":true, "noEmit":true,
+    "allowImportingTsExtensions":true, "verbatimModuleSyntax":true,
+    "erasableSyntaxOnly":true, "types":["node"], "noUncheckedIndexedAccess":true
+  },
+  "include":["tools/**/*.ts","labs/**/*.ts","apps/**/*.ts","packages/**/*.ts"]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id":"R20-Standalone",
+    "orders":["W06","W30","W35"],
+    "target":["Windows","macOS","Linux","Android","iOS"],
+    "run":"Fresh install without Build, pairing, account or hosted inference. Start a conversation, choose a bot, attach a local invoice and reopen a verified report. Explain the model-free scope and any required permission before execution.",
+    "evidence":"Each installed build must produce a separate screen-reader trace, independently verified output and zero unintended network or peer contact.",
+    "status":"unverified"
+  },
+  {
+    "id":"R20-Correction",
+    "orders":["W08","W20","W44"],
+    "target":["desktop to phone","phone to desktop"],
+    "run":"Start by voice, correct by text on the other linked controller, stop, restart and try the old approval. Repeat in Arabic, English and mixed language.",
+    "evidence":"One thread and result, no stale approvals or partial speech execution, stop receipt on each enrolled platform, keyboard and RTL checks.",
+    "status":"unverified"
+  },
+  {
+    "id":"R20-Build",
+    "orders":["W18"],
+    "target":["desktop","phone"],
+    "run":"Combine report and scoped bug fix while Build disconnects. Complete the report. Offer expiring work and reconnect twice. Repeat after expiry.",
+    "evidence":"Verify authorized context only, isolated branch and base, one coding receipt and independent retest, zero submissions after expiry.",
+    "status":"unverified"
+  },
+  {
+    "id":"R20-Overnight",
+    "orders":["W09","W19","W46"],
+    "target":["paired computers","paired phones","selected server"],
+    "run":"Pair optionally, lose a prepare reply, then lose a commit reply on another run. Reboot the former owner after explicit handoff and re-present an expired action.",
+    "evidence":"Warning and deferral before prepare proof, unresolved activation lookup, no silent transfer or duplicate. Require durable rejection after expiry.",
+    "status":"unverified"
+  }
+]

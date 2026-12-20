@@ -1,0 +1,19 @@
+{
+  "node": {
+    "version": "26.12.1",
+    "distribution": "https://nodejs.org/dist/v26.12.1/SHASUMS256.txt",
+    "winX64Archive": "b3efd5c70cba3308ed46e7e699a9b8aac075bbc6b027fcb39c84c31acc25e2b4",
+    "linuxX64Archive": "6170b2d474e1c626f43cff3adc118df9fe3b573258a4fc3d850c8dbc6b079bbd",
+    "win32": "1c63f1417e2e26d83ca9a9ec1d548524ab1305bc7209d90ebca56257ff0d84ed",
+    "linux": "08f12d42fb304468e8ee86247fe686aae5b225836ea65e9d6566c11ae6ba2e8e"
+  },
+  "pnpm": {
+    "version": "12.14.0",
+    "distribution": "pnpm-lock.yaml packageManagerDependencies",
+    "win32": "62946d1c8169b8db90a73348a0b094f495eac159450f75a72a19da0321f8e6b2",
+    "linux": "5e9119e6f4f18dace3795169e9b3672231ab3662505862dc3026571303a8ef32"
+  },
+  "rust": {"version":"1.97.1","scope":"reference only"},
+  "go": {"version":"1.27.4","scope":"reference only"},
+  "personalData": {"enabled":false,"requires":"Qualified encrypted driver and WAL/restore proof"}
+}

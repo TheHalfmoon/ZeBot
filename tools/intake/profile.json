@@ -1,0 +1,35 @@
+{
+  "manifests": {
+    "pnpm-lock.yaml": "310006ad6f62ff2bb07665a3fb027f2aeb4eab7805446e38e51baf47183e4470",
+    "package.json": "6e92e954d22a123d55205d1367d879765d07a86429c86b497127884efa4916bc",
+    "pnpm-workspace.yaml": "99358af33d925a803a83426de0cd6011bb2487a88cdc38fbb85ed4eadd930b2e",
+    "tools/intake/package.json": "b466b322bbce831c865421544a199f0643780abe62ab809bb0fe399ff946939d"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.4",
+    "typescript": "6.0.3"
+  },
+  "roots": [
+    "@types/node@24.12.4",
+    "typescript@6.0.3"
+  ],
+  "closure": [
+    {
+      "id": "@types/node@24.12.4",
+      "integrity": "sha512-GUUEShf+PBCGW2KaXwcIt3Yk+e3pkKwWKb9GSyM9WQVE+ep2jzmHdGsHzu4wgcZy5fN9FBdVzjpBQsYlpfpgLA==",
+      "needs": [
+        "undici-types@7.16.0"
+      ]
+    },
+    {
+      "id": "typescript@6.0.3",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "needs": []
+    },
+    {
+      "id": "undici-types@7.16.0",
+      "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
+      "needs": []
+    }
+  ]
+}

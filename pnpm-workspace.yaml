@@ -1,0 +1,10 @@
+packages:
+  - 'apps/*'
+  - 'labs/*'
+  - 'packages/*'
+  - 'tools/*'
+
+ignoreScripts: true
+strictDepBuilds: true
+verifyStoreIntegrity: true
+engineStrict: true
