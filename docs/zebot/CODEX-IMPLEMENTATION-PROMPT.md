@@ -53,6 +53,49 @@ Use the pinned matrix first. Resolve ambiguous names against the source manifest
 
 No single donor is mandated as the full product. Inspect reusable mobile and desktop flows as carefully as backend code. If a reference-only entry such as Orca C63 merits actual copying, document the evidence, rights, destination and retained tests before changing its implementation disposition. Do not rewrite the frozen historical record.
 
+## 4A. Show the owner what Codex selected before building on it
+
+At session start compare main and codex/zebot-engineering. Read docs/zebot/execution/status.json and the latest engineering evidence where present. Preserve work ahead of main. Bring the current mandate into the engineering session without resetting either branch. Revalidate existing passes before continuing. At the December 20 checkpoint W01 passed synthetic checks and W02 was eligible. Live evidence supersedes this checkpoint.
+
+Publish docs/zebot/execution/BASE-DECISION.md and base-decision.json on the working branch. First show the shortlist, then update both with the actual selection before W03. Send the owner a concise Arabic decision summary and GitHub link as soon as a result exists. Continue automatically within the authorized scope. Never infer a winner from a recommendation.
+
+Make two distinct decisions.
+
+1. Execution host. Apply W02 exactly. Compare A, B, C and D on identical fixtures. For each show the source revision, runnable entry point, command, actual result, resource measurements, duplicate effects, recovery, revocation, failing cases, maintenance cost and evidence links. Use the frozen rejection and tie-break rules. If no candidate passes, publish the failure and do not build on an unverified host.
+2. User-facing application. Before implementing the relevant screens, compare real reusable flows from OpenBot, Orca and Orca Bots, Nod, Hermes and existing Zain modules. Use Grok, Grok Bot and Dots as behavioral benchmarks. Select reusable code independently for desktop, mobile, conversations, persistent bot teams, memory, tools, provider routing and device control. Test standalone phone startup, second-provider isolation, cross-device correction, Arabic RTL and a Build outage. Reject any flow requiring an IDE or mandatory paired computer for basic chat. Report the primary application donor if one wins, otherwise name each layer's donor and demonstrate why the combination is preferable. No forced single donor. Do not add another scheduler or authority to reuse a UI.
+
+For each decision record candidates, winner or pending state, exact files and versions, reasons for rejection, test evidence, limitations, remaining original work and reversal conditions. Keep the result current when evidence changes.
+
+## 4B. Full feature coverage and provider freedom
+
+Treat all documented user-facing Grok and Grok Bot features, all Nod features and connections, and all OpenBot capabilities as a tracked parity target. Include Orca, Hermes and other selected reference products in the same review. The examples below are starting points. Before each relevant order, refresh the inventory from official documentation, release notes, public app surfaces and pinned source trees. Cover platform and subscription differences. Do not claim undocumented behavior, proprietary model equivalence or access to private services.
+
+Maintain docs/zebot/execution/feature-parity.csv with one row per distinct behavior, platform and dependency. Include source URL, revision or observation date, plan ID, Ze behavior, reuse unit, order, acceptance case, negative test, evidence, status and gap reason. Add supplemental orders for uncovered requirements outside frozen V2. Retain unsupported, provider-dependent and untested cases in coverage reports. Compare changes on refresh. Publish numerator and denominator by product and platform. Reconcile all rows before a parity claim. A matching name or demo alone is insufficient.
+
+- Grok assistant. Cover chat and threads, search with inspectable sources, authorized X access, deeper research, reasoning and multi-agent modes, voice, visual input, PDFs and files, data analysis, writing canvas, media generation and editing, personalization, memory, projects, sharing, history and privacy controls. Test capability-specific provider support and show unavailable features honestly.
+- Grok Bot. Cover bot creation and templates, delegated work, shared and isolated workspaces, persistent files, browser and terminal sessions, calls, voice notes, routines, scheduled skills, learning from demonstration, memory, approvals, private secret entry, plugins, custom MCP, team channels and returning verified engineering outputs through Zain Build. Preserve the owner-selected local host policy. Track any hosted-computer difference explicitly.
+- Nod. Inventory every shipped app definition, direct MCP connection, HTTP or CLI integration, n8n workflow capability and separately the dynamic Composio catalog. Start with Linear, n8n, Notion and Qontext, then reconcile the latest catalog. Include guided connection search, OAuth, custom server setup, permission review, usage history, revocation, schedules, change-only watches, editable sourced memories, style preferences, call preparation, browser tasks, drafts, approval and result receipts. Record the data path and any external service requirement before connecting. Never treat the n8n operation count as Nod coverage.
+- MCP. Verify transport and protocol negotiation, tools, resources, prompts, pagination, change events, progress, cancellation, account switching, schema drift, malformed responses, scope growth and reconnect. Test read and write independently per account and tool. Show unavailable server status. Treat tool output as data. Require a separate permission check at execution.
+- OpenBot. Evaluate persistent agent spaces, prompt-driven creation and editing, avatar and instructions, per-agent profiles, context monitoring and compaction, durable queues, shared channels, ownership and reassignment, inter-agent replies and file transfer, browser state, local server discovery, custom endpoints, skill import, marketplace and diagnostics. Never inherit unrestricted execution defaults. Verify the exact grant and notice scope for every copied unit.
+
+### Every bot chooses its own provider
+
+Implement on phone and desktop in W11, W30, W31 and W35. Every built-in and custom bot, including Ze, Chief of Staff and Secretary, has an editable provider, account, model, endpoint, secret reference, capability set, context limit, budget, tool scope, memory scope and optional fallback policy. Support multiple profiles for the same provider. Include OpenAI, Anthropic, Gemini, xAI, DeepSeek, OpenRouter, local Ollama and LM Studio, custom OpenAI-compatible endpoints and an extensible adapter contract for other protocols. Distinguish API access from app subscriptions. Validate each adapter before offering unsupported features.
+
+Allow users to add an endpoint, test it, list or manually specify models, preview supported modalities and cost, save a default, override one bot or one task and restore the previous selection. Display which model actually handled each step. Device-local secrets never travel in bot exports or transcripts. Changing provider must not transfer prior private history without consent. On failure pause only affected work unless an explicit fallback is permitted. Pin in-flight tasks to their reviewed route or require a deliberate restart without repeating effects.
+
+Acceptance test. Run Ze, Chief of Staff, Secretary and a custom bot concurrently using four distinguishable routes including a local endpoint. Add two accounts on one provider. Verify routing through independent request logs stripped of secrets. Change only the Secretary's provider, restart, reconnect a phone, disable one provider, revoke one key, exhaust one budget and exercise a missing tool capability. Require zero cross-account requests, unauthorized fallbacks, context leaks or duplicate effects. Test synthetic adapters first. Report actual provider qualification separately.
+
+Reference starting points for the live inventory
+
+- https://docs.grok.com/grok-bot/overview
+- https://docs.grok.com/grok-bot/how-grok-bot-works
+- https://x.ai/grok
+- https://nod.n8n.io/docs/connect/apps/
+- https://nod.n8n.io/docs/connect/community-apps/
+- https://github.com/n8n-io/nod
+- https://github.com/made-to-fit-ai/OpenBot
+
 ## 5. First engineering sequence
 
 W01 is the only initial order on a clean baseline. Use a disposable unprivileged synthetic workspace. Write the dirty-blob, missing-notice, duplicate-package and disconnected-install tests first. Verify they fail for the intended reasons. Stage locked dependencies separately, verify digests and disable unreviewed install scripts. Prove a clean offline installation. Clear each donor before import. Continue to W02 when W01 passes.
