@@ -1,0 +1,6 @@
+W04 rollback rehearsal: revoke new session generations and disable bridge access.
+before rollback: retrieve ok=true, occurrence armed=true, transport calls=1
+rollback: {"bridgeEnabled":false,"revokedGenerations":6}; schedule gate rollback: {"bridgeEnabled":false,"revokedGenerations":6}
+after rollback: retrieve ok=false code=DENIED; dispatch ok=false code=DENIED
+after rollback: occurrence executed=false; arm ok=false; new connection=null
+transport calls after rollback: 0

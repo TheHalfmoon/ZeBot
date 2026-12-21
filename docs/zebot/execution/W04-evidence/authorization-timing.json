@@ -1,0 +1,17 @@
+{
+  "description": "In-memory identity and grant check plus fixture transport for one allowed retrieval. Observation only; P2 durability belongs to W05, which owns the durable store.",
+  "platform": "win32",
+  "node": "v26.12.1",
+  "samples": 1000,
+  "medianMs": 0.0092,
+  "p95Ms": 0.0191,
+  "redactionMs": {
+    "1MiB letters": 9.68,
+    "1MiB closing parentheses": 15.49,
+    "1MiB repeated prose": 133.83,
+    "1MiB URL markers": 42.89,
+    "1MiB repeated assignments ending in brace": 49.33,
+    "400000 leading spaces and repeated assignments ending in brace": 31.84,
+    "1MiB repeated compact JSON authorization headers": 45.55
+  }
+}

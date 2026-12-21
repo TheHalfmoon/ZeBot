@@ -240,7 +240,7 @@
         "C23",
         "C26"
       ],
-      "state": "eligible",
+      "state": "verified-synthetic",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -249,15 +249,47 @@
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W04 --offline"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "Windows: intake, frozen install, typecheck, W04 18/18, acceptance 74/74, strict parity for W01 to W04, codegen drift check and recovery check passed.",
+      "failures": [
+        "red baseline: acceptance/W04.test.mjs failed before packages/policy existed",
+        "first independent review failed on W04-R01 self-delegation escalation and W04-R02 occurrence authority not bound to a workspace; both fixed before the follow-up review",
+        "recovery check failed after W03 because the W03 receipt loop reused the variable record; loop variable renamed before the W03 commit"
       ],
-      "receipts": [],
+      "skipped": [
+        "qualification.md P2 durability measurements require the durable store of W05",
+        "W04-R10: restart without a checkpoint and with an earlier clock; durable and rollback-resistant state belongs to W05 and W46",
+        "OS credential store integration is represented by OS key references and locked state in the synthetic keyring"
+      ],
+      "receipts": [
+        "W04.md",
+        "W04-evidence/acceptance.txt",
+        "W04-evidence/w04-test.txt",
+        "W04-evidence/parity-W04.txt",
+        "W04-evidence/observer-traces.json",
+        "W04-evidence/rollback.txt",
+        "W04-evidence/overlap-check.txt",
+        "W04-review/independent-review.json",
+        "W04-review/independent-review-followup.json",
+        "W04-review/independent-review-final.json",
+        "W04-review/independent-review-confirmation.json",
+        "W04-review/independent-review-closing.json",
+        "W04-review/independent-review-recheck.json"
+      ],
       "rollback": "Revoke new session generations and disable bridge access.",
       "blockers": [],
-      "next": "Implement identity and capability checks"
+      "independentReview": {
+        "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+        "agentId": "f5090e59-663e-4bd2-80fe-59705a3e7d2b",
+        "initialDecision": "fail",
+        "followupDecision": "pass",
+        "finalDecision": "pass",
+        "confirmationDecision": "pass",
+        "closingDecision": "pass",
+        "recheckDecision": "pass",
+        "unresolvedCriticalFindings": [],
+        "remainingNoncriticalFindings": ["W04-R10: deferred to W05 and W46", "W04-R12: red baseline transcript, documented"]
+      },
+      "next": "W05 durable owner and journal"
     },
     "W05": {
       "order": "W05",
@@ -281,7 +313,7 @@
         "C35",
         "C75"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -297,11 +329,8 @@
       ],
       "receipts": [],
       "rollback": "Stop admission, drain queued reads, retain uncertain keys and restore compatible database snapshot.",
-      "blockers": [
-        "W03",
-        "W04"
-      ],
-      "next": "Verify W03, W04"
+      "blockers": [],
+      "next": "Implement durable owner and journal"
     },
     "W06": {
       "order": "W06",
@@ -390,10 +419,9 @@
       "receipts": [],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [
-        "W04",
         "W05"
       ],
-      "next": "Verify W04, W05"
+      "next": "Verify W05"
     },
     "W12": {
       "order": "W12",
@@ -449,10 +477,9 @@
       "receipts": [],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [
-        "W04",
         "W05"
       ],
-      "next": "Verify W04, W05"
+      "next": "Verify W05"
     },
     "W13": {
       "order": "W13",
@@ -500,10 +527,9 @@
       "receipts": [],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [
-        "W04",
         "W05"
       ],
-      "next": "Verify W04, W05"
+      "next": "Verify W05"
     },
     "W19": {
       "order": "W19",
@@ -547,10 +573,9 @@
       "receipts": [],
       "rollback": "Revoke session generation and unpair affected worker.",
       "blockers": [
-        "W04",
         "W05"
       ],
-      "next": "Verify W04, W05"
+      "next": "Verify W05"
     },
     "W46": {
       "order": "W46",

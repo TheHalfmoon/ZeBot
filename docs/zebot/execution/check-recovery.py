@@ -120,6 +120,19 @@ else:
             check(result['developmentQualified'] is True and result['approvalVerified'] is True and
                   result['candidate'] == candidate and not result['reasons'], 'qualification result ' + candidate)
     check(gates['graph']['W03']['state'] == orders['W03']['state'], 'W03 graph drift')
+    check(gates['graph']['W04']['state'] == orders['W04']['state'], 'W04 graph drift')
+    if gates['graph']['W04']['state'] == 'verified-synthetic':
+        w04_review = load(base / gates['graph']['W04']['independentReview'])
+        check(w04_review['order'] == 'W04' and w04_review['decision'] == 'pass' and
+              w04_review['unresolvedCriticalFindings'] == [] and
+              'independent review session' in w04_review['reviewer'],
+              'W04 independent review missing or not passing')
+        for receipt in orders['W04']['receipts']:
+            check((base / receipt).is_file(), 'W04 receipt missing ' + receipt)
+        check(gates['graph']['W05']['state'] == orders['W05']['state'] and
+              orders['W05']['state'] in {'eligible', 'verified-synthetic'}, 'W05 not eligible after W04')
+    else:
+        check(orders['W05']['state'] == 'blocked', 'W05 eligible before W04 verification')
 for nb, status in gates['nubobot']['rows'].items():
     check(status in {'unverified', 'deferred-owner-decision'}, 'NuboBot row promoted ' + nb)
 check(gates['nubobot']['delivered'] == [], 'NuboBot delivery claimed')

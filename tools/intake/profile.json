@@ -5,7 +5,8 @@
     "pnpm-workspace.yaml": "99358af33d925a803a83426de0cd6011bb2487a88cdc38fbb85ed4eadd930b2e",
     "tools/intake/package.json": "b466b322bbce831c865421544a199f0643780abe62ab809bb0fe399ff946939d",
     "labs/owner-spike/package.json": "45fa94e5de1306965f62f06a9c9f507a2f68f29a29f15f2f570b8beb8016d283",
-    "packages/contracts/package.json": "47c2a49f22acad603f44d32649bb6f84893e9ac0abb8d5223b78efd01a4e8913"
+    "packages/contracts/package.json": "47c2a49f22acad603f44d32649bb6f84893e9ac0abb8d5223b78efd01a4e8913",
+    "packages/policy/package.json": "fe9ad0279779cfb26a33f9039326ba0a0c9084a3b40c774fbb93845830b35d44"
   },
   "devDependencies": {
     "@types/node": "24.12.4",

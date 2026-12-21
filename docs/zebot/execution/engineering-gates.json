@@ -106,6 +106,18 @@
       "requires": [
         "W03"
       ],
+      "state": "verified-synthetic",
+      "independentReview": "W04-review/independent-review-recheck.json",
+      "evidence": "W04-evidence",
+      "unlocks": [
+        "W05"
+      ]
+    },
+    "W05": {
+      "requires": [
+        "W03",
+        "W04"
+      ],
       "state": "eligible"
     },
     "release": {
