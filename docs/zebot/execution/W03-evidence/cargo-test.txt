@@ -1,0 +1,27 @@
+cargo :     Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+At C:\Users\Shehr\AppData\Local\Temp\ps-script-f0b4f7dd-bd26-418d-9507-b0c3addf59fe.ps1:636 char:25
++ ... test.txt' { cargo test --locked --offline --manifest-path native/code ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Finished `t...get(s) in 0.26s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+     Running unittests src\lib.rs (native\codec\target\debug\deps\zebot_codec-a66b1d65b5ffe5b4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vectors.rs (native\codec\target\debug\deps\vectors-a928e345d0e68b49.exe)
+
+running 2 tests
+test lossless_integer_strings ... ok
+test shared_vectors_match_the_rust_decoder ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+   Doc-tests zebot_codec
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit code: 0

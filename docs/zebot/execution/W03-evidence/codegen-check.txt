@@ -1,0 +1,2 @@
+no drift: 9 generated files match v1.schema.json and vectors.json matches build-vectors.mjs
+exit code: 0

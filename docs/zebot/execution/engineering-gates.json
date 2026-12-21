@@ -92,6 +92,20 @@
       "requires": [
         "W02 Gate A passed and provisional engineering foundation selected"
       ],
+      "state": "verified-synthetic",
+      "independentReview": "W03-review/independent-review-final.json",
+      "evidence": "W03-evidence",
+      "unlocks": [
+        "W04"
+      ],
+      "alsoRequiredBy": [
+        "W05"
+      ]
+    },
+    "W04": {
+      "requires": [
+        "W03"
+      ],
       "state": "eligible"
     },
     "release": {

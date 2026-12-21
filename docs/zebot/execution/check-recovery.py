@@ -98,7 +98,15 @@ else:
               gates['formalPerformanceObligations']['thresholds']['warmLaunchP95Ms'] == 600 and
               gates['formalPerformanceObligations']['thresholds']['coldLaunchP95Ms'] == 3000,
               'formal performance thresholds changed')
-        check(gates['graph']['W03']['state'] == 'eligible', 'W03 not eligible after Gate A')
+        check(gates['graph']['W03']['state'] in {'eligible', 'verified-synthetic'}, 'W03 not eligible after Gate A')
+        if gates['graph']['W03']['state'] == 'verified-synthetic':
+            w03_review = load(base / gates['graph']['W03']['independentReview'])
+            check(w03_review['order'] == 'W03' and w03_review['decision'] == 'pass' and
+                  w03_review['unresolvedCriticalFindings'] == [] and
+                  'independent review session' in w03_review['reviewer'],
+                  'W03 independent review missing or not passing')
+            for receipt in orders['W03']['receipts']:
+                check((base / receipt).is_file(), 'W03 receipt missing ' + receipt)
     else:
         for candidate in 'AB':
             record = records.get(candidate)

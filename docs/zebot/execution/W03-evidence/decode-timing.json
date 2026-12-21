@@ -1,0 +1,1 @@
+{"operation":"decodeMessage + admit for one Decide command, in memory","samples":1000,"medianMs":0.0336,"p95Ms":0.1429,"maxMs":3.8714,"node":"v26.12.1","platform":"win32"}

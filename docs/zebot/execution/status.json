@@ -178,7 +178,7 @@
         "C58",
         "C59"
       ],
-      "state": "eligible",
+      "state": "verified-synthetic",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -190,15 +190,39 @@
         "node packages/contracts/codegen.ts --check",
         "node tools/intake/parity.ts --order W03 --offline"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "Windows: intake, frozen install, typecheck, W03 13/13, acceptance 56/56, Go 1.27.4 tests, Rust 1.97.1 tests, codegen drift check and strict W03 parity passed. 123 shared vectors agree across TypeScript, Rust and Go.",
+      "failures": [
+        "red baseline: acceptance/W03.test.mjs failed before packages/contracts existed",
+        "first independent review failed on C24 source overlap; canonical writers rewritten before follow-up review"
       ],
-      "receipts": [],
+      "skipped": [
+        "qualification.md P2 durability measurements require the durable store of W05",
+        "rollback to an earlier supported version cannot be rehearsed while supportedVersions contains only 1.0"
+      ],
+      "receipts": [
+        "W03.md",
+        "W03-evidence/acceptance.txt",
+        "W03-evidence/w03-test.txt",
+        "W03-evidence/go-test.txt",
+        "W03-evidence/cargo-test.txt",
+        "W03-evidence/codegen-check.txt",
+        "W03-evidence/parity-W03.txt",
+        "W03-review/independent-review.json",
+        "W03-review/independent-review-followup.json",
+        "W03-review/independent-review-final.json"
+      ],
       "rollback": "Switch to the previous negotiated version for compatible reads.",
       "blockers": [],
-      "next": "Implement versioned contracts"
+      "independentReview": {
+        "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+        "agentId": "f9022695-3d17-420d-a6b1-9c36d4e5d7e6",
+        "initialDecision": "fail",
+        "followupDecision": "pass",
+        "finalDecision": "pass",
+        "unresolvedCriticalFindings": [],
+        "remainingNoncriticalFindings": ["W03-R13", "W03-R14", "W03-R15: addressed after the final review by a codegen consistency check"]
+      },
+      "next": "W04 identity and capability checks"
     },
     "W04": {
       "order": "W04",
@@ -216,7 +240,7 @@
         "C23",
         "C26"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -232,10 +256,8 @@
       ],
       "receipts": [],
       "rollback": "Revoke new session generations and disable bridge access.",
-      "blockers": [
-        "W03"
-      ],
-      "next": "Verify W03"
+      "blockers": [],
+      "next": "Implement identity and capability checks"
     },
     "W05": {
       "order": "W05",

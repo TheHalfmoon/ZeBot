@@ -9,7 +9,7 @@ export function parity(order:string){
   const rights=json('tools/intake/rights.json')
   const orders=json('docs/zebot/master-plan-v2/WORK-ORDERS.json')
   const item=orders.find((w:{id:string})=>w.id===order)
-  assert.ok(item && ['W01','W02'].includes(order),'unsupported parity scope')
+  assert.ok(item && ['W01','W02','W03'].includes(order),'unsupported parity scope')
   check(process.cwd())
   const compared:string[]=[]
   const inputs=[...item.inputs,...rights.adaptations.map((pin:{commit:string,path:string,key:string})=>({
@@ -30,7 +30,7 @@ export function parity(order:string){
       const bytes=execFileSync('git',['-C',resolve(local),'show',pin.commit+':'+pin.path],{maxBuffer:8_000_000})
       assert.equal(blob(bytes),pin.blob,src.unit)
       compared.push(src.unit)
-    } else if(process.env.ZEBOT_REQUIRE_SOURCE==='1' && (order==='W02'||['ZB','AD'].includes(pin.key)))throw Error('missing donor '+pin.key)
+    } else if(process.env.ZEBOT_REQUIRE_SOURCE==='1' && (order==='W02'||order==='W03'||['ZB','AD'].includes(pin.key)))throw Error('missing donor '+pin.key)
   }
   const p=json('package.json')
   assert.equal(p.packageManager,rights.toolPins.packageManager)
