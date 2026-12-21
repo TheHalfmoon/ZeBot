@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "amendment": "GATE-AMENDMENT.md",
+  "authority": "Founder engineering decision: FOUNDER ENGINEERING DECISION — RESUME ZEBOT, 21 December 2026",
+  "preservedCommit": "481ee7f759ec04b020f650d6c012308b14519aec",
+  "historicalPlan": "1081db05ec18b636fd1541f176468c13dd113215",
+  "historicalEvidencePreserved": ["base-decision.json", "BASE-DECISION.md", "W02.json", "W02-observations.csv", "W02-UI.md", "decision.json"],
+  "tenEngineerDayLimit": {
+    "status": "removed",
+    "historicalReconstruction": "not performed, as instructed",
+    "additionalExpensesAuthorized": false
+  },
+  "hardware": {
+    "development": ["founder's available physical Windows PC", "founder's available physical MacBook"],
+    "reference": ["Windows 11 i5-1135G7 8 GiB", "MacBook Air M1 8 GiB"],
+    "referenceRequiredFor": ["final performance claims", "reference hardware qualification", "production qualification"],
+    "equivalenceClaimed": false
+  },
+  "states": [
+    "development-unqualified",
+    "development-qualified",
+    "provisionally-selected",
+    "reference-hardware-qualified",
+    "production-eligible"
+  ],
+  "w02": {
+    "developmentState": "development-unqualified",
+    "provisionalSelection": null,
+    "referenceHardwareQualification": "pending",
+    "productionEligible": false,
+    "qualificationRecords": []
+  },
+  "graph": {
+    "W02": {
+      "requires": ["W01"],
+      "developmentGate": "provisionally-selected",
+      "unlocks": ["W03"]
+    },
+    "W03": {
+      "requires": ["W02 development qualification and provisional selection"],
+      "state": "blocked"
+    },
+    "release": {
+      "requires": ["reference hardware qualification on Windows 11 i5-1135G7 8 GiB", "reference hardware qualification on MacBook Air M1 8 GiB", "W27", "W28", "W29", "separate founder release approval"],
+      "referenceHardwareReleaseBlocking": true
+    }
+  },
+  "unchangedRequirements": [
+    "authorization",
+    "device ownership",
+    "duplicate prevention",
+    "credential isolation",
+    "transaction integrity",
+    "financial safeguards",
+    "recovery verification",
+    "independent review"
+  ],
+  "nubobot": {
+    "documents": ["NUBOBOT-GAP-ANALYSIS.md", "NUBOBOT-PARITY.csv"],
+    "rows": {
+      "NB01": "unverified",
+      "NB02": "unverified",
+      "NB03": "unverified",
+      "NB04": "unverified",
+      "NB05": "unverified",
+      "NB06": "unverified",
+      "NB07": "unverified",
+      "NB08": "unverified",
+      "NB09": "unverified",
+      "NB10": "unverified",
+      "NB11": "unverified",
+      "NB12": "deferred-owner-decision"
+    },
+    "delivered": []
+  },
+  "reversal": "Set w02.provisionalSelection to null, return W03 to blocked, revert commits that depend on the provisional host, and retain all evidence."
+}

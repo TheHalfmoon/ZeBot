@@ -28,8 +28,48 @@ for name in names + ['../../fixtures/report-01.json', '../../fixtures/W02.json',
     digest.update((name + '\0').encode())
     digest.update((lab / name).read_bytes())
 check(digest.hexdigest() == record['harness'], 'harness drift')
-check(decision['host']['selected'] is None and orders['W03']['state'] == 'blocked',
-      'physical evidence is missing')
+check(decision['host']['selected'] is None, 'historical host decision changed')
+# Founder gate amendment of 21 December 2026: development qualification on the
+# founder's physical Windows PC and MacBook may unlock W03 provisionally.
+# Reference hardware qualification stays release blocking.
+gates = load(base / 'engineering-gates.json')
+w02 = gates['w02']
+states = {'development-unqualified', 'development-qualified', 'provisionally-selected',
+          'reference-hardware-qualified', 'production-eligible'}
+check(set(gates['states']) == states, 'qualification states')
+check(gates['tenEngineerDayLimit']['status'] == 'removed', 'effort amendment missing')
+check(gates['hardware']['equivalenceClaimed'] is False, 'hardware equivalence claimed')
+check(gates['graph']['release']['referenceHardwareReleaseBlocking'] is True and
+      w02['referenceHardwareQualification'] in {'pending', 'qualified'}, 'reference release blocker')
+check(w02['productionEligible'] is False, 'W02 cannot grant production eligibility')
+check(w02['developmentState'] in states, 'development state')
+selection = w02['provisionalSelection']
+if selection is None:
+    check(orders['W03']['state'] == 'blocked' and gates['graph']['W03']['state'] == 'blocked',
+          'W03 unlocked without provisional selection')
+    check(w02['developmentState'] != 'provisionally-selected', 'selection state without selection')
+else:
+    check(selection in {'A', 'B'}, 'only A and B can be selected')
+    check(w02['developmentState'] == 'provisionally-selected', 'selection without provisional state')
+    records = {r['candidate']: r for r in w02['qualificationRecords']}
+    for candidate in 'AB':
+        record = records.get(candidate)
+        check(record is not None, 'missing qualification record ' + candidate)
+        check(record['developmentQualified'] is True and record['approvalVerified'] is True,
+              'development qualification or independent approval missing for ' + candidate)
+        path = base / record['result']
+        check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == record['sha256'],
+              'qualification record digest ' + candidate)
+        result = load(path)
+        check(result['developmentQualified'] is True and result['approvalVerified'] is True and
+              result['candidate'] == candidate and not result['reasons'], 'qualification result ' + candidate)
+    check(gates['graph']['W03']['state'] == orders['W03']['state'], 'W03 graph drift')
+for nb, status in gates['nubobot']['rows'].items():
+    check(status in {'unverified', 'deferred-owner-decision'}, 'NuboBot row promoted ' + nb)
+check(gates['nubobot']['delivered'] == [], 'NuboBot delivery claimed')
+with (base / 'NUBOBOT-PARITY.csv').open(encoding='utf-8-sig', newline='') as stream:
+    published = {row['id']: row['status'] for row in csv.DictReader(stream)}
+check(published == gates['nubobot']['rows'], 'NuboBot rows differ from published parity')
 check(sorted(c['candidate'] for c in decision['host']['candidates']) == list('ABCD'), 'shortlist')
 for host in 'CD':
     check(record['screens']['final-compare-' + host]['state'] == 'screen-rejected', host)

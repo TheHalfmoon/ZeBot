@@ -1,22 +1,31 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtempSync, rmSync, writeFileSync, mkdirSync} from 'node:fs'
+import {mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {qualify, machineClass, inspectEvidence, wrapperDigest} from '../labs/owner-spike/ui/qualify.ts'
+import {generateKeyPairSync, sign, createHash} from 'node:crypto'
+import {qualify, select, machineClass, developmentClass, inspectEvidence, wrapperDigest, parseStrictJson, states} from '../labs/owner-spike/ui/qualify.ts'
 import {digest} from '../labs/owner-spike/index.ts'
 import {startOwner} from '../labs/owner-spike/ui/owner-host.ts'
+import cases from '../fixtures/W02.json' with {type: 'json'}
 
 const development = {platform: 'win32', cpu: '13th Gen Intel(R) Core(TM) i5-13420H', memoryBytes: 16 * 2 ** 30}
+const harness = 'a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490'
+const sha = data => createHash('sha256').update(data).digest('hex')
+const files = ['machine-manifest.json', 'candidate-inventory.json', 'renderer-inventory.json', 'samples.json', 'effects.json',
+  'fault-ledger.json', 'power.json', 'installed-bytes.json', 'process-tree.json', 'resources.json']
 
 test('W02 historical harness digest is unchanged by the graphical wrapper', () => {
-  assert.equal(digest(), 'a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490')
+  assert.equal(digest(), harness)
   assert.match(wrapperDigest(), /^[a-f0-9]{64}$/)
   assert.notEqual(wrapperDigest(), digest())
 })
 
-test('W02 qualification rejects the development laptop and missing physical evidence', () => {
+test('W02 development qualification accepts the development laptop as a machine but rejects missing evidence', () => {
   assert.equal(machineClass(development), null)
+  assert.equal(developmentClass(development), 'windows-development')
+  assert.equal(developmentClass({...development, virtual: true}), null)
+  assert.equal(developmentClass({platform: 'linux', cpu: 'x', memoryBytes: 8 * 2 ** 30}), null)
   assert.equal(machineClass({platform: 'win32', cpu: '11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz', memoryBytes: 8 * 2 ** 30}), 'windows-p1')
   assert.equal(machineClass({platform: 'darwin', cpu: 'Apple M1', memoryBytes: 8 * 2 ** 30}), 'macos-p1')
   assert.equal(machineClass({platform: 'darwin', cpu: 'Apple M1 Pro', memoryBytes: 16 * 2 ** 30}), null)
@@ -24,8 +33,15 @@ test('W02 qualification rejects the development laptop and missing physical evid
   const result = qualify({candidate: 'A', installed: true, physical: true, offline: true, machine: development})
   assert.equal(result.qualified, false)
   assert.equal(result.selected, null)
-  assert.ok(result.reasons.some(reason => reason.includes('not the i5-1135G7')))
+  assert.equal(result.state, states.developmentUnqualified)
+  assert.equal(result.productionEligible, false)
+  assert.ok(!result.reasons.some(reason => reason.includes('not the i5-1135G7')))
+  assert.ok(result.referenceQualification.reasons.some(reason => reason.includes('not the i5-1135G7')))
+  assert.equal(result.referenceQualification.releaseBlocking, true)
   assert.ok(result.reasons.includes('no evidence directory was supplied'))
+  const reference = qualify({candidate: 'A', installed: true, physical: true, offline: true, machine: development, scope: 'reference'})
+  assert.equal(reference.qualified, false)
+  assert.ok(reference.reasons.some(reason => reason.includes('not the i5-1135G7')))
 })
 
 test('W02 qualification rejects rejected candidates, missing flags and incomplete evidence', t => {
@@ -47,6 +63,165 @@ test('W02 qualification rejects rejected candidates, missing flags and incomplet
   assert.ok(result.reasons.includes('only candidates A and B remain eligible'))
   assert.ok(result.reasons.includes('--physical is required'))
   assert.ok(result.reasons.some(reason => reason.startsWith('missing evidence:')))
+  assert.ok(result.reasons.includes('empty evidence: machine-manifest.json'))
+})
+
+test('W02 evidence parser rejects duplicate JSON keys', () => {
+  assert.throws(() => parseStrictJson('{"decision":"fail","decision":"pass"}', 'verdict'), /duplicate key/)
+  assert.deepEqual(parseStrictJson('{"a":{"b":1},"c":[{"b":2},{"b":"} \\" {"}]}', 'ok'), {a: {b: 1}, c: [{b: 2}, {b: '} " {'}]})
+})
+
+function launchSample(id, index, duration, cold) {
+  const started = Date.UTC(2026, 11, 21, 0, 0, index * 10)
+  return {
+    id,
+    startedAt: new Date(started).toISOString(),
+    readyAt: new Date(started + duration).toISOString(),
+    durationMs: duration,
+    focused: true,
+    keystrokeAccepted: true,
+    painted: true,
+    ...(cold ? {rebooted: true, bootId: `boot-${index}`} : {}),
+  }
+}
+
+// Synthetic evidence used only to test the evaluator. It is not a measurement.
+function syntheticEvidence(dir, candidate, key, change = () => {}) {
+  const series = n => Array.from({length: 30}, (_, i) => n + (i % 3))
+  const rows = []
+  for (let repeat = 0; repeat < 10; repeat++) {
+    for (const [cut, state] of Object.entries(cases.cases)) {
+      const sent = ['verified', 'rejected'].includes(state) || ['no-lookup', 'lost-result'].includes(cut)
+      rows.push({host: candidate, cut, state, writers: 1, replays: 100, bridgeLost: true,
+        decisions: state === 'empty' ? 0 : 1, attempts: Number(sent), spent: Number(sent || cut === 'after-consume')})
+    }
+  }
+  const graphicalNames = ['editable input', 'cancellation without write', 'two controllers produce one accepted decision',
+    'owner survives closing every window', 'reattached view', 'verified report', 'repeated approval does not create a second effect',
+    'second launch refused while owner holds profile', 'Arabic and English']
+  const data = {
+    'machine-manifest.json': {platform: 'win32', cpu: development.cpu, manufacturer: 'HUAWEI', model: 'MCLG-XX', os: 'Windows 11',
+      storage: 'SSD', machineId: 'synthetic', memoryBytes: development.memoryBytes, physical: true, virtual: false},
+    'candidate-inventory.json': {candidate, harness, wrapper: wrapperDigest(), files: [{path: 'ui/main.mjs', bytes: 10, sha256: 'a'.repeat(64)}],
+      changedUpstreamFiles: 0, maintainedProtocolInterfaces: candidate === 'B' ? 1 : 0, ipcViews: candidate === 'B' ? 2 : 0},
+    'renderer-inventory.json': {electron: '44.10.1', files: [{path: 'ui/view.js', bytes: 10,
+      sha256: JSON.parse(readFileSync('dist/w02-ui/inventory.json', 'utf8')).files.find(f => f.path === 'ui/view.js').sha256}]},
+    'samples.json': {
+      coldLaunches: Array.from({length: 30}, (_, i) => launchSample(`cold-${i}`, i, 1500 + i * 7, true)),
+      warmLaunches: Array.from({length: 100}, (_, i) => launchSample(`warm-${i}`, i + 40, 300 + (i % 17), false)),
+      idleIntervals: Array.from({length: 3}, (_, i) => ({id: `idle-${i}`, minutes: 30, settlingMinutes: 5, openViews: 1, paired: true,
+        memoryMetric: 'private-working-set', baseline: {memoryBytes: series(1000), cpuPercentOfOneCore: series(0.1)},
+        candidate: {memoryBytes: series(150 * 2 ** 20), cpuPercentOfOneCore: series(0.3)}, processTree: {processes: 5}})),
+      batteryRuns: Array.from({length: 3}, () => ({hours: 8, paired: true, onBattery: true, brightnessFixed: true, radioStateFixed: true,
+        baselineDrainPoints: 20, candidateDrainPoints: 21})),
+      latency: {acknowledgementMs: Array.from({length: 180}, (_, i) => 10 + (i % 5)), reopenMs: Array.from({length: 180}, (_, i) => 200 + (i % 9))},
+    },
+    'effects.json': {candidate, duplicateEffects: 0, networkRequests: 0, buildDependency: false, verifiedTotal: 9500,
+      forgedTotalRejected: true, maxArtifactsPerEffect: 1},
+    'fault-ledger.json': {candidate, harness, observer: {verified: true, refused: 5}, rows,
+      graphical: graphicalNames.map(name => ({name, pass: true}))},
+    'power.json': {designCapacityMWh: 55237, fullChargeCapacityMWh: 51103, runs: [1, 2, 3]},
+    'installed-bytes.json': {candidate, offlineInstall: true, files: [{path: 'a', bytes: candidate === 'B' ? 300 : 200}, {path: 'b', bytes: 50}],
+      totalBytes: candidate === 'B' ? 350 : 250},
+    'process-tree.json': {processes: [{pid: 1}], survivingAfterQuit: 0, serviceProcess: candidate === 'B'},
+    'resources.json': {includesDescendants: true, series: [1]},
+  }
+  change(data)
+  mkdirSync(dir, {recursive: true})
+  const manifestFiles = {}
+  for (const file of files) {
+    const text = JSON.stringify(data[file])
+    writeFileSync(join(dir, file), text)
+    manifestFiles[file] = sha(text)
+  }
+  const manifest = JSON.stringify({schema: 1, candidate, producer: 'implementation session', files: manifestFiles})
+  writeFileSync(join(dir, 'evidence-manifest.json'), manifest)
+  const verdict = JSON.stringify({independent: true, reviewer: 'synthetic test reviewer', candidate, decision: 'pass', harness,
+    wrapper: wrapperDigest(), evidenceManifestSha256: sha(manifest), controlsChecked: true, physicalSessionsWitnessed: true,
+    recoveryReproduced: true, rankingRecomputed: true})
+  writeFileSync(join(dir, 'independent-verdict.json'), verdict)
+  if (key) {
+    const payload = Buffer.concat([Buffer.from(manifest), Buffer.from('\n'), Buffer.from(verdict)])
+    writeFileSync(join(dir, 'independent-verdict.sig'), sign(null, payload, key.privateKey).toString('base64'))
+  }
+}
+
+test('W02 qualification decides from verified evidence and rejects tampering and unsigned review', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'ze-qualify-evidence-'))
+  t.after(() => rmSync(dir, {recursive: true, force: true}))
+  const key = generateKeyPairSync('ed25519')
+  const other = generateKeyPairSync('ed25519')
+  const publicKey = key.publicKey.export({type: 'spki', format: 'pem'})
+  const run = (name, candidate = 'B', extra = {}) => qualify({candidate, installed: true, physical: true, offline: true,
+    evidence: join(dir, name), machine: development, reviewerKey: publicKey, ...extra})
+
+  syntheticEvidence(join(dir, 'valid'), 'B', key)
+  const valid = run('valid')
+  assert.deepEqual(valid.reasons, [])
+  assert.equal(valid.state, states.developmentQualified)
+  assert.equal(valid.developmentQualified, true)
+  assert.equal(valid.referenceHardwareQualified, false)
+  assert.equal(valid.productionEligible, false)
+  assert.equal(valid.referenceQualification.releaseBlocking, true)
+
+  const reference = run('valid', 'B', {scope: 'reference'})
+  assert.equal(reference.qualified, false)
+  assert.ok(reference.reasons.some(reason => reason.includes('not the i5-1135G7')))
+
+  const wrongKey = run('valid', 'B', {reviewerKey: other.publicKey.export({type: 'spki', format: 'pem'})})
+  assert.equal(wrongKey.qualified, false)
+  assert.ok(wrongKey.reasons.includes('approval integrity: independent verdict signature does not verify'))
+
+  const noKey = qualify({candidate: 'B', installed: true, physical: true, offline: true, evidence: join(dir, 'valid'), machine: development})
+  assert.equal(noKey.qualified, false)
+
+  syntheticEvidence(join(dir, 'unsigned'), 'B', null)
+  assert.ok(run('unsigned').reasons.includes('approval integrity: independent verdict signature is missing'))
+
+  syntheticEvidence(join(dir, 'tampered'), 'B', key)
+  const effects = JSON.parse(readFileSync(join(dir, 'tampered', 'effects.json'), 'utf8'))
+  writeFileSync(join(dir, 'tampered', 'effects.json'), JSON.stringify({...effects, duplicateEffects: 0, verifiedTotal: 9500, note: 'edited'}))
+  assert.ok(run('tampered').reasons.some(reason => reason.includes('effects.json does not match its manifest digest')))
+
+  const casesOfRejection = {
+    duplicate: [data => { data['effects.json'].duplicateEffects = 1 }, /duplicate prevention failure/],
+    revoked: [data => { data['fault-ledger.json'].rows.find(row => row.cut === 'revoked').attempts = 1 }, /revocation failure/],
+    forged: [data => { data['effects.json'].forgedTotalRejected = false }, /forged total/],
+    candidate: [data => { data['candidate-inventory.json'].candidate = 'A' }, /candidate inventory is for A/],
+    recovery: [data => { data['fault-ledger.json'].rows.find(row => row.cut === 'after-write').state = 'held' }, /safety failure: after-write/],
+    cold: [data => { data['samples.json'].coldLaunches[0].rebooted = false }, /not a rebooted cold launch/],
+    memory: [data => { data['samples.json'].idleIntervals[1].candidate.memoryBytes = seriesOf(250 * 2 ** 20) }, /incremental idle memory/],
+    identical: [data => { for (const s of [...data['samples.json'].coldLaunches, ...data['samples.json'].warmLaunches]) {
+      s.durationMs = 400; s.readyAt = new Date(Date.parse(s.startedAt) + 400).toISOString() } }, /every launch duration is identical/],
+    repeated: [data => { data['samples.json'].warmLaunches[1].id = data['samples.json'].warmLaunches[0].id }, /duplicate sample id/],
+    battery: [data => { data['samples.json'].batteryRuns = [] }, /missing evidence: samples.batteryRuns/],
+    observer: [data => { data['fault-ledger.json'].observer.refused = 0 }, /observer controls/],
+    graphical: [data => { data['fault-ledger.json'].graphical[2].pass = false }, /two controllers produce one accepted decision/],
+  }
+  function seriesOf(n) { return Array.from({length: 30}, () => n) }
+  for (const [name, [change, pattern]] of Object.entries(casesOfRejection)) {
+    syntheticEvidence(join(dir, name), 'B', key, change)
+    const result = run(name)
+    assert.equal(result.qualified, false, name)
+    assert.ok(result.reasons.some(reason => pattern.test(reason)), `${name}: ${result.reasons.join(' | ')}`)
+  }
+
+  syntheticEvidence(join(dir, 'self'), 'B', key)
+  const manifest = JSON.parse(readFileSync(join(dir, 'self', 'evidence-manifest.json'), 'utf8'))
+  writeFileSync(join(dir, 'self', 'evidence-manifest.json'), JSON.stringify({...manifest, producer: 'Synthetic Test Reviewer'}))
+  assert.ok(run('self').reasons.length > 0)
+
+  syntheticEvidence(join(dir, 'A'), 'A', key)
+  const a = run('A', 'A')
+  assert.equal(a.developmentQualified, true)
+  const both = {win32: ['A', 'B'], darwin: ['A', 'B']}
+  const selection = select([a, valid], {platforms: both})
+  assert.equal(selection.selected, 'A')
+  assert.equal(selection.state, states.provisionallySelected)
+  assert.equal(selection.referenceQualificationReleaseBlocking, true)
+  const windowsOnly = select([a, valid], {platforms: {win32: ['A', 'B'], darwin: []}})
+  assert.equal(windowsOnly.selected, null)
+  assert.ok(windowsOnly.reasons.some(reason => reason.includes('darwin')))
 })
 
 for (const candidate of ['A', 'B']) {

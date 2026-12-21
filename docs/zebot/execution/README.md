@@ -1,6 +1,8 @@
 # ZeBot engineering checkpoint
 
-**Resume at W02.** On 21 December 2026 the disposable graphical comparison for candidates A and B was added under `labs/owner-spike/ui/`. See [W02 graphical comparison](W02-UI.md). Both candidates passed 15/15 development UI checks. W02 remains unqualified because the two physical reference machines, installed P1 measurements and independent review are missing. W03 remains locked.
+**Resume at W02.** The founder gate amendment of 21 December 2026 is recorded in [GATE-AMENDMENT.md](GATE-AMENDMENT.md) and [engineering-gates.json](engineering-gates.json). It removes the ten-engineer-day limit and allows development qualification on the founder's physical Windows PC and MacBook. [W02 development qualification](W02-DEVELOPMENT.md) records the comparison on the Windows development machine: both candidates are development unqualified, no host is provisionally selected, and W03 remains locked. Reference hardware qualification remains release blocking. [Source recovery](SOURCE-RECOVERY.md) records the recovered pinned sources. [NUBOBOT-GAP-ANALYSIS.md](NUBOBOT-GAP-ANALYSIS.md) and [NUBOBOT-PARITY.csv](NUBOBOT-PARITY.csv) contain the NuboBot requirements; no row is delivered.
+
+**Earlier checkpoint.** On 21 December 2026 the disposable graphical comparison for candidates A and B was added under `labs/owner-spike/ui/`. See [W02 graphical comparison](W02-UI.md). Both candidates passed 15/15 development UI checks.
 
 **Earlier checkpoint.** W01 cleared for synthetic work at 99c6e81. The mandate changed at 6013f7c. A separate clean checkout at 41105f1 repeated all 16 W01 tests, frozen install, typecheck, parity and planning validation. Preserve that result.
 

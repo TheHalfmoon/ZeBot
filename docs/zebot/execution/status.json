@@ -105,12 +105,36 @@
         "reuse.md"
       ],
       "rollback": "Remove test profile and keep the selected baseline unchanged.",
-      "blockers": [
-        "Two P1 physical profiles with full UI",
-        "Independent confirmation of P1 resources and packaged recovery",
-        "Remaining ten-engineer-day allocation is unverified because no dated effort record exists",
-        "NuboBot supplemental requirement text is absent from every repository branch"
-      ],
+  "blockers": [
+   "Development qualification: 30 rebooted cold launches, three paired 30-minute idle intervals and three paired eight-hour battery runs were not performed",
+   "Development qualification: warm launch p95 exceeded 600 ms for A (655.39 ms) and B (1532.25 ms) on the Windows development machine",
+   "Development qualification: no signed independent reviewer verdict",
+   "Development qualification: no evidence from the founder's MacBook",
+   "Reference hardware qualification on the i5-1135G7 and M1 reference machines remains pending and release blocking"
+  ],
+  "supersededBlockers": [
+   "Remaining ten-engineer-day allocation is unverified because no dated effort record exists. Removed by the founder gate amendment of 21 December 2026.",
+   "NuboBot supplemental requirement text is absent from every repository branch. Supplied by NUBOBOT-GAP-ANALYSIS.md and NUBOBOT-PARITY.csv."
+  ],
+  "gateAmendment": "GATE-AMENDMENT.md",
+  "developmentQualification": {
+   "record": "W02-DEVELOPMENT.md",
+   "state": "development-unqualified",
+   "provisionalSelection": null,
+   "results": [
+    "W02-development-qualify-A.json",
+    "W02-development-qualify-B.json",
+    "W02-reference-qualify-A.json",
+    "W02-reference-qualify-B.json",
+    "W02-development-selection.json"
+   ],
+   "evidence": "W02-development-evidence"
+  },
+  "sourceRecovery": "SOURCE-RECOVERY.md",
+  "nubobot": [
+   "NUBOBOT-GAP-ANALYSIS.md",
+   "NUBOBOT-PARITY.csv"
+  ],
       "graphicalComparison": {
         "record": "W02-UI.md",
         "developmentChecks": ["W02-ui-A.json", "W02-ui-B.json"],
@@ -118,7 +142,7 @@
         "result": "A and B each passed 15/15 development UI checks in two runs. Not physical qualification.",
         "finalPlan": "1081db05ec18b636fd1541f176468c13dd113215"
       },
-      "next": "Run the installed graphical A/B comparison on the i5-1135G7 Windows 11 and M1 MacBook Air reference machines under ADR 01, with independent review, before W03."
+      "next": "Complete the missing development measurements for A and B on the founder's Windows PC and MacBook, investigate and repeat the warm launch miss, and obtain independent review. Provisional selection unlocks W03. Reference hardware qualification remains required before release."
     },
     "W03": {
       "order": "W03",

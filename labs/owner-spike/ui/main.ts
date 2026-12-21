@@ -244,6 +244,41 @@ async function runUiTest() {
   );
 }
 
+// Launch measurement probe. Input readiness requires focus, an accepted native
+// keystroke and the matching first paint. The external collector measures the
+// elapsed time from process start until this result file is written.
+async function runLaunchProbe() {
+  const startedAt = new Date().toISOString();
+  const win = openWindow("en");
+  await waitForLoad(win);
+  await waitFor(win, `document.querySelector('[data-testid="request"]')`);
+  win.focus();
+  win.webContents.focus();
+  await js(win, "document.querySelector('[data-testid=request]').focus()");
+  const focused = (await js(win, "document.activeElement === document.querySelector('[data-testid=request]')")) === true;
+  const before = inputEvents.length;
+  win.webContents.sendInputEvent({ type: "keyDown", keyCode: "X" });
+  win.webContents.sendInputEvent({ type: "char", keyCode: "x" });
+  win.webContents.sendInputEvent({ type: "keyUp", keyCode: "X" });
+  const deadline = Date.now() + 10000;
+  // The first paint can arrive before the native keystroke is sent.
+  const seen = (kind: string) =>
+    (kind === "painted" ? inputEvents : inputEvents.slice(before)).some((event) => event.kind === kind);
+  while (Date.now() < deadline && !(seen("keystroke") && seen("painted"))) {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  const value = String(await js(win, "document.querySelector('[data-testid=request]').value"));
+  return {
+    candidate,
+    startedAt,
+    readyAt: new Date().toISOString(),
+    focused,
+    keystrokeAccepted: seen("keystroke") && value.includes("x"),
+    painted: seen("painted"),
+    pid: process.pid,
+  };
+}
+
 app.on("window-all-closed", () => {
   // The owner outlives its views. Only an explicit quit stops it.
 });
@@ -303,7 +338,24 @@ app.whenReady().then(async () => {
     );
     if (resultFile) writeFileSync(resultFile, output);
     console.log(output);
-  } else {
+  } else if (process.argv.includes("--launch-probe")) {
+    try {
+      const probe = await Promise.race([
+        runLaunchProbe(),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("launch probe exceeded 30 seconds")), 30000)),
+      ]);
+      if (!probe.focused || !probe.keystrokeAccepted || !probe.painted) exitCode = 1;
+      if (resultFile) writeFileSync(resultFile, JSON.stringify(probe));
+    } catch (error) {
+      exitCode = 1;
+      if (resultFile) writeFileSync(resultFile, JSON.stringify({ candidate, error: String(error) }));
+    }
+  } else if (process.argv.includes("--idle")) {
+    // Keep one idle view open until the external collector stops the process.
+    openWindow("en");
+    return;
+  }
+  if (!uiTest && !process.argv.includes("--launch-probe")) {
     openWindow((arg("lang", "en") as Language) === "ar" ? "ar" : "en");
     return;
   }

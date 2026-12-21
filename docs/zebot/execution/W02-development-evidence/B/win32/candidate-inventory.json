@@ -1,0 +1,558 @@
+{
+    "candidate":  "B",
+    "harness":  "a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490",
+    "wrapper":  "9e44cd1cd834576f72cc9c1e48d12d0136338cc6a798c43265da519a3a8a23f6",
+    "files":  [
+                  {
+                      "path":  "inventory.json",
+                      "bytes":  22297,
+                      "sha256":  "d3718e23dbe2b3aa5998089133cbc2267c39225b019f4077b52e06dd8007dbfe"
+                  },
+                  {
+                      "path":  "notices/Effect-LICENSE.txt",
+                      "bytes":  1083,
+                      "sha256":  "774c3bc5924ad8ae6c5a75f1c53db13feb238ade15989625c513d07b60dedf30"
+                  },
+                  {
+                      "path":  "notices/OpenWorker-LICENSE.txt",
+                      "bytes":  1066,
+                      "sha256":  "b874c49d0408b72b87638e9cab1349c12d9525e924d2e625525095430b88f449"
+                  },
+                  {
+                      "path":  "notices/React-DOM-LICENSE.txt",
+                      "bytes":  1088,
+                      "sha256":  "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+                  },
+                  {
+                      "path":  "notices/React-LICENSE.txt",
+                      "bytes":  1088,
+                      "sha256":  "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+                  },
+                  {
+                      "path":  "notices/T3-Code-LICENSE.txt",
+                      "bytes":  1070,
+                      "sha256":  "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+                  },
+                  {
+                      "path":  "package.json",
+                      "bytes":  92,
+                      "sha256":  "25c803abfdbdc0dec2062e4943e2e7db3951130e327f12294f746bb5bebc98c3"
+                  },
+                  {
+                      "path":  "service/fixtures/report-01.mjs",
+                      "bytes":  589,
+                      "sha256":  "bac399d35747b74600eb4257af492fe5932c75e04dcf4d862dbdb4892b06791b"
+                  },
+                  {
+                      "path":  "service/fixtures/W02.mjs",
+                      "bytes":  128,
+                      "sha256":  "c2383645982f07a2a2c7a021665d11f3e88794c1302ebeb5cfdd4202e359ce2a"
+                  },
+                  {
+                      "path":  "service/labs/owner-spike/budget.mjs",
+                      "bytes":  2878,
+                      "sha256":  "01659fe411982780aa39f76bd2f39099cc9706f2a55a67bae8c92c81223ef815"
+                  },
+                  {
+                      "path":  "service/labs/owner-spike/guard.mjs",
+                      "bytes":  1205,
+                      "sha256":  "1c9a78a5d646d8908803f4e4094d8d563b3c3dfab60ddb8d0ed0f63befcdf3f3"
+                  },
+                  {
+                      "path":  "service/labs/owner-spike/schedule.mjs",
+                      "bytes":  1502,
+                      "sha256":  "aeec3a158dd4d935616279207dbcc21272e775a316dda45f61b8cddf14001e46"
+                  },
+                  {
+                      "path":  "service/labs/owner-spike/sqlite.mjs",
+                      "bytes":  36065,
+                      "sha256":  "c51167feb9b7a457181c4c8dc3a558971cb914b59eae006553a79974ad081626"
+                  },
+                  {
+                      "path":  "service/labs/owner-spike/ui/owner-host.mjs",
+                      "bytes":  6559,
+                      "sha256":  "a6770a5f58100c49a3ff48ac06be47ea99462ca805985e6dc28da5f8a39ce74a"
+                  },
+                  {
+                      "path":  "service/labs/owner-spike/zain.mjs",
+                      "bytes":  12221,
+                      "sha256":  "73fe98e40e27d236f87fb0ca5274a4a28d73c7bc0d12023d283fd06e1e3c5404"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Array.mjs",
+                      "bytes":  5220,
+                      "sha256":  "da2e8613f813b778c78679ee84da321495d701fe48eb333d446e9a3af428d61c"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/BigDecimal.mjs",
+                      "bytes":  10248,
+                      "sha256":  "86e412b2811d78ce948afaec035100166bbdd992e6135bb6f54e74b0d42d70aa"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Bytes.mjs",
+                      "bytes":  1096,
+                      "sha256":  "956bdb804e9d4e68685d6cc98a2f846efff12394d77b42f82e130c39c18c1b21"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Cache.mjs",
+                      "bytes":  7673,
+                      "sha256":  "f8cbe83b7354dfbe06159726b2b5a180fcf2b392bec3dd5b953203bffda68995"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Cause.mjs",
+                      "bytes":  6518,
+                      "sha256":  "9a0ea47bd2a3401dbb01e6a9edd8bab615ea247b306c05f3aed1b7f520d8a24e"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Channel.mjs",
+                      "bytes":  5955,
+                      "sha256":  "c66e48b138544894548c400b11a7ddf9ef53efa2a4c708a0f00380dbd03f504b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Clock.mjs",
+                      "bytes":  1403,
+                      "sha256":  "4676af828a3df79ef5e402257511aea48acdc960d3db07496d3ddf0d2299242f"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Context.mjs",
+                      "bytes":  20163,
+                      "sha256":  "15b2917de93a27074a3d82edc022e6c31e4a5853e4d4af29c650be2e2ad49b5f"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Data.mjs",
+                      "bytes":  2562,
+                      "sha256":  "683824ddc2da80e0f63d5b76196498526b1475948e9641b434b9e2d1ca2ee227"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/DateTime.mjs",
+                      "bytes":  9050,
+                      "sha256":  "1821d08c841ee9278e797ffb783ff9d4d44ab9f46678fe9386769a2b88436e10"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Deferred.mjs",
+                      "bytes":  2337,
+                      "sha256":  "ad5b0f769522f05d112608ef84d7078b22f6cae62fe2783022b63288c8b23366"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Duration.mjs",
+                      "bytes":  17929,
+                      "sha256":  "702d20605f159721534a5d52127e0c61f63b59ac72d8fa6c0b6a54c22e144590"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Effect.mjs",
+                      "bytes":  79487,
+                      "sha256":  "6b04c89eba67819fd0aa3f543c949a758d6ed801e9e4c3be8b4acc12fcd2348d"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Effectable.mjs",
+                      "bytes":  808,
+                      "sha256":  "df4477bbdb1645fc6f487114e214d90e4e6b3ba82bcdc1776c6921be37b9ed58"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/encoding/Base64.mjs",
+                      "bytes":  5766,
+                      "sha256":  "fcb8b3dd3ef27e713774181cd8ff0392537f668f5f0b4a587bf72e4e0a08aac0"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/encoding/EncodingError.mjs",
+                      "bytes":  1698,
+                      "sha256":  "00254e7e70fa86d14f7119d79b2e8585cfbce22b39d965ee5df5d065919d1671"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/encoding/Hex.mjs",
+                      "bytes":  3992,
+                      "sha256":  "8459acbd7055de66b3e635e5f124a130122301874009ad69038a1f078fd1638e"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Equal.mjs",
+                      "bytes":  7800,
+                      "sha256":  "92b3bd8568187c9ebb0c236f77a977b3046c477c51aa709c852bd68b5b90db15"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Equivalence.mjs",
+                      "bytes":  4940,
+                      "sha256":  "9ff10ee1196ee0a86fe2c609531f5402b15685d136a3e0f8c6a2bc66482d94bf"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Exit.mjs",
+                      "bytes":  4554,
+                      "sha256":  "9dd7a98ce336c5219711a0dea978e0971901fc6c36c83b6d376081fe6eb38fda"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Fiber.mjs",
+                      "bytes":  1556,
+                      "sha256":  "7977cc0ca5bbf5c101fe5c141f842c7549a4d7fd6e6d6b0ee7e47a33d1fdb538"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Formatter.mjs",
+                      "bytes":  10038,
+                      "sha256":  "107f6a3b4f4b03bc13d170955eb50c7f9aa42c08862fa9658ccc2adfbc330164"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Function.mjs",
+                      "bytes":  7931,
+                      "sha256":  "7125a27a4384e06a8a95c236d7d7bb30c553bb8f5e55c01de72dffae3f48715c"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Hash.mjs",
+                      "bytes":  12636,
+                      "sha256":  "f9bd52b2e29257dd12decdedd9b7c572376048201f52c3d1c74e560d7d771e0e"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/Cookies.mjs",
+                      "bytes":  10732,
+                      "sha256":  "a7458beb809ec0ef3fcc953ddaa3ddb6fa0d10abdb96a67677ca101fc48d4819"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/Headers.mjs",
+                      "bytes":  3680,
+                      "sha256":  "5e89528a2668584480756d58e1b9e8a4638d5cc9c98769690488859fc8c0294f"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/internal/urlParams.mjs",
+                      "bytes":  251,
+                      "sha256":  "16c3b361ebc3704e5a1f352e88082245cefdb8ec59e059e67fdb45dfad2e21ee"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/UrlParams.mjs",
+                      "bytes":  7019,
+                      "sha256":  "f6124b1745fe0e1055d910e53c85b3164a14452bf8f14b09c082210f7e51a0d8"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Inspectable.mjs",
+                      "bytes":  4546,
+                      "sha256":  "61ed7a1238f8e5ee7e306da049ae766c701ee69bba646a82929772f232265560"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/array.mjs",
+                      "bytes":  196,
+                      "sha256":  "92a959518636c539c436f285eabd0bab9d051a0aafd15135a71279528f672176"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/core.mjs",
+                      "bytes":  12257,
+                      "sha256":  "97c03bdd8b2760a42bc7798226c4e6aa23a0e3a1ec19aa7d2a690a65b735795a"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/count.mjs",
+                      "bytes":  308,
+                      "sha256":  "50f61bf5e7623775e664c9bd5db1105d65918c08d585990b7242c3c6ea5b7252"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/dateTime.mjs",
+                      "bytes":  13660,
+                      "sha256":  "8e227e2866d93013a488e1c21977169fe8737eb66ffc70617100800e08955080"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/effect.mjs",
+                      "bytes":  69419,
+                      "sha256":  "77f728ae525e08b1c9f822256fce5dfae9c1272860b4982b955fe6bd0adf5e99"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/equal.mjs",
+                      "bytes":  1333,
+                      "sha256":  "2739f7279b4d69267af25b60479c842876e49f57240958fa2f3539959759fdb6"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/hash.mjs",
+                      "bytes":  284,
+                      "sha256":  "3d50b59f186c668ccc612755511b498954d81688d9f4166057a1e9675f8ed9cc"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/layer.mjs",
+                      "bytes":  850,
+                      "sha256":  "cf40620a1728638e15c1c144738c1241db2bc045bc074c55cf5e7ba62710e02b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/metric.mjs",
+                      "bytes":  199,
+                      "sha256":  "23c0287643e7cb1182c4a5b84b8a6b7fecadf426df7b99889c30256dbcc3112f"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/option.mjs",
+                      "bytes":  2044,
+                      "sha256":  "c7c06366a3ddaa157b9df4fc3edb14a7a5c2753dccf506bffc0666043768c06a"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/record.mjs",
+                      "bytes":  640,
+                      "sha256":  "1a96b206e981aee98d3a5f8d46116dc991e3c452b7d389e88c8ad9ffd48c43d4"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/redacted.mjs",
+                      "bytes":  410,
+                      "sha256":  "331d2804fa178c56efc478587183d964108a4f0ecd3cc1363052db749412331a"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/references.mjs",
+                      "bytes":  1842,
+                      "sha256":  "3c36c7d41960f44e8f67d5fa6f116bfc152e32e374bbbb5a25ca4b6af5184725"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/result.mjs",
+                      "bytes":  2257,
+                      "sha256":  "9f8bcf50cd9833766611865fa26d494a3294b6d5130163ae9152c2484767f194"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/annotations.mjs",
+                      "bytes":  792,
+                      "sha256":  "28417cd6b275abbb58d1e30615af972b6bcd94d2225be80d2a2d25a35bf004b7"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/cause.mjs",
+                      "bytes":  623,
+                      "sha256":  "c1e6cf6d94a72dd3f4c6d23bbca28e9444ab39c1599fd85be52d36dcb24a24ac"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/compilerRegistry.mjs",
+                      "bytes":  1808,
+                      "sha256":  "38dbd2cb150cd917672afb4cfc818f808112c71a6c7e7cd0fce13cd3417d4143"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/interpreter.mjs",
+                      "bytes":  7010,
+                      "sha256":  "62dfc77d586a9c280807be1b43543a7eb6d180f8204e8045a4463b97eea03538"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/make.mjs",
+                      "bytes":  1723,
+                      "sha256":  "db682b65d1a97a2de72364541333d8b1ab97d64a1060bf0d8192be104f4fb1b6"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/parser.mjs",
+                      "bytes":  725,
+                      "sha256":  "d0013a0479b21ad044cd2c14d75cdae82b7c9e4c72ad01c4f3151705a677942a"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schemaError.mjs",
+                      "bytes":  385,
+                      "sha256":  "f456d4bc8f2e598bfb746bbee89559a1cf92d9a7bf59efd8caaa48de9ef8f327"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/sql.mjs",
+                      "bytes":  1280,
+                      "sha256":  "618c566d75dad7c934f3bc1567c59febcbd7cd2d4eee44e1f6ee7c813b62610b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/stackTraceLimit.mjs",
+                      "bytes":  1134,
+                      "sha256":  "c22b28ea74dfcecd31e0b83e57bfcc364966950e63470b2371d65ce96532811b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/stream.mjs",
+                      "bytes":  540,
+                      "sha256":  "d4530648150f4dc59eee480cea0b483c473cb39001109194eb29dd224e327623"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/tracer.mjs",
+                      "bytes":  419,
+                      "sha256":  "0dadb5e577082201ccf72e41927b4b11a3482c20c84538b2dbe62f00bd136850"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Layer.mjs",
+                      "bytes":  21781,
+                      "sha256":  "bfaadfad9d12e5c1af4986ea96c08f4bae13c794f3bc7064b60f39717f8a738b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/MutableHashMap.mjs",
+                      "bytes":  9001,
+                      "sha256":  "02b16a1dda919b128bb34b0e0cfb0a0ab1e58ddedb6d7a765a686bda025318b9"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/MutableList.mjs",
+                      "bytes":  6102,
+                      "sha256":  "ac60a791b7ec0f8d1cbd8de9c4139e981dbf2fc4deceb1d9f547b4be7db8eb35"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/net/Dns.mjs",
+                      "bytes":  6827,
+                      "sha256":  "fe95ace66bfcdc8104a99635b913678faaea00eaeea266792e28f4760332d42a"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/net/Host.mjs",
+                      "bytes":  2229,
+                      "sha256":  "66fab38a75b1990e5eba757d1c7b9589a005d2249c3b08f53cbb2a8469d8f04a"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/net/NetAddress.mjs",
+                      "bytes":  11192,
+                      "sha256":  "571e64ed5bbf37d98e3eda1255c0eb21adbd8c7dde3bd115ffc9f0f07b56c736"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Option.mjs",
+                      "bytes":  6084,
+                      "sha256":  "6bcb849118aa52fa6274fd8a8b23d9fade7367d2233abb5258a6da724758a379"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Order.mjs",
+                      "bytes":  10134,
+                      "sha256":  "0415c47019f706ee07074ef9525f2bb90f628d4481e53f75b677c6da040fea72"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Pipeable.mjs",
+                      "bytes":  3239,
+                      "sha256":  "bdbb8acaca8b63ed5c110f157abb65094c1a4b38af4c823e828c525962fa0f03"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Predicate.mjs",
+                      "bytes":  8968,
+                      "sha256":  "7edd0201ff7f9d7dee43cfd8f96efe91229c67367a4dd293bb49018fc3e1a09f"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Pull.mjs",
+                      "bytes":  1754,
+                      "sha256":  "df8d57e955bc453df2e183546be845e6ede984aa74b306d7226f1d3c8fb0eb26"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Queue.mjs",
+                      "bytes":  13657,
+                      "sha256":  "d3e4a086a05e22d48847e95bb9848fe0267ef2841c5a9c4adebee229188e3184"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/reactivity/Reactivity.mjs",
+                      "bytes":  5154,
+                      "sha256":  "541687eb0c8296a539a801ef003de5aa8d1c3597d386d7d73e0ec7d10aeef89b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Record.mjs",
+                      "bytes":  3449,
+                      "sha256":  "b6d5ed9bc8e24c9555e1836b0c7ab88a5c005ea36207af4b80b43df57c227276"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Redactable.mjs",
+                      "bytes":  3729,
+                      "sha256":  "167c59e9a7f449b25a0d6f979cdb0c6d878f737af23c44122d3d748f81ed454b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Redacted.mjs",
+                      "bytes":  3362,
+                      "sha256":  "709f9cafd694b02c8ea920decb8edc5e1db8c71b2a7749538925d94c7d21d8cd"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/References.mjs",
+                      "bytes":  2551,
+                      "sha256":  "2b15021e782293a171bdaa16066cd4a1d6f2bbd946852ed032be5d118ff517ca"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Result.mjs",
+                      "bytes":  7845,
+                      "sha256":  "de9889dc5891d6f6db57ca9b02102467ea5322dff3b57365a136803081e63138"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Scheduler.mjs",
+                      "bytes":  6682,
+                      "sha256":  "9e4924e912eaca367322ce6258d385578f84927dfae2a7f36a98eb0b5635400a"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Schema.mjs",
+                      "bytes":  54699,
+                      "sha256":  "1a90508435f31319d7240098d3b50310ae6aedb5b12444e011b8763d4488b122"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaAST.mjs",
+                      "bytes":  65403,
+                      "sha256":  "b857a82d84816c0c3c009f73420beb62d21253450d364447bad20e4600a07226"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaGetter.mjs",
+                      "bytes":  11608,
+                      "sha256":  "9af8d504cc031a5f315936b58fd75d41202bb6ba5a1b813575854d73f4917d1b"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaIssue.mjs",
+                      "bytes":  14953,
+                      "sha256":  "0d53b1c4658f88cc807890f3fdd52d01692bee49e095b41eae8a1816eac91cab"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaParser.mjs",
+                      "bytes":  8047,
+                      "sha256":  "e70a97d3934269ece26c32c8e4b581e5e126dc236a55b1eba2c0137c8c3bddb0"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaTransformation.mjs",
+                      "bytes":  13289,
+                      "sha256":  "f4b26e03d6054d9584ef3ddc167225415837986d89e3611ed1cc4799ca6d82a2"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Scope.mjs",
+                      "bytes":  7512,
+                      "sha256":  "89d589361139d8b276803bc561cca4b8b40e07de54e3ead5511a7f8c8e5f9931"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Semaphore.mjs",
+                      "bytes":  4965,
+                      "sha256":  "ebf6d977f07606c6d356b015204f9654b781f5b5b8045e84fcced79793a6fbbd"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/sql/SqlClient.mjs",
+                      "bytes":  13969,
+                      "sha256":  "8a1c8e9e09d26789f611c6a7a7f35ca9aff2e8c0f00bf1eb93026e81d8ce8989"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/sql/SqlError.mjs",
+                      "bytes":  12474,
+                      "sha256":  "867a75140638ad60eed5fdd43f7810aca7de101b74280c65c4758a63a0cf0756"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/sql/Statement.mjs",
+                      "bytes":  25273,
+                      "sha256":  "bb64558c08d97591ca17c82b4f364a2554fd7c1c43f4577c63bf2059cdb1ab09"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Stream.mjs",
+                      "bytes":  4279,
+                      "sha256":  "94af37228881e8bf1efda98a3897c0ee3349c39531074f9454822b153a39c442"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Struct.mjs",
+                      "bytes":  1212,
+                      "sha256":  "8cf690ac251465e654edf80aeaf16c03ec747135d0db7a3fd3ae4d8e44185c2c"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Tracer.mjs",
+                      "bytes":  7899,
+                      "sha256":  "dbb257ecd76a97bc92ecd17177a6b6abce815542bb67e4f5039393464c8d793c"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Tuple.mjs",
+                      "bytes":  1005,
+                      "sha256":  "0ccd45e7aee95de0508c8ee818c4b5cb5c799a557dc91cc62ad216fbf4883b0d"
+                  },
+                  {
+                      "path":  "service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Utils.mjs",
+                      "bytes":  2359,
+                      "sha256":  "6f86d15d7cd3d02ebb8bc24ff37d8fbb05ba0cf4efd848fb73ff315529894602"
+                  },
+                  {
+                      "path":  "ui/index.html",
+                      "bytes":  573,
+                      "sha256":  "07786e22758ef9cae212b48a4a8ee2acb9dfdd7b30ac1e69bca410cb5e9e2d98"
+                  },
+                  {
+                      "path":  "ui/main.mjs",
+                      "bytes":  689494,
+                      "sha256":  "6425db9ec0e4696578b5abd8cab0fff381baf978ebff6739f59896c778ea2ac6"
+                  },
+                  {
+                      "path":  "ui/preload.cjs",
+                      "bytes":  762,
+                      "sha256":  "7675f4bf0a8e8d111295fd40ed1dd56af42665c67fe66bcf34952637fc01984b"
+                  },
+                  {
+                      "path":  "ui/view.css",
+                      "bytes":  1185,
+                      "sha256":  "528a00e24177770a65063f8666675b2721a4b058bd51d333b2fa07704034b18f"
+                  },
+                  {
+                      "path":  "ui/view.js",
+                      "bytes":  574106,
+                      "sha256":  "b993e872041676e8421eb05af77a50ae4febd2d891037c70eb885b915fb45ac6"
+                  }
+              ],
+    "changedUpstreamFiles":  0,
+    "maintainedProtocolInterfaces":  1,
+    "ipcViews":  2,
+    "note":  "B adds one maintained local IPC interface between the launcher and the owner service.",
+    "wrapperAtCollection":  "53d31054171f236be7f2e1515fc7b9eb270f674740ee4ea623f5f3577c1f0967",
+    "wrapperNote":  "Wrapper digest recomputed after the digest definition excluded qualify.ts and collect.ts. Application sources were unchanged after collection."
+}
