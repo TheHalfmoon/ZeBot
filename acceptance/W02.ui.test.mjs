@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync} from 'node:fs'
+import {mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {generateKeyPairSync, sign, createHash} from 'node:crypto'
@@ -105,7 +105,10 @@ function syntheticEvidence(dir, candidate, key, change = () => {}) {
     'candidate-inventory.json': {candidate, harness, wrapper: wrapperDigest(), files: [{path: 'ui/main.mjs', bytes: 10, sha256: 'a'.repeat(64)}],
       changedUpstreamFiles: 0, maintainedProtocolInterfaces: candidate === 'B' ? 1 : 0, ipcViews: candidate === 'B' ? 2 : 0},
     'renderer-inventory.json': {electron: '44.10.1', files: [{path: 'ui/view.js', bytes: 10,
-      sha256: JSON.parse(readFileSync('dist/w02-ui/inventory.json', 'utf8')).files.find(f => f.path === 'ui/view.js').sha256}]},
+      // CI does not build the disposable renderer, so use its inventory only when present.
+      sha256: existsSync('dist/w02-ui/inventory.json')
+        ? JSON.parse(readFileSync('dist/w02-ui/inventory.json', 'utf8')).files.find(f => f.path === 'ui/view.js').sha256
+        : 'b'.repeat(64)}]},
     'samples.json': {
       coldLaunches: Array.from({length: 30}, (_, i) => launchSample(`cold-${i}`, i, 1500 + i * 7, true)),
       warmLaunches: Array.from({length: 100}, (_, i) => launchSample(`warm-${i}`, i + 40, 300 + (i % 17), false)),

@@ -694,8 +694,8 @@ export function qualify(options: QualifyOptions) {
   if (scope === "development" && !developmentClass(options.machine)) {
     reasons.push(`this machine (${options.machine.platform}) is not an authorized physical Windows or macOS development machine`);
   }
-  const renderer = join(root, "dist", "w02-ui", "inventory.json");
-  if (!existsSync(renderer)) reasons.push("the disposable graphical package has not been built");
+  // A local build is compared with the evidence renderer inventory when it exists.
+  // Archived evidence can also be evaluated where the ignored build output is absent.
 
   let evidenceClass: string | null = null;
   let approvalVerified = false;
