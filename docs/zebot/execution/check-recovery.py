@@ -52,17 +52,65 @@ else:
     check(selection in {'A', 'B'}, 'only A and B can be selected')
     check(w02['developmentState'] == 'provisionally-selected', 'selection without provisional state')
     records = {r['candidate']: r for r in w02['qualificationRecords']}
-    for candidate in 'AB':
-        record = records.get(candidate)
-        check(record is not None, 'missing qualification record ' + candidate)
-        check(record['developmentQualified'] is True and record['approvalVerified'] is True,
-              'development qualification or independent approval missing for ' + candidate)
-        path = base / record['result']
-        check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == record['sha256'],
-              'qualification record digest ' + candidate)
+    if w02.get('selectionBasis') == 'Gate A':
+        # Founder gate correction of 21 December 2026: Gate A selects the
+        # provisional foundation. Only the selected candidate must pass Gate A.
+        # Both candidates must be compared and every failed result is preserved.
+        # Gates B and C stay pending, and the signed formal verdict belongs to them.
+        check(gates['gateCorrection']['document'] == 'GATE-CORRECTION.md' and
+              (base / 'GATE-CORRECTION.md').is_file(), 'gate correction record missing')
+        for candidate in 'AB':
+            check(candidate in records, 'candidate ' + candidate + ' was not compared')
+        gate_a = gates['gates']['A']
+        check(gate_a['status'] == 'passed' and gate_a['selectedCandidate'] == selection, 'Gate A selection drift')
+        path = base / gate_a['result']
+        check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == gate_a['resultSha256'],
+              'Gate A result digest')
         result = load(path)
-        check(result['developmentQualified'] is True and result['approvalVerified'] is True and
-              result['candidate'] == candidate and not result['reasons'], 'qualification result ' + candidate)
+        chosen = {c['candidate']: c for c in result['candidates']}
+        check(result['selection']['selected'] == selection, 'Gate A result selects another candidate')
+        check(sorted(r['candidate'] for r in result['selection']['preservedResults']) == ['A', 'B'],
+              'failed results not preserved')
+        picked = chosen[selection]
+        check(picked['passed'] is True and not picked['reasons'] and picked['rejectedForSafety'] is False and
+              picked['independentReviewVerified'] is True, 'selected candidate did not pass Gate A')
+        check(all(picked['requirements'].values()) and len(picked['requirements']) == 12,
+              'selected candidate misses a Gate A requirement')
+        for candidate in 'AB':
+            check(records[candidate]['gateAPassed'] == chosen[candidate]['passed'],
+                  'qualification record differs from Gate A result ' + candidate)
+            check(records[candidate]['sha256'] == gate_a['resultSha256'], 'qualification record digest ' + candidate)
+        review_path = base / gate_a['independentReview']
+        check(review_path.is_file() and hashlib.sha256(review_path.read_bytes()).hexdigest() ==
+              gate_a['independentReviewSha256'], 'independent review digest')
+        review = load(review_path)
+        manifest = base / f"W02-gate-a-evidence/{selection}/win32/evidence-manifest.json"
+        producer = load(manifest)['producer']
+        check(review['independent'] is True and review['decision'] == 'pass' and
+              review['reviewer'].strip().lower() != producer.strip().lower() and
+              selection in review['candidatesReviewed'] and review['unresolvedCriticalFindings'] == [] and
+              review['harness'] == record['harness'] and
+              review['evidenceManifests'][selection] == hashlib.sha256(manifest.read_bytes()).hexdigest(),
+              'independent review of critical correctness is missing or invalid')
+        check(gates['gates']['B']['status'] == 'pending' and gates['gates']['C']['status'] == 'pending' and
+              gates['gates']['C']['releaseBlocking'] is True, 'Gate B or Gate C obligation dropped')
+        check(gates['formalPerformanceObligations']['preserved'] is True and
+              gates['formalPerformanceObligations']['thresholds']['warmLaunchP95Ms'] == 600 and
+              gates['formalPerformanceObligations']['thresholds']['coldLaunchP95Ms'] == 3000,
+              'formal performance thresholds changed')
+        check(gates['graph']['W03']['state'] == 'eligible', 'W03 not eligible after Gate A')
+    else:
+        for candidate in 'AB':
+            record = records.get(candidate)
+            check(record is not None, 'missing qualification record ' + candidate)
+            check(record['developmentQualified'] is True and record['approvalVerified'] is True,
+                  'development qualification or independent approval missing for ' + candidate)
+            path = base / record['result']
+            check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == record['sha256'],
+                  'qualification record digest ' + candidate)
+            result = load(path)
+            check(result['developmentQualified'] is True and result['approvalVerified'] is True and
+                  result['candidate'] == candidate and not result['reasons'], 'qualification result ' + candidate)
     check(gates['graph']['W03']['state'] == orders['W03']['state'], 'W03 graph drift')
 for nb, status in gates['nubobot']['rows'].items():
     check(status in {'unverified', 'deferred-owner-decision'}, 'NuboBot row promoted ' + nb)

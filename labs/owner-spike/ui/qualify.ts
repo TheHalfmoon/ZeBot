@@ -78,7 +78,29 @@ export const evidenceFiles = [
   "independent-verdict.json",
 ] as const;
 
-export type Scope = "development" | "reference";
+export type Scope = "development" | "reference" | "gate-a";
+
+/**
+ * Gate A, provisional engineering foundation, from the founder decision
+ * "ZEBOT ENGINEERING GATE CORRECTION" of 21 December 2026. Long-duration
+ * battery runs, reference hardware measurements and complete platform
+ * benchmarking belong to Gate B and Gate C. Their thresholds remain formal
+ * obligations and are reported as outstanding.
+ */
+export const gateARequirements = [
+  "verified execution ownership",
+  "verified transaction integrity",
+  "verified authorization",
+  "verified cancellation",
+  "verified duplicate prevention",
+  "verified recovery",
+  "verified revocation",
+  "working graphical interaction",
+  "verified source identity",
+  "independent review of critical correctness",
+  "documented provisional performance assessment",
+  "reversible runtime boundary",
+] as const;
 export type Machine = {
   platform: string;
   cpu: string;
@@ -91,7 +113,7 @@ export type Machine = {
 // The qualification runner and evidence collector measure the wrapper. They are
 // excluded so that changes to evaluation logic do not change the identity of
 // the measured graphical application.
-const measurementTools = new Set(["qualify.ts", "collect.ts"]);
+const measurementTools = new Set(["qualify.ts", "collect.ts", "startup.ts"]);
 
 export function wrapperDigest() {
   const hash = createHash("sha256");
@@ -669,7 +691,268 @@ export type QualifyOptions = {
   scope?: Scope;
   reviewerKey?: string;
   productionApproval?: string;
+  /** Gate A: directory holding startup measurements and the performance assessment. */
+  performance?: string;
+  /** Gate A: independent review record for critical correctness. */
+  review?: string;
+  /** Gate A: result of strict source parity. */
+  sourceParity?: string;
 };
+
+const safetyPattern = /safety failure|revocation failure|approval integrity failure|duplicate prevention failure|transaction integrity failure|duplicate or forged|process leak/;
+
+function readJsonFile(path: string, reasons: string[], label: string): Json | undefined {
+  if (!existsSync(path) || !statSync(path).isFile() || statSync(path).size === 0) {
+    reasons.push(`missing evidence: ${label}`);
+    return undefined;
+  }
+  try {
+    const value = parseStrictJson(readFileSync(path, "utf8"), label);
+    if (!isObject(value) || Object.keys(value).length === 0) {
+      reasons.push(`empty or malformed evidence: ${label}`);
+      return undefined;
+    }
+    return value;
+  } catch (error) {
+    reasons.push(`malformed evidence: ${label}: ${(error as Error).message}`);
+    return undefined;
+  }
+}
+
+/** Evaluate Gate A for one candidate from its development evidence. */
+export function gateA(options: QualifyOptions) {
+  const reasons: string[] = [];
+  const deferred: string[] = [];
+  const checks: Record<string, boolean> = {};
+  const candidate = options.candidate;
+  if (candidate !== "A" && candidate !== "B") reasons.push("only candidates A and B remain eligible");
+  const controls = calibrate();
+  if (!controls.verified || controls.refused !== 5) reasons.push("observer controls failed");
+  if (digest() !== historicalHarness) reasons.push("the historical 18-cut harness digest changed");
+
+  let manifestDigest: string | null = null;
+  let producer: unknown;
+  const safetyFailures: string[] = [];
+  if (!options.evidence || !existsSync(options.evidence)) reasons.push("no evidence directory was supplied");
+  else {
+    const loaded = loadEvidence(options.evidence);
+    manifestDigest = loaded.manifestDigest;
+    for (const reason of loaded.reasons) {
+      // Missing long-duration platform measurements are Gate B obligations.
+      if (/samples\.(coldLaunches|idleIntervals|batteryRuns)|independent-verdict/.test(reason)) deferred.push(reason);
+      else reasons.push(reason);
+    }
+    const { data } = loaded;
+    checkMachine(data["machine-manifest.json"], "development", reasons);
+    checkCandidate(data["candidate-inventory.json"], candidate, reasons);
+    checkRenderer(data["renderer-inventory.json"], reasons);
+
+    const faultReasons: string[] = [];
+    if (!data["fault-ledger.json"]) faultReasons.push("missing evidence: fault-ledger.json");
+    if (!data["effects.json"]) faultReasons.push("missing evidence: effects.json");
+    checkFaults(data["fault-ledger.json"], data["effects.json"], candidate, faultReasons);
+    reasons.push(...faultReasons);
+    safetyFailures.push(...faultReasons.filter((reason) => safetyPattern.test(reason)));
+    const ledger = data["fault-ledger.json"];
+    // Entries that are not objects stay in the lists as empty objects, so they
+    // fail the requirement checks without throwing.
+    const entries = (value: unknown): Json[] => (Array.isArray(value) ? value.map((entry) => (isObject(entry) ? entry : {})) : []);
+    const rows: Json[] = entries(ledger?.rows);
+    const graphical: Json[] = entries(ledger?.graphical);
+    const cutOk = (cuts: string[]) => cuts.every((cut) => rows.filter((row) => row.cut === cut).length === requiredSamples.repeatsPerCut &&
+      rows.filter((row) => row.cut === cut).every((row) => row.state === (cases.cases as Record<string, string>)[cut]));
+    const graphicalOk = (name: string) => graphical.some((check) => typeof check.name === "string" && check.name.includes(name) && check.pass === true);
+    const effects = data["effects.json"];
+    checks["verified execution ownership"] = rows.length > 0 && rows.every((row) => Number(row.writers) === 1) && graphicalOk("second launch refused");
+    checks["verified transaction integrity"] = effects?.verifiedTotal === 9500 && effects?.forgedTotalRejected === true && cutOk(["forged-total", "after-verify"]);
+    checks["verified authorization"] = cutOk(["before-decision", "changed-input", "null-input", "malformed-input", "missing-input"]) && graphicalOk("changed input is refused");
+    checks["verified cancellation"] = cutOk(["cancelled"]) && graphicalOk("cancellation without write");
+    checks["verified duplicate prevention"] = effects?.duplicateEffects === 0 && effects?.maxArtifactsPerEffect === 1 && graphicalOk("repeated approval does not create a second effect");
+    checks["verified recovery"] = cutOk(["after-outbox", "after-consume", "after-write", "before-receipt", "after-receipt", "before-verify", "after-verify", "lost-result", "no-lookup"]);
+    checks["verified revocation"] = cutOk(["revoked", "expired"]);
+    checks["working graphical interaction"] = graphical.length > 0 && graphical.every((check) => check.pass === true) && graphicalOk("editable input") && graphicalOk("native keystroke");
+
+    const inventoryReasons: string[] = [];
+    checkInventory(data["installed-bytes.json"], data["process-tree.json"], candidate, inventoryReasons, {});
+    reasons.push(...inventoryReasons);
+    safetyFailures.push(...inventoryReasons.filter((reason) => safetyPattern.test(reason)));
+    const processes = data["process-tree.json"];
+    checks["reversible runtime boundary"] = isObject(processes) && Array.isArray(processes.processes) && processes.survivingAfterQuit === 0;
+
+    const samples = data["samples.json"];
+    if (samples && Array.isArray(samples.warmLaunches)) {
+      if (samples.warmLaunches.length < requiredSamples.warmLaunches) deferred.push(`warm launches: ${samples.warmLaunches.length} of ${requiredSamples.warmLaunches}`);
+      const durations = samples.warmLaunches.filter(isObject).map((sample) => Number(sample.durationMs)).filter(Number.isFinite);
+      if (durations.length && nearestRankP95(durations) > limits.warmP95Ms) {
+        deferred.push(`formal platform budget: warm launch p95 ${nearestRankP95(durations)} ms exceeds ${limits.warmP95Ms} ms`);
+      }
+    }
+    try {
+      producer = (JSON.parse(readFileSync(join(options.evidence, "evidence-manifest.json"), "utf8")) as Json).producer;
+    } catch {
+      producer = undefined;
+    }
+  }
+
+  // Source identity from strict parity against the pinned donor objects.
+  if (!options.sourceParity) reasons.push("missing evidence: strict source parity result");
+  else {
+    const parity = readJsonFile(options.sourceParity, reasons, "source parity");
+    if (parity) {
+      const expected = ["C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C68", "C73", "C74", "C75", "C76", "AD"];
+      const matched: string[] = Array.isArray(parity.localBlobMatches) ? parity.localBlobMatches : [];
+      const missing = expected.filter((unit) => !matched.includes(unit));
+      checks["verified source identity"] = parity.order === "W02" && missing.length === 0 && Array.isArray(parity.unavailable) && parity.unavailable.length === 0 && parity.strict === true;
+      if (!checks["verified source identity"]) reasons.push(`source identity: strict W02 parity is incomplete${missing.length ? `, missing ${missing.join(", ")}` : ""}`);
+    }
+  }
+
+  // Provisional performance assessment, documented from measured startup categories.
+  if (!options.performance) reasons.push("missing evidence: provisional performance assessment");
+  else {
+    const assessment = readJsonFile(options.performance, reasons, "performance assessment");
+    if (assessment) {
+      const entry = isObject(assessment.candidates) ? assessment.candidates[candidate] : undefined;
+      const categories = isObject(entry?.categories) ? Object.keys(entry.categories) : [];
+      const required = ["first-installation", "first-profile", "returning-user"];
+      const ok =
+        isObject(entry) &&
+        required.every((name) => categories.includes(name) && finite(entry.categories[name]?.p95) && entry.categories[name]?.n > 0) &&
+        entry.backgroundOwnerReopenPassed === true &&
+        entry.typingResponsive === true &&
+        typeof assessment.formalBudgetsOutstanding === "object";
+      checks["documented provisional performance assessment"] = ok;
+      if (!ok) reasons.push(`performance assessment for candidate ${candidate} is incomplete`);
+    }
+  }
+
+  // Independent review of critical correctness. The implementation session cannot review itself.
+  let reviewVerified = false;
+  if (!options.review) reasons.push("missing evidence: independent review of critical correctness");
+  else {
+    const review = readJsonFile(options.review, reasons, "independent review");
+    if (review) {
+      const reviewReasons: string[] = [];
+      if (review.independent !== true) reviewReasons.push("independent review is not marked independent");
+      if (typeof review.reviewer !== "string" || !review.reviewer.trim()) reviewReasons.push("independent review has no reviewer");
+      if (typeof producer === "string" && typeof review.reviewer === "string" && review.reviewer.trim().toLowerCase() === producer.trim().toLowerCase()) {
+        reviewReasons.push("independent review was written by the evidence producer");
+      }
+      // A review may record a decision and findings for each candidate. A
+      // finding against another candidate does not fail this candidate.
+      if (review.decision !== "pass") reviewReasons.push(`independent review decision is ${String(review.decision)}`);
+      if (review.candidateDecisions !== undefined) {
+        if (!isObject(review.candidateDecisions)) reviewReasons.push("independent review candidate decisions are malformed");
+        else {
+          for (const [name, value] of Object.entries(review.candidateDecisions)) {
+            if (!["A", "B"].includes(name) || (value !== "pass" && value !== "fail")) reviewReasons.push(`independent review has an invalid candidate decision for ${name}`);
+          }
+          if (review.candidateDecisions[candidate] !== undefined && review.candidateDecisions[candidate] !== "pass") {
+            reviewReasons.push(`independent review decision for candidate ${candidate} is ${String(review.candidateDecisions[candidate])}`);
+          }
+        }
+      }
+      if (!Array.isArray(review.candidatesReviewed) || !review.candidatesReviewed.includes(candidate)) reviewReasons.push(`independent review does not cover candidate ${candidate}`);
+      if (review.harness !== historicalHarness) reviewReasons.push("independent review does not bind the historical harness digest");
+      const reviewed = isObject(review.evidenceManifests) ? review.evidenceManifests[candidate] : undefined;
+      if (!manifestDigest || reviewed !== manifestDigest) reviewReasons.push("independent review does not bind the candidate evidence manifest");
+      if (Array.isArray(review.unresolvedCriticalFindings)) {
+        // A finding is limited to other candidates only when every candidate it
+        // names is a known candidate. Unknown or malformed scopes apply to all.
+        const applicable = review.unresolvedCriticalFindings.filter((finding: unknown) => {
+          if (!isObject(finding) || !Array.isArray(finding.candidates) || finding.candidates.length === 0) return true;
+          if (!finding.candidates.every((name: unknown) => name === "A" || name === "B")) return true;
+          return finding.candidates.some((name: unknown) => name === candidate);
+        });
+        if (applicable.length > 0) reviewReasons.push(`independent review has ${applicable.length} unresolved critical findings for candidate ${candidate}`);
+      } else reviewReasons.push("independent review does not list unresolved critical findings");
+      if (typeof review.report !== "string" || !review.report.trim()) reviewReasons.push("independent review has no report");
+      reasons.push(...reviewReasons);
+      reviewVerified = reviewReasons.length === 0;
+      checks["independent review of critical correctness"] = reviewVerified;
+    }
+  }
+
+  for (const requirement of gateARequirements) {
+    if (checks[requirement] === false) reasons.push(`Gate A requirement failed: ${requirement}`);
+    else if (!(requirement in checks)) {
+      checks[requirement] = false;
+      reasons.push(`Gate A requirement not evaluated: ${requirement}`);
+    }
+  }
+  const unique = [...new Set(reasons)];
+  const passed = unique.length === 0;
+  return {
+    candidate,
+    gate: "A",
+    passed,
+    state: passed ? states.developmentQualified : states.developmentUnqualified,
+    requirements: checks,
+    safetyFailures: [...new Set(safetyFailures)],
+    rejectedForSafety: safetyFailures.length > 0,
+    independentReviewVerified: reviewVerified,
+    deferredToGateB: [...new Set(deferred)],
+    gateB: { qualified: false, status: "pending" },
+    gateC: { qualified: false, status: "pending", releaseBlocking: true },
+    evidenceManifestSha256: manifestDigest,
+    reasons: unique,
+  };
+}
+
+export type GateAResult = ReturnType<typeof gateA>;
+
+/**
+ * Provisional selection for Gate A. Both candidates must be compared, but only
+ * the selected candidate must pass Gate A. A competitor that failed or is
+ * incomplete does not block a candidate that passed. Its result is preserved.
+ * Ranking follows the final plan: changed upstream files plus maintained
+ * protocol interfaces, installed bytes, then launch p95. The founder's earlier
+ * preference for B is no longer a requirement, so an exact tie follows the
+ * original order A, B.
+ */
+export function selectGateA(
+  results: GateAResult[],
+  comparison: Record<string, { complexity: number; installedBytes: number; launchP95Ms: number }>,
+  compared: string[],
+) {
+  const reasons: string[] = [];
+  for (const candidate of ["A", "B"]) {
+    if (!compared.includes(candidate)) reasons.push(`candidate ${candidate} was not included in the comparison`);
+  }
+  const eligible = results.filter((result) => result.passed && !result.rejectedForSafety);
+  const ranking = eligible
+    .map((result) => ({ candidate: result.candidate, ...(comparison[result.candidate] ?? { complexity: Number.NaN, installedBytes: Number.NaN, launchP95Ms: Number.NaN }) }))
+    .sort(
+      (a, b) =>
+        a.complexity - b.complexity ||
+        a.installedBytes - b.installedBytes ||
+        a.launchP95Ms - b.launchP95Ms ||
+        a.candidate.localeCompare(b.candidate),
+    );
+  if (eligible.length && ranking.some((row) => ![row.complexity, row.installedBytes, row.launchP95Ms].every(Number.isFinite))) {
+    reasons.push("ranking inputs are incomplete");
+  }
+  if (!eligible.length) reasons.push("no candidate passed Gate A");
+  const selected = reasons.length === 0 ? ranking[0]!.candidate : null;
+  return {
+    gate: "A",
+    selected,
+    state: selected ? states.provisionallySelected : states.developmentUnqualified,
+    provisional: selected !== null,
+    eligible: eligible.map((result) => result.candidate),
+    preservedResults: results.map((result) => ({
+      candidate: result.candidate,
+      passed: result.passed,
+      rejectedForSafety: result.rejectedForSafety,
+      reasons: result.reasons,
+    })),
+    ranking,
+    gateB: "pending",
+    gateC: "pending and release blocking",
+    replaceableRuntimeBoundary: true,
+    reasons,
+  };
+}
 
 export function qualify(options: QualifyOptions) {
   const scope: Scope = options.scope ?? "development";
@@ -782,53 +1065,51 @@ export function qualify(options: QualifyOptions) {
 export type CandidateResult = ReturnType<typeof qualify>;
 
 /**
- * Provisional selection across development-qualified candidates.
- * Ranking follows the final plan: changed upstream files plus maintained
- * protocol interfaces, installed bytes, cold launch p95. The founder
- * amendment prefers B for ZeBot's background execution and multiple device
- * controllers, and that preference resolves an exact tie.
+ * Selection across candidates for full development qualification.
+ * Both candidates must be evaluated, but only the selected candidate must be
+ * development qualified. A failed competitor does not block a qualified one,
+ * and its result is preserved. Ranking follows the final plan: changed
+ * upstream files plus maintained protocol interfaces, installed bytes, cold
+ * launch p95. The founder's earlier preference for B is no longer a
+ * requirement, so an exact tie follows the original order A, B.
+ * macOS evidence is required before claiming macOS support; it is reported
+ * separately and does not block Windows development selection.
  */
-export function select(results: CandidateResult[], options: { preferred?: "A" | "B"; platforms: Record<string, string[]> }) {
+export function select(results: CandidateResult[], options: { platforms: Record<string, string[]> }) {
   const reasons: string[] = [];
   const byCandidate = new Map<string, CandidateResult>();
   for (const result of results) byCandidate.set(result.candidate, result);
   for (const candidate of ["A", "B"]) {
-    const result = byCandidate.get(candidate);
-    if (!result) reasons.push(`candidate ${candidate} was not evaluated`);
-    else if (!result.developmentQualified) reasons.push(`candidate ${candidate} is not development qualified`);
+    if (!byCandidate.has(candidate)) reasons.push(`candidate ${candidate} was not evaluated`);
   }
-  for (const platformName of ["win32", "darwin"]) {
-    const covered = options.platforms[platformName] ?? [];
-    for (const candidate of ["A", "B"]) {
-      if (!covered.includes(candidate)) reasons.push(`candidate ${candidate} has no development-qualified evidence on ${platformName}`);
-    }
-  }
+  const eligible = ["A", "B"].filter((candidate) => byCandidate.get(candidate)?.developmentQualified);
   let selected: string | null = null;
   const ranking: Json[] = [];
-  if (reasons.length === 0) {
-    for (const candidate of ["A", "B"]) {
-      const metrics = byCandidate.get(candidate)!.metrics;
-      ranking.push({
-        candidate,
-        complexity: Number(metrics.changedUpstreamFiles) + Number(metrics.maintainedProtocolInterfaces),
-        installedBytes: Number(metrics.installedBytes),
-        coldP95Ms: Number(metrics.coldP95Ms),
-      });
-    }
+  for (const candidate of eligible) {
+    const metrics = byCandidate.get(candidate)!.metrics;
+    ranking.push({
+      candidate,
+      complexity: Number(metrics.changedUpstreamFiles) + Number(metrics.maintainedProtocolInterfaces),
+      installedBytes: Number(metrics.installedBytes),
+      coldP95Ms: Number(metrics.coldP95Ms),
+    });
+  }
+  if (!eligible.length) reasons.push("no candidate is development qualified");
+  else if (reasons.length === 0) {
     if (ranking.some((row) => ![row.complexity, row.installedBytes, row.coldP95Ms].every(Number.isFinite))) {
       reasons.push("ranking inputs are incomplete");
     } else {
-      const preferred = options.preferred ?? "B";
-      const sorted = [...ranking].sort(
+      ranking.sort(
         (a, b) =>
           a.complexity - b.complexity ||
           a.installedBytes - b.installedBytes ||
           a.coldP95Ms - b.coldP95Ms ||
-          (a.candidate === preferred ? -1 : b.candidate === preferred ? 1 : 0),
+          String(a.candidate).localeCompare(String(b.candidate)),
       );
-      selected = sorted[0]!.candidate;
+      selected = ranking[0]!.candidate;
     }
   }
+  const macos = options.platforms.darwin ?? [];
   return {
     selected,
     state: selected ? states.provisionallySelected : states.developmentUnqualified,
@@ -836,6 +1117,16 @@ export function select(results: CandidateResult[], options: { preferred?: "A" | 
     productionEligible: false,
     referenceQualificationReleaseBlocking: true,
     replaceableRuntimeBoundary: true,
+    eligible,
+    preservedResults: ["A", "B"].map((candidate) => ({
+      candidate,
+      developmentQualified: byCandidate.get(candidate)?.developmentQualified ?? false,
+      reasons: byCandidate.get(candidate)?.reasons ?? ["not evaluated"],
+    })),
+    macosSupport: {
+      qualified: selected !== null && macos.includes(selected),
+      note: "macOS qualification remains mandatory before claiming macOS support",
+    },
     ranking,
     reasons,
   };
@@ -848,7 +1139,57 @@ if (import.meta.main) {
     return index >= 0 ? args[index + 1] : undefined;
   };
   const scope = (value("--scope") ?? "development") as Scope;
-  assert.ok(scope === "development" || scope === "reference", "--scope must be development or reference");
+  assert.ok(scope === "development" || scope === "reference" || scope === "gate-a", "--scope must be development, reference or gate-a");
+  if (scope === "gate-a") {
+    const evidenceRoot = value("--evidence-root");
+    assert.ok(evidenceRoot, "--evidence-root is required for gate-a");
+    const results: GateAResult[] = [];
+    const comparison: Record<string, { complexity: number; installedBytes: number; launchP95Ms: number }> = {};
+    const compared: string[] = [];
+    const assessmentPath = value("--performance");
+    const assessment = assessmentPath && existsSync(assessmentPath) ? (JSON.parse(readFileSync(assessmentPath, "utf8")) as Json) : undefined;
+    for (const candidate of ["A", "B"]) {
+      const dir = join(evidenceRoot, candidate, "win32");
+      if (!existsSync(dir)) continue;
+      compared.push(candidate);
+      results.push(
+        gateA({
+          candidate,
+          installed: true,
+          physical: true,
+          offline: true,
+          machine: { platform: platform(), cpu: cpus()[0]?.model ?? "", memoryBytes: totalmem() },
+          scope,
+          evidence: dir,
+          performance: assessmentPath,
+          review: value("--review"),
+          sourceParity: value("--source-parity"),
+        }),
+      );
+      // Unreadable comparison inputs become NaN. gateA records the missing or
+      // malformed evidence, and an incomplete competitor cannot stop selection.
+      const optional = (name: string): Json => {
+        try {
+          const parsed = parseStrictJson(readFileSync(join(dir, name), "utf8"), name);
+          return isObject(parsed) ? parsed : {};
+        } catch {
+          return {};
+        }
+      };
+      const inventory = optional("candidate-inventory.json");
+      const installed = optional("installed-bytes.json");
+      comparison[candidate] = {
+        complexity: Number(inventory.changedUpstreamFiles) + Number(inventory.maintainedProtocolInterfaces),
+        installedBytes: Number(installed.totalBytes),
+        launchP95Ms: Number(assessment?.candidates?.[candidate]?.categories?.["returning-user"]?.p95),
+      };
+    }
+    const selection = args.includes("--select") ? selectGateA(results, comparison, compared) : undefined;
+    console.log(JSON.stringify({ gate: "A", selection, candidates: results }, null, 2));
+    const ok = selection ? selection.selected !== null : results.length > 0 && results.every((result) => result.passed);
+    process.exitCode = ok ? 0 : 2;
+    process.exit();
+  }
   assert.equal(value("--profile"), "report-01");
   const machine: Machine = {
     platform: platform(),
@@ -880,11 +1221,13 @@ if (import.meta.main) {
         if (result.developmentQualified) platforms[platformName].push(candidate);
       }
     }
-    // Combine platforms per candidate: a candidate is development qualified only if every platform passed.
+    // Windows development qualification is evaluated from Windows evidence.
+    // macOS evidence is tracked separately for macOS support claims.
     const combined = ["A", "B"].map((candidate) => {
       const own = results.filter((result) => result.candidate === candidate);
-      const qualified = own.length === 2 && own.every((result) => result.developmentQualified);
-      const base = own[0] ?? qualify({ ...common, candidate });
+      const windows = own.find((result) => result.evidenceClass === "windows-development");
+      const qualified = windows?.developmentQualified === true;
+      const base = windows ?? own[0] ?? qualify({ ...common, candidate });
       return {
         ...base,
         candidate,

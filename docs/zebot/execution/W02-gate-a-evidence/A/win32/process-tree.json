@@ -1,0 +1,30 @@
+{
+  "processes": [
+    {
+      "pid": 10492,
+      "parent": 18892,
+      "name": "electron.exe",
+      "privateWorkingSet": 37289984
+    },
+    {
+      "pid": 26388,
+      "parent": 10492,
+      "name": "electron.exe",
+      "privateWorkingSet": 77926400
+    },
+    {
+      "pid": 26300,
+      "parent": 10492,
+      "name": "electron.exe",
+      "privateWorkingSet": 7725056
+    },
+    {
+      "pid": 3880,
+      "parent": 10492,
+      "name": "electron.exe",
+      "privateWorkingSet": 19181568
+    }
+  ],
+  "serviceProcess": false,
+  "survivingAfterQuit": 0
+}

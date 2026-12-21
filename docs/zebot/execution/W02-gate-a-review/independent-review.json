@@ -1,0 +1,198 @@
+{
+  "independent": true,
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "decision": "pass",
+  "candidatesReviewed": ["A", "B"],
+  "harness": "a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490",
+  "evidenceManifests": {
+    "A": "0a35f3c4968fcb7f5dfb34ac3dcbbd72bf9340558959cee3af9c7fb4a67c2183",
+    "B": "cd17f601996f9e01a8974a1bef50b2075bcd5d697c514b876020a31d10b14782"
+  },
+  "packageManifestSha256": "e4e7fa1bc56c4554e44aedded37204cc1180ece05647f48337b81b4d3ebf9ba7",
+  "wrapper": "e9bb1739d70dd95a258b7a34f84d53a887be704ff45dafbc0486eb4fc828ba19",
+  "reviewedAt": "2026-12-21",
+  "unresolvedCriticalFindings": [],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major, noncritical, fails closed",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "An incomplete competitor can block selection in the Gate A command-line path",
+      "detail": "With --scope gate-a --select, qualify.ts reads each candidate's candidate-inventory.json and installed-bytes.json with unguarded readFileSync and JSON.parse after calling gateA. If either file is missing or malformed for one candidate, the process throws before selectGateA runs, so nothing is selected and no results are preserved. This contradicts GATE-CORRECTION section 1. Reproduced on a temporary copy of the evidence: A was selected with B intact, and the command failed with ENOENT and exit 1 after B's installed-bytes.json was removed. The current evidence is complete, so the decision is unaffected.",
+      "recommendation": "Treat unreadable comparison inputs as NaN for that candidate, let gateA record the reasons, and add a test with an incomplete competitor."
+    },
+    {
+      "id": "F2",
+      "severity": "moderate",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "Review findings are not scoped per candidate",
+      "detail": "gateA fails every candidate whose review lists any unresolved critical finding, whichever candidate the finding concerns. A critical finding against a rejected competitor would therefore block the candidate that passed.",
+      "recommendation": "Use a decision and a list of unresolved critical findings for each candidate."
+    },
+    {
+      "id": "F3",
+      "severity": "moderate",
+      "scope": [2, 5],
+      "candidates": ["A", "B"],
+      "title": "Constant fields in effects.json",
+      "detail": "collect.ts writes verifiedTotal 9500, maxArtifactsPerEffect 1, networkRequests 0 and buildDependency false as literal values, and qualify.ts checks them, so those checks cannot fail. The properties are verified elsewhere: observer.ts asserts net [6500,3000] and total 9500 (9501 for the planted forgery) with at most one artifact in every harness row, its negative controls refuse 5 of 5 cases, and the graphical report check passes. I reproduced both the harness and the graphical test.",
+      "recommendation": "Derive these fields from measurements, or label them as declarations."
+    },
+    {
+      "id": "F4",
+      "severity": "moderate, coverage",
+      "scope": [1, 2, 3, 4, 5, 6, 7],
+      "candidates": ["A"],
+      "title": "Candidate A's fault ledger was not produced on its shipped runtime",
+      "detail": "Both 18-cut ledgers come from the historical service.ts harness on Node v26.12.1 with SQLite 3.54.0. Candidate A's owner runs inside Electron's embedded Node v24.22.1 with SQLite 3.53.4. The owner, lock and SQLite layer code are the same, and both runtimes provide isTransaction and setAuthorizer with SQLite at least 3.51, so the same code paths run. Accepted for Gate A. Crash recovery at the 18 cuts on A's own runtime is still unmeasured.",
+      "recommendation": "Run the cut harness under the Electron runtime before Gate B."
+    },
+    {
+      "id": "F5",
+      "severity": "minor",
+      "scope": [1, 4],
+      "candidates": ["A", "B"],
+      "title": "Two graphical-ledger checks run in-process",
+      "detail": "'Second launch refused while owner holds profile' and 'cancellation without write' come from in-process startOwner calls in collect.ts. They exercise neither a second application launch nor candidate B's service path. I closed the ownership gap by launching a real second Electron instance for A and for B: each exited 1 with 'another owner holds this profile', and the first owner stayed alive.",
+      "recommendation": "Collect these checks from real application launches."
+    },
+    {
+      "id": "F6",
+      "severity": "minor",
+      "scope": [1, 12],
+      "candidates": ["A", "B"],
+      "title": "Profile writes happen before ownership is claimed",
+      "detail": "startOwner creates target/ and, if it is absent, writes the fixture selected.json before claiming writer.lock. A refused second launch also opens a window and Chromium's electron-profile inside the same profile before exiting, because Electron's requestSingleInstanceLock is not used. The owner database is unaffected.",
+      "recommendation": "Claim the lock first and add the single-instance lock."
+    },
+    {
+      "id": "F7",
+      "severity": "minor",
+      "scope": [12],
+      "candidates": ["A", "B"],
+      "title": "A failed initial state request leaves the view blank",
+      "detail": "Concurrent startup is otherwise correct: every IPC path that reaches the owner awaits ownerReady, the promise is assigned before any window exists, the input renders only after state() returns, and inputRendered follows ownerReady in all 418 staged samples. If the first state() call rejects, the view stays blank and does not retry. This is acceptable because the default mode exits when owner startup fails.",
+      "recommendation": "Show an error in the view or retry."
+    },
+    {
+      "id": "F8",
+      "severity": "major for candidate B only, enforced by the gate",
+      "scope": [13],
+      "candidates": ["B"],
+      "title": "Candidate B's process tree records 5 surviving processes",
+      "detail": "B's Gate A process-tree.json records survivingAfterQuit 5 out of a 6-process tree, 3 seconds after the root was forcibly killed. It does not say which processes survived. This has not reproduced since: B's development evidence recorded 0, the implementation session's three rechecks found 0 at 3, 10 and 30 seconds, and my three B runs and one A run also found 0. The cause is undetermined. process-exit-recheck.json is not manifest-bound and has no collecting script in the package, so it cannot supersede the record, and qualify.ts correctly rejects B for safety. B's service has no disconnect handler and exits after its parent dies only because the SQLite worker threads unref when idle. This is not a transaction-correctness defect: one writer is preserved even if an orphaned service keeps holding the lock.",
+      "recommendation": "Keep B rejected until new manifest-bound evidence passes, and add an explicit shutdown on disconnect to the B service."
+    },
+    {
+      "id": "F9",
+      "severity": "minor",
+      "scope": [14],
+      "candidates": ["B"],
+      "title": "B's failed first-installation launches are startup timeouts, not correctness failures",
+      "detail": "B-install-6 and B-install-7 timed out after 15 seconds waiting for the input, which renders only after the owner is ready. Successful first-installation launches show B's ownerReady at 1,252 to 11,841 ms on freshly copied packages. A view cannot change state before the owner is ready, so nothing could be written. The failures are correctly preserved with notReady 2. However, startup.ts counts their time-to-error in n and p95, so B's first-installation p95 of 16,606.56 ms is a failure time, not a readiness time.",
+      "recommendation": "Report failed launches separately from readiness statistics."
+    },
+    {
+      "id": "F10",
+      "severity": "minor",
+      "scope": [10],
+      "candidates": ["A", "B"],
+      "title": "The reversible-boundary check is a proxy",
+      "detail": "The gate's 'reversible runtime boundary' requirement only checks survivingAfterQuit === 0. On reading the code, A and B implement the same Endpoint (handle(Intent) and close()) over the Intent and OwnerView types in owner-host.ts, and preload.ts exposes only five intents.",
+      "recommendation": "Check the shared interface directly."
+    },
+    {
+      "id": "F11",
+      "severity": "minor",
+      "scope": [9],
+      "candidates": ["A", "B"],
+      "title": "Hand-recorded inputs are not digest-bound",
+      "detail": "The strict field in source-parity-W02.json is not emitted by parity.ts, and qualify.ts does not check the sourceSha256 values in the performance assessment. I reproduced strict parity exactly and confirmed that both startup file digests match.",
+      "recommendation": "Have the tools emit and bind these records."
+    },
+    {
+      "id": "F12",
+      "severity": "minor, documentation",
+      "scope": [13],
+      "candidates": ["B"],
+      "title": "W02-CANDIDATE-A.md contradicts the Gate A evidence",
+      "detail": "Its comparison table gives B 0 surviving processes, a figure from the development evidence. The Gate A evidence records 5.",
+      "recommendation": "Update the table."
+    },
+    {
+      "id": "F13",
+      "severity": "minor",
+      "scope": [3],
+      "candidates": ["A", "B"],
+      "title": "Wording of 'before any decision', and how approval text is bound",
+      "detail": "The four input-fault cuts change the input after the decision is recorded and are refused before dispatch, with 0 attempts and nothing spent. Refusal before a decision is covered separately by decide() rejecting five altered views in every run and by the graphical check that records 0 decisions. The owner host approves the text previously submitted for that language rather than the text sent with the approval. The executed effect is always the bound fixture proposal, so no wrong effect can occur.",
+      "recommendation": "Bind approval to the text the user sees."
+    },
+    {
+      "id": "F14",
+      "severity": "information",
+      "scope": [8],
+      "candidates": ["A", "B"],
+      "title": "Limits of the graphical input checks",
+      "detail": "The native keystroke is webContents.sendInputEvent, which goes through Chromium's input pipeline rather than operating-system input. The other graphical actions are scripted DOM clicks and value setters. Acceptable for Gate A.",
+      "recommendation": "Add operating-system-level input at Gate B."
+    }
+  ],
+  "commandsRun": [
+    {
+      "command": "node script: SHA-256 and byte count of every file listed in package-manifest.json, of package-manifest.json itself, and of both evidence-manifest.json files",
+      "result": "275 of 275 files match. Package manifest e4e7fa1bc56c4554e44aedded37204cc1180ece05647f48337b81b4d3ebf9ba7. Manifests A and B equal the stated digests."
+    },
+    {
+      "command": "node script: recompute the file digests inside both evidence manifests, and check ledger rows, graphical checks, effects, installed totals, warm-launch p95 and startup stage order",
+      "result": "No mismatches and no unlisted files. 180 of 180 rows correct per candidate, 19 of 19 graphical checks pass, warm p95 A 594.09 ms and B 1084.23 ms, owner ready before input in all 418 staged samples."
+    },
+    {
+      "command": "node --test acceptance/W02.ui.test.mjs",
+      "result": "8 of 8 pass"
+    },
+    {
+      "command": "node --test \"acceptance/*.test.mjs\"",
+      "result": "43 of 43 pass, including one 18-cut harness run each for A and B"
+    },
+    {
+      "command": "node labs/owner-spike/ui/qualify.ts --scope gate-a --evidence-root docs/zebot/execution/W02-gate-a-evidence --performance docs/zebot/execution/W02-gate-a-evidence/performance-assessment.json --source-parity docs/zebot/execution/W02-gate-a-evidence/source-parity-W02.json --select",
+      "result": "Exit 2, nothing selected. A fails only on the missing independent review. B is rejected for safety: process leak, 5 processes survived exit."
+    },
+    {
+      "command": "node tools/intake/parity.ts --order W02 --offline (ZEBOT_REQUIRE_SOURCE=1 with the five source and file roots)",
+      "result": "Exit 0. 13 pinned units plus AD matched, nothing unavailable. Identical to source-parity-W02.json."
+    },
+    {
+      "command": "node script: compare dist/w02-ui with both candidate inventories, and compute wrapperDigest()",
+      "result": "109 of 109 files identical. Wrapper e9bb1739d70dd95a258b7a34f84d53a887be704ff45dafbc0486eb4fc828ba19 matches."
+    },
+    {
+      "command": "Electron 44.10.1 dist/w02-ui --idle, run 3 times for B and once for A; root killed after 8 s; tree checked at 3, 10 and 30 s",
+      "result": "0 survivors in every run"
+    },
+    {
+      "command": "Electron 44.10.1 dist/w02-ui --ui-test for A and for B, in temporary profiles",
+      "result": "15 of 15 checks pass for each, with exactly one artifact of total 9500"
+    },
+    {
+      "command": "Electron 44.10.1 real second launch against a profile held by a running instance, for A and for B",
+      "result": "The second instance exits 1 and prints 'another owner holds this profile'. Every process of the first instance stays alive."
+    },
+    {
+      "command": "Electron-as-Node and pinned Node: report node:sqlite version and the isTransaction and setAuthorizer APIs",
+      "result": "Electron Node v24.22.1 with SQLite 3.53.4. Pinned Node v26.12.1 with SQLite 3.54.0. Both provide both APIs."
+    },
+    {
+      "command": "qualify.ts --scope gate-a --select on a temporary copy of the evidence with a temporary passing review: with B intact, then with B's installed-bytes.json removed",
+      "result": "Intact: A selected, exit 0. Removed: ENOENT crash, exit 1 (F1). The temporary copy was deleted."
+    },
+    {
+      "command": "node labs/owner-spike/ui/qualify.ts --scope gate-a --evidence-root docs/zebot/execution/W02-gate-a-evidence --performance docs/zebot/execution/W02-gate-a-evidence/performance-assessment.json --source-parity docs/zebot/execution/W02-gate-a-evidence/source-parity-W02.json --review docs/zebot/execution/W02-gate-a-review/independent-review.json --select",
+      "result": "Exit 0, A selected (complexity 0, 385641661 installed bytes, returning-user p95 582.52 ms). A passed with no reasons and the review verified. B was not selected: process leak, 5 processes survived exit; reversible runtime boundary failed."
+    }
+  ],
+  "report": "Decision: pass. There are no unresolved critical correctness findings for candidates A and B. I verified the 275 package digests, both evidence manifests and the wrapper digest myself. The acceptance tests (43 of 43), strict source parity and the Gate A command reproduce. Ownership, transaction integrity, authorization, cancellation, duplicate prevention, recovery and revocation are supported by 180 of 180 correct harness rows per candidate, each checked by the calibrated observer. On Electron 44.10.1, I independently confirmed the graphical flow (15 of 15 checks for each candidate, one artifact of total 9500), refusal of a real second launch with the first owner left intact, and clean process exit. The concurrent owner and window startup in main.ts does not let a view observe or change state before the owner is ready. selectGateA preserves failed results, and on the current evidence B's failure does not block A. Noncritical defects remain. The command-line selection path crashes when a competitor's evidence is incomplete (F1, reproduced, fails closed). Review findings are not scoped per candidate (F2). Some effects.json fields are constants (F3). Candidate A's fault ledger was produced by the harness on Node 26 with SQLite 3.54 rather than A's Electron runtime of Node 24 with SQLite 3.53 (F4). Candidate B's manifest-bound record of 5 surviving processes was not reproduced in six later checks but stands as evidence, so B remains rejected by the gate (F8). B's two failed first-installation launches are startup timeouts while the owner was not ready, not correctness failures (F9). This review is not the signed formal qualification verdict required at Gates B and C. The full report is in independent-review.md."
+}

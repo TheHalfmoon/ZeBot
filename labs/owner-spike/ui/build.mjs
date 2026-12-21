@@ -51,27 +51,33 @@ const resolveFromDeps = {
   },
 };
 
-const common = { plugins: [resolveFromDeps], logLevel: "warn", transform: { define: { "process.env.NODE_ENV": '"production"' } } };
+const common = {
+  plugins: [resolveFromDeps],
+  logLevel: "warn",
+  transform: { define: { "process.env.NODE_ENV": '"production"' } },
+};
+// Minified output reduces the bytes parsed during startup. Source behavior is unchanged.
+const minify = process.env.ZEBOT_W02_MINIFY !== "0";
 
 await build({
   ...common,
   input: join(ui, "view.tsx"),
   platform: "browser",
-  output: { file: join(out, "ui", "view.js"), format: "esm", minify: false },
+  output: { file: join(out, "ui", "view.js"), format: "esm", minify },
 });
 await build({
   ...common,
   input: join(ui, "preload.ts"),
   platform: "node",
   external: ["electron"],
-  output: { file: join(out, "ui", "preload.cjs"), format: "cjs" },
+  output: { file: join(out, "ui", "preload.cjs"), format: "cjs", minify },
 });
 await build({
   ...common,
   input: join(ui, "main.ts"),
   platform: "node",
   external: ["electron", /^node:/],
-  output: { file: join(out, "ui", "main.mjs"), format: "esm" },
+  output: { file: join(out, "ui", "main.mjs"), format: "esm", minify },
 });
 // Keep one output module per source module. The existing guard only runs its
 // command-line branch when it is the entry module, and a combined bundle would
@@ -87,6 +93,7 @@ await build({
     preserveModules: true,
     preserveModulesRoot: join(ui, "..", "..", ".."),
     entryFileNames: "[name].mjs",
+    minify,
   },
 });
 

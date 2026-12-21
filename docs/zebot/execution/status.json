@@ -72,7 +72,7 @@
         "C75",
         "C76"
       ],
-      "state": "blocked-qualification",
+      "state": "provisional-foundation-selected",
       "testedCommit": "0d21a05c33c5defc6ce3a53e3fcd77673f891628",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -105,44 +105,63 @@
         "reuse.md"
       ],
       "rollback": "Remove test profile and keep the selected baseline unchanged.",
-  "blockers": [
-   "Development qualification: 30 rebooted cold launches, three paired 30-minute idle intervals and three paired eight-hour battery runs were not performed",
-   "Development qualification: warm launch p95 exceeded 600 ms for A (655.39 ms) and B (1532.25 ms) on the Windows development machine",
-   "Development qualification: no signed independent reviewer verdict",
-   "Development qualification: no evidence from the founder's MacBook",
-   "Reference hardware qualification on the i5-1135G7 and M1 reference machines remains pending and release blocking"
-  ],
-  "supersededBlockers": [
-   "Remaining ten-engineer-day allocation is unverified because no dated effort record exists. Removed by the founder gate amendment of 21 December 2026.",
-   "NuboBot supplemental requirement text is absent from every repository branch. Supplied by NUBOBOT-GAP-ANALYSIS.md and NUBOBOT-PARITY.csv."
-  ],
-  "gateAmendment": "GATE-AMENDMENT.md",
-  "developmentQualification": {
-   "record": "W02-DEVELOPMENT.md",
-   "state": "development-unqualified",
-   "provisionalSelection": null,
-   "results": [
-    "W02-development-qualify-A.json",
-    "W02-development-qualify-B.json",
-    "W02-reference-qualify-A.json",
-    "W02-reference-qualify-B.json",
-    "W02-development-selection.json"
-   ],
-   "evidence": "W02-development-evidence"
-  },
-  "sourceRecovery": "SOURCE-RECOVERY.md",
-  "nubobot": [
-   "NUBOBOT-GAP-ANALYSIS.md",
-   "NUBOBOT-PARITY.csv"
-  ],
+      "blockers": [],
+      "supersededBlockers": [
+        "Remaining ten-engineer-day allocation is unverified because no dated effort record exists. Removed by the founder gate amendment of 21 December 2026.",
+        "NuboBot supplemental requirement text is absent from every repository branch. Supplied by NUBOBOT-GAP-ANALYSIS.md and NUBOBOT-PARITY.csv.",
+        "Development qualification: 30 rebooted cold launches, three paired 30-minute idle intervals and three paired eight-hour battery runs were not performed Moved to Gate B or Gate C by the founder gate correction of 21 December 2026.",
+        "Development qualification: warm launch p95 exceeded 600 ms for A (655.39 ms) and B (1532.25 ms) on the Windows development machine Moved to Gate B or Gate C by the founder gate correction of 21 December 2026.",
+        "Development qualification: no signed independent reviewer verdict Moved to Gate B or Gate C by the founder gate correction of 21 December 2026.",
+        "Development qualification: no evidence from the founder's MacBook Moved to Gate B or Gate C by the founder gate correction of 21 December 2026.",
+        "Reference hardware qualification on the i5-1135G7 and M1 reference machines remains pending and release blocking Moved to Gate B or Gate C by the founder gate correction of 21 December 2026."
+      ],
+      "gateAmendment": "GATE-AMENDMENT.md",
+      "developmentQualification": {
+        "record": "W02-DEVELOPMENT.md",
+        "state": "development-unqualified",
+        "provisionalSelection": null,
+        "results": [
+          "W02-development-qualify-A.json",
+          "W02-development-qualify-B.json",
+          "W02-reference-qualify-A.json",
+          "W02-reference-qualify-B.json",
+          "W02-development-selection.json"
+        ],
+        "evidence": "W02-development-evidence"
+      },
+      "sourceRecovery": "SOURCE-RECOVERY.md",
+      "nubobot": [
+        "NUBOBOT-GAP-ANALYSIS.md",
+        "NUBOBOT-PARITY.csv"
+      ],
       "graphicalComparison": {
         "record": "W02-UI.md",
-        "developmentChecks": ["W02-ui-A.json", "W02-ui-B.json"],
+        "developmentChecks": [
+          "W02-ui-A.json",
+          "W02-ui-B.json"
+        ],
         "qualification": "W02-qualify-development.json",
         "result": "A and B each passed 15/15 development UI checks in two runs. Not physical qualification.",
         "finalPlan": "1081db05ec18b636fd1541f176468c13dd113215"
       },
-      "next": "Complete the missing development measurements for A and B on the founder's Windows PC and MacBook, investigate and repeat the warm launch miss, and obtain independent review. Provisional selection unlocks W03. Reference hardware qualification remains required before release."
+      "next": "Continue W03 and eligible downstream development on provisional foundation A. Complete Gate B and Gate C before platform and production claims.",
+      "gateCorrection": "GATE-CORRECTION.md",
+      "gateA": {
+        "status": "passed",
+        "provisionalSelection": "A",
+        "result": "W02-gate-a-selection.json",
+        "evidence": "W02-gate-a-evidence",
+        "startupEvidence": "W02-startup-evidence",
+        "independentReview": "W02-gate-a-review/independent-review-final.json",
+        "candidateAssessment": "W02-CANDIDATE-A.md"
+      },
+      "outstandingQualification": [
+        "Gate B: 30 rebooted cold launches, three paired 30-minute idle intervals, three paired eight-hour battery runs, CPU, memory and installed-package measurements, platform compatibility and formal performance budgets",
+        "Gate B: original warm launch p95 exceeded 600 ms for A (655.39 ms) and B (1532.25 ms); repeated after optimization, A 594.09 ms and B 1084.23 ms",
+        "Gate B: signed independent qualification verdict",
+        "Gate B: macOS qualification before claiming macOS support",
+        "Gate C: reference hardware qualification on the i5-1135G7 and M1 reference machines, security and privacy verification, release gates, independent qualification and owner release approval"
+      ]
     },
     "W03": {
       "order": "W03",
@@ -159,7 +178,7 @@
         "C58",
         "C59"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -178,10 +197,8 @@
       ],
       "receipts": [],
       "rollback": "Switch to the previous negotiated version for compatible reads.",
-      "blockers": [
-        "W02"
-      ],
-      "next": "Verify W02"
+      "blockers": [],
+      "next": "Implement versioned contracts"
     },
     "W04": {
       "order": "W04",

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "development",
+  "candidate": "B",
+  "producer": "ZeBot engineering implementation session",
+  "createdAt": "2026-12-21T12:18:33.045Z",
+  "source": "docs/zebot/execution/W02-gate-a-evidence/B/win32",
+  "files": {
+    "candidate-inventory.json": "3c90b67c19ee9a6c7a57e4a039beb0942f06382ca8ef7e96bc863d366095bd1d",
+    "effects.json": "dd87fe35807c1223ad35009c923610ceb2d20534dbfeb0680e89d73410f6b2d8",
+    "fault-ledger.json": "bc335d840988cd663cfac77eae8172096e2eb95ce487adfb9989b80011ef31f1",
+    "installed-bytes.json": "cc9cf077e0e38f578a3dbea6752d690a718e589b0203ba638c5eb5cbfbfdf108",
+    "machine-manifest.json": "1b942671ca55a25f938adde2f437aa6277fcb654a35180dda13f628e2609e129",
+    "power.json": "d72b80a692f85272c2e2dadec494332b5c4ee790ab3dbf2a9d400bb800f357cd",
+    "process-tree.json": "fcd6683d97b6a4bf8fc98779ae9b4e0fc8b64fad52b33e3fac04955c407e222e",
+    "renderer-inventory.json": "d46083d8c3b03334e4d39f67ce47fe92b0ccad60431bc73cc8472c8dd2bde7f5",
+    "resources.json": "865afff323795e52aae2814afd07ec1404b3b62ff600c7f5ddad85fa842dfe8e",
+    "samples.json": "129c3436d31987f0def179cda58cfbc31c492760d92d6fb0ed849f287ad2b04f"
+  }
+}

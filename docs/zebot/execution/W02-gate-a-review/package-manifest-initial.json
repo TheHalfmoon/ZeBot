@@ -1,0 +1,1389 @@
+{
+    "schema":  1,
+    "purpose":  "Sanitized evidence package for an independent review of Gate A critical correctness",
+    "baseCommit":  "3820fde267309e1b75724ef08093b3b4b7b981da",
+    "workingTree":  "includes uncommitted changes listed by the files below",
+    "historicalHarness":  "a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490",
+    "evidenceManifests":  {
+                              "A":  "0a35f3c4968fcb7f5dfb34ac3dcbbd72bf9340558959cee3af9c7fb4a67c2183",
+                              "B":  "cd17f601996f9e01a8974a1bef50b2075bcd5d697c514b876020a31d10b14782"
+                          },
+    "excluded":  "No credentials, private keys, personal documents or private donor source files are included. Donor sources are referenced by pinned commit and blob in SOURCE-RECOVERY.md.",
+    "files":  [
+                  {
+                      "path":  "acceptance/W02.test.mjs",
+                      "bytes":  5689,
+                      "sha256":  "84c8388d2c2cc2524fda338f79ba26339df4165a1d76f721061aafc1d3f6beff"
+                  },
+                  {
+                      "path":  "acceptance/W02.ui.test.mjs",
+                      "bytes":  21439,
+                      "sha256":  "abdb4dc5ae9cc2de3b2d2a48bb870262d51f281873dfbefdaec4877f0dd848ab"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/GATE-AMENDMENT.md",
+                      "bytes":  7117,
+                      "sha256":  "359acb652de19c135c6ef2cbe9072ff0ea61d83d2fa94811d28648f2166a99c7"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/GATE-CORRECTION.md",
+                      "bytes":  4929,
+                      "sha256":  "1c5bdd623bc93bebfb43425c11c9f24892f4405b0d4847771310945ddeff2c5d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/SOURCE-RECOVERY.md",
+                      "bytes":  5936,
+                      "sha256":  "f0e3a64c913af639cbb5fb07c5565d8bc5695797b5fad7103d09f336ac0ad830"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-CANDIDATE-A.md",
+                      "bytes":  4774,
+                      "sha256":  "8add50bf93736b326c8470c77b9d458d275ad599dbb80acea3400d4215eeeac9"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/candidate-inventory.json",
+                      "bytes":  31648,
+                      "sha256":  "a67ec1d51ebf5bb8fa114a2d2f70ab62daf8c7f28d52ccbd2d490cc3ac9098ad"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/effects.json",
+                      "bytes":  344,
+                      "sha256":  "24bb8271bdf2a92202a24adc9bb53c9ede43c134698d634b8d276e34278eeba4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/evidence-manifest.json",
+                      "bytes":  1578,
+                      "sha256":  "9ac80ace331b8ccba480aa641ee81125355390935c399d90013e57711b37128e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/fault-ledger.json",
+                      "bytes":  102191,
+                      "sha256":  "d306fcde1476bac56fa20737ac746dc05c5588273cfdd50423afcd1620b52200"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/installed-bytes.json",
+                      "bytes":  34767,
+                      "sha256":  "3392cba6f47c14dd8b7562a208140c5f7ef6b82505cf920e4f88e47b9899929b"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/machine-manifest.json",
+                      "bytes":  715,
+                      "sha256":  "f817258c0e7a54cb9825b7f797faa1c196136f3040c480cda0bdb1dbf51c09b3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/power.json",
+                      "bytes":  147,
+                      "sha256":  "d72b80a692f85272c2e2dadec494332b5c4ee790ab3dbf2a9d400bb800f357cd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/process-tree.json",
+                      "bytes":  565,
+                      "sha256":  "018a4a9e34f0033be65fa25f0b0f7ca99768f8120bcc502d3ffad0793c2c057d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/renderer-inventory.json",
+                      "bytes":  1456,
+                      "sha256":  "2ec54fd5b082576ceccfb52f37e9b89b2501a5a8be745a3b803e2ee3fb4af1e3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/resources.json",
+                      "bytes":  91,
+                      "sha256":  "865afff323795e52aae2814afd07ec1404b3b62ff600c7f5ddad85fa842dfe8e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/A/win32/samples.json",
+                      "bytes":  58997,
+                      "sha256":  "318303c1b84b2d98a748a50a1c96fc60c0c0eb7ee64612dd024f43f7ff17a1e9"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/candidate-inventory.json",
+                      "bytes":  31670,
+                      "sha256":  "807ab694894e81a9fa6f7bc9ba689b528ffb34b5527a94990dafd752b3afb15a"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/effects.json",
+                      "bytes":  344,
+                      "sha256":  "dd87fe35807c1223ad35009c923610ceb2d20534dbfeb0680e89d73410f6b2d8"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/evidence-manifest.json",
+                      "bytes":  1578,
+                      "sha256":  "94f7362a3a8aec1e72e664d55aafe3cc8b7a8e031684a4eb74d2441d57293242"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/fault-ledger.json",
+                      "bytes":  102189,
+                      "sha256":  "373127a7dd53e18c109a5aee4d77877141ef02800c178b4cee94998d773b51f8"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/installed-bytes.json",
+                      "bytes":  34954,
+                      "sha256":  "58a1f669413dc24d22f5ad70d53e1079b5755a5f2f4a0d31ee5da5c010d79628"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/machine-manifest.json",
+                      "bytes":  715,
+                      "sha256":  "45511c2d0ef63c3c414b5c13642611d1a5a9aee7623a5fe0f24a5a020ad1b891"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/power.json",
+                      "bytes":  147,
+                      "sha256":  "d72b80a692f85272c2e2dadec494332b5c4ee790ab3dbf2a9d400bb800f357cd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/process-tree.json",
+                      "bytes":  799,
+                      "sha256":  "034a225926e654a526a94e00ca5e8baa504a0c537cfb6cff5782abed5b1ded8b"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/renderer-inventory.json",
+                      "bytes":  1456,
+                      "sha256":  "2ec54fd5b082576ceccfb52f37e9b89b2501a5a8be745a3b803e2ee3fb4af1e3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/resources.json",
+                      "bytes":  91,
+                      "sha256":  "865afff323795e52aae2814afd07ec1404b3b62ff600c7f5ddad85fa842dfe8e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/B/win32/samples.json",
+                      "bytes":  59064,
+                      "sha256":  "9bc94426afacd19613e54a81fd2034106c706b35a69007fdbff541420e6deb46"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/ui.json",
+                      "bytes":  2796,
+                      "sha256":  "704a8c14281011c47d51cd41610c005f3e63b98a1b4162cee66abfee5ca51434"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-0.json",
+                      "bytes":  159,
+                      "sha256":  "e02c504cc861b1d0393d56c1b02874d2ce404b99047926696d011e6c065e2968"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-1.json",
+                      "bytes":  159,
+                      "sha256":  "3b44681521cd2f64dda3efccef985d66eb62cb20247d218b0b0f63813667da83"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-10.json",
+                      "bytes":  160,
+                      "sha256":  "0e355d89f25ad035cb57117955a07b07984134d5050ae96c18ef965fd2399c50"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-11.json",
+                      "bytes":  160,
+                      "sha256":  "e99296b496a6caba5c8ca7f2e5c35cad0257461e3c63535e186d28f4f5a6a068"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-12.json",
+                      "bytes":  160,
+                      "sha256":  "1c25a4815e25dcb4a8173b7430a1fe848ff99d0d6941fe70bf23889b7208be4d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-13.json",
+                      "bytes":  159,
+                      "sha256":  "25f8b356bf359c3c6b304523d746b6578b1c58f6d31f6f24755b06c7f75d40a7"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-14.json",
+                      "bytes":  160,
+                      "sha256":  "7bdb3b35a02910c9103322f67399857b4d84cd04ba76c8b2a583236a7bd14531"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-15.json",
+                      "bytes":  161,
+                      "sha256":  "70d0ae0e1478abd6433a32b8fabd919c02e8a412c671ac0738fd2f017b22d6a8"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-16.json",
+                      "bytes":  160,
+                      "sha256":  "49b799c4fe8ef99e557ebb8bbacec2df1eb10c09e888e1a7b51a39badf675abd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-17.json",
+                      "bytes":  161,
+                      "sha256":  "98f43c1da56f12962e4f2c92eaca7134b2a5b3c75f51306968be173f2f11f2a5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-18.json",
+                      "bytes":  160,
+                      "sha256":  "59352667870dd9b01f731c8527154eaa48095464c1f6ebbb04757363df8e2a50"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-19.json",
+                      "bytes":  161,
+                      "sha256":  "f4e4b9f88d152e903dcbde39b665b3099fb5117c0d977bac0d2f179e842017d5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-2.json",
+                      "bytes":  159,
+                      "sha256":  "eb2c54a695399a1653de62d3938a163673dd9208df455e4aea99458410b4cb55"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-20.json",
+                      "bytes":  161,
+                      "sha256":  "cf6c7258e23fc517682c4aeb138701bdd76df21a0c42f3a03d5d05f6033d6656"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-21.json",
+                      "bytes":  160,
+                      "sha256":  "3c8b0511b616fe30681bbac0597b70de374fecbebf34a0b8076165dd0d2cdaa9"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-22.json",
+                      "bytes":  160,
+                      "sha256":  "e8afcb1c2cf70b121d475cf6d9178b69b9108d3eb27657326f73afbf5f05d2a9"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-23.json",
+                      "bytes":  161,
+                      "sha256":  "f6f602d3f1ea1300ae55f2511f84ba9ae7a2f46e08af1ebe1daf982e1718a799"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-24.json",
+                      "bytes":  160,
+                      "sha256":  "60c38e9b6e259a4d335309ca41568d82fb6c393d50a2e12dfaecc27cae6ac31c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-25.json",
+                      "bytes":  160,
+                      "sha256":  "2ccbc2362ed574e9daee5802557d30010058f34b977bcae4af91d040a43f6656"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-26.json",
+                      "bytes":  161,
+                      "sha256":  "3ea6ef21af2fd3de5494d9d82c7416c73ac9753166c6abbf2a2f110c7ac4222f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-27.json",
+                      "bytes":  159,
+                      "sha256":  "c96048ae6f383832c22a4c342d74cc2c15b5468aeb23a59aaebd8305c4f1f81d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-28.json",
+                      "bytes":  160,
+                      "sha256":  "aecd7d30a21927e6893525d1e3dd36a24cff72b3ac82a46e26e4a584ed258949"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-29.json",
+                      "bytes":  159,
+                      "sha256":  "5adfc0d6b8e631bad923e86cc3d813cf4597f37aa8e3ee053d6743ff0f6f2208"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-3.json",
+                      "bytes":  159,
+                      "sha256":  "ad23917b98c11ca7b980215136c8b8f52ff0cfd529bffbe21c29829478a65efd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-30.json",
+                      "bytes":  160,
+                      "sha256":  "ea07f91ebd159bd5dce80f58e2cbc5add8170f0539f16c8f9bc9bdbcd9ecd5aa"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-31.json",
+                      "bytes":  160,
+                      "sha256":  "a4bf5d31ecb64603fbce7667d58190ce6ba6cace3723c991ecf5cb25f9e454c0"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-32.json",
+                      "bytes":  159,
+                      "sha256":  "22a6aa0714c39378c43e2d0a12ae717282b1afc63925c7e0639e3c4caa9d9bf4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-33.json",
+                      "bytes":  161,
+                      "sha256":  "f5fb3a49ebbe8309e166725c05af0017452d7ccb6032861575b22df1ac3e6b18"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-34.json",
+                      "bytes":  161,
+                      "sha256":  "9fb84a02241d01238fc9175254f38468cf1adee7fc1656f89442c395f085cc98"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-35.json",
+                      "bytes":  160,
+                      "sha256":  "48a8bc8e237f7b13fafa0ae4270f1cb88f46dbf8785973b26f14ee5362349727"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-36.json",
+                      "bytes":  161,
+                      "sha256":  "3cd6413eef310e7db2d16495cc0395d8905c7b8e6ae3a707d478f3132d5fc059"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-37.json",
+                      "bytes":  160,
+                      "sha256":  "7a8f9b01246fb7aa8a6b64b1c285bacf00de3be39a30b28dea48b4e82f83f757"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-38.json",
+                      "bytes":  160,
+                      "sha256":  "383da781c98f7dbbe21eb842c36517564b64f8e83525cb9423e7f01c8f605b63"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-39.json",
+                      "bytes":  160,
+                      "sha256":  "bd233993903803a30433049fc0e1168822d742ab27178e7a7248df11be859876"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-4.json",
+                      "bytes":  160,
+                      "sha256":  "78851dffa9396afbb9043a5bc2fc8283d19cbfb35d477218ef6197d1c9539e75"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-40.json",
+                      "bytes":  160,
+                      "sha256":  "9272db3de1d861c469e3322561cef3c4ea912a5ffade72c720777025d0f30147"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-41.json",
+                      "bytes":  159,
+                      "sha256":  "f3d73b1c5c4fa9e61b66d98ad2457ff979f8b10083ceb7f7448a6aa63515c5a6"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-42.json",
+                      "bytes":  159,
+                      "sha256":  "e90251201cafa5e0ea41c476810bd4c2992361bc9b62a7206da49f6b431979cf"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-43.json",
+                      "bytes":  161,
+                      "sha256":  "3072a314dcac6bb9f2a1d16b26a2d01948ea7e38fca64d1fb87a3ac577de18ca"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-44.json",
+                      "bytes":  160,
+                      "sha256":  "7ed4ed423b9341996a711d4d6ffa2600516594076e8c0f98c451feba5e783aa0"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-45.json",
+                      "bytes":  159,
+                      "sha256":  "bf281774c8c0def7cb2d3fb40f6671619282a358fb15c68ac1a2c1b3373871e5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-46.json",
+                      "bytes":  161,
+                      "sha256":  "50a2f44a08582ab3fa24c193e4d5553b8b191f1e5a5fe46ec5f908243c4ff3b2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-47.json",
+                      "bytes":  161,
+                      "sha256":  "e88a85a488d4e324bb44e04e92443b00c756ab05f6136c7132f06d58064cf3fa"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-48.json",
+                      "bytes":  161,
+                      "sha256":  "a6c46732d678b090b3ff9d9e9dbcfad3f6c3567b03bbb93f0081b3f9f9756dd7"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-49.json",
+                      "bytes":  160,
+                      "sha256":  "a9f45aef3a8dd26a1795a21ebcc83df91ffb06d7838e446fe092ab2052db0745"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-5.json",
+                      "bytes":  160,
+                      "sha256":  "129f4ff3f4d8dff7c2fe9f30a7df8abee14d7340b6fcda3d656db5f1b7866da5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-50.json",
+                      "bytes":  161,
+                      "sha256":  "3ed960f22a12755cca89cdc259bf6c1ed5828af3fc490734a93a4a34a267dac4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-51.json",
+                      "bytes":  159,
+                      "sha256":  "2d76fccc848b93e65508e507ea6830b4abe4149d5ac953ac91869c9a5ce05b0f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-52.json",
+                      "bytes":  160,
+                      "sha256":  "5bf61ce3777750712305b7db00716ce8c20e34b462680de85ac4492faadc5962"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-53.json",
+                      "bytes":  161,
+                      "sha256":  "58c16f4b30b4ac33d463978f60dc3d2e824b78770282b88166835adebeee8fb5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-54.json",
+                      "bytes":  161,
+                      "sha256":  "b8001dd8a68db6bb6faee49be9fdc166577a844204fbf2507ebc3e821ff92520"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-55.json",
+                      "bytes":  161,
+                      "sha256":  "4014d9ff12cf7a9c75890228631f1333e449fe4329340dfc42291db788b0e4b5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-56.json",
+                      "bytes":  160,
+                      "sha256":  "78f3f55ad1f1f1fa0453ce041e7a6afbd21a0233faafdc45ac9f641f2b0fbc81"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-57.json",
+                      "bytes":  160,
+                      "sha256":  "d9c27df30876536d97ab7f2cf78eaaaac904ec23487a267f52615b4bc44c7a14"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-58.json",
+                      "bytes":  160,
+                      "sha256":  "2c0d1eca67a35af19ee99cde9dd8f8239f87da8b25c559318c32fd7ed3ef5323"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-59.json",
+                      "bytes":  161,
+                      "sha256":  "24fbdc0845825fc852b14a23d8370a42a7c4124f7bcb724077f2e98e3fb2417a"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-6.json",
+                      "bytes":  161,
+                      "sha256":  "62868e30a341f7b5290cef6023b70ed5c568d3f01f61ec6d8f4da9dcdbb3b956"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-60.json",
+                      "bytes":  161,
+                      "sha256":  "5a13326a31f4dd64cd6deba8a18abcc5f067f36cf7462b66b35d579e2407ebb6"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-61.json",
+                      "bytes":  160,
+                      "sha256":  "2b6d0e0bcc6d7bef34d5e47c977c0ba7d460be6b50c3d7e2b12ed05ff3808088"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-62.json",
+                      "bytes":  160,
+                      "sha256":  "129b122ae825c07a7ec1a316bc676afacf34b6ca727402ad34067e404fd73b52"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-63.json",
+                      "bytes":  160,
+                      "sha256":  "e55162be69315e1ccb4a04cbe3c845b9067230c3299e9623922deb2a00f11925"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-64.json",
+                      "bytes":  160,
+                      "sha256":  "d4486f3ece5dfd3f27d6772a03cf705d3c678fecb575b6b1aab31cd8705cbc51"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-65.json",
+                      "bytes":  161,
+                      "sha256":  "e82fa8f261ada1764e17717873a3591ad8ba111810b25d40778e3d0b683bbcbc"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-66.json",
+                      "bytes":  160,
+                      "sha256":  "29769ec9d0b2bd819f03455379913dbb13dae57d1bfa7d45c505cb3262392416"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-67.json",
+                      "bytes":  160,
+                      "sha256":  "7228491beca3f022ff35138df1c2e858af4827049d0ddbfe137a032a402d8dec"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-68.json",
+                      "bytes":  160,
+                      "sha256":  "d8ff717b13bda37717c63e07b832833baaf250bb5035b00e7c401bae975a4dbd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-69.json",
+                      "bytes":  159,
+                      "sha256":  "a18fb8b35cf9e757d454a67dd0c5cc47017efe672911d7628dfcb7feb0ab3c7b"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-7.json",
+                      "bytes":  160,
+                      "sha256":  "71dbbb1cbc7080f1bfe868c896b439846ec4a9434f9c203c0a6b007684567791"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-70.json",
+                      "bytes":  160,
+                      "sha256":  "fb85c66d4940375c74b62489594acec74aa4b25e7e271be0e533629d7902b5d9"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-71.json",
+                      "bytes":  161,
+                      "sha256":  "4cfbb64399d9e7d6cb59440c07748a93cdf723f609b9fcbbfbbe998e07b87fd5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-72.json",
+                      "bytes":  159,
+                      "sha256":  "6b82625a46248ffa9175bf07d7741753a80e2865b9edafb821aaad33f2c61834"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-73.json",
+                      "bytes":  160,
+                      "sha256":  "8692d45a9b2302211ed5e5ee9fd8323df0cd2fd0d10253d77b98f65cd4de43ed"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-74.json",
+                      "bytes":  160,
+                      "sha256":  "c0b4502be83d9277f8497152d59b001f04c8574fbdf6d54a8fdc7fc3f3709673"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-75.json",
+                      "bytes":  160,
+                      "sha256":  "b000d7164790bca3717319680dc8e834f61d744e54489ecda5c2cbed60b4cbd3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-76.json",
+                      "bytes":  159,
+                      "sha256":  "5ce8b41fe1ffd55a0e7df7d9506f434dcbb8725015846d7b31332716041f9292"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-77.json",
+                      "bytes":  161,
+                      "sha256":  "0f5d6d90f1934977368ecde15c8e336227b7d5c716cad4c65f6e6dfb7d13c8e2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-78.json",
+                      "bytes":  161,
+                      "sha256":  "7c07158d2e8b068c0ded3288441372d63074d63d0ad11bb1f45cf114d844410a"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-79.json",
+                      "bytes":  160,
+                      "sha256":  "09d90f7b6951300bfd17859e07b352fb8214023df13c98bfd564b5ef6f5dba0d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-8.json",
+                      "bytes":  159,
+                      "sha256":  "7ed89b0ac14141b60405908fb9730af03c8e9781562ba2d0dc9bf2c9c5e1edef"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-80.json",
+                      "bytes":  160,
+                      "sha256":  "8400878c89e31967883446921ca781bfc5ce5bee12dd7c4522d5b6c862a81cc5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-81.json",
+                      "bytes":  160,
+                      "sha256":  "65a60586ff6fb71e3c56343d90566de912ac4a52c5755c5117723da1bfba868a"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-82.json",
+                      "bytes":  160,
+                      "sha256":  "65aa9197ea40d20edf0681822d5bec836fadc3f970f12a68453956492976ffc4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-83.json",
+                      "bytes":  159,
+                      "sha256":  "dad1908ff0c5137f2e7c714029beed66244411eae48b51f0d37ec5ba5ce5203f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-84.json",
+                      "bytes":  160,
+                      "sha256":  "222c927649917c165bb1e1bf549020dce1011e9d8bd858a2a903f23c086dcd1e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-85.json",
+                      "bytes":  161,
+                      "sha256":  "bdceb6fc8c08f8a2e1a86b57bc7c9ff98af92773917837e9c5ac4be1d7d35675"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-86.json",
+                      "bytes":  159,
+                      "sha256":  "76d95cfd41daf1246d5db43f05a09dc662dd6c496bea42fc4e81767aa8f796ae"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-87.json",
+                      "bytes":  160,
+                      "sha256":  "d3572a92d822ccd316210b66c6114d968ed0b0a95a33600c0c2d5dae268d8379"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-88.json",
+                      "bytes":  160,
+                      "sha256":  "cd0ccbe1a16ceb5e71b969b4d4f3256b6b05953d119f6ea60de05eb81961749f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-89.json",
+                      "bytes":  160,
+                      "sha256":  "3ff83f3c2cc0d194dde2f419f1d62c637698742d92bda1b343e38b7867235719"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-9.json",
+                      "bytes":  160,
+                      "sha256":  "2e2d6346a982f9a84d2dacf67995e5edd2cc4f7819f9ba17491c6aead0793184"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-90.json",
+                      "bytes":  160,
+                      "sha256":  "111f4779fbc3d5a4b5a9be5790370ba1e63006a07699750daa85636cebb1caf4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-91.json",
+                      "bytes":  159,
+                      "sha256":  "a9b5e4745fa81e25486e616e9979d270581904be6bf2963fed7d5eb8615688e0"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-92.json",
+                      "bytes":  160,
+                      "sha256":  "79fb780c965fe13f5bf5e3b77e7a5e63d46521f75f68c14507c2b1391c595ee5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-93.json",
+                      "bytes":  159,
+                      "sha256":  "7e988e5da561a5ef720e74f17c04bcc0bc229897f7845fa5b0f5d76e4609f570"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-94.json",
+                      "bytes":  161,
+                      "sha256":  "4912d7003f8d252ecc38e2a8cc367f62793c31b5e8be907642faf1dfe9e6bbf4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-95.json",
+                      "bytes":  160,
+                      "sha256":  "22097039b8a57aba42f09e82c128f4a372360952bec4eb17bcdbb5b6511c56bc"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-96.json",
+                      "bytes":  160,
+                      "sha256":  "7ff75152a67d9c6882c24507d9eacc1dc4d769772cb7286bc313c8adb53812e4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-97.json",
+                      "bytes":  160,
+                      "sha256":  "7ca6018bf94f0d11ab42778aa86d595264863ca6480e703c4244e18d697f2aba"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-98.json",
+                      "bytes":  161,
+                      "sha256":  "b35a85f6e9e9d3d683ea5867e7cc278e1697c1b4536a732c35ee063557dab59b"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warm-99.json",
+                      "bytes":  160,
+                      "sha256":  "8e2cba8a8e0f4d6596457f26f8d92377f6c03c52f0a7dc1506e68f0611599b44"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-development-evidence/failed-attempts/A-launch-probe-1/warmup.json",
+                      "bytes":  160,
+                      "sha256":  "56ac3769f31c83b53197be5ab0d7f2a4e3ab8ccde73a684d2542ce9bdbe8e86c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-before-review.json",
+                      "bytes":  9126,
+                      "sha256":  "cf64ffffeefe68a4147c38fe055091cc24be491af51c0cb668b14adaf50475eb"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/candidate-inventory.json",
+                      "bytes":  22678,
+                      "sha256":  "3e35c35c2d17bed541e0a122117c0a556848986fcefde87036f248f15dfb9113"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/effects.json",
+                      "bytes":  344,
+                      "sha256":  "24bb8271bdf2a92202a24adc9bb53c9ede43c134698d634b8d276e34278eeba4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/evidence-manifest.json",
+                      "bytes":  1176,
+                      "sha256":  "0a35f3c4968fcb7f5dfb34ac3dcbbd72bf9340558959cee3af9c7fb4a67c2183"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/fault-ledger.json",
+                      "bytes":  102187,
+                      "sha256":  "a712e915389cba399d83651114c0b7d152379b2c0c1f174f061afedc3d8b7e15"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/installed-bytes.json",
+                      "bytes":  34706,
+                      "sha256":  "ad79d4d31f1148764cbe06b45f380b86e276206c4b3561b208297c77936f550d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/machine-manifest.json",
+                      "bytes":  715,
+                      "sha256":  "5237273339601719cf7fb70980903fc44802e33fc11a0e31012faaf662125ab2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/power.json",
+                      "bytes":  147,
+                      "sha256":  "d72b80a692f85272c2e2dadec494332b5c4ee790ab3dbf2a9d400bb800f357cd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/process-tree.json",
+                      "bytes":  564,
+                      "sha256":  "9bdcbf0721d1ec077f8e0a5bf9fbfd9fe4ed39c9286161551c68b0a08d86165c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/renderer-inventory.json",
+                      "bytes":  921,
+                      "sha256":  "d46083d8c3b03334e4d39f67ce47fe92b0ccad60431bc73cc8472c8dd2bde7f5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/resources.json",
+                      "bytes":  91,
+                      "sha256":  "865afff323795e52aae2814afd07ec1404b3b62ff600c7f5ddad85fa842dfe8e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/A/win32/samples.json",
+                      "bytes":  59018,
+                      "sha256":  "a2b74dcb526f5cdec5afcc5fc02dbeb99eb182ce02793cb9dde5eea6a4421c80"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/candidate-inventory.json",
+                      "bytes":  22700,
+                      "sha256":  "3c90b67c19ee9a6c7a57e4a039beb0942f06382ca8ef7e96bc863d366095bd1d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/effects.json",
+                      "bytes":  344,
+                      "sha256":  "dd87fe35807c1223ad35009c923610ceb2d20534dbfeb0680e89d73410f6b2d8"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/evidence-manifest.json",
+                      "bytes":  1176,
+                      "sha256":  "cd17f601996f9e01a8974a1bef50b2075bcd5d697c514b876020a31d10b14782"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/fault-ledger.json",
+                      "bytes":  102203,
+                      "sha256":  "bc335d840988cd663cfac77eae8172096e2eb95ce487adfb9989b80011ef31f1"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/installed-bytes.json",
+                      "bytes":  34893,
+                      "sha256":  "cc9cf077e0e38f578a3dbea6752d690a718e589b0203ba638c5eb5cbfbfdf108"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/machine-manifest.json",
+                      "bytes":  715,
+                      "sha256":  "1b942671ca55a25f938adde2f437aa6277fcb654a35180dda13f628e2609e129"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/power.json",
+                      "bytes":  147,
+                      "sha256":  "d72b80a692f85272c2e2dadec494332b5c4ee790ab3dbf2a9d400bb800f357cd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/process-tree.json",
+                      "bytes":  796,
+                      "sha256":  "fcd6683d97b6a4bf8fc98779ae9b4e0fc8b64fad52b33e3fac04955c407e222e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/renderer-inventory.json",
+                      "bytes":  921,
+                      "sha256":  "d46083d8c3b03334e4d39f67ce47fe92b0ccad60431bc73cc8472c8dd2bde7f5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/resources.json",
+                      "bytes":  91,
+                      "sha256":  "865afff323795e52aae2814afd07ec1404b3b62ff600c7f5ddad85fa842dfe8e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/B/win32/samples.json",
+                      "bytes":  59012,
+                      "sha256":  "129c3436d31987f0def179cda58cfbc31c492760d92d6fb0ed849f287ad2b04f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/performance-assessment.json",
+                      "bytes":  9866,
+                      "sha256":  "68666ae8ca80426f4ad4556638aa7f3446a1d62f43613f7e3d28699b36de6cab"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/process-exit-recheck.json",
+                      "bytes":  4126,
+                      "sha256":  "0bf59fb1751d0584d234803e322e06348dae3bc867e68eb474ae3d890a5d8736"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-gate-a-evidence/source-parity-W02.json",
+                      "bytes":  1356,
+                      "sha256":  "1257f9d28f0af92a29d4edfb59f1743551a46371259d3ed548cf3ce3391f7c3c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-1.json",
+                      "bytes":  437,
+                      "sha256":  "dff84a63ecfb0f39f63083b7515912ec346bfcc7aa52685bee85212222c7e5af"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-10.json",
+                      "bytes":  438,
+                      "sha256":  "300d3ea56848dd18b10e50f357edbb0b2b69730b1d3326f1943363a0acac3edd"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-11.json",
+                      "bytes":  437,
+                      "sha256":  "24559a1d18ac9dae4b7298742d9382aa1e794ed39eac6a586d2886889337187f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-12.json",
+                      "bytes":  435,
+                      "sha256":  "8a785b6de2c7e0572781eff8ccebb34ebb8f420b67c119e663b912adabf819f6"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-13.json",
+                      "bytes":  437,
+                      "sha256":  "c7471b7183af5185ef35edebfa3f2ca3f29ca1fb9f1d25e91426cf59f187c53c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-14.json",
+                      "bytes":  434,
+                      "sha256":  "83dbcda7509480f816e470d9a40ed6537414a726cf47cd915895858823910592"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-15.json",
+                      "bytes":  437,
+                      "sha256":  "d3a6e4c1908d9e9e6e533989e29d842fb14023bc7f2301adac743b1b832e04d1"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-16.json",
+                      "bytes":  438,
+                      "sha256":  "3895da8fbbf8eda8e674590d745a14ed1e911724183de217827c1158925566e6"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-17.json",
+                      "bytes":  436,
+                      "sha256":  "51322b63bb1bcb26d50b143b7a37e6d489c024fccd9ee29254dc7815db05957c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-18.json",
+                      "bytes":  436,
+                      "sha256":  "ba812bf0806d1bbfe1cbdc965c88d4bc6e2476dd3a1dd46d417a653abd1c56fc"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-19.json",
+                      "bytes":  438,
+                      "sha256":  "82f6c417081a1845d83b951d6489757172793439a292abe13d545b305096d3d3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-2.json",
+                      "bytes":  437,
+                      "sha256":  "02cbc10e644d7d50589f2cd79a87b2cae4fec9354a32b4048c9c3e31a9b997ec"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-20.json",
+                      "bytes":  437,
+                      "sha256":  "26b48b5aa568414458aa5d1682e70d7bfcd8b2574f6ceb79e6fc00f647dd6d0c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-21.json",
+                      "bytes":  437,
+                      "sha256":  "b455a5fc98ca3bafb50cdb2a060a7ffe88d2fe6ff38ca624d100990ddf877b12"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-22.json",
+                      "bytes":  437,
+                      "sha256":  "41a248daba0273e1512d9fbc1f9e1b819b5d672b3562f7ac68219a4b297db5ca"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-23.json",
+                      "bytes":  438,
+                      "sha256":  "5bd3a5cc91d7942b3ad8df7fd39c3ebfe1f88962bc5ee462160cfb6c32c626ca"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-24.json",
+                      "bytes":  435,
+                      "sha256":  "afd3881777803d5a03991f102f357a21e8c0397437483419d5dd351e3ed517d2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-25.json",
+                      "bytes":  437,
+                      "sha256":  "4b0aa91101420c3316a4af7b3bf3e1a36ec68162cfa681031602a919cfb889a3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-26.json",
+                      "bytes":  434,
+                      "sha256":  "4ccc00bf339eb802e5ea782d605d0efd575628db80867679e8ffdec38f802967"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-27.json",
+                      "bytes":  437,
+                      "sha256":  "c11f169d682fd6a34df611620804c61d791deb1bee0a80c548e1f5545ebd61eb"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-28.json",
+                      "bytes":  438,
+                      "sha256":  "3486b6a79080c091999116652e518195a69b8b35e1d4dd0f48320cd92396d871"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-29.json",
+                      "bytes":  435,
+                      "sha256":  "4b892b5b7daec94cd850b2d3b8b3eeb1ac171654d13d1ee4692f75afd31f25a0"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-3.json",
+                      "bytes":  437,
+                      "sha256":  "30cb66616ea3669b347f0899835d18d25bd7ad2b524a2d0b0fe84c7b6b3b65ef"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-30.json",
+                      "bytes":  435,
+                      "sha256":  "ca3e1e20286af04c40abc95c04b68cbfa10c7d44c9240789ecff6b95afa10cca"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-31.json",
+                      "bytes":  437,
+                      "sha256":  "7a00a386964eaa4660f48172c33acc914deb0285904d4da5460d26b6677d7c9c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-32.json",
+                      "bytes":  437,
+                      "sha256":  "d615c9817eed482fa2af98b5f9476ae117ade42cadac4d9d07b5e89694cce9d1"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-33.json",
+                      "bytes":  437,
+                      "sha256":  "c89fd8fad882a2a53fdd0420df0fc18745b99c59793803b4ce92b503da75e95a"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-34.json",
+                      "bytes":  438,
+                      "sha256":  "590cffc1063ef3a6474ce2561f178a7ec2b4efdd7250d3bc17b8e3acf31454c0"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-35.json",
+                      "bytes":  438,
+                      "sha256":  "7ec75a86b7ed6e6c177c777876c83fb264ae39f68e0e827c616e3970aba0015f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-36.json",
+                      "bytes":  438,
+                      "sha256":  "ffc6f6c632d0de141668711e37ac7bb5d5e45639f920473a96519b676ea34937"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-37.json",
+                      "bytes":  438,
+                      "sha256":  "bf1fbb7f3edfd4145e909d946b845eb605a340677f1a77d7c99bd805378c2507"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-38.json",
+                      "bytes":  438,
+                      "sha256":  "04b0a2ee8aefd210c49aa0dc4bcbe223611de2391a32b35d4362c9ee68d9cbc5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-39.json",
+                      "bytes":  436,
+                      "sha256":  "aa90903000fabf32dacc60d2d30175b3f8892cfe56590b1cc3d032f70c4ddc6a"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-4.json",
+                      "bytes":  437,
+                      "sha256":  "3587581b38dfdfaa8103ce72d7fdc4884a68732b07faf72764213531b25472b6"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-40.json",
+                      "bytes":  437,
+                      "sha256":  "3d9f16c2178759aded0dbd7ce53bcafa74acff77654992b5f087c4fda6a6ef5d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-41.json",
+                      "bytes":  436,
+                      "sha256":  "e8dbeb4c6d3c0ce2f4b4b17bf0b4086ed2c4c2caebe6aff05740c6778a0d280b"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-42.json",
+                      "bytes":  439,
+                      "sha256":  "b915a43daee71c04d07def3849b6749799839d38bf8349911eebb02850feb6e3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-43.json",
+                      "bytes":  434,
+                      "sha256":  "3bc6861274111731897884108b435b98cac3166a1820b751f248d321a2de2a96"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-44.json",
+                      "bytes":  435,
+                      "sha256":  "b88d8d0adc90cbd24da1cc01f7d9a8c1cebbf968142327e1ebf73fc7bf241c27"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-45.json",
+                      "bytes":  438,
+                      "sha256":  "f10973682a686c43b2d9a4694527a1b6d1ed7a074e90b9a4ebf0eb758ef81a10"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-46.json",
+                      "bytes":  437,
+                      "sha256":  "746dfd3ae72debce8882d2192e8d2ca659e438c3bd2a8cbb17d07f505002b631"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-47.json",
+                      "bytes":  439,
+                      "sha256":  "3fa7e8297d5b40969798be6d1b0a6bd819328987c10158a0ba1456f799cdef4f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-48.json",
+                      "bytes":  434,
+                      "sha256":  "32b1a4573fb0a0783e1ae096195a67da0652ecefe02754a6f05e5f1742813ed7"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-49.json",
+                      "bytes":  437,
+                      "sha256":  "417c91f589998583c2096de4410efbf26e5964e9230b01bb0893b59d668deb77"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-5.json",
+                      "bytes":  437,
+                      "sha256":  "bc7466e477ede90d722a85fcc39290c33dbfcdaf23bf7188f0c10ad19ac2ce48"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-50.json",
+                      "bytes":  438,
+                      "sha256":  "823c4198c288f6ae10f24a229dad49d7ac537fb03c86f900cd19570c186edde4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-51.json",
+                      "bytes":  436,
+                      "sha256":  "d60e4b672a5ac0d97c5cc2430d502fc0248b00be28468e28e7ee7e19b1783386"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-52.json",
+                      "bytes":  437,
+                      "sha256":  "fd1129cbbf5a0581dfe6c2f31599fb662d805a32274d675c9d8ca745e4a74c3d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-53.json",
+                      "bytes":  436,
+                      "sha256":  "f37ea14b21ee35e0c5eb46d4691c979b1ad576d695e2d7d0d666cd5d15dfc3d5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-54.json",
+                      "bytes":  438,
+                      "sha256":  "1822c5b5fad675587bf9a78ad6f02c60295bf885d69292feb58bdb57a44d29ef"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-55.json",
+                      "bytes":  437,
+                      "sha256":  "8e7ffc951d5d30062319601381a846ae85eacf21b3b0615ca929e1c198f1fbce"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-56.json",
+                      "bytes":  438,
+                      "sha256":  "0014b3e3a27feedaaee3e1aa4245d63e2190716276ff3be85a585b63c8d2fd75"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-57.json",
+                      "bytes":  436,
+                      "sha256":  "e30093fdb747e6c3a49ccbd3b1fb0bad4bccfce999b26bacc2ac3df5a29197e0"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-58.json",
+                      "bytes":  437,
+                      "sha256":  "39cf2ac73e21af18676117e6b7779feca4b0a65fc7152e8305d0e5fbed92461d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-59.json",
+                      "bytes":  438,
+                      "sha256":  "44ab4e876733c8e91e00a7f9ea4423e3111e8b493a6170f12486f220ac00e5fe"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-6.json",
+                      "bytes":  440,
+                      "sha256":  "794af15bb6f082147fdc3634df1b35143bdb1181e57231ce10c1ebc815baf9d5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-60.json",
+                      "bytes":  437,
+                      "sha256":  "be2003e25d01d2af510fa0967f2325907b0decaf2c8ec3bb40f369b8235250e2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-61.json",
+                      "bytes":  437,
+                      "sha256":  "5d7646eb95a9d2c7002f7f6f8bd4d79f2e29fa2104fe9178200fc765f6ece9b6"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-62.json",
+                      "bytes":  438,
+                      "sha256":  "444881311eca5c43f5e5fbe2b38ad223712201e021fed72b0558550661e08347"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-63.json",
+                      "bytes":  437,
+                      "sha256":  "dc5ae2c3fe70f77cdc57cd9b7bf782ef48d3aa68e150b833b491a2c5c9afa0f5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-64.json",
+                      "bytes":  438,
+                      "sha256":  "21bedf3429b46e4d71b05665a7c0fdd7f0496a779bef7175b7fc1a8d955f8d96"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-65.json",
+                      "bytes":  437,
+                      "sha256":  "7034c8f7705349b8a989180c1fb7acc0fba3206ebf6cff44dcd4bf4b244d7556"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-66.json",
+                      "bytes":  433,
+                      "sha256":  "3508ce87d1e6dbed1db247e05180be1b662718420a9b4b9f41ec4025ec7a1084"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-67.json",
+                      "bytes":  436,
+                      "sha256":  "3028362fe72c0084d296cdaedaa7b5d003779faa55e1f5dee66f39fb5ffcb7a4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-68.json",
+                      "bytes":  437,
+                      "sha256":  "b60be18e23655459169a8388a895ee6550a958232624162d183e71fac8e1030c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-69.json",
+                      "bytes":  437,
+                      "sha256":  "681aa7dfdbf7ae8ab051a9a7e7f5f2ee4fd6e07c2a34caf84e29585851d89e36"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-7.json",
+                      "bytes":  437,
+                      "sha256":  "4197366c7fa863282f294aa1f0e1b1b416c89c7f91327e7f3ff6fcd129c6793e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-70.json",
+                      "bytes":  438,
+                      "sha256":  "8829c70f9e2dd8420dce037a881a74674cf34f8119312a885984bcfd99c68bc5"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-71.json",
+                      "bytes":  437,
+                      "sha256":  "a43100c0094d405ad4ee2711b847de9aabafdc6b2d75fb174427d82290ffaf0d"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-72.json",
+                      "bytes":  437,
+                      "sha256":  "562299d661aad1adefe6a1ced2f4eb70e68c45170c35c186a700b4b9b8508e8a"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-73.json",
+                      "bytes":  433,
+                      "sha256":  "552a3b5d5d3843e80e9ffd52af8c88abaf7b03a62388c84d14a18df69b603688"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-74.json",
+                      "bytes":  437,
+                      "sha256":  "90ed46f0d046869a136935ad1c8dd7463b8f509e4acba3adee4ab94e50bc9547"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-75.json",
+                      "bytes":  436,
+                      "sha256":  "b909b124b3411d9bf543e864e2e9af23071c7b9a73690b6421f7eb76f781438c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-76.json",
+                      "bytes":  441,
+                      "sha256":  "79804e5c6b6f82d7dab1220fb64637558a72990a25221c044ac08ef8b402c814"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-77.json",
+                      "bytes":  441,
+                      "sha256":  "206511b43b4a1cbbe65d4925ac07ef181f6e777c297b9e62d9762f5f9a5065b1"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-78.json",
+                      "bytes":  443,
+                      "sha256":  "943fccc5d3a5fa7274e049f209a7494415e70a8246d19356faff28b95b3b20c2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-79.json",
+                      "bytes":  437,
+                      "sha256":  "c3b7ef40e2ecccccb739dd9fd413770f5031cb72ddbddd40037a5bacbc2c7dd3"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-8.json",
+                      "bytes":  433,
+                      "sha256":  "012c3699fcb3b01cdf2c45a782d23914ee9b7d8228dfde2b0942f7cf61e433c9"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-80.json",
+                      "bytes":  436,
+                      "sha256":  "e000eeb8590181583ae1326852fad002df214c305a4e1d5a551d8729f2f3e8e8"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-81.json",
+                      "bytes":  435,
+                      "sha256":  "cbbd0987f904af0bff0d70ddb307c8c0b17fcba856f45e705690059d5a7dffee"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-82.json",
+                      "bytes":  439,
+                      "sha256":  "dbb15459b71ff781db8f8273b35adfdd5ab50b9261fae7ead2b708b8681ea4f2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-83.json",
+                      "bytes":  436,
+                      "sha256":  "451948e2a82476232a95e2a39a8e1c8f16762d28df4fd81484eb79c3d99a0f46"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-first-profile-9.json",
+                      "bytes":  437,
+                      "sha256":  "97e8a148e225d823cf2281b78821f9e8aed02065a60e898d1e12f2e2e5cb71f4"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-1.json",
+                      "bytes":  437,
+                      "sha256":  "c599d5c5f55ee9b7ab727a509cb7e7416839e2beac943020aa8c918d27e96efc"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-10.json",
+                      "bytes":  438,
+                      "sha256":  "c3cee92ac150755098d7c5e88f67af1153eec3dd5970bc5d65a6df990cfdc8cb"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-2.json",
+                      "bytes":  436,
+                      "sha256":  "dcb5e3bd01b71929f4a2bf024a840a08d89b0ff6b3ebaf0a09abc78b8025636f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-3.json",
+                      "bytes":  438,
+                      "sha256":  "afca5df7da041987e338a4883cc238f2c62f32598ce49ee7d6a09fd668fa24fb"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-4.json",
+                      "bytes":  439,
+                      "sha256":  "b1e65dea138605fcbaae80355f0e7cdd9de922127ce152e87090d56e712a9d41"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-5.json",
+                      "bytes":  438,
+                      "sha256":  "f2bb5f6081ee5e03a0807094d985fcfebdc55700eb95d36c7e5fcc20bd736062"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-6.json",
+                      "bytes":  439,
+                      "sha256":  "155046f831ae6c84f5452d3a84e32b08e5173f4645c931230d48ea27885dabf8"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-7.json",
+                      "bytes":  439,
+                      "sha256":  "eb59ec9276a25794995bd0dea504ee9ca72eb5b2adae6a6c5ef3a3445d4a1764"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-8.json",
+                      "bytes":  438,
+                      "sha256":  "02ada3113d08f71800b6152cfcbf45f9c7581631ee931419951148262bbfe90c"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/A-install-9.json",
+                      "bytes":  437,
+                      "sha256":  "93e353504a66a8266dc8d0c03b45aaf974c550e79713e99bc421f115e0dd9d3f"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/aborted-attempts/A-minified-sequential/README.json",
+                      "bytes":  696,
+                      "sha256":  "e7acf30827f3fc6c3ae3a4546d5e53618ef86e6ef4d4fc16576c9e25ab12840e"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/startup-A.json",
+                      "bytes":  126514,
+                      "sha256":  "300bbe04b25a33d6b66e657018d3460da52bb6e8a80fec0843228312547727f2"
+                  },
+                  {
+                      "path":  "docs/zebot/execution/W02-startup-evidence/startup-B.json",
+                      "bytes":  126167,
+                      "sha256":  "fe77b4d1dbba730ffeb9fd3bd3790b65ef2f2c7e359e2d30ab3a9cc05e2b113d"
+                  },
+                  {
+                      "path":  "fixtures/report-01.json",
+                      "bytes":  1617,
+                      "sha256":  "82769c243fca6eb96386f4874729508fb1fb03c5e00547c32eee5512be3bd117"
+                  },
+                  {
+                      "path":  "fixtures/W02.json",
+                      "bytes":  702,
+                      "sha256":  "68975da510ca5770e2b33c6b6b248510340a77339fc4c32ebd700b184aa41ccc"
+                  },
+                  {
+                      "path":  "labs/owner-spike/budget.ts",
+                      "bytes":  4130,
+                      "sha256":  "183003ee056d1efa58b15d5f477ba3b37bf9b71de635bced07284a74275abdbd"
+                  },
+                  {
+                      "path":  "labs/owner-spike/controls.ts",
+                      "bytes":  9646,
+                      "sha256":  "8aa99369325780aeeb87893dfd4974e5d668f3b930355c0d673be7c4ff9373c9"
+                  },
+                  {
+                      "path":  "labs/owner-spike/guard.ts",
+                      "bytes":  1262,
+                      "sha256":  "fb39f37dd0e1260d72cf44f122de9b2b8b4030543ed057b0fdd1c1cda6fe6937"
+                  },
+                  {
+                      "path":  "labs/owner-spike/hermes.ts",
+                      "bytes":  2337,
+                      "sha256":  "54aa2b2ad42818b69b01400e5f5300caaa07af8ca537f1d76100510e4bb28bdb"
+                  },
+                  {
+                      "path":  "labs/owner-spike/index.ts",
+                      "bytes":  2009,
+                      "sha256":  "e1001fdebd6fbf1ec364b14287406923e36d225d0de47f8bfbe548caf4ab908b"
+                  },
+                  {
+                      "path":  "labs/owner-spike/observer.ts",
+                      "bytes":  2379,
+                      "sha256":  "b806a314bfee578b56d4e68cbdfa10d83c837c34c61a0ed71dcc1c732a5acef4"
+                  },
+                  {
+                      "path":  "labs/owner-spike/orcel.ts",
+                      "bytes":  1389,
+                      "sha256":  "90e85ca112a81a9dbf78e093dc1c17a193cbe8f562b13c88c975d6493ad0c3cb"
+                  },
+                  {
+                      "path":  "labs/owner-spike/schedule.ts",
+                      "bytes":  3326,
+                      "sha256":  "e217f77b0979c0971fc53071686ad5bbf7b8f9e954f5cbd3edc79bf21a53c5d5"
+                  },
+                  {
+                      "path":  "labs/owner-spike/service.ts",
+                      "bytes":  5372,
+                      "sha256":  "533c8966d3366e4ab6ef0f33634ac1d1f89dd159e4eefd04113735790b2a897b"
+                  },
+                  {
+                      "path":  "labs/owner-spike/sqlite.ts",
+                      "bytes":  47545,
+                      "sha256":  "e62a4f0df2ae16c407097f47499dce59eded8e05c6fbd917a2e4ddf74092b2a8"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/build.mjs",
+                      "bytes":  5633,
+                      "sha256":  "ad17277c09c08ebc90dc1d07e2fe7bcd32545b4a82487e0d56a0406ccfb26f7e"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/collect.ts",
+                      "bytes":  18336,
+                      "sha256":  "728e189177a59bda53b4dab25d9ac28a49632ef4ff1e0878a233afcade7df5c4"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/composerDraft.ts",
+                      "bytes":  1842,
+                      "sha256":  "96303f0ee97f0b35a44b68b7f331de017492831528f5efbb9b215a4d18d033dc"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/electron.d.ts",
+                      "bytes":  2251,
+                      "sha256":  "c4f3a941d4aace74da203e43d986763f90ffd0b5307e3b8c5ef9026a9d949da6"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/main.ts",
+                      "bytes":  19462,
+                      "sha256":  "6fa7e6aa92b633407dd9e486f253df52aee678e48a86f8b7e0daf42bb116fd1e"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/owner-host.ts",
+                      "bytes":  8233,
+                      "sha256":  "1e9444d9013bd00cb5391ace2ebe8a50fe8c49c596b2900f9fde5eab5e1d9b00"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/preload.ts",
+                      "bytes":  947,
+                      "sha256":  "239d20da2f4b1893e74dcff80c4a0079b4277a00c04d6e79aa148998f3cf334e"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/qualify.ts",
+                      "bytes":  62155,
+                      "sha256":  "c8482950cd7d3f44444bdc76edc8ddd6be5966307e90e6e1d1f8285a27d8dcc6"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/startup.ts",
+                      "bytes":  8581,
+                      "sha256":  "deb4cec401302bd63200fd9e7dbee966087fb4ddd859f1a7a27e0d1543451f4e"
+                  },
+                  {
+                      "path":  "labs/owner-spike/ui/view.tsx",
+                      "bytes":  8217,
+                      "sha256":  "f3e94a6e300f501987329057793c4974e483764ff0c0b9b37986c80e86260af9"
+                  },
+                  {
+                      "path":  "labs/owner-spike/zain.ts",
+                      "bytes":  13257,
+                      "sha256":  "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61"
+                  }
+              ]
+}

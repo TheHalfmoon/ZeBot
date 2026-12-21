@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import {mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {spawnSync} from 'node:child_process'
 import {generateKeyPairSync, sign, createHash} from 'node:crypto'
-import {qualify, select, machineClass, developmentClass, inspectEvidence, wrapperDigest, parseStrictJson, states} from '../labs/owner-spike/ui/qualify.ts'
+import {qualify, select, gateA, selectGateA, machineClass, developmentClass, inspectEvidence, wrapperDigest, parseStrictJson, states} from '../labs/owner-spike/ui/qualify.ts'
 import {digest} from '../labs/owner-spike/index.ts'
 import {startOwner} from '../labs/owner-spike/ui/owner-host.ts'
 import cases from '../fixtures/W02.json' with {type: 'json'}
@@ -98,7 +99,8 @@ function syntheticEvidence(dir, candidate, key, change = () => {}) {
   }
   const graphicalNames = ['editable input', 'cancellation without write', 'two controllers produce one accepted decision',
     'owner survives closing every window', 'reattached view', 'verified report', 'repeated approval does not create a second effect',
-    'second launch refused while owner holds profile', 'Arabic and English']
+    'second launch refused while owner holds profile', 'Arabic and English', 'a native keystroke changes the editable input',
+    'changed input is refused before any decision']
   const data = {
     'machine-manifest.json': {platform: 'win32', cpu: development.cpu, manufacturer: 'HUAWEI', model: 'MCLG-XX', os: 'Windows 11',
       storage: 'SSD', machineId: 'synthetic', memoryBytes: development.memoryBytes, physical: true, virtual: false},
@@ -223,8 +225,126 @@ test('W02 qualification decides from verified evidence and rejects tampering and
   assert.equal(selection.state, states.provisionallySelected)
   assert.equal(selection.referenceQualificationReleaseBlocking, true)
   const windowsOnly = select([a, valid], {platforms: {win32: ['A', 'B'], darwin: []}})
-  assert.equal(windowsOnly.selected, null)
-  assert.ok(windowsOnly.reasons.some(reason => reason.includes('darwin')))
+  assert.equal(windowsOnly.selected, 'A')
+  assert.equal(windowsOnly.macosSupport.qualified, false)
+
+  // A failed competitor does not prevent selection of a qualified competitor.
+  const failedB = {...valid, developmentQualified: false, reasons: ['resource limit: warm launch p95']}
+  const competitorFailed = select([a, failedB], {platforms: both})
+  assert.equal(competitorFailed.selected, 'A')
+  assert.deepEqual(competitorFailed.eligible, ['A'])
+  assert.equal(competitorFailed.preservedResults.find(result => result.candidate === 'B').developmentQualified, false)
+  assert.ok(competitorFailed.preservedResults.find(result => result.candidate === 'B').reasons.length > 0)
+  const none = select([{...a, developmentQualified: false}, failedB], {platforms: both})
+  assert.equal(none.selected, null)
+})
+
+const gateBase = {installed: true, physical: true, offline: true, machine: development, scope: 'gate-a'}
+
+test('W02 Gate A requires correctness, source identity, performance assessment and independent review', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'ze-gate-a-'))
+  t.after(() => rmSync(dir, {recursive: true, force: true}))
+  const key = generateKeyPairSync('ed25519')
+  for (const candidate of ['A', 'B']) syntheticEvidence(join(dir, candidate), candidate, key)
+  const manifest = candidate => sha(readFileSync(join(dir, candidate, 'evidence-manifest.json')))
+  writeFileSync(join(dir, 'parity.json'), JSON.stringify({order: 'W02', strict: true, unavailable: [],
+    localBlobMatches: ['C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'C17', 'C18', 'C68', 'C73', 'C74', 'C75', 'C76', 'AD']}))
+  const category = {n: 100, p95: 500}
+  writeFileSync(join(dir, 'performance.json'), JSON.stringify({formalBudgetsOutstanding: ['warm launch p95 <= 600 ms'],
+    candidates: Object.fromEntries(['A', 'B'].map(candidate => [candidate, {categories: {'first-installation': category, 'first-profile': category, 'returning-user': category},
+      backgroundOwnerReopenPassed: true, typingResponsive: true}]))}))
+  const review = {independent: true, reviewer: 'synthetic separate reviewer', decision: 'pass', candidatesReviewed: ['A', 'B'], harness,
+    evidenceManifests: {A: manifest('A'), B: manifest('B')}, unresolvedCriticalFindings: [], report: 'synthetic review used only by this test'}
+  writeFileSync(join(dir, 'review.json'), JSON.stringify(review))
+  const options = candidate => ({...gateBase, candidate, evidence: join(dir, candidate), sourceParity: join(dir, 'parity.json'),
+    performance: join(dir, 'performance.json'), review: join(dir, 'review.json')})
+
+  const a = gateA(options('A'))
+  const b = gateA(options('B'))
+  assert.deepEqual(a.reasons, [])
+  assert.equal(a.passed, true)
+  assert.equal(a.gateB.qualified, false)
+  assert.equal(a.gateC.releaseBlocking, true)
+  const comparison = {A: {complexity: 0, installedBytes: 250, launchP95Ms: 500}, B: {complexity: 1, installedBytes: 350, launchP95Ms: 900}}
+  assert.equal(selectGateA([a, b], comparison, ['A', 'B']).selected, 'A')
+
+  const failedB = {...b, passed: false, reasons: ['incomplete evidence']}
+  const selection = selectGateA([a, failedB], comparison, ['A', 'B'])
+  assert.equal(selection.selected, 'A')
+  assert.equal(selection.preservedResults.find(result => result.candidate === 'B').passed, false)
+  assert.equal(selectGateA([a, b], comparison, ['A']).selected, null)
+
+  assert.ok(gateA({...options('A'), review: undefined}).reasons.includes('missing evidence: independent review of critical correctness'))
+  writeFileSync(join(dir, 'self-review.json'), JSON.stringify({...review, reviewer: 'implementation session'}))
+  assert.ok(gateA({...options('A'), review: join(dir, 'self-review.json')}).reasons.includes('independent review was written by the evidence producer'))
+  writeFileSync(join(dir, 'open-review.json'), JSON.stringify({...review, unresolvedCriticalFindings: ['duplicate effect']}))
+  assert.equal(gateA({...options('A'), review: join(dir, 'open-review.json')}).passed, false)
+  writeFileSync(join(dir, 'stale-review.json'), JSON.stringify({...review, evidenceManifests: {A: 'f'.repeat(64), B: manifest('B')}}))
+  assert.ok(gateA({...options('A'), review: join(dir, 'stale-review.json')}).reasons.includes('independent review does not bind the candidate evidence manifest'))
+
+  syntheticEvidence(join(dir, 'unsafe'), 'A', key, data => { data['effects.json'].duplicateEffects = 2 })
+  writeFileSync(join(dir, 'unsafe-review.json'), JSON.stringify({...review, evidenceManifests: {A: sha(readFileSync(join(dir, 'unsafe', 'evidence-manifest.json')))}}))
+  const unsafe = gateA({...options('A'), evidence: join(dir, 'unsafe'), review: join(dir, 'unsafe-review.json')})
+  assert.equal(unsafe.passed, false)
+  assert.equal(unsafe.rejectedForSafety, true)
+  assert.equal(selectGateA([unsafe, b], comparison, ['A', 'B']).selected, 'B')
+
+  writeFileSync(join(dir, 'partial-parity.json'), JSON.stringify({order: 'W02', strict: true, unavailable: ['C18'], localBlobMatches: ['C11']}))
+  assert.equal(gateA({...options('A'), sourceParity: join(dir, 'partial-parity.json')}).passed, false)
+
+  // A critical finding that concerns only the competitor does not fail this candidate.
+  writeFileSync(join(dir, 'scoped-review.json'), JSON.stringify({...review, unresolvedCriticalFindings: [{id: 'X', candidates: ['B'], detail: 'synthetic finding for B'}]}))
+  assert.equal(gateA({...options('A'), review: join(dir, 'scoped-review.json')}).passed, true)
+  assert.equal(gateA({...options('B'), review: join(dir, 'scoped-review.json')}).passed, false)
+  writeFileSync(join(dir, 'unscoped-review.json'), JSON.stringify({...review, unresolvedCriticalFindings: ['synthetic finding without a candidate']}))
+  assert.equal(gateA({...options('A'), review: join(dir, 'unscoped-review.json')}).passed, false)
+  writeFileSync(join(dir, 'candidate-decision.json'), JSON.stringify({...review, candidateDecisions: {A: 'pass', B: 'fail'}}))
+  assert.equal(gateA({...options('A'), review: join(dir, 'candidate-decision.json')}).passed, true)
+  assert.equal(gateA({...options('B'), review: join(dir, 'candidate-decision.json')}).passed, false)
+
+  // The command-line selection keeps working when the competitor's comparison inputs are missing.
+  const cliRoot = join(dir, 'cli')
+  for (const candidate of ['A', 'B']) syntheticEvidence(join(cliRoot, candidate, 'win32'), candidate, key)
+  writeFileSync(join(dir, 'cli-review.json'), JSON.stringify({...review, evidenceManifests: Object.fromEntries(['A', 'B'].map(candidate =>
+    [candidate, sha(readFileSync(join(cliRoot, candidate, 'win32', 'evidence-manifest.json')))]))}))
+  rmSync(join(cliRoot, 'B', 'win32', 'installed-bytes.json'))
+  rmSync(join(cliRoot, 'B', 'win32', 'candidate-inventory.json'))
+  const cli = spawnSync(process.execPath, ['labs/owner-spike/ui/qualify.ts', '--scope', 'gate-a', '--evidence-root', cliRoot,
+    '--performance', join(dir, 'performance.json'), '--source-parity', join(dir, 'parity.json'), '--review', join(dir, 'cli-review.json'), '--select'],
+    {encoding: 'utf8'})
+  assert.equal(cli.status, 0, cli.stderr + cli.stdout)
+  const output = JSON.parse(cli.stdout)
+  assert.equal(output.selection.selected, 'A')
+  const preservedB = output.selection.preservedResults.find(result => result.candidate === 'B')
+  assert.equal(preservedB.passed, false)
+  assert.ok(preservedB.reasons.some(reason => reason.includes('installed-bytes.json')))
+
+  // Findings with an unknown candidate scope apply to every candidate.
+  for (const scope of [['a'], ['Candidate A'], ['C'], ['B', 'unknown']]) {
+    writeFileSync(join(dir, 'unknown-scope.json'), JSON.stringify({...review, unresolvedCriticalFindings: [{id: 'Y', candidates: scope}]}))
+    assert.equal(gateA({...options('A'), review: join(dir, 'unknown-scope.json')}).passed, false, JSON.stringify(scope))
+  }
+  writeFileSync(join(dir, 'bad-decision.json'), JSON.stringify({...review, candidateDecisions: {A: 'approved'}}))
+  assert.equal(gateA({...options('A'), review: join(dir, 'bad-decision.json')}).passed, false)
+  writeFileSync(join(dir, 'overall-fail.json'), JSON.stringify({...review, decision: 'fail', candidateDecisions: {A: 'pass'}}))
+  assert.equal(gateA({...options('A'), review: join(dir, 'overall-fail.json')}).passed, false)
+
+  // Null entries in a competitor's fault ledger fail that competitor without crashing selection.
+  const nullRoot = join(dir, 'null-cli')
+  for (const candidate of ['A', 'B']) {
+    syntheticEvidence(join(nullRoot, candidate, 'win32'), candidate, key, data => {
+      if (candidate === 'B') { data['fault-ledger.json'].rows.push(null); data['fault-ledger.json'].graphical.push(null) }
+    })
+  }
+  writeFileSync(join(dir, 'null-review.json'), JSON.stringify({...review, evidenceManifests: Object.fromEntries(['A', 'B'].map(candidate =>
+    [candidate, sha(readFileSync(join(nullRoot, candidate, 'win32', 'evidence-manifest.json')))]))}))
+  const nullCli = spawnSync(process.execPath, ['labs/owner-spike/ui/qualify.ts', '--scope', 'gate-a', '--evidence-root', nullRoot,
+    '--performance', join(dir, 'performance.json'), '--source-parity', join(dir, 'parity.json'), '--review', join(dir, 'null-review.json'), '--select'],
+    {encoding: 'utf8'})
+  assert.equal(nullCli.status, 0, nullCli.stderr + nullCli.stdout)
+  const nullOutput = JSON.parse(nullCli.stdout)
+  assert.equal(nullOutput.selection.selected, 'A')
+  assert.equal(nullOutput.selection.preservedResults.find(result => result.candidate === 'B').passed, false)
 })
 
 for (const candidate of ['A', 'B']) {

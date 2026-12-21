@@ -1,0 +1,4671 @@
+{
+  "candidate": "A",
+  "conditions": {
+    "startedAt": "2026-12-21T12:18:37.024Z",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "memoryBytes": 16888094720,
+    "cpuLoadPercentAtStart": 40,
+    "unrelatedApplicationsTerminated": false,
+    "rebooted": false,
+    "finishedAt": "2026-12-21T12:29:19.805Z",
+    "cpuLoadPercentAtEnd": 62
+  },
+  "measurement": "external process start until the input-ready result file appears; readiness requires focus, an accepted native keystroke and first paint",
+  "categories": {
+    "first-installation": [
+      {
+        "id": "A-install-1",
+        "category": "first-installation",
+        "durationMs": 628.59,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 150.56,
+          "electronReady": 189.81,
+          "probeStarted": 232.48,
+          "windowCreated": 295.27,
+          "ownerReady": 295.51,
+          "pageLoaded": 457.65,
+          "inputRendered": 523.06,
+          "focused": 524.95,
+          "inputReady": 537.78
+        }
+      },
+      {
+        "id": "A-install-2",
+        "category": "first-installation",
+        "durationMs": 609.23,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 161.92,
+          "electronReady": 209.15,
+          "probeStarted": 250.25,
+          "windowCreated": 317.78,
+          "ownerReady": 317.99,
+          "pageLoaded": 459.3,
+          "inputRendered": 526.36,
+          "focused": 527.99,
+          "inputReady": 541.35
+        }
+      },
+      {
+        "id": "A-install-3",
+        "category": "first-installation",
+        "durationMs": 706.32,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 210.97,
+          "electronReady": 253.89,
+          "probeStarted": 296.75,
+          "windowCreated": 357.5,
+          "ownerReady": 357.71,
+          "pageLoaded": 493.38,
+          "inputRendered": 566.07,
+          "focused": 568.17,
+          "inputReady": 580.97
+        }
+      },
+      {
+        "id": "A-install-4",
+        "category": "first-installation",
+        "durationMs": 742.01,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 233.11,
+          "electronReady": 287.18,
+          "probeStarted": 330.95,
+          "windowCreated": 394.78,
+          "ownerReady": 395,
+          "pageLoaded": 546.72,
+          "inputRendered": 622.43,
+          "focused": 624.88,
+          "inputReady": 637.15
+        }
+      },
+      {
+        "id": "A-install-5",
+        "category": "first-installation",
+        "durationMs": 644.24,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 171.14,
+          "electronReady": 212.08,
+          "probeStarted": 255.77,
+          "windowCreated": 316.16,
+          "ownerReady": 316.39,
+          "pageLoaded": 458.28,
+          "inputRendered": 520.62,
+          "focused": 522.9,
+          "inputReady": 540.94
+        }
+      },
+      {
+        "id": "A-install-6",
+        "category": "first-installation",
+        "durationMs": 739.86,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 221.11,
+          "electronReady": 280.7,
+          "probeStarted": 321.65,
+          "windowCreated": 387.5,
+          "ownerReady": 387.7,
+          "pageLoaded": 559.6,
+          "inputRendered": 633.17,
+          "focused": 635.1,
+          "inputReady": 648.02
+        }
+      },
+      {
+        "id": "A-install-7",
+        "category": "first-installation",
+        "durationMs": 577.02,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 143.33,
+          "electronReady": 182.88,
+          "probeStarted": 225.09,
+          "windowCreated": 287.78,
+          "ownerReady": 288.03,
+          "pageLoaded": 424.44,
+          "inputRendered": 486.95,
+          "focused": 488.82,
+          "inputReady": 501.64
+        }
+      },
+      {
+        "id": "A-install-8",
+        "category": "first-installation",
+        "durationMs": 673.25,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 181.13,
+          "electronReady": 223.09,
+          "probeStarted": 269.01,
+          "windowCreated": 328.85,
+          "ownerReady": 329.07,
+          "pageLoaded": 480.94,
+          "inputRendered": 560.74,
+          "focused": 563.27,
+          "inputReady": 587.22
+        }
+      },
+      {
+        "id": "A-install-9",
+        "category": "first-installation",
+        "durationMs": 600.82,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 147.12,
+          "electronReady": 186.1,
+          "probeStarted": 229.54,
+          "windowCreated": 289.96,
+          "ownerReady": 290.21,
+          "pageLoaded": 436.74,
+          "inputRendered": 510.27,
+          "focused": 512.51,
+          "inputReady": 525.42
+        }
+      },
+      {
+        "id": "A-install-10",
+        "category": "first-installation",
+        "durationMs": 647.59,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 183.65,
+          "electronReady": 231.98,
+          "probeStarted": 276.58,
+          "windowCreated": 339.6,
+          "ownerReady": 339.79,
+          "pageLoaded": 464,
+          "inputRendered": 529.82,
+          "focused": 531.6,
+          "inputReady": 545.93
+        }
+      }
+    ],
+    "first-profile": [
+      {
+        "id": "A-first-profile-1",
+        "category": "first-profile",
+        "durationMs": 477.74,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 90.43,
+          "electronReady": 142.11,
+          "probeStarted": 184.9,
+          "windowCreated": 249.62,
+          "ownerReady": 249.87,
+          "pageLoaded": 301.11,
+          "inputRendered": 376.42,
+          "focused": 382.13,
+          "inputReady": 392.65
+        }
+      },
+      {
+        "id": "A-first-profile-2",
+        "category": "first-profile",
+        "durationMs": 545.51,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 100.78,
+          "electronReady": 147.7,
+          "probeStarted": 192.98,
+          "windowCreated": 257.36,
+          "ownerReady": 257.59,
+          "pageLoaded": 317.83,
+          "inputRendered": 411.36,
+          "focused": 416.33,
+          "inputReady": 437.65
+        }
+      },
+      {
+        "id": "A-first-profile-3",
+        "category": "first-profile",
+        "durationMs": 532.85,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 107.32,
+          "electronReady": 155.23,
+          "probeStarted": 199.71,
+          "windowCreated": 265.21,
+          "ownerReady": 265.42,
+          "pageLoaded": 325.48,
+          "inputRendered": 413.85,
+          "focused": 418.66,
+          "inputReady": 437.11
+        }
+      },
+      {
+        "id": "A-first-profile-4",
+        "category": "first-profile",
+        "durationMs": 519.03,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.76,
+          "electronReady": 115.06,
+          "probeStarted": 158.79,
+          "windowCreated": 224.72,
+          "ownerReady": 224.95,
+          "pageLoaded": 305.48,
+          "inputRendered": 371.55,
+          "focused": 407.86,
+          "inputReady": 428.63
+        }
+      },
+      {
+        "id": "A-first-profile-5",
+        "category": "first-profile",
+        "durationMs": 500.84,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.75,
+          "electronReady": 136.21,
+          "probeStarted": 180.13,
+          "windowCreated": 246.69,
+          "ownerReady": 246.89,
+          "pageLoaded": 298.66,
+          "inputRendered": 377.42,
+          "focused": 381.87,
+          "inputReady": 397.85
+        }
+      },
+      {
+        "id": "A-first-profile-6",
+        "category": "first-profile",
+        "durationMs": 541.51,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 106.01,
+          "electronReady": 160.54,
+          "probeStarted": 201.88,
+          "windowCreated": 257.81,
+          "ownerReady": 258.03,
+          "pageLoaded": 314.52,
+          "inputRendered": 411.61,
+          "focused": 415.37,
+          "inputReady": 431.28
+        }
+      },
+      {
+        "id": "A-first-profile-7",
+        "category": "first-profile",
+        "durationMs": 496.42,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 75.2,
+          "electronReady": 119.69,
+          "probeStarted": 162.13,
+          "windowCreated": 224.14,
+          "ownerReady": 224.4,
+          "pageLoaded": 279.63,
+          "inputRendered": 376.19,
+          "focused": 381.52,
+          "inputReady": 396.48
+        }
+      },
+      {
+        "id": "A-first-profile-8",
+        "category": "first-profile",
+        "durationMs": 505.37,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 104.67,
+          "electronReady": 154.13,
+          "probeStarted": 196.96,
+          "windowCreated": 261.49,
+          "ownerReady": 261.7,
+          "pageLoaded": 313.56,
+          "inputRendered": 386.79,
+          "focused": 389.03,
+          "inputReady": 408.91
+        }
+      },
+      {
+        "id": "A-first-profile-9",
+        "category": "first-profile",
+        "durationMs": 431.01,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 63.43,
+          "electronReady": 97.3,
+          "probeStarted": 138,
+          "windowCreated": 198.4,
+          "ownerReady": 198.68,
+          "pageLoaded": 248.11,
+          "inputRendered": 327.66,
+          "focused": 331.7,
+          "inputReady": 347.3
+        }
+      },
+      {
+        "id": "A-first-profile-10",
+        "category": "first-profile",
+        "durationMs": 463.68,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.1,
+          "electronReady": 117.83,
+          "probeStarted": 159.01,
+          "windowCreated": 221.7,
+          "ownerReady": 222.07,
+          "pageLoaded": 273.91,
+          "inputRendered": 345.56,
+          "focused": 350.19,
+          "inputReady": 373.82
+        }
+      },
+      {
+        "id": "A-first-profile-11",
+        "category": "first-profile",
+        "durationMs": 522.79,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 76.87,
+          "electronReady": 120.97,
+          "probeStarted": 166.91,
+          "windowCreated": 232.1,
+          "ownerReady": 232.38,
+          "pageLoaded": 302.94,
+          "inputRendered": 400.33,
+          "focused": 405.01,
+          "inputReady": 420.53
+        }
+      },
+      {
+        "id": "A-first-profile-12",
+        "category": "first-profile",
+        "durationMs": 518.44,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 89.49,
+          "electronReady": 141.44,
+          "probeStarted": 187.3,
+          "windowCreated": 248.51,
+          "ownerReady": 248.76,
+          "pageLoaded": 313.74,
+          "inputRendered": 375.11,
+          "focused": 409.55,
+          "inputReady": 430.63
+        }
+      },
+      {
+        "id": "A-first-profile-13",
+        "category": "first-profile",
+        "durationMs": 515.72,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 83.65,
+          "electronReady": 128.5,
+          "probeStarted": 171.82,
+          "windowCreated": 252.27,
+          "ownerReady": 252.49,
+          "pageLoaded": 319.11,
+          "inputRendered": 401.38,
+          "focused": 407.35,
+          "inputReady": 419.46
+        }
+      },
+      {
+        "id": "A-first-profile-14",
+        "category": "first-profile",
+        "durationMs": 483.56,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.69,
+          "electronReady": 139.98,
+          "probeStarted": 185.15,
+          "windowCreated": 243.54,
+          "ownerReady": 243.75,
+          "pageLoaded": 295.18,
+          "inputRendered": 355.41,
+          "focused": 388.97,
+          "inputReady": 402.12
+        }
+      },
+      {
+        "id": "A-first-profile-15",
+        "category": "first-profile",
+        "durationMs": 446.86,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 60.56,
+          "electronReady": 98.69,
+          "probeStarted": 140.35,
+          "windowCreated": 201.56,
+          "ownerReady": 201.75,
+          "pageLoaded": 256.25,
+          "inputRendered": 319.76,
+          "focused": 358.29,
+          "inputReady": 376.51
+        }
+      },
+      {
+        "id": "A-first-profile-16",
+        "category": "first-profile",
+        "durationMs": 499.63,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 90.65,
+          "electronReady": 141.22,
+          "probeStarted": 189.69,
+          "windowCreated": 253.31,
+          "ownerReady": 253.47,
+          "pageLoaded": 312.88,
+          "inputRendered": 380.36,
+          "focused": 384.65,
+          "inputReady": 409.86
+        }
+      },
+      {
+        "id": "A-first-profile-17",
+        "category": "first-profile",
+        "durationMs": 503.43,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 94.67,
+          "electronReady": 142.1,
+          "probeStarted": 185.08,
+          "windowCreated": 250.2,
+          "ownerReady": 250.38,
+          "pageLoaded": 303.73,
+          "inputRendered": 394.69,
+          "focused": 399.47,
+          "inputReady": 415.96
+        }
+      },
+      {
+        "id": "A-first-profile-18",
+        "category": "first-profile",
+        "durationMs": 498.9,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 108.27,
+          "electronReady": 152.3,
+          "probeStarted": 202.54,
+          "windowCreated": 264.34,
+          "ownerReady": 264.56,
+          "pageLoaded": 322.32,
+          "inputRendered": 388.14,
+          "focused": 392.81,
+          "inputReady": 411
+        }
+      },
+      {
+        "id": "A-first-profile-19",
+        "category": "first-profile",
+        "durationMs": 571.77,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 101.23,
+          "electronReady": 152.74,
+          "probeStarted": 198.64,
+          "windowCreated": 261.64,
+          "ownerReady": 261.86,
+          "pageLoaded": 323.9,
+          "inputRendered": 386.61,
+          "focused": 420.38,
+          "inputReady": 460.75
+        }
+      },
+      {
+        "id": "A-first-profile-20",
+        "category": "first-profile",
+        "durationMs": 516.7,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 113.58,
+          "electronReady": 164.2,
+          "probeStarted": 205.7,
+          "windowCreated": 262.96,
+          "ownerReady": 263.19,
+          "pageLoaded": 358.89,
+          "inputRendered": 419.89,
+          "focused": 422.17,
+          "inputReady": 435.55
+        }
+      },
+      {
+        "id": "A-first-profile-21",
+        "category": "first-profile",
+        "durationMs": 543.04,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 102.8,
+          "electronReady": 155.28,
+          "probeStarted": 199.76,
+          "windowCreated": 258.37,
+          "ownerReady": 258.55,
+          "pageLoaded": 314.78,
+          "inputRendered": 376.78,
+          "focused": 418.81,
+          "inputReady": 455.6
+        }
+      },
+      {
+        "id": "A-first-profile-22",
+        "category": "first-profile",
+        "durationMs": 550.03,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 131.49,
+          "electronReady": 183.25,
+          "probeStarted": 225.55,
+          "windowCreated": 287.47,
+          "ownerReady": 287.63,
+          "pageLoaded": 345.95,
+          "inputRendered": 431.14,
+          "focused": 435.83,
+          "inputReady": 449.09
+        }
+      },
+      {
+        "id": "A-first-profile-23",
+        "category": "first-profile",
+        "durationMs": 609.32,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.43,
+          "electronReady": 136.35,
+          "probeStarted": 181.3,
+          "windowCreated": 250.43,
+          "ownerReady": 250.75,
+          "pageLoaded": 355.94,
+          "inputRendered": 440.88,
+          "focused": 476.08,
+          "inputReady": 502.38
+        }
+      },
+      {
+        "id": "A-first-profile-24",
+        "category": "first-profile",
+        "durationMs": 553.13,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 103.61,
+          "electronReady": 164.34,
+          "probeStarted": 228.31,
+          "windowCreated": 286.14,
+          "ownerReady": 286.38,
+          "pageLoaded": 346.38,
+          "inputRendered": 432.68,
+          "focused": 436.35,
+          "inputReady": 467.53
+        }
+      },
+      {
+        "id": "A-first-profile-25",
+        "category": "first-profile",
+        "durationMs": 497.38,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 82.16,
+          "electronReady": 130.47,
+          "probeStarted": 176.13,
+          "windowCreated": 241.2,
+          "ownerReady": 241.42,
+          "pageLoaded": 299.43,
+          "inputRendered": 387.36,
+          "focused": 392.21,
+          "inputReady": 408.94
+        }
+      },
+      {
+        "id": "A-first-profile-26",
+        "category": "first-profile",
+        "durationMs": 495.93,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.88,
+          "electronReady": 136.54,
+          "probeStarted": 182.92,
+          "windowCreated": 249.18,
+          "ownerReady": 249.39,
+          "pageLoaded": 307.48,
+          "inputRendered": 397.51,
+          "focused": 403.67,
+          "inputReady": 416.04
+        }
+      },
+      {
+        "id": "A-first-profile-27",
+        "category": "first-profile",
+        "durationMs": 495.37,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.72,
+          "electronReady": 130.19,
+          "probeStarted": 174.87,
+          "windowCreated": 235.82,
+          "ownerReady": 236.04,
+          "pageLoaded": 298.28,
+          "inputRendered": 365.07,
+          "focused": 400.83,
+          "inputReady": 412.05
+        }
+      },
+      {
+        "id": "A-first-profile-28",
+        "category": "first-profile",
+        "durationMs": 556.69,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 115.22,
+          "electronReady": 165.67,
+          "probeStarted": 212.55,
+          "windowCreated": 273.04,
+          "ownerReady": 273.18,
+          "pageLoaded": 327.49,
+          "inputRendered": 400.77,
+          "focused": 435.34,
+          "inputReady": 453.95
+        }
+      },
+      {
+        "id": "A-first-profile-29",
+        "category": "first-profile",
+        "durationMs": 540.49,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 115.5,
+          "electronReady": 171.63,
+          "probeStarted": 214.89,
+          "windowCreated": 275.02,
+          "ownerReady": 275.18,
+          "pageLoaded": 326.61,
+          "inputRendered": 397.49,
+          "focused": 446.97,
+          "inputReady": 458.95
+        }
+      },
+      {
+        "id": "A-first-profile-30",
+        "category": "first-profile",
+        "durationMs": 463.14,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 69.14,
+          "electronReady": 113.53,
+          "probeStarted": 157.68,
+          "windowCreated": 215.1,
+          "ownerReady": 215.34,
+          "pageLoaded": 271.36,
+          "inputRendered": 357.61,
+          "focused": 362.35,
+          "inputReady": 383.13
+        }
+      },
+      {
+        "id": "A-first-profile-31",
+        "category": "first-profile",
+        "durationMs": 438.82,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.35,
+          "electronReady": 108.22,
+          "probeStarted": 156.8,
+          "windowCreated": 221.19,
+          "ownerReady": 221.51,
+          "pageLoaded": 272.36,
+          "inputRendered": 357.39,
+          "focused": 362.23,
+          "inputReady": 377.93
+        }
+      },
+      {
+        "id": "A-first-profile-32",
+        "category": "first-profile",
+        "durationMs": 516.62,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.29,
+          "electronReady": 182.57,
+          "probeStarted": 225.96,
+          "windowCreated": 288.71,
+          "ownerReady": 288.94,
+          "pageLoaded": 359.36,
+          "inputRendered": 425.91,
+          "focused": 427.93,
+          "inputReady": 440.07
+        }
+      },
+      {
+        "id": "A-first-profile-33",
+        "category": "first-profile",
+        "durationMs": 533.17,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 84.5,
+          "electronReady": 140.97,
+          "probeStarted": 188.54,
+          "windowCreated": 256.5,
+          "ownerReady": 256.73,
+          "pageLoaded": 323.55,
+          "inputRendered": 391.53,
+          "focused": 434.2,
+          "inputReady": 453.35
+        }
+      },
+      {
+        "id": "A-first-profile-34",
+        "category": "first-profile",
+        "durationMs": 510.25,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 97.69,
+          "electronReady": 143.67,
+          "probeStarted": 189.27,
+          "windowCreated": 260.53,
+          "ownerReady": 260.7,
+          "pageLoaded": 310.77,
+          "inputRendered": 398.3,
+          "focused": 402.67,
+          "inputReady": 423.71
+        }
+      },
+      {
+        "id": "A-first-profile-35",
+        "category": "first-profile",
+        "durationMs": 638.49,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 101.58,
+          "electronReady": 143.62,
+          "probeStarted": 189.63,
+          "windowCreated": 267.98,
+          "ownerReady": 268.2,
+          "pageLoaded": 326.29,
+          "inputRendered": 432.88,
+          "focused": 436.69,
+          "inputReady": 476.5
+        }
+      },
+      {
+        "id": "A-first-profile-36",
+        "category": "first-profile",
+        "durationMs": 476.61,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 85.83,
+          "electronReady": 140.94,
+          "probeStarted": 185.82,
+          "windowCreated": 245.48,
+          "ownerReady": 245.7,
+          "pageLoaded": 299.61,
+          "inputRendered": 377.28,
+          "focused": 382.38,
+          "inputReady": 394.64
+        }
+      },
+      {
+        "id": "A-first-profile-37",
+        "category": "first-profile",
+        "durationMs": 498.18,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.59,
+          "electronReady": 135.96,
+          "probeStarted": 181.09,
+          "windowCreated": 247.44,
+          "ownerReady": 247.66,
+          "pageLoaded": 300.35,
+          "inputRendered": 369.31,
+          "focused": 372.68,
+          "inputReady": 390.34
+        }
+      },
+      {
+        "id": "A-first-profile-38",
+        "category": "first-profile",
+        "durationMs": 600.06,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 91.64,
+          "electronReady": 156.08,
+          "probeStarted": 197.43,
+          "windowCreated": 264.87,
+          "ownerReady": 265.11,
+          "pageLoaded": 337.03,
+          "inputRendered": 408.46,
+          "focused": 448.52,
+          "inputReady": 498.62
+        }
+      },
+      {
+        "id": "A-first-profile-39",
+        "category": "first-profile",
+        "durationMs": 574.62,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 99.18,
+          "electronReady": 150.67,
+          "probeStarted": 196.82,
+          "windowCreated": 259.51,
+          "ownerReady": 259.76,
+          "pageLoaded": 311.57,
+          "inputRendered": 385.99,
+          "focused": 435.44,
+          "inputReady": 477.28
+        }
+      },
+      {
+        "id": "A-first-profile-40",
+        "category": "first-profile",
+        "durationMs": 522.17,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.94,
+          "electronReady": 130.45,
+          "probeStarted": 173.5,
+          "windowCreated": 235.68,
+          "ownerReady": 235.98,
+          "pageLoaded": 288.64,
+          "inputRendered": 370.76,
+          "focused": 374.61,
+          "inputReady": 415.65
+        }
+      },
+      {
+        "id": "A-first-profile-41",
+        "category": "first-profile",
+        "durationMs": 481.3,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 69.5,
+          "electronReady": 108.37,
+          "probeStarted": 150.2,
+          "windowCreated": 212,
+          "ownerReady": 212.24,
+          "pageLoaded": 267.64,
+          "inputRendered": 362.2,
+          "focused": 366.12,
+          "inputReady": 413.32
+        }
+      },
+      {
+        "id": "A-first-profile-42",
+        "category": "first-profile",
+        "durationMs": 581.96,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 127.7,
+          "electronReady": 185.75,
+          "probeStarted": 230.06,
+          "windowCreated": 289.43,
+          "ownerReady": 289.66,
+          "pageLoaded": 346.12,
+          "inputRendered": 427.16,
+          "focused": 431.4,
+          "inputReady": 444.11
+        }
+      },
+      {
+        "id": "A-first-profile-43",
+        "category": "first-profile",
+        "durationMs": 474.75,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 67.35,
+          "electronReady": 100.73,
+          "probeStarted": 146,
+          "windowCreated": 207.74,
+          "ownerReady": 208.1,
+          "pageLoaded": 263.58,
+          "inputRendered": 329.17,
+          "focused": 366.91,
+          "inputReady": 400.12
+        }
+      },
+      {
+        "id": "A-first-profile-44",
+        "category": "first-profile",
+        "durationMs": 483.16,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 61.83,
+          "electronReady": 105.97,
+          "probeStarted": 149.76,
+          "windowCreated": 216.07,
+          "ownerReady": 216.28,
+          "pageLoaded": 275.99,
+          "inputRendered": 341.93,
+          "focused": 384.13,
+          "inputReady": 402.86
+        }
+      },
+      {
+        "id": "A-first-profile-45",
+        "category": "first-profile",
+        "durationMs": 510.02,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 80.65,
+          "electronReady": 118.08,
+          "probeStarted": 160.24,
+          "windowCreated": 224.34,
+          "ownerReady": 224.56,
+          "pageLoaded": 279.61,
+          "inputRendered": 349.58,
+          "focused": 383.99,
+          "inputReady": 409.17
+        }
+      },
+      {
+        "id": "A-first-profile-46",
+        "category": "first-profile",
+        "durationMs": 497.48,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 93.91,
+          "electronReady": 142.94,
+          "probeStarted": 184.41,
+          "windowCreated": 243.81,
+          "ownerReady": 244.03,
+          "pageLoaded": 296.18,
+          "inputRendered": 358.68,
+          "focused": 396.27,
+          "inputReady": 408.35
+        }
+      },
+      {
+        "id": "A-first-profile-47",
+        "category": "first-profile",
+        "durationMs": 557.63,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 91.8,
+          "electronReady": 137.09,
+          "probeStarted": 181.06,
+          "windowCreated": 251.53,
+          "ownerReady": 251.76,
+          "pageLoaded": 303.73,
+          "inputRendered": 373.02,
+          "focused": 424.26,
+          "inputReady": 450.17
+        }
+      },
+      {
+        "id": "A-first-profile-48",
+        "category": "first-profile",
+        "durationMs": 450.46,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 66.7,
+          "electronReady": 102.62,
+          "probeStarted": 146.71,
+          "windowCreated": 209.66,
+          "ownerReady": 209.88,
+          "pageLoaded": 267.19,
+          "inputRendered": 361.32,
+          "focused": 366.03,
+          "inputReady": 381.61
+        }
+      },
+      {
+        "id": "A-first-profile-49",
+        "category": "first-profile",
+        "durationMs": 446.9,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 75.84,
+          "electronReady": 115.51,
+          "probeStarted": 159.38,
+          "windowCreated": 219.16,
+          "ownerReady": 219.38,
+          "pageLoaded": 269.04,
+          "inputRendered": 345.59,
+          "focused": 349.22,
+          "inputReady": 365.6
+        }
+      },
+      {
+        "id": "A-first-profile-50",
+        "category": "first-profile",
+        "durationMs": 481.23,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 83.18,
+          "electronReady": 125.46,
+          "probeStarted": 167.25,
+          "windowCreated": 228.88,
+          "ownerReady": 229.06,
+          "pageLoaded": 282.3,
+          "inputRendered": 352.86,
+          "focused": 388,
+          "inputReady": 407.69
+        }
+      },
+      {
+        "id": "A-first-profile-51",
+        "category": "first-profile",
+        "durationMs": 461.93,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 75.29,
+          "electronReady": 120.11,
+          "probeStarted": 162.93,
+          "windowCreated": 225.52,
+          "ownerReady": 225.78,
+          "pageLoaded": 275.46,
+          "inputRendered": 368.62,
+          "focused": 373.21,
+          "inputReady": 391.6
+        }
+      },
+      {
+        "id": "A-first-profile-52",
+        "category": "first-profile",
+        "durationMs": 449.78,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.1,
+          "electronReady": 114.29,
+          "probeStarted": 155.91,
+          "windowCreated": 218.25,
+          "ownerReady": 218.5,
+          "pageLoaded": 270.49,
+          "inputRendered": 342.17,
+          "focused": 346.68,
+          "inputReady": 360.04
+        }
+      },
+      {
+        "id": "A-first-profile-53",
+        "category": "first-profile",
+        "durationMs": 523.16,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 63.37,
+          "electronReady": 120.3,
+          "probeStarted": 163.32,
+          "windowCreated": 246.71,
+          "ownerReady": 246.93,
+          "pageLoaded": 349.84,
+          "inputRendered": 427.86,
+          "focused": 433.97,
+          "inputReady": 457.86
+        }
+      },
+      {
+        "id": "A-first-profile-54",
+        "category": "first-profile",
+        "durationMs": 484.62,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 82.93,
+          "electronReady": 124.91,
+          "probeStarted": 167.94,
+          "windowCreated": 229.99,
+          "ownerReady": 230.18,
+          "pageLoaded": 285.98,
+          "inputRendered": 365.88,
+          "focused": 370.88,
+          "inputReady": 388.34
+        }
+      },
+      {
+        "id": "A-first-profile-55",
+        "category": "first-profile",
+        "durationMs": 486.13,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 83.55,
+          "electronReady": 127.31,
+          "probeStarted": 174.19,
+          "windowCreated": 238.66,
+          "ownerReady": 238.88,
+          "pageLoaded": 299.36,
+          "inputRendered": 379.8,
+          "focused": 384.25,
+          "inputReady": 400.6
+        }
+      },
+      {
+        "id": "A-first-profile-56",
+        "category": "first-profile",
+        "durationMs": 541,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 117.84,
+          "electronReady": 165.28,
+          "probeStarted": 212.36,
+          "windowCreated": 278.23,
+          "ownerReady": 278.43,
+          "pageLoaded": 334.2,
+          "inputRendered": 420.63,
+          "focused": 425.36,
+          "inputReady": 440.21
+        }
+      },
+      {
+        "id": "A-first-profile-57",
+        "category": "first-profile",
+        "durationMs": 565.74,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 123.68,
+          "electronReady": 169,
+          "probeStarted": 211.46,
+          "windowCreated": 275.45,
+          "ownerReady": 275.65,
+          "pageLoaded": 328.91,
+          "inputRendered": 432.58,
+          "focused": 437.72,
+          "inputReady": 447.87
+        }
+      },
+      {
+        "id": "A-first-profile-58",
+        "category": "first-profile",
+        "durationMs": 521.57,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 79.46,
+          "electronReady": 125.87,
+          "probeStarted": 173.76,
+          "windowCreated": 236.93,
+          "ownerReady": 237.16,
+          "pageLoaded": 303.42,
+          "inputRendered": 376.19,
+          "focused": 418.6,
+          "inputReady": 437.17
+        }
+      },
+      {
+        "id": "A-first-profile-59",
+        "category": "first-profile",
+        "durationMs": 541.25,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 101.36,
+          "electronReady": 156.12,
+          "probeStarted": 199.59,
+          "windowCreated": 268.36,
+          "ownerReady": 268.55,
+          "pageLoaded": 332.54,
+          "inputRendered": 425.97,
+          "focused": 431.5,
+          "inputReady": 444.62
+        }
+      },
+      {
+        "id": "A-first-profile-60",
+        "category": "first-profile",
+        "durationMs": 486.58,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.74,
+          "electronReady": 133.01,
+          "probeStarted": 174.7,
+          "windowCreated": 240.39,
+          "ownerReady": 240.67,
+          "pageLoaded": 292.42,
+          "inputRendered": 366.21,
+          "focused": 371.04,
+          "inputReady": 388.7
+        }
+      },
+      {
+        "id": "A-first-profile-61",
+        "category": "first-profile",
+        "durationMs": 528.98,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 89.83,
+          "electronReady": 142.07,
+          "probeStarted": 187.15,
+          "windowCreated": 250,
+          "ownerReady": 250.26,
+          "pageLoaded": 318.93,
+          "inputRendered": 412.83,
+          "focused": 418.92,
+          "inputReady": 431.66
+        }
+      },
+      {
+        "id": "A-first-profile-62",
+        "category": "first-profile",
+        "durationMs": 539.93,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 104.41,
+          "electronReady": 149.78,
+          "probeStarted": 201.07,
+          "windowCreated": 269.55,
+          "ownerReady": 269.76,
+          "pageLoaded": 329.92,
+          "inputRendered": 395.34,
+          "focused": 423.78,
+          "inputReady": 441.54
+        }
+      },
+      {
+        "id": "A-first-profile-63",
+        "category": "first-profile",
+        "durationMs": 497.94,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.58,
+          "electronReady": 132.65,
+          "probeStarted": 173.44,
+          "windowCreated": 238.4,
+          "ownerReady": 238.61,
+          "pageLoaded": 290.29,
+          "inputRendered": 360.1,
+          "focused": 363.8,
+          "inputReady": 404.99
+        }
+      },
+      {
+        "id": "A-first-profile-64",
+        "category": "first-profile",
+        "durationMs": 584.55,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.03,
+          "electronReady": 130.7,
+          "probeStarted": 181.36,
+          "windowCreated": 259.68,
+          "ownerReady": 259.91,
+          "pageLoaded": 316.19,
+          "inputRendered": 406.55,
+          "focused": 452.76,
+          "inputReady": 496.42
+        }
+      },
+      {
+        "id": "A-first-profile-65",
+        "category": "first-profile",
+        "durationMs": 454.15,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 62.68,
+          "electronReady": 101.35,
+          "probeStarted": 147.73,
+          "windowCreated": 209.92,
+          "ownerReady": 210.14,
+          "pageLoaded": 269.29,
+          "inputRendered": 357.16,
+          "focused": 361.45,
+          "inputReady": 380.12
+        }
+      },
+      {
+        "id": "A-first-profile-66",
+        "category": "first-profile",
+        "durationMs": 459.76,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 58,
+          "electronReady": 94.55,
+          "probeStarted": 135.63,
+          "windowCreated": 195.77,
+          "ownerReady": 195.99,
+          "pageLoaded": 247.65,
+          "inputRendered": 346.71,
+          "focused": 351.73,
+          "inputReady": 383.72
+        }
+      },
+      {
+        "id": "A-first-profile-67",
+        "category": "first-profile",
+        "durationMs": 470.54,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 54.85,
+          "electronReady": 96.68,
+          "probeStarted": 143.2,
+          "windowCreated": 206.07,
+          "ownerReady": 206.26,
+          "pageLoaded": 259.07,
+          "inputRendered": 350.9,
+          "focused": 354.21,
+          "inputReady": 395.06
+        }
+      },
+      {
+        "id": "A-first-profile-68",
+        "category": "first-profile",
+        "durationMs": 511.53,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 90.38,
+          "electronReady": 138.45,
+          "probeStarted": 180.95,
+          "windowCreated": 238.72,
+          "ownerReady": 238.94,
+          "pageLoaded": 296.76,
+          "inputRendered": 384.19,
+          "focused": 388.65,
+          "inputReady": 428.3
+        }
+      },
+      {
+        "id": "A-first-profile-69",
+        "category": "first-profile",
+        "durationMs": 504.98,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 82.49,
+          "electronReady": 127.92,
+          "probeStarted": 169.5,
+          "windowCreated": 233.58,
+          "ownerReady": 233.81,
+          "pageLoaded": 322.6,
+          "inputRendered": 409.97,
+          "focused": 415,
+          "inputReady": 434.72
+        }
+      },
+      {
+        "id": "A-first-profile-70",
+        "category": "first-profile",
+        "durationMs": 520.36,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 79.66,
+          "electronReady": 123.26,
+          "probeStarted": 167.82,
+          "windowCreated": 232.74,
+          "ownerReady": 232.95,
+          "pageLoaded": 287.22,
+          "inputRendered": 374.65,
+          "focused": 378.58,
+          "inputReady": 425.73
+        }
+      },
+      {
+        "id": "A-first-profile-71",
+        "category": "first-profile",
+        "durationMs": 548.51,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 99.39,
+          "electronReady": 159.92,
+          "probeStarted": 205.41,
+          "windowCreated": 267.54,
+          "ownerReady": 267.75,
+          "pageLoaded": 323.74,
+          "inputRendered": 411.26,
+          "focused": 416.37,
+          "inputReady": 442.13
+        }
+      },
+      {
+        "id": "A-first-profile-72",
+        "category": "first-profile",
+        "durationMs": 516.65,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 103,
+          "electronReady": 153.01,
+          "probeStarted": 196.94,
+          "windowCreated": 268.01,
+          "ownerReady": 268.21,
+          "pageLoaded": 332.29,
+          "inputRendered": 416.34,
+          "focused": 420.53,
+          "inputReady": 436.56
+        }
+      },
+      {
+        "id": "A-first-profile-73",
+        "category": "first-profile",
+        "durationMs": 515.6,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 99.64,
+          "electronReady": 152.28,
+          "probeStarted": 196.71,
+          "windowCreated": 256.89,
+          "ownerReady": 257.09,
+          "pageLoaded": 313.03,
+          "inputRendered": 400.69,
+          "focused": 405.41,
+          "inputReady": 422.57
+        }
+      },
+      {
+        "id": "A-first-profile-74",
+        "category": "first-profile",
+        "durationMs": 541.93,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 112.65,
+          "electronReady": 164.26,
+          "probeStarted": 209.21,
+          "windowCreated": 274.84,
+          "ownerReady": 275.05,
+          "pageLoaded": 326.14,
+          "inputRendered": 410.94,
+          "focused": 415.64,
+          "inputReady": 427.83
+        }
+      },
+      {
+        "id": "A-first-profile-75",
+        "category": "first-profile",
+        "durationMs": 567.55,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 115.14,
+          "electronReady": 171.57,
+          "probeStarted": 214.54,
+          "windowCreated": 276.56,
+          "ownerReady": 276.76,
+          "pageLoaded": 331.62,
+          "inputRendered": 407.03,
+          "focused": 444.93,
+          "inputReady": 482.37
+        }
+      },
+      {
+        "id": "A-first-profile-76",
+        "category": "first-profile",
+        "durationMs": 509.07,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 89.72,
+          "electronReady": 134.97,
+          "probeStarted": 180.11,
+          "windowCreated": 250.53,
+          "ownerReady": 250.73,
+          "pageLoaded": 307.84,
+          "inputRendered": 393.67,
+          "focused": 397.9,
+          "inputReady": 408.15
+        }
+      },
+      {
+        "id": "A-first-profile-77",
+        "category": "first-profile",
+        "durationMs": 533.69,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 87.33,
+          "electronReady": 136.61,
+          "probeStarted": 182.41,
+          "windowCreated": 254.21,
+          "ownerReady": 254.43,
+          "pageLoaded": 323.68,
+          "inputRendered": 397.72,
+          "focused": 431.71,
+          "inputReady": 454.62
+        }
+      },
+      {
+        "id": "A-first-profile-78",
+        "category": "first-profile",
+        "durationMs": 505.77,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 100.38,
+          "electronReady": 140.58,
+          "probeStarted": 182.06,
+          "windowCreated": 244.35,
+          "ownerReady": 244.58,
+          "pageLoaded": 295.96,
+          "inputRendered": 374.11,
+          "focused": 377.96,
+          "inputReady": 406.7
+        }
+      },
+      {
+        "id": "A-first-profile-79",
+        "category": "first-profile",
+        "durationMs": 441.48,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 75.32,
+          "electronReady": 116.06,
+          "probeStarted": 157.82,
+          "windowCreated": 220.19,
+          "ownerReady": 220.38,
+          "pageLoaded": 276.21,
+          "inputRendered": 345.71,
+          "focused": 352.55,
+          "inputReady": 363.76
+        }
+      },
+      {
+        "id": "A-first-profile-80",
+        "category": "first-profile",
+        "durationMs": 527.66,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.35,
+          "electronReady": 131,
+          "probeStarted": 176.07,
+          "windowCreated": 243.73,
+          "ownerReady": 243.98,
+          "pageLoaded": 309.07,
+          "inputRendered": 390.64,
+          "focused": 395.59,
+          "inputReady": 439.77
+        }
+      },
+      {
+        "id": "A-first-profile-81",
+        "category": "first-profile",
+        "durationMs": 464.25,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 79.8,
+          "electronReady": 119.78,
+          "probeStarted": 166.9,
+          "windowCreated": 225.08,
+          "ownerReady": 225.3,
+          "pageLoaded": 286.23,
+          "inputRendered": 360.02,
+          "focused": 362.33,
+          "inputReady": 376.49
+        }
+      },
+      {
+        "id": "A-first-profile-82",
+        "category": "first-profile",
+        "durationMs": 473.19,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 76.09,
+          "electronReady": 120.95,
+          "probeStarted": 164.91,
+          "windowCreated": 227.2,
+          "ownerReady": 227.43,
+          "pageLoaded": 285.87,
+          "inputRendered": 370.44,
+          "focused": 375.36,
+          "inputReady": 391.63
+        }
+      },
+      {
+        "id": "A-first-profile-83",
+        "category": "first-profile",
+        "durationMs": 488.66,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 68.77,
+          "electronReady": 110.94,
+          "probeStarted": 154.71,
+          "windowCreated": 219.29,
+          "ownerReady": 219.51,
+          "pageLoaded": 277.25,
+          "inputRendered": 369.09,
+          "focused": 372.76,
+          "inputReady": 405.79
+        }
+      },
+      {
+        "id": "A-first-profile-84",
+        "category": "first-profile",
+        "durationMs": 514.07,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 83.99,
+          "electronReady": 127.66,
+          "probeStarted": 170.33,
+          "windowCreated": 239.59,
+          "ownerReady": 239.81,
+          "pageLoaded": 295.64,
+          "inputRendered": 392.83,
+          "focused": 397.56,
+          "inputReady": 422.51
+        }
+      },
+      {
+        "id": "A-first-profile-85",
+        "category": "first-profile",
+        "durationMs": 571.85,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.19,
+          "electronReady": 142.61,
+          "probeStarted": 188.82,
+          "windowCreated": 267.24,
+          "ownerReady": 267.48,
+          "pageLoaded": 340.83,
+          "inputRendered": 410.23,
+          "focused": 451.5,
+          "inputReady": 480.32
+        }
+      },
+      {
+        "id": "A-first-profile-86",
+        "category": "first-profile",
+        "durationMs": 604.66,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 111.65,
+          "electronReady": 170.46,
+          "probeStarted": 222.49,
+          "windowCreated": 291.26,
+          "ownerReady": 291.49,
+          "pageLoaded": 355.79,
+          "inputRendered": 434.55,
+          "focused": 472.5,
+          "inputReady": 492.02
+        }
+      },
+      {
+        "id": "A-first-profile-87",
+        "category": "first-profile",
+        "durationMs": 609.35,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 115.57,
+          "electronReady": 176.98,
+          "probeStarted": 220.71,
+          "windowCreated": 284.52,
+          "ownerReady": 284.74,
+          "pageLoaded": 342.16,
+          "inputRendered": 412.63,
+          "focused": 452.49,
+          "inputReady": 490.11
+        }
+      },
+      {
+        "id": "A-first-profile-88",
+        "category": "first-profile",
+        "durationMs": 514.94,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.95,
+          "electronReady": 132.56,
+          "probeStarted": 176.7,
+          "windowCreated": 241.88,
+          "ownerReady": 242.12,
+          "pageLoaded": 298.09,
+          "inputRendered": 388.21,
+          "focused": 391.81,
+          "inputReady": 435.41
+        }
+      },
+      {
+        "id": "A-first-profile-89",
+        "category": "first-profile",
+        "durationMs": 451.52,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 72.8,
+          "electronReady": 116.06,
+          "probeStarted": 159.41,
+          "windowCreated": 222.6,
+          "ownerReady": 222.83,
+          "pageLoaded": 275.69,
+          "inputRendered": 359.02,
+          "focused": 363.39,
+          "inputReady": 379.81
+        }
+      },
+      {
+        "id": "A-first-profile-90",
+        "category": "first-profile",
+        "durationMs": 474.36,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 72.13,
+          "electronReady": 115.5,
+          "probeStarted": 158.58,
+          "windowCreated": 221.45,
+          "ownerReady": 221.7,
+          "pageLoaded": 291.3,
+          "inputRendered": 371.42,
+          "focused": 375.67,
+          "inputReady": 395
+        }
+      },
+      {
+        "id": "A-first-profile-91",
+        "category": "first-profile",
+        "durationMs": 525.8,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77.91,
+          "electronReady": 120.17,
+          "probeStarted": 181.8,
+          "windowCreated": 249.34,
+          "ownerReady": 249.58,
+          "pageLoaded": 307.15,
+          "inputRendered": 383.55,
+          "focused": 414.87,
+          "inputReady": 431.39
+        }
+      },
+      {
+        "id": "A-first-profile-92",
+        "category": "first-profile",
+        "durationMs": 592.34,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 126.33,
+          "electronReady": 180.55,
+          "probeStarted": 224.08,
+          "windowCreated": 289.69,
+          "ownerReady": 289.9,
+          "pageLoaded": 345.67,
+          "inputRendered": 419.46,
+          "focused": 457.62,
+          "inputReady": 475.23
+        }
+      },
+      {
+        "id": "A-first-profile-93",
+        "category": "first-profile",
+        "durationMs": 563.14,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 112.71,
+          "electronReady": 170.3,
+          "probeStarted": 225.36,
+          "windowCreated": 289.73,
+          "ownerReady": 289.94,
+          "pageLoaded": 344.91,
+          "inputRendered": 407.02,
+          "focused": 445.4,
+          "inputReady": 465.87
+        }
+      },
+      {
+        "id": "A-first-profile-94",
+        "category": "first-profile",
+        "durationMs": 541.59,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 109.64,
+          "electronReady": 153.77,
+          "probeStarted": 197.12,
+          "windowCreated": 264.44,
+          "ownerReady": 264.66,
+          "pageLoaded": 318.44,
+          "inputRendered": 405.77,
+          "focused": 410.01,
+          "inputReady": 430.03
+        }
+      },
+      {
+        "id": "A-first-profile-95",
+        "category": "first-profile",
+        "durationMs": 491.63,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 66.46,
+          "electronReady": 107.28,
+          "probeStarted": 148.23,
+          "windowCreated": 209.1,
+          "ownerReady": 209.31,
+          "pageLoaded": 260.77,
+          "inputRendered": 339.95,
+          "focused": 374.49,
+          "inputReady": 395.1
+        }
+      },
+      {
+        "id": "A-first-profile-96",
+        "category": "first-profile",
+        "durationMs": 472.18,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 72.36,
+          "electronReady": 109.62,
+          "probeStarted": 149.04,
+          "windowCreated": 211.77,
+          "ownerReady": 211.97,
+          "pageLoaded": 266.65,
+          "inputRendered": 355.2,
+          "focused": 360.01,
+          "inputReady": 382.73
+        }
+      },
+      {
+        "id": "A-first-profile-97",
+        "category": "first-profile",
+        "durationMs": 555.93,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.82,
+          "electronReady": 128.4,
+          "probeStarted": 172.57,
+          "windowCreated": 231.64,
+          "ownerReady": 231.89,
+          "pageLoaded": 331.36,
+          "inputRendered": 418.9,
+          "focused": 464.7,
+          "inputReady": 479.61
+        }
+      },
+      {
+        "id": "A-first-profile-98",
+        "category": "first-profile",
+        "durationMs": 493.65,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 81.56,
+          "electronReady": 122.66,
+          "probeStarted": 168.09,
+          "windowCreated": 231.15,
+          "ownerReady": 231.36,
+          "pageLoaded": 284.98,
+          "inputRendered": 366.92,
+          "focused": 371.45,
+          "inputReady": 395.89
+        }
+      },
+      {
+        "id": "A-first-profile-99",
+        "category": "first-profile",
+        "durationMs": 498.01,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77.28,
+          "electronReady": 120.29,
+          "probeStarted": 168.47,
+          "windowCreated": 232.05,
+          "ownerReady": 232.25,
+          "pageLoaded": 288.32,
+          "inputRendered": 383.53,
+          "focused": 388.77,
+          "inputReady": 402.37
+        }
+      },
+      {
+        "id": "A-first-profile-100",
+        "category": "first-profile",
+        "durationMs": 550.41,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 121.39,
+          "electronReady": 171.83,
+          "probeStarted": 218.37,
+          "windowCreated": 278.91,
+          "ownerReady": 279.14,
+          "pageLoaded": 332.2,
+          "inputRendered": 417.4,
+          "focused": 422.06,
+          "inputReady": 433.55
+        }
+      }
+    ],
+    "returning-user": [
+      {
+        "id": "A-returning-1",
+        "category": "returning-user",
+        "durationMs": 533.13,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.94,
+          "electronReady": 143.34,
+          "probeStarted": 191.96,
+          "windowCreated": 270.15,
+          "ownerReady": 270.45,
+          "pageLoaded": 332.99,
+          "inputRendered": 422.04,
+          "focused": 427.22,
+          "inputReady": 446.61
+        }
+      },
+      {
+        "id": "A-returning-2",
+        "category": "returning-user",
+        "durationMs": 519.17,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.38,
+          "electronReady": 115.02,
+          "probeStarted": 157.58,
+          "windowCreated": 234.9,
+          "ownerReady": 235.14,
+          "pageLoaded": 293.23,
+          "inputRendered": 367.36,
+          "focused": 405.49,
+          "inputReady": 429.58
+        }
+      },
+      {
+        "id": "A-returning-3",
+        "category": "returning-user",
+        "durationMs": 531.62,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 80.36,
+          "electronReady": 117.07,
+          "probeStarted": 151.2,
+          "windowCreated": 216.86,
+          "ownerReady": 217.08,
+          "pageLoaded": 277.73,
+          "inputRendered": 351.66,
+          "focused": 434.69,
+          "inputReady": 448.57
+        }
+      },
+      {
+        "id": "A-returning-4",
+        "category": "returning-user",
+        "durationMs": 456.89,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.21,
+          "electronReady": 111.01,
+          "probeStarted": 142.62,
+          "windowCreated": 203.23,
+          "ownerReady": 203.47,
+          "pageLoaded": 254.44,
+          "inputRendered": 323.53,
+          "focused": 355.89,
+          "inputReady": 380.24
+        }
+      },
+      {
+        "id": "A-returning-5",
+        "category": "returning-user",
+        "durationMs": 481.13,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 113.9,
+          "electronReady": 150.8,
+          "probeStarted": 185,
+          "windowCreated": 248.39,
+          "ownerReady": 248.59,
+          "pageLoaded": 299.57,
+          "inputRendered": 378.51,
+          "focused": 383.39,
+          "inputReady": 395.22
+        }
+      },
+      {
+        "id": "A-returning-6",
+        "category": "returning-user",
+        "durationMs": 422.45,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 59.37,
+          "electronReady": 97.5,
+          "probeStarted": 130.39,
+          "windowCreated": 196.8,
+          "ownerReady": 197.05,
+          "pageLoaded": 249.98,
+          "inputRendered": 326.39,
+          "focused": 330.35,
+          "inputReady": 343.22
+        }
+      },
+      {
+        "id": "A-returning-7",
+        "category": "returning-user",
+        "durationMs": 445.96,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 80,
+          "electronReady": 117.55,
+          "probeStarted": 150.09,
+          "windowCreated": 210.97,
+          "ownerReady": 211.17,
+          "pageLoaded": 262.47,
+          "inputRendered": 324.23,
+          "focused": 353.34,
+          "inputReady": 370.6
+        }
+      },
+      {
+        "id": "A-returning-8",
+        "category": "returning-user",
+        "durationMs": 508.17,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77.18,
+          "electronReady": 119.55,
+          "probeStarted": 148.3,
+          "windowCreated": 219.58,
+          "ownerReady": 219.8,
+          "pageLoaded": 275.88,
+          "inputRendered": 368.36,
+          "focused": 373.62,
+          "inputReady": 387.34
+        }
+      },
+      {
+        "id": "A-returning-9",
+        "category": "returning-user",
+        "durationMs": 478.23,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 70.66,
+          "electronReady": 116.01,
+          "probeStarted": 147.84,
+          "windowCreated": 207.24,
+          "ownerReady": 207.47,
+          "pageLoaded": 266.38,
+          "inputRendered": 339.58,
+          "focused": 374.96,
+          "inputReady": 395.42
+        }
+      },
+      {
+        "id": "A-returning-10",
+        "category": "returning-user",
+        "durationMs": 512.64,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 108.42,
+          "electronReady": 155.51,
+          "probeStarted": 201.22,
+          "windowCreated": 264.2,
+          "ownerReady": 264.37,
+          "pageLoaded": 314.48,
+          "inputRendered": 391.87,
+          "focused": 395.54,
+          "inputReady": 406.41
+        }
+      },
+      {
+        "id": "A-returning-11",
+        "category": "returning-user",
+        "durationMs": 499.89,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 97.24,
+          "electronReady": 148.2,
+          "probeStarted": 189.48,
+          "windowCreated": 250.16,
+          "ownerReady": 250.38,
+          "pageLoaded": 298.55,
+          "inputRendered": 386.4,
+          "focused": 390.2,
+          "inputReady": 409.96
+        }
+      },
+      {
+        "id": "A-returning-12",
+        "category": "returning-user",
+        "durationMs": 524.99,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 93.94,
+          "electronReady": 160.73,
+          "probeStarted": 195.12,
+          "windowCreated": 255.89,
+          "ownerReady": 256.11,
+          "pageLoaded": 308.82,
+          "inputRendered": 376.11,
+          "focused": 422.85,
+          "inputReady": 433.55
+        }
+      },
+      {
+        "id": "A-returning-13",
+        "category": "returning-user",
+        "durationMs": 467.99,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.5,
+          "electronReady": 128.95,
+          "probeStarted": 158.57,
+          "windowCreated": 221.25,
+          "ownerReady": 221.46,
+          "pageLoaded": 275.35,
+          "inputRendered": 360.49,
+          "focused": 364.09,
+          "inputReady": 381.46
+        }
+      },
+      {
+        "id": "A-returning-14",
+        "category": "returning-user",
+        "durationMs": 514.92,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 85.8,
+          "electronReady": 128.47,
+          "probeStarted": 159.28,
+          "windowCreated": 220.66,
+          "ownerReady": 220.9,
+          "pageLoaded": 292.03,
+          "inputRendered": 374.25,
+          "focused": 412.56,
+          "inputReady": 427.91
+        }
+      },
+      {
+        "id": "A-returning-15",
+        "category": "returning-user",
+        "durationMs": 452.99,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 64.24,
+          "electronReady": 95.84,
+          "probeStarted": 129.89,
+          "windowCreated": 200.08,
+          "ownerReady": 200.29,
+          "pageLoaded": 256.51,
+          "inputRendered": 333.69,
+          "focused": 360.62,
+          "inputReady": 372.23
+        }
+      },
+      {
+        "id": "A-returning-16",
+        "category": "returning-user",
+        "durationMs": 461.16,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.53,
+          "electronReady": 117.66,
+          "probeStarted": 149.51,
+          "windowCreated": 210.98,
+          "ownerReady": 211.35,
+          "pageLoaded": 269.77,
+          "inputRendered": 357.62,
+          "focused": 362.93,
+          "inputReady": 375.29
+        }
+      },
+      {
+        "id": "A-returning-17",
+        "category": "returning-user",
+        "durationMs": 450.11,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 58.03,
+          "electronReady": 92.29,
+          "probeStarted": 128.44,
+          "windowCreated": 192.62,
+          "ownerReady": 192.84,
+          "pageLoaded": 246.21,
+          "inputRendered": 309.83,
+          "focused": 353.17,
+          "inputReady": 373.87
+        }
+      },
+      {
+        "id": "A-returning-18",
+        "category": "returning-user",
+        "durationMs": 564.7,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 108.76,
+          "electronReady": 152.18,
+          "probeStarted": 198.23,
+          "windowCreated": 279.42,
+          "ownerReady": 279.64,
+          "pageLoaded": 334.68,
+          "inputRendered": 411.09,
+          "focused": 455.44,
+          "inputReady": 477.92
+        }
+      },
+      {
+        "id": "A-returning-19",
+        "category": "returning-user",
+        "durationMs": 576.53,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 125.63,
+          "electronReady": 180.51,
+          "probeStarted": 218.71,
+          "windowCreated": 282.17,
+          "ownerReady": 282.36,
+          "pageLoaded": 338.28,
+          "inputRendered": 410.75,
+          "focused": 460.1,
+          "inputReady": 475.27
+        }
+      },
+      {
+        "id": "A-returning-20",
+        "category": "returning-user",
+        "durationMs": 530.74,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 89.51,
+          "electronReady": 127.13,
+          "probeStarted": 158.37,
+          "windowCreated": 218.53,
+          "ownerReady": 218.82,
+          "pageLoaded": 270.58,
+          "inputRendered": 368.96,
+          "focused": 408.13,
+          "inputReady": 433.1
+        }
+      },
+      {
+        "id": "A-returning-21",
+        "category": "returning-user",
+        "durationMs": 511.82,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77,
+          "electronReady": 117.71,
+          "probeStarted": 150.21,
+          "windowCreated": 213.28,
+          "ownerReady": 213.52,
+          "pageLoaded": 295.82,
+          "inputRendered": 369.31,
+          "focused": 409.49,
+          "inputReady": 424.36
+        }
+      },
+      {
+        "id": "A-returning-22",
+        "category": "returning-user",
+        "durationMs": 458.15,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.81,
+          "electronReady": 113.41,
+          "probeStarted": 146.01,
+          "windowCreated": 205.46,
+          "ownerReady": 205.64,
+          "pageLoaded": 259.56,
+          "inputRendered": 345.23,
+          "focused": 349.87,
+          "inputReady": 374.74
+        }
+      },
+      {
+        "id": "A-returning-23",
+        "category": "returning-user",
+        "durationMs": 488.2,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 74,
+          "electronReady": 118.11,
+          "probeStarted": 148.79,
+          "windowCreated": 211.6,
+          "ownerReady": 211.83,
+          "pageLoaded": 267.34,
+          "inputRendered": 349.94,
+          "focused": 392.98,
+          "inputReady": 411.69
+        }
+      },
+      {
+        "id": "A-returning-24",
+        "category": "returning-user",
+        "durationMs": 473.44,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.36,
+          "electronReady": 114.46,
+          "probeStarted": 146.19,
+          "windowCreated": 210.74,
+          "ownerReady": 210.95,
+          "pageLoaded": 268.11,
+          "inputRendered": 344.18,
+          "focused": 380.02,
+          "inputReady": 392.28
+        }
+      },
+      {
+        "id": "A-returning-25",
+        "category": "returning-user",
+        "durationMs": 457.04,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 60.22,
+          "electronReady": 93.53,
+          "probeStarted": 122.62,
+          "windowCreated": 179.92,
+          "ownerReady": 180.11,
+          "pageLoaded": 229.8,
+          "inputRendered": 297.27,
+          "focused": 332.84,
+          "inputReady": 365.83
+        }
+      },
+      {
+        "id": "A-returning-26",
+        "category": "returning-user",
+        "durationMs": 463.3,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 102.22,
+          "electronReady": 137.75,
+          "probeStarted": 168.92,
+          "windowCreated": 226.85,
+          "ownerReady": 227.02,
+          "pageLoaded": 283.36,
+          "inputRendered": 348.02,
+          "focused": 381.72,
+          "inputReady": 393.48
+        }
+      },
+      {
+        "id": "A-returning-27",
+        "category": "returning-user",
+        "durationMs": 444.51,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.32,
+          "electronReady": 120.71,
+          "probeStarted": 150.31,
+          "windowCreated": 207.47,
+          "ownerReady": 207.68,
+          "pageLoaded": 260.56,
+          "inputRendered": 321.3,
+          "focused": 348.49,
+          "inputReady": 366.46
+        }
+      },
+      {
+        "id": "A-returning-28",
+        "category": "returning-user",
+        "durationMs": 458.35,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 81.56,
+          "electronReady": 123.87,
+          "probeStarted": 156.13,
+          "windowCreated": 214.64,
+          "ownerReady": 214.84,
+          "pageLoaded": 267.92,
+          "inputRendered": 338.26,
+          "focused": 367.56,
+          "inputReady": 386.2
+        }
+      },
+      {
+        "id": "A-returning-29",
+        "category": "returning-user",
+        "durationMs": 442.2,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 58.04,
+          "electronReady": 93.87,
+          "probeStarted": 126.58,
+          "windowCreated": 186.37,
+          "ownerReady": 186.56,
+          "pageLoaded": 237,
+          "inputRendered": 299.32,
+          "focused": 339.19,
+          "inputReady": 365.02
+        }
+      },
+      {
+        "id": "A-returning-30",
+        "category": "returning-user",
+        "durationMs": 460.43,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 60.93,
+          "electronReady": 102.06,
+          "probeStarted": 133.45,
+          "windowCreated": 219.04,
+          "ownerReady": 219.28,
+          "pageLoaded": 277.19,
+          "inputRendered": 361.6,
+          "focused": 366.19,
+          "inputReady": 384.68
+        }
+      },
+      {
+        "id": "A-returning-31",
+        "category": "returning-user",
+        "durationMs": 467.7,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 75.36,
+          "electronReady": 117.41,
+          "probeStarted": 153.45,
+          "windowCreated": 216.67,
+          "ownerReady": 216.87,
+          "pageLoaded": 270.55,
+          "inputRendered": 347.24,
+          "focused": 351.4,
+          "inputReady": 375.43
+        }
+      },
+      {
+        "id": "A-returning-32",
+        "category": "returning-user",
+        "durationMs": 508.85,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 84.44,
+          "electronReady": 140.89,
+          "probeStarted": 177.8,
+          "windowCreated": 240.99,
+          "ownerReady": 241.22,
+          "pageLoaded": 305.01,
+          "inputRendered": 373.02,
+          "focused": 411.92,
+          "inputReady": 430.71
+        }
+      },
+      {
+        "id": "A-returning-33",
+        "category": "returning-user",
+        "durationMs": 484.5,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 76.77,
+          "electronReady": 125.92,
+          "probeStarted": 158.64,
+          "windowCreated": 223.53,
+          "ownerReady": 223.75,
+          "pageLoaded": 279.95,
+          "inputRendered": 339.78,
+          "focused": 368.39,
+          "inputReady": 385.74
+        }
+      },
+      {
+        "id": "A-returning-34",
+        "category": "returning-user",
+        "durationMs": 541.53,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 109.76,
+          "electronReady": 168.43,
+          "probeStarted": 211.08,
+          "windowCreated": 275.64,
+          "ownerReady": 275.84,
+          "pageLoaded": 330.65,
+          "inputRendered": 405.23,
+          "focused": 410.45,
+          "inputReady": 429.95
+        }
+      },
+      {
+        "id": "A-returning-35",
+        "category": "returning-user",
+        "durationMs": 487.31,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.03,
+          "electronReady": 113.03,
+          "probeStarted": 142.43,
+          "windowCreated": 205.67,
+          "ownerReady": 205.88,
+          "pageLoaded": 271.15,
+          "inputRendered": 343.39,
+          "focused": 374.35,
+          "inputReady": 395.2
+        }
+      },
+      {
+        "id": "A-returning-36",
+        "category": "returning-user",
+        "durationMs": 453.61,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 67,
+          "electronReady": 105.71,
+          "probeStarted": 137.33,
+          "windowCreated": 206.99,
+          "ownerReady": 207.19,
+          "pageLoaded": 263.37,
+          "inputRendered": 356.25,
+          "focused": 360.04,
+          "inputReady": 378.83
+        }
+      },
+      {
+        "id": "A-returning-37",
+        "category": "returning-user",
+        "durationMs": 694.31,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 106.5,
+          "electronReady": 175.18,
+          "probeStarted": 213.06,
+          "windowCreated": 304.99,
+          "ownerReady": 305.24,
+          "pageLoaded": 424.3,
+          "inputRendered": 507.69,
+          "focused": 554.06,
+          "inputReady": 574.32
+        }
+      },
+      {
+        "id": "A-returning-38",
+        "category": "returning-user",
+        "durationMs": 608.22,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 133.97,
+          "electronReady": 195.09,
+          "probeStarted": 233.56,
+          "windowCreated": 297.51,
+          "ownerReady": 297.72,
+          "pageLoaded": 354.23,
+          "inputRendered": 433.83,
+          "focused": 477.34,
+          "inputReady": 488.64
+        }
+      },
+      {
+        "id": "A-returning-39",
+        "category": "returning-user",
+        "durationMs": 608.02,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 122.66,
+          "electronReady": 175.34,
+          "probeStarted": 217.84,
+          "windowCreated": 286.21,
+          "ownerReady": 286.45,
+          "pageLoaded": 341.93,
+          "inputRendered": 428.04,
+          "focused": 481.27,
+          "inputReady": 503.8
+        }
+      },
+      {
+        "id": "A-returning-40",
+        "category": "returning-user",
+        "durationMs": 578.32,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 88.46,
+          "electronReady": 137.34,
+          "probeStarted": 176.74,
+          "windowCreated": 248.91,
+          "ownerReady": 249.09,
+          "pageLoaded": 390.86,
+          "inputRendered": 452.14,
+          "focused": 495.18,
+          "inputReady": 508.59
+        }
+      },
+      {
+        "id": "A-returning-41",
+        "category": "returning-user",
+        "durationMs": 565.4,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 110.74,
+          "electronReady": 156.81,
+          "probeStarted": 194.07,
+          "windowCreated": 260.08,
+          "ownerReady": 260.35,
+          "pageLoaded": 313.45,
+          "inputRendered": 407.74,
+          "focused": 413.78,
+          "inputReady": 437.54
+        }
+      },
+      {
+        "id": "A-returning-42",
+        "category": "returning-user",
+        "durationMs": 503.84,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 103.5,
+          "electronReady": 153.3,
+          "probeStarted": 187.04,
+          "windowCreated": 252.39,
+          "ownerReady": 252.61,
+          "pageLoaded": 306.45,
+          "inputRendered": 404.75,
+          "focused": 410.52,
+          "inputReady": 422.9
+        }
+      },
+      {
+        "id": "A-returning-43",
+        "category": "returning-user",
+        "durationMs": 495.42,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 95.98,
+          "electronReady": 138.51,
+          "probeStarted": 173.03,
+          "windowCreated": 235.04,
+          "ownerReady": 235.23,
+          "pageLoaded": 289.75,
+          "inputRendered": 362.33,
+          "focused": 396.32,
+          "inputReady": 407.18
+        }
+      },
+      {
+        "id": "A-returning-44",
+        "category": "returning-user",
+        "durationMs": 460.27,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 81.37,
+          "electronReady": 119.66,
+          "probeStarted": 150.97,
+          "windowCreated": 212.44,
+          "ownerReady": 212.71,
+          "pageLoaded": 262.73,
+          "inputRendered": 359.92,
+          "focused": 366.34,
+          "inputReady": 377.54
+        }
+      },
+      {
+        "id": "A-returning-45",
+        "category": "returning-user",
+        "durationMs": 497.85,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 92.95,
+          "electronReady": 139.26,
+          "probeStarted": 171.85,
+          "windowCreated": 235.71,
+          "ownerReady": 235.94,
+          "pageLoaded": 288.74,
+          "inputRendered": 379.37,
+          "focused": 384.39,
+          "inputReady": 409.89
+        }
+      },
+      {
+        "id": "A-returning-46",
+        "category": "returning-user",
+        "durationMs": 456.35,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 68.28,
+          "electronReady": 106.13,
+          "probeStarted": 135.85,
+          "windowCreated": 206.17,
+          "ownerReady": 206.39,
+          "pageLoaded": 258.92,
+          "inputRendered": 348.52,
+          "focused": 353.82,
+          "inputReady": 377.33
+        }
+      },
+      {
+        "id": "A-returning-47",
+        "category": "returning-user",
+        "durationMs": 505.67,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 64.42,
+          "electronReady": 106.56,
+          "probeStarted": 137.13,
+          "windowCreated": 200.44,
+          "ownerReady": 200.7,
+          "pageLoaded": 280.24,
+          "inputRendered": 354.31,
+          "focused": 394.99,
+          "inputReady": 417.26
+        }
+      },
+      {
+        "id": "A-returning-48",
+        "category": "returning-user",
+        "durationMs": 492.96,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77.14,
+          "electronReady": 120.53,
+          "probeStarted": 150.6,
+          "windowCreated": 213.64,
+          "ownerReady": 213.87,
+          "pageLoaded": 283.67,
+          "inputRendered": 351,
+          "focused": 389.25,
+          "inputReady": 411.2
+        }
+      },
+      {
+        "id": "A-returning-49",
+        "category": "returning-user",
+        "durationMs": 475.35,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 83.12,
+          "electronReady": 123.84,
+          "probeStarted": 153.86,
+          "windowCreated": 213.73,
+          "ownerReady": 213.94,
+          "pageLoaded": 263.09,
+          "inputRendered": 337.34,
+          "focused": 377.5,
+          "inputReady": 401.61
+        }
+      },
+      {
+        "id": "A-returning-50",
+        "category": "returning-user",
+        "durationMs": 515,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 79.62,
+          "electronReady": 120.71,
+          "probeStarted": 153.19,
+          "windowCreated": 215.06,
+          "ownerReady": 215.29,
+          "pageLoaded": 301.72,
+          "inputRendered": 374.89,
+          "focused": 413.67,
+          "inputReady": 425.28
+        }
+      },
+      {
+        "id": "A-returning-51",
+        "category": "returning-user",
+        "durationMs": 551.63,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 72.57,
+          "electronReady": 111.24,
+          "probeStarted": 141.09,
+          "windowCreated": 192.86,
+          "ownerReady": 193.07,
+          "pageLoaded": 352.64,
+          "inputRendered": 426.81,
+          "focused": 460.69,
+          "inputReady": 481.81
+        }
+      },
+      {
+        "id": "A-returning-52",
+        "category": "returning-user",
+        "durationMs": 594.53,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 121.85,
+          "electronReady": 175.17,
+          "probeStarted": 210.62,
+          "windowCreated": 274.28,
+          "ownerReady": 274.5,
+          "pageLoaded": 328.36,
+          "inputRendered": 408.08,
+          "focused": 451.58,
+          "inputReady": 469.15
+        }
+      },
+      {
+        "id": "A-returning-53",
+        "category": "returning-user",
+        "durationMs": 582.32,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 125.24,
+          "electronReady": 190.71,
+          "probeStarted": 225.73,
+          "windowCreated": 287.58,
+          "ownerReady": 287.81,
+          "pageLoaded": 339.61,
+          "inputRendered": 425.05,
+          "focused": 461.99,
+          "inputReady": 481.54
+        }
+      },
+      {
+        "id": "A-returning-54",
+        "category": "returning-user",
+        "durationMs": 460.39,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.81,
+          "electronReady": 111.61,
+          "probeStarted": 142.5,
+          "windowCreated": 201.54,
+          "ownerReady": 201.75,
+          "pageLoaded": 257.37,
+          "inputRendered": 322.42,
+          "focused": 360.54,
+          "inputReady": 384.93
+        }
+      },
+      {
+        "id": "A-returning-55",
+        "category": "returning-user",
+        "durationMs": 434.59,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 66.46,
+          "electronReady": 101.67,
+          "probeStarted": 132.36,
+          "windowCreated": 199.32,
+          "ownerReady": 199.54,
+          "pageLoaded": 246.36,
+          "inputRendered": 308.14,
+          "focused": 337.6,
+          "inputReady": 355.13
+        }
+      },
+      {
+        "id": "A-returning-56",
+        "category": "returning-user",
+        "durationMs": 438.33,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 65.85,
+          "electronReady": 100.06,
+          "probeStarted": 128.99,
+          "windowCreated": 195.1,
+          "ownerReady": 195.29,
+          "pageLoaded": 245.03,
+          "inputRendered": 333.79,
+          "focused": 338.98,
+          "inputReady": 362.72
+        }
+      },
+      {
+        "id": "A-returning-57",
+        "category": "returning-user",
+        "durationMs": 444.16,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.06,
+          "electronReady": 111.26,
+          "probeStarted": 141.83,
+          "windowCreated": 202.85,
+          "ownerReady": 203.08,
+          "pageLoaded": 257.41,
+          "inputRendered": 320.74,
+          "focused": 351.49,
+          "inputReady": 364.24
+        }
+      },
+      {
+        "id": "A-returning-58",
+        "category": "returning-user",
+        "durationMs": 521,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.25,
+          "electronReady": 124.23,
+          "probeStarted": 157,
+          "windowCreated": 218.17,
+          "ownerReady": 218.4,
+          "pageLoaded": 291.81,
+          "inputRendered": 381.89,
+          "focused": 422.09,
+          "inputReady": 439.5
+        }
+      },
+      {
+        "id": "A-returning-59",
+        "category": "returning-user",
+        "durationMs": 432.49,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.3,
+          "electronReady": 112.52,
+          "probeStarted": 141.78,
+          "windowCreated": 202.22,
+          "ownerReady": 202.41,
+          "pageLoaded": 253.59,
+          "inputRendered": 323.39,
+          "focused": 352.11,
+          "inputReady": 368.24
+        }
+      },
+      {
+        "id": "A-returning-60",
+        "category": "returning-user",
+        "durationMs": 472.56,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.77,
+          "electronReady": 125.17,
+          "probeStarted": 159.22,
+          "windowCreated": 220.42,
+          "ownerReady": 220.62,
+          "pageLoaded": 280.3,
+          "inputRendered": 353.81,
+          "focused": 385.21,
+          "inputReady": 399.8
+        }
+      },
+      {
+        "id": "A-returning-61",
+        "category": "returning-user",
+        "durationMs": 474.83,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77.39,
+          "electronReady": 115.99,
+          "probeStarted": 148.13,
+          "windowCreated": 203.2,
+          "ownerReady": 203.44,
+          "pageLoaded": 273.43,
+          "inputRendered": 359.08,
+          "focused": 363.15,
+          "inputReady": 388.31
+        }
+      },
+      {
+        "id": "A-returning-62",
+        "category": "returning-user",
+        "durationMs": 529.93,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 84.31,
+          "electronReady": 127.39,
+          "probeStarted": 157.05,
+          "windowCreated": 213.09,
+          "ownerReady": 213.28,
+          "pageLoaded": 269.39,
+          "inputRendered": 337.26,
+          "focused": 382.47,
+          "inputReady": 402.23
+        }
+      },
+      {
+        "id": "A-returning-63",
+        "category": "returning-user",
+        "durationMs": 490.81,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 83.29,
+          "electronReady": 124.85,
+          "probeStarted": 157.62,
+          "windowCreated": 224.29,
+          "ownerReady": 224.49,
+          "pageLoaded": 274.3,
+          "inputRendered": 343.01,
+          "focused": 381.73,
+          "inputReady": 398.81
+        }
+      },
+      {
+        "id": "A-returning-64",
+        "category": "returning-user",
+        "durationMs": 434.3,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.27,
+          "electronReady": 110.07,
+          "probeStarted": 139.28,
+          "windowCreated": 204.44,
+          "ownerReady": 204.68,
+          "pageLoaded": 256.34,
+          "inputRendered": 336.83,
+          "focused": 341.29,
+          "inputReady": 354.46
+        }
+      },
+      {
+        "id": "A-returning-65",
+        "category": "returning-user",
+        "durationMs": 474.72,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 69.9,
+          "electronReady": 109.93,
+          "probeStarted": 140.83,
+          "windowCreated": 216.98,
+          "ownerReady": 217.14,
+          "pageLoaded": 272.38,
+          "inputRendered": 337.91,
+          "focused": 380.01,
+          "inputReady": 398.75
+        }
+      },
+      {
+        "id": "A-returning-66",
+        "category": "returning-user",
+        "durationMs": 475.28,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.86,
+          "electronReady": 118.29,
+          "probeStarted": 152.55,
+          "windowCreated": 215.77,
+          "ownerReady": 215.98,
+          "pageLoaded": 271.55,
+          "inputRendered": 333.97,
+          "focused": 372.35,
+          "inputReady": 391.92
+        }
+      },
+      {
+        "id": "A-returning-67",
+        "category": "returning-user",
+        "durationMs": 464.77,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 72.73,
+          "electronReady": 111.08,
+          "probeStarted": 139.8,
+          "windowCreated": 202.65,
+          "ownerReady": 202.85,
+          "pageLoaded": 264.39,
+          "inputRendered": 354,
+          "focused": 358.68,
+          "inputReady": 383.72
+        }
+      },
+      {
+        "id": "A-returning-68",
+        "category": "returning-user",
+        "durationMs": 442.95,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77.9,
+          "electronReady": 122.61,
+          "probeStarted": 153.91,
+          "windowCreated": 209.36,
+          "ownerReady": 209.54,
+          "pageLoaded": 259.48,
+          "inputRendered": 340.38,
+          "focused": 345.02,
+          "inputReady": 356.87
+        }
+      },
+      {
+        "id": "A-returning-69",
+        "category": "returning-user",
+        "durationMs": 439.39,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 70.23,
+          "electronReady": 107.18,
+          "probeStarted": 139.01,
+          "windowCreated": 198.53,
+          "ownerReady": 198.75,
+          "pageLoaded": 246.31,
+          "inputRendered": 331.95,
+          "focused": 336.3,
+          "inputReady": 356.2
+        }
+      },
+      {
+        "id": "A-returning-70",
+        "category": "returning-user",
+        "durationMs": 575.12,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 90.41,
+          "electronReady": 139.83,
+          "probeStarted": 174.62,
+          "windowCreated": 240.62,
+          "ownerReady": 240.82,
+          "pageLoaded": 312.06,
+          "inputRendered": 380.2,
+          "focused": 411.24,
+          "inputReady": 480.84
+        }
+      },
+      {
+        "id": "A-returning-71",
+        "category": "returning-user",
+        "durationMs": 672.23,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 96.09,
+          "electronReady": 147.49,
+          "probeStarted": 191.6,
+          "windowCreated": 262.02,
+          "ownerReady": 262.22,
+          "pageLoaded": 319.72,
+          "inputRendered": 396.51,
+          "focused": 551.42,
+          "inputReady": 568.6
+        }
+      },
+      {
+        "id": "A-returning-72",
+        "category": "returning-user",
+        "durationMs": 495.76,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.62,
+          "electronReady": 123.5,
+          "probeStarted": 159.84,
+          "windowCreated": 229.57,
+          "ownerReady": 229.81,
+          "pageLoaded": 282.9,
+          "inputRendered": 381.34,
+          "focused": 386.13,
+          "inputReady": 409.97
+        }
+      },
+      {
+        "id": "A-returning-73",
+        "category": "returning-user",
+        "durationMs": 465.13,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 86.82,
+          "electronReady": 127.25,
+          "probeStarted": 161.74,
+          "windowCreated": 226.25,
+          "ownerReady": 226.47,
+          "pageLoaded": 275.36,
+          "inputRendered": 360.44,
+          "focused": 364.79,
+          "inputReady": 386.03
+        }
+      },
+      {
+        "id": "A-returning-74",
+        "category": "returning-user",
+        "durationMs": 467.37,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 76.36,
+          "electronReady": 117.89,
+          "probeStarted": 157.95,
+          "windowCreated": 228.37,
+          "ownerReady": 228.59,
+          "pageLoaded": 280.89,
+          "inputRendered": 358.96,
+          "focused": 363.59,
+          "inputReady": 381.68
+        }
+      },
+      {
+        "id": "A-returning-75",
+        "category": "returning-user",
+        "durationMs": 497.17,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 83.98,
+          "electronReady": 131.81,
+          "probeStarted": 165.09,
+          "windowCreated": 235.1,
+          "ownerReady": 235.34,
+          "pageLoaded": 308.28,
+          "inputRendered": 397.74,
+          "focused": 403.85,
+          "inputReady": 414.5
+        }
+      },
+      {
+        "id": "A-returning-76",
+        "category": "returning-user",
+        "durationMs": 513.99,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 78.35,
+          "electronReady": 118.11,
+          "probeStarted": 156.99,
+          "windowCreated": 223.05,
+          "ownerReady": 223.24,
+          "pageLoaded": 285.64,
+          "inputRendered": 364.6,
+          "focused": 401.1,
+          "inputReady": 426.42
+        }
+      },
+      {
+        "id": "A-returning-77",
+        "category": "returning-user",
+        "durationMs": 437.23,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 65.3,
+          "electronReady": 99.99,
+          "probeStarted": 131.7,
+          "windowCreated": 202.75,
+          "ownerReady": 203.02,
+          "pageLoaded": 255.43,
+          "inputRendered": 337.7,
+          "focused": 342.46,
+          "inputReady": 363.9
+        }
+      },
+      {
+        "id": "A-returning-78",
+        "category": "returning-user",
+        "durationMs": 524.81,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 81.36,
+          "electronReady": 130.05,
+          "probeStarted": 163.03,
+          "windowCreated": 232.33,
+          "ownerReady": 232.55,
+          "pageLoaded": 288.79,
+          "inputRendered": 371.5,
+          "focused": 419.89,
+          "inputReady": 434.5
+        }
+      },
+      {
+        "id": "A-returning-79",
+        "category": "returning-user",
+        "durationMs": 519.48,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 73.41,
+          "electronReady": 122.94,
+          "probeStarted": 156.66,
+          "windowCreated": 220.26,
+          "ownerReady": 220.51,
+          "pageLoaded": 287.61,
+          "inputRendered": 358.61,
+          "focused": 398.51,
+          "inputReady": 414.53
+        }
+      },
+      {
+        "id": "A-returning-80",
+        "category": "returning-user",
+        "durationMs": 498.22,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 97.16,
+          "electronReady": 141.02,
+          "probeStarted": 178.13,
+          "windowCreated": 242.55,
+          "ownerReady": 242.75,
+          "pageLoaded": 295.1,
+          "inputRendered": 382.01,
+          "focused": 387.21,
+          "inputReady": 407.29
+        }
+      },
+      {
+        "id": "A-returning-81",
+        "category": "returning-user",
+        "durationMs": 544.37,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 108.17,
+          "electronReady": 159.42,
+          "probeStarted": 198.67,
+          "windowCreated": 267.98,
+          "ownerReady": 268.18,
+          "pageLoaded": 318.81,
+          "inputRendered": 389.67,
+          "focused": 430.74,
+          "inputReady": 446.14
+        }
+      },
+      {
+        "id": "A-returning-82",
+        "category": "returning-user",
+        "durationMs": 560.6,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 95.62,
+          "electronReady": 144.88,
+          "probeStarted": 179.98,
+          "windowCreated": 241.59,
+          "ownerReady": 241.8,
+          "pageLoaded": 293.42,
+          "inputRendered": 371.36,
+          "focused": 431.33,
+          "inputReady": 446.89
+        }
+      },
+      {
+        "id": "A-returning-83",
+        "category": "returning-user",
+        "durationMs": 582.52,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 102.4,
+          "electronReady": 148.76,
+          "probeStarted": 184.06,
+          "windowCreated": 256.5,
+          "ownerReady": 256.84,
+          "pageLoaded": 317.36,
+          "inputRendered": 418.34,
+          "focused": 480.04,
+          "inputReady": 494.66
+        }
+      },
+      {
+        "id": "A-returning-84",
+        "category": "returning-user",
+        "durationMs": 532.82,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 102.22,
+          "electronReady": 159.37,
+          "probeStarted": 195.46,
+          "windowCreated": 261.33,
+          "ownerReady": 261.56,
+          "pageLoaded": 312.6,
+          "inputRendered": 381.5,
+          "focused": 411.18,
+          "inputReady": 425.09
+        }
+      },
+      {
+        "id": "A-returning-85",
+        "category": "returning-user",
+        "durationMs": 468.87,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 66.62,
+          "electronReady": 102.95,
+          "probeStarted": 134.71,
+          "windowCreated": 197.25,
+          "ownerReady": 197.5,
+          "pageLoaded": 257.8,
+          "inputRendered": 333.82,
+          "focused": 375.36,
+          "inputReady": 385.15
+        }
+      },
+      {
+        "id": "A-returning-86",
+        "category": "returning-user",
+        "durationMs": 447.93,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 68.52,
+          "electronReady": 109.31,
+          "probeStarted": 139.17,
+          "windowCreated": 202.19,
+          "ownerReady": 202.38,
+          "pageLoaded": 252.18,
+          "inputRendered": 318.98,
+          "focused": 350.01,
+          "inputReady": 374.55
+        }
+      },
+      {
+        "id": "A-returning-87",
+        "category": "returning-user",
+        "durationMs": 462.13,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 80.5,
+          "electronReady": 123.74,
+          "probeStarted": 153.44,
+          "windowCreated": 215.42,
+          "ownerReady": 215.64,
+          "pageLoaded": 270.25,
+          "inputRendered": 346.77,
+          "focused": 351.32,
+          "inputReady": 373.42
+        }
+      },
+      {
+        "id": "A-returning-88",
+        "category": "returning-user",
+        "durationMs": 449.74,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.6,
+          "electronReady": 107.92,
+          "probeStarted": 142.41,
+          "windowCreated": 203.41,
+          "ownerReady": 203.65,
+          "pageLoaded": 257.65,
+          "inputRendered": 336.22,
+          "focused": 340.05,
+          "inputReady": 365.77
+        }
+      },
+      {
+        "id": "A-returning-89",
+        "category": "returning-user",
+        "durationMs": 444.72,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 57.6,
+          "electronReady": 91.03,
+          "probeStarted": 124.18,
+          "windowCreated": 196.19,
+          "ownerReady": 196.42,
+          "pageLoaded": 262.04,
+          "inputRendered": 361.24,
+          "focused": 365.95,
+          "inputReady": 381.82
+        }
+      },
+      {
+        "id": "A-returning-90",
+        "category": "returning-user",
+        "durationMs": 412.41,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 57.4,
+          "electronReady": 93.65,
+          "probeStarted": 125.71,
+          "windowCreated": 185.92,
+          "ownerReady": 186.12,
+          "pageLoaded": 235.16,
+          "inputRendered": 294.3,
+          "focused": 322.36,
+          "inputReady": 340.27
+        }
+      },
+      {
+        "id": "A-returning-91",
+        "category": "returning-user",
+        "durationMs": 448.03,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 77.47,
+          "electronReady": 116.76,
+          "probeStarted": 143.96,
+          "windowCreated": 203.84,
+          "ownerReady": 204.08,
+          "pageLoaded": 251.11,
+          "inputRendered": 324.52,
+          "focused": 349.45,
+          "inputReady": 375.12
+        }
+      },
+      {
+        "id": "A-returning-92",
+        "category": "returning-user",
+        "durationMs": 438.56,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 58.2,
+          "electronReady": 95.11,
+          "probeStarted": 123.3,
+          "windowCreated": 183.55,
+          "ownerReady": 183.76,
+          "pageLoaded": 235.24,
+          "inputRendered": 317.08,
+          "focused": 352.19,
+          "inputReady": 367.75
+        }
+      },
+      {
+        "id": "A-returning-93",
+        "category": "returning-user",
+        "durationMs": 413.27,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 55.42,
+          "electronReady": 87.7,
+          "probeStarted": 114.01,
+          "windowCreated": 175.48,
+          "ownerReady": 175.71,
+          "pageLoaded": 227.67,
+          "inputRendered": 317.89,
+          "focused": 322.41,
+          "inputReady": 341.65
+        }
+      },
+      {
+        "id": "A-returning-94",
+        "category": "returning-user",
+        "durationMs": 447.32,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 58.47,
+          "electronReady": 96.02,
+          "probeStarted": 129.3,
+          "windowCreated": 191.73,
+          "ownerReady": 191.96,
+          "pageLoaded": 265.11,
+          "inputRendered": 353.83,
+          "focused": 361.47,
+          "inputReady": 375.32
+        }
+      },
+      {
+        "id": "A-returning-95",
+        "category": "returning-user",
+        "durationMs": 485.95,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 82.75,
+          "electronReady": 131.19,
+          "probeStarted": 163.04,
+          "windowCreated": 226.43,
+          "ownerReady": 226.67,
+          "pageLoaded": 279.59,
+          "inputRendered": 370.29,
+          "focused": 375.12,
+          "inputReady": 388.06
+        }
+      },
+      {
+        "id": "A-returning-96",
+        "category": "returning-user",
+        "durationMs": 441.1,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 91.15,
+          "electronReady": 133.54,
+          "probeStarted": 168.55,
+          "windowCreated": 231.7,
+          "ownerReady": 231.92,
+          "pageLoaded": 284.67,
+          "inputRendered": 357.33,
+          "focused": 362.46,
+          "inputReady": 372.29
+        }
+      },
+      {
+        "id": "A-returning-97",
+        "category": "returning-user",
+        "durationMs": 506.28,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 71.64,
+          "electronReady": 127.06,
+          "probeStarted": 160.31,
+          "windowCreated": 218.99,
+          "ownerReady": 219.23,
+          "pageLoaded": 280.33,
+          "inputRendered": 362.22,
+          "focused": 409.03,
+          "inputReady": 426.01
+        }
+      },
+      {
+        "id": "A-returning-98",
+        "category": "returning-user",
+        "durationMs": 451.46,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 61.45,
+          "electronReady": 99.97,
+          "probeStarted": 134.48,
+          "windowCreated": 196.23,
+          "ownerReady": 196.41,
+          "pageLoaded": 250.42,
+          "inputRendered": 347.41,
+          "focused": 355.07,
+          "inputReady": 375.92
+        }
+      },
+      {
+        "id": "A-returning-99",
+        "category": "returning-user",
+        "durationMs": 454.03,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 66.41,
+          "electronReady": 105.2,
+          "probeStarted": 134.86,
+          "windowCreated": 197.4,
+          "ownerReady": 197.62,
+          "pageLoaded": 251.78,
+          "inputRendered": 323.56,
+          "focused": 360.4,
+          "inputReady": 372.48
+        }
+      },
+      {
+        "id": "A-returning-100",
+        "category": "returning-user",
+        "durationMs": 507.15,
+        "exitCode": 0,
+        "focused": true,
+        "keystrokeAccepted": true,
+        "painted": true,
+        "stages": {
+          "moduleEvaluated": 84,
+          "electronReady": 125.37,
+          "probeStarted": 163.99,
+          "windowCreated": 236.6,
+          "ownerReady": 236.82,
+          "pageLoaded": 290.57,
+          "inputRendered": 355.49,
+          "focused": 392.66,
+          "inputReady": 418.13
+        }
+      }
+    ]
+  },
+  "summary": {
+    "first-installation": {
+      "n": 10,
+      "min": 577.02,
+      "median": 647.59,
+      "p95": 742.01,
+      "max": 742.01
+    },
+    "first-profile": {
+      "n": 100,
+      "min": 431.01,
+      "median": 514.07,
+      "p95": 592.34,
+      "max": 638.49
+    },
+    "returning-user": {
+      "n": 100,
+      "min": 412.41,
+      "median": 481.13,
+      "p95": 582.52,
+      "max": 694.31
+    }
+  },
+  "notReady": {
+    "first-installation": 0,
+    "first-profile": 0,
+    "returning-user": 0
+  },
+  "returningUserStagesMedianMs": {
+    "moduleEvaluated": {
+      "n": 100,
+      "min": 55.42,
+      "median": 77.9,
+      "p95": 113.9,
+      "max": 133.97
+    },
+    "electronReady": {
+      "n": 100,
+      "min": 87.7,
+      "median": 120.71,
+      "p95": 175.17,
+      "max": 195.09
+    },
+    "ownerReady": {
+      "n": 100,
+      "min": 175.71,
+      "median": 217.08,
+      "p95": 279.64,
+      "max": 305.24
+    },
+    "windowCreated": {
+      "n": 100,
+      "min": 175.48,
+      "median": 216.86,
+      "p95": 279.42,
+      "max": 304.99
+    },
+    "pageLoaded": {
+      "n": 100,
+      "min": 227.67,
+      "median": 275.88,
+      "p95": 339.61,
+      "max": 424.3
+    },
+    "inputRendered": {
+      "n": 100,
+      "min": 294.3,
+      "median": 357.33,
+      "p95": 425.05,
+      "max": 507.69
+    },
+    "focused": {
+      "n": 100,
+      "min": 322.36,
+      "median": 380.01,
+      "p95": 477.34,
+      "max": 554.06
+    },
+    "inputReady": {
+      "n": 100,
+      "min": 340.27,
+      "median": 395.22,
+      "p95": 488.64,
+      "max": 574.32
+    }
+  },
+  "backgroundOwnerReopen": [
+    {
+      "id": "A-reopen-1",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-2",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-3",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-4",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-5",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-6",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-7",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-8",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-9",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-reopen-10",
+      "pass": true,
+      "checks": [
+        {
+          "name": "owner survives closing every window during a pending decision",
+          "pass": true
+        },
+        {
+          "name": "reattached view shows the same committed pending decision",
+          "pass": true
+        },
+        {
+          "name": "reopened Arabic view shows the independently verified report",
+          "pass": true,
+          "detail": {
+            "text": "95.00 ر.س",
+            "total": "9500"
+          }
+        }
+      ]
+    }
+  ],
+  "typing": [
+    {
+      "id": "A-typing-1",
+      "samples": [
+        217.15,
+        33.25,
+        33.39,
+        49.9,
+        33.2,
+        33.53,
+        33.35,
+        33.31,
+        33.1,
+        33.52,
+        33.48,
+        32.91,
+        33.32,
+        33.34,
+        32.96,
+        33.35,
+        33.69,
+        33.35,
+        33.44,
+        33.39
+      ],
+      "charactersAccepted": 20,
+      "firstKeystrokeLatencyMs": 4
+    },
+    {
+      "id": "A-typing-2",
+      "samples": [
+        122.44,
+        33.32,
+        33.28,
+        33.39,
+        33.21,
+        33.31,
+        33.49,
+        33.39,
+        33.13,
+        33.45,
+        33.24,
+        33.55,
+        33.19,
+        33.39,
+        33.16,
+        33.28,
+        33.6,
+        33.07,
+        33.42,
+        33.31
+      ],
+      "charactersAccepted": 20,
+      "firstKeystrokeLatencyMs": 4
+    },
+    {
+      "id": "A-typing-3",
+      "samples": [
+        139.27,
+        44.58,
+        33.19,
+        33.53,
+        33.55,
+        33.07,
+        33.41,
+        33.05,
+        33.45,
+        33.37,
+        33.25,
+        33.49,
+        33.23,
+        33.36,
+        33.14,
+        33.36,
+        33.33,
+        33.62,
+        32.96,
+        33.32
+      ],
+      "charactersAccepted": 20,
+      "firstKeystrokeLatencyMs": 4
+    },
+    {
+      "id": "A-typing-4",
+      "samples": [
+        195.56,
+        36.29,
+        33.28,
+        33.49,
+        33.07,
+        33.36,
+        33.38,
+        49.87,
+        33.36,
+        33.1,
+        33.63,
+        33.58,
+        33.3,
+        32.83,
+        33.25,
+        33.29,
+        33.35,
+        33.32,
+        33.54,
+        33.07
+      ],
+      "charactersAccepted": 20,
+      "firstKeystrokeLatencyMs": 4
+    },
+    {
+      "id": "A-typing-5",
+      "samples": [
+        135.82,
+        33.37,
+        33.35,
+        33.43,
+        33.35,
+        33.12,
+        49.85,
+        33.8,
+        32.8,
+        33.59,
+        33.2,
+        33.34,
+        33.08,
+        33.63,
+        33.31,
+        33.31,
+        33.34,
+        33.29,
+        33.21,
+        33.35
+      ],
+      "charactersAccepted": 20,
+      "firstKeystrokeLatencyMs": 3
+    }
+  ],
+  "coldSystem": {
+    "performed": false,
+    "reason": "requires a system reboot, which needs explicit permission"
+  }
+}

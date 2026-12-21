@@ -8,6 +8,12 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { connectService, startOwner, type Candidate, type Intent, type Language, type OwnerView } from "./owner-host.ts";
 
+// Startup stage marks, in milliseconds since this process started.
+const stages: Record<string, number> = { moduleEvaluated: Math.round(process.uptime() * 1000 * 100) / 100 };
+const mark = (name: string) => {
+  stages[name] = Math.round(process.uptime() * 1000 * 100) / 100;
+};
+
 const here = fileURLToPath(new URL(".", import.meta.url));
 const arg = (name: string, fallback?: string) => {
   const prefix = `--${name}=`;
@@ -26,6 +32,14 @@ const nodeBinary = arg("node") ?? process.execPath;
 
 type Endpoint = { handle: (intent: Intent) => Promise<OwnerView>; close: () => Promise<void> };
 let endpoint: Endpoint;
+// The window loads while the owner initializes. View requests wait until the
+// owner is ready, so a view never observes or changes state before ownership
+// and the database are initialized.
+let ownerReady: Promise<void> = Promise.resolve();
+const readyEndpoint = async () => {
+  await ownerReady;
+  return endpoint;
+};
 const windows = new Map<BrowserWindow, Language>();
 const inputEvents: { language: Language; kind: string; at: number; received: number }[] = [];
 const checks: { name: string; pass: boolean; detail?: unknown }[] = [];
@@ -51,7 +65,7 @@ async function broadcast() {
 }
 
 async function viewFor(language: Language) {
-  const view = await endpoint.handle({ action: "state" });
+  const view = await (await readyEndpoint()).handle({ action: "state" });
   return {
     ...view,
     language,
@@ -222,11 +236,11 @@ async function runUiTest() {
     `({text: document.querySelector('[data-testid="report"]').textContent, total: document.querySelector('[data-testid="report"]').dataset.total})`,
   );
   record("reopened Arabic view shows the independently verified report", report.total === "9500" && report.text === "95.00 ر.س", report);
-  const state = await endpoint.handle({ action: "state" });
+  const state = await (await readyEndpoint()).handle({ action: "state" });
   record("exactly one artifact and one receipt", state.artifacts === 1 && state.receipts === 1 && state.decisions === 1, state);
 
   await click(finalView, "submit");
-  const duplicate = await endpoint.handle({
+  const duplicate = await (await readyEndpoint()).handle({
     action: "approve",
     language: "ar",
     text: "احسب الصافي بعد الخصم واحفظ التقرير هنا.",
@@ -249,14 +263,20 @@ async function runUiTest() {
 // elapsed time from process start until this result file is written.
 async function runLaunchProbe() {
   const startedAt = new Date().toISOString();
+  mark("probeStarted");
   const win = openWindow("en");
+  mark("windowCreated");
   await waitForLoad(win);
+  mark("pageLoaded");
   await waitFor(win, `document.querySelector('[data-testid="request"]')`);
+  mark("inputRendered");
   win.focus();
   win.webContents.focus();
   await js(win, "document.querySelector('[data-testid=request]').focus()");
   const focused = (await js(win, "document.activeElement === document.querySelector('[data-testid=request]')")) === true;
+  mark("focused");
   const before = inputEvents.length;
+  const keySent = Date.now();
   win.webContents.sendInputEvent({ type: "keyDown", keyCode: "X" });
   win.webContents.sendInputEvent({ type: "char", keyCode: "x" });
   win.webContents.sendInputEvent({ type: "keyUp", keyCode: "X" });
@@ -267,15 +287,41 @@ async function runLaunchProbe() {
   while (Date.now() < deadline && !(seen("keystroke") && seen("painted"))) {
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
+  mark("inputReady");
+  const readyAt = new Date().toISOString();
   const value = String(await js(win, "document.querySelector('[data-testid=request]').value"));
+  const keystroke = inputEvents.slice(before).find((event) => event.kind === "keystroke");
+  const typing: number[] = [];
+  // Typing responsiveness is measured only in its own probe, after readiness,
+  // so it cannot change the launch measurement.
+  for (let i = 0; i < (process.argv.includes("--typing-probe") ? 20 : 0); i++) {
+    const count = inputEvents.filter((event) => event.kind === "keystroke").length;
+    const sent = performance.now();
+    win.webContents.sendInputEvent({ type: "keyDown", keyCode: "A" });
+    win.webContents.sendInputEvent({ type: "char", keyCode: "a" });
+    win.webContents.sendInputEvent({ type: "keyUp", keyCode: "A" });
+    const limit = Date.now() + 2000;
+    while (Date.now() < limit && inputEvents.filter((event) => event.kind === "keystroke").length === count) {
+      await new Promise((resolve) => setTimeout(resolve, 1));
+    }
+    await js(win, "new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
+    typing.push(Math.round((performance.now() - sent) * 100) / 100);
+  }
+  const typed = String(await js(win, "document.querySelector('[data-testid=request]').value"));
   return {
     candidate,
     startedAt,
-    readyAt: new Date().toISOString(),
+    readyAt,
     focused,
     keystrokeAccepted: seen("keystroke") && value.includes("x"),
     painted: seen("painted"),
     pid: process.pid,
+    stages,
+    firstKeystrokeLatencyMs: keystroke ? keystroke.received - keySent : null,
+    typing: {
+      samples: typing,
+      charactersAccepted: typed.split("").filter((character) => character === "a").length,
+    },
   };
 }
 
@@ -284,22 +330,30 @@ app.on("window-all-closed", () => {
 });
 
 app.whenReady().then(async () => {
+  mark("electronReady");
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
     callback({ cancel: !details.url.startsWith("file:") && !details.url.startsWith("devtools:") });
   });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
 
-  if (candidate === "A") {
-    const started = await startOwner(profile, "A");
-    if (started.busy) throw new Error("another owner holds this profile");
-    endpoint = started;
-  } else {
-    const service = connectService(profile, nodeBinary);
-    if ((await service.ready) === "busy") throw new Error("another owner holds this profile");
-    endpoint = service;
-  }
+  let closeOwner: () => Promise<void> = async () => {};
+  const startCandidateOwner = async () => {
+    if (candidate === "A") {
+      const started = await startOwner(profile, "A");
+      if (started.busy) throw new Error("another owner holds this profile");
+      endpoint = started;
+      closeOwner = () => started.close();
+    } else {
+      const service = connectService(profile, nodeBinary);
+      closeOwner = () => service.close();
+      if ((await service.ready) === "busy") throw new Error("another owner holds this profile");
+      endpoint = service;
+    }
+    mark("ownerReady");
+  };
 
   ipcMain.handle("zebot:view", async (event, message: { action: string; text?: string }) => {
+    const owner = await readyEndpoint();
     const win = senderWindow(event);
     const language = languageOf(win);
     const action = message?.action;
@@ -309,7 +363,7 @@ app.whenReady().then(async () => {
     else if ((action === "submit" || action === "approve") && typeof message.text === "string" && message.text.length <= 2000)
       intent = { action, language, text: message.text };
     else throw new Error("unsupported view intent");
-    const view = await endpoint.handle(intent);
+    const view = await owner.handle(intent);
     setImmediate(() => void broadcast());
     return { ...view, language, scope: `report-01:${language}`, command: "", candidate };
   });
@@ -319,6 +373,9 @@ app.whenReady().then(async () => {
       inputEvents.push({ language: languageOf(win), kind: message.kind, at: Number(message.at), received: Date.now() });
     }
   });
+
+  ownerReady = startCandidateOwner();
+  ownerReady.catch(() => undefined);
 
   let exitCode = 0;
   if (uiTest) {
@@ -338,7 +395,7 @@ app.whenReady().then(async () => {
     );
     if (resultFile) writeFileSync(resultFile, output);
     console.log(output);
-  } else if (process.argv.includes("--launch-probe")) {
+  } else if (process.argv.includes("--launch-probe") || process.argv.includes("--typing-probe")) {
     try {
       const probe = await Promise.race([
         runLaunchProbe(),
@@ -355,12 +412,22 @@ app.whenReady().then(async () => {
     openWindow("en");
     return;
   }
-  if (!uiTest && !process.argv.includes("--launch-probe")) {
+  if (!uiTest && !process.argv.includes("--launch-probe") && !process.argv.includes("--typing-probe")) {
     openWindow((arg("lang", "en") as Language) === "ar" ? "ar" : "en");
+    ownerReady.catch((error) => {
+      console.error(String(error));
+      void closeOwner().finally(() => app.exit(1));
+    });
     return;
   }
+  try {
+    await ownerReady;
+  } catch (error) {
+    exitCode = 1;
+    if (resultFile) writeFileSync(resultFile, JSON.stringify({ candidate, error: String(error) }));
+  }
   quitting = true;
-  await endpoint.close();
+  await closeOwner().catch(() => undefined);
   app.exit(exitCode);
 });
 
