@@ -107,9 +107,18 @@
       "rollback": "Remove test profile and keep the selected baseline unchanged.",
       "blockers": [
         "Two P1 physical profiles with full UI",
-        "Independent confirmation of P1 resources and packaged recovery"
+        "Independent confirmation of P1 resources and packaged recovery",
+        "Remaining ten-engineer-day allocation is unverified because no dated effort record exists",
+        "NuboBot supplemental requirement text is absent from every repository branch"
       ],
-      "next": "Finish W02 on both physical targets under ADR 01 before W03."
+      "graphicalComparison": {
+        "record": "W02-UI.md",
+        "developmentChecks": ["W02-ui-A.json", "W02-ui-B.json"],
+        "qualification": "W02-qualify-development.json",
+        "result": "A and B each passed 15/15 development UI checks in two runs. Not physical qualification.",
+        "finalPlan": "1081db05ec18b636fd1541f176468c13dd113215"
+      },
+      "next": "Run the installed graphical A/B comparison on the i5-1135G7 Windows 11 and M1 MacBook Air reference machines under ADR 01, with independent review, before W03."
     },
     "W03": {
       "order": "W03",

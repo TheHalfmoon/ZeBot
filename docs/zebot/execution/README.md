@@ -1,6 +1,8 @@
 # ZeBot engineering checkpoint
 
-**Resume at W02.** W01 cleared for synthetic work at 99c6e81. The mandate changed at 6013f7c. A separate clean checkout at 41105f1 repeated all 16 W01 tests, frozen install, typecheck, parity and planning validation. Preserve that result.
+**Resume at W02.** On 21 December 2026 the disposable graphical comparison for candidates A and B was added under `labs/owner-spike/ui/`. See [W02 graphical comparison](W02-UI.md). Both candidates passed 15/15 development UI checks. W02 remains unqualified because the two physical reference machines, installed P1 measurements and independent review are missing. W03 remains locked.
+
+**Earlier checkpoint.** W01 cleared for synthetic work at 99c6e81. The mandate changed at 6013f7c. A separate clean checkout at 41105f1 repeated all 16 W01 tests, frozen install, typecheck, parity and planning validation. Preserve that result.
 
 The [application decision](BASE-DECISION.md) names the layers to reuse. [Host evidence](W02.json) at 0d21a05 covers 18 fault cases per host, 10 repeats per case in the Windows and WSL comparisons, two standalone Windows trial runs and additional production-dependency packaging checks. Neither reference laptop was present. W03 and all 44 remaining V2 orders downstream of W02 stay blocked. The [four supplemental orders and provider test](supplemental-orders.json) have no independent execution path.
 
