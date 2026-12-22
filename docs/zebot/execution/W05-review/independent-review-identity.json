@@ -1,0 +1,83 @@
+{
+  "order": "W05",
+  "title": "Durable owner and journal",
+  "gate": "recovery",
+  "review": "identity review after the final recovery review",
+  "decision": "pass",
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "independent": true,
+  "date": "2026-12-22",
+  "branch": "codex/zebot-engineering",
+  "baseCommit": "6c076a06075228f577417c524099b4ef3f4d1744",
+  "treeState": "uncommitted W05 changes including W05-R54 and W05-R55; 397 modified or untracked files outside the review outputs had identical SHA-256 digests before and after the review (probes-identity/tree-before.sha256)",
+  "decisionReasons": [
+    "Every required acceptance case passed: 47 of 47 in 7 of 7 W05 runs (3 plain, 2 with --expose-gc, 2 with a full GC every 200 ms in every process) and 121 of 121 in the full acceptance suite.",
+    "W05-R54 is resolved: a valid backup whose identifier equals the live database's as a JavaScript number but differs exactly is accepted and quarantined; hard links to the database, -wal and -shm with identifiers above 2^53 are refused; distinct backups with large identifiers are accepted.",
+    "W05-R55 is resolved: following the hand-recovery text keeps the moved files intact and opens the owner quarantined with 0 further sends; unmoved leftovers are removed, as the text warns.",
+    "Restore crash points, double failures, successful restores, single-owner enforcement under forced GC and 100 replays are unchanged from the final recovery review. No defect is open from this review."
+  ],
+  "toolchain": {"node": "v26.12.1", "pnpm": "12.14.0", "python": "3.14.7", "strictSourceEnvironment": true, "ZEBOT_REQUIRE_SOURCE": "1"},
+  "commands": [
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "exit": 0, "result": "lockfile up to date"},
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile", "exit": 0, "result": "lockfile up to date"},
+    {"command": "pnpm exec tsc --noEmit", "exit": 0, "result": "no errors"},
+    {"command": "node --test acceptance/W05.test.mjs", "runs": 3, "exits": [0, 0, 0], "result": "47 tests, 47 pass, 0 fail each"},
+    {"command": "node --expose-gc --test acceptance/W05.test.mjs", "runs": 2, "exits": [0, 0], "result": "47 tests, 47 pass, 0 fail each"},
+    {"command": "NODE_OPTIONS=\"--expose-gc --import=<probes-identity/gc-preload.mjs>\" node --test acceptance/W05.test.mjs", "runs": 2, "exits": [0, 0], "result": "47 tests, 47 pass, 0 fail each; full GC every 200 ms in every process including the AW05 holder"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "exit": 0, "result": "121 tests, 121 pass, 0 fail"},
+    {"command": "node tools/intake/parity.ts --order W01..W05 --offline", "exit": 1, "result": "unsupported parity scope; the range form is not a supported argument, as in all earlier reviews"},
+    {"command": "node tools/intake/parity.ts --order W01 --offline", "exit": 0, "result": "3 pins, 8 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W02 --offline", "exit": 0, "result": "13 pins, 18 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W03 --offline", "exit": 0, "result": "4 pins, 9 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline", "exit": 0, "result": "3 pins, 8 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W05 --offline", "exit": 0, "result": "C14, C15, C16, C18, C35, C75 matched; 11 local matches, 0 unavailable"},
+    {"command": "node tools/intake/index.ts check --offline", "exit": 0, "result": "profile synthetic, 5 packages, closure 4"},
+    {"command": "python -I docs/zebot/execution/check-recovery.py", "exit": 0, "result": "1080 current cases across 6 runs. Physical P1 pending."},
+    {"command": "node tools/intake/compose.ts --check", "exit": 0, "result": "4 checks pass"},
+    {"command": "node tools/intake/compose.ts --check --seed <changed-allowlist|cycle|stale-output|unknown-seed>", "exit": 1, "result": "each rejected"},
+    {"command": "node tools/intake/compose.ts with no arguments, --check --bogus, --bogus, --check --seed", "exit": 2, "result": "usage or unsupported arguments"}
+  ],
+  "totals": {"w05FullRuns": 7, "w05TestExecutions": 329, "w05Failures": 0, "allAcceptanceTests": 121, "allAcceptanceFailures": 0},
+  "digests": {"pnpm-lock.yaml": "c05e5cb965311537536bfc116059056b025e5de8264b915da842e2e213d9e0ec", "features.generated.ts": "92c94278c7448a4150d0b0359549be06ab87678eb377a59a4b9f3c91e1880078", "matchPins": true},
+  "probeRuns": [
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-identity/identity-new.mjs .", "exit": 0, "output": "identity-new-out.json", "result": "live 19140298418481747 and backup 19140298418481748 equal as numbers, different as bigints; backup accepted and quarantined, also after reopen; hard links to database, -wal and -shm refused; 5 distinct backups with identifiers above 2^53 accepted"},
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-identity/recovery-text.mjs .", "exit": 0, "output": "recovery-text-out.json", "result": "moved: 7 files kept with unchanged digests, owner opens quarantined with dispatch not allowed, later restart quarantined, 0 further sends; not moved: the start removes all 7 files, same owner state"},
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-identity/restore-new.mjs . <R1|R2|R3|R4>", "exit": 0, "output": "restore-new-R1-out.json to restore-new-R4-out.json", "result": "identical to probes-recovery-final except 2 R1 lines with temporary paths in upper case and 8.3 form"},
+    {"command": "node docs/zebot/execution/W05-review/probes-identity/observer-trace.mjs .", "exit": 0, "output": "observer-trace-out.json", "result": "100 replays, outcome unknown, 0 replay sends, 1 observer send, digest 2d30aaff464fff9a, journal ok with 5 events; identical"},
+    {"command": "node docs/zebot/execution/W05-review/probes-identity/holder-gc.mjs . 5", "exit": 0, "output": "holder-gc-out.json", "result": "4 holder variants, 20 of 20 refused at 0, 1.5 and 5 s; opened after kill in 20 of 20"},
+    {"command": "node docs/zebot/execution/W05-review/probes-identity/compare-outputs.mjs .", "exit": 0, "output": "compare-outputs-out.json", "result": "R2, R3, R4 and observer-trace 0 differing lines; R1 2 lines (temporary paths)"}
+  ],
+  "claimedChanges": {
+    "W05-R54": {"status": "resolved", "evidence": "sameFile uses statSync with bigint: true (index.ts lines 236 to 245); identity-new: numeric collision accepted, hard links refused, distinct large identifiers accepted; R1 refusal matrix unchanged"},
+    "W05-R55": {"status": "resolved", "evidence": "recovery-text: moved files kept intact, owner quarantined, 0 further sends; unmoved leftovers removed as the text warns"}
+  },
+  "findings": [
+    {"id": "W05-R54", "severity": "low", "status": "resolved", "title": "sameFile compares file identities with lost precision"},
+    {"id": "W05-R55", "severity": "low", "status": "resolved", "title": "The hand-recovery text says to keep files that the next start deletes"}
+  ],
+  "newFindings": [],
+  "observations": [
+    "No acceptance test covers two distinct files with equal numeric identity, so a regression to a numeric comparison would not fail the W05 suite; identity-new.mjs demonstrates the behaviour.",
+    "The move step's pattern <database>.restore-* also matches <database>.restore-state.json, so the later removal of the marker has nothing to remove; harmless.",
+    "After hand recovery the quarantine comes from the witness detecting an older state; a backup equal to the witness state would open established, as in R4. The tested older backup stays quarantined, as the text says."
+  ],
+  "evidence": {"stale": true, "detail": "W05-evidence last written 2026-12-21 22:25; w05-test.txt records 42 tests and acceptance.txt 116, against 47 and 121 now; regeneration pending after code review; not counted as a code failure"},
+  "earlierFindings": {"W05-R01..W05-R11, W05-R13..W05-R16, W05-R19..W05-R31, W05-R33..W05-R52": "resolved", "W05-R17, W05-R18": "resolved by documentation", "W05-R32": "resolved for the synthetic layer", "W05-R53": "resolved; evidence staleness outstanding until regeneration", "W05-R12": "open, assigned to W46"},
+  "requiredCases": {
+    "acceptanceCases": "pass in 7 of 7 W05 runs and the full suite",
+    "concurrentOwnershipForcedGc": "pass: runs 6 and 7 with forced GC in every process; 20 of 20 holder rounds",
+    "restorationAndRestoreCrashPoints": "pass: 8 interruption points, 9 next-start crash combinations, double failures and successful restores identical to the final recovery review",
+    "interruptedMigrations": "pass (acceptance)",
+    "replay100": "pass: 100 replays unknown, 0 replay sends, 1 send, digest 2d30aaff464fff9a",
+    "personalDataDisabled": "pass: tools/intake/toolchains.json personalData.enabled false"
+  },
+  "W04-R10": {"status": "open, not fully resolved", "closeCondition": "remains open until the W46 obligations are independently verified"},
+  "W05-R12": {"status": "open", "assignedTo": "W46"},
+  "personalData": {"enabled": false},
+  "artifacts": [
+    "docs/zebot/execution/W05-review/independent-review-identity.md",
+    "docs/zebot/execution/W05-review/independent-review-identity.json",
+    "docs/zebot/execution/W05-review/probes-identity/"
+  ],
+  "modifiedByReview": "only the identity review files and probes-identity/; no implementation, test, fixture, lockfile, intake, documentation, evidence or earlier review file was changed"
+}

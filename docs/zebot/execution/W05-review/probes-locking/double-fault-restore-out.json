@@ -1,0 +1,24 @@
+﻿{
+  "restored": {
+    "threw": "injected reopen failure 2"
+  },
+  "injectedFailures": 2,
+  "filesAfter": [
+    "owner-profile-synthetic.lock",
+    "owner-profile-synthetic.lock-journal",
+    "owner.sqlite"
+  ],
+  "readAfter": {
+    "threw": "database is not open"
+  },
+  "continuityAfter": "established",
+  "close": {
+    "threw": "database is not open"
+  },
+  "secondClose": "closed",
+  "openInSameProcess": {
+    "opened": false,
+    "threw": "another owner already holds this profile"
+  },
+  "openInNewProcessWhileThisProcessRuns": "{\"opened\":false,\"threw\":\"another owner already holds this profile\"}"
+}

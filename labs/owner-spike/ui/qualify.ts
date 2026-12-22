@@ -21,6 +21,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { calibrate } from "../observer.ts";
 import { digest } from "../index.ts";
+import { historicalDigest, historicalHarnessUnchanged } from "./historical-harness.ts";
 import cases from "../../../fixtures/W02.json" with { type: "json" };
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
@@ -728,7 +729,7 @@ export function gateA(options: QualifyOptions) {
   if (candidate !== "A" && candidate !== "B") reasons.push("only candidates A and B remain eligible");
   const controls = calibrate();
   if (!controls.verified || controls.refused !== 5) reasons.push("observer controls failed");
-  if (digest() !== historicalHarness) reasons.push("the historical 18-cut harness digest changed");
+  if (!historicalHarnessUnchanged()) reasons.push("the historical 18-cut harness digest changed");
 
   let manifestDigest: string | null = null;
   let producer: unknown;
@@ -965,8 +966,9 @@ export function qualify(options: QualifyOptions) {
   if (!options.offline) reasons.push("--offline is required");
   const controls = calibrate();
   if (!controls.verified || controls.refused !== 5) reasons.push("observer controls failed");
-  const harness = digest();
-  if (harness !== historicalHarness) reasons.push("the historical 18-cut harness digest changed");
+  const harness = historicalDigest();
+  if (!historicalHarnessUnchanged()) reasons.push("the historical 18-cut harness digest changed");
+  void digest;
   const reference = machineClass(options.machine);
   if (!reference) {
     referenceReasons.push(

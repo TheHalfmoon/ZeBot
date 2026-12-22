@@ -1,12 +1,29 @@
 {
   "manifests": {
-    "pnpm-lock.yaml": "92ad43662324569fa9f8f6f0f525b327eee53d66e91df7164402b8719220e6be",
+    "pnpm-lock.yaml": "c05e5cb965311537536bfc116059056b025e5de8264b915da842e2e213d9e0ec",
+    "apps/owner/package.json": "065db8a8cd4466bc2079cf928e54bb6ea2ecd074174dcfd939d0cff476ee66e6",
     "package.json": "6e92e954d22a123d55205d1367d879765d07a86429c86b497127884efa4916bc",
     "pnpm-workspace.yaml": "99358af33d925a803a83426de0cd6011bb2487a88cdc38fbb85ed4eadd930b2e",
     "tools/intake/package.json": "b466b322bbce831c865421544a199f0643780abe62ab809bb0fe399ff946939d",
     "labs/owner-spike/package.json": "45fa94e5de1306965f62f06a9c9f507a2f68f29a29f15f2f570b8beb8016d283",
     "packages/contracts/package.json": "47c2a49f22acad603f44d32649bb6f84893e9ac0abb8d5223b78efd01a4e8913",
     "packages/policy/package.json": "fe9ad0279779cfb26a33f9039326ba0a0c9084a3b40c774fbb93845830b35d44"
+  },
+  "composition": {
+    "generated": "apps/owner/features.generated.ts",
+    "sha256": "92c94278c7448a4150d0b0359549be06ab87678eb377a59a4b9f3c91e1880078",
+    "dependencies": {
+      "@zebot/contracts": [],
+      "@zebot/policy": []
+    },
+    "requested": [
+      "@zebot/contracts",
+      "@zebot/policy"
+    ],
+    "verified": [
+      "@zebot/contracts",
+      "@zebot/policy"
+    ]
   },
   "devDependencies": {
     "@types/node": "24.12.4",

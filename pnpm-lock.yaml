@@ -173,11 +173,24 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
+  apps/owner:
+    dependencies:
+      '@zebot/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@zebot/policy':
+        specifier: workspace:*
+        version: link:../../packages/policy
+
   labs/owner-spike:
     dependencies:
       effect:
         specifier: 4.1.2
         version: 4.1.2
+
+  packages/contracts: {}
+
+  packages/policy: {}
 
   tools/intake: {}
 

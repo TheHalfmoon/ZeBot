@@ -1,0 +1,44 @@
+{
+  "mainHold": [
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "refused: another owner already holds this profile"
+    },
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "second owner opened"
+    },
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "second owner opened"
+    }
+  ],
+  "mainHoldForcedGc": [
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "second owner opened"
+    },
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "second owner opened"
+    },
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "second owner opened"
+    }
+  ],
+  "retainingHolderForcedGc": [
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "refused: another owner already holds this profile"
+    },
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "refused: another owner already holds this profile"
+    },
+    {
+      "immediately": "refused: another owner already holds this profile",
+      "after1500ms": "refused: another owner already holds this profile"
+    }
+  ]
+}

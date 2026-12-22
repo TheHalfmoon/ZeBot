@@ -1,0 +1,403 @@
+﻿{
+  "N1-submit-fault-modes": {
+    "before-commit": {
+      "childExit": 86,
+      "phaseOnDisk": "pending",
+      "continuityAfterOpen": "established",
+      "inboxAfterOpen": 0,
+      "retry": {
+        "ok": true,
+        "duplicate": false
+      },
+      "continuityAfterSecondRestart": "established"
+    },
+    "after-database-commit": {
+      "childExit": 86,
+      "phaseOnDisk": "pending",
+      "continuityAfterOpen": "established",
+      "inboxAfterOpen": 1,
+      "retry": {
+        "ok": true,
+        "duplicate": true
+      },
+      "continuityAfterSecondRestart": "established"
+    },
+    "after-commit": {
+      "childExit": 86,
+      "phaseOnDisk": "final",
+      "continuityAfterOpen": "established",
+      "inboxAfterOpen": 1,
+      "retry": {
+        "ok": true,
+        "duplicate": true
+      },
+      "continuityAfterSecondRestart": "established"
+    }
+  },
+  "N2-dispatch-fault-modes": {
+    "before-commit": {
+      "reserved": true,
+      "childExit": 0,
+      "continuity": "established",
+      "stateAfterRecover": "held",
+      "childSends": 1,
+      "replaySends": 0,
+      "totalSends": 1
+    },
+    "after-database-commit": {
+      "reserved": true,
+      "childExit": 0,
+      "continuity": "established",
+      "stateAfterRecover": "held",
+      "childSends": 1,
+      "replaySends": 0,
+      "totalSends": 1
+    },
+    "after-dispatch": {
+      "reserved": true,
+      "childExit": 86,
+      "continuity": "established",
+      "stateAfterRecover": "held",
+      "childSends": 1,
+      "replaySends": 0,
+      "totalSends": 1
+    }
+  },
+  "N3-compose-real-file-changes": {
+    "cleanCopy": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": ""
+    },
+    "staleGeneratedFileOnDisk": {
+      "exit": 1,
+      "failures": [
+        "generated composition does not match the digest pinned in the profile",
+        "generated composition differs from the regenerated imports"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileAllowlistNarrowed": {
+      "exit": 1,
+      "failures": [
+        "composition rejected: ineligible feature @zebot/policy"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileCycle": {
+      "exit": 1,
+      "failures": [
+        "composition rejected: cyclic dependency @zebot/contracts"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileRequestsUnverifiedFeature": {
+      "exit": 1,
+      "failures": [
+        "composition rejected: ineligible feature @zebot/unverified"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "generatedFileAndPinnedDigestBothChanged": {
+      "exit": 1,
+      "failures": [
+        "generated composition differs from the regenerated imports"
+      ],
+      "checks": 2,
+      "stderr": ""
+    },
+    "generatedFileMissing": {
+      "exit": 1,
+      "failures": [
+        "generated composition file is missing: apps/owner/features.generated.ts",
+        "generated composition does not match the digest pinned in the profile",
+        "generated composition differs from the regenerated imports"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileWithoutComposition": {
+      "exit": 1,
+      "failures": [
+        "profile has no composition entry"
+      ],
+      "checks": 0,
+      "stderr": ""
+    },
+    "seedWithoutValue": {
+      "exit": 2,
+      "failures": null,
+      "checks": null,
+      "stderr": "unsupported arguments: --seed"
+    },
+    "unknownSeedValue": {
+      "exit": 1,
+      "failures": [
+        "unknown seed nonsense"
+      ],
+      "checks": 3,
+      "stderr": ""
+    }
+  },
+  "N4-compose-import-side-effects": {
+    "tcpListen": {
+      "exit": 1,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServerHandle (node:net:2324:20)\r\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\r\n    at listenInCluster (node:net:2499:12)\r\n    at Server.listen (node:net:2624:7)\r\n    at file:///C:/Users/Shehr/AppData/Local/Temp/w05-compose-side-tcpListen-crnCwS/fake-policy/index.js:2:16\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\r\n    at async node:internal/modules/esm/loader:650:26\r\n    at async file:///C:/Users/Shehr/AppData/Local/Temp/w05-compose-side-tcpListen-crnCwS/[eval1]:10:20 {\r\n  code: 'ERR_ACCESS_DENIED',\r\n  permission: 'Net',\r\n  resource: ''\r\n}\r\n\r\nNode.js v26.12.1"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "refInterval": {
+      "exit": 1,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "unrefInterval": {
+      "exit": 1,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "deferredListen": {
+      "exit": 1,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServerHandle (node:net:2324:20)\r\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\r\n    at listenInCluster (node:net:2499:12)\r\n    at Server.listen (node:net:2624:7)\r\n    at Timeout._onTimeout (file:///C:/Users/Shehr/AppData/Local/Temp/w05-compose-side-deferredListen-2BenVI/fake-policy/index.js:2:33)\r\n    at listOnTimeout (node:internal/timers:685:17)\r\n    at process.processTimers (node:internal/timers:618:7) {\r\n  code: 'ERR_ACCESS_DENIED',\r\n  permission: 'Net',\r\n  resource: ''\r\n}\r\n\r\nNode.js v26.12.1"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "sigintHandler": {
+      "exit": 1,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[\"SIGNALWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "childProcess": {
+      "exit": 1,
+      "failures": [
+        "composition import failed: node:internal/child_process:437\r\n  const err = this._handle.spawn(\r\n                           ^\r\n\r\nError: Access to this API has been restricted. Use --allow-child-process to manage permissions.\r\n    at ChildProcess.spawn (node:internal/child_process:437:28)\r\n    at spawn (node:child_process:860:9)\r\n    at file:///C:/Users/Shehr/AppData/Local/Temp/w05-compose-side-childProcess-Dr3oCi/fake-policy/index.js:2:1\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\r\n    at async node:internal/modules/esm/loader:650:26\r\n    at async file:///C:/Users/Shehr/AppData/Local/Temp/w05-compose-side-childProcess-Dr3oCi/[eval1]:10:20 {\r\n  code: 'ERR_ACCESS_DENIED',\r\n  permission: 'ChildProcess',\r\n  resource: 'C:\\\\Users\\\\Shehr\\\\AppData\\\\Local\\\\Temp\\\\zebot-w02-sources\\\\node\\\\node-v26.12.1-win-x64\\\\node.exe'\r\n}\r\n\r\nNode.js v26.12.1"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "writesFile": {
+      "exit": 1,
+      "failures": [
+        "composition import failed: node:fs:3028\r\n    return binding.writeFileUtf8(\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-fs-write to manage permissions.\r\n    at writeFileSync (node:fs:3028:20)\r\n    at file:///C:/Users/Shehr/AppData/Local/Temp/w05-compose-side-writesFile-moPSeZ/fake-policy/index.js:2:1\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\r\n    at async node:internal/modules/esm/loader:650:26\r\n    at async file:///C:/Users/Shehr/AppData/Local/Temp/w05-compose-side-writesFile-moPSeZ/[eval1]:10:20 {\r\n  code: 'ERR_ACCESS_DENIED',\r\n  permission: 'FileSystemWrite',\r\n  resource: '\\\\\\\\?\\\\C:\\\\Users\\\\Shehr\\\\AppData\\\\Local\\\\Temp\\\\w05-compose-side-writesFile-moPSeZ\\\\fake-policy\\\\import-marker.txt'\r\n}\r\n\r\nNode.js v26.12.1"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "noSideEffect": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": "",
+      "detected": false,
+      "markerWritten": false
+    }
+  },
+  "N5-compensation-continuity-lost": {
+    "beforeCompensate": {
+      "approved": true,
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false
+      },
+      "sends": 0,
+      "compensationState": null,
+      "approvalUsedBy": null
+    },
+    "betweenReservationAndDispatch": {
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false,
+        "duplicate": false,
+        "compensation": "comp-1",
+        "outcome": "reconciliation-required"
+      },
+      "sends": 0,
+      "compensationState": "reserved",
+      "approvalUsedBy": "comp-1",
+      "retry": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1"
+      }
+    }
+  },
+  "N6-reserved-compensation-via-generic-dispatch": {
+    "afterOriginalGrantRevoked": {
+      "crash": "simulated crash before the compensation dispatch",
+      "continuity": "established",
+      "stateAfterRestart": "reserved",
+      "compensateRetry": {
+        "ok": true,
+        "executed": true,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "unknown"
+      },
+      "recoverUnknown": [
+        "comp-1"
+      ],
+      "stateAfterRecover": "held",
+      "revokeGrant": {
+        "ok": true
+      },
+      "originalGrantUsable": false,
+      "genericDispatch": {
+        "sent": false,
+        "outcome": "unknown",
+        "error": {
+          "code": "UNKNOWN"
+        }
+      },
+      "sends": 0,
+      "finalState": "held"
+    },
+    "permitBound": {
+      "genericDispatch": {
+        "sent": true,
+        "outcome": "unknown"
+      },
+      "grantExpires": 1797843600500,
+      "permitUntil": 1797843600500,
+      "exceedsGrantByMs": 0
+    }
+  },
+  "N7-witness-commit-point": {
+    "commitsObserved": 4,
+    "witnessCommitsWithJournalPresentBeforeCommit": 0,
+    "journalRemovedAfterEveryWitnessCommit": true,
+    "witnessSourceUsesDeleteJournalWithFull": false
+  },
+  "N8-witness-file-variants": {
+    "legacyJsonOnlyFreshDatabase": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "upgradedDirectoryWithLegacyJsonOnly": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "witnessRowDeleted": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "witnessTableDropped": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending",
+      "tableRecreated": true
+    },
+    "witnessFileGarbage": {
+      "state": "reconciliation-required",
+      "reason": "witness unreadable",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "witnessTriggerIgnoresUpdates": {
+      "continuityBefore": "established",
+      "continuityAfterRestart": {
+        "state": "reconciliation-required",
+        "reason": "protected authority state does not match the database",
+        "dispatchAllowed": false,
+        "reconciliationRequired": true,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      }
+    }
+  },
+  "N9-approval-credentials": {
+    "configuredCredential": "approved",
+    "noCredentialsConfigured": "DENIED",
+    "credentialConfiguredButApproverNotListed": "DENIED",
+    "emptyConfiguredCredential": "DENIED",
+    "nonStringCredential": "DENIED",
+    "otherApproversCredential": "DENIED",
+    "prefixOfCredential": "DENIED"
+  },
+  "N10-business-key-and-refusal-codes": {
+    "reuse": {
+      "reserved": "CONFLICT",
+      "held": "CONFLICT",
+      "received": "CONFLICT",
+      "settled": "CONFLICT",
+      "cancelledReusable": "ok"
+    },
+    "dispatchWhenContinuityLostDuringCall": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "dispatchAfterQuarantineKnown": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "sends": 0,
+    "effectState": "reserved",
+    "reservation": "held"
+  },
+  "N11-single-policy-gate": {
+    "allSameObject": true,
+    "epochBefore": 7,
+    "epochAfterRestart": 8
+  }
+}

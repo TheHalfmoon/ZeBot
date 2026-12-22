@@ -1,0 +1,60 @@
+{
+  "description": "Synthetic W05 owner inputs and expected independent observations. No user content.",
+  "workspace": "ws-owner",
+  "ownerKey": "owner-key-1",
+  "profile": "profile-synthetic",
+  "clock": {
+    "wall": 1797843600000
+  },
+  "principal": "principal-alpha",
+  "channel": "channel-desktop",
+  "command": {
+    "id": "cmd-1",
+    "originalId": "original-1",
+    "text": "synthetic request",
+    "run": "run-1"
+  },
+  "effect": {
+    "id": "effect-1",
+    "run": "run-1",
+    "step": "step-1",
+    "rev": 1,
+    "businessKey": "business-1",
+    "executor": "executor-1",
+    "actionHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "grantRef": "grant-1",
+    "amount": 10
+  },
+  "grant": {
+    "id": "grant-1",
+    "subject": "subject-alpha",
+    "scopeRef": "scope-alpha",
+    "version": 1,
+    "device": "device-1",
+    "expires": 1797847200000
+  },
+  "budget": {
+    "id": "budget-1",
+    "cap": 100
+  },
+  "schedule": {
+    "occurrenceId": "occurrence-fold-1",
+    "schedule": "schedule-1",
+    "slot": "2026-11-01#0",
+    "zone": "America/New_York",
+    "localTime": "2026-11-01T01:30:00",
+    "dueAt": 1793511000000,
+    "deadline": 1793512800000,
+    "epoch": 7,
+    "ownerKey": "owner-key-1"
+  },
+  "limits": {
+    "readyRuns": 256,
+    "outstandingAdapterRequests": 16,
+    "replays": 100
+  },
+  "expected": {
+    "verifiedResults": 1,
+    "sendsAfterUnknown": 0
+  }
+}

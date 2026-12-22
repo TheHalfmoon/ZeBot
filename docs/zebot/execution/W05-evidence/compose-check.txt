@@ -1,0 +1,23 @@
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/compose.ts --check
+{"command":"compose --check","seed":null,"ok":true,"checks":["generated imports from the profile dependency graph","generated composition matches the digest pinned in the profile","generated composition equals the regenerated imports","importing the composition started no service, listener or timer; exports feature_contracts, feature_policy"],"failures":[]}
+exit 0
+
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/compose.ts --check --seed changed-allowlist
+{"command":"compose --check","seed":"changed-allowlist","ok":false,"checks":["generated composition matches the digest pinned in the profile"],"failures":["composition rejected: ineligible feature @zebot/policy"]}
+exit 1
+
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/compose.ts --check --seed cycle
+{"command":"compose --check","seed":"cycle","ok":false,"checks":["generated composition matches the digest pinned in the profile"],"failures":["composition rejected: cyclic dependency @zebot/contracts"]}
+exit 1
+
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/compose.ts --check --seed stale-output
+{"command":"compose --check","seed":"stale-output","ok":false,"checks":["generated imports from the profile dependency graph"],"failures":["generated composition does not match the digest pinned in the profile","generated composition differs from the regenerated imports"]}
+exit 1
+
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/compose.ts --definitely-not-a-flag
+usage: node tools/intake/compose.ts --check [--seed changed-allowlist|cycle|stale-output]
+exit 2
+
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/compose.ts 
+usage: node tools/intake/compose.ts --check [--seed changed-allowlist|cycle|stale-output]
+exit 2

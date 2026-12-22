@@ -1,0 +1,186 @@
+{
+  "P1-global-stop-generation": {
+    "runB": "accepted",
+    "dispatchB": {
+      "sent": false,
+      "outcome": "cancelled",
+      "error": {
+        "code": "DENIED"
+      }
+    },
+    "effectB": "cancelled",
+    "sends": 0,
+    "budgetHeldAfter": 10
+  },
+  "P2-permit-beyond-grant-expiry": {
+    "grantExpires": 1797843600500,
+    "permitUntil": 1797843602000,
+    "permitExceedsGrantByMs": 1500
+  },
+  "P3-compensation-after-revocation": {
+    "sessionRevoked": true,
+    "grantRevoked": true,
+    "runState": "cancelled",
+    "compensate": {
+      "ok": true,
+      "executed": true,
+      "duplicate": false,
+      "compensation": "comp-1",
+      "outcome": "unknown"
+    },
+    "compensationSends": 1
+  },
+  "P4-caller-declared-profile-and-approval": {
+    "approvalWasRequestingPrincipal": true,
+    "compensate": {
+      "ok": true,
+      "executed": true,
+      "duplicate": false,
+      "compensation": "comp-1",
+      "outcome": "unknown"
+    },
+    "sends": 1
+  },
+  "P5-verification-ignores-expected-hash": {
+    "reconcile": {
+      "outcome": "verified"
+    },
+    "effect": "settled",
+    "verification": {
+      "expectedHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "observedHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "state": "verified"
+    }
+  },
+  "P6-concurrent-owner-from-copy": {
+    "owner2Continuity": "established",
+    "owner1ContinuityInMemory": "established",
+    "dispatchOwner2": {
+      "sent": true,
+      "outcome": "unknown"
+    },
+    "dispatchOwner1": {
+      "sent": true,
+      "outcome": "unknown"
+    },
+    "externalSends": [
+      "eff-1:1",
+      "eff-1:1"
+    ],
+    "reopenOriginal": {
+      "state": "established",
+      "reason": "",
+      "dispatchAllowed": true,
+      "reconciliationRequired": false,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    }
+  },
+  "P7-journal-middle-tamper": {
+    "continuity": "established",
+    "dispatchAllowed": true,
+    "verifyJournal": {
+      "ok": false,
+      "events": 3,
+      "brokenAt": 1
+    },
+    "submitAfterTamper": true
+  },
+  "P8-restore-db-and-witness-together": {
+    "continuity": "established",
+    "effectState": "reserved",
+    "externalSends": [
+      "eff-1:1",
+      "eff-1:1"
+    ]
+  },
+  "P9-forge-witness-with-adjacent-key": {
+    "continuity": "established",
+    "effectState": "held"
+  },
+  "P10-receipt-validation": {
+    "receiptForReservedEffectAttempt9": {
+      "ok": true,
+      "duplicate": false
+    },
+    "effect1State": "reserved",
+    "dispatchWithInvalidReceipt": {
+      "sent": true,
+      "outcome": "received"
+    },
+    "storedReceiptsEff2": false,
+    "effect2State": "sent"
+  },
+  "P11-outstanding-bound": {
+    "outcomes17": [
+      "unknown",
+      "unknown",
+      "busy"
+    ],
+    "sends": 16
+  },
+  "P12-budget-leak": {
+    "effect": "cancelled",
+    "budget": {
+      "held": 10,
+      "spent": 0,
+      "cap": 100
+    },
+    "reservation": {
+      "status": "held"
+    }
+  },
+  "P13-occurrence-owner-key": {
+    "workspaceOwnerKey": "owner-key-1",
+    "ranWithForeignKey": {
+      "ok": true,
+      "executed": true,
+      "duplicate": false,
+      "state": "recorded",
+      "run": "occurrence-923dd0d7b8db6607111d3b60a2f84118"
+    }
+  },
+  "P14-quarantine-exit": {
+    "apiKeys": [
+      "continuity",
+      "reconcile"
+    ]
+  },
+  "P15-settle-cancelled-never-sent": {
+    "reconcile": {
+      "outcome": "verified"
+    },
+    "state": "settled",
+    "attempt": 0
+  },
+  "P16-backup-onto-live-db": {
+    "backup": {
+      "threw": "EPERM, Permission denied: 'C:\\Users\\Shehr\\AppData\\Local\\Temp\\w05-probe-DuJCh0\\data\\owner.sqlite'"
+    },
+    "countsAfter": {
+      "inbox": 1,
+      "runs": 1,
+      "events": 1,
+      "commands": 1,
+      "effects": 0,
+      "outbox": 0,
+      "receipts": 0
+    }
+  },
+  "P17-restore-foreign-snapshot": {
+    "restore": {
+      "ok": true,
+      "retainedUncertainKeys": [],
+      "continuity": "reconciliation-required"
+    },
+    "continuity": {
+      "state": "reconciliation-required",
+      "reason": "snapshot restored; forward reconciliation required",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "submitAfter": {
+      "threw": "Cannot read properties of undefined (reading 'admission')"
+    }
+  }
+}

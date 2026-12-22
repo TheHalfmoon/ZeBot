@@ -118,7 +118,21 @@
         "W03",
         "W04"
       ],
-      "state": "eligible"
+      "state": "verified-synthetic",
+      "independentReview": "W05-review/independent-review-identity.json",
+      "evidence": "W05-evidence",
+      "unlocks": [
+        "W06",
+        "W11",
+        "W12",
+        "W13",
+        "W19",
+        "W46"
+      ],
+      "openIssues": [
+        "W04-R10 remains open until W46 is independently verified",
+        "W05-R12 is assigned to W46"
+      ]
     },
     "release": {
       "requires": [

@@ -1,0 +1,9 @@
+{
+  "current": {
+    "compensationIdEqualsActionId": {
+      "threw": "UNIQUE constraint failed: effect.id"
+    },
+    "continuity": "established",
+    "sends": []
+  }
+}

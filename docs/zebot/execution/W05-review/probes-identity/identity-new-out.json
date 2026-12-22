@@ -1,0 +1,211 @@
+﻿{
+  "search": {
+    "filesCreated": 168,
+    "found": true
+  },
+  "identities": {
+    "live": {
+      "ino": "19140298418481747",
+      "asNumber": 19140298418481748,
+      "aboveSafeInteger": true
+    },
+    "backup": {
+      "ino": "19140298418481748",
+      "asNumber": 19140298418481748,
+      "aboveSafeInteger": true
+    },
+    "keptByRenameAndWrite": true,
+    "equalAsNumbers": true,
+    "equalAsBigint": false
+  },
+  "opened": {
+    "continuity": "established",
+    "reason": "",
+    "inbox": 1
+  },
+  "liveIdentityWhileOpen": {
+    "ino": "19140298418481747",
+    "asNumber": 19140298418481748,
+    "aboveSafeInteger": true
+  },
+  "beforeRestore": {
+    "continuity": "established",
+    "reason": "",
+    "inbox": 2
+  },
+  "sidecars": [
+    {
+      "file": "owner.sqlite-wal",
+      "ino": "26740122789669465",
+      "asNumber": 26740122789669464,
+      "aboveSafeInteger": true
+    },
+    {
+      "file": "owner.sqlite-shm",
+      "ino": "14918173767821916",
+      "asNumber": 14918173767821916,
+      "aboveSafeInteger": true
+    }
+  ],
+  "collidingBackupRestore": {
+    "ok": true,
+    "retainedUncertainKeys": [],
+    "continuity": "reconciliation-required"
+  },
+  "afterCollidingRestore": {
+    "continuity": "reconciliation-required",
+    "reason": "snapshot restored; forward reconciliation required",
+    "inbox": 0
+  },
+  "reopenAfterCollidingRestore": {
+    "continuity": "reconciliation-required",
+    "reason": "database was restored from an older snapshot",
+    "inbox": 0
+  },
+  "hardLinks": {
+    "liveDatabase": {
+      "identity": {
+        "ino": "19140298418481747",
+        "asNumber": 19140298418481748,
+        "aboveSafeInteger": true
+      },
+      "sameAsTarget": true,
+      "restore": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 1
+      }
+    },
+    "wal": {
+      "identity": {
+        "ino": "27303072743090777",
+        "asNumber": 27303072743090776,
+        "aboveSafeInteger": true
+      },
+      "sameAsTarget": true,
+      "restore": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 1
+      }
+    },
+    "shm": {
+      "identity": {
+        "ino": "15481123721243228",
+        "asNumber": 15481123721243228,
+        "aboveSafeInteger": true
+      },
+      "sameAsTarget": true,
+      "restore": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 1
+      }
+    }
+  },
+  "distinctBackups": [
+    {
+      "identity": {
+        "ino": "25895697859537512",
+        "asNumber": 25895697859537510,
+        "aboveSafeInteger": true
+      },
+      "restore": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 1
+      }
+    },
+    {
+      "identity": {
+        "ino": "28428972649933426",
+        "asNumber": 28428972649933424,
+        "aboveSafeInteger": true
+      },
+      "restore": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 1
+      }
+    },
+    {
+      "identity": {
+        "ino": "25051272929405556",
+        "asNumber": 25051272929405556,
+        "aboveSafeInteger": true
+      },
+      "restore": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 1
+      }
+    },
+    {
+      "identity": {
+        "ino": "19140298418481788",
+        "asNumber": 19140298418481788,
+        "aboveSafeInteger": true
+      },
+      "restore": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 1
+      }
+    },
+    {
+      "identity": {
+        "ino": "23925373022562942",
+        "asNumber": 23925373022562944,
+        "aboveSafeInteger": true
+      },
+      "restore": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 1
+      }
+    }
+  ],
+  "finalReopen": {
+    "continuity": "reconciliation-required",
+    "reason": "database was restored from an older snapshot",
+    "inbox": 1
+  },
+  "dataFiles": [
+    "owner-profile-synthetic.lock",
+    "owner.sqlite"
+  ]
+}

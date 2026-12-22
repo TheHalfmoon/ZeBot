@@ -1,0 +1,26 @@
+﻿✖ holder exits before holding (75.0675ms)
+✖ holder never reports holding (2026.7226ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2227.9345
+
+✖ failing tests:
+
+test at docs\zebot\execution\W05-review\probes-restore\early-exit-new-pattern.test.mjs:27:1
+✖ holder exits before holding (75.0675ms)
+  Error: holder exited
+      at ChildProcess.<anonymous> (file:///C:/Users/Shehr/.t3/scratch/2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd/docs/zebot/execution/W05-review/probes-restore/early-exit-new-pattern.test.mjs:13:61)
+      at ChildProcess.emit (node:events:514:20)
+      at ChildProcess._handle.onexit (node:internal/child_process:323:12)
+
+test at docs\zebot\execution\W05-review\probes-restore\early-exit-new-pattern.test.mjs:31:1
+✖ holder never reports holding (2026.7226ms)
+  Error: holder did not report holding
+      at Timeout.<anonymous> (file:///C:/Users/Shehr/.t3/scratch/2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd/docs/zebot/execution/W05-review/probes-restore/early-exit-new-pattern.test.mjs:11:45)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)

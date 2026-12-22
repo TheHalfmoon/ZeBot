@@ -1,0 +1,1458 @@
+﻿{
+  "L2-lock-lifecycle": {
+    "gcExposed": true,
+    "droppedOwnerAfterGc": {
+      "opened": false,
+      "threw": "another owner already holds this profile"
+    },
+    "openCloseCycles": {
+      "cycles": 200,
+      "failures": 0,
+      "afterCycles": {
+        "opened": true,
+        "continuity": "established",
+        "reason": ""
+      }
+    },
+    "differentWorkspace": {
+      "first": {
+        "opened": false,
+        "threw": "database belongs to a different workspace"
+      },
+      "then": {
+        "opened": true,
+        "continuity": "established",
+        "reason": ""
+      }
+    },
+    "witnessLockBusy": {
+      "secondOwnerOnSharedWitness": {
+        "opened": false,
+        "threw": "another owner already holds this profile"
+      },
+      "databaseOfSecondWithOwnWitness": {
+        "opened": true,
+        "continuity": "established",
+        "reason": ""
+      }
+    },
+    "incompatibleVersion": {
+      "first": {
+        "opened": false,
+        "threw": "incompatible database version 3; supported version is 2"
+      },
+      "second": {
+        "opened": false,
+        "threw": "incompatible database version 3; supported version is 2"
+      }
+    },
+    "reachableOwnerAfterGc": {
+      "opened": false,
+      "threw": "another owner already holds this profile"
+    },
+    "afterClose": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    }
+  },
+  "L3-restore/version2Success": {
+    "restored": {
+      "ok": true,
+      "retainedUncertainKeys": [
+        {
+          "id": "eff-2",
+          "businessKey": "bk-2",
+          "state": "held"
+        }
+      ],
+      "continuity": "reconciliation-required"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "reconciliation-required",
+      "reason": "snapshot restored; forward reconciliation required",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 6,
+        "commands": 1,
+        "effects": 1,
+        "outbox": 0,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": []
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "missing",
+      "error": {
+        "code": "INVALID"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "reconciliation required"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": false,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 10,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/version1Success": {
+    "restored": {
+      "ok": true,
+      "retainedUncertainKeys": [
+        {
+          "id": "eff-2",
+          "businessKey": "bk-2",
+          "state": "held"
+        }
+      ],
+      "continuity": "reconciliation-required"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "reconciliation-required",
+      "reason": "snapshot restored; forward reconciliation required",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 6,
+        "commands": 1,
+        "effects": 1,
+        "outbox": 0,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": []
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "missing",
+      "error": {
+        "code": "INVALID"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "reconciliation required"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": false,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 10,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/version1FailingUpgrade": {
+    "restored": {
+      "threw": "migration failed and was rolled back: there is already a table named effect_compensation_once"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "afterFailure": {
+      "restoredValid": {
+        "ok": true,
+        "retainedUncertainKeys": [
+          {
+            "id": "eff-2",
+            "businessKey": "bk-2",
+            "state": "held"
+          }
+        ],
+        "continuity": "reconciliation-required"
+      },
+      "continuity": "reconciliation-required",
+      "extraFiles": [],
+      "dispatch": {
+        "sent": false,
+        "outcome": "unknown",
+        "error": {
+          "code": "UNKNOWN"
+        }
+      }
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/version0": {
+    "restored": {
+      "threw": "incompatible snapshot version 0"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/version3": {
+    "restored": {
+      "threw": "incompatible snapshot version 3"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/damagedPages": {
+    "restored": {
+      "threw": "malformed database schema (workspace)"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/otherWorkspace": {
+    "restored": {
+      "threw": "snapshot belongs to a different workspace"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/notSqlite": {
+    "restored": {
+      "threw": "snapshot is not a SQLite database"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/missingSnapshot": {
+    "restored": {
+      "threw": "ENOENT: no such file or directory, open 'C:\\Users\\Shehr\\AppData\\Local\\Temp\\w05-locking-HlMVHe\\snapshot.sqlite'"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/snapshotIsLiveDatabase": {
+    "restored": {
+      "threw": "snapshot belongs to a different workspace"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "established",
+      "reason": ""
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/injectedPreviousCopyFailure": {
+    "restored": {
+      "threw": "injected previous copy failure"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "afterFailure": {
+      "restoredValid": {
+        "ok": true,
+        "retainedUncertainKeys": [
+          {
+            "id": "eff-2",
+            "businessKey": "bk-2",
+            "state": "held"
+          }
+        ],
+        "continuity": "reconciliation-required"
+      },
+      "continuity": "reconciliation-required",
+      "extraFiles": [],
+      "dispatch": {
+        "sent": false,
+        "outcome": "unknown",
+        "error": {
+          "code": "UNKNOWN"
+        }
+      }
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/injectedTornReplacementThenThrow": {
+    "restored": {
+      "threw": "injected torn replacement"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "afterFailure": {
+      "restoredValid": {
+        "ok": true,
+        "retainedUncertainKeys": [
+          {
+            "id": "eff-2",
+            "businessKey": "bk-2",
+            "state": "held"
+          }
+        ],
+        "continuity": "reconciliation-required"
+      },
+      "continuity": "reconciliation-required",
+      "extraFiles": [],
+      "dispatch": {
+        "sent": false,
+        "outcome": "unknown",
+        "error": {
+          "code": "UNKNOWN"
+        }
+      }
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/injectedStagedRevalidationFailure": {
+    "restored": {
+      "threw": "injected prepare failure"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "afterFailure": {
+      "restoredValid": {
+        "ok": true,
+        "retainedUncertainKeys": [
+          {
+            "id": "eff-2",
+            "businessKey": "bk-2",
+            "state": "held"
+          }
+        ],
+        "continuity": "reconciliation-required"
+      },
+      "continuity": "reconciliation-required",
+      "extraFiles": [],
+      "dispatch": {
+        "sent": false,
+        "outcome": "unknown",
+        "error": {
+          "code": "UNKNOWN"
+        }
+      }
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/injectedReopenFailure": {
+    "restored": {
+      "threw": "injected exec failure"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "afterFailure": {
+      "restoredValid": {
+        "ok": true,
+        "retainedUncertainKeys": [
+          {
+            "id": "eff-2",
+            "businessKey": "bk-2",
+            "state": "held"
+          }
+        ],
+        "continuity": "reconciliation-required"
+      },
+      "continuity": "reconciliation-required",
+      "extraFiles": [],
+      "dispatch": {
+        "sent": false,
+        "outcome": "unknown",
+        "error": {
+          "code": "UNKNOWN"
+        }
+      }
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore/injectedAccumulatorRebuildFailure": {
+    "restored": {
+      "threw": "injected prepare failure"
+    },
+    "extraFilesAfterRestore": [],
+    "ownerAfterRestore": {
+      "continuity": "established",
+      "reason": "",
+      "schemaVersion": 2,
+      "counts": {
+        "inbox": 1,
+        "runs": 1,
+        "events": 9,
+        "commands": 1,
+        "effects": 2,
+        "outbox": 1,
+        "receipts": 1
+      },
+      "journal": true,
+      "uncertain": [
+        "eff-2"
+      ]
+    },
+    "dispatchEff2": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "UNAVAILABLE",
+        "recovery": "admission stopped"
+      },
+      "executed": false
+    },
+    "afterFailure": {
+      "restoredValid": {
+        "ok": true,
+        "retainedUncertainKeys": [
+          {
+            "id": "eff-2",
+            "businessKey": "bk-2",
+            "state": "held"
+          }
+        ],
+        "continuity": "reconciliation-required"
+      },
+      "continuity": "reconciliation-required",
+      "extraFiles": [],
+      "dispatch": {
+        "sent": false,
+        "outcome": "unknown",
+        "error": {
+          "code": "UNKNOWN"
+        }
+      }
+    },
+    "closed": "closed",
+    "liveUnchanged": true,
+    "liveBefore": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "liveAfter": {
+      "userVersion": 2,
+      "authoritySeq": 14,
+      "inbox": 1
+    },
+    "reopen": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "reopenAgain": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database"
+    },
+    "extraFilesAtEnd": [],
+    "sendsAfterSetup": []
+  },
+  "L3-restore": "see L3-restore/*",
+  "L4-step-collision": {
+    "sameRunSameRev": {
+      "setup": {
+        "ok": true,
+        "id": "eff-9",
+        "duplicate": false
+      },
+      "first": {
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "recovery": "compensation ID is already used"
+        },
+        "executed": false
+      },
+      "stateUnchangedByFirst": true,
+      "approvalsAfterFirst": {
+        "approval-1": null
+      },
+      "replayCodes": {
+        "CONFLICT": 100
+      },
+      "fresh": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-3",
+        "outcome": "unknown"
+      },
+      "freshReplaySends": 0,
+      "sends": [
+        "comp-3:1"
+      ],
+      "continuity": "established",
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": ""
+      }
+    },
+    "sameRunOtherRev": {
+      "setup": {
+        "ok": true,
+        "id": "eff-9",
+        "duplicate": false
+      },
+      "first": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "stateUnchangedByFirst": null,
+      "approvalsAfterFirst": {
+        "approval-1": "comp-2"
+      },
+      "replayCodes": {
+        "duplicate": 100
+      },
+      "fresh": null,
+      "freshReplaySends": 0,
+      "sends": [
+        "comp-2:1"
+      ],
+      "continuity": "established",
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": ""
+      }
+    },
+    "otherRunSameRev": {
+      "setup": {
+        "ok": true,
+        "id": "eff-9",
+        "duplicate": false
+      },
+      "first": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "stateUnchangedByFirst": null,
+      "approvalsAfterFirst": {
+        "approval-1": "comp-2"
+      },
+      "replayCodes": {
+        "duplicate": 100
+      },
+      "fresh": null,
+      "freshReplaySends": 0,
+      "sends": [
+        "comp-2:1"
+      ],
+      "continuity": "established",
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": ""
+      }
+    }
+  },
+  "L5-restore-crash": {
+    "staged": {
+      "childExit": 86,
+      "childStdout": "",
+      "childStderr": "",
+      "leftovers": [
+        "owner.sqlite.restore-7e74a0cb-da01-4037-b20d-196f2be0cd2f.sqlite"
+      ],
+      "sendsByChild": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "next": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "schemaVersion": 2,
+        "effects": [
+          "eff-1:settled:1",
+          "eff-2:held:1"
+        ],
+        "uncertain": [
+          "eff-2"
+        ],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "recover": {
+          "unknown": [
+            "eff-2"
+          ],
+          "missed": []
+        },
+        "reopen": {
+          "opened": true,
+          "continuity": "established",
+          "reason": ""
+        }
+      },
+      "sendsAfterRestart": [],
+      "operatorRecovery": null
+    },
+    "previous": {
+      "childExit": 86,
+      "childStdout": "",
+      "childStderr": "",
+      "leftovers": [
+        "owner.sqlite.previous-10e086e1-33e9-4e21-b1a7-c99c4bb13728.sqlite",
+        "owner.sqlite.restore-89255040-2ca1-41eb-b819-9094e37f8e44.sqlite"
+      ],
+      "sendsByChild": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "next": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "schemaVersion": 2,
+        "effects": [
+          "eff-1:settled:1",
+          "eff-2:held:1"
+        ],
+        "uncertain": [
+          "eff-2"
+        ],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "recover": {
+          "unknown": [
+            "eff-2"
+          ],
+          "missed": []
+        },
+        "reopen": {
+          "opened": true,
+          "continuity": "established",
+          "reason": ""
+        }
+      },
+      "sendsAfterRestart": [],
+      "operatorRecovery": null
+    },
+    "torn": {
+      "childExit": 86,
+      "childStdout": "",
+      "childStderr": "",
+      "leftovers": [
+        "owner.sqlite.previous-b5a5271a-959f-4401-95a5-0db5075fd365.sqlite",
+        "owner.sqlite.restore-264e932f-5d20-4812-9520-633c8f43ea85.sqlite",
+        "owner.sqlite.restore-264e932f-5d20-4812-9520-633c8f43ea85.sqlite-shm",
+        "owner.sqlite.restore-264e932f-5d20-4812-9520-633c8f43ea85.sqlite-wal"
+      ],
+      "sendsByChild": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "next": {
+        "opened": false,
+        "threw": "database disk image is malformed"
+      },
+      "sendsAfterRestart": [],
+      "operatorRecovery": {
+        "opened": true,
+        "continuity": "established",
+        "reason": ""
+      }
+    },
+    "replaced": {
+      "childExit": 86,
+      "childStdout": "",
+      "childStderr": "",
+      "leftovers": [
+        "owner.sqlite.previous-9e74e781-26f7-4363-8b48-2373de293638.sqlite",
+        "owner.sqlite.restore-a5dad196-2edf-4b74-bcee-65308f8728ab.sqlite",
+        "owner.sqlite.restore-a5dad196-2edf-4b74-bcee-65308f8728ab.sqlite-shm",
+        "owner.sqlite.restore-a5dad196-2edf-4b74-bcee-65308f8728ab.sqlite-wal"
+      ],
+      "sendsByChild": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "next": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "schemaVersion": 2,
+        "effects": [
+          "eff-1:settled:1"
+        ],
+        "uncertain": [],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "missing",
+          "error": {
+            "code": "INVALID"
+          }
+        },
+        "recover": {
+          "unknown": [],
+          "missed": []
+        },
+        "reopen": {
+          "opened": true,
+          "continuity": "reconciliation-required",
+          "reason": "database was restored from an older snapshot"
+        }
+      },
+      "sendsAfterRestart": [],
+      "operatorRecovery": null
+    },
+    "reopening": {
+      "childExit": 86,
+      "childStdout": "",
+      "childStderr": "",
+      "leftovers": [
+        "owner.sqlite.previous-db80bf7f-535c-43bf-a917-c14105ae6325.sqlite",
+        "owner.sqlite.restore-e5a06df0-54a4-45f3-a93b-ddecd17114d0.sqlite",
+        "owner.sqlite.restore-e5a06df0-54a4-45f3-a93b-ddecd17114d0.sqlite-shm",
+        "owner.sqlite.restore-e5a06df0-54a4-45f3-a93b-ddecd17114d0.sqlite-wal"
+      ],
+      "sendsByChild": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "next": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "schemaVersion": 2,
+        "effects": [
+          "eff-1:settled:1"
+        ],
+        "uncertain": [],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "missing",
+          "error": {
+            "code": "INVALID"
+          }
+        },
+        "recover": {
+          "unknown": [],
+          "missed": []
+        },
+        "reopen": {
+          "opened": true,
+          "continuity": "reconciliation-required",
+          "reason": "database was restored from an older snapshot"
+        }
+      },
+      "sendsAfterRestart": [],
+      "operatorRecovery": null
+    }
+  }
+}

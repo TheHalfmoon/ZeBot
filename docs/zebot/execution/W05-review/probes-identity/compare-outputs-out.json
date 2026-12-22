@@ -1,0 +1,53 @@
+﻿{
+  "restore-new-R1": {
+    "lines": [
+      547,
+      547
+    ],
+    "differing": 2,
+    "first": [
+      {
+        "line": 30,
+        "previous": "      \"snapshotPath\": \"C:\\\\USERS\\\\SHEHR\\\\APPDATA\\\\LOCAL\\\\TEMP\\\\W05-RESTORE-JJA1MM\\\\DATA\\\\OWNER.SQLITE\",",
+        "current": "      \"snapshotPath\": \"C:\\\\USERS\\\\SHEHR\\\\APPDATA\\\\LOCAL\\\\TEMP\\\\W05-RESTORE-ZB9FNG\\\\DATA\\\\OWNER.SQLITE\","
+      },
+      {
+        "line": 108,
+        "previous": "      \"snapshotPath\": \"C:\\\\Users\\\\Shehr\\\\AppData\\\\Local\\\\Temp\\\\W08AA7~1\\\\data\\\\OWNER~1.SQL\",",
+        "current": "      \"snapshotPath\": \"C:\\\\Users\\\\Shehr\\\\AppData\\\\Local\\\\Temp\\\\W04B18~1\\\\data\\\\OWNER~1.SQL\","
+      }
+    ]
+  },
+  "restore-new-R2": {
+    "lines": [
+      793,
+      793
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "restore-new-R3": {
+    "lines": [
+      279,
+      279
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "restore-new-R4": {
+    "lines": [
+      53,
+      53
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "observer-trace": {
+    "lines": [
+      40,
+      40
+    ],
+    "differing": 0,
+    "first": []
+  }
+}

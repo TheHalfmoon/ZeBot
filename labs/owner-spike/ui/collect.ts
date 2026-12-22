@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { trial } from "../controls.ts";
 import { calibrate } from "../observer.ts";
 import { digest } from "../index.ts";
+import { historicalDigest } from "./historical-harness.ts";
 import { wrapperDigest } from "./qualify.ts";
 import { startOwner } from "./owner-host.ts";
 
@@ -186,7 +187,7 @@ const appFiles = inventory(app);
 const runtimeFiles = inventory(join(electron, "..")).map((file) => ({ ...file, path: "electron/" + file.path }));
 write("candidate-inventory.json", {
   candidate,
-  harness: digest(),
+  harness: historicalDigest(),
   wrapper: wrapperDigest(),
   files: appFiles,
   changedUpstreamFiles: 0,
@@ -275,7 +276,7 @@ const controls = calibrate();
 const rows = await trial(candidate);
 write("fault-ledger.json", {
   candidate,
-  harness: digest(),
+  harness: historicalDigest(),
   observer: controls,
   observerSource: "labs/owner-spike/observer.ts reads the independent target directory",
   rows,

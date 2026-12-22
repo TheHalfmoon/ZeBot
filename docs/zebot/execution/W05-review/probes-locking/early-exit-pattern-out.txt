@@ -1,0 +1,10 @@
+Locking-review probe L7 result.
+
+Command: node --test docs/zebot/execution/W05-review/probes-locking/early-exit-pattern.test.mjs
+Started 2026-12-21 23:16:29 (UTC+3). The test runner (pid 25664) and the test file process (pid 15772) were still
+running after 214 s, with no test result written. The reviewer stopped both processes with Stop-Process -Force.
+Recorded exit: -1 after 214.5 s (killed). node --test printed no output before it was stopped.
+
+Interpretation: when the child exits before printing 'holding', the wait rejects, and the finally block then waits
+for an 'exit' event that has already been emitted. The child's stdin pipe stays open in the parent, so the event loop
+never drains and node:test neither fails nor finishes. acceptance/W05.test.mjs lines 263 to 275 use the same pattern.

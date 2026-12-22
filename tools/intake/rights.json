@@ -828,6 +828,62 @@
         "AW01",
         "Q16"
       ]
+    },
+    {
+      "unit": "C14",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "blob": "c20a76125e06431a708ad635eb47947e5add8069",
+      "symbols": ["EffectOutboxV2", "PROCESS_BOUND_EFFECT_TYPES"],
+      "destination": "apps/owner/consumer.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Keep the rule that a consumed effect still running after process loss becomes unknown_outcome. Remove CoreBridge activation and the Build-only effect union. A sent effect without a receipt is held and never resent automatically.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": ["AW05", "PN14"]
+    },
+    {
+      "unit": "C15",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/CommandReceiptStore.ts",
+      "blob": "c2b4ea238d5b5f3dcbf4e0dbaf396586a5d66e96",
+      "symbols": ["CommandReceiptStoreV2"],
+      "destination": "apps/owner/index.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Keep insert-if-absent command receipts and lookup by command ID. Add the workspace principal and bind the receipt to the content digest.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": ["AW05"]
+    },
+    {
+      "unit": "C16",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
+      "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
+      "symbols": ["reconcileOrphanedRunReceipts"],
+      "destination": "apps/owner/reader.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Read stored receipts through an independent read-only connection instead of the Build-only ledger. Missing evidence stays unresolved.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": ["AW05"]
+    },
+    {
+      "unit": "C75",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/shared/src/nodeSqliteClient.ts",
+      "blob": "a5f58e66773f162473b212e3e4f5f313fcbb95bb",
+      "symbols": ["SqliteClientConfig", "layer"],
+      "destination": "apps/owner/store.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Keep the node:sqlite connection, WAL, synchronous FULL and BEGIN IMMEDIATE writes on one owner connection. Replace the Effect layer and workers with synchronous calls. Synthetic SQLite only; personal data stays disabled until an encrypted driver is qualified.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": ["AW05"]
     }
   ],
   "dependencyNotices": [

@@ -220,7 +220,11 @@
         "followupDecision": "pass",
         "finalDecision": "pass",
         "unresolvedCriticalFindings": [],
-        "remainingNoncriticalFindings": ["W03-R13", "W03-R14", "W03-R15: addressed after the final review by a codegen consistency check"]
+        "remainingNoncriticalFindings": [
+          "W03-R13",
+          "W03-R14",
+          "W03-R15: addressed after the final review by a codegen consistency check"
+        ]
       },
       "next": "W04 identity and capability checks"
     },
@@ -287,7 +291,10 @@
         "closingDecision": "pass",
         "recheckDecision": "pass",
         "unresolvedCriticalFindings": [],
-        "remainingNoncriticalFindings": ["W04-R10: deferred to W05 and W46", "W04-R12: red baseline transcript, documented"]
+        "remainingNoncriticalFindings": [
+          "W04-R10: deferred to W05 and W46",
+          "W04-R12: red baseline transcript, documented"
+        ]
       },
       "next": "W05 durable owner and journal"
     },
@@ -313,24 +320,67 @@
         "C35",
         "C75"
       ],
-      "state": "eligible",
+      "state": "verified-synthetic",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W05.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
-        "node tools/intake/parity.ts --order W05 --offline"
+        "node tools/intake/parity.ts --order W05 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
+      "results": "Windows development machine, synthetic data: frozen install, typecheck, W05 47/47, acceptance 121/121, strict parity for W01 to W05, composition check, intake check and recovery check passed. Durable acknowledgement p95 9.97 ms over 200 samples; reopen after crash 64.14 ms; reconstruction of 1,000 occurrences and 256 queued runs 114.3 ms. Replaying the same event 100 times after a crash following dispatch produced outcome unknown and one observer send in total.",
+      "failures": [
+        "red baseline: acceptance/W05.test.mjs failed before apps/owner/index.ts existed, recorded with Node v24.19.0",
+        "independent reviews failed before fixes: initial review, final review, recheck and migration review",
+        "migration review: AW05 single-owner case failed intermittently because the holder process lost its lock after garbage collection (W05-R43); fixed"
+      ],
       "skipped": [
-        "not run"
+        "personal data remains disabled until a qualified encrypted driver and WAL/restore proof exist",
+        "W04-R10 remains open and not fully resolved until W46 obligations are independently verified",
+        "W05-R12: whole-machine restore and witness forgery with the adjacent key are assigned to W46",
+        "physical and production qualification are not claimed"
       ],
-      "receipts": [],
+      "receipts": [
+        "W05.md",
+        "W05-evidence/red.txt",
+        "W05-evidence/w05-test.txt",
+        "W05-evidence/acceptance.txt",
+        "W05-evidence/parity-W05.txt",
+        "W05-evidence/compose-check.txt",
+        "W05-evidence/rollback.txt",
+        "W05-evidence/observer-traces.json",
+        "W05-evidence/durability-timing.json",
+        "W05-evidence/scale-timing.json",
+        "W05-evidence/reconstruction-timing.json",
+        "W05-review/independent-review.json",
+        "W05-review/independent-review-followup.json",
+        "W05-review/independent-review-final.json",
+        "W05-review/independent-review-recheck.json",
+        "W05-review/independent-review-confirmation.json",
+        "W05-review/independent-review-closing.json",
+        "W05-review/independent-review-migration.json",
+        "W05-review/independent-review-locking.json",
+        "W05-review/independent-review-restore.json",
+        "W05-review/independent-review-recovery-final.json",
+        "W05-review/independent-review-identity.json"
+      ],
       "rollback": "Stop admission, drain queued reads, retain uncertain keys and restore compatible database snapshot.",
       "blockers": [],
-      "next": "Implement durable owner and journal"
+      "next": "W06, W11, W12, W13, W19 and W46 are eligible",
+      "independentReview": {
+        "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+        "agentId": "b078ea43-5a2d-4ec3-8a2e-f58d6852e005",
+        "initialAgentId": "d5db8cda-03ce-4803-8475-f8d6fe29ce81",
+        "identityDecision": "pass",
+        "recoveryFinalDecision": "pass with findings",
+        "unresolvedCriticalFindings": [],
+        "remainingNoncriticalFindings": [
+          "W05-R12: assigned to W46",
+          "W04-R10: open until W46 is independently verified"
+        ]
+      }
     },
     "W06": {
       "order": "W06",
@@ -345,7 +395,7 @@
         "C08",
         "C22"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -358,7 +408,7 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "not run; eligible after W05"
       ],
       "receipts": [],
       "rollback": "Remove fixture grant and generated local report.",
@@ -401,7 +451,7 @@
         "C47",
         "C54"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -414,7 +464,7 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "not run; eligible after W05"
       ],
       "receipts": [],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
@@ -459,7 +509,7 @@
         "C32",
         "C53"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -472,7 +522,7 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "not run; eligible after W05"
       ],
       "receipts": [],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
@@ -509,7 +559,7 @@
         "C62",
         "C70"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -522,7 +572,7 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "not run; eligible after W05"
       ],
       "receipts": [],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
@@ -553,7 +603,7 @@
         "C26",
         "C27"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -568,7 +618,7 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "not run; eligible after W05"
       ],
       "receipts": [],
       "rollback": "Revoke session generation and unpair affected worker.",
@@ -597,7 +647,7 @@
         "C18",
         "C26"
       ],
-      "state": "blocked",
+      "state": "eligible",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -610,7 +660,7 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "not run; eligible after W05"
       ],
       "receipts": [],
       "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",

@@ -1,0 +1,597 @@
+{
+  "C1-reserved-compensation-paths": {
+    "validGenericDispatchThenReplays": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "first": {
+          "sent": true,
+          "outcome": "unknown"
+        },
+        "again": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "viaCompensate": {
+          "ok": true,
+          "executed": false,
+          "duplicate": true,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        }
+      },
+      "sends": 1,
+      "permitUntil": 1797843602000,
+      "finalState": "held",
+      "continuityAfter": "established"
+    },
+    "originalGrantRevoked": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "originalGrantExpiresIn500ms": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": true,
+        "outcome": "unknown"
+      },
+      "sends": 1,
+      "permitUntil": 1797843600500,
+      "finalState": "held",
+      "continuityAfter": "established"
+    },
+    "approverSessionRevoked": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "principalSessionRevoked": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "approverRemovedFromConfiguration": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "approvalExpiredAfter11Minutes": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "dispatch": {
+          "sent": false,
+          "outcome": "denied",
+          "error": {
+            "code": "DENIED"
+          }
+        },
+        "newApproval": {
+          "ok": true
+        },
+        "retryWithNewApprovalAndId": {
+          "ok": true,
+          "executed": true,
+          "duplicate": false,
+          "compensation": "comp-2",
+          "outcome": "unknown"
+        }
+      },
+      "sends": 1,
+      "permitUntil": 1797844262000,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "runStopped": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "stop": true,
+        "dispatch": {
+          "sent": false,
+          "outcome": "cancelled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "admissionStopped": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "admission-stopped",
+        "error": {
+          "code": "UNAVAILABLE"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "established"
+    },
+    "resumeViaCompensateSameIdAndApproval": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": true,
+        "executed": true,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "unknown"
+      },
+      "sends": 1,
+      "permitUntil": 1797843602000,
+      "finalState": "held",
+      "continuityAfter": "established"
+    },
+    "resumeViaCompensateOtherApproval": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "reserved"
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "established"
+    },
+    "resumeViaCompensateOtherId": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "reserved"
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "established"
+    },
+    "resumeAfterGrantRevokedViaCompensate": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": false,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "denied"
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "decisionRowExpiryEdited": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "continuity": "reconciliation-required",
+        "dispatch": {
+          "sent": false,
+          "outcome": "reconciliation-required",
+          "error": {
+            "code": "UNAVAILABLE"
+          }
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "reconciliation-required"
+    }
+  },
+  "C2-compensate-continuity-lost": {
+    "beforeCompensate": {
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false
+      },
+      "sends": 0,
+      "compensation": null,
+      "approvalUsedBy": null,
+      "decisions": 0,
+      "afterWitnessRestored": {
+        "continuity": "established",
+        "compensate": {
+          "ok": true,
+          "executed": true,
+          "duplicate": false,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        },
+        "sends": 1
+      }
+    },
+    "betweenReservationAndDispatch": {
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false,
+        "duplicate": false,
+        "compensation": "comp-1",
+        "outcome": "reconciliation-required"
+      },
+      "retry": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1"
+      },
+      "viaDispatch": {
+        "sent": false,
+        "outcome": "reconciliation-required",
+        "error": {
+          "code": "UNAVAILABLE"
+        }
+      },
+      "sends": 0,
+      "compensation": "reserved",
+      "approvalUsedBy": "comp-1",
+      "afterWitnessRestored": {
+        "continuity": "established",
+        "resume": {
+          "ok": true,
+          "executed": true,
+          "duplicate": true,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        },
+        "sends": 1,
+        "replay": {
+          "ok": true,
+          "executed": false,
+          "duplicate": true,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        },
+        "sendsAfterReplay": 1
+      }
+    }
+  },
+  "C3-compose-import-side-effects": {
+    "tcpListen": {
+      "exit": 1,
+      "ms": 340,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "httpListen": {
+      "exit": 1,
+      "ms": 378,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "outboundConnect": {
+      "exit": 1,
+      "ms": 1284,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"TCPWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "udpBind": {
+      "exit": 1,
+      "ms": 306,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:events:505\r\n    throw er; // Unhandled 'error' event\r\n    ^\r\n\r\nError: bind ERR_ACCESS_DENIED Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at node:dgr"
+      ],
+      "markerWritten": false
+    },
+    "refInterval": {
+      "exit": 1,
+      "ms": 1298,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "unrefInterval": {
+      "exit": 1,
+      "ms": 1312,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenUnrefTimer": {
+      "exit": 1,
+      "ms": 360,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "deferredIntervalImmediateChain": {
+      "exit": 1,
+      "ms": 1290,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenImmediateChain": {
+      "exit": 1,
+      "ms": 309,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenPromiseChain": {
+      "exit": 1,
+      "ms": 328,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "fsWatch": {
+      "exit": 1,
+      "ms": 1291,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"FSEVENTWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "fsWatchFile": {
+      "exit": 1,
+      "ms": 1312,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"STATWATCHER\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "sigintHandler": {
+      "exit": 1,
+      "ms": 1281,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[\"SIGNALWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "exitHandler": {
+      "exit": 1,
+      "ms": 1369,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "stdinResume": {
+      "exit": 1,
+      "ms": 1238,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"PIPEWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "childProcess": {
+      "exit": 1,
+      "ms": 297,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/child_process:437\r\n  const err = this._handle.spawn(\r\n                           ^\r\n\r\nError: Access to this API has been restricted. Use --allow-child-process to manage permission"
+      ],
+      "markerWritten": false
+    },
+    "worker": {
+      "exit": 1,
+      "ms": 338,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/worker:284\r\n    this[kHandle] = new WorkerImpl(url,\r\n                    ^\r\n\r\nError: Access to this API has been restricted. Use --allow-worker to manage permissions.\r\n    at new "
+      ],
+      "markerWritten": false
+    },
+    "writesFile": {
+      "exit": 1,
+      "ms": 313,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:fs:3028\r\n    return binding.writeFileUtf8(\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-fs-write to manage permissions.\r\n    at writeFileSync (node:f"
+      ],
+      "markerWritten": false
+    },
+    "busyLoop": {
+      "exit": 1,
+      "ms": 15150,
+      "rejected": true,
+      "failures": [
+        "composition import did not finish within 15 seconds; it may have started a service"
+      ],
+      "markerWritten": false
+    },
+    "topLevelAwaitForever": {
+      "exit": 1,
+      "ms": 289,
+      "rejected": true,
+      "failures": [
+        "composition import failed: Warning: Detected unsettled top-level await at file:///C:/Users/Shehr/AppData/Local/Temp/w05-cc-topLevelAwai-9GJQDo/[eval1]:10\r\n    const module = await import(\"file:///C:/Users/Shehr/AppData/L"
+      ],
+      "markerWritten": false
+    },
+    "noSideEffect": {
+      "exit": 0,
+      "ms": 1329,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    }
+  },
+  "C4-witness-wal": {
+    "persistentJournalMode": "wal",
+    "commits": 8,
+    "anyRollbackJournalAtCommit": false,
+    "walPresentAtEveryCommit": true,
+    "filesWhileOpen": [
+      "authority-witness.sqlite",
+      "authority-witness.sqlite-wal",
+      "authority-witness.sqlite-shm",
+      "authority-witness.key"
+    ],
+    "filesAfterClose": [
+      "authority-witness.sqlite",
+      "authority-witness.key"
+    ]
+  },
+  "C5-lost-witness-write-wal": {
+    "continuity": "reconciliation-required",
+    "reason": "protected authority state does not match the database",
+    "redispatch": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "sends": 1
+  },
+  "C6-refusal-codes": {
+    "first": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "second": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "sends": 0
+  }
+}

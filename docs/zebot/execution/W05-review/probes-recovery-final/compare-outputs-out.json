@@ -1,0 +1,177 @@
+﻿{
+  "crash-matrix": {
+    "lines": [
+      1487,
+      1487
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "closing-crash": {
+    "lines": [
+      471,
+      471
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "observer-trace": {
+    "lines": [
+      40,
+      40
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "migration-new": {
+    "lines": [
+      672,
+      672
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "id-collision": {
+    "lines": [
+      14,
+      14
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "closing-new": {
+    "lines": [
+      659,
+      659
+    ],
+    "differing": 1,
+    "first": [
+      {
+        "line": 556,
+        "restore": "        \"composition import failed: Warning: Detected unsettled top-level await at fil<tmp>-wLKlt2/[eval1]:10\\r\"",
+        "final": "        \"composition import failed: Warning: Detected unsettled top-level await at fil<tmp>-h8WskP/[eval1]:10\\r\""
+      }
+    ]
+  },
+  "probes-recheck": {
+    "lines": [
+      179,
+      179
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "followup-recheck": {
+    "lines": [
+      131,
+      131
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "commit-window-recheck": {
+    "lines": [
+      14,
+      14
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "midsession-recheck": {
+    "lines": [
+      23,
+      23
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "final-recheck": {
+    "lines": [
+      342,
+      342
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "recheck-new": {
+    "lines": [
+      403,
+      403
+    ],
+    "differing": 4,
+    "first": [
+      {
+        "line": 151,
+        "restore": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at fil<tmp>-nV1cdW/fake-policy/index.js:2:16\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-nV1cdW/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "final": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at fil<tmp>-8Me5mt/fake-policy/index.js:2:16\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-8Me5mt/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      },
+      {
+        "line": 181,
+        "restore": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at Timeout._onTimeout (fil<tmp>-utJgxM/fake-policy/index.js:2:33)\\r\\n    at listOnTimeout (node:internal/timers:685:17)\\r\\n    at process.processTimers (node:internal/timers:618:7) {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "final": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at Timeout._onTimeout (fil<tmp>-weKbYI/fake-policy/index.js:2:33)\\r\\n    at listOnTimeout (node:internal/timers:685:17)\\r\\n    at process.processTimers (node:internal/timers:618:7) {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      },
+      {
+        "line": 201,
+        "restore": "        \"composition import failed: node:internal/child_process:437\\r\\n  const err = this._handle.spawn(\\r\\n                           ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-child-process to manage permissions.\\r\\n    at ChildProcess.spawn (node:internal/child_process:437:28)\\r\\n    at spawn (node:child_process:860:9)\\r\\n    at fil<tmp>-ItFHoA/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-ItFHoA/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'ChildProcess',\\r\\n  resource: 'C:\\\\\\\\Users\\\\\\\\Shehr\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\zebot-w02-sources\\\\\\\\node\\\\\\\\node-v26.12.1-win-x64\\\\\\\\node.exe'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "final": "        \"composition import failed: node:internal/child_process:437\\r\\n  const err = this._handle.spawn(\\r\\n                           ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-child-process to manage permissions.\\r\\n    at ChildProcess.spawn (node:internal/child_process:437:28)\\r\\n    at spawn (node:child_process:860:9)\\r\\n    at fil<tmp>-a7MY9B/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-a7MY9B/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'ChildProcess',\\r\\n  resource: 'C:\\\\\\\\Users\\\\\\\\Shehr\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\zebot-w02-sources\\\\\\\\node\\\\\\\\node-v26.12.1-win-x64\\\\\\\\node.exe'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      },
+      {
+        "line": 211,
+        "restore": "        \"composition import failed: node:fs:3028\\r\\n    return binding.writeFileUtf8(\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-fs-write to manage permissions.\\r\\n    at writeFileSync (node:fs:3028:20)\\r\\n    at fil<tmp>-xeCi07/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-xeCi07/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'FileSystemWrite',\\r\\n  resource: '\\\\\\\\\\\\\\\\?\\\\\\\\<tmp>-xeCi07\\\\\\\\fake-policy\\\\\\\\import-marker.txt'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "final": "        \"composition import failed: node:fs:3028\\r\\n    return binding.writeFileUtf8(\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-fs-write to manage permissions.\\r\\n    at writeFileSync (node:fs:3028:20)\\r\\n    at fil<tmp>-6L4OC8/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-6L4OC8/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'FileSystemWrite',\\r\\n  resource: '\\\\\\\\\\\\\\\\?\\\\\\\\<tmp>-6L4OC8\\\\\\\\fake-policy\\\\\\\\import-marker.txt'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      }
+    ]
+  },
+  "confirm-new": {
+    "lines": [
+      597,
+      597
+    ],
+    "differing": 1,
+    "first": [
+      {
+        "line": 540,
+        "restore": "        \"composition import failed: Warning: Detected unsettled top-level await at fil<tmp>-Zrmrqm/[eval1]:10\\r\\n    const module = await import(\\\"file:///C:/Users/Shehr/AppData/L\"",
+        "final": "        \"composition import failed: Warning: Detected unsettled top-level await at fil<tmp>-c4Bk7K/[eval1]:10\\r\\n    const module = await import(\\\"file:///C:/Users/Shehr/AppData/L\""
+      }
+    ]
+  },
+  "locking-new": {
+    "lines": [
+      1484,
+      1484
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "live-path-restore": {
+    "lines": [
+      45,
+      45
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "double-fault-restore": {
+    "lines": [
+      24,
+      24
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "durability-timing": {
+    "lines": [
+      8,
+      8
+    ],
+    "differing": 1,
+    "first": [
+      {
+        "line": 5,
+        "restore": "  \"p95Ms\": 12.192399999999907,",
+        "final": "  \"p95Ms\": 6.397799999999961,"
+      }
+    ]
+  }
+}

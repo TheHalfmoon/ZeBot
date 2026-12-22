@@ -1,0 +1,249 @@
+﻿{
+  "crash-matrix": {
+    "lines": [
+      1487,
+      1487
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "closing-crash": {
+    "lines": [
+      471,
+      471
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "observer-trace": {
+    "lines": [
+      40,
+      40
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "migration-M1": {
+    "lines": [
+      128,
+      128
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "migration-M2": {
+    "lines": [
+      174,
+      174
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "migration-M3": {
+    "lines": [
+      284,
+      294
+    ],
+    "differing": 155,
+    "first": [
+      {
+        "line": 139,
+        "migration": "        \"threw\": \"database is not open\"",
+        "locking": "        \"continuity\": \"established\","
+      },
+      {
+        "line": 140,
+        "migration": "      },",
+        "locking": "        \"schemaVersion\": 2"
+      },
+      {
+        "line": 141,
+        "migration": "      \"submitAfter\": {",
+        "locking": "      },"
+      },
+      {
+        "line": 142,
+        "migration": "        \"threw\": \"database is not open\"",
+        "locking": "      \"submitAfter\": {"
+      },
+      {
+        "line": 143,
+        "migration": "      },",
+        "locking": "        \"ok\": false,"
+      },
+      {
+        "line": 144,
+        "migration": "      \"compensate\": {",
+        "locking": "        \"error\": {"
+      }
+    ]
+  },
+  "migration-M4": {
+    "lines": [
+      77,
+      82
+    ],
+    "differing": 24,
+    "first": [
+      {
+        "line": 59,
+        "migration": "        \"threw\": \"UNIQUE constraint failed: effect.run, effect.step, effect.rev\"",
+        "locking": "        \"ok\": false,"
+      },
+      {
+        "line": 60,
+        "migration": "      },",
+        "locking": "        \"error\": {"
+      },
+      {
+        "line": 61,
+        "migration": "      \"continuity\": \"established\",",
+        "locking": "          \"code\": \"CONFLICT\","
+      },
+      {
+        "line": 62,
+        "migration": "      \"approvalUse\": {",
+        "locking": "          \"recovery\": \"compensation ID is already used\""
+      },
+      {
+        "line": 63,
+        "migration": "        \"approval-1\": null",
+        "locking": "        },"
+      },
+      {
+        "line": 64,
+        "migration": "      },",
+        "locking": "        \"executed\": false"
+      }
+    ]
+  },
+  "id-collision": {
+    "lines": [
+      14,
+      14
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "closing-K1": {
+    "lines": [
+      331,
+      331
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "closing-K2": {
+    "lines": [
+      23,
+      23
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "closing-K3": {
+    "lines": [
+      29,
+      29
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "probes-recheck": {
+    "lines": [
+      179,
+      179
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "followup-recheck": {
+    "lines": [
+      131,
+      131
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "commit-window-recheck": {
+    "lines": [
+      14,
+      14
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "midsession-recheck": {
+    "lines": [
+      23,
+      23
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "final-recheck": {
+    "lines": [
+      342,
+      342
+    ],
+    "differing": 0,
+    "first": []
+  },
+  "recheck-new": {
+    "lines": [
+      403,
+      403
+    ],
+    "differing": 4,
+    "first": [
+      {
+        "line": 151,
+        "migration": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at fil<tmp>-9zLffR/fake-policy/index.js:2:16\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-9zLffR/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "locking": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at fil<tmp>-crnCwS/fake-policy/index.js:2:16\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-crnCwS/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      },
+      {
+        "line": 181,
+        "migration": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at Timeout._onTimeout (fil<tmp>-QDN3Qy/fake-policy/index.js:2:33)\\r\\n    at listOnTimeout (node:internal/timers:685:17)\\r\\n    at process.processTimers (node:internal/timers:618:7) {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "locking": "        \"composition import failed: node:net:2324\\r\\n      err = handle.bind6(address, port, flags);\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\\r\\n    at createServerHandle (node:net:2324:20)\\r\\n    at Server.setupListenHandle [as _listen2] (node:net:2352:14)\\r\\n    at listenInCluster (node:net:2499:12)\\r\\n    at Server.listen (node:net:2624:7)\\r\\n    at Timeout._onTimeout (fil<tmp>-2BenVI/fake-policy/index.js:2:33)\\r\\n    at listOnTimeout (node:internal/timers:685:17)\\r\\n    at process.processTimers (node:internal/timers:618:7) {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'Net',\\r\\n  resource: ''\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      },
+      {
+        "line": 201,
+        "migration": "        \"composition import failed: node:internal/child_process:437\\r\\n  const err = this._handle.spawn(\\r\\n                           ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-child-process to manage permissions.\\r\\n    at ChildProcess.spawn (node:internal/child_process:437:28)\\r\\n    at spawn (node:child_process:860:9)\\r\\n    at fil<tmp>-gxnUrk/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-gxnUrk/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'ChildProcess',\\r\\n  resource: 'C:\\\\\\\\Users\\\\\\\\Shehr\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\zebot-w02-sources\\\\\\\\node\\\\\\\\node-v26.12.1-win-x64\\\\\\\\node.exe'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "locking": "        \"composition import failed: node:internal/child_process:437\\r\\n  const err = this._handle.spawn(\\r\\n                           ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-child-process to manage permissions.\\r\\n    at ChildProcess.spawn (node:internal/child_process:437:28)\\r\\n    at spawn (node:child_process:860:9)\\r\\n    at fil<tmp>-Dr3oCi/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-Dr3oCi/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'ChildProcess',\\r\\n  resource: 'C:\\\\\\\\Users\\\\\\\\Shehr\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\zebot-w02-sources\\\\\\\\node\\\\\\\\node-v26.12.1-win-x64\\\\\\\\node.exe'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      },
+      {
+        "line": 211,
+        "migration": "        \"composition import failed: node:fs:3028\\r\\n    return binding.writeFileUtf8(\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-fs-write to manage permissions.\\r\\n    at writeFileSync (node:fs:3028:20)\\r\\n    at fil<tmp>-azW7B3/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-azW7B3/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'FileSystemWrite',\\r\\n  resource: '\\\\\\\\\\\\\\\\?\\\\\\\\<tmp>-azW7B3\\\\\\\\fake-policy\\\\\\\\import-marker.txt'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\"",
+        "locking": "        \"composition import failed: node:fs:3028\\r\\n    return binding.writeFileUtf8(\\r\\n                   ^\\r\\n\\r\\nError: Access to this API has been restricted. Use --allow-fs-write to manage permissions.\\r\\n    at writeFileSync (node:fs:3028:20)\\r\\n    at fil<tmp>-moPSeZ/fake-policy/index.js:2:1\\r\\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\\r\\n    at async node:internal/modules/esm/loader:650:26\\r\\n    at async fil<tmp>-moPSeZ/[eval1]:10:20 {\\r\\n  code: 'ERR_ACCESS_DENIED',\\r\\n  permission: 'FileSystemWrite',\\r\\n  resource: '\\\\\\\\\\\\\\\\?\\\\\\\\<tmp>-moPSeZ\\\\\\\\fake-policy\\\\\\\\import-marker.txt'\\r\\n}\\r\\n\\r\\nNode.js v26.12.1\""
+      }
+    ]
+  },
+  "confirm-new": {
+    "lines": [
+      597,
+      597
+    ],
+    "differing": 1,
+    "first": [
+      {
+        "line": 540,
+        "migration": "        \"composition import failed: Warning: Detected unsettled top-level await at fil<tmp>-9GJQDo/[eval1]:10\\r\\n    const module = await import(\\\"file:///C:/Users/Shehr/AppData/L\"",
+        "locking": "        \"composition import failed: Warning: Detected unsettled top-level await at fil<tmp>-SIrGCQ/[eval1]:10\\r\\n    const module = await import(\\\"file:///C:/Users/Shehr/AppData/L\""
+      }
+    ]
+  },
+  "durability-timing": {
+    "lines": [
+      8,
+      8
+    ],
+    "differing": 1,
+    "first": [
+      {
+        "line": 5,
+        "migration": "  \"p95Ms\": 10.013200000000097,",
+        "locking": "  \"p95Ms\": 19.243799999999965,"
+      }
+    ]
+  }
+}

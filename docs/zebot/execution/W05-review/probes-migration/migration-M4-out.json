@@ -1,0 +1,77 @@
+{
+  "M4-compensation-id-collisions": {
+    "cancelledCompensationId": {
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "recovery": "compensation ID is already used"
+        },
+        "executed": false
+      },
+      "continuity": "established",
+      "approvalUse": {
+        "approval-1": "comp-1",
+        "approval-2": null
+      },
+      "fallbackWithFreshId": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-77",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-77:1"
+      ]
+    },
+    "actionEffectId": {
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "recovery": "compensation ID is already used"
+        },
+        "executed": false
+      },
+      "continuity": "established",
+      "approvalUse": {
+        "approval-1": null
+      },
+      "fallbackWithFreshId": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-77",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-77:1"
+      ]
+    },
+    "actionStepCollision": {
+      "setup": {
+        "ok": true,
+        "id": "eff-9",
+        "duplicate": false
+      },
+      "result": {
+        "threw": "UNIQUE constraint failed: effect.run, effect.step, effect.rev"
+      },
+      "continuity": "established",
+      "approvalUse": {
+        "approval-1": null
+      },
+      "fallbackWithFreshId": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-77",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-77:1"
+      ]
+    }
+  }
+}

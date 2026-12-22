@@ -383,3 +383,8 @@ export function createPolicy(options: Options) {
 }
 
 export type PolicyGate = ReturnType<typeof createPolicy>
+
+/** Factory used by the generated composition in apps/owner/features.generated.ts. */
+export function factory() {
+  return createPolicy
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@zebot/owner",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@zebot/contracts": "workspace:*",
+    "@zebot/policy": "workspace:*"
+  }
+}

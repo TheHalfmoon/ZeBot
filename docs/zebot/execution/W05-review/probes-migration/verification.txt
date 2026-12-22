@@ -1,0 +1,458 @@
+﻿Reviewer: Separate Cursor review subagent (Claude Opus), independent review session
+node v26.12.1 at C:\Users\Shehr\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe; pnpm 12.14.0 at C:\Users\Shehr\AppData\Local\Temp\zebot-w02-sources\package\pnpm.exe; Python 3.14.7
+git HEAD 6c076a06075228f577417c524099b4ef3f4d1744
+ZEBOT_REQUIRE_SOURCE=1
+
+===== pnpm install --offline --frozen-lockfile --ignore-scripts =====
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3h ago)
+Lockfile is up to date, resolution step is skipped
+Done in 62ms using pnpm v12.14.0
+
+exit 0
+
+===== pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile =====
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3h ago)
+Lockfile is up to date, resolution step is skipped
+Done in 58ms using pnpm v12.14.0
+
+exit 0
+
+===== pnpm exec tsc --noEmit =====
+
+exit 0
+
+===== node --test acceptance/W05.test.mjs =====
+✔ AW05 commits inbox, run, event and command receipt in one transaction and deduplicates retries (1045.7551ms)
+✔ AW05 makes the event journal append-only (284.337ms)
+✔ AW05 crash before commit leaves no partial inbox, event or outbox state (684.8416ms)
+✔ AW05 crash after commit keeps the committed request and a retry returns it (606.2392ms)
+✔ AW05 crash after database commit and before witness finalization recovers the committed request (638.0468ms)
+✔ AW05 crash after dispatch before receipt becomes unknown and is never resent (676.605ms)
+✔ AW05 lost acknowledgement and missing receipt keep one outcome (961.4075ms)
+✔ AW05 allows only one local owner per profile (602.4574ms)
+✔ AW05 bounds queues and returns BUSY (2231.5085ms)
+✔ W05 persists cancellation and revocation across restart (377.4581ms)
+✔ W04-R10 keeps an expired grant expired after restart, missing checkpoint and clock rollback (443.9521ms)
+✔ W05 rejects corrupted continuity records and fails closed (326.689ms)
+✔ W05 refuses incompatible database versions (299.2843ms)
+✔ W05 upgrades a version 1 database to the current compensation index (374.8547ms)
+✔ W05 replaces a compensation cancelled before sending and rejects reuse of its ID (469.2614ms)
+✔ W05 rolls back an interrupted migration (245.6205ms)
+✔ W05 quarantines restoration from an old backup (430.3195ms)
+✔ PE08 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1309.2534ms)
+✔ PE16 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1402.1742ms)
+✔ PE17 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1331.2789ms)
+✔ PN14 compensates one confirmed action once under separate approval (389.0561ms)
+✔ W05 keeps personal data disabled until an encrypted driver is qualified (244.635ms)
+✔ W05 rollback stops admission, retains uncertain keys and keeps a restored snapshot quarantined (405.1351ms)
+✔ W05 refuses a second owner on a database copy that shares the continuity witness (380.7413ms)
+✔ W05 verification requires the observed postcondition to match the expected hash (362.6894ms)
+✔ W05 detects journal tampering at startup (302.0861ms)
+✔ W05 stopping one run leaves another run and its reservation intact (317.5953ms)
+✔ W04-R10 keeps the composed W04 policy gate expired after restart without a supplied checkpoint and clock rollback (373.568ms)
+✔ W05 loads the generated composition through the workspace packages (0.5565ms)
+✔ W05 composes only verified features and lists the files named by the work order (1.1526ms)
+✔ W05 pending recovery refuses a database edited during the commit window (617.872ms)
+✔ W05 persists a W04 policy revocation made while reconciliation is required (321.4019ms)
+✔ W05 bounds the compensation permit by the original grant expiry (361.0789ms)
+✔ W05 backup excludes active W04 grants and keeps revoked grants and epochs (339.7438ms)
+✔ W05 received effects stay unknown until verification and leave the outstanding bound (756.1662ms)
+✔ COMPOSE checks generated imports against the pinned profile and rejects changed input (2007.2113ms)
+✔ W05 shares one W04 policy gate so a later gate cannot overwrite a revocation (339.5633ms)
+✔ W05 returns CONFLICT when a business key is reused while its effect is received (355.6555ms)
+✔ W05 refuses dispatch without cancelling the reserved effect when continuity is lost during the run (416.1773ms)
+✔ W05 sends a reserved compensation through generic dispatch only with the compensation checks (445.4022ms)
+✔ W05 reports a compensation refused when continuity is lost and keeps its approval unused (412.3246ms)
+✔ W05 measures durable acknowledgement against the P2 budget (1077.0703ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25283.0663
+
+exit 0
+
+===== node --test "acceptance/*.test.mjs" =====
+✔ AW01 rejects modified content before even creating the staging path (16.3838ms)
+✔ AW01 missing, omitted or changed attribution prevents transfer (28.2385ms)
+✔ AW01 source is private by default and no uncontrolled files are admitted (5.0232ms)
+✔ AW01 Addat path vectors preserve legal Arabic and reject hidden controls (0.6772ms)
+✔ AW01 rejects linked directories (6.1178ms)
+✔ AW01 clean admission retains exact bytes and notices, refuses overwrite (24.0455ms)
+✔ Q16 duplicate package declarations and names in the wrong scope are denied (1.1086ms)
+✔ Q16 lifecycle hooks are rejected before install (0.5576ms)
+✔ Q16 an edited lock or unexpected manifest cannot reuse a receipt (2.013ms)
+✔ AW01 clean disconnected install refuses empty store and succeeds from vetted cache (2568.7459ms)
+✔ AW01 workspace gate and immutable synthetic input (21.8226ms)
+✔ AW01 composition refuses missing, cyclic and unverified factory imports (0.6687ms)
+✔ AW01 all registered pins match the frozen work orders and cannot be self-admitted (7.3533ms)
+✔ AW01 synthetic labels cannot authorize new bytes or arbitrary destinations (6.513ms)
+✔ AW01 policy drift and local config hooks are refused (13.5804ms)
+✔ Q16 omitted transitives and interchanged tarball identities fail separately (2.0088ms)
+▶ Z-11 ModelRouteBudget
+  ✔ exposes sensible default token and duration caps (1.9997ms)
+  ✔ resolves missing budget fields to defaults (0.3098ms)
+  ✔ allows a session that is still under token and time budgets (0.4524ms)
+  ✔ refuses when token budget is exhausted (0.3965ms)
+  ✔ refuses when time budget is exhausted (0.2686ms)
+✔ Z-11 ModelRouteBudget (5.6804ms)
+▶ scheduled task schedule calculation
+  ✔ skips to the next matching fixed-time weekday (41.3734ms)
+  ✔ compares schedules structurally (0.6687ms)
+✔ scheduled task schedule calculation (42.4053ms)
+✔ AW02 observer rejects two independently visible writes (8.7631ms)
+✔ AW02 observer rejects fabricated success and changed amounts (12.1427ms)
+✔ AW02 observer rejects second writer or second approval (4.9364ms)
+✔ Q10 safe refusal and lost permit yield zero writes, never success (6.6622ms)
+✔ Q10 observer accepts independent matching report and calibrates negative controls (20.4139ms)
+✔ AW02 Q25 Q26 A crashes, authority and exactly one observable result (13164.8455ms)
+✔ AW02 Q25 Q26 B crashes, authority and exactly one observable result (12521.8319ms)
+✔ Q15 no winner without two complete hardware profiles (10.1705ms)
+✔ AW02 stale or cross-principal report cannot be relabelled on lookup (250.191ms)
+✔ Q15 missing private donor roots are unmeasured (0.783ms)
+✔ AW02 a fast exit cannot discard an already queued final IPC result (0.4873ms)
+✔ AW02 disabled routes, exhausted persisted budget and schedule normalization (0.7028ms)
+✔ W02 historical harness digest is unchanged by the graphical wrapper (33.2165ms)
+✔ W02 development qualification accepts the development laptop as a machine but rejects missing evidence (76.2292ms)
+✔ W02 qualification rejects rejected candidates, missing flags and incomplete evidence (85.721ms)
+✔ W02 evidence parser rejects duplicate JSON keys (0.5498ms)
+✔ W02 qualification decides from verified evidence and rejects tampering and unsigned review (2300.1346ms)
+✔ W02 Gate A requires correctness, source identity, performance assessment and independent review (1639.8799ms)
+✔ W02 graphical owner A cancels a pending decision without writing (86.9173ms)
+✔ W02 graphical owner B cancels a pending decision without writing (37.3124ms)
+✔ AW03 accepts every strict command kind from the independent fixture (27.5779ms)
+✔ AW03 rejects duplicate JSON keys, including escaped duplicates and nested duplicates (1.2884ms)
+✔ AW03 rejects ambiguous identifiers without coercion (14.5761ms)
+✔ AW03 rejects incompatible majors, unknown kinds, unknown fields and malformed JSON (1.284ms)
+✔ AW03 rejects lossy uint64 values and noncanonical integers (2.0952ms)
+✔ AW03 enforces frame, nesting and list limits and length framing (5.7003ms)
+✔ AW03 rejects stale revisions and epochs and leaves state unchanged (6.6939ms)
+✔ AW03 returns the committed reply for identical retries and conflicts on changed content (1.9193ms)
+✔ AW03 negotiates the highest common version and restricts old clients to status reads (14.3215ms)
+✔ AW03 validates replies and events and applies events strictly by sequence (1.3685ms)
+✔ AW03 computes canonical RFC 8785 digests (8.0057ms)
+✔ AW03 shared vectors agree with the TypeScript decoder (10.5412ms)
+✔ AW03 generated decoders have no drift and the schema matches the implementation (426.236ms)
+✔ AW04 maps an authenticated caller to its workspace, bot revision and account (9.5895ms)
+✔ AW04 denies a stolen handle from a sibling principal before network (0.9764ms)
+✔ AW04 denies sibling bot, shared name, changed subject, revoked epoch and expired grant before network (4.6955ms)
+✔ AW04 rejects malformed requests with an error code and no network call (1.5359ms)
+✔ AW04 denies by default and refuses locked profiles or locked key references (2.1852ms)
+✔ AW04 keeps secrets behind OS key references (3.0486ms)
+✔ PB23 limits four parallel child reservations of 30 units against cap 100 (11.0542ms)
+✔ PB23 refuses self-delegation, capabilities the parent does not hold and unenrolled children (4.3811ms)
+✔ PB23 returns one redacted reply and exposes zero private facts across scopes (1.0719ms)
+✔ PB23 hides quoted secrets, authorization headers, tokens and URL credentials in linear time (619.9057ms)
+✔ PE13 records an occurrence once and keeps an expired slot missed after crash, clock rewind and restart (144.3155ms)
+✔ PE13 keeps a revoked owner from running an occurrence when another workspace has the same epoch (4.1294ms)
+✔ PE13 requires an authenticated schedule grant and refuses scheduled work after rollback (4.6444ms)
+✔ PE13 treats timezone aliases as one slot and binds a run to the scope used for arming (45.7991ms)
+✔ W04 separates request methods from bridge controls and expires idle connections (5.7939ms)
+✔ PE13 resolves a repeated local time during a timezone fold once, at its first instant (13.3509ms)
+✔ W04 rollback revokes new session generations and disables bridge access (6.0031ms)
+✔ W04 lists the files named by the work order (7.1183ms)
+✔ AW05 commits inbox, run, event and command receipt in one transaction and deduplicates retries (1051.5004ms)
+✔ AW05 makes the event journal append-only (285.088ms)
+✔ AW05 crash before commit leaves no partial inbox, event or outbox state (763.3746ms)
+✔ AW05 crash after commit keeps the committed request and a retry returns it (632.585ms)
+✔ AW05 crash after database commit and before witness finalization recovers the committed request (682.8265ms)
+✔ AW05 crash after dispatch before receipt becomes unknown and is never resent (714.1892ms)
+✔ AW05 lost acknowledgement and missing receipt keep one outcome (1052.5133ms)
+✔ AW05 allows only one local owner per profile (581.5441ms)
+✔ AW05 bounds queues and returns BUSY (2410.501ms)
+✔ W05 persists cancellation and revocation across restart (406.1222ms)
+✔ W04-R10 keeps an expired grant expired after restart, missing checkpoint and clock rollback (429.8003ms)
+✔ W05 rejects corrupted continuity records and fails closed (329.3965ms)
+✔ W05 refuses incompatible database versions (314.5206ms)
+✔ W05 upgrades a version 1 database to the current compensation index (373.7962ms)
+✔ W05 replaces a compensation cancelled before sending and rejects reuse of its ID (495.9317ms)
+✔ W05 rolls back an interrupted migration (278.2413ms)
+✔ W05 quarantines restoration from an old backup (462.8085ms)
+✔ PE08 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1348.6452ms)
+✔ PE16 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1334.3218ms)
+✔ PE17 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1242.5178ms)
+✔ PN14 compensates one confirmed action once under separate approval (419.0498ms)
+✔ W05 keeps personal data disabled until an encrypted driver is qualified (266.1828ms)
+✔ W05 rollback stops admission, retains uncertain keys and keeps a restored snapshot quarantined (476.5626ms)
+✔ W05 refuses a second owner on a database copy that shares the continuity witness (377.2118ms)
+✔ W05 verification requires the observed postcondition to match the expected hash (308.4083ms)
+✔ W05 detects journal tampering at startup (312.8005ms)
+✔ W05 stopping one run leaves another run and its reservation intact (335.4539ms)
+✔ W04-R10 keeps the composed W04 policy gate expired after restart without a supplied checkpoint and clock rollback (406.5712ms)
+✔ W05 loads the generated composition through the workspace packages (0.5068ms)
+✔ W05 composes only verified features and lists the files named by the work order (1.4555ms)
+✔ W05 pending recovery refuses a database edited during the commit window (692.5178ms)
+✔ W05 persists a W04 policy revocation made while reconciliation is required (308.3732ms)
+✔ W05 bounds the compensation permit by the original grant expiry (427.4241ms)
+✔ W05 backup excludes active W04 grants and keeps revoked grants and epochs (366.7758ms)
+✔ W05 received effects stay unknown until verification and leave the outstanding bound (837.4783ms)
+✔ COMPOSE checks generated imports against the pinned profile and rejects changed input (2108.6366ms)
+✔ W05 shares one W04 policy gate so a later gate cannot overwrite a revocation (313.781ms)
+✔ W05 returns CONFLICT when a business key is reused while its effect is received (361.8928ms)
+✔ W05 refuses dispatch without cancelling the reserved effect when continuity is lost during the run (340.1002ms)
+✔ W05 sends a reserved compensation through generic dispatch only with the compensation checks (428.5339ms)
+✔ W05 reports a compensation refused when continuity is lost and keeps its approval unused (412.8606ms)
+✔ W05 measures durable acknowledgement against the P2 budget (1111.1448ms)
+ℹ tests 116
+ℹ suites 2
+ℹ pass 116
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26272.2091
+
+exit 0
+
+===== node tools/intake/parity.ts --order W01..W05 --offline =====
+node : node:internal/modules/run_main:111
+At C:\Users\Shehr\.t3\scratch\2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd\docs\zebot\execution\W05-review\pr
+obes-migration\run-verification.ps1:26 char:64
++ ... --offline' { node tools/intake/parity.ts --order W01..W05 --offline }
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:111:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: unsupported parity scope
+    at parity (file:///C:/Users/Shehr/.t3/scratch/2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd/tools/intake/p
+arity.ts:12:10)
+    at 
+file:///C:/Users/Shehr/.t3/scratch/2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd/tools/intake/parity.ts:44:30
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.12.1
+
+exit 1
+
+===== node tools/intake/parity.ts --order W01 --offline =====
+{"order":"W01","sourcePins":["C17","C58","C59"],"localBlobMatches":["C17","C58","C59","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+
+exit 0
+
+===== node tools/intake/parity.ts --order W02 --offline =====
+{"order":"W02","sourcePins":["C11","C12","C13","C14","C15","C16","C17","C18","C68","C73","C74","C75","C76"],"localBlobMatches":["C11","C12","C13","C14","C15","C16","C17","C18","C68","C73","C74","C75","C76","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+
+exit 0
+
+===== node tools/intake/parity.ts --order W03 --offline =====
+{"order":"W03","sourcePins":["C15","C24","C58","C59"],"localBlobMatches":["C15","C24","C58","C59","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+
+exit 0
+
+===== node tools/intake/parity.ts --order W04 --offline =====
+{"order":"W04","sourcePins":["C19","C23","C26"],"localBlobMatches":["C19","C23","C26","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+
+exit 0
+
+===== node tools/intake/parity.ts --order W05 --offline =====
+{"order":"W05","sourcePins":["C14","C15","C16","C18","C35","C75"],"localBlobMatches":["C14","C15","C16","C18","C35","C75","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+
+exit 0
+
+===== node tools/intake/index.ts check --offline =====
+{"profile":"synthetic","packages":["@zebot/contracts","@zebot/intake","@zebot/owner","@zebot/owner-spike","@zebot/policy"],"closure":4}
+
+exit 0
+
+===== python -I docs/zebot/execution/check-recovery.py =====
+1080 current cases across 6 runs. Physical P1 pending.
+
+exit 0
+
+===== node tools/intake/compose.ts --check =====
+{"command":"compose --check","seed":null,"ok":true,"checks":["generated imports from the profile dependency graph","generated composition matches the digest pinned in the profile","generated composition equals the regenerated imports","importing the composition started no service, listener or timer; exports feature_contracts, feature_policy"],"failures":[]}
+
+exit 0
+
+===== node tools/intake/compose.ts --check --seed changed-allowlist =====
+{"command":"compose --check","seed":"changed-allowlist","ok":false,"checks":["generated composition matches the digest pinned in the profile"],"failures":["composition rejected: ineligible feature @zebot/policy"]}
+
+exit 1
+
+===== node tools/intake/compose.ts --check --seed cycle =====
+{"command":"compose --check","seed":"cycle","ok":false,"checks":["generated composition matches the digest pinned in the profile"],"failures":["composition rejected: cyclic dependency @zebot/contracts"]}
+
+exit 1
+
+===== node tools/intake/compose.ts --check --seed stale-output =====
+{"command":"compose --check","seed":"stale-output","ok":false,"checks":["generated imports from the profile dependency graph"],"failures":["generated composition does not match the digest pinned in the profile","generated composition differs from the regenerated imports"]}
+
+exit 1
+
+===== node tools/intake/compose.ts --check --seed unknown-seed =====
+{"command":"compose --check","seed":"unknown-seed","ok":false,"checks":["generated imports from the profile dependency graph","generated composition matches the digest pinned in the profile","generated composition equals the regenerated imports"],"failures":["unknown seed unknown-seed"]}
+
+exit 1
+
+===== node --test acceptance/W05.test.mjs (second run) =====
+✔ AW05 commits inbox, run, event and command receipt in one transaction and deduplicates retries (973.2697ms)
+✔ AW05 makes the event journal append-only (348.3361ms)
+✔ AW05 crash before commit leaves no partial inbox, event or outbox state (677.9758ms)
+✔ AW05 crash after commit keeps the committed request and a retry returns it (675.1309ms)
+✔ AW05 crash after database commit and before witness finalization recovers the committed request (811.5394ms)
+✔ AW05 crash after dispatch before receipt becomes unknown and is never resent (727.7471ms)
+✔ AW05 lost acknowledgement and missing receipt keep one outcome (1098.9953ms)
+✖ AW05 allows only one local owner per profile (592.782ms)
+✔ AW05 bounds queues and returns BUSY (1677.7798ms)
+✔ W05 persists cancellation and revocation across restart (258.9369ms)
+✔ W04-R10 keeps an expired grant expired after restart, missing checkpoint and clock rollback (261.8653ms)
+✔ W05 rejects corrupted continuity records and fails closed (212.6893ms)
+✔ W05 refuses incompatible database versions (305.5558ms)
+✔ W05 upgrades a version 1 database to the current compensation index (352.3972ms)
+✔ W05 replaces a compensation cancelled before sending and rejects reuse of its ID (524.4043ms)
+✔ W05 rolls back an interrupted migration (271.3216ms)
+✔ W05 quarantines restoration from an old backup (477.3013ms)
+✔ PE08 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1304.1385ms)
+✔ PE16 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1196.8677ms)
+✔ PE17 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1339.4591ms)
+✔ PN14 compensates one confirmed action once under separate approval (373.6912ms)
+✔ W05 keeps personal data disabled until an encrypted driver is qualified (257.9617ms)
+✔ W05 rollback stops admission, retains uncertain keys and keeps a restored snapshot quarantined (510.0114ms)
+✔ W05 refuses a second owner on a database copy that shares the continuity witness (484.1379ms)
+✔ W05 verification requires the observed postcondition to match the expected hash (407.6828ms)
+✔ W05 detects journal tampering at startup (417.39ms)
+✔ W05 stopping one run leaves another run and its reservation intact (422.0081ms)
+✔ W04-R10 keeps the composed W04 policy gate expired after restart without a supplied checkpoint and clock rollback (429.3028ms)
+✔ W05 loads the generated composition through the workspace packages (0.5351ms)
+✔ W05 composes only verified features and lists the files named by the work order (1.0333ms)
+✔ W05 pending recovery refuses a database edited during the commit window (672.9866ms)
+✔ W05 persists a W04 policy revocation made while reconciliation is required (325.1368ms)
+✔ W05 bounds the compensation permit by the original grant expiry (410.4201ms)
+✔ W05 backup excludes active W04 grants and keeps revoked grants and epochs (381.613ms)
+✔ W05 received effects stay unknown until verification and leave the outstanding bound (818.7556ms)
+✔ COMPOSE checks generated imports against the pinned profile and rejects changed input (1987.7475ms)
+✔ W05 shares one W04 policy gate so a later gate cannot overwrite a revocation (307.3223ms)
+✔ W05 returns CONFLICT when a business key is reused while its effect is received (356.3106ms)
+✔ W05 refuses dispatch without cancelling the reserved effect when continuity is lost during the run (320.7198ms)
+✔ W05 sends a reserved compensation through generic dispatch only with the compensation checks (517.4335ms)
+✔ W05 reports a compensation refused when continuity is lost and keeps its approval unused (417.3948ms)
+✔ W05 measures durable acknowledgement against the P2 budget (1083.6356ms)
+✖ C:\Users\Shehr\.t3\scratch\2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd\acceptance\W05.test.mjs (6704.9349ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 41
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 703747.7303
+
+✖ failing tests:
+
+test at acceptance\W05.test.mjs:252:1
+✖ AW05 allows only one local owner per profile (592.782ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/Shehr/.t3/scratch/2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd/acceptance/W05.test.mjs:267:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /owner/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at acceptance\W05.test.mjs:89:6
+✖ C:\Users\Shehr\.t3\scratch\2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd\acceptance\W05.test.mjs (6704.9349ms)
+  Error: EPERM, Permission denied: 'C:\Users\Shehr\AppData\Local\Temp\zebot-w05-GTKYuS'
+      at rmSync (node:fs:1593:18)
+      at TestContext.<anonymous> (file:///C:/Users/Shehr/.t3/scratch/2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd/acceptance/W05.test.mjs:90:29)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at after (node:internal/test_runner/test:1342:20)
+      at Test.run (node:internal/test_runner/test:1428:13)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    errno: 1,
+    code: 'EPERM',
+    path: 'C:\\Users\\Shehr\\AppData\\Local\\Temp\\zebot-w05-GTKYuS',
+    syscall: 'rm'
+  }
+
+exit 1
+
+===== node tools/intake/compose.ts (no arguments) =====
+node : usage: node tools/intake/compose.ts --check [--seed changed-allowlist|cycle|stale-output]
+At C:\Users\Shehr\.t3\scratch\2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd\docs\zebot\execution\W05-review\pr
+obes-migration\run-verification.ps1:37 char:53
++ ... ls/intake/compose.ts (no arguments)' { node tools/intake/compose.ts }
++                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (usage: node too...e|stale-output]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+exit 2
+
+===== node tools/intake/compose.ts --check --bogus =====
+node : unsupported arguments: --bogus
+At C:\Users\Shehr\.t3\scratch\2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd\docs\zebot\execution\W05-review\pr
+obes-migration\run-verification.ps1:38 char:54
++ ... .ts --check --bogus' { node tools/intake/compose.ts --check --bogus }
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (unsupported arguments: --bogus:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+exit 2
+
+===== node tools/intake/compose.ts --bogus =====
+node : usage: node tools/intake/compose.ts --check [--seed changed-allowlist|cycle|stale-output]
+At C:\Users\Shehr\.t3\scratch\2026-12-21-https-github-com-thehalfmoon-zebot-3aa03afd\docs\zebot\execution\W05-review\pr
+obes-migration\run-verification.ps1:39 char:46
++ ... s/intake/compose.ts --bogus' { node tools/intake/compose.ts --bogus }
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (usage: node too...e|stale-output]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+exit 2
+
+===== lockfile and composition digests =====
+pnpm-lock.yaml c05e5cb965311537536bfc116059056b025e5de8264b915da842e2e213d9e0ec
+features.generated.ts 92c94278c7448a4150d0b0359549be06ab87678eb377a59a4b9f3c91e1880078
+
+exit 0
+
+===== git status --short =====
+ M acceptance/W02.ui.test.mjs
+ M docs/zebot/execution/check-recovery.py
+ M labs/owner-spike/ui/collect.ts
+ M labs/owner-spike/ui/qualify.ts
+ M packages/contracts/index.ts
+ M packages/policy/index.ts
+ M pnpm-lock.yaml
+ M tools/intake/compose.ts
+ M tools/intake/index.ts
+ M tools/intake/parity.ts
+ M tools/intake/profile.json
+ M tools/intake/rights.json
+?? acceptance/W05.test.mjs
+?? apps/
+?? docs/zebot/execution/W05-evidence/
+?? docs/zebot/execution/W05-review/
+?? docs/zebot/execution/W05.md
+?? fixtures/W05.json
+?? labs/owner-spike/ui/historical-harness.ts
+
+exit 0

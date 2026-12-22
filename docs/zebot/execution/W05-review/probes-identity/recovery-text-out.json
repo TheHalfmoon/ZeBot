@@ -1,0 +1,108 @@
+﻿{
+  "moved": {
+    "childExit": 86,
+    "firstStart": {
+      "opened": false,
+      "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+    },
+    "leftoversAfterFailedStart": [
+      "owner.sqlite.previous-U.sqlite",
+      "owner.sqlite.previous-U.sqlite-shm",
+      "owner.sqlite.previous-U.sqlite-wal",
+      "owner.sqlite.restore-U.sqlite",
+      "owner.sqlite.restore-U.sqlite-shm",
+      "owner.sqlite.restore-U.sqlite-wal",
+      "owner.sqlite.restore-state.json"
+    ],
+    "movedFiles": [
+      "owner.sqlite.previous-U.sqlite",
+      "owner.sqlite.previous-U.sqlite-shm",
+      "owner.sqlite.previous-U.sqlite-wal",
+      "owner.sqlite.restore-U.sqlite",
+      "owner.sqlite.restore-U.sqlite-shm",
+      "owner.sqlite.restore-U.sqlite-wal",
+      "owner.sqlite.restore-state.json"
+    ],
+    "markerWasAmongMovedFiles": true,
+    "startAfterHandRecovery": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot",
+      "dispatchAllowed": false,
+      "inbox": 1,
+      "uncertain": []
+    },
+    "dataDirectoryAfterStart": [
+      "owner-profile-synthetic.lock",
+      "owner.sqlite"
+    ],
+    "inspectionDirectoryAfterStart": [
+      "owner.sqlite.previous-U.sqlite",
+      "owner.sqlite.previous-U.sqlite-shm",
+      "owner.sqlite.previous-U.sqlite-wal",
+      "owner.sqlite.restore-U.sqlite",
+      "owner.sqlite.restore-U.sqlite-shm",
+      "owner.sqlite.restore-U.sqlite-wal",
+      "owner.sqlite.restore-state.json"
+    ],
+    "inspectionFilesUnchanged": true,
+    "witnessInterruptionRecord": false,
+    "laterRestart": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot",
+      "dispatchAllowed": false,
+      "inbox": 1,
+      "uncertain": []
+    },
+    "sends": [
+      "eff-1:1",
+      "eff-2:1"
+    ]
+  },
+  "notMoved": {
+    "childExit": 86,
+    "firstStart": {
+      "opened": false,
+      "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+    },
+    "leftoversAfterFailedStart": [
+      "owner.sqlite.previous-U.sqlite",
+      "owner.sqlite.previous-U.sqlite-shm",
+      "owner.sqlite.previous-U.sqlite-wal",
+      "owner.sqlite.restore-U.sqlite",
+      "owner.sqlite.restore-U.sqlite-shm",
+      "owner.sqlite.restore-U.sqlite-wal",
+      "owner.sqlite.restore-state.json"
+    ],
+    "movedFiles": [],
+    "markerWasAmongMovedFiles": false,
+    "startAfterHandRecovery": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot",
+      "dispatchAllowed": false,
+      "inbox": 1,
+      "uncertain": []
+    },
+    "dataDirectoryAfterStart": [
+      "owner-profile-synthetic.lock",
+      "owner.sqlite"
+    ],
+    "inspectionDirectoryAfterStart": [],
+    "inspectionFilesUnchanged": true,
+    "witnessInterruptionRecord": false,
+    "laterRestart": {
+      "opened": true,
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot",
+      "dispatchAllowed": false,
+      "inbox": 1,
+      "uncertain": []
+    },
+    "sends": [
+      "eff-1:1",
+      "eff-2:1"
+    ]
+  }
+}

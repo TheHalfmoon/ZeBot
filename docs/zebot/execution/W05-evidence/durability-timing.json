@@ -1,0 +1,15 @@
+{
+  "scope": "synthetic observation on the Windows development machine; not a qualification result",
+  "node": "v26.12.1",
+  "durableAcknowledgement": {
+    "samples": 200,
+    "medianMs": 6.066500000000133,
+    "p95Ms": 9.968700000000013,
+    "maxMs": 24.606500000000096,
+    "budgetP95Ms": 100
+  },
+  "reopenAfterCrash": {
+    "ms": 64.13619999999992,
+    "budgetP95Ms": 5000
+  }
+}

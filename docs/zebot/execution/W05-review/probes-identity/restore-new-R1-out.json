@@ -1,0 +1,547 @@
+﻿{
+  "R1-refusal": {
+    "livePath": {
+      "snapshotPath": "<root>\\data\\owner.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "livePathUpperCase": {
+      "snapshotPath": "C:\\USERS\\SHEHR\\APPDATA\\LOCAL\\TEMP\\W05-RESTORE-ZB9FNG\\DATA\\OWNER.SQLITE",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "livePathForwardSlashes": {
+      "snapshotPath": "C:/Users/Shehr/AppData/Local/Temp/w05-restore-qR8JQh/data/owner.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "livePathDotSegments": {
+      "snapshotPath": "<root>\\data\\owner.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "livePathShortName": {
+      "snapshotPath": "C:\\Users\\Shehr\\AppData\\Local\\Temp\\W04B18~1\\data\\OWNER~1.SQL",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "walFile": {
+      "snapshotPath": "<root>\\data\\owner.sqlite-wal",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "shmFile": {
+      "snapshotPath": "<root>\\data\\owner.sqlite-shm",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "walFileUpperCase": {
+      "snapshotPath": "<root>\\data\\owner.sqlite-WAL",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "directoryJunction": {
+      "snapshotPath": "<root>\\junction\\owner.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "fileSymlink": {
+      "setupFailed": "EPERM: operation not permitted, symlink 'C:\\Users\\Shehr\\AppData\\Local\\Temp\\w05-restore-BvyUIZ\\data\\owner.sqlite' -> 'C:\\Users\\Shehr\\AppData\\Local\\Temp\\w05-restore-BvyUIZ\\link.sqlite'"
+    },
+    "hardLink": {
+      "snapshotPath": "<root>\\hard.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "hardLinkInDataDirectory": {
+      "snapshotPath": "<root>\\data\\operator-copy.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [
+        "operator-copy.sqlite"
+      ],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": [
+        "operator-copy.sqlite"
+      ]
+    },
+    "hardLinkThroughJunction": {
+      "snapshotPath": "<root>\\junction3\\hard2.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "hardLinkToWal": {
+      "snapshotPath": "<root>\\hard-wal.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "hardLinkToShm": {
+      "snapshotPath": "<root>\\hard-shm.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "controlHardLinkToSeparateBackup": {
+      "snapshotPath": "<root>\\backup-link.sqlite",
+      "restored": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "workingRestoreName": {
+      "snapshotPath": "<root>\\data\\owner.sqlite.restore-operator.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [
+        "owner.sqlite.restore-operator.sqlite"
+      ],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "workingPreviousName": {
+      "snapshotPath": "<root>\\data\\owner.sqlite.previous-operator.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [
+        "owner.sqlite.previous-operator.sqlite"
+      ],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "workingPreviousNameUpperCase": {
+      "snapshotPath": "<root>\\data\\OWNER.SQLITE.previous-operator.sqlite",
+      "restored": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [
+        "OWNER.SQLITE.previous-operator.sqlite"
+      ],
+      "reopen": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": [
+        "OWNER.SQLITE.previous-operator.sqlite"
+      ]
+    },
+    "workingPreviousViaJunction": {
+      "snapshotPath": "<root>\\junction2\\owner.sqlite.previous-junction.sqlite",
+      "restored": {
+        "threw": "snapshot is the live database or a restoration working file"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [
+        "owner.sqlite.previous-junction.sqlite"
+      ],
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    },
+    "controlBackupOutsideDirectory": {
+      "snapshotPath": "<root>\\control.sqlite",
+      "restored": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "before": {
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2
+      },
+      "after": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 2
+      },
+      "inboxKept": true,
+      "dataFiles": [],
+      "reopen": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 2,
+        "effects": []
+      },
+      "reopenFiles": []
+    }
+  }
+}

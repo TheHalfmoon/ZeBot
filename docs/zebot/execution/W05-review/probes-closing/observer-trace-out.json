@@ -1,0 +1,40 @@
+{
+  "reserved": true,
+  "crashAfterDispatch": {
+    "childExitStatus": 86,
+    "fault": "after-dispatch"
+  },
+  "recoveryUnknown": [
+    "effect-1"
+  ],
+  "replays": {
+    "count": 100,
+    "outcomes": [
+      "unknown"
+    ],
+    "replaySent": 0
+  },
+  "lookupWithUnknownEvidence": "unknown",
+  "stateBeforeVerification": "held",
+  "lookupWithPresentEvidence": "verified",
+  "finalState": "settled",
+  "observerSends": 1,
+  "observerEntries": [
+    {
+      "line": "effect-1:1",
+      "sha256Line16": "2d30aaff464fff9a",
+      "sha256LineNewline16": "467e526a8a40949e"
+    }
+  ],
+  "journal": {
+    "ok": true,
+    "events": 5
+  },
+  "continuity": {
+    "state": "established",
+    "reason": "",
+    "dispatchAllowed": true,
+    "reconciliationRequired": false,
+    "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+  }
+}

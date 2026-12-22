@@ -1,0 +1,14 @@
+{
+ "submit": true,
+ "pendingRecordDigestEqualsPrevious": true,
+ "pendingAuthoritySeqEqualsPrevious": true,
+ "s0Digest": true,
+ "continuityAfterRestart": {
+  "state": "established",
+  "reason": "",
+  "dispatchAllowed": true,
+  "reconciliationRequired": false,
+  "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+ },
+ "committedRequestKept": 1
+}

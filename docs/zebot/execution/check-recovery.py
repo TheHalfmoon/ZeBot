@@ -24,9 +24,27 @@ orders = load(base / 'status.json')['orders']
 check(orders['W02']['testedCommit'] == record['commit'], 'revision drift')
 digest = hashlib.sha256()
 names = sorted(p.name for p in lab.iterdir() if p.suffix in {'.ts', '.json'})
+# W05 adds the apps/owner workspace importer to pnpm-lock.yaml. Remove only that
+# exact addition, and only when the remaining bytes match the lockfile pinned
+# before W05. Any other lockfile change still counts as harness drift.
+lock_bytes = (repo / 'pnpm-lock.yaml').read_bytes()
+historical_lock = '92ad43662324569fa9f8f6f0f525b327eee53d66e91df7164402b8719220e6be'
+if hashlib.sha256(lock_bytes).hexdigest() != historical_lock:
+    w05_lock_additions = [
+        b"\n  apps/owner:\n    dependencies:\n      '@zebot/contracts':\n        specifier: workspace:*\n"
+        b"        version: link:../../packages/contracts\n      '@zebot/policy':\n        specifier: workspace:*\n"
+        b"        version: link:../../packages/policy\n",
+        b"\n  packages/contracts: {}\n\n  packages/policy: {}\n",
+    ]
+    restored = lock_bytes
+    for addition in w05_lock_additions:
+        if addition in restored:
+            restored = restored.replace(addition, b'', 1)
+    if hashlib.sha256(restored).hexdigest() == historical_lock:
+        lock_bytes = restored
 for name in names + ['../../fixtures/report-01.json', '../../fixtures/W02.json', '../../pnpm-lock.yaml']:
     digest.update((name + '\0').encode())
-    digest.update((lab / name).read_bytes())
+    digest.update(lock_bytes if name == '../../pnpm-lock.yaml' else (lab / name).read_bytes())
 check(digest.hexdigest() == record['harness'], 'harness drift')
 check(decision['host']['selected'] is None, 'historical host decision changed')
 # Founder gate amendment of 21 December 2026: development qualification on the

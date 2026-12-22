@@ -1,0 +1,145 @@
+{
+  "P1-global-stop-generation": {
+    "runB": "accepted",
+    "dispatchB": {
+      "sent": true,
+      "outcome": "unknown"
+    },
+    "effectB": "held",
+    "sends": 1,
+    "budgetHeldAfter": 10
+  },
+  "P2-permit-beyond-grant-expiry": {
+    "grantExpires": 1797843600500,
+    "permitUntil": 1797843600500,
+    "permitExceedsGrantByMs": 0
+  },
+  "P3-compensation-after-revocation": {
+    "sessionRevoked": true,
+    "grantRevoked": true,
+    "runState": "cancelled",
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "DENIED"
+      },
+      "executed": false
+    },
+    "compensationSends": 0
+  },
+  "P4-caller-declared-profile-and-approval": {
+    "approvalWasRequestingPrincipal": true,
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "DENIED"
+      },
+      "executed": false
+    },
+    "sends": 0
+  },
+  "P5-verification-ignores-expected-hash": {
+    "reconcile": {
+      "outcome": "unknown"
+    },
+    "effect": "held",
+    "verification": {
+      "expectedHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "observedHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "state": "unresolved"
+    }
+  },
+  "P6-concurrent-owner-from-copy": {
+    "threw": "another owner already holds this profile"
+  },
+  "P7-journal-middle-tamper": {
+    "threw": "no such function: zebot_acc"
+  },
+  "P8-restore-db-and-witness-together": {
+    "continuity": "established",
+    "effectState": "reserved",
+    "externalSends": [
+      "eff-1:1",
+      "eff-1:1"
+    ]
+  },
+  "P9-forge-witness-with-adjacent-key": {
+    "continuity": "established",
+    "effectState": "held"
+  },
+  "P10-receipt-validation": {
+    "receiptForReservedEffectAttempt9": {
+      "ok": false,
+      "error": {
+        "code": "INVALID"
+      }
+    },
+    "effect1State": "reserved",
+    "dispatchWithInvalidReceipt": {
+      "sent": true,
+      "outcome": "unknown"
+    },
+    "storedReceiptsEff2": false,
+    "effect2State": "held"
+  },
+  "P11-outstanding-bound": {
+    "outcomes17": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "sends": 17
+  },
+  "P12-budget-leak": {
+    "effect": "cancelled",
+    "budget": {
+      "held": 0,
+      "spent": 0,
+      "cap": 100
+    },
+    "reservation": {
+      "status": "released"
+    }
+  },
+  "P13-occurrence-owner-key": {
+    "workspaceOwnerKey": "owner-key-1",
+    "ranWithForeignKey": {
+      "ok": false,
+      "error": {
+        "code": "INVALID"
+      },
+      "executed": false,
+      "state": "missing"
+    }
+  },
+  "P14-quarantine-exit": {
+    "apiKeys": [
+      "continuity",
+      "reconcile"
+    ]
+  },
+  "P15-settle-cancelled-never-sent": {
+    "reconcile": {
+      "outcome": "cancelled"
+    },
+    "state": "cancelled",
+    "attempt": 0
+  },
+  "P16-backup-onto-live-db": {
+    "backup": {
+      "threw": "backup destination is the live database"
+    },
+    "countsAfter": {
+      "inbox": 1,
+      "runs": 1,
+      "events": 1,
+      "commands": 1,
+      "effects": 0,
+      "outbox": 0,
+      "receipts": 0
+    }
+  },
+  "P17-restore-foreign-snapshot": {
+    "threw": "no such function: zebot_acc"
+  }
+}

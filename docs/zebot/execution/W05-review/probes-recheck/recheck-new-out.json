@@ -1,0 +1,378 @@
+{
+  "N1-submit-fault-modes": {
+    "before-commit": {
+      "childExit": 86,
+      "phaseOnDisk": "pending",
+      "continuityAfterOpen": "established",
+      "inboxAfterOpen": 0,
+      "retry": {
+        "ok": true,
+        "duplicate": false
+      },
+      "continuityAfterSecondRestart": "established"
+    },
+    "after-database-commit": {
+      "childExit": 86,
+      "phaseOnDisk": "pending",
+      "continuityAfterOpen": "established",
+      "inboxAfterOpen": 1,
+      "retry": {
+        "ok": true,
+        "duplicate": true
+      },
+      "continuityAfterSecondRestart": "established"
+    },
+    "after-commit": {
+      "childExit": 86,
+      "phaseOnDisk": "final",
+      "continuityAfterOpen": "established",
+      "inboxAfterOpen": 1,
+      "retry": {
+        "ok": true,
+        "duplicate": true
+      },
+      "continuityAfterSecondRestart": "established"
+    }
+  },
+  "N2-dispatch-fault-modes": {
+    "before-commit": {
+      "reserved": true,
+      "childExit": 0,
+      "continuity": "established",
+      "stateAfterRecover": "held",
+      "childSends": 1,
+      "replaySends": 0,
+      "totalSends": 1
+    },
+    "after-database-commit": {
+      "reserved": true,
+      "childExit": 0,
+      "continuity": "established",
+      "stateAfterRecover": "held",
+      "childSends": 1,
+      "replaySends": 0,
+      "totalSends": 1
+    },
+    "after-dispatch": {
+      "reserved": true,
+      "childExit": 86,
+      "continuity": "established",
+      "stateAfterRecover": "held",
+      "childSends": 1,
+      "replaySends": 0,
+      "totalSends": 1
+    }
+  },
+  "N3-compose-real-file-changes": {
+    "cleanCopy": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": ""
+    },
+    "staleGeneratedFileOnDisk": {
+      "exit": 1,
+      "failures": [
+        "generated composition does not match the digest pinned in the profile",
+        "generated composition differs from the regenerated imports"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileAllowlistNarrowed": {
+      "exit": 1,
+      "failures": [
+        "composition rejected: ineligible feature @zebot/policy"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileCycle": {
+      "exit": 1,
+      "failures": [
+        "composition rejected: cyclic dependency @zebot/contracts"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileRequestsUnverifiedFeature": {
+      "exit": 1,
+      "failures": [
+        "composition rejected: ineligible feature @zebot/unverified"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "generatedFileAndPinnedDigestBothChanged": {
+      "exit": 1,
+      "failures": [
+        "generated composition differs from the regenerated imports"
+      ],
+      "checks": 2,
+      "stderr": ""
+    },
+    "generatedFileMissing": {
+      "exit": 1,
+      "failures": [
+        "generated composition file is missing: apps/owner/features.generated.ts",
+        "generated composition does not match the digest pinned in the profile",
+        "generated composition differs from the regenerated imports"
+      ],
+      "checks": 1,
+      "stderr": ""
+    },
+    "profileWithoutComposition": {
+      "exit": 1,
+      "failures": [
+        "profile has no composition entry"
+      ],
+      "checks": 0,
+      "stderr": ""
+    },
+    "seedWithoutValue": {
+      "exit": 2,
+      "failures": null,
+      "checks": null,
+      "stderr": "unsupported arguments: --seed"
+    },
+    "unknownSeedValue": {
+      "exit": 1,
+      "failures": [
+        "unknown seed nonsense"
+      ],
+      "checks": 3,
+      "stderr": ""
+    }
+  },
+  "N4-compose-import-side-effects": {
+    "tcpListen": {
+      "exit": null,
+      "failures": null,
+      "checks": null,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "refInterval": {
+      "exit": null,
+      "failures": null,
+      "checks": null,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "unrefInterval": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": "",
+      "detected": false,
+      "markerWritten": false
+    },
+    "deferredListen": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": "",
+      "detected": false,
+      "markerWritten": false
+    },
+    "sigintHandler": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": "",
+      "detected": false,
+      "markerWritten": false
+    },
+    "childProcess": {
+      "exit": 1,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "checks": 3,
+      "stderr": "",
+      "detected": true,
+      "markerWritten": false
+    },
+    "writesFile": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": "",
+      "detected": false,
+      "markerWritten": true
+    },
+    "noSideEffect": {
+      "exit": 0,
+      "failures": [],
+      "checks": 4,
+      "stderr": "",
+      "detected": false,
+      "markerWritten": false
+    }
+  },
+  "N5-compensation-continuity-lost": {
+    "beforeCompensate": {
+      "approved": true,
+      "result": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-1",
+        "outcome": "reconciliation-required"
+      },
+      "sends": 0,
+      "compensationState": "reserved",
+      "approvalUsedBy": "comp-1"
+    },
+    "betweenReservationAndDispatch": {
+      "result": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-1",
+        "outcome": "reconciliation-required"
+      },
+      "sends": 0,
+      "compensationState": "reserved",
+      "approvalUsedBy": "comp-1",
+      "retry": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "reserved"
+      }
+    }
+  },
+  "N6-reserved-compensation-via-generic-dispatch": {
+    "afterOriginalGrantRevoked": {
+      "crash": "simulated crash before the compensation dispatch",
+      "continuity": "established",
+      "stateAfterRestart": "reserved",
+      "compensateRetry": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "reserved"
+      },
+      "recoverUnknown": [],
+      "stateAfterRecover": "reserved",
+      "revokeGrant": {
+        "ok": true
+      },
+      "originalGrantUsable": false,
+      "genericDispatch": {
+        "sent": true,
+        "outcome": "unknown"
+      },
+      "sends": 1,
+      "finalState": "held"
+    },
+    "permitBound": {
+      "genericDispatch": {
+        "sent": true,
+        "outcome": "unknown"
+      },
+      "grantExpires": 1797843600500,
+      "permitUntil": 1797843602000,
+      "exceedsGrantByMs": 1500
+    }
+  },
+  "N7-witness-commit-point": {
+    "commitsObserved": 4,
+    "witnessCommitsWithJournalPresentBeforeCommit": 3,
+    "journalRemovedAfterEveryWitnessCommit": true,
+    "witnessSourceUsesDeleteJournalWithFull": true
+  },
+  "N8-witness-file-variants": {
+    "legacyJsonOnlyFreshDatabase": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "upgradedDirectoryWithLegacyJsonOnly": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "witnessRowDeleted": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "witnessTableDropped": {
+      "state": "reconciliation-required",
+      "reason": "witness missing",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending",
+      "tableRecreated": true
+    },
+    "witnessFileGarbage": {
+      "state": "reconciliation-required",
+      "reason": "witness unreadable",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "witnessTriggerIgnoresUpdates": {
+      "continuityBefore": "established",
+      "continuityAfterRestart": {
+        "state": "reconciliation-required",
+        "reason": "protected authority state does not match the database",
+        "dispatchAllowed": false,
+        "reconciliationRequired": true,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      }
+    }
+  },
+  "N9-approval-credentials": {
+    "configuredCredential": "approved",
+    "noCredentialsConfigured": "DENIED",
+    "credentialConfiguredButApproverNotListed": "DENIED",
+    "emptyConfiguredCredential": "DENIED",
+    "nonStringCredential": "DENIED",
+    "otherApproversCredential": "DENIED",
+    "prefixOfCredential": "DENIED"
+  },
+  "N10-business-key-and-refusal-codes": {
+    "reuse": {
+      "reserved": "CONFLICT",
+      "held": "CONFLICT",
+      "received": "CONFLICT",
+      "settled": "CONFLICT",
+      "cancelledReusable": "ok"
+    },
+    "dispatchWhenContinuityLostDuringCall": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "DENIED"
+      }
+    },
+    "dispatchAfterQuarantineKnown": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "sends": 0,
+    "effectState": "reserved",
+    "reservation": "held"
+  },
+  "N11-single-policy-gate": {
+    "allSameObject": true,
+    "epochBefore": 7,
+    "epochAfterRestart": 8
+  }
+}

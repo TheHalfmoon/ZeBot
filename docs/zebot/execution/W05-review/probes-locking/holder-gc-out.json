@@ -1,0 +1,141 @@
+﻿{
+  "summary": {
+    "mainHold": {
+      "rounds": 5,
+      "refusedImmediately": 5,
+      "refusedAt1500ms": 5,
+      "refusedAt5000ms": 5,
+      "holderAlive": 5,
+      "openedAfterKill": 5
+    },
+    "mainHoldForcedGc": {
+      "rounds": 5,
+      "refusedImmediately": 5,
+      "refusedAt1500ms": 5,
+      "refusedAt5000ms": 5,
+      "holderAlive": 5,
+      "openedAfterKill": 5
+    },
+    "retainingHolderForcedGc": {
+      "rounds": 5,
+      "refusedImmediately": 5,
+      "refusedAt1500ms": 5,
+      "refusedAt5000ms": 5,
+      "holderAlive": 5,
+      "openedAfterKill": 5
+    }
+  },
+  "rounds": {
+    "mainHold": [
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      }
+    ],
+    "mainHoldForcedGc": [
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      }
+    ],
+    "retainingHolderForcedGc": [
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      },
+      {
+        "immediately": "refused: another owner already holds this profile",
+        "after1500ms": "refused: another owner already holds this profile",
+        "after5000ms": "refused: another owner already holds this profile",
+        "holderAliveAt5000ms": true,
+        "afterKill": "second owner opened"
+      }
+    ]
+  }
+}

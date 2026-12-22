@@ -1,0 +1,4 @@
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe packages/contracts/codegen.ts --check
+no drift: 9 generated files match v1.schema.json and vectors.json matches build-vectors.mjs
+
+exit 0

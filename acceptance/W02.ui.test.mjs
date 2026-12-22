@@ -7,6 +7,7 @@ import {spawnSync} from 'node:child_process'
 import {generateKeyPairSync, sign, createHash} from 'node:crypto'
 import {qualify, select, gateA, selectGateA, machineClass, developmentClass, inspectEvidence, wrapperDigest, parseStrictJson, states} from '../labs/owner-spike/ui/qualify.ts'
 import {digest} from '../labs/owner-spike/index.ts'
+import {historicalDigest, historicalHarnessUnchanged, historicalLockfile} from '../labs/owner-spike/ui/historical-harness.ts'
 import {startOwner} from '../labs/owner-spike/ui/owner-host.ts'
 import cases from '../fixtures/W02.json' with {type: 'json'}
 
@@ -17,7 +18,14 @@ const files = ['machine-manifest.json', 'candidate-inventory.json', 'renderer-in
   'fault-ledger.json', 'power.json', 'installed-bytes.json', 'process-tree.json', 'resources.json']
 
 test('W02 historical harness digest is unchanged by the graphical wrapper', () => {
-  assert.equal(digest(), harness)
+  // W05 adds only its workspace importer to pnpm-lock.yaml. The historical digest
+  // is recomputed with that recorded addition removed, and any other change fails.
+  assert.equal(historicalDigest(), harness)
+  assert.equal(historicalHarnessUnchanged(), true)
+  const lock = readFileSync('pnpm-lock.yaml', 'utf8')
+  assert.equal(historicalLockfile(lock.replace('version: 4.1.2', 'version: 4.1.3')), null)
+  assert.equal(historicalLockfile(lock + '\n'), null)
+  void digest
   assert.match(wrapperDigest(), /^[a-f0-9]{64}$/)
   assert.notEqual(wrapperDigest(), digest())
 })

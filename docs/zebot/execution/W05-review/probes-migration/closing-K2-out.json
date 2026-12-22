@@ -1,0 +1,23 @@
+{
+  "K2-index-uniqueness": {
+    "indexSql": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates)\n  WHERE kind = 'compensation' AND NOT (state = 'cancelled' AND attempt = 0)",
+    "insertReservedWhileComp2Held": "rejected: UNIQUE constraint failed: effect.compensates",
+    "insertCancelledUnsentWhileComp2Held": "accepted",
+    "reviveCancelledComp1": "rejected: UNIQUE constraint failed: effect.compensates",
+    "comp2CancelledAfterSendThenInsert": "rejected: UNIQUE constraint failed: effect.compensates",
+    "comp2AttemptResetToZeroThenInsert": "accepted",
+    "afterAttemptTamper": {
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database",
+      "third": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false
+      },
+      "sends": []
+    }
+  }
+}

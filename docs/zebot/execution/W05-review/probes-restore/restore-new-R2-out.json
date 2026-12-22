@@ -1,0 +1,433 @@
+﻿{
+  "R2-interrupted": {
+    "staged": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.restore-abfdc66c-3999-424d-8252-4805f7afcaef.sqlite"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "uncertain": [
+          "eff-2:held"
+        ],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [],
+      "witnessMarkerAfterStart": false,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": [
+          "eff-2:held"
+        ]
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "previous": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.previous-1dfa69c2-2576-421c-8cb5-98b60776be08.sqlite",
+        "owner.sqlite.restore-c169e17a-2554-49dc-9f73-e75009a9f19e.sqlite"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "uncertain": [
+          "eff-2:held"
+        ],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [],
+      "witnessMarkerAfterStart": false,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": [
+          "eff-2:held"
+        ]
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "marker": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.previous-b816de79-46f6-4962-9f8a-83ff78721e69.sqlite",
+        "owner.sqlite.restore-8d918c38-5a6e-4151-93e6-5c10d91e8217.sqlite",
+        "owner.sqlite.restore-state.json"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "uncertain": [
+          "eff-2:held"
+        ],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [],
+      "witnessMarkerAfterStart": true,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "effects": [
+          "eff-2:held"
+        ]
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "torn-half": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.previous-23da10b8-94ce-4f9d-9c38-ef65fef4b175.sqlite",
+        "owner.sqlite.restore-c39ebfbf-fd32-45fd-bccc-7db99098c5a5.sqlite",
+        "owner.sqlite.restore-c39ebfbf-fd32-45fd-bccc-7db99098c5a5.sqlite-shm",
+        "owner.sqlite.restore-c39ebfbf-fd32-45fd-bccc-7db99098c5a5.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "uncertain": [
+          "eff-2:held"
+        ],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [
+        "owner.sqlite.previous-23da10b8-94ce-4f9d-9c38-ef65fef4b175.sqlite-shm",
+        "owner.sqlite.previous-23da10b8-94ce-4f9d-9c38-ef65fef4b175.sqlite-wal"
+      ],
+      "witnessMarkerAfterStart": true,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "effects": [
+          "eff-2:held"
+        ]
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "torn-mixed": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.previous-c71909bb-6b7f-48d3-a0b8-cd9a1d29d7f6.sqlite",
+        "owner.sqlite.restore-d499d451-9320-4855-99b9-28d261cf9c89.sqlite",
+        "owner.sqlite.restore-d499d451-9320-4855-99b9-28d261cf9c89.sqlite-shm",
+        "owner.sqlite.restore-d499d451-9320-4855-99b9-28d261cf9c89.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "uncertain": [
+          "eff-2:held"
+        ],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [
+        "owner.sqlite.previous-c71909bb-6b7f-48d3-a0b8-cd9a1d29d7f6.sqlite-shm",
+        "owner.sqlite.previous-c71909bb-6b7f-48d3-a0b8-cd9a1d29d7f6.sqlite-wal"
+      ],
+      "witnessMarkerAfterStart": true,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "effects": [
+          "eff-2:held"
+        ]
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "replaced": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.previous-f6587014-19cc-4c80-b401-d2c313d60749.sqlite",
+        "owner.sqlite.restore-b68ab2b4-2f28-413f-900b-046b344a15d7.sqlite",
+        "owner.sqlite.restore-b68ab2b4-2f28-413f-900b-046b344a15d7.sqlite-shm",
+        "owner.sqlite.restore-b68ab2b4-2f28-413f-900b-046b344a15d7.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "uncertain": [],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "missing",
+          "error": {
+            "code": "INVALID"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [],
+      "witnessMarkerAfterStart": true,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "effects": []
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "reopening": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.previous-c6cf6cb0-d570-4523-a1ec-ea1c649bbe51.sqlite",
+        "owner.sqlite.restore-12a2a7ea-81d5-4069-b446-9be6e381f976.sqlite",
+        "owner.sqlite.restore-12a2a7ea-81d5-4069-b446-9be6e381f976.sqlite-shm",
+        "owner.sqlite.restore-12a2a7ea-81d5-4069-b446-9be6e381f976.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "uncertain": [],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "missing",
+          "error": {
+            "code": "INVALID"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [],
+      "witnessMarkerAfterStart": true,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "effects": []
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "before-cleanup": {
+      "childExit": 86,
+      "childStderr": "",
+      "leftoversBeforeStart": [
+        "owner.sqlite.previous-bc745175-a864-44e0-8461-2d4fae8183fc.sqlite",
+        "owner.sqlite.restore-618971b4-bd95-4f42-9482-1694f7e6f392.sqlite",
+        "owner.sqlite.restore-618971b4-bd95-4f42-9482-1694f7e6f392.sqlite-shm",
+        "owner.sqlite.restore-618971b4-bd95-4f42-9482-1694f7e6f392.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "childSends": [
+        "eff-1:1",
+        "eff-2:1"
+      ],
+      "nextStart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "uncertain": [],
+        "dispatchEff2": {
+          "sent": false,
+          "outcome": "missing",
+          "error": {
+            "code": "INVALID"
+          }
+        },
+        "dispatchEff1": {
+          "sent": false,
+          "outcome": "settled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "leftoversAfterStart": [],
+      "witnessMarkerAfterStart": true,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "effects": []
+      },
+      "leftoversAfterLaterRestart": [],
+      "sendsAfterRestart": []
+    },
+    "nextStartCrashAfterMarkerRemoval": {
+      "firstExit": 86,
+      "leftovers": [
+        "owner.sqlite.previous-46a78278-5651-476e-ab21-0e01871c9aef.sqlite",
+        "owner.sqlite.restore-8d28e61e-ebd4-46ac-a4e6-35f44856c9e0.sqlite",
+        "owner.sqlite.restore-8d28e61e-ebd4-46ac-a4e6-35f44856c9e0.sqlite-shm",
+        "owner.sqlite.restore-8d28e61e-ebd4-46ac-a4e6-35f44856c9e0.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "startExit": 87,
+      "startStdout": "",
+      "filesAfterCrashedStart": [
+        "owner.sqlite.previous-46a78278-5651-476e-ab21-0e01871c9aef.sqlite-shm",
+        "owner.sqlite.previous-46a78278-5651-476e-ab21-0e01871c9aef.sqlite-wal"
+      ],
+      "witnessMarker": false,
+      "thirdStart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": [
+          "eff-2:held"
+        ]
+      },
+      "filesAfterThirdStart": [],
+      "fourthStart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": [
+          "eff-2:held"
+        ]
+      }
+    }
+  }
+}

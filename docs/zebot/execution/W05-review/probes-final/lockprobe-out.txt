@@ -1,0 +1,6 @@
+﻿current-W05-lock               python: 1080 current cases across 6 runs. Physical P1 pending.  |  ts historicalLockfile: accepted
+historical-lock-W05-removed    python: 1080 current cases across 6 runs. Physical P1 pending.  |  ts historicalLockfile: accepted
+extra-trailing-newline         python: ValueError: harness drift  |  ts historicalLockfile: rejected
+effect-version-bumped          python: ValueError: harness drift  |  ts historicalLockfile: rejected
+W05-block-plus-extra-dep       python: ValueError: harness drift  |  ts historicalLockfile: rejected
+W05-block-duplicated           python: ValueError: harness drift  |  ts historicalLockfile: rejected

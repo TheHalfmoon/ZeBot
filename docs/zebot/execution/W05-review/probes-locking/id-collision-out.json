@@ -1,0 +1,14 @@
+﻿{
+  "current": {
+    "compensationIdEqualsActionId": {
+      "ok": false,
+      "error": {
+        "code": "CONFLICT",
+        "recovery": "compensation ID is already used"
+      },
+      "executed": false
+    },
+    "continuity": "established",
+    "sends": []
+  }
+}

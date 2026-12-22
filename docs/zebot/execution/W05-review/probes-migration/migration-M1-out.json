@@ -1,0 +1,128 @@
+{
+  "M1-upgrade-on-open": {
+    "withActivity": {
+      "before": {
+        "userVersion": 1,
+        "index": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates) WHERE kind = 'compensation'",
+        "migrationLog": [
+          1
+        ],
+        "workspaceSchemaVersion": 2,
+        "compensations": []
+      },
+      "after": {
+        "userVersion": 2,
+        "index": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates) WHERE kind = 'compensation' AND NOT (state = 'cancelled' AND attempt = 0)",
+        "migrationLog": [
+          1,
+          2
+        ],
+        "workspaceSchemaVersion": 2,
+        "compensations": []
+      },
+      "continuity": "established",
+      "reason": "",
+      "journal": {
+        "ok": true,
+        "events": 6
+      },
+      "schemaVersion": 2,
+      "secondRestart": "established"
+    },
+    "cancelledUnsentThenUpgrade": {
+      "cancel": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sendsDuringCancel": 0,
+      "before": {
+        "userVersion": 1,
+        "index": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates) WHERE kind = 'compensation'",
+        "migrationLog": [
+          1
+        ],
+        "workspaceSchemaVersion": 2,
+        "compensations": [
+          "comp-1:cancelled:0"
+        ]
+      },
+      "continuity": "established",
+      "second": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "replayExecuted": 0,
+      "sends": [
+        "comp-2:1"
+      ],
+      "after": {
+        "userVersion": 2,
+        "index": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates) WHERE kind = 'compensation' AND NOT (state = 'cancelled' AND attempt = 0)",
+        "migrationLog": [
+          1,
+          2
+        ],
+        "workspaceSchemaVersion": 2,
+        "compensations": [
+          "comp-1:cancelled:0",
+          "comp-2:held:1"
+        ]
+      }
+    },
+    "sentThenUpgrade": {
+      "second": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-1:1"
+      ],
+      "after": {
+        "userVersion": 2,
+        "index": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates) WHERE kind = 'compensation' AND NOT (state = 'cancelled' AND attempt = 0)",
+        "migrationLog": [
+          1,
+          2
+        ],
+        "workspaceSchemaVersion": 2,
+        "compensations": [
+          "comp-1:held:1"
+        ]
+      }
+    },
+    "pendingTransitionThenUpgrade": {
+      "submit": {
+        "threw": "crash before the final witness write"
+      },
+      "continuity": "established",
+      "reason": "",
+      "run2": 2,
+      "after": {
+        "userVersion": 2,
+        "index": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates) WHERE kind = 'compensation' AND NOT (state = 'cancelled' AND attempt = 0)",
+        "migrationLog": [
+          1,
+          2
+        ],
+        "workspaceSchemaVersion": 2,
+        "compensations": []
+      }
+    }
+  }
+}

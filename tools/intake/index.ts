@@ -33,7 +33,7 @@ export function rejectHooks(root:string){
   }
 }
 export function verifyRights(raw:string){
-  if(sha(raw)!=='854db56b5980b264b4d1a0853b4c675c275daa965376a349aba638f8f87d4276')throw Error('rights digest')
+  if(sha(raw)!=='ce3ef7443cac22a1ef84edde2bd147d11cb5be58fc1bd12732736daa07f2ae9f')throw Error('rights digest')
   const rights=JSON.parse(raw)
   assert.equal(rights.scope,'synthetic')
   assert.equal(rights.publicImports.length,7)

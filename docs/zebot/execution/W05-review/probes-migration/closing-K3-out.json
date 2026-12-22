@@ -1,0 +1,29 @@
+{
+  "K3-database-with-earlier-index": {
+    "openedContinuity": "established",
+    "cancel": {
+      "sent": false,
+      "outcome": "denied",
+      "error": {
+        "code": "DENIED"
+      }
+    },
+    "second": {
+      "threw": "UNIQUE constraint failed: effect.compensates"
+    },
+    "continuityAfter": "established",
+    "sends": [],
+    "rows": [
+      {
+        "id": "comp-1",
+        "state": "cancelled",
+        "attempt": 0,
+        "approval": "approval-1"
+      }
+    ],
+    "approvals": {
+      "approval-1": "comp-1",
+      "approval-2": null
+    }
+  }
+}
