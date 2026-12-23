@@ -817,11 +817,12 @@
         "W08.md",
         "W08-evidence/windows.txt",
         "W08-evidence/p2.json",
-        "W08-evidence/desktop.json"
+        "W08-evidence/desktop.json",
+        "W30.md"
       ],
       "rollback": "Invalidate outstanding decisions and retain the journal.",
       "blockers": [],
-      "next": "Continue W30, qualify crash timing and freshness separately.",
+      "next": "Final-slot and expiry fixes in 0.8.4-dev. Qualify crash recovery, expired preview cleanup and protected freshness.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -994,24 +995,37 @@
         "C09"
       ],
       "state": "in-progress",
-      "testedCommit": null,
+      "testedCommit": "5c4ade7ff411e426e7569e1a254bd86367c89e2b",
       "commands": [
+        "node --test acceptance/W30.test.mjs",
+        "node tools/intake/parity.ts --order W30 --offline",
+        "node node_modules/typescript/bin/tsc --noEmit"
+      ],
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports.",
+      "failures": [
+        "Stale phase and competing writer regression corrected",
+        "Package exceeded report target in first run. Repeat passed. Performance qualification open."
+      ],
+      "skipped": [
+        "Rendered conversation, provider integration, physical platforms and controlled P3 fleet"
+      ],
+      "receipts": [
+        "W30.md",
+        "W30-evidence/windows.txt",
+        "W30-evidence/desktop.json",
+        "W30-evidence/repeat.json"
+      ],
+      "rollback": "Discard projection cache and reopen CLI.",
+      "blockers": [],
+      "next": "Connect the trusted timeline to a rendered conversation and measure scrolling. Keep synthetic controls.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W30.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W30 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
-      ],
-      "receipts": [],
-      "rollback": "Discard projection cache and reopen CLI.",
-      "blockers": [],
-      "next": "Verify bilingual cursor, attachment and scoped draft continuity."
+      ]
     },
     "W42": {
       "order": "W42",

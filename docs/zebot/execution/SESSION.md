@@ -1,3 +1,9 @@
+# Portable desktop and task recovery
+
+[0.8.4-dev evidence and reproduction](W30.md) · [Program ledger](status.json)
+
+The packaged source is 03a1a27. Conversation storage tests include 5c4ade7. The package supports controlled reports and pending task recovery. W30 remains in progress. Provider UI, general chat, mobile and protected personal data remain open. Earlier checkpoints follow.
+
 # Decision review and controlled desktop
 
 [Windows 0.8.0-dev](W08.md) · [Ledger](status.json) · [Reproduce](../../../tools/portable/README.md)
