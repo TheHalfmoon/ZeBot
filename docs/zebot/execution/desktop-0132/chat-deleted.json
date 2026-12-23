@@ -1,0 +1,38 @@
+{
+  "phase": "deleted",
+  "started": "2026-12-23T14:57:17.742Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T14:57:20.106Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "deletion persisted",
+      "at": "2026-12-23T14:57:25.816Z",
+      "image": "chat-deleted-empty.png"
+    },
+    {
+      "step": "chat round trip",
+      "at": "2026-12-23T14:57:28.228Z",
+      "history": "01b3baa1b0d966bcb17587dd4be73ea7d765bc7480b92e731ce0d553f24a60bf",
+      "turns": 4,
+      "image": "chat-deleted-imported.png"
+    },
+    {
+      "step": "version comparison",
+      "at": "2026-12-23T14:57:30.926Z",
+      "image": "chat-deleted-versions.png"
+    },
+    {
+      "step": "assistant restored and resumed",
+      "at": "2026-12-23T14:57:31.059Z"
+    },
+    {
+      "step": "corrected task stopped",
+      "at": "2026-12-23T14:57:31.310Z"
+    }
+  ],
+  "completed": true
+}

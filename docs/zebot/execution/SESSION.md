@@ -1,3 +1,34 @@
+# W11 and W30 · local team execution
+
+[Application revision](https://github.com/TheHalfmoon/ZeBot/commit/bc0f3a9f5458db95a5b5bd232a7aed8f1f5dd73c) · [Windows regression](desktop-0132/windows.txt) · [Stopped task](desktop-0132/chat-deleted.json) · [Relaunch](desktop-0132/chat-resume.json) · [Earlier comparison and limitations](desktop-013/README.md) · [Competitive registry](competitive/README.md)
+
+The Windows 0.13.2-dev build verified 2,417 files. Five disposable launches passed. A user changed the second assignment to Sunday and stopped the team. On a fresh launch the task was inactive until confirmation. Atlas used Sunday, and Ze included Sunday in the final reminder. No real calendar action occurred. The earlier 0.13.1-dev comparison and live role probe are separate runs. Both modes found the arithmetic discrepancy but neither obeyed the required opening format. In an earlier 0.13.0-dev run Quick took 3.873 seconds and Council took 34.428 seconds. Different model routes and small sample sizes preclude general quality or speed conclusions.
+
+The Windows regression passed 150 tests with no skips. TypeScript and the intake composition check passed. Targeted tests cover correction during synthesis, write refusal, stale revisions, cancellation, late responses, interruption and changed bot bindings. The scheduler preserves completed independent replies and invalidates downstream review. After a restart it checks CPU and memory again. A reservation whose dispatch outcome is unknown can still consume allowance. Recorded elapsed time across an abrupt exit ends at the last persisted update.
+
+## Reproduction
+
+Use [the pinned Windows setup](DEVICE-STUDIO.md), Node 26.12.1 and a disposable profile. Start the previously staged loopback Ollama service on 11435 with qwen2.5-coder:1.5b and llama3.2:3b available. Keep personal data disabled. Run the following from the repository root at the linked revision on a clean checkout.
+
+```powershell
+$env:ZEBOT_MCP_STAGE="$env:TEMP/ze-sdk-stage"
+node node_modules/typescript/bin/tsc --noEmit
+node tools/intake/compose.ts --check
+node --test --test-concurrency=1 "acceptance/W06*.test.mjs" "acceptance/W08*.test.mjs" "acceptance/W11*.test.mjs" "acceptance/W12*.test.mjs" "acceptance/W13*.test.mjs" "acceptance/W30*.test.mjs" "acceptance/W19*.test.mjs" "acceptance/W46*.test.mjs"
+$env:ZEBOT_COMPARE_ROLES="1"
+node --test --test-name-pattern="live template" acceptance/W11.templates.test.mjs
+Remove-Item Env:ZEBOT_COMPARE_ROLES
+python -I tools/portable/build.py
+# Pass the folder printed by build.py
+python -I tools/portable/chat.py "<verified folder>"
+```
+
+## Boundaries and recovery
+
+COPY-FIRST under AUTH-1. Retain the existing OpenWorker dialog and composer adaptation, W30 versioning and exclusive local owner, W11 provider binding and reservation code, W11 desktop job history, local transports, and their notices. The additional per-step invalidation, bilingual role definitions and review controls cover gaps in those sources. Council uses the selected lead for critique and reconciliation. Participants can share a model. Smart uses local keyword matching. The user reviews proposals and explicitly starts each task. A saved workflow restores a draft including its task. It grants no access.
+
+Continue on codex/zebot-engineering, PR 1. Keep W11, W12, W13, W19, W30 and W46 in progress and retain all qualification prerequisites. Next exercise independent account routing through W04 identities, OS credential resolution and local protocol services. Keep secrets outside the renderer. Extend selective group messaging only with explicit audience binding. Preserve private context boundaries, stale revision checks and restart tests. Mobile handoff, live hosted provider qualification, Research and Autopilot, protected personal data and external effects are unqualified. No release or merge.
+
 # W11 compatibility contracts · resume here
 
 [Source](https://github.com/TheHalfmoon/ZeBot/commit/e0d56dc6b8b611cd015557ab0b68e22ab694e5ef) · [CI](https://github.com/TheHalfmoon/ZeBot/actions/runs/51352780122) · [Local protocol receipts](desktop-012/providers.txt) · [Desktop setup and evidence](DEVICE-STUDIO.md)

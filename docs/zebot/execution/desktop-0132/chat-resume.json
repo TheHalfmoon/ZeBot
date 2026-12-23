@@ -1,0 +1,44 @@
+{
+  "phase": "resume",
+  "started": "2026-12-23T14:57:47.599Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T14:57:48.633Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "review before resumption",
+      "at": "2026-12-23T14:57:51.026Z",
+      "image": "chat-resume-resume.png"
+    },
+    {
+      "step": "revised task completed",
+      "at": "2026-12-23T14:57:58.330Z",
+      "steps": [
+        {
+          "name": "Ze",
+          "model": "Contributor · Ollama · 11435 · qwen2.5-coder:1.5b · Reserved units 2499 · 1119 ms · Independently check for errors, risks and unsupported assumptions.",
+          "status": "Done",
+          "response": "Review all assigned tasks and due dates, ensuring nothing falls through the cracks."
+        },
+        {
+          "name": "Atlas",
+          "model": "Contributor · Ollama · 11435 · llama3.2:3b · Reserved units 2507 · 2165 ms · Move the review to Sunday.",
+          "status": "Done",
+          "response": "Schedule the weekly review for 15-30 minutes on Sunday to wrap up the week and plan for the next week."
+        },
+        {
+          "name": "Ze",
+          "model": "Lead · Ollama · 11435 · qwen2.5-coder:1.5b · Reserved units 2736 · 1877 ms",
+          "status": "Done",
+          "response": "Remind yourself to schedule the weekly review for Sunday to ensure all tasks and due dates are covered and plan for the upcoming week."
+        }
+      ],
+      "answer": "Remind yourself to schedule the weekly review for Sunday to ensure all tasks and due dates are covered and plan for the upcoming week.",
+      "image": "chat-resume-revised.png"
+    }
+  ],
+  "completed": true
+}
