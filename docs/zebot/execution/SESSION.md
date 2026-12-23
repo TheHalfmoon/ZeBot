@@ -1,3 +1,9 @@
+# Searchable activity on Windows
+
+[0.8.5-dev package and evidence](W30.md) · [Ledger](status.json)
+
+Packaged source 761786c integrates the W30 projection into local report history. W30 is still active. Resume with a scoped conversation composer and task binding. Keep personal data, physical dispatch and distribution disabled. The older 0.8.4 checkpoint follows.
+
 # Portable desktop and task recovery
 
 [0.8.4-dev evidence and reproduction](W30.md) · [Program ledger](status.json)

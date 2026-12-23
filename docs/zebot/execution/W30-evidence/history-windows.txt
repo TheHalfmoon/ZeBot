@@ -1,0 +1,57 @@
+✔ W06 session binds the current window, isolated document, sequence and idle lifetime (20.4132ms)
+✔ W06 save, reopen, retry and independently verify ar (1962.8916ms)
+✔ W06 save, reopen, retry and independently verify en (1736.3856ms)
+✔ W06 staged preview cancellation persists across restart (967.3688ms)
+✔ W06 CLI opens a saved artifact in a fresh process (2346.4994ms)
+✔ W06 crash after file flush, before acknowledgement, recovers once without retrying (2240.0475ms)
+✔ W06 save never adopts a pre-existing file, even with matching bytes (1277.004ms)
+✔ Expired reservation cancels the original and needs a fresh report ID (1376.2658ms)
+✔ W06 remove fixture grant and artifact without allowing replay (1701.1467ms)
+✔ W06 controlled input, exact consent, durable verification report-02 (2768.9012ms)
+✔ W06 controlled input, exact consent, durable verification report-03 (2654.7911ms)
+✔ W06 changing a chosen file even to another allowed input requires new consent (394.8323ms)
+✔ AW06 reopen and independently check en (60.3091ms)
+✔ AW06 reopen and independently check ar (30.8391ms)
+✔ No sibling permission and no network permission (475.6828ms)
+✔ Only approved data and command, editable calendar date, cancellation and recovery (40.3593ms)
+✔ Standalone CLI previews in both languages and never prints rejected data (1655.0094ms)
+✔ W06 renderer can address only a local report slot (17.7353ms)
+✔ W06 file selection with one read grant and no sibling or network (921.4287ms)
+✔ W06 durable owner rejects changed bytes and inherited preview (3044.1597ms)
+✔ W06 CLI prints the selected invoice digest label (549.7908ms)
+✔ W08 pending reports survive a worker restart without carrying approval or file grants (3874.087ms)
+✔ edits collapse without carrying typed values or raw metadata (7.0486ms)
+✔ separate fields, file inputs and bounded waits (5.5868ms)
+✔ review stops at first declared submission (0.8566ms)
+✔ reject missing, excessive and malformed steps (1.5791ms)
+✔ AW07 consent, redaction and no capture after submission boundary (18.9295ms)
+✔ AW07 failed canvas revalidation consumes the review even if the target moves back (10.2413ms)
+✔ AW07 no graph or click reaches the independent consumer after slot drift (5.8913ms)
+✔ AW07 no graph or click reaches the independent consumer after role drift (4.3388ms)
+✔ AW07 drift survives database reopen and only a fresh review permits rollback (118.6378ms)
+✔ PJ06 PJ08 typed canvas round trip, exact pinned review and explicit rollback (6.3967ms)
+✔ W08 approved report can use the final runnable slot while ordinary commands stay bounded (9094.237ms)
+✔ AW08 simultaneous writers contend on disk and the losing revision cannot resume (1388.5608ms)
+✔ W08 handback binds one report save and independently verifies reopened receipt (1578.6241ms)
+✔ AW08 PA08 PN07 Q06 stale corrections, racing private decisions and single handback (928.2445ms)
+✔ PA10 AV3-17 AV3-18 independent requests, pause, cancel, clock rollback and restart (863.6099ms)
+✔ AV3-17 AV3-18 agent inbox deduplicates requests and never transfers an approval (881.9239ms)
+✔ W08 correcting a paused ticket cannot implicitly resume it (1054.0588ms)
+✔ W08 expiry during private authorization or receipt persists across clock rollback (1212.2906ms)
+✔ AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12 (1741.8319ms)
+✔ PA06-07 PN09 stale approvals stay invalid after reconnect and correction (1091.4102ms)
+✔ A delayed waiting phase cannot re-enable an approval after checking (847.6853ms)
+✔ The waiting check holds the conversation writer through W08 authorization (1143.5291ms)
+✔ W30 indexed last 50 of 100k turns, exclusive pagination and stale scope (2264.16ms)
+ℹ 100 page reads in ms [5.799,3.956,4.505,4.103,5.384,4.202,3.95,4.138,6.522,6.169,4.096,3.557,3.705,4.405,4.62,3.843,4.406,4.534,3.556,3.469,3.508,5.301,4.577,3.881,3.791,5.961,5.058,3.559,4.162,4.533,3.693,3.607,3.571,3.56,4.161,4.941,3.883,3.685,3.401,3.515,4.247,5.022,4.117,3.834,4.166,4.273,6.533,5.206,5.846,4.505,6.894,5.278,6.244,4.305,4.89,4.939,6.353,4.323,5.725,3.857,5.122,4.691,4.513,3.779,4.124,4.026,3.941,4.456,3.47,4.711,4.305,3.827,3.599,4.242,3.031,2.978,2.872,2.9,6.347,3.838,4.02,3.749,3.892,3.382,3.188,3,4.905,4.121,3.823,5.142,3.373,3.823,3.534,3.416,3.351,3.844,3.426,3.282,3.491,3.787]
+ℹ nearest rank p95 ms 6.244200000000092
+✔ W30 real report activity survives restart without exposing file paths or decision tokens (2507.8864ms)
+✔ A failed W30 projection cannot change or replay a verified W06 save (2155.4895ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68030.5596

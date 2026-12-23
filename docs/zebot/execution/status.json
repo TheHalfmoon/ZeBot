@@ -995,13 +995,14 @@
         "C09"
       ],
       "state": "in-progress",
-      "testedCommit": "5c4ade7ff411e426e7569e1a254bd86367c89e2b",
+      "testedCommit": "761786c0df19b205331fe038f632ed075227879c",
       "commands": [
         "node --test acceptance/W30.test.mjs",
         "node tools/intake/parity.ts --order W30 --offline",
-        "node node_modules/typescript/bin/tsc --noEmit"
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node --test acceptance/W30.worker.test.mjs"
       ],
-      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports.",
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev.",
       "failures": [
         "Stale phase and competing writer regression corrected",
         "Package exceeded report target in first run. Repeat passed. Performance qualification open."
@@ -1013,7 +1014,8 @@
         "W30.md",
         "W30-evidence/windows.txt",
         "W30-evidence/desktop.json",
-        "W30-evidence/repeat.json"
+        "W30-evidence/repeat.json",
+        "W30-evidence/history.json"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],
