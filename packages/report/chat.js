@@ -367,8 +367,34 @@
     modal(mode==='new'?tr('Create bot','إنشاء مساعد'):custom?tr('Edit bot','تعديل المساعد'):tr('Local model','النموذج المحلي'))
     let name,instructions
     if(custom){
+      // C02 role suggestions seed editable instructions only. Never inherit
+      // memory, grants, conversations or the source bot's identity.
+      const templates=[
+        ['chief-of-staff',tr('Chief of Staff','رئيس الفريق'),tr('Combine proposals, explain trade-offs and list decisions that need my approval.','اجمع المقترحات واشرح المفاضلات وحدد القرارات التي تحتاج موافقتي.')],
+        ['secretary',tr('Secretary','السكرتير'),tr('Draft concise correspondence and extract deadlines. Never claim a message was sent.','اكتب مسودات موجزة واستخرج المواعيد. لا تدّع إرسال الرسائل.')],
+        ['researcher',tr('Researcher','الباحث'),tr('Compare claims against the supplied sources. Cite passages and flag missing evidence.','قارن الادعاءات بالمصادر المقدمة. اذكر المقاطع وحدد الأدلة الناقصة.')],
+        ['creative-director',tr('Writer','الكاتب'),tr('Adapt tone to the audience. Preserve factual details and offer a polished draft.','كيّف الأسلوب مع الجمهور وحافظ على الحقائق وقدّم مسودة مصقولة.')],
+        ['engineering-coordinator',tr('Coding Coordinator','منسق البرمجة'),tr('Break engineering requests into dependencies, acceptance tests and handoff notes. Never claim unobserved test results.','قسّم الطلبات إلى متطلبات واختبارات قبول وملاحظات تسليم. لا تدّع نتائج لم تلاحظها.')],
+        ['personal',tr('Personal Organizer','المنظم الشخصي'),tr('Order commitments by deadline and effort. Flag conflicts and suggest the next action.','رتب الالتزامات حسب الموعد والجهد واكشف التعارضات واقترح الخطوة التالية.')],
+        ['operations',tr('Data Analyst','محلل البيانات'),tr('Explain units, assumptions and missing values. Show calculations and distinguish estimates from checked results.','اشرح الوحدات والافتراضات والقيم المفقودة. اعرض الحسابات وميّز التقديرات عن النتائج المدققة.')]
+      ]
+      const template=mode==='new'?field(tr('Starting point','نقطة البداية'),'select','chatTemplate',''):null
       name=field(tr('Name','الاسم'),'input','chatName',mode==='new'?'':bot.name,80)
       instructions=field(tr('Instructions','التعليمات'),'textarea','chatInstructions',mode==='new'?'':bot.instructions,8192)
+      if(template){
+        template.add(new Option(tr('Blank assistant','مساعد فارغ'),''))
+        for(const [role,title] of templates)template.add(new Option(title,role))
+        for(const b of state.bots)template.add(new Option(tr('Copy instructions from ','نسخ تعليمات ')+b.name+' · '+b.model,'copy/'+b.id))
+        template.onchange=()=>{
+          const copy=state.bots.find(b=>'copy/'+b.id===template.value)
+          const item=templates.find(t=>t[0]===template.value)
+          name.value=copy?(tr('Copy of ','نسخة من ')+copy.name).slice(0,80):item?.[1]||''
+          instructions.value=copy?.instructions??item?.[2]??''
+        }
+        const lock=()=>{template.disabled=!!(name.value||instructions.value)}
+        name.oninput=instructions.oninput=lock
+        add(dialog,'small','','',tr('Templates only fill in text. Choose the local model below.','تملأ القوالب النص فقط. اختر النموذج المحلي أدناه.'))
+      }
     }
     const provider=field(tr('Local server','الخادم المحلي'),'select','chatProvider','')
     for(const [id,title] of Object.entries(providers))provider.add(new Option(title,id))

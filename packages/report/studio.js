@@ -174,7 +174,15 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       try{
         const result=await api.team(command)
         if(token!==serial||!panel.isConnected||!dialog.open)return
+        const started=command.op==='start'
+        const finished=running&&!result.running
         display(result)
+        if(started||finished||command.id){
+          const destination=result.answer?final:status
+          requestAnimationFrame(()=>{
+            if(destination.isConnected&&dialog.open)destination.scrollIntoView({block:'center'})
+          })
+        }
         if(running)timer=setTimeout(()=>request({op:'status'}),750)
       }catch{
         if(token!==serial)return

@@ -54,3 +54,5 @@ Direct and team calls share a conservative allowance of 2,000,000 units per bot 
 Use Memory to explicitly save, correct or remove synthetic facts. Select one bot or shared visibility. Entries expire after 30 days by default. A separate Windows DPAPI key protects stored memory text. Inserting a fact into a draft copies it into ordinary unencrypted chat storage. Deleting the fact leaves those copies in place.
 
 The plus near the message box accepts up to three UTF-8 test documents totaling 8,192 bytes. Review and remove files before insertion. Drafts and sent messages retain the quoted text. Clear the draft or delete the conversation to remove that copy. Never select sensitive files. Model answers may be wrong. Only the separate locally calculated invoice card verifies a total.
+
+Use the plus beside Bots for bilingual starter instructions or a copy of another assistant’s instructions. Choose a server and model explicitly before saving. Each new assistant receives its own ID, with no copied memory or permissions.
