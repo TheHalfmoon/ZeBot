@@ -77,3 +77,23 @@ test('CLI local report requires explicit mode and scope under read-only permissi
     assert.equal(result.stdout.match(/Permission denied/g)?.length,3-mode.length)
   }
 })
+
+test('W19 single test removes temporary consent after success and refusal without changing sibling permissions',t=>{
+  let allowed=false
+  const ui=new SimulatedDevices(()=>allowed)
+  t.after(()=>ui.close())
+  const {id}=ui.register('Desk')
+  ui.consent(id,'status',true)
+  assert.throws(()=>ui.testOnce(id,'status'))
+  assert.throws(()=>ui.testOnce(id,'bell'))
+  assert.deepEqual(ui.list()[0].permissions,['status'])
+  allowed=true
+  ui.testOnce(id,'bell')
+  assert.equal(ui.list()[0].bells,1)
+  assert.deepEqual(ui.list()[0].permissions,['status'])
+  assert.throws(()=>ui.probe(id,'bell'))
+  assert.equal(ui.probe(id,'status').bells,1)
+  assert.throws(()=>ui.testOnce(id,'preview'))
+  ui.revoke(id)
+  assert.throws(()=>ui.testOnce(id,'bell'))
+})

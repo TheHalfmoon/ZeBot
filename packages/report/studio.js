@@ -33,7 +33,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     const panel=pane(devices.textContent,'device',tr(
       'Simulated devices only. No network or hardware access. Closing the app or restarting its worker clears all registrations and permissions.',
       'أجهزة محاكاة فقط. لا وصول للشبكة أو الأجهزة الحقيقية. تُمسح التسجيلات والأذونات عند إغلاق التطبيق أو إعادة تشغيل الخدمة.'))
-    add(panel,'small','','',tr('New devices have no permissions. Allow enables a test until removed. Test runs it once.','لا أذونات عند التسجيل. يسمح الإذن بالاختبار حتى إزالته. زر الاختبار ينفذه مرة واحدة.'))
+    add(panel,'small','','',tr('Test once leaves access off. Allow keeps access on until you remove it or close the app.','الاختبار لمرة واحدة لا يحفظ الإذن. يستمر السماح حتى إلغائه أو إغلاق التطبيق.'))
     const name=input(panel,tr('Device name','اسم الجهاز'),'input','deviceName',40)
     const pair=button(panel,'devicePair',()=>request({op:'register',name:name.value.trim()}),'z-primary',tr('Register simulated device','تسجيل جهاز محاكاة'))
     const status=add(panel,'div','deviceStatus','studio-status')
@@ -57,9 +57,13 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
             'device-'+scope,granted?tr('Remove','إزالة'):tr('Allow','سماح'))
           toggle.setAttribute('aria-pressed',String(granted))
           toggle.setAttribute('aria-label',[identity,label,tr('Permission','إذن')].join(' · '))
+          const once=button(row,'',()=>request({op:'testOnce',id:item.id,scope}),
+            'device-once-'+scope,tr('Test once','اختبار لمرة واحدة'))
+          once.hidden=granted
+          once.setAttribute('aria-label',[once.textContent,identity,label].join(' · '))
           const test=button(row,'',()=>request({op:'probe',id:item.id,scope}),
             'device-test-'+scope,tr('Test','اختبار'))
-          test.disabled=!granted
+          test.hidden=test.disabled=!granted
           test.setAttribute('aria-label',[identity,label,test.textContent].join(' · '))
         }
         const revoke=button(card,'',()=>request({op:'revoke',id:item.id}),'z-danger device-revoke',tr('Revoke device','إلغاء تسجيل الجهاز'))
@@ -77,7 +81,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         if(command.op==='register')name.value=''
         draw(result.items)
         const receipt=result.receipt
-        status.textContent=receipt?[tr('Signed simulation passed','نجحت المحاكاة الموقعة'),'#'+receipt.id,receipt.fingerprint,labels[receipt.scope],receipt.display??(receipt.scope==='bell'?receipt.bells:tr('Available','متاح'))].join(' · '):
+        status.textContent=receipt?[tr('Signed simulation passed','نجحت المحاكاة الموقعة'),'#'+receipt.id,receipt.fingerprint,labels[receipt.scope],receipt.display??(receipt.scope==='bell'?receipt.bells:tr('Available','متاح'))].join(' · ')+(receipt.once?tr(' · Access off',' · الإذن معطّل'):''):
           command.op==='consent'?'#'+command.id+' · '+labels[command.scope]+' · '+(command.allow?tr('Allowed','مسموح'):tr('Off','معطّل')):
           result.items.length?tr('Registered devices · ','الأجهزة المسجلة · ')+result.items.length:tr('No simulated devices','لا توجد أجهزة محاكاة')
         pair.disabled=result.items.length>=12

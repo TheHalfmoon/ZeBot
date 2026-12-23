@@ -43,3 +43,7 @@ Run `node packages/devices/cli.ts en --preview`. Use `pair Desk`, `allow 1 previ
 The adapter directly reuses W06 readInvoice, identifyInvoice, calculateReport and verifyReport. Its only input is the reviewed report-01 fixture at the repository path. The preview uses English and the fixed synthetic date 2028-02-29. It has no save path or external effects. Each signed request binds a fresh permission identifier issued on grant. Removing and restoring a permission invalidates outstanding signatures. DeviceOwner checks the installation and permission again before synchronous delivery. Revocation cannot retract an already delivered preview.
 
 Run `node --test "acceptance/W19*.test.mjs"` for the read-only CLI and pending-work checks.
+
+## Test once in the desktop simulator
+
+When access is off, Test once uses the existing W19 consent, signature and local probe for one operation and clears its new permission in a finally block. The worker consumes the inventory revision before the attempt. A repeated command cannot reuse it. Existing permissions stay separate. Allow and Remove still manage persistent consent for this worker session. Status, counter and read-only preview use only synthetic devices. No real enrollment or network action is implied.

@@ -89,6 +89,19 @@ export class SimulatedDevices {
   probe(id:string,permission:string){
     return this.prepare(id,permission)()
   }
+  testOnce(id:string,permission:string){
+    const sim=this.#lookup(id)
+    const operation=scope(permission)
+    if(sim.permissions.has(operation))throw Error('permission already active')
+    this.consent(id,operation,true)
+    try{
+      const {preview}=this.probe(id,operation)
+      // Never include the temporary permission in the receipt.
+      return {preview}
+    }finally{
+      sim.permissions.delete(operation)
+    }
+  }
   revoke(id:string){
     this.#owner.revoke(this.#lookup(id).binding)
     this.#devices.delete(id)

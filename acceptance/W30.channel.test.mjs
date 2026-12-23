@@ -103,7 +103,14 @@ test('W19 simulated device grants expire on worker restart even when the device 
   const id=first.items[0].id
   const probe={op:'probe',scope:'preview',id,revision:first.revision}
   assert.ok((await devices(probe)).error)
-  const allow={op:'consent',id,scope:'preview',allow:true,revision:first.revision}
+  const once={...probe,op:'testOnce'}
+  const tested=(await devices(once)).value
+  assert.match(tested.receipt.display,/95[.]00/)
+  assert.equal(tested.receipt.once,true)
+  assert.deepEqual(tested.items[0].permissions,[])
+  assert.equal((await devices(once)).error,'STALE')
+  assert.ok((await devices({...probe,revision:tested.revision})).error)
+  const allow={op:'consent',id,scope:'preview',allow:true,revision:tested.revision}
   const permitted=(await devices(allow)).value
   assert.equal((await devices(allow)).error,'STALE')
   const result=(await devices({...probe,revision:permitted.revision})).value

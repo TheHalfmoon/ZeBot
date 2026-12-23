@@ -58,7 +58,13 @@ async function execute({id,command}){
         const {op,name,id:peer,scope,allow}=request
         if(op==='register'&&devices.list().length<12)devices.register(name)
         else if(op==='consent')devices.consent(peer,scope,allow)
-        else if(op==='probe'){
+        else if(op==='testOnce'){
+          // Consume the intent even if signing or delivery fails.
+          deviceRevision=randomUUID()
+          const {preview}=devices.testOnce(peer,scope)
+          const row=devices.list().find(item=>item.id===peer)
+          receipt={scope,id:peer,fingerprint:row.fingerprint,bells:row.bells,display:preview?.display,once:true}
+        }else if(op==='probe'){
           const row=devices.probe(peer,scope)
           receipt={scope,id:peer,fingerprint:row.fingerprint,bells:row.bells,display:row.preview?.display}
         }else if(op==='revoke')devices.revoke(peer)
