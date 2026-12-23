@@ -6,7 +6,7 @@
 import {DatabaseSync} from 'node:sqlite'
 import {randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
-import {calculateReport,verifyReport} from '../../packages/report/index.ts'
+import {calculateReport,verifyReport,identifyInvoice} from '../../packages/report/index.ts'
 import {readInvoice} from '../../packages/report/reader.ts'
 import {join} from 'node:path'
 import {lstatSync} from 'node:fs'
@@ -18,6 +18,7 @@ function checkSample(content){
   try{
     const fixture='report-0'+match[0][1]
     const bytes=readInvoice(fileURLToPath(new URL('../../fixtures/'+fixture+'.json',import.meta.url)))
+    if(identifyInvoice(bytes).fixture!==fixture)return
     const {rows,scale}=JSON.parse(bytes.toString('utf8'))
     const amount=n=>(n/10**scale).toFixed(scale)
     const lines=content.slice(match[0].index).split('\n')
@@ -115,7 +116,14 @@ export function openChat(root){
       model:bot.model,instructions:bot.instructions}
     const draft=db.prepare('SELECT payload FROM drafts WHERE scope=?').get(key(id))?.payload??''
     const messages=db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq').all(id)
-      .map(row=>JSON.parse(row.payload))
+      .map(row=>{
+        const {checked:discarded,...message}=JSON.parse(row.payload)
+        if(message.role==='user'){
+          const checked=checkSample(message.content)
+          if(checked)message.checked=checked
+        }
+        return message
+      })
     return {bots,threads,current,draft,messages,running:!!running}
   }
   function append(id,seq,message){
@@ -190,10 +198,13 @@ export function openChat(root){
             if(!Number.isSafeInteger(index)||messages[index]?.role!=='user')throw Error('Select a user message')
             value??=messages[index].content
             target=create(bot)
-            for(let i=0;i<index;i++)append(target,i+1,messages[i])
+            for(let i=0;i<index;i++){
+              const {checked:discarded,...turn}=messages[i]
+              append(target,i+1,turn)
+            }
           }
           const content=text(value,32768)
-          append(target,index+1,{role:'user',content,checked:checkSample(content)})
+          append(target,index+1,{role:'user',content})
           db.prepare('DELETE FROM drafts WHERE scope=?').run(key(target))
           const title=Array.from(content.trim().replace(/\s+/g,' ')).slice(0,64).join('')
           db.prepare("UPDATE threads SET title=? WHERE id=? AND title=''").run(title,target)

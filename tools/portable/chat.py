@@ -1,4 +1,5 @@
 """Verify a trusted local Windows development package with a disposable profile."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -12,13 +13,16 @@ folder = Path(sys.argv[1]).resolve(strict=True)
 manifest = json.loads((folder / 'manifest.json').read_text())
 if manifest['mode'] != 'portable' or manifest['dirtyPreview']:
     raise ValueError('Committed build required')
-for name, digest in manifest['sha256'].items():
+def verify(item):
+    name, digest = item
     path = (folder / name).resolve(strict=True)
     if not path.is_relative_to(folder):
         raise ValueError(name)
     with path.open('rb') as data:
         if hashlib.file_digest(data, 'sha256').hexdigest() != digest:
             raise ValueError(name)
+with ThreadPoolExecutor(max_workers=8) as workers:
+    list(workers.map(verify, manifest['sha256'].items()))
 token = secrets.token_hex(16)
 temp = Path(tempfile.gettempdir()).resolve()
 evidence = temp / ('ze-chat-' + token)

@@ -22,7 +22,7 @@ NODE = Path('D:/zain-build/tools/node-v26.12.1-win-x64/node-v26.12.1-win-x64/nod
 # W02-UI.md release checksum and packages/report/desktop.mjs executable pin.
 ARCHIVE = '5099bdc11c6a78edff35851491c1f8228a1c2e844e1b376eee219402c42c6011'
 EXECUTABLE = '1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778'
-VERSION = '0.10.0-dev'
+VERSION = '0.10.1-dev'
 DEPENDENCIES = [
     'packages/mcp/session.mjs', 'packages/mcp/desktop.mjs', 'packages/mcp/report-peer.mjs',
     'packages/mcp/README.md', 'tools/intake/mcp-sdk/source-lock.json',
@@ -208,7 +208,9 @@ def build(preview):
         if not (evidence / name).stat().st_size:
             raise ValueError('Missing smoke artifact ' + name)
     (folder / 'smoke.txt').write_text('W06 desktop smoke true\n', encoding='utf-8')
-    files = {f.relative_to(folder).as_posix(): checksum(f) for f in sorted(folder.rglob('*')) if f.is_file()}
+    paths = [f for f in sorted(folder.rglob('*')) if f.is_file()]
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        files = dict(zip((f.relative_to(folder).as_posix() for f in paths), workers.map(checksum, paths), strict=True))
     put(folder / 'manifest.json', dict(version=VERSION, mode=label, revision=revision, dirtyPreview=preview,
         smoke='passed', platform='win32-x64', node=config['node']['version'], electron='44.10.1',
         electronZipSha256=ARCHIVE, sha256=files))

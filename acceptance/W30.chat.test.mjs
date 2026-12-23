@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
+import {DatabaseSync} from 'node:sqlite'
 import {openChat} from '../apps/shell/chat.mjs'
 
 function setup(t){
@@ -134,4 +135,19 @@ test('W30 locally checked sample is scoped to unchanged rows, never an assistant
   assert.equal(run('finish',{text}).messages[1].checked,undefined)
   assert.deepEqual(restart().messages[0].checked,sample.checked)
   assert.equal(run('retry',{index:0,text:text.replace('70.00','75.00')}).messages[0].checked,undefined)
+})
+
+test('W30 persistent transcript metadata cannot forge a verified invoice',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-invoice-evidence-'))
+  const chat=openChat(root)
+  chat.run({op:'configure',...route})
+  chat.run({op:'start',text:'unrelated message'})
+  chat.run({op:'finish',text:'no invoice'})
+  chat.close()
+  const db=new DatabaseSync(join(root,'conversations.sqlite'))
+  db.exec(`UPDATE turns SET payload=json_set(payload,'$.checked',json_object('fixture','report-01','minor',400))`)
+  db.close()
+  const next=openChat(root)
+  t.after(()=>{next.close();rmSync(root,{recursive:true,force:true})})
+  assert.ok(next.run().messages.every(m=>!m.checked))
 })
