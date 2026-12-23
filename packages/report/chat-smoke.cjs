@@ -23,6 +23,7 @@ module.exports=async function(view,folder,phase){
     const get=id=>document.getElementById(id)
     if(!get('chatPrompt'))return {}
     return {
+      narrow:window.innerWidth<=760,sideHidden:get('chatSide')?.hidden,
       revisionCount:get('botVersions')?.querySelectorAll('details').length,botNames:get('chatBots')?.textContent,
       transferNote:get('chatTransferNote')?.textContent,posts:get('groupPosts')?.textContent,messageStatus:get('groupMessageStatus')?.textContent,
       rosterReady:get('teamGroups')?.open&&!get('teamGroups').inert&&get('teamShelf').dataset.loaded==='true',teams:get('teamShelf')?.textContent,
@@ -476,6 +477,11 @@ module.exports=async function(view,folder,phase){
       }
       const priorDraft=await dom(()=>document.getElementById('chatPrompt').value)
       await fill('chatPrompt','Review this sample')
+      const zoom=view.getZoomFactor()
+      view.setZoomFactor(zoom*await dom(()=>window.innerWidth)/650)
+      await wait('narrow layout',s=>s.narrow&&s.sideHidden)
+      await click('#chatMenu')
+      if(!await dom(()=>document.getElementById('chatMain').inert))throw Error('Missing sidebar isolation')
       await click('#chatConnections')
       async function expect(code){
         for(let n=0;n<900;n++){
@@ -526,7 +532,10 @@ module.exports=async function(view,folder,phase){
       await click('#connectionAppend')
       const inserted=await dom(()=>document.getElementById('chatPrompt').value)
       if(inserted!=='Review this sample\n\n'+preview+'\n')throw Error('Prompt draft mismatch')
+      if(!await dom(()=>document.activeElement?.id==='chatPrompt'&&!document.activeElement.closest('[inert]')))throw Error('Draft focus missing')
       record('appended without sending',{image:await capture('draft')})
+      view.setZoomFactor(zoom)
+      await wait('restored width',s=>!s.narrow&&!s.sideHidden)
       await fill('chatPrompt',priorDraft)
       await click('#chatConnections')
       await expect('connected')

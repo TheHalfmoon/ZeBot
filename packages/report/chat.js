@@ -254,9 +254,11 @@
     prompt.value+=block
     changed()
     dialog.close()
+    if(main.inert)toggleSide(false)
     prompt.focus()
   }
   function connectionMenu(){
+    if(!state?.current)return
     const thread=state.current.id
     modal(tr('Connections','الاتصالات'),'connectionClose')
     const pane=add(dialog,'div','connectionPane')
@@ -726,6 +728,7 @@
   function controls(){
     const locked=busy||!state||state.running
     for(const b of [start,botNew,more,model,...chat.querySelectorAll('#chatSetup,#chatBots button,#chatThreads button,.z-mutate,.z-choices button')])b.disabled=locked
+    connections.disabled=!state?.current
     prompt.disabled=locked
     send.hidden=!!state?.running
     stop.hidden=!state?.running
