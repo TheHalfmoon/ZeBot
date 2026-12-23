@@ -1,4 +1,14 @@
-# Desktop 0.12.0-dev · resume here
+# W11 compatibility contracts · resume here
+
+[Source](https://github.com/TheHalfmoon/ZeBot/commit/e0d56dc6b8b611cd015557ab0b68e22ab694e5ef) · [CI](https://github.com/TheHalfmoon/ZeBot/actions/runs/51352780122) · [Local protocol receipts](desktop-012/providers.txt) · [Desktop setup and evidence](DEVICE-STUDIO.md)
+
+Continue on codex/zebot-engineering with PR 1 open. The 0.12.0-dev application revision below remains the last packaged desktop. Subsequent W11 changes affect the separate authenticated owner adapter only. No hosted requests or credentials were used. Run node --test "acceptance/W11*.test.mjs" on the pinned toolchain. All 43 passed. The subsequent [Windows regression](desktop-012/provider-regression.txt) across W06, W08, W11, W12, W13, W19, W30 and W46 passed 133 tests with zero skips. These include the 43 provider and team tests. TypeScript and three intake jobs passed. Preserve all protected data and redistribution gates.
+
+W11 now covers five additional compatibility profiles with pinned local receivers. Independent review found a hold leak on path mismatch, proxy risk and incomplete reply checks. The adapter validates the complete chain before reservation, uses the direct loopback transport pattern, and rejects unsupported cache accounting, explicit refusals and unexpected roles. These tests exercise a shared compatible wire format and synthetic identifiers. Live provider methods, model discovery, credential vault integration, pricing, streaming and desktop account controls remain open.
+
+Resume with packages/teams/preferences.ts, providers.ts, packages/policy/session.ts and keyring.ts. Bind desktop accounts only through owner-issued W04 identities with an authenticated OS credential resolver. Never expose Access to the renderer. Exercise stale profile versions, changed registry endpoints, key revocation, offline operation and explicit prompt disclosure with local contract services before enabling hosted profiles. Desktop team and chat calls still use only local.mjs with a separate synthetic owner. Re-run the Windows and package commands in DEVICE-STUDIO.md whenever bundled components change. W12/W13/W19/W30/W46 remain active. All other dependencies and product scope remain unchanged.
+
+# Desktop 0.12.0-dev
 
 [Run, recovery and open gates](DEVICE-STUDIO.md) · [Tests](desktop-012/windows.txt) · [Source parity](desktop-012/pins.jsonl) · [Ledger](status.json)
 

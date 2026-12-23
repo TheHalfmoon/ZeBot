@@ -471,7 +471,7 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "0363b5bcd39d9534660934f819c2e52c5786674e",
+      "testedCommit": "e0d56dc6b8b611cd015557ab0b68e22ab694e5ef",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -481,7 +481,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -507,7 +507,9 @@
         "desktop-012/chat-first.json",
         "desktop-012/chat-reopen.json",
         "desktop-012/chat-connections.json",
-        "desktop-012/chat-deleted.json"
+        "desktop-012/chat-deleted.json",
+        "desktop-012/providers.txt",
+        "desktop-012/provider-regression.txt"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],

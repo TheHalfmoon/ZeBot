@@ -2,7 +2,7 @@
 
 [Application source](https://github.com/TheHalfmoon/ZeBot/commit/c90688c4ce2ce32722608a87a58a22c69d43d29f) · [CI](https://github.com/TheHalfmoon/ZeBot/actions/runs/51350036506) · [Portable setup](../../../tools/portable/README.md) · [Earlier studio results](LOCAL-STUDIO.md)
 
-Run ZeBot.exe from the complete local portable directory. Use disposable data only. The manifest records 2,414 hashed files. No release installer, credentials, production accounts, personal information or model weights are published.
+Run ZeBot.exe from the complete local portable directory. Use disposable data only. The manifest records 2,414 hashed files. The executable SHA-256 is 1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778. This identifies the pinned Electron executable. Verify the full manifest and revision to identify the application. No release installer, credentials, production accounts, personal information or model weights are published.
 
 ## Using the build
 
