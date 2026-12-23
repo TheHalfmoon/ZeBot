@@ -47,6 +47,8 @@ app.whenReady().then(async()=>{
       preload:join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,
       webSecurity:true,spellcheck:false,devTools:false,backgroundThrottling:!smoke
     }})
+  const painted=new Promise(resolve=>window.once('ready-to-show',resolve))
+  const ownerReady=Promise.withResolvers()
   const view=window.webContents
   const bridge=reportBridge(view,page)
   view.setWindowOpenHandler(()=>({action:'deny'}))
@@ -57,6 +59,7 @@ app.whenReady().then(async()=>{
   ipcMain.handle('report:bind',async event=>{
     const token=bridge.issue(event)
     if(!await call({action:'bind'}))throw Error('Local profile unavailable')
+    ownerReady.resolve()
     return token
   })
   ipcMain.handle('report',async(event,envelope)=>{
@@ -84,14 +87,23 @@ app.whenReady().then(async()=>{
   })
   await window.loadURL(page)
   if(!smoke)return
+  await Promise.all([painted,ownerReady.promise])
   const startupMs=Math.round(performance.now()-start)
   const js=script=>view.executeJavaScript(script)
   async function capture(name){
     if(!evidence)return
-    await new Promise(resolve=>setTimeout(resolve,180))
-    const image=await view.capturePage(undefined,{stayHidden:true})
-    if(image.isEmpty())throw Error('Empty capture')
-    writeFileSync(join(evidence,name+'.png'),image.toPNG())
+    // A hidden window's compositor can need another frame after load or resize.
+    // Retry only image acquisition. Never repeat a user action.
+    for(let attempt=0;attempt<5;attempt++){
+      await new Promise(resolve=>setTimeout(resolve,200))
+      try{
+        const image=await view.capturePage(undefined,{stayHidden:true})
+        if(image.isEmpty())continue
+        writeFileSync(join(evidence,name+'.png'),image.toPNG())
+        return
+      }catch(error){if(!String(error).includes('UnknownVizError'))throw error}
+    }
+    throw Error('No usable capture for '+name)
   }
   async function click(id){
     const message=await js(`(async()=>{
