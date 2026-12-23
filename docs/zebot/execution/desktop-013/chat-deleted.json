@@ -1,0 +1,34 @@
+{
+  "phase": "deleted",
+  "started": "2026-12-23T14:47:23.491Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T14:47:24.463Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "deletion persisted",
+      "at": "2026-12-23T14:47:27.820Z",
+      "image": "chat-deleted-empty.png"
+    },
+    {
+      "step": "chat round trip",
+      "at": "2026-12-23T14:47:30.194Z",
+      "history": "3a4f88136da146af603940eb64f288e5dad3754c2cfa16ff721d7be4ee9d3d92",
+      "turns": 4,
+      "image": "chat-deleted-imported.png"
+    },
+    {
+      "step": "version comparison",
+      "at": "2026-12-23T14:47:32.665Z",
+      "image": "chat-deleted-versions.png"
+    },
+    {
+      "step": "assistant restored and resumed",
+      "at": "2026-12-23T14:47:32.785Z"
+    }
+  ],
+  "completed": true
+}
