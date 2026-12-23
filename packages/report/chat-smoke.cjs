@@ -297,6 +297,7 @@ module.exports=async function(view,folder,phase){
     await fill('memoryText',edited)
     await click('#memorySave')
     await wait('memory edited',s=>s.editable&&s.memory?.includes(edited)&&!s.memory.includes(note))
+    if(await dom(()=>document.getElementById('memoryContinuity')?.dataset.state)!=='separate')throw Error('Missing memory check')
     record('bot memory edited',{image:await capture('edited')})
     await click('#memoryClose')
   }

@@ -658,6 +658,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const panel=pane(memory.textContent,'memory',tr(
       'Synthetic data only. Memories expire after 30 days by default. Add a memory to your draft to use it in chat.',
       'بيانات تجريبية فقط. تنتهي صلاحية الذكريات بعد ٣٠ يومًا افتراضيًا. أدرج الذكرى في المسودة لاستخدامها في المحادثة.'))
+    const continuity=add(panel,'small','memoryContinuity')
     const scope=input(panel,tr('Visible to','متاح لـ'),'select','memoryScope')
     const names={bot:tr('Only ','فقط ')+current.bot.name,shared:tr('All bots','كل المساعدين')}
     for(const value of ['bot','shared'])scope.add(new Option(names[value],value))
@@ -735,6 +736,10 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         const result=await api.memory(command)
         if(!dialog.open||!panel.isConnected||getState()?.current.id!==current.id)return
         items=result.items
+        continuity.dataset.state=result.continuity
+        continuity.textContent=result.continuity==='separate'?
+          tr('Checked against a separate record on this computer.','تمت المطابقة مع سجل منفصل على هذا الجهاز.'):
+          tr('Earlier profile · No separate recovery check.','ملف سابق · لا يوجد تحقق منفصل للاستعادة.')
         if(insert){
           // Recheck scope, revision and content after edits, expiry or deletion.
           if(!items.some(m=>m.id===insert.id&&m.scope===insert.scope&&m.revision===insert.revision&&m.text===insert.text)){
@@ -766,6 +771,12 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         }
         status.textContent=command.op==='list'?'':command.op==='delete'?tr('Memory deleted.','حُذفت الذكرى.'):tr('Memory saved.','حُفظت الذكرى.')
       }catch{
+        items=[]
+        confirming=null
+        if(editing){text.value='';editing=null;scope.value='bot'}
+        list.replaceChildren()
+        continuity.textContent=''
+        delete continuity.dataset.state
         status.textContent=tr('Could not confirm this memory. Refresh and check the current version.','تعذّر تأكيد الذكرى. حدّث القائمة وتحقّق من الإصدار الحالي.')
       }finally{loading=false;controls()}
     }

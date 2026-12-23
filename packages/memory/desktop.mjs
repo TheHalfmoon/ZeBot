@@ -5,8 +5,9 @@
 // No model commands, implicit extraction or automatic prompt injection.
 import {hash,randomUUID} from 'node:crypto'
 import {lstatSync,renameSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
-import {isAbsolute,join} from 'node:path'
+import {basename,isAbsolute,join,resolve} from 'node:path'
 import {openOwner} from '../../apps/owner/index.ts'
+import {localAnchor} from '../fencing/anchor.ts'
 import {openWindowsMemory} from './windows.ts'
 
 const actor={workspace:'desktop-memory',subject:'desktop-user'}
@@ -29,29 +30,97 @@ function sourceFor(botId){
   return 'manual-'+hash('sha256',botId).replace(/\d/g,n=>'ghijklmnop'[Number(n)])
 }
 
-export function openMemories(root){
+// The application owns the profile path and keeps this synthetic W46
+// comparison database outside it. Never accept either location from IPC.
+// This detects restoring the profile alone. Both locations share an OS user.
+export function openDesktopMemories(root){
+  if(process.platform!=='win32'||typeof root!=='string'||!/^[A-Za-z]:[\\/]/.test(root)||
+    root.slice(2).includes(':')||resolve(root)!==root||!basename(root))deny()
+  directory(root)
+  const path=root+'.memory-head.sqlite'
+  const pointer=join(root,'memory.active')
+  const present=file=>!!lstatSync(file,{throwIfNoEntry:false})
+  const installed=present(pointer)
+  if(installed)ordinary(pointer)
+  const name=installed?readFileSync(pointer,'utf8'):'memory-v2-'+randomUUID()
+  const staged=path+'.'+name
+  function checkDb(file,exists){
+    if(present(file)!==exists)deny()
+    if(exists)ordinary(file)
+    for(const suffix of ['-wal','-shm','-journal']){
+      if(!present(file+suffix))continue
+      if(!exists)deny()
+      ordinary(file+suffix)
+    }
+  }
+  if(installed&&/^memory-[a-f0-9-]{36}$/.test(name)){
+    checkDb(path,false)
+    return openMemories(root)
+  }
+  if(!/^memory-v2-[a-f0-9-]{36}$/.test(name))deny()
+  // Provision an empty profile before publishing its external head. Failed
+  // attempts before pointer publication cannot block a new random name.
+  if(!installed){
+    checkDb(path,false)
+    checkDb(staged,false)
+    writeFileSync(staged,Buffer.alloc(0),{flag:'wx',mode:0o600,flush:true})
+    const pending=localAnchor(staged)
+    try{openProfile(join(root,name),true,{scope:'desktop-memory',store:pending}).close()}
+    finally{pending.close()}
+    // No pointer is visible while SQLite may need its journal to recover.
+    checkDb(staged,true)
+    if(['-wal','-shm','-journal'].some(suffix=>present(staged+suffix)))deny()
+    publish(root,name)
+  }
+  if(!present(path)){
+    // A crash after publishing the pointer can leave only its matching
+    // staged DB. Never regenerate a missing head, or move a live WAL.
+    checkDb(path,false)
+    checkDb(staged,true)
+    if(['-wal','-shm','-journal'].some(suffix=>present(staged+suffix)))deny()
+    renameSync(staged,path)
+  }
+  checkDb(path,true)
+  const store=localAnchor(path)
+  try{
+    const profile=openStore(root,{scope:'desktop-memory',store})
+    let closed=false
+    return {run:profile.run,close(){
+      if(closed)return
+      closed=true
+      try{profile.close()}finally{store.close()}
+    }}
+  }catch(error){store.close();throw error}
+}
+
+export function openMemories(root){return openStore(root)}
+function publish(root,name){
+  const staged=join(root,name+'.ready')
+  writeFileSync(staged,name,{flag:'wx',flush:true,mode:0o600})
+  // The chat worker holds the exclusive profile lock.
+  renameSync(staged,join(root,'memory.active'))
+}
+function openStore(root,anchor){
   if(process.platform!=='win32'||!isAbsolute(root))deny()
   directory(root)
   // W05 binds its witness to the absolute database path. Publish a
   // pointer only after successful provisioning, never relocate the store.
   const pointer=join(root,'memory.active')
   if(!lstatSync(pointer,{throwIfNoEntry:false})){
+    if(anchor)deny()
     const name='memory-'+randomUUID()
     const store=openProfile(join(root,name),true)
     try{
-      const staged=join(root,name+'.ready')
-      writeFileSync(staged,name,{flag:'wx',flush:true,mode:0o600})
-      // The chat worker already holds the exclusive profile lock.
-      renameSync(staged,pointer)
+      publish(root,name)
       return store
     }catch(error){store.close();throw error}
   }
   ordinary(pointer)
   const name=readFileSync(pointer,'utf8')
-  if(!/^memory-[a-f0-9-]{36}$/.test(name))deny()
-  return openProfile(join(root,name),false)
+  if(!(anchor?/^memory-v2-[a-f0-9-]{36}$/:/^memory-[a-f0-9-]{36}$/).test(name))deny()
+  return openProfile(join(root,name),false,anchor)
 }
-function openProfile(home,create){
+function openProfile(home,create,anchor){
   const identity=join(home,'profile')
   const data=join(home,'authority'),witnessDirectory=join(home,'proof')
   const database=join(data,'owner.sqlite')
@@ -75,7 +144,7 @@ function openProfile(home,create){
     // Initial provisioning only. Never reissue a missing or revoked grant.
     if(create&&!owner.addGrant({subject:actor.subject,id:grant,scopeRef:'memory',
       device:'desktop',version:1,expires:Number.MAX_SAFE_INTEGER}).ok)deny()
-    memory=openWindowsMemory(owner,{...actor,profile,create,now:Date.now,
+    memory=openWindowsMemory(owner,{...actor,profile,create,anchor,now:Date.now,
       file:join(home,'facts.sqlite'),ledger:join(home,'ledger.sqlite'),envelope:join(home,'key.dpapi'),
       grantFor:()=>grant,source:(_,source,page)=>page===1&&source===citation?.source?citation.text:undefined})
   }catch(error){owner.close();throw error}
@@ -89,7 +158,7 @@ function openProfile(home,create){
       items.push({id:fact.id,text:fact.text,scope:shared?'shared':'bot',
         revision:fact.rev,source:'manual',expires:fact.expires})
     }
-    return {items}
+    return {items,continuity:anchor?'separate':'legacy'}
   }
   function run(command,botId){
     if(closed||!command||typeof command!=='object'||Array.isArray(command))deny()

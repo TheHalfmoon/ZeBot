@@ -1,7 +1,7 @@
 // W06 private fork channel. Only the main process supplies the profile.
 import {SimulatedDevices} from '../../packages/devices/simulator.ts'
 import {openTeam} from '../../packages/teams/desktop.mjs'
-import {openMemories} from '../../packages/memory/desktop.mjs'
+import {openDesktopMemories} from '../../packages/memory/desktop.mjs'
 import {controller} from './controller.mjs'
 import {desktopConnection} from '../../packages/mcp/desktop.mjs'
 import {randomUUID} from 'node:crypto'
@@ -69,7 +69,7 @@ async function execute({id,command}){
       if(command.op==='team'){
         value=team.run(request,snapshot.bots.filter(bot=>!bot.disconnected))
       }else{
-        memories??=openMemories(process.argv[2])
+        memories??=openDesktopMemories(process.argv[2])
         value=memories.run(request,snapshot.current.botId)
       }
       process.send?.({id,value})

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtempSync,readFileSync,renameSync,rmSync,copyFileSync,existsSync} from 'node:fs'
+import {mkdirSync,cpSync,mkdtempSync,readFileSync,writeFileSync,renameSync,rmSync,copyFileSync,existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {openMemories} from '../packages/memory/desktop.mjs'
+import {openMemories,openDesktopMemories} from '../packages/memory/desktop.mjs'
 
 const windows={skip:process.platform!=='win32'}
 function setup(t){
@@ -78,4 +78,69 @@ test('W12 desktop rejects source forgery and refuses missing keys without reprov
   renameSync(path('key.dpapi'),path('previous.dpapi'))
   assert.throws(reopen)
   assert.equal(existsSync(path('key.dpapi')),false)
+})
+
+test('W12 Windows desktop refuses a full pre-deletion profile restore with its DPAPI envelope',windows,t=>{
+  const base=mkdtempSync(join(tmpdir(),'ze-checkpoint-'))
+  const root=join(base,'profile'),prior=join(base,'prior'),current=join(base,'current')
+  mkdirSync(root)
+  let store
+  t.after(()=>{store?.close();rmSync(base,{recursive:true,force:true,maxRetries:5})})
+  store=openDesktopMemories(root)
+  const view=store.run({op:'add',scope:'bot',text:'Synthetic reminder for Tuesday'},'ze')
+  assert.equal(view.continuity,'separate')
+  const [item]=view.items
+  store.close()
+  cpSync(root,prior,{recursive:true})
+  store=openDesktopMemories(root)
+  assert.deepEqual(store.run({op:'list'},'ze').items,[item])
+  store.run({op:'delete',id:item.id,revision:item.revision},'ze')
+  store.close()
+  renameSync(root,current)
+  renameSync(prior,root)
+  assert.throws(()=>openDesktopMemories(root))
+  assert.throws(()=>openMemories(root))
+  renameSync(root,prior)
+  renameSync(current,root)
+  store=openDesktopMemories(root)
+  assert.deepEqual(store.run({op:'list'},'ze').items,[])
+  store.close()
+  const pointer=join(root,'memory.active')
+  renameSync(pointer,pointer+'.old')
+  assert.throws(()=>openDesktopMemories(root))
+  renameSync(pointer+'.old',pointer)
+  renameSync(root+'.memory-head.sqlite',join(base,'original'))
+  assert.throws(()=>openDesktopMemories(root))
+  assert.equal(existsSync(root+'.memory-head.sqlite'),false)
+})
+
+test('W12 Windows desktop keeps existing unanchored profiles readable and clearly labeled',windows,t=>{
+  const {run,root,close}=setup(t)
+  const saved=run({op:'add',scope:'bot',text:'Legacy synthetic project'})
+  close()
+  const next=openDesktopMemories(root)
+  try{
+    assert.deepEqual(next.run({op:'list'},'ze'),{items:saved,continuity:'legacy'})
+    assert.equal(existsSync(root+'.memory-head.sqlite'),false)
+  }finally{next.close()}
+})
+
+test('W12 desktop resumes initial head publication and leaves abandoned first attempts isolated',windows,t=>{
+  const base=mkdtempSync(join(tmpdir(),'ze-provision-'))
+  const root=join(base,'profile')
+  mkdirSync(root)
+  let store
+  t.after(()=>{store?.close();rmSync(base,{recursive:true,force:true,maxRetries:5})})
+  const head=root+'.memory-head.sqlite'
+  const abandoned=head+'.memory-v2-00000000-0000-0000-0000-000000000000'
+  writeFileSync(abandoned,'partial')
+  store=openDesktopMemories(root)
+  store.close()
+  assert.equal(readFileSync(abandoned,'utf8'),'partial')
+  const staged=head+'.'+readFileSync(join(root,'memory.active'),'utf8')
+  renameSync(head,staged)
+  store=openDesktopMemories(root)
+  assert.equal(store.run({op:'list'},'ze').continuity,'separate')
+  assert.ok(existsSync(head)&&!existsSync(staged))
+  assert.throws(()=>openDesktopMemories(root+':stream'))
 })
