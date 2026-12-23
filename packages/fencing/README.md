@@ -1,0 +1,16 @@
+# W46 disconnected continuity fixture
+
+Use a separate trusted SQLite witness and secret, one row per workspace. Provision the initial owner key only through trusted setup. Never create a new record on recovery. The owner signs the exact UTF-8 statement with its Ed25519 key. Use the actual recovered local checkpoint when signing, including its full authority digest. Never substitute the witness state for a stale local snapshot. A read is diagnostic only.
+
+1. Sign consume for floor plus one. Dispatch once only after the commit returns. Lost replies leave a pending hold. Reconcile independently, then sign settle with the updated state digest. No effect replay on restart.
+2. Freeze against the exact target key. Neither host can consume. A signed correction while frozen advances the sequence and invalidates earlier release proofs. Reconfirm the revised digest.
+3. Release is permanent for that epoch. After release the sole transition is target-signed acceptance against the released checkpoint. Require an independently reconciled matching snapshot at the target before signing. Acceptance increments the ownership epoch. There is no timeout promotion.
+
+## Source trace
+
+- Adapt apps/owner/store.ts Witness and Store.transaction for HMAC over exact serialized records, SQLite WAL, FULL synchronous commits, pending markers and immediate write locks.
+- Addat C26 at 0b4aef79e66d0433f2479ca5dbef3eeea121d561, core/contract/lease.go blob df2e392f4503daa8d62cbc0c757c3b245ca9ede6 supplies LeaseWindow and monotonic session checks in index.ts. Expiry cannot transfer ownership.
+- Zain C14 at dac15f2df131f5e6c1074fd84d999c76ee749e29 EffectOutbox.ts blob c20a76125e06431a708ad635eb47947e5add8069 informed commit before dispatch. Orcel C18 at de38c940dab9c067828168f4408f14f3dda63654 crates/orcel-jobs/src/lib.rs blob 3abf0ce2a627941716053beeb9ecabf8129210b8 informed unknown outcome quarantine. Both are behavioral references only.
+- Signed per-workspace transfer and checkpoint binding are new integration using Node crypto. Preserve W05 attribution and the Addat provenance under AUTH-1. No new runtime dependencies.
+
+The synthetic witness assumes independent trust in the file, provisioning path and secret. Its MAC cannot detect restoring an older valid witness file. This fixture does not verify remote receipts, supply protected hardware, enforce actual owner-side snapshot validation or qualify W04-R10 and W05-R12. Keep real profiles disabled pending protected service integration and independent review.

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ZeBot</title><link rel="stylesheet" href="report.css"><script src="report.js" defer></script></head>
+<body>
+<header><strong dir="ltr"><b>Z</b> ZeBot</strong><button id="locale"></button></header>
+<main>
+<p id="tag"></p><h1 id="heading"></h1><p id="intro"></p>
+<section>
+<div class="file"><strong dir="ltr">report-01.json</strong><span id="fixture"></span></div>
+<div class="fields"><label><span id="dateLabel"></span><input type="date" required id="date"></label>
+<label><span id="slotLabel"></span><input id="slot" type="number" value="1" min="1" max="999" required></label></div>
+<div class="actions"><button id="prepare"></button><button id="save" disabled></button><button id="cancel" disabled></button></div>
+<output role="status" aria-live="polite"></output>
+<div class="actions"><button id="open"></button><button id="recover"></button></div>
+<p id="hint"></p>
+</section></main></body></html>

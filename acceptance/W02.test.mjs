@@ -37,8 +37,15 @@ test('Q10 observer accepts independent matching report and calibrates negative c
 
 for(const candidate of ['A','B']){
   test('AW02 Q25 Q26 '+candidate+' crashes, authority and exactly one observable result',async()=>{
-    const {trial}=await import('../labs/owner-spike/controls.ts')
-    const rows=await trial(candidate,1)
+    // Keep the original 30s process deadline and every crash cut. Avoid stacking
+    // three cold-start cohorts on the same machine during workspace acceptance.
+    const {runCase}=await import('../labs/owner-spike/controls.ts')
+    const {default:config}=await import('../fixtures/W02.json',{with:{type:'json'}})
+    const rows=[]
+    for(const cut of Object.keys(config.cases)){
+      try {rows.push(await runCase(candidate,cut))}
+      catch(cause){throw Error('Crash trial failed for '+candidate+' at '+cut,{cause})}
+    }
     assert.equal(rows.length,18)
     for(const row of rows){
       assert.equal(row.writers,1)

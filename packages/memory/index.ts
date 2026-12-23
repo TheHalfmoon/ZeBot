@@ -6,8 +6,12 @@ import {existsSync} from 'node:fs'
 import {foldQuote,unsafe} from './indexer.ts'
 import {reconcile} from './erase.ts'
 
+import {factCodec} from './seal.ts'
+import type {Owner} from '../../apps/owner/index.ts'
+
 type Actor = {workspace:string, subject:string}
 type Settings = {
+  codec?:ReturnType<typeof factCodec>
   profile:'synthetic', file:string, ledger:string, now:()=>number,
   active:(actor:Actor)=>boolean,
   source:(actor:Actor,source:string,page:number)=>string|undefined
@@ -42,11 +46,19 @@ export class Memory {
         'BEGIN IMMEDIATE; CREATE TABLE facts(id TEXT PRIMARY KEY, rev INTEGER, payload TEXT) STRICT; '+
         'CREATE TABLE guard.head(id TEXT PRIMARY KEY, rev INTEGER, digest TEXT, expires INTEGER) STRICT; '+
         'CREATE TABLE guard.clock(high INTEGER NOT NULL) STRICT; INSERT INTO guard.clock VALUES(0); COMMIT')
+      const codec=settings.codec
+      if(fresh && codec){
+        db.exec('CREATE TABLE guard.seal(probe TEXT NOT NULL) STRICT')
+        db.prepare('INSERT INTO guard.seal VALUES(?)').run(codec.seal('check',0,'v1'))
+      }
+      const sealed=db.prepare("SELECT 1 FROM guard.sqlite_schema WHERE name='seal'").get()
+      if(Boolean(sealed)!==Boolean(codec)) throw Error('memory format mismatch')
+      if(codec && codec.open('check',0,String(db.prepare('SELECT probe FROM guard.seal').get()?.probe))!=='v1') deny()
       this.#transaction(()=>{})
     } catch(error) {db.close(); throw error}
   }
 
-  close(){if(this.#db.isOpen) this.#db.close()}
+  close(){if(this.#db.isOpen) this.#db.close();this.#settings.codec?.close()}
 
   #transaction<T>(work:(now:number)=>T):T {
     this.#db.exec('BEGIN IMMEDIATE')
@@ -67,10 +79,14 @@ export class Memory {
   #member(actor:Actor){
     return identifier(actor.workspace) && identifier(actor.subject) && this.#settings.active(actor)===true
   }
+  #decode(row:Record<string,unknown>):Fact{
+    const value=String(row.payload)
+    return JSON.parse(this.#settings.codec?.open(String(row.id),Number(row.rev),value)??value)
+  }
   #current(actor:Actor, id:string):Fact {
-    const row=this.#db.prepare('SELECT payload FROM facts WHERE id=?').get(id)
+    const row=this.#db.prepare('SELECT id,rev,payload FROM facts WHERE id=?').get(id)
     if(!row || !this.#member(actor)) deny()
-    const fact:Fact=JSON.parse(String(row.payload))
+    const fact=this.#decode(row)
     if(fact.workspace!==actor.workspace || fact.subject!==actor.subject) deny()
     return fact
   }
@@ -90,12 +106,14 @@ export class Memory {
       const cited=this.#settings.source(actor,source,page)
       if (!cited || credentialLabel.test(cited) || unsafe(cited) ||
           !foldQuote(cited).includes(foldQuote(text)) || !cited.includes(text)) deny()
+      if(!this.#member(actor)) deny()
       const id=previous?.id??randomUUID()
       if(previous && this.#current(actor,id).rev!==previous.rev) deny()
       const rev=(previous?.rev??0)+1
       const fact:Fact={id,rev,workspace,subject,source,page,text,kind,expires,consent:true,
         readers:[...new Set([subject,...readers])],offset:cited.indexOf(text)}
-      const payload=JSON.stringify(fact)
+      const value=JSON.stringify(fact)
+      const payload=this.#settings.codec?.seal(id,rev,value)??value
       if(previous) this.#db.prepare('UPDATE guard.head SET rev=?,digest=?,expires=? WHERE id=?').run(rev,checksum(payload),expires,id)
       else this.#db.prepare('INSERT INTO guard.head VALUES(?,?,?,?)').run(id,rev,checksum(payload),expires)
       this.#db.prepare('INSERT OR REPLACE INTO facts VALUES(?,?,?)').run(id,rev,payload)
@@ -116,12 +134,9 @@ export class Memory {
   export(actor:Actor) {
     return this.#transaction(()=>{
       if(!this.#member(actor)) return []
-      return this.#db.prepare(
-        "SELECT payload FROM facts WHERE json_extract(payload,'$.workspace')=? "+
-        "AND EXISTS (SELECT 1 FROM json_each(payload,'$.readers') WHERE value=?) ORDER BY rowid"
-      ).all(actor.workspace,actor.subject).map(row=>{
-        const {readers,workspace,subject,...record}:Fact=JSON.parse(String(row.payload))
-        return record
+      return this.#db.prepare('SELECT id,rev,payload FROM facts ORDER BY rowid').all().flatMap(row=>{
+        const {readers,workspace,subject,...record}=this.#decode(row)
+        return workspace===actor.workspace && readers.includes(actor.subject)?[record]:[]
       })
     })
   }
@@ -132,4 +147,18 @@ export class Memory {
   }
   summary(actor:Actor){return this.export(actor).map(f=>f.text).join('\n').slice(0,1024)}
   notify(actor:Actor,id:string){return this.export(actor).find(f=>f.id===id)?.text}
+}
+
+// Owner-only. The caller resolves the authenticated member and holds the data key.
+export function openOwnerMemory(owner:Owner,config:Pick<Settings,'file'|'ledger'|'now'|'source'> & {
+  key:Buffer,workspace:string,grantFor:(member:Actor)=>string
+}){
+  const {workspace,file,ledger,now,source,grantFor}=config
+  if(!identifier(workspace)||!owner.continuity().dispatchAllowed) deny()
+  const codec=factCodec(config.key,workspace)
+  try{
+    return new Memory({profile:'synthetic',file,ledger,now,source,codec,
+      active:member=>member.workspace===workspace &&
+        owner.memoryAllowed(workspace,member.subject,grantFor({...member}))})
+  } catch(error){codec.close();throw error}
 }

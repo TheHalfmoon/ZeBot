@@ -25,3 +25,88 @@ test('Revoke and clock regression permanently fence admitted sessions',()=>{
     assert.throws(()=>w.accept(3,111,130,111,0))
   }
 })
+
+import {generateKeyPairSync, sign, randomBytes} from 'node:crypto'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {DatabaseSync} from 'node:sqlite'
+import {Continuity,statement} from '../packages/fencing/witness.ts'
+
+function setup(t) {
+  const dir=mkdtempSync(join(tmpdir(),'zebot-w46-'))
+  const path=join(dir,'authority.sqlite'), secret=randomBytes(32)
+  let w=new Continuity(path,secret)
+  const old=generateKeyPairSync('ed25519'), next=generateKeyPairSync('ed25519')
+  const key=peer=>peer.publicKey.export({type:'spki',format:'der'}).toString('base64')
+  const initial=w.create('space',key(old),'a'.repeat(64))
+  t.after(()=>{w.close();rmSync(dir,{recursive:true,force:true})})
+  return {initial,old,next,key,path,connect:()=>new Continuity(path,secret),get witness(){return w},reopen(){w.close();w=new Continuity(path,secret);return w.read('space')},
+    move(current,command,actor=old) {
+      const proof=sign(null,Buffer.from(statement(current,command)),actor.privateKey)
+      return w.advance(current,command,proof)
+    }}
+}
+
+test('AW46 freeze, irreversible release and lost replies fence old snapshots',t=>{
+  const {initial,move,next,key,reopen}=setup(t)
+  const freeze={op:'freeze',target:key(next)},release={op:'release'},accept={op:'accept'}
+  const consume={op:'consume',receipt:1}
+  move(initial,freeze)
+  const frozen=reopen()
+  assert.throws(()=>move(initial,consume))
+  assert.throws(()=>move(frozen,consume))
+  assert.throws(()=>move(frozen,accept,next))
+  move(frozen,release)
+  const released=reopen()
+  assert.throws(()=>move(frozen,release))
+  assert.throws(()=>move(released,consume))
+  assert.throws(()=>move(released,accept))
+  move(released,accept,next)
+  const active=reopen()
+  assert.equal(active.epoch,2)
+  assert.throws(()=>move(active,consume))
+  assert.throws(()=>move(initial,consume))
+  move(active,consume,next)
+  const pending=reopen()
+  assert.throws(()=>move(active,consume,next))
+  assert.throws(()=>move(pending,{op:'consume',receipt:2},next))
+  assert.throws(()=>move(pending,{op:'freeze',target:initial.owner},next))
+  const settled=move(pending,{op:'settle',digest:'b'.repeat(64)},next)
+  assert.equal(settled.floor,1)
+  assert.throws(()=>move(settled,consume,next))
+})
+
+test('A late correction supersedes frozen handoff and corrupt storage fails closed',t=>{
+  const {initial,move,next,key,reopen,path,witness}=setup(t)
+  const frozen=move(initial,{op:'freeze',target:key(next)})
+  const revised=move(frozen,{op:'checkpoint',digest:'b'.repeat(64)})
+  assert.equal(revised.phase,'frozen')
+  assert.throws(()=>move(frozen,{op:'release'}))
+  assert.throws(()=>move(revised,{op:'release'},next))
+  assert.throws(()=>move(revised,{op:'consume',receipt:1}))
+  assert.deepEqual(reopen(),revised)
+  witness.close()
+  const db=new DatabaseSync(path)
+  db.exec("UPDATE continuity SET mac='invalid'")
+  db.close()
+  assert.throws(()=>reopen(),/witness/)
+})
+
+test('Shared witness serializes competing snapshots and isolates workspaces',t=>{
+  const {initial,witness,connect,old,move}=setup(t)
+  const other=witness.create('other',initial.owner,initial.digest)
+  const command={op:'consume',receipt:1}
+  const rival=connect()
+  try {
+    const competing=rival.read(initial.workspace)
+    const signature=sign(null,Buffer.from(statement(competing,command)),old.privateKey)
+    assert.throws(()=>rival.advance(other,command,signature),/proof/)
+    move(initial,command)
+    assert.throws(()=>rival.advance(competing,command,signature),/stale/)
+    assert.equal(rival.read('other').floor,0)
+    assert.equal(rival.read('space').phase,'pending')
+    assert.throws(()=>witness.create('space',initial.owner,initial.digest))
+    assert.throws(()=>rival.read('missing'),/witness/)
+  } finally {rival.close()}
+})

@@ -7,6 +7,10 @@ permissions:
   contents: read
 jobs:
   intake:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [workspace, historical, mcp]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -43,6 +47,28 @@ jobs:
         run: |
           pnpm install --offline --ignore-scripts --frozen-lockfile
           pnpm exec tsc --noEmit
-          node --test "acceptance/*.test.mjs"
+          case "${{ matrix.scope }}" in
+            historical)
+              node --test acceptance/W02.test.mjs
+              ;;
+            mcp)
+              pin=be37b5cdb5842d3ba256162956489f1fdc06ab3a
+              repo="$RUNNER_TEMP/ze-mcp"
+              git init -q "$repo"
+              git -C "$repo" fetch --no-tags --depth=1 https://github.com/modelcontextprotocol/typescript-sdk.git "$pin"
+              export TMPDIR="$RUNNER_TEMP" ZEBOT_MCP_STAGE="$RUNNER_TEMP/ze-sdk-ci"
+              /usr/bin/python3 -I tools/intake/mcp-sdk/stage.py "$repo" "$ZEBOT_MCP_STAGE"
+              node tools/intake/mcp-sdk/emit.mjs "$ZEBOT_MCP_STAGE"
+              node --test acceptance/W13.test.mjs
+              ;;
+            workspace)
+              tests=()
+              for file in acceptance/*.test.mjs; do
+                case "$file" in acceptance/W02.test.mjs|acceptance/W13.test.mjs) continue;; esac
+                tests+=("$file")
+              done
+              node --test "${tests[@]}"
+              ;;
+          esac
           node tools/intake/parity.ts --order W01 --offline
           node tools/intake/parity.ts --order W02 --offline

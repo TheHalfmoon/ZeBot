@@ -17,3 +17,9 @@ The single writer transaction pattern follows apps/owner/store.ts (W05, C75, see
 Use only disposable synthetic files under trusted owner control. Actor identity, source selection, clock, membership and ledger storage are trusted owner inputs. Never expose this class directly to a client. Text checks are supplementary. Credential stores must be excluded from source selection. Reads and writes perform lazy expiry. Search scans scoped rows. Notifications and compact context are calculated at read time. No separate plaintext index or cached output is persisted.
 
 Restore or reconnect only the data file against the current protected ledger with all connections closed. Stale versions are discarded. A correction newer than the backup must be recovered from a current data copy. This does not erase external copies, provide encrypted storage, protect against ledger rollback or provide distributed synchronization. The W05 owner boundary, W32 restore and independent privacy review remain qualification work.
+
+## Encrypted owner path
+
+The owner entry point adapts Nod src/providers/composio/identity.ts at the same revision, blob ccf8fe54fd560756edff3fabc04d5a0960e1d7e9. Keep its Apache license and notice. seal.ts keeps the 12-byte random nonce, AES-256-GCM, authenticated binding and 16-byte tag layout. Bind each payload to the workspace, fact ID and revision. A separate encrypted probe checks the supplied 32-byte key on reopen. Never store this key in either database.
+
+W05 confirms the current witness, memory grant, subject, workspace and revocation. Use only synthetic profiles. The legacy test constructor retains its plain synthetic format and refuses sealed ledgers. Existing plain stores require a separate migration. Only payloads are encrypted. IDs, expiry, revisions, counts and the deletion ledger remain observable. The OS vault, encrypted database, protected deletion ledger and external rollback witness remain unqualified.

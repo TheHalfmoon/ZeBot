@@ -637,6 +637,13 @@ export function openOwner(options: OwnerOptions) {
       return {id: String(row.id), expires: Number(row.expires), revoked: row.revokedAt !== null, revokedAt: row.revokedAt}
     },
 
+    memoryAllowed(workspace:string, subject:string, grantId:string) {
+      if (workspace!==options.workspace || !validId(subject) || !validId(grantId) ||
+          storeUnavailable || !continuityStillHolds() || !grantUsable(grantId) || sessionRevoked(subject)) return false
+      const grant=store.get('SELECT subject,scopeRef FROM grantRow WHERE id=?',grantId)
+      return grant?.subject===subject && grant.scopeRef==='memory'
+    },
+
     grantUsable,
 
     addBudget(budget: {id: string; cap: number; currency?: string}) {

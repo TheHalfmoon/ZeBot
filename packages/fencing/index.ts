@@ -26,3 +26,4 @@ export class LeaseWindow {
   allowed(observed:number){return this.#observe(observed) && this.#sequence!==0}
 }
 export function factory(){return new LeaseWindow()}
+export {Continuity,statement} from './witness.ts'
