@@ -147,7 +147,7 @@
   const note=add(bottom,'small','chatNote')
   const dialog=add(chat,'dialog','chatDialog')
   dialog.setAttribute('aria-labelledby','chatDialogTitle')
-  let state,archived=false,busy=false,dirty=false,timer,partial='',stream,saving=Promise.resolve()
+  let studio,documents,state,archived=false,busy=false,dirty=false,timer,partial='',stream,saving=Promise.resolve()
   function toggleSide(open){
     sidebar.hidden=!open
     chat.classList.toggle('z-open',open)
@@ -163,6 +163,8 @@
     label(themeButton,dark?tr('Light theme','المظهر الفاتح'):tr('Dark theme','المظهر الداكن'),dark?'sun':'moon',true)
   }
   function render(){
+    studio?.refresh()
+    documents?.refresh()
     label(hide,tr('Hide sidebar','إخفاء القائمة'),'menu',true)
     label(menu,tr('Toggle sidebar','عرض القائمة أو إخفاؤها'),'menu',true)
     menu.setAttribute('aria-expanded',String(!sidebar.hidden))
@@ -548,7 +550,8 @@
       return
     }
     const code=reason.message??reason
-    if(code==='MODEL_UNAVAILABLE')add(problem,'span','','',tr('The selected model is unavailable. Check the server and find models again.','النموذج المحدد غير متاح. تحقق من الخادم ثم ابحث عن النماذج مجددًا.'))
+    if(code==='BUDGET')add(problem,'span','','',tr('Daily local limit reached. Unresolved requests still count after midnight UTC.','بلغت الحد المحلي اليومي. تظل الطلبات المعلقة محسوبة بعد منتصف الليل بالتوقيت العالمي.'))
+    else if(code==='MODEL_UNAVAILABLE')add(problem,'span','','',tr('The selected model is unavailable. Check the server and find models again.','النموذج المحدد غير متاح. تحقق من الخادم ثم ابحث عن النماذج مجددًا.'))
     else if(code==='TIMEOUT')add(problem,'span','','',tr('The local server took too long. Retry when ready.','استغرق الخادم المحلي وقتًا طويلًا. أعد المحاولة عندما يكون جاهزًا.'))
     else add(problem,'span','','',tr('Could not complete this request. Check the local server and selected model.','تعذّر إكمال الطلب. تحقّق من الخادم المحلي والنموذج المحدد.'))
     if(state&&!state.running)button(problem,'',()=>setup('configure'),'',tr('Model settings','إعدادات النموذج'))
@@ -642,6 +645,16 @@
       if(!chat.hidden&&!dialog.open&&!busy)prompt.focus()
     }
   })
+  const scoped=op=>async command=>{
+    const source=state
+    await flush()
+    if(!source||source!==state)throw Error('STALE')
+    return api.run({op,command,revision:source.revision})
+  }
+  const context={chat,sidebar,dialog,modal,button,add,field,tr,getState:()=>state,act,render,
+    api:{...api,team:scoped('team'),memory:scoped('memory')}}
+  studio=window.installStudio(context)
+  documents=window.installDocuments(context)
   render()
   act({op:'state'})
 })()

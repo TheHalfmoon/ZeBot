@@ -1,5 +1,6 @@
 // Reuse W30 private store and W11 loopback routes. Only this owner finishes a turn.
 import {openChat} from './chat.mjs'
+import {reserveLocal} from '../../packages/teams/desktop.mjs'
 import * as local from '../../packages/teams/local.mjs'
 
 export function controller(root,emit,adapter=local){
@@ -28,7 +29,10 @@ export function controller(root,emit,adapter=local){
     }
     messages.unshift({role:'system',content:instructions?.trim()||'You are Ze, a helpful local assistant. Reply in the language of the question. You cannot perform external actions.'})
     try{
-      const text=await adapter.generate({model,provider,messages,signal:job.abort.signal,onToken:delta=>{
+      let settle
+      const beforeDispatch=()=>{settle=reserveLocal(root,state.current.bot,messages)}
+      if(adapter!==local)beforeDispatch()
+      const text=await adapter.generate({model,provider,messages,beforeDispatch:adapter===local?beforeDispatch:undefined,signal:job.abort.signal,onToken:delta=>{
         if(active!==job)return
         if(typeof delta!=='string'||delta.includes('\0'))throw Error('Malformed output')
         job.text+=delta
@@ -36,6 +40,7 @@ export function controller(root,emit,adapter=local){
         emit({delta})
       }})
       if(active!==job)return
+      settle()
       const final=store.run({op:'finish',text})
       active=undefined
       emit({state:final})

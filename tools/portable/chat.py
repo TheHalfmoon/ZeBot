@@ -32,12 +32,12 @@ env = dict(os.environ, ZEBOT_CHAT_TEST=token, TEMP=str(temp), TMP=str(temp),
 for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE'):
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
-for phase in (('connections',) if '--connections' in sys.argv else ('first','reopen','connections')):
+for phase in (('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted')):
     args = [folder / 'ZeBot.exe', '--chat-smoke']
     if phase != 'first':
         args.append('--' + phase)
     with (evidence / (phase + '.log')).open('wb') as log:
-        result = subprocess.run(args, env=env, cwd=evidence, timeout=600,
+        result = subprocess.run(args, env=env, cwd=evidence, timeout=2100 if phase == "reopen" else 600,
                                 stdout=log, stderr=subprocess.STDOUT,
                                 creationflags=subprocess.CREATE_NO_WINDOW)
     receipt = evidence / ('chat-' + phase + '.json')

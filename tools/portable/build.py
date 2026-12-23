@@ -22,15 +22,20 @@ NODE = Path('D:/zain-build/tools/node-v26.12.1-win-x64/node-v26.12.1-win-x64/nod
 # W02-UI.md release checksum and packages/report/desktop.mjs executable pin.
 ARCHIVE = '5099bdc11c6a78edff35851491c1f8228a1c2e844e1b376eee219402c42c6011'
 EXECUTABLE = '1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778'
-VERSION = '0.10.1-dev'
+VERSION = '0.11.0-dev'
 DEPENDENCIES = [
     'packages/mcp/session.mjs', 'packages/mcp/desktop.mjs', 'packages/mcp/report-peer.mjs',
     'packages/mcp/README.md', 'tools/intake/mcp-sdk/source-lock.json',
     'apps/shell/chat.mjs', 'apps/shell/controller.mjs', 'apps/shell/chat-worker.mjs',
+    *('packages/memory/' + name for name in (
+        'desktop.mjs', 'windows.ts', 'index.ts', 'indexer.ts', 'erase.ts', 'seal.ts',
+        'package.json', 'NOD-LICENSE.txt', 'NOD-NOTICE.txt', 'PROVENANCE.md')),
+    'packages/teams/desktop.mjs', 'packages/teams/reserve.ts', 'packages/teams/package.json',
+    'packages/report/studio.css', 'packages/report/studio.js', 'packages/report/documents.js',
+    'packages/report/documents.mjs', 'packages/report/extensions.cjs',
     'packages/teams/local.mjs', 'packages/report/chat-host.cjs', 'packages/report/chat-smoke.cjs',
     'packages/report/chat.css', 'packages/report/chat.js',
     'apps/shell/index.ts', 'apps/shell/README.md', 'packages/report/thread.ts',
-    'packages/memory/NOD-LICENSE.txt', 'packages/memory/NOD-NOTICE.txt',
     'apps/inbox/index.ts', 'apps/inbox/report.ts',
     *('apps/owner/' + name for name in (
         'consumer.ts', 'features.generated.ts', 'index.ts', 'package.json', 'reader.ts',

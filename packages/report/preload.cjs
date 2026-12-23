@@ -13,6 +13,11 @@ contextBridge.exposeInMainWorld('localReport',{
 })
 
 contextBridge.exposeInMainWorld('ze',{
+  documents:async()=>{
+    const files=await send('documents')
+    if(!Array.isArray(files))throw Error('Invalid documents')
+    return files
+  },
   reportSmoke:process.argv.includes('--report-verification'),
   connection:async command=>{
     const token=await identity

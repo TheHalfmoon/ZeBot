@@ -1,5 +1,6 @@
 // A private fork channel from the authenticated Electron main process only.
 import {createReportSession} from './durable.ts'
+import {documents} from './documents.mjs'
 import {readInvoice} from './reader.ts'
 import {identifyInvoice} from './index.ts'
 import {selectInvoice} from './select.ts'
@@ -45,6 +46,7 @@ function receive({action,input,payload}){
     return {fixture:grant.fixture}
   }
   if(!registry.lookup(connection)) throw Error('Expired')
+  if(action==='documents'&&payload==='documents')return documents(input)
   if(action==='attach'||action==='example'){
     const bytes=readInvoice(action==='example'?sample:input)
     const {fixture}=identifyInvoice(bytes)

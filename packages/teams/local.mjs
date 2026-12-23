@@ -91,7 +91,7 @@ export async function models(provider){
   return discover(provider)
 }
 
-export async function generate({provider,model,messages,signal,onToken}={}){
+export async function generate({provider,model,messages,signal,onToken,beforeDispatch}={}){
   if(!Array.isArray(messages) || !messages.length || messages.length>512 ||
      typeof onToken!=='function' || (signal!==undefined && !(signal instanceof AbortSignal))) fail('INVALID_REQUEST')
   const conversation=Array.from(messages,item=>{
@@ -109,6 +109,8 @@ export async function generate({provider,model,messages,signal,onToken}={}){
   }
   let text='',stopped=false
   const body={model,messages:conversation,stream:true,...(lm?{max_tokens:2048}:{options:{num_predict:2048}})}
+  signal?.throwIfAborted()
+  beforeDispatch?.()
   await request(provider,lm?'/v1/chat/completions':'/api/chat',body,signal,line=>{
     const trimmed=line.trim()
     if(!trimmed || (lm && trimmed.startsWith(':'))) return false

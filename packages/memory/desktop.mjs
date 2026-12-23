@@ -1,0 +1,129 @@
+// Disposable Windows desktop owner only. Nod N03 applyOps (0e04b9c6,
+// src/server/memory-ops.ts, 55e8823b81b3a740e8477a6fc4269369c5d6e050)
+// stated origin via W12 Memory.save. See PROVENANCE.md and NOD-NOTICE.txt.
+// The host supplies the current bot from its own authenticated thread.
+// No model commands, implicit extraction or automatic prompt injection.
+import {hash,randomUUID} from 'node:crypto'
+import {lstatSync,linkSync,unlinkSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {isAbsolute,join} from 'node:path'
+import {openOwner} from '../../apps/owner/index.ts'
+import {openWindowsMemory} from './windows.ts'
+
+const actor={workspace:'desktop-memory',subject:'desktop-user'}
+const grant='desktop-memory-access'
+const day=86400000
+function deny(){throw Error('Memory unavailable')}
+function directory(path){
+  const file=lstatSync(path)
+  if(!file.isDirectory() || file.isSymbolicLink())deny()
+}
+function ordinary(path){
+  const file=lstatSync(path)
+  if(!file.isFile() || file.nlink!==1)deny()
+}
+
+// The source identifier is inside the authenticated payload. Encode the
+// bot identity with letters only to avoid false card-number matches in W12.
+function sourceFor(botId){
+  if(typeof botId!=='string'||!/^[\w-]{1,128}$/.test(botId))deny()
+  return 'manual-'+hash('sha256',botId).replace(/\d/g,n=>'ghijklmnop'[Number(n)])
+}
+
+export function openMemories(root){
+  if(process.platform!=='win32'||!isAbsolute(root))deny()
+  directory(root)
+  // W05 binds its witness to the absolute database path. Publish a
+  // pointer only after successful provisioning, never relocate the store.
+  const pointer=join(root,'memory.active')
+  if(!lstatSync(pointer,{throwIfNoEntry:false})){
+    const name='memory-'+randomUUID()
+    const store=openProfile(join(root,name),true)
+    try{
+      const staged=join(root,name+'.ready')
+      writeFileSync(staged,name,{flag:'wx',flush:true,mode:0o600})
+      linkSync(staged,pointer)
+      unlinkSync(staged)
+      return store
+    }catch(error){store.close();throw error}
+  }
+  ordinary(pointer)
+  const name=readFileSync(pointer,'utf8')
+  if(!/^memory-[a-f0-9-]{36}$/.test(name))deny()
+  return openProfile(join(root,name),false)
+}
+function openProfile(home,create){
+  const identity=join(home,'profile')
+  const data=join(home,'authority'),witnessDirectory=join(home,'proof')
+  const database=join(data,'owner.sqlite')
+  if(create){
+    mkdirSync(home,{mode:0o700})
+    mkdirSync(data,{mode:0o700})
+    mkdirSync(witnessDirectory,{mode:0o700})
+    writeFileSync(identity,randomUUID(),{flag:'wx',mode:0o600,flush:true})
+  }
+  directory(home)
+  directory(data)
+  directory(witnessDirectory)
+  ordinary(identity)
+  if(!create)ordinary(database)
+  const profile=readFileSync(identity,'utf8')
+  if(!/^[a-f0-9-]{36}$/.test(profile))deny()
+  const owner=openOwner({database,witnessDirectory,workspace:actor.workspace,
+    ownerKey:profile,profile:'profile-synthetic'})
+  let memory,citation,closed=false
+  try{
+    // Initial provisioning only. Never reissue a missing or revoked grant.
+    if(create&&!owner.addGrant({subject:actor.subject,id:grant,scopeRef:'memory',
+      device:'desktop',version:1,expires:Number.MAX_SAFE_INTEGER}).ok)deny()
+    memory=openWindowsMemory(owner,{...actor,profile,create,now:Date.now,
+      file:join(home,'facts.sqlite'),ledger:join(home,'ledger.sqlite'),envelope:join(home,'key.dpapi'),
+      grantFor:()=>grant,source:(_,source,page)=>page===1&&source===citation?.source?citation.text:undefined})
+  }catch(error){owner.close();throw error}
+
+  function list(local){
+    if(!owner.memoryAllowed(actor.workspace,actor.subject,grant))deny()
+    const items=[]
+    for(const fact of memory.export(actor)){
+      const shared=fact.source==='manual-shared'&&fact.kind==='team'
+      if(!shared && !(fact.source===local&&fact.kind==='bot'))continue
+      items.push({id:fact.id,text:fact.text,scope:shared?'shared':'bot',
+        revision:fact.rev,source:'manual',expires:fact.expires})
+    }
+    return {items}
+  }
+  function run(command,botId){
+    if(closed||!command||typeof command!=='object'||Array.isArray(command))deny()
+    const local=sourceFor(botId)
+    const {op,id,revision,scope,text,days}=command
+    if(!['list','add','edit','delete'].includes(op) ||
+       Object.keys(command).some(k=>!['op','id','revision','scope','text','days'].includes(k)))deny()
+    const visible=list(local)
+    if(op==='list')return visible
+    const prior=visible.items.find(item=>item.id===id)
+    if(op==='add'){
+      if(!['bot','shared'].includes(scope)||id!==undefined||revision!==undefined)deny()
+    }else if(!prior||prior.revision!==revision||(scope!==undefined&&scope!==prior.scope))deny()
+    if(op==='delete'){
+      memory.erase(actor,id,revision)
+      return list(local)
+    }
+    if(typeof text!=='string'||!text.trim()||text.length>4096||text.includes('\0') ||
+       (days!==undefined&&(!Number.isSafeInteger(days)||days<1||days>365)))deny()
+    const shared=(prior?.scope??scope)==='shared'
+    const source=shared?'manual-shared':local
+    const expires=prior&&days===undefined?prior.expires:Date.now()+(days??30)*day
+    // An explicit add/edit is the only source. Keep its verbatim quote in
+    // memory for this call alone. W12 validates the quote and secret shapes.
+    citation={source,text}
+    try{
+      memory.save(actor,{source,text,page:1,kind:shared?'team':'bot',expires,consent:true},
+        prior?{id,rev:revision}:undefined)
+    }finally{citation=undefined}
+    return list(local)
+  }
+  return {run,close(){
+    if(closed)return
+    closed=true
+    try{memory.close()}finally{owner.close()}
+  }}
+}

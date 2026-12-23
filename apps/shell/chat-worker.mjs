@@ -1,10 +1,13 @@
 // W06 private fork channel. Only the main process supplies the profile.
+import {openTeam} from '../../packages/teams/desktop.mjs'
+import {openMemories} from '../../packages/memory/desktop.mjs'
 import {controller} from './controller.mjs'
 import {desktopConnection} from '../../packages/mcp/desktop.mjs'
 import {randomUUID} from 'node:crypto'
 if(!process.send)throw Error('Private channel required')
 // A revision belongs to this worker and its current focus, never to the profile on disk.
 const connection=desktopConnection()
+let team,memories
 let revision=randomUUID(),terminal
 const chat=controller(process.argv[2],event=>{
   if(event.state){
@@ -24,12 +27,37 @@ async function execute({id,command}){
       process.send?.({id,value:await chat.run(command)})
       return
     }
+    if(command?.op==='team'||command?.op==='memory'){
+      const request=command.command
+      if(command.op==='team'){
+        team??=openTeam(process.argv[2])
+        if(request?.op!=='start'){
+          process.send?.({id,value:team.run(request)})
+          return
+        }
+      }
+      const snapshot=await chat.run({op:'state'})
+      if(command.revision!==revision){
+        process.send?.({id,error:'STALE'})
+        return
+      }
+      let value
+      if(command.op==='team'){
+        value=team.run(request,snapshot.bots.filter(bot=>!bot.disconnected))
+      }else{
+        memories??=openMemories(process.argv[2])
+        value=memories.run(request,snapshot.current.botId)
+      }
+      process.send?.({id,value})
+      return
+    }
     const reading=command?.op==='state'
     const before=revision
     if(!reading&&command?.revision!==before){
       process.send?.({id,error:'STALE'})
       return
     }
+    if(team&&command.op==='disconnect')team.disconnect((await chat.run({op:'state'})).current.bot)
     const state=await chat.run(command)
     // A synchronous stream refusal may have already sent a terminal event.
     // Never attach its revision to the now obsolete start snapshot.
@@ -52,4 +80,4 @@ process.on('message',request=>{
   if(['models','search','connection'].includes(request?.command?.op))void execute(request)
   else queue=queue.then(()=>execute(request))
 })
-process.on('disconnect',async()=>{chat.close();await connection.close();process.exit(0)})
+process.on('disconnect',async()=>{team?.close();memories?.close();chat.close();await connection.close();process.exit(0)})

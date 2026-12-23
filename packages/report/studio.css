@@ -1,0 +1,44 @@
+/* Extend the existing ZeBot desktop theme and accessible dialog controls. */
+#studioLinks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 3px 0}
+#chat #studioLinks button{border:1px solid var(--line);background:var(--paper);padding-inline:5px}
+#chat #studioLinks button:hover:enabled{background:var(--wash);border-color:var(--accent)}
+#chatDialog:has(.studio-panel){width:min(600px,94vw);padding:clamp(16px,3vw,26px);scrollbar-gutter:stable}
+#chatDialog:has(.studio-panel)>.z-row{position:sticky;top:-1px;background:var(--paper);z-index:1}
+.studio-panel{overflow-wrap:anywhere}
+#chatDialog .studio-panel p{margin:10px 0 18px;line-height:1.55}
+#chatDialog .studio-panel small{margin-top:6px;font-size:13px}
+#chatDialog .studio-panel textarea{min-height:84px}
+.studio-fields,.studio-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.studio-fields>label{flex:1 1 150px;min-width:0}
+.studio-actions{margin-top:14px}
+#chatDialog .studio-actions button{border-color:var(--line);flex:1 1 auto;min-height:40px}
+#chatDialog .studio-actions button span{white-space:normal;overflow-wrap:anywhere}
+.studio-status:not(:empty){margin-top:14px;font-size:14px;font-weight:600;color:var(--accent)}
+.studio-content{white-space:pre-wrap;unicode-bidi:plaintext;overflow-wrap:anywhere;line-height:1.65;margin-top:8px}
+.studio-content:empty{display:none}
+#teamMembers{padding:0;border:0;min-width:0;margin:0;max-height:28vh;overflow:auto;display:grid;gap:7px}
+#teamMembers legend{padding:0 0 7px;font-weight:600;font-size:14px}
+#teamHistory{margin-bottom:16px;color:var(--muted);font-size:14px}
+#teamHistory summary{cursor:pointer}
+#teamRecent{display:grid;grid-template-columns:minmax(0,1fr);max-height:24vh;overflow:auto}
+#teamRecent button{justify-content:flex-start;text-align:start}
+#chatDialog #teamMembers label{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;margin:0;border:1px solid var(--line);cursor:pointer}
+#teamMembers label:has(:checked){background:var(--result);border-color:var(--accent)!important}
+#chatDialog #teamMembers small{font-weight:400;margin:0}
+#chatDialog #teamMembers input{width:18px;height:18px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--accent)}
+#teamSteps{list-style:none;margin:0;padding:0}
+#teamSteps li,#memoryItems article,#documentList article,#teamFinal{margin-top:12px;border-radius:13px;padding:14px;border:1px solid var(--line)}
+#teamSteps bdi,#documentList bdi{font-weight:600}
+#teamSteps .z-row span{font-size:13px;color:var(--accent);font-weight:600}
+#teamSteps summary{cursor:pointer;font-size:14px;margin-top:9px}
+#teamSteps summary:focus-visible{outline:2px solid var(--accent)}
+#teamFinal{background:var(--result)}
+#teamFinal h3{color:var(--accent);font-size:15px;margin:0}
+#memoryItems article small:first-child{margin-top:0}
+#documentList pre{max-height:24vh;overflow:auto;font:14px/1.6 Consolas,monospace;background:var(--bg);margin:8px 0 0;padding:12px;border-radius:8px}
+@media(max-width:540px){
+  #chat #chatComposer .z-row{flex-wrap:wrap}
+  #chat #chatComposer #chatModel{max-width:calc(100% - 140px)}
+  #chat #chatComposer #chatStatus{margin:0;flex:1}
+  #chatBar{padding-inline:6px}
+}

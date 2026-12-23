@@ -7,7 +7,7 @@ const {fork}=require('node:child_process')
 const {reportBridge}=require('./bridge.cjs')
 const smoke=process.argv.includes('--smoke')
 const chatSmoke=process.argv.includes('--chat-smoke')
-const phase=process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
+const phase=process.argv.includes('--deleted')?'deleted':process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
 const testId=process.env.ZEBOT_CHAT_TEST
 if(chatSmoke&&(!/^[a-f0-9]{32}$/.test(testId)||smoke))throw Error('Isolated chat test profile required')
 const testFolder=chatSmoke?join(app.getPath('temp'),'ze-chat-'+testId):null
@@ -20,7 +20,7 @@ if(!smoke&&!chatSmoke&&!app.requestSingleInstanceLock())app.exit(0)
 app.disableHardwareAcceleration()
 app.commandLine.appendSwitch('disable-background-networking')
 const page=pathToFileURL(join(__dirname,'report.html')).href
-const allowed=new Set(['report.html','report.js','report.css','chat.js','chat.css'].map(file=>pathToFileURL(join(__dirname,file)).href))
+const allowed=new Set(['report.html','report.js','report.css','chat.js','chat.css','documents.js','studio.js','studio.css'].map(file=>pathToFileURL(join(__dirname,file)).href))
 let window,busy=false,child,pending,blocked=0,rss=0
 const timings=[]
 function release(value){
@@ -77,6 +77,15 @@ app.whenReady().then(async()=>{
     try{
       const {action,valid}=bridge.authenticate(event,envelope)
       let input
+      if(action==='documents'){
+        const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
+        const choice=chatSmoke?{filePaths:[join(testFolder,'example.md')]}:await dialog.showOpenDialog(window,{
+          title:ar?'اختر ملفات تجريبية فقط':'Select disposable test documents only',
+          properties:['openFile','multiSelections','dontAddToRecent'],
+          filters:[{name:'UTF-8',extensions:require('./extensions.cjs')}]})
+        if(choice.canceled)return []
+        input=choice.filePaths
+      }
       if(action==='choose'||action==='attach'){
         const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
         const choice=await dialog.showOpenDialog(window,{

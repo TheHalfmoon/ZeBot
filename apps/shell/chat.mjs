@@ -106,6 +106,8 @@ export function openChat(root){
   function state(){
     const {id,running}=db.prepare('SELECT id,running FROM focus').get()
     const bots=db.prepare('SELECT payload FROM bots ORDER BY rowid').all().map(row=>JSON.parse(row.payload))
+    const unavailable=db.prepare('SELECT 1 FROM disconnected WHERE binding=?')
+    for(const item of bots)if(unavailable.get(binding(item)))item.disconnected=true
     const threads=db.prepare('SELECT * FROM threads ORDER BY pinned DESC,rowid DESC').all().map(row=>{
       const bot=JSON.parse(row.bot)
       return {id:row.id,title:row.title,pinned:!!row.pinned,archived:!!row.archived,botId:bot.id}

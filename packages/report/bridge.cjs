@@ -28,7 +28,7 @@ exports.reportBridge=function(view,page,clock=()=>performance.now()){
         clock()-session.last<900000
       if(chat)return {valid}
       const payload=envelope.payload
-      if(payload==='attach'||payload==='example'||payload==='choose'||payload==='reset'||payload==='pending'||payload==='history') return {action:payload,valid}
+      if(payload==='documents'||payload==='attach'||payload==='example'||payload==='choose'||payload==='reset'||payload==='pending'||payload==='history') return {action:payload,valid}
       return {...reportIntent(payload),valid}
     }
   }
