@@ -27,7 +27,7 @@ type Access = {
   preferences?:Pick<ReturnType<typeof import('./preferences.ts').preferences>,'read'>,
   permit:(principal:string,q:Request,chain:Bot[])=>boolean,
   // Vault must match the complete pinned endpoint, model, account and credential.
-  key:(principal:string,workspace:string,bot:string,route:Route)=>string|null,
+  key:(principal:string,workspace:string,bot:string,route:Route)=>string|{value:string,current:()=>boolean}|null,
   prompt:(input:Dispatch)=>{text:string,reservedInput:number},
   release:(request:Request,text:string)=>string
 }
@@ -192,6 +192,11 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
     const saved=choices.read(bot.id)
     return !!saved && saved.revision===revisions.get(bot.id) && isDeepStrictEqual(saved.selection,bot.selection)
   }
+  const leases=new Map<string,()=>boolean>()
+  function credentialCurrent(request:string){
+    const check=leases.get(request)
+    try{return !check||check()===true}catch{return false}
+  }
   const pending=new Map<string,string>()
   const team=createTeam(db,workspace,profiles,{
     available:access.available,
@@ -217,9 +222,14 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       const check=()=>bound(active.get(input.request))
       recheck(check)
       if (!actor || !access.ring.lookup(route.credential,actor.principal).ok) throw Error('Denied')
-      const key=access.key(actor.principal,workspace,input.bot,structuredClone(route))
-      if (!key || !/^[!-~]+$/.test(key))throw Error('Denied')
-      recheck(check)
+      const credential=access.key(actor.principal,workspace,input.bot,structuredClone(route))
+      const key=typeof credential==='string'?credential:credential?.value
+      if(credential&&typeof credential!=='string'){
+        if(typeof credential.current!=='function')throw Error('Denied')
+        leases.set(input.request,credential.current)
+      }
+      if (typeof key!=='string'|| !key || !/^[!-~]+$/.test(key))throw Error('Denied')
+      recheck(()=>check()&&credentialCurrent(input.request))
       const headers:Record<string,string>={'content-type':'application/json'}
       if (anthropic) {
         headers['x-api-key']=key
@@ -258,9 +268,10 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       const result=await team.run(q)
       const answer=pending.get(q.request)
       if (!answer || !caller() || !result.artifacts.includes('response') ||
-          !bound(q.path) || Date.now()>=q.expires) throw Error('Denied')
+          !bound(q.path) || !credentialCurrent(q.request) || Date.now()>=q.expires) throw Error('Denied')
       return {...result,artifacts:[access.release(q,answer)]}
     } finally {
+      leases.delete(q.request)
       pending.delete(q.request)
       active.delete(q.request)
     }
@@ -416,7 +427,9 @@ export function windowsTestCredentials(workspace:string,access:Omit<Access,'key'
         const bytes=dpapi(false,binding,envelope)
         try{
           slot(bot,route)
-          return anchor.current(name)===digest?'synthetic-'+bytes.toString('hex'):null
+          // The release check retains only the file identity and committed head.
+          const current=()=>anchor.current(name)===digest&&hash('sha256',readInvoice(file))===digest
+          return current()?{value:'synthetic-'+bytes.toString('hex'),current}:null
         }finally{bytes.fill(0)}
       }catch{return null}
     }

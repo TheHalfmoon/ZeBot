@@ -26,6 +26,7 @@ async function setup(t,settingsOverride={}) {
       for await(const chunk of req) body+=chunk
       seen.push({id,url:req.url,headers:req.headers,body:JSON.parse(body)})
       if(settings.redirect) return res.writeHead(307,{location:profiles[0].selection.endpoint}).end()
+      settings.onReceive?.()
       if(settings.revoke) connections.close(connection)
       res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(peer?
         {model:id,stop_reason:'end_turn',content:[{type:'text',text:'Research'}],usage:{input_tokens:5,output_tokens:3}}:
@@ -392,7 +393,7 @@ import {join} from 'node:path'
 
 test('W11 Windows synthetic credentials survive reopen and reject rollback, substitution and stale access',
   {skip:process.platform!=='win32'},async t=>{
-  const {access,profiles,run,seen}=await setup(t)
+  const {access,profiles,run,seen,settings,released}=await setup(t)
   const root=mkdtempSync(join(tmpdir(),'ze-w11-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
   const coordinator=mkdtempSync(join(tmpdir(),'ze-w11-head-'))
@@ -417,7 +418,7 @@ test('W11 Windows synthetic credentials survive reopen and reject rollback, subs
   const bearer=seen[0].headers.authorization.slice(7)
   assert.ok(bearer.startsWith('synthetic-')&&bearer!==seen[1].headers['x-api-key'])
   assert.ok(!original.includes(Buffer.from(bearer.slice(10),'hex')))
-  assert.ok(key('alice','office','ze',ze)===bearer)
+  assert.ok(key('alice','office','ze',ze)?.value===bearer)
   assert.equal(key('bob','office','ze',ze),null)
   assert.equal(key('alice','other','ze',ze),null)
   const lookup=()=>key('alice','office','ze',ze)
@@ -433,7 +434,11 @@ test('W11 Windows synthetic credentials survive reopen and reject rollback, subs
   access.available=()=>[peer]
   assert.throws(()=>restored.revoke('ze',ze))
   access.canDisconnect=(actor,workspace,bot)=>actor==='alice'&&workspace==='office'&&bot==='ze'
-  assert.ok(restored.revoke('ze',ze))
+  access.available=()=>[ze,peer]
+  settings.onReceive=()=>{restored.revoke('ze',ze)}
+  await assert.rejects(run('ze','withdrawn',{...access,key}),/Denied/)
+  assert.equal(released.length,2)
+  assert.equal(restored.revoke('ze',ze),false)
   writeFileSync(file,original)
   anchor.close()
   anchor=localAnchor(path)
@@ -442,7 +447,34 @@ test('W11 Windows synthetic credentials survive reopen and reject rollback, subs
   assert.throws(()=>open().provision('ze',ze))
   access.ring.lock('oskey:peer')
   assert.equal(key('alice','office','peer',peer),null)
+  access.available=()=>[]
+  access.canDisconnect=(_actor,_workspace,bot)=>bot==='peer'
+  assert.ok(open().revoke('peer',peer))
   access.connections.close(access.connection)
   assert.throws(()=>open())
-  assert.equal(seen.length,2)
+  assert.equal(seen.length,3)
+})
+
+test('W11 revocation after local dispatch withholds publication and settles verified usage',async t=>{
+  const {access,settings,released,run,db,seen}=await setup(t)
+  let live=true
+  settings.onReceive=()=>{live=false}
+  const key=()=>({value:'synthetic-lease',current:()=>live})
+  await assert.rejects(run('ze','late',{...access,key}),/Denied/)
+  assert.deepEqual(released,[])
+  assert.equal(db.prepare("SELECT tokens FROM team_holds WHERE status='settled'").get().tokens,8)
+  await assert.rejects(run('ze','stale',{...access,key}),/held/)
+  assert.equal(seen.length,1)
+})
+
+test('W11 lease read failures do not expose private storage details during publication',async t=>{
+  const {access,settings,released,run}=await setup(t)
+  let dispatched=false
+  settings.onReceive=()=>{dispatched=true}
+  const key=()=>({value:'synthetic-lease',current:()=>{
+    if(dispatched)throw Error('private path')
+    return true
+  }})
+  await assert.rejects(run('ze','lost',{...access,key}),{message:'Denied'})
+  assert.deepEqual(released,[])
 })
