@@ -266,7 +266,9 @@ module.exports=async function(view,folder,phase){
       const result=await wait('resumed task complete',s=>s.team==='false'&&s.answer,900000)
       const steps=await teamSteps()
       if(!steps[1]?.model.includes('Sunday')||steps.some(row=>!row.response))throw Error('Lost corrected assignment')
-      record('revised task completed',{steps,answer:result.answer,image:await capture('revised')})
+      const shown=await dom(()=>document.getElementById('teamUpdates').textContent)
+      if(!shown.includes('Sunday')||!shown.includes('Shared with the lead'))throw Error('Missing correction history')
+      record('revised task completed',{steps,answer:result.answer,shown,mentionsSunday:/sunday/i.test(result.answer),image:await capture('revised')})
       report.completed=true
       save()
       return
@@ -332,6 +334,7 @@ module.exports=async function(view,folder,phase){
       await click('#teamRevision summary')
       await fill('teamCorrectMember','1')
       await fill('teamCorrection','Move the review to Sunday.')
+      await click('#teamShareUpdate')
       await click('#teamCorrect')
       await wait('revision accepted',s=>s.teamRev==='2')
       await click('#teamStop')

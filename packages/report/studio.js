@@ -357,9 +357,13 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     add(correction,'small','','',tr('The original task stays the same. This replaces one focus and repeats any dependent reviews. Earlier reservations may still count.','تبقى المهمة الأصلية كما هي. يتغير تكليف مشارك واحد وتُعاد المراجعات التابعة له. قد تبقى الحجوزات السابقة محسوبة.'))
     const member=input(correction,tr('Contributor','المشارك'),'select','teamCorrectMember')
     const focus=input(correction,tr('New focus','التكليف الجديد'),'textarea','teamCorrection',4096)
+    const disclosure=add(correction,'label','','z-row')
+    const shareUpdate=add(disclosure,'input','teamShareUpdate')
+    shareUpdate.type='checkbox'
+    const audience=add(disclosure,'span')
     const correct=button(correction,'teamCorrect',()=>request({op:'correct',id:displayed.id,revision:displayed.revision,
-      index:Number(member.value),focus:focus.value.trim()}),'z-primary',tr('Apply change','تطبيق التعديل'))
-    member.onchange=()=>{focus.value=displayed.steps[Number(member.value)]?.assignment||'';controls()}
+      index:Number(member.value),shareWithLead:shareUpdate.checked,focus:focus.value.trim()}),'z-primary',tr('Apply change','تطبيق التعديل'))
+    member.onchange=()=>{shareUpdate.checked=false;focus.value=displayed.steps[Number(member.value)]?.assignment||'';controls()}
     focus.oninput=controls
     const recovery=add(panel,'details','teamRecovery')
     add(recovery,'summary','','',tr('Resume unfinished work','استئناف العمل المتبقي'))
@@ -375,6 +379,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     add(final,'h3','','',tr('Combined answer','الإجابة الموحّدة'))
     const answer=add(final,'div','teamAnswer','studio-content')
     answer.dir='auto'
+    const updates=add(final,'div','teamUpdates')
     const saveName=input(final,tr('Workflow name','اسم مسار العمل'),'input','teamSaveName',80)
     const save=button(final,'teamSave',async()=>{
       if(!displayed?.id||!saveName.value.trim())return
@@ -442,6 +447,9 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         member.replaceChildren()
         for(const [index,item] of result.steps.slice(0,result.scheduled||0).entries())
           member.add(new Option(item.name+' · '+route(item),String(index)))
+        shareUpdate.checked=false
+        disclosure.hidden=result.strategy==='quick'||!result.steps.length
+        audience.textContent=tr('Also send this update to the lead for this run · ','أرسل هذا التعديل إلى القائد أيضًا لهذه المهمة · ')+(result.steps.at(-1)?.name||'')
         focus.value=result.steps[0]?.assignment||''
       }
       if(!result.running){
@@ -481,6 +489,12 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         if(details.lastChild.textContent!==item.text)details.lastChild.textContent=item.text||''
       })
       final.firstChild.textContent=result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
+      updates.replaceChildren()
+      if(result.answer)for(const step of list.filter(s=>s.corrected)){
+        const label=step.shareWithLead?tr('Shared with the lead','تمت المشاركة مع القائد'):tr('Contributor only','للمشارك فقط')
+        add(updates,'small','','',tr('Check the answer against this change · ','راجع الإجابة وفق هذا التعديل · ')+label+' · '+step.name)
+        add(updates,'div','','studio-content',step.assignment).dir='auto'
+      }
       answer.textContent=result.answer||''
       save.hidden=saveName.parentElement.hidden=!result.steps[0]?.binding
       final.hidden=!result.answer

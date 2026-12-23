@@ -249,7 +249,7 @@ test('a correction during synthesis reruns only one specialist and all dependent
   assert.equal(calls.length,6)
   assert.equal(calls[3].signal.aborted,true)
   assert.match(JSON.stringify(calls[4].messages),/Sunday/)
-  assert.doesNotMatch(JSON.stringify(calls[5].messages),/reply 2|stale synthesis/)
+  assert.doesNotMatch(JSON.stringify(calls[5].messages),/reply 2|stale synthesis|Sunday/)
   assert.deepEqual(state.steps.map(s=>s.text),['reply 1','reply 5','reply 3','reply 6'])
 })
 test('resumption requires matching configuration and cannot repeat completed local work',async t=>{
@@ -347,4 +347,29 @@ test('W11 binds drafts, retries and workflows to the reviewed membership revisio
   assert.throws(()=>run({op:'restore',id:saved.id}))
   assert.throws(()=>run({op:'resume',id:interrupted.id,revision:1}))
   assert.equal(calls,2)
+})
+
+test('W11 releases only the selected correction to Council, never to siblings or saved workflow grants',async t=>{
+  const calls=[]
+  const {run,final,restart}=setup(t,{async generate({messages}){
+    calls.push(JSON.parse(messages.at(-1).content))
+    return 'independent answer'
+  }})
+  const {id,revision}=run({...task,strategy:'council',assignments:{one:'private A',two:'private B',three:'private C'}})
+  const command={op:'correct',id,revision,index:1,focus:'Sunday'}
+  assert.throws(()=>run({...command,shareWithLead:'true'}))
+  run({...command,shareWithLead:true})
+  run({op:'stop'})
+  restart()
+  const done=final()
+  run({op:'resume',id,revision:2})
+  assert.equal((await done).status,'done')
+  assert.equal(calls.length,5)
+  for(const i of [0,2])assert.doesNotMatch(JSON.stringify(calls[i]),/Sunday/)
+  for(const i of [3,4]){
+    assert.deepEqual(calls[i].userUpdates,[{index:1,requirement:'Sunday'}])
+    assert.doesNotMatch(JSON.stringify(calls[i]),/private/)
+  }
+  run({op:'save',id,title:'Recheck'})
+  assert.doesNotMatch(JSON.stringify(run({op:'restore',id})),/shareWithLead|userUpdates/)
 })
