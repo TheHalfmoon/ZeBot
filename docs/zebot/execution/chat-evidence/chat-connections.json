@@ -1,0 +1,56 @@
+{
+  "phase": "connections",
+  "started": "2026-12-23T12:30:40.170Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T12:30:41.211Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-23T12:30:41.355Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T12:30:45.831Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T12:30:45.940Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T12:30:46.050Z"
+    },
+    {
+      "step": "report_net",
+      "at": "2026-12-23T12:30:48.062Z",
+      "total": "report-02SAR 120.05",
+      "image": "chat-connections-result.png"
+    },
+    {
+      "step": "cancelled",
+      "at": "2026-12-23T12:30:48.176Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-23T12:30:48.288Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T12:30:52.016Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-23T12:30:52.245Z"
+    },
+    {
+      "step": "reconnected and revoked",
+      "at": "2026-12-23T12:30:54.334Z",
+      "image": "chat-connections-revoked.png"
+    }
+  ],
+  "completed": true
+}

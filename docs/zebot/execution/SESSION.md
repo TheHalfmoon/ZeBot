@@ -1,3 +1,9 @@
+# Windows local inference and MCP
+
+Branch codex/zebot-engineering. Packaged source 450879c5bfb2407da97c87da553d5b882392a49e. Find the evidence commit with `git log -1 --diff-filter=A -- docs/zebot/execution/LOCAL-CHAT.md`. [Run, test, recover and review limitations](LOCAL-CHAT.md) · [Ledger](status.json).
+
+The default desktop is Ze chat. Tests include two real local models and an actual stdio peer. W30 remains active for message pagination, transfer, attachment scope and rendered performance. W11 needs the authenticated team bridge and credential lifecycle. W12 must qualify protected deletion and restoration before personal data. W13 needs owner identity binding, SDK closure and connector-specific evidence. W19 and W46 retain physical and rollback gates. Resume on this branch without resetting the plan. Maintain the independent mobile dependency chain. Historical records follow.
+
 # Searchable activity on Windows
 
 [0.8.5-dev package and evidence](W30.md) · [Ledger](status.json)

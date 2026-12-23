@@ -1,0 +1,142 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T12:28:34.051Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T12:28:35.582Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:28:38.023Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T12:28:38.093Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-23T12:28:49.202Z",
+      "partial": "R",
+      "firstTextMs": 8832,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-23T12:28:49.208Z",
+      "prompt": "What is the capital of Italy? Reply with the city followed by the code 651530. One line only.",
+      "answer": "Rome, 651530",
+      "interrupted": false,
+      "firstTextMs": 8832,
+      "elapsedMs": 11112,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-23T12:28:50.105Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "651530",
+      "interrupted": false,
+      "firstTextMs": 736,
+      "elapsedMs": 883,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-23T12:28:52.196Z",
+      "expectedCapital": "Rome",
+      "expectedCode": 651530,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:28:52.266Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-23T12:28:53.379Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "السماء صافٍ، كان أسفًا.",
+      "interrupted": false,
+      "firstTextMs": 693,
+      "elapsedMs": 1111,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-23T12:28:55.667Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:28:55.682Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-23T12:28:58.046Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-23T12:28:58.110Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-23T12:28:58.756Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1.",
+      "interrupted": true,
+      "firstTextMs": 593,
+      "elapsedMs": 641,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-23T12:29:00.370Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-23T12:29:03.805Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1 one\n2 two\n3 three\n4 four\n5 five\n6 six\n7 seven\n8 eight\n9 nine\n10 ten\n11 eleven\n12 twelve\n13 thirteen\n14 fourteen\n15 fifteen\n16 sixteen\n17 seventeen\n18 eighteen\n19 nineteen\n20 twenty\n21 twenty-one\n22 twenty-two\n23 twenty-three\n24 twenty-four\n25 twenty-five",
+      "interrupted": false,
+      "firstTextMs": 396,
+      "elapsedMs": 3433,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-23T12:29:05.808Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T12:29:05.809Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "831f90c6d942cb1faff3dd98aeed26b9204e218ac34fc3461e6565d33aa0a3dd"
+}

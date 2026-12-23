@@ -1,0 +1,153 @@
+{
+  "phase": "reopen",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T12:11:31.748Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T12:11:32.622Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "recovered matching original",
+      "at": "2026-12-23T12:11:34.982Z",
+      "image": "chat-reopen-reopened.png"
+    },
+    {
+      "step": "bot route disconnected",
+      "at": "2026-12-23T12:11:37.361Z",
+      "image": "chat-reopen-disconnected.png"
+    },
+    {
+      "step": "model rediscovered",
+      "at": "2026-12-23T12:11:37.589Z"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:11:39.911Z",
+      "provider": "lmstudio",
+      "info": "Start the selected server and check the port, then try again.",
+      "available": false,
+      "image": "chat-reopen-lmstudio.png"
+    },
+    {
+      "step": "unavailable provider explained",
+      "at": "2026-12-23T12:11:39.912Z",
+      "scope": "Discovery only. The Ollama process remains running."
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:11:40.356Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-reopen-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T12:11:40.422Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "continued",
+      "at": "2026-12-23T12:11:41.009Z",
+      "prompt": "We are back. Please reply with just the name of the country from my first question.",
+      "answer": "France",
+      "interrupted": false,
+      "firstTextMs": 527,
+      "elapsedMs": 528,
+      "observedStreaming": false,
+      "threads": 4
+    },
+    {
+      "step": "continued original",
+      "at": "2026-12-23T12:11:42.718Z",
+      "image": "chat-reopen-continued.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:11:43.238Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-reopen-ollama-local.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:11:43.358Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "second model",
+      "at": "2026-12-23T12:11:53.799Z",
+      "prompt": "ما لون السماء في يوم صافٍ؟ أجب بجملة عربية قصيرة.",
+      "answer": "السماء في يوم صافٍ هي بيضاء.",
+      "interrupted": false,
+      "firstTextMs": 9593,
+      "elapsedMs": 10439,
+      "observedStreaming": true,
+      "threads": 5
+    },
+    {
+      "step": "Atlas Arabic",
+      "at": "2026-12-23T12:11:55.243Z",
+      "model": "llama3.2:3b",
+      "containsBlue": false,
+      "image": "chat-reopen-atlas.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:11:55.266Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "independent bot selection restored",
+      "at": "2026-12-23T12:11:55.322Z",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "message search after rename",
+      "at": "2026-12-23T12:11:57.621Z",
+      "image": "chat-reopen-search.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:11:57.760Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:11:57.768Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "invoice discussion",
+      "at": "2026-12-23T12:11:58.809Z",
+      "prompt": "report-01.json · SAR\nInvoice | Gross | Discount\nA | 70.00 | 5.00\nB | 30.00 | 0.00\nWhat is the net total after discounts? Give the number only.",
+      "answer": "12.00",
+      "interrupted": false,
+      "firstTextMs": 845,
+      "elapsedMs": 1028,
+      "observedStreaming": true,
+      "threads": 6
+    },
+    {
+      "step": "model arithmetic",
+      "at": "2026-12-23T12:12:01.037Z",
+      "correct": false,
+      "image": "chat-reopen-invoice.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T12:12:01.038Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "d5e09df3a5add69821cbac41c12030c92ad81083dff5665989a0ecee3c23d8f7"
+}
