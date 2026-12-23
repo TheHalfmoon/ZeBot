@@ -1,4 +1,5 @@
 """Local Windows x64 W06 development folder. No downloads, package scripts or release."""
+from concurrent.futures import ThreadPoolExecutor
 import argparse
 import hashlib
 import io
@@ -21,8 +22,10 @@ NODE = Path('D:/zain-build/tools/node-v26.12.1-win-x64/node-v26.12.1-win-x64/nod
 # W02-UI.md release checksum and packages/report/desktop.mjs executable pin.
 ARCHIVE = '5099bdc11c6a78edff35851491c1f8228a1c2e844e1b376eee219402c42c6011'
 EXECUTABLE = '1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778'
-VERSION = '0.9.4-dev'
+VERSION = '0.10.0-dev'
 DEPENDENCIES = [
+    'packages/mcp/session.mjs', 'packages/mcp/desktop.mjs', 'packages/mcp/report-peer.mjs',
+    'packages/mcp/README.md', 'tools/intake/mcp-sdk/source-lock.json',
     'apps/shell/chat.mjs', 'apps/shell/controller.mjs', 'apps/shell/chat-worker.mjs',
     'packages/teams/local.mjs', 'packages/report/chat-host.cjs', 'packages/report/chat-smoke.cjs',
     'packages/report/chat.css', 'packages/report/chat.js',
@@ -126,6 +129,28 @@ def smoke_directory():
                 time.sleep(0.25)
 
 
+def package_sdk(destination):
+    # W13 stage.py and emit.mjs output. Reject altered stage bytes before launching.
+    source = Path(os.environ['ZEBOT_MCP_STAGE']).resolve(strict=True)
+    paths = [source / 'LICENSE', *(source / 'node_modules').rglob('*')]
+    def copy(path):
+        if path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError('SDK link')
+        if not path.is_file():
+            return None
+        name = path.relative_to(source).as_posix()
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = path.read_bytes()
+        target.write_bytes(data)
+        return name, hashlib.sha256(data).hexdigest()
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        hashes = dict(item for item in workers.map(copy, paths) if item)
+    tree = ''.join(f'{hashes[k]} {k}\n' for k in sorted(hashes))
+    if hashlib.sha256(tree.encode()).hexdigest() != '17f6e0724844008e64eb143ee05af096ef1e12c7d11f52acfb9b6daeaf55d498':
+        raise ValueError('Unexpected W13 SDK tree')
+
+
 def build(preview):
     if sys.platform != 'win32':
         raise ValueError('Windows x64 required')
@@ -148,6 +173,7 @@ def build(preview):
     app = folder / 'resources/app'
     app.mkdir(parents=True)
     sources(app, revision, preview)
+    package_sdk(folder / 'resources/mcp')
     config = json.loads((app / 'tools/intake/toolchains.json').read_text())
     if config['personalData']['enabled'] is not False:
         raise ValueError('Development profile must stay synthetic')

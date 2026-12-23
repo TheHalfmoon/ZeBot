@@ -17,13 +17,17 @@ Select Ollama on port 11435 in ZeBot. Stop your standalone terminal server with 
 
 The paperclip adds rows from one of the three approved invoice samples to the editable draft. No file path or expected answer is sent. Review before pressing Send. Model arithmetic is unverified. Open Invoice reports to use the separate verified workflow. Open Actions to filter commands. Choose English or Arabic and preview a controlled test report. Use Details to inspect the decision, pause, resume or approve once. Save and reopen it with the same report details. History lists the latest 50 local report actions. Filter by sample, report number, date, language or outcome. Reopening a verified save requires the same sample and a fresh receipt check. Use Pending reports with the same sample selected to review a paused report after restart. Cancel a pending preview or recover an interrupted operation. Use only bundled synthetic data. The portable folder includes Electron and Node. Conversations, saved reports and Electron profile data remain on the computer under `%APPDATA%\ZeBot\synthetic-reports`. They are shared by local W06 builds.
 
+## Local MCP connection
+
+Open Connections and allow the local invoice calculator. Check tools, select one sample, and calculate. Revoke access when finished. The bundled peer runs via stdio. Closing ZeBot ends its session. No personal files, hosted accounts or external MCP endpoints are supported here. The desktop build includes the isolated SDK runtime tree and licenses. Keep resources/mcp intact. Development use only.
+
 ## Live development verification
 
 Run `python -I tools/portable/chat.py <complete-build-folder>` from this checkout. This local test expects qwen2.5-coder:1.5b and llama3.2:3b on port 11435 and the unavailable-service case on port 1234. It verifies hashes, starts the package twice in a fresh synthetic profile, and writes test-only screenshots and JSON to the printed directory. Inspect generated answers separately from workflow checks. Delete only that disposable test directory after closing the test. The default build test exercises reports without requiring inference.
 
 ## Reproduce from the repository
 
-Use the commit in `manifest.json`. Build from a clean checkout in the Windows development environment with Python 3.11 or later, Git, the W02 release ZIP under `%TEMP%\zebot-w02-runtime\electron-win32-x64.zip` and the W01 Node directory specified in `tools/portable/build.py`. Run the following from the checkout.
+Use the commit in `manifest.json`. Set ZEBOT_MCP_STAGE to the source-verified SDK stage created by tools/intake/mcp-sdk/stage.py and emit.mjs. The builder checks all 2,235 runtime entries against the Windows tree digest before running the application. Build from a clean checkout in the Windows development environment with Python 3.11 or later, Git, the W02 release ZIP under `%TEMP%\zebot-w02-runtime\electron-win32-x64.zip` and the W01 Node directory specified in `tools/portable/build.py`. Run the following from the checkout.
 
 ```powershell
 python -I tools/portable/build.py

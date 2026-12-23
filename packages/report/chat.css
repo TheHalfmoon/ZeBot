@@ -35,7 +35,17 @@
 #chat .z-search svg{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
 #chat #chatSearch{margin:0;padding:8px;padding-inline-start:37px;min-height:38px;font-size:14px}
 #chat :is(input,textarea)::placeholder{color:var(--muted);opacity:.95}
-#chat #chatReports{border-radius:0;border-block-start:1px solid var(--line);margin-block-start:10px;padding-block:14px 8px;justify-content:flex-start}
+#chat #chatConnections{border-radius:0;border-block-start:1px solid var(--line);margin-block-start:10px;padding-block:14px 8px;justify-content:flex-start}
+#chat #chatReports{justify-content:flex-start}
+#connectionPane{margin-block-start:18px;border-block-start:1px solid var(--line);padding-block-start:12px}
+#connectionPane #connectionStatus{font-size:14px;color:var(--muted)}
+#connectionPane #connectionStatus[data-state=connected]{color:var(--accent);font-weight:600}
+#connectionPane #connectionStatus[data-state=unavailable]{color:var(--danger)}
+#connectionPane>button,#connectionPane>.z-row:not(:first-child) button{margin-block-start:14px;border-color:var(--line);width:100%}
+#connectionPane>.z-row:not(:first-child){flex-wrap:wrap;gap:8px}
+#connectionPane>.z-row:not(:first-child) button{flex:1 1 145px}
+#connectionPane #connectionResult:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--result);margin-block-start:14px;padding:14px;border-radius:10px}
+#connectionResult strong{color:var(--accent);font-size:20px;font-variant-numeric:tabular-nums}
 #chatMain{display:flex;flex-direction:column;flex:1;min-width:0;position:relative}
 #chatBar{display:flex;align-items:center;min-height:66px;padding:10px clamp(14px,2.4vw,34px);gap:7px;border-block-end:1px solid var(--line)}
 #chatSide:not([hidden])+#chatMain #chatMenu{display:none}

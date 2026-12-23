@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['first','reopen'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['first','reopen','connections'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -137,6 +137,47 @@ module.exports=async function(view,folder,phase){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='connections'){
+      delete report.model
+      await click('#chatConnections')
+      async function expect(code){
+        for(let n=0;n<900;n++){
+          if(await dom(code=>document.getElementById('connectionStatus')?.dataset.state===code,code)){
+            record(code)
+            return
+          }
+          await pause(100)
+        }
+        throw Error('MCP status timeout '+code)
+      }
+      await expect('disconnected')
+      await click('#connectionConnect')
+      await expect('connected')
+      await click('#connectionProbe')
+      await expect('connected')
+      if(!await dom(()=>document.getElementById('connectionTools').textContent.includes('report_net')))throw Error('Missing tool')
+      await fill('connectionFixture','report-02')
+      await click('#connectionInvoke')
+      await expect('connected')
+      const total=await dom(()=>document.getElementById('connectionResult').textContent)
+      if(!total.includes('120.05'))throw Error('Unexpected report result')
+      record('report_net',{total,image:await capture('result')})
+      await dom(()=>{
+        document.getElementById('connectionInvoke').click()
+        document.getElementById('connectionCancel').click()
+      })
+      await expect('cancelled')
+      await click('#connectionRevoke')
+      await expect('revoked')
+      await click('#connectionConnect')
+      await expect('connected')
+      await click('#connectionRevoke')
+      await expect('revoked')
+      record('reconnected and revoked',{image:await capture('revoked')})
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='first'){
       await configure(false)
       const [country,capital]=[['Japan','Tokyo'],['France','Paris'],['Italy','Rome'],['Spain','Madrid'],['Germany','Berlin']][randomInt(5)]

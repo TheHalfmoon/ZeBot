@@ -14,6 +14,12 @@ contextBridge.exposeInMainWorld('localReport',{
 
 contextBridge.exposeInMainWorld('ze',{
   reportSmoke:process.argv.includes('--report-verification'),
+  connection:async command=>{
+    const token=await identity
+    const result=await ipcRenderer.invoke('chat',{token,sequence:++sequence,payload:{op:'connection',command}})
+    if(result.error)throw Error(result.error)
+    return result.value
+  },
   run:async payload=>{
     const token=await identity
     const result=await ipcRenderer.invoke('chat',{token,sequence:++sequence,payload})

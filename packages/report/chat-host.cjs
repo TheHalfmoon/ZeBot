@@ -15,7 +15,8 @@ exports.installChat=function({ipcMain,view,bridge,root}){
   function connect(){
     const worker=fork(join(__dirname,'../../apps/shell/chat-worker.mjs'),[root],{
       execPath:process.env.ZEBOT_REPORT_NODE,execArgv:[],windowsHide:true,
-      env:{SystemRoot:process.env.SystemRoot,TMP:root,TEMP:root}})
+      env:{SystemRoot:process.env.SystemRoot,TMP:root,TEMP:root,
+        ZEBOT_MCP_STAGE:require('electron').app.isPackaged?join(process.resourcesPath,'mcp'):process.env.ZEBOT_MCP_STAGE}})
     child=worker
     worker.on('message',message=>{
       if(child!==worker)return
@@ -35,7 +36,7 @@ exports.installChat=function({ipcMain,view,bridge,root}){
       valid=auth.valid
       const id=++serial
       return await new Promise(resolve=>{
-        const timer=setTimeout(clear,30000)
+        const timer=setTimeout(clear,envelope.payload?.op==='connection'?90000:30000)
         pending.set(id,result=>{
           clearTimeout(timer)
           pending.delete(id)

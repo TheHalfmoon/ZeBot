@@ -7,7 +7,7 @@ const {fork}=require('node:child_process')
 const {reportBridge}=require('./bridge.cjs')
 const smoke=process.argv.includes('--smoke')
 const chatSmoke=process.argv.includes('--chat-smoke')
-const phase=process.argv.includes('--reopen')?'reopen':'first'
+const phase=process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
 const testId=process.env.ZEBOT_CHAT_TEST
 if(chatSmoke&&(!/^[a-f0-9]{32}$/.test(testId)||smoke))throw Error('Isolated chat test profile required')
 const testFolder=chatSmoke?join(app.getPath('temp'),'ze-chat-'+testId):null

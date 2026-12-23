@@ -19,6 +19,7 @@
     return el
   }
   const paths={
+    link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
     clip:'M21 10 10.5 20.5a6 6 0 0 1-8.4-8.4L13 1.6a4 4 0 0 1 5.6 5.6L8.2 17.6a2 2 0 0 1-2.8-2.8L15 5.2',
     plus:'M12 5v14M5 12h14',edit:'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3',
     report:'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4',
@@ -100,6 +101,8 @@
     },180)
   }
   const threads=add(sidebar,'div','chatThreads')
+  const connections=button(sidebar,'chatConnections',connectionMenu)
+  connections.setAttribute('aria-haspopup','dialog')
   const reportsButton=button(sidebar,'chatReports',()=>{
     chat.hidden=true
     reports.hidden=false
@@ -165,6 +168,7 @@
     menu.setAttribute('aria-expanded',String(!sidebar.hidden))
     label(start,tr('New chat','محادثة جديدة'),'plus')
     label(botNew,tr('Create bot','إنشاء مساعد'),'plus',true)
+    label(connections,tr('Connections','الاتصالات'),'link')
     label(reportsButton,tr('Invoice reports','تقارير الفواتير'),'report')
     label(back,tr('Chat','المحادثة'),'back')
     label(locale,tr('العربية','English'))
@@ -230,12 +234,90 @@
     }
     if(!threads.childElementCount)add(threads,'small','','',query?tr('No matching chats','لا توجد نتائج'):tr('No chats here yet','لا توجد محادثات هنا بعد'))
   }
-  function modal(name){
+  function modal(name,closeId=''){
     dialog.replaceChildren()
     const head=add(dialog,'div','','z-row')
     add(head,'h2','chatDialogTitle','',name)
-    button(head,'',()=>dialog.close(),'z-icon',tr('Close','إغلاق'),'close',true)
+    button(head,closeId,()=>dialog.close(),'z-icon',tr('Close','إغلاق'),'close',true)
     dialog.showModal()
+  }
+  function connectionMenu(){
+    modal(tr('Connections','الاتصالات'),'connectionClose')
+    const pane=add(dialog,'div','connectionPane')
+    const header=add(pane,'div','','z-row')
+    add(header,'strong','','',tr('Local invoices · MCP','الفواتير المحلية · MCP'))
+    const refresh=button(header,'connectionRefresh',()=>request('status'),'z-icon',tr('Refresh status','تحديث الحالة'),'retry',true)
+    const status=add(pane,'div','connectionStatus')
+    status.setAttribute('role','status')
+    const scope=add(pane,'p','connectionScope','',tr(
+      'Allow read-only access to the three bundled invoice samples. This tool calculates the net total. Personal files, remote servers and writes are unsupported.',
+      'اسمح بقراءة عينات الفواتير الثلاث المرفقة فقط لحساب الإجمالي الصافي. لا تدعم الأداة الملفات الشخصية أو الخوادم البعيدة أو الكتابة.'))
+    const connect=button(pane,'connectionConnect',()=>request('connect'),'z-primary',tr('Allow and connect','السماح والاتصال'),'link')
+    connect.setAttribute('aria-describedby',scope.id)
+    const row=add(pane,'div','','z-row')
+    const probe=button(row,'connectionProbe',()=>request('probe'),'',tr('Check tools','فحص الأدوات'),'retry')
+    const revoke=button(row,'connectionRevoke',()=>request('revoke'),'z-danger',tr('Revoke access','سحب الإذن'))
+    const tools=add(pane,'small','connectionTools')
+    const label=add(pane,'label','','',tr('Invoice sample','عينة الفاتورة'))
+    const fixture=add(label,'select','connectionFixture')
+    fixture.dir='ltr'
+    for(const id of ['report-01','report-02','report-03'])fixture.add(new Option(id+'.json',id))
+    const invoke=button(pane,'connectionInvoke',()=>request('invoke'),'z-primary',tr('Calculate net total','حساب الإجمالي الصافي'))
+    const cancel=button(pane,'connectionCancel',()=>request('cancel'),'',tr('Cancel request','إلغاء الطلب'),'close')
+    const result=add(pane,'div','connectionResult')
+    result.setAttribute('role','status')
+    fixture.onchange=()=>result.replaceChildren()
+    const messages={
+      disconnected:tr('Disconnected','غير متصل'),connected:tr('Connected','متصل'),
+      revoked:tr('Access revoked','تم سحب الإذن'),cancelled:tr('Request cancelled','أُلغي الطلب'),
+      unavailable:tr('Unavailable. Refresh to check again.','غير متاح. حدّث الحالة للتحقق مجددًا.')
+    }
+    let sequence=0,connected=false,available=false,mayRevoke=false
+    function controls(pending=''){
+      const active=!!pending
+      const cancellable=['connect','probe','invoke'].includes(pending)
+      refresh.disabled=connect.disabled=active
+      connect.hidden=connected
+      row.hidden=!mayRevoke
+      probe.hidden=!connected
+      probe.disabled=active||!connected
+      revoke.disabled=active&&!cancellable
+      fixture.disabled=active||!connected
+      invoke.disabled=active||!available
+      cancel.hidden=!cancellable
+    }
+    async function request(op){
+      const token=++sequence,sample=fixture.value
+      result.replaceChildren()
+      controls(op)
+      delete status.dataset.state
+      status.textContent=op==='invoke'?tr('Calculating…','جارٍ الحساب…'):tr('Checking connection…','جارٍ التحقق من الاتصال…')
+      let reply
+      try{reply=await api.connection({op,fixture:sample,language:root.lang})}
+      catch{reply=null}
+      // A late reply cannot undo cancellation or replace a newer result.
+      if(token!==sequence||!pane.isConnected||!dialog.open)return
+      const code=Object.hasOwn(messages,reply?.state)?reply.state:'unavailable'
+      connected=code==='connected'
+      // A cancelled calculation can leave the underlying session connected.
+      mayRevoke=connected||code==='cancelled'||code==='unavailable'
+      available=connected&&Array.isArray(reply.tools)&&reply.tools.length===1&&reply.tools[0]==='report_net'
+      status.dataset.state=code
+      status.textContent=messages[code]
+      tools.replaceChildren()
+      if(available){
+        tools.append(tr('Read-only tool · ','أداة للقراءة فقط · '))
+        add(tools,'code','','','report_net').dir='ltr'
+      }else if(connected)tools.textContent=tr('Check tools to find the invoice calculator.','افحص الأدوات للعثور على حاسبة الفواتير.')
+      if(op==='invoke'&&connected){
+        if(available&&reply.fixture===sample&&Number.isSafeInteger(reply.total)){
+          add(result,'bdi','','',sample).dir='ltr'
+          add(result,'strong','','',new Intl.NumberFormat(root.lang,{style:'currency',currency:'SAR'}).format(reply.total/100))
+        }else result.textContent=tr('No matching total. Check tools and retry.','لا توجد نتيجة مطابقة. افحص الأدوات ثم أعد المحاولة.')
+      }
+      controls()
+    }
+    void request('status')
   }
   function attachmentMenu(){
     modal(tr('Add invoice data','إضافة بيانات فاتورة'))

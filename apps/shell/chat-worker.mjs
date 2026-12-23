@@ -1,8 +1,10 @@
 // W06 private fork channel. Only the main process supplies the profile.
 import {controller} from './controller.mjs'
+import {desktopConnection} from '../../packages/mcp/desktop.mjs'
 import {randomUUID} from 'node:crypto'
 if(!process.send)throw Error('Private channel required')
 // A revision belongs to this worker and its current focus, never to the profile on disk.
+const connection=desktopConnection()
 let revision=randomUUID(),terminal
 const chat=controller(process.argv[2],event=>{
   if(event.state){
@@ -14,6 +16,10 @@ const chat=controller(process.argv[2],event=>{
 })
 async function execute({id,command}){
   try{
+    if(command?.op==='connection'){
+      process.send?.({id,value:await connection.run(command.command)})
+      return
+    }
     if(['models','search'].includes(command?.op)){
       process.send?.({id,value:await chat.run(command)})
       return
@@ -43,7 +49,7 @@ async function execute({id,command}){
 // state and must not delay a stop request while a local provider is offline.
 let queue=Promise.resolve()
 process.on('message',request=>{
-  if(['models','search'].includes(request?.command?.op))void execute(request)
+  if(['models','search','connection'].includes(request?.command?.op))void execute(request)
   else queue=queue.then(()=>execute(request))
 })
-process.on('disconnect',()=>{chat.close();process.exit(0)})
+process.on('disconnect',async()=>{chat.close();await connection.close();process.exit(0)})

@@ -1,0 +1,71 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {desktopConnection} from '../packages/mcp/desktop.mjs'
+
+const connected={state:'connected',tools:['report_net']}
+const denied=state=>({state,tools:[]})
+const invoke={op:'invoke',fixture:'report-01',language:'en'}
+const stage={skip:!process.env.ZEBOT_MCP_STAGE}
+
+test('W13 desktop requires explicit consent and refuses caller endpoints',async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  assert.deepEqual(await run(invoke),denied('disconnected'))
+  assert.deepEqual(await run({op:'connect',endpoint:'http://127.0.0.1'}),denied('unavailable'))
+  assert.deepEqual(await run({op:'status'}),denied('disconnected'))
+  await close()
+  assert.deepEqual(await run({op:'connect'}),denied('disconnected'))
+})
+
+test('W13 desktop lists one fixed read-only tool and releases only verified minor units',stage,async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  assert.deepEqual(await run({op:'connect'}),connected)
+  assert.deepEqual(await run({op:'probe'}),connected)
+  for(const bad of [{fixture:'../report-01'},{language:'fr'},{tool:'echo'}])
+    assert.deepEqual(await run({...invoke,...bad}),denied('unavailable'))
+  for(const [fixture,total] of [['report-01',9500],['report-02',12005],['report-03',4175]])
+    assert.deepEqual(await run({...invoke,fixture,language:'ar'}),{...connected,fixture,total})
+})
+
+test('W13 desktop cancellation retains invocation consent and revoke fences old replies through reconnect',stage,async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  const connect=()=>run({op:'connect'})
+  const setup=connect()
+  assert.deepEqual(await run({op:'cancel'}),denied('cancelled'))
+  assert.deepEqual(await setup,denied('cancelled'))
+  const pending=connect()
+  await run({op:'revoke'})
+  assert.deepEqual(await pending,denied('revoked'))
+  assert.deepEqual(await connect(),connected)
+  const cancelled=run(invoke)
+  assert.deepEqual(await run({op:'cancel'}),denied('cancelled'))
+  assert.deepEqual(await cancelled,denied('cancelled'))
+  assert.deepEqual(await run({op:'probe'}),connected)
+  const old=run(invoke)
+  const revoked=run({op:'revoke'})
+  assert.deepEqual(await run(invoke),denied('revoked'))
+  const fresh=connect()
+  assert.deepEqual(await revoked,denied('revoked'))
+  assert.deepEqual(await old,denied('revoked'))
+  assert.deepEqual(await fresh,connected)
+  assert.deepEqual(await run(invoke),{...connected,fixture:'report-01',total:9500})
+  const probe=run({op:'probe'})
+  await close()
+  assert.deepEqual(await probe,denied('disconnected'))
+})
+
+test('W13 missing isolated stage reports unavailable without trying another transport',async t=>{
+  const original=process.env.ZEBOT_MCP_STAGE
+  const {run,close}=desktopConnection()
+  t.after(close)
+  try{
+    delete process.env.ZEBOT_MCP_STAGE
+    assert.deepEqual(await run({op:'connect'}),denied('unavailable'))
+    assert.deepEqual(await run({op:'status'}),denied('unavailable'))
+    assert.deepEqual(await run(invoke),denied('unavailable'))
+  }finally{
+    if(original!==undefined)process.env.ZEBOT_MCP_STAGE=original
+  }
+})
