@@ -172,9 +172,11 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       strategy.add(new Option(title,key))
     const suggest=button(choices,'teamSuggest',()=>{
       const plan=window.proposeTeam(bots,task.value,strategy.value,document.documentElement.lang==='ar')
-      if(plan)applyProposal(plan)
+      if(plan){proposedStrategy=strategy.value;notice.textContent='';applyProposal(plan)}
     },'',tr('Suggest a team','اقتراح فريق'))
+    let proposedTask,proposedStrategy
     function applyProposal(plan){
+      proposedTask=plan.task===undefined?task.value:undefined
       strategy.value=plan.strategy
       for(const c of checks)c.check.checked=plan.ids.includes(c.bot.id)
       lead.value=plan.lead
@@ -220,9 +222,19 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     function focuses(){
       return Object.fromEntries([...assignments.querySelectorAll('textarea')].filter(el=>el.value.trim()).map(el=>[el.dataset.bot,el.value.trim()]))
     }
-    strategy.onchange=controls
+    strategy.onchange=()=>{proposedStrategy=strategy.value;controls()}
     mode.onchange=controls
-    task.oninput=controls
+    task.oninput=()=>{
+      if(proposedTask!==undefined&&task.value!==proposedTask){
+        proposedTask=undefined
+        strategy.value=proposedStrategy
+        assignments.replaceChildren()
+        lead.value=''
+        for(const c of checks)c.check.checked=false
+        notice.textContent=tr('Task changed. Review a new suggestion or choose the contributors again.','تغيرت المهمة. راجع اقتراحًا جديدًا أو أعد اختيار المشاركين.')
+      }
+      controls()
+    }
     const hint=add(panel,'small','teamHint')
     const actions=add(panel,'div','','studio-actions')
     const start=button(actions,'teamStart',()=>request({op:'start',ids:selected().map(b=>b.id),
@@ -233,7 +245,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     status.setAttribute('role','status')
     const previous=add(panel,'div','teamAssignment','studio-content')
     previous.dir='auto'
-    const reuse=button(panel,'teamReuse',()=>{task.value=previous.textContent;controls();task.focus()},
+    const reuse=button(panel,'teamReuse',()=>{task.value=previous.textContent;task.oninput();task.focus()},
       '',tr('Reuse task text','استخدام نص المهمة مجددًا'),'retry')
     const steps=add(panel,'ol','teamSteps')
     const final=add(panel,'div','teamFinal')
@@ -284,7 +296,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         tr('Each contributor receives the task and their focus. The lead sees their replies.','يتلقى كل مشارك المهمة وتخصصه. يرى القائد ردودهم.')
       hint.textContent=lead.options.length<2?tr('Configure a local assistant first.','أعدّ مساعدًا محليًا أولاً.'):
         auto?'':!ready?(quick?tr('Select exactly one assistant.','اختر مساعدًا واحدًا.'):council?tr('Select 2 to 16 contributors.','اختر من ٢ إلى ١٦ مشاركًا.'):tr('Select 1 to 16 contributors.','اختر من ١ إلى ١٦ مشاركًا.')):
-        tr('Local calls · ','طلبات محلية · ')+calls+tr(' · Maximum output tokens · ',' · الحد الأقصى لرموز الإخراج · ')+(calls*2048)+tr(' · Concurrent requests · ',' · طلبات متزامنة · ')+(mode.value==='parallel'?Math.min(2,count):1)
+        tr('Local calls · ','طلبات محلية · ')+calls+tr(' · Maximum output tokens · ',' · الحد الأقصى لرموز الإخراج · ')+(calls*2048)+tr(' · Maximum concurrent requests · ',' · الحد الأقصى للطلبات المتزامنة · ')+(mode.value==='parallel'?Math.min(2,count):1)
       start.disabled=locked||unavailable||auto||!ready||(!quick&&!lead.value)||!task.value.trim()
       start.hidden=running
       stop.hidden=!running

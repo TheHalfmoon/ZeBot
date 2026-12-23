@@ -186,7 +186,8 @@
     const {current}=state,bot=current.bot
     title.textContent=current.title||tr('New chat','محادثة جديدة')
     prompt.placeholder=prompt.ariaLabel=tr('Message ','راسل ')+bot.name
-    if(state.current.disconnected)note.textContent=tr('Model disconnected. Open model settings to reconnect.','النموذج غير متصل. افتح إعدادات النموذج لإعادة الاتصال.')
+    if(state.current.disabled)note.textContent=tr('Assistant paused. Resume in Edit assistant.','المساعد متوقف. استأنفه من تعديل المساعد.')
+    else if(state.current.disconnected)note.textContent=tr('Model disconnected. Open model settings to reconnect.','النموذج غير متصل. افتح إعدادات النموذج لإعادة الاتصال.')
     label(attach,tr('Add invoice data','إضافة بيانات فاتورة'),'clip',true)
     label(model,bot.model||tr('Choose model','اختيار نموذج'),'settings')
     if(bot.model)model.title=providers[bot.provider]+' · '+bot.model
@@ -195,6 +196,7 @@
       const row=add(bots,'div','','z-row')
       const select=button(row,'',()=>act({op:'new',botId:b.id}),'z-item',b.name)
       select.prepend(node('bdi','z-avatar',Array.from(b.name)[0]))
+      if(b.disabled)select.append(tr(' · Paused',' · متوقف'))
       select.title=tr('Start a chat with ','بدء محادثة مع ')+b.name
       select.setAttribute('aria-current',String(current.botId===b.id))
       if(b.id!=='ze')button(row,'',()=>setup('edit',b),'z-icon',tr('Edit ','تعديل ')+b.name,'edit',true)
@@ -392,6 +394,21 @@
       act(custom?{op:'bot',...route,template:mode==='edit'?bot.template:template.value.startsWith('copy/')?'':template.value,name:name.value,instructions:instructions.value,...(mode==='edit'?{id:bot.id}:{})}:{op:'configure',...route})
     },'z-primary',tr('Save model','حفظ النموذج'))
     if(custom)label(apply,tr('Save bot','حفظ المساعد'))
+    if(mode!=='new'&&bot.model){
+      const balance=add(dialog,'small','botBalance')
+      api.run({op:'team',command:{op:'usage',id:bot.id},revision:state.revision}).then(result=>{
+        if(!balance.isConnected)return
+        balance.textContent=tr('Daily local units left · ','الوحدات المحلية المتبقية اليوم · ')+result.remaining+' / '+result.limit+
+          tr(' · Unresolved holds · ',' · حجوزات معلّقة · ')+result.held
+      }).catch(()=>{balance.textContent=tr('Usage unavailable','بيانات الاستخدام غير متاحة')})
+    }
+    if(mode==='edit'){
+      button(dialog,'chatVersions',()=>versions(bot),'',tr('Compare versions','مقارنة الإصدارات'))
+      button(dialog,'chatPauseBot',()=>{
+        dialog.close()
+        act({op:'pauseBot',id:bot.id,paused:!bot.disabled})
+      },'',bot.disabled?tr('Resume assistant','استئناف المساعد'):tr('Pause assistant','إيقاف المساعد مؤقتًا'))
+    }
     if(!custom&&bot.model)button(dialog,'chatConnection',()=>{
       dialog.close()
       act({op:state.current.disconnected?'reconnect':'disconnect'})
@@ -420,6 +437,46 @@
     provider.onchange=discover
     void discover()
     ;(name||provider).focus()
+  }
+  async function versions(bot){
+    dialog.close()
+    modal(tr('Version history','سجل الإصدارات'),'chatVersionsClose')
+    const container=add(dialog,'div','botVersions','studio-panel')
+    add(container,'p','','',tr('Restoring creates a new revision and conversation. Existing chats keep their settings. Memory, permissions and pause status stay unchanged.',
+      'ينشئ الاسترجاع إصدارًا ومحادثة جديدين. تحتفظ المحادثات السابقة بإعداداتها ولا تتغير الذاكرة والأذونات وحالة الإيقاف.'))
+    const list=add(container,'div')
+    const older=button(container,'olderVersions',()=>read(),'',tr('Older versions','إصدارات أقدم'))
+    let before,current
+    async function read(){
+      older.disabled=true
+      try{
+        await flush()
+        const page=await api.run({op:'versions',revision:state.revision,id:bot.id,before})
+        if(!container.isConnected)return
+        for(const item of page.versions){
+          before=item.seq
+          current??=item.seq
+          const prior=item.bot
+          const card=add(list,'details')
+          card.open=item.seq===current
+          add(card,'summary','','','#'+item.seq+' · '+prior.name+(item.seq===current?tr(' · Current',' · الحالي'):''))
+          add(card,'small','','',item.created?new Date(item.created).toLocaleString(root.lang):tr('Earlier profile','ملف سابق'))
+          const labels={name:tr('Name','الاسم'),provider:tr('Server','الخادم'),model:tr('Model','النموذج'),instructions:tr('Instructions','التعليمات')}
+          for(const key of Object.keys(labels)){
+            if(item.seq!==current&&prior[key]===bot[key])continue
+            add(card,'strong','','',labels[key])
+            add(card,'div','','studio-content',(key==='provider'?providers[prior[key]]:prior[key])||'—').dir='auto'
+          }
+          if(item.seq!==current)button(card,'',()=>{
+            dialog.close()
+            act({op:'rollbackBot',id:bot.id,seq:item.seq})
+          },'restore-version',tr('Restore as a new version','استعادة كإصدار جديد'))
+        }
+        older.hidden=before===1||page.versions.length===0
+        older.disabled=false
+      }catch(e){dialog.close();error(e)}
+    }
+    await read()
   }
   function threadOptions(){
     const t=state.current
@@ -601,7 +658,7 @@
     prompt.disabled=locked
     send.hidden=!!state?.running
     stop.hidden=!state?.running
-    send.disabled=locked||!!state?.current.disconnected||(!prompt.value.trim()&&!!state?.current.bot.model)
+    send.disabled=locked||!!state?.current.disabled||!!state?.current.disconnected||(!prompt.value.trim()&&!!state?.current.bot.model)
     stop.disabled=busy
     status.textContent=state?.running?tr('Responding…','جارٍ الرد…'):busy?tr('Working…','جارٍ التنفيذ…'):''
     if(state&&!state.current.bot.model)label(send,tr('Choose model','اختيار نموذج'),'settings',true)
@@ -615,7 +672,8 @@
       return
     }
     const code=reason.message??reason
-    if(code==='TRANSFER')add(problem,'span','','',tr('Import failed. Check the format, size and sensitive content.','تعذر الاستيراد. تحقق من التنسيق والحجم والمحتوى الحساس.'))
+    if(code==='TEAM_ACTIVE')add(problem,'span','','',tr('Stop the active team task before pausing a bot.','أوقف مهمة الفريق قبل إيقاف مساعد.'))
+    else if(code==='TRANSFER')add(problem,'span','','',tr('Import failed. Check the format, size and sensitive content.','تعذر الاستيراد. تحقق من التنسيق والحجم والمحتوى الحساس.'))
     else if(code==='BUDGET')add(problem,'span','','',tr('Daily local limit reached. Unresolved requests still count after midnight UTC.','بلغت الحد المحلي اليومي. تظل الطلبات المعلقة محسوبة بعد منتصف الليل بالتوقيت العالمي.'))
     else if(code==='MODEL_UNAVAILABLE')add(problem,'span','','',tr('The selected model is unavailable. Check the server and find models again.','النموذج المحدد غير متاح. تحقق من الخادم ثم ابحث عن النماذج مجددًا.'))
     else if(code==='TIMEOUT')add(problem,'span','','',tr('The local server took too long. Retry when ready.','استغرق الخادم المحلي وقتًا طويلًا. أعد المحاولة عندما يكون جاهزًا.'))
@@ -672,6 +730,7 @@
     }
   }
   function submit(){
+    if(state.current.disabled)return
     if(state.current.disconnected||!state.current.bot.model)return setup('configure')
     if(prompt.value.trim())act({op:'start',text:prompt.value})
   }

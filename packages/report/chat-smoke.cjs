@@ -23,6 +23,7 @@ module.exports=async function(view,folder,phase){
     const get=id=>document.getElementById(id)
     if(!get('chatPrompt'))return {}
     return {
+      revisionCount:get('botVersions')?.querySelectorAll('details').length,botNames:get('chatBots')?.textContent,
       savedNotice:get('teamNotice')?.textContent,library:get('teamLibrary')?.textContent,task:get('teamTask')?.value,
       deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
       previewReady:get('deviceList')?.querySelector('.device-test-preview')?.disabled===false,
@@ -272,6 +273,26 @@ module.exports=async function(view,folder,phase){
         .filter(el=>el.parentElement.tagName==='ARTICLE').every(el=>el.textContent.startsWith('Imported'))))throw Error('Missing imported origin')
       if(history!==await digest())throw Error('Imported transcript changed')
       record('chat round trip',{history,turns:before.count,image:await capture('imported')})
+      const editBot=()=>click('#chatBots .z-icon')
+      await editBot()
+      await wait('bot editor',s=>s.apply)
+      await fill('chatName','Atlas revised')
+      await click('#chatApply')
+      await wait('bot revised',s=>!s.dialog&&s.botNames.includes('Atlas revised'))
+      await editBot()
+      await click('#chatPauseBot')
+      await wait('bot paused',s=>!s.dialog&&s.botNames.includes('Paused'))
+      await editBot()
+      await click('#chatVersions')
+      await wait('version list',s=>s.revisionCount===2)
+      await click('#botVersions details:last-child summary')
+      record('version comparison',{image:await capture('versions')})
+      await click('#botVersions .restore-version')
+      await wait('restored and paused',s=>!s.dialog&&!s.botNames.includes('revised')&&s.botNames.includes('Paused'))
+      await editBot()
+      await click('#chatPauseBot')
+      await wait('explicitly resumed',s=>!s.dialog&&!s.botNames.includes('Paused'))
+      record('assistant restored and resumed')
       report.completed=true
       save()
       return

@@ -60,3 +60,11 @@ Use the plus beside Bots for bilingual starter instructions or a copy of another
 Open Chat options and choose Import or export chat to review the current transcript as JSON or paste a trusted ZeBot export. Only explicit copy writes to the system clipboard. The transfer contains all messages, draft and title in plain text (4 MiB and 10,000 messages maximum). Import creates a new chat with the selected bot. The export excludes account configuration, bot instructions, picker paths, team grants and verification receipts. Screening catches some common secrets. Message text can still contain credentials. Never transfer sensitive data. Untrusted chat content can still influence future replies. Review it before using the model.
 
 Device simulator is a local W19 training interface. Register up to 12 synthetic devices and explicitly allow each test. Status, a local bell counter and a verified read-only sample invoice preview are the only tests. Revoking a peer clears its permissions. Restart discards all simulated peers. No physical device is contacted.
+
+## Specialist studio and team decisions
+
+Open the plus beside Bots for 43 editable starting points. The request field proposes a role using local text matching. Review the instructions and local model before saving. A suggestion grants no tools or permissions. The edit screen can pause a specialist or compare stored versions. Restoring creates a new revision and chat. History and drafts remain on their original routes. Never enter secrets in instructions or task descriptions.
+
+Teams opens in Smart. Write the task and select Suggest a team to preview the mode, lead and individual assignments. Quick makes one local call. Team uses separate contributions followed by synthesis. Council adds a critique before reconciliation. The lead sees all submitted answers. Verify generated claims independently. No automatic research, external tools or background runs occur. Review the participant list and output cap before choosing Start task.
+
+Use the field below a completed answer to retain its team and task. Saved workflows restore a draft only. The original configuration must still match. Removing a workflow removes the shortcut and leaves local task history intact. A changed team needs a new review.

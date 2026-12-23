@@ -94,7 +94,22 @@ export function openChat(root){
     if(!row)throw Error('Unknown bot')
     return JSON.parse(row.payload)
   }
-  const saveBot=bot=>db.prepare('INSERT OR REPLACE INTO bots VALUES(?,?)').run(bot.id,JSON.stringify(bot))
+  // W11 preferences revisions, retained as immutable local text snapshots.
+  // Restoration creates a fresh revision. Never restore resource grants.
+  function publicBot(bot){
+    const {id,name,model,provider,instructions,template}=bot
+    if(unsafe(name,instructions))throw Error('Sensitive bot profile')
+    return {id,name,model,provider,instructions,...(template?{template}:{})}
+  }
+  function saveBot(bot,force=false){
+    publicBot(bot)
+    const prior=db.prepare('SELECT payload FROM bots WHERE id=?').get(bot.id)
+    const payload=JSON.stringify(bot)
+    if(!force&&prior?.payload===payload)return
+    db.prepare('INSERT OR REPLACE INTO bots VALUES(?,?)').run(bot.id,payload)
+    db.prepare('INSERT INTO bot_versions VALUES(?,?,?,?)').run(bot.id,
+      db.prepare('SELECT coalesce(max(seq),0)+1 AS n FROM bot_versions WHERE id=?').get(bot.id).n,Date.now(),payload)
+  }
   function select(id){
     if(!db.prepare('SELECT 1 FROM threads WHERE id=?').get(id))throw Error('Unknown conversation')
     db.prepare('UPDATE focus SET id=?').run(id)
@@ -109,11 +124,14 @@ export function openChat(root){
     db.exec(`PRAGMA locking_mode=EXCLUSIVE;PRAGMA synchronous=FULL;PRAGMA secure_delete=ON;
       CREATE TABLE IF NOT EXISTS disconnected(binding TEXT PRIMARY KEY) STRICT;
       CREATE TABLE IF NOT EXISTS bots(id TEXT PRIMARY KEY,payload TEXT NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS bot_versions(id TEXT,seq INTEGER,created INTEGER,payload TEXT,PRIMARY KEY(id,seq)) STRICT;
+      CREATE TABLE IF NOT EXISTS bot_paused(id TEXT PRIMARY KEY) STRICT;
       CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,title TEXT,bot TEXT,pinned INTEGER,archived INTEGER) STRICT;
       CREATE TABLE IF NOT EXISTS focus(id TEXT,running INTEGER) STRICT;
       CREATE TABLE IF NOT EXISTS turns(scope TEXT,seq INTEGER,payload TEXT,PRIMARY KEY(scope,seq)) STRICT;
       CREATE TABLE IF NOT EXISTS drafts(scope TEXT PRIMARY KEY,seq INTEGER,payload TEXT) STRICT`)
     transaction(()=>{
+      db.exec('INSERT INTO bot_versions SELECT id,1,0,payload FROM bots WHERE NOT EXISTS (SELECT 1 FROM bot_versions v WHERE v.id=bots.id)')
       if(!db.prepare('SELECT id FROM focus').get()){
         const ze={id:'ze',name:'Ze',instructions:'',provider:'ollama',model:''}
         saveBot(ze)
@@ -168,6 +186,8 @@ export function openChat(root){
   function state(){
     const {id,running}=db.prepare('SELECT id,running FROM focus').get()
     const bots=db.prepare('SELECT payload FROM bots ORDER BY rowid').all().map(row=>JSON.parse(row.payload))
+    const paused=new Set(db.prepare('SELECT id FROM bot_paused').all().map(row=>row.id))
+    for(const b of bots)if(paused.has(b.id))b.disabled=true
     const unavailable=db.prepare('SELECT 1 FROM disconnected WHERE binding=?')
     for(const item of bots)if(unavailable.get(binding(item)))item.disconnected=true
     const threads=db.prepare('SELECT * FROM threads ORDER BY pinned DESC,rowid DESC').all().map(row=>{
@@ -176,7 +196,7 @@ export function openChat(root){
     })
     const bot=JSON.parse(db.prepare('SELECT bot FROM threads WHERE id=?').get(id).bot)
     const disconnected=!!db.prepare('SELECT 1 FROM disconnected WHERE binding=?').get(binding(bot))
-    const current={disconnected,...threads.find(row=>row.id===id),bot,name:bot.name,provider:bot.provider,
+    const current={disabled:paused.has(bot.id),disconnected,...threads.find(row=>row.id===id),bot,name:bot.name,provider:bot.provider,
       model:bot.model,instructions:bot.instructions}
     const draft=db.prepare('SELECT payload FROM drafts WHERE scope=?').get(key(id))?.payload??''
     return {bots,threads,current,draft,...page(id),running:!!running}
@@ -187,6 +207,13 @@ export function openChat(root){
   function run(command={}){
     const {op='state'}=command
     if(op==='state')return state()
+    if(op==='versions'){
+      const id=botById(text(command.id,64)).id
+      const before=command.before??Number.MAX_SAFE_INTEGER
+      if(!Number.isSafeInteger(before)||before<1)throw Error('Invalid cursor')
+      return {versions:db.prepare('SELECT seq,created,payload FROM bot_versions WHERE id=? AND seq<? ORDER BY seq DESC LIMIT 20')
+        .all(id,before).map(({seq,created,payload})=>({seq,created,bot:publicBot(JSON.parse(payload))}))}
+    }
     if(op==='export'){
       const {current,draft,running}=state()
       if(running||command.id!==current.id)throw Error('Changed conversation')
@@ -257,6 +284,24 @@ export function openChat(root){
           else create(botById('ze'))
           break
         }
+        case 'pauseBot':{
+          const target=botById(text(command.id,64))
+          if(target.id==='ze'||typeof command.paused!=='boolean')throw Error('Invalid target')
+          db.prepare(command.paused?'INSERT OR IGNORE INTO bot_paused VALUES(?)':'DELETE FROM bot_paused WHERE id=?').run(target.id)
+          break
+        }
+        case 'rollbackBot':{
+          const target=botById(text(command.id,64))
+          if(target.id==='ze'||!Number.isSafeInteger(command.seq))throw Error('Invalid target')
+          const row=db.prepare('SELECT payload FROM bot_versions WHERE id=? AND seq=?').get(target.id,command.seq)
+          if(!row)throw Error('Missing revision')
+          const prior=publicBot(JSON.parse(row.payload))
+          if(prior.id!==target.id)throw Error('Wrong bot')
+          route(prior.provider,prior.model)
+          saveBot(prior,true)
+          create(prior)
+          break
+        }
         case 'bot':{
           const chosen={id:command.id===undefined?randomUUID():botById(text(command.id,64)).id,
             name:text(command.name,80).trim(),instructions:text(command.instructions??'',8192,true),
@@ -278,6 +323,7 @@ export function openChat(root){
         }
         case 'start':
         case 'retry':{
+          if(current.disabled)throw Error('Assistant paused')
           if(current.disconnected)throw Error('Model disconnected')
           if(!bot.model)throw Error('Choose a model first')
           route(bot.provider,bot.model)

@@ -218,6 +218,10 @@ test('W11 user-saved workflow survives restart without restoring grants, output 
   assert.deepEqual(plan,{ids:task.ids,lead:task.lead,strategy:'team',task:task.task,mode:task.mode,assignments})
   assert.equal(calls,4)
   assert.throws(()=>run({op:'restore',id},profiles.map(p=>({...p,model:'replacement'}))))
+  for(const patch of [{disabled:true},{enabled:false},{disconnected:true}]){
+    assert.throws(()=>run({op:'restore',id},profiles.map((p,i)=>i?p:{...p,...patch})))
+  }
+  assert.throws(()=>run({op:'restore',id},[...profiles,profiles[0]]))
   run({op:'forget',id})
   assert.throws(()=>run({op:'restore',id}))
   assert.equal(run({op:'status',id}).answer,'private result')

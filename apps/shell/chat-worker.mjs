@@ -81,6 +81,7 @@ async function execute({id,command}){
       process.send?.({id,error:'STALE'})
       return
     }
+    if(team&&command.op==='pauseBot'&&command.paused&&team.run({op:'status'}).running)throw Object.assign(Error('Stop team first'),{code:'TEAM_ACTIVE'})
     if(team&&command.op==='disconnect')team.disconnect((await chat.run({op:'state'})).current.bot)
     const state=await chat.run(command)
     // A synchronous stream refusal may have already sent a terminal event.
@@ -89,7 +90,7 @@ async function execute({id,command}){
       process.send?.({id,value:terminal})
       return
     }
-    if(!reading&&!['older','export'].includes(command.op)){
+    if(!reading&&!['older','export','versions'].includes(command.op)){
       revision=randomUUID()
       terminal=undefined
     }

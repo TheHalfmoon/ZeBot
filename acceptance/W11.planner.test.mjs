@@ -13,6 +13,7 @@ test('Smart suggests scoped division of work in both languages without dispatch 
     assert.equal(plan.lead,'ze')
     assert.equal(new Set(Object.values(plan.assignments)).size,3)
   }
+  assert.equal(window.proposeTeam([bots[0],{id:'local',model:'tiny',name:'Translator'}],'Translate this text').lead,'local')
   assert.equal(window.proposeTeam(bots,'Hello').strategy,'quick')
   assert.equal(window.proposeTeam(bots,'Review contradictory evidence').strategy,'council')
   assert.equal(window.proposeTeam(bots,'Calculate total','quick').lead,'data-analyst')

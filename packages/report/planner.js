@@ -27,7 +27,7 @@
     function take(bot,work){ids.push(bot.id);assignments[bot.id]=work}
     const missing=[]
     for(const {specialist,work} of jobs){
-      const bot=free().find(b=>specialist.test([b.template,b.name].join(' ')))
+      const bot=free().find(b=>specialist.test([b.template,b.name].join(' ').toLowerCase()))
       if(bot&&ids.length<count)take(bot,work)
       else missing.push(work)
     }

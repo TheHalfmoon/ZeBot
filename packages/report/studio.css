@@ -63,3 +63,8 @@
 #teamLibrary button:first-child{min-width:0;white-space:normal;text-align:start;overflow-wrap:anywhere}
 #teamNotice:not(:empty){display:block;color:var(--accent)}
 #teamSave{margin-block-start:10px;border:1px solid var(--line)}
+
+#botVersions details{border:1px solid var(--line);border-radius:12px;padding:12px;margin-block:12px}
+#botVersions summary{cursor:pointer;font-weight:600}
+#botVersions :is(strong,small){display:block;margin-top:12px}
+#botVersions button{margin-top:10px;border:1px solid var(--line)}

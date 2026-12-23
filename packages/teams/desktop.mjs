@@ -215,8 +215,9 @@ export function openTeam(root,emit=()=>{},adapter=local){
         if(typeof command.id!=='string'||!Array.isArray(bots))reject()
         const job=status(command.id)
         if(job.status!=='done'||!job.scheduled||!job.steps.every(step=>{
-          const bot=bots.find(b=>b.id===step.botId)
-          return bot&&!bot.disconnected&&step.binding===fingerprint(bot)
+          const matching=bots.filter(b=>b.id===step.botId)
+          const bot=matching[0]
+          return matching.length===1&&!bot.disabled&&bot.enabled!==false&&!bot.disconnected&&step.binding===fingerprint(bot)
         }))reject('STALE_TEAM')
         if(op==='save'){
           const title=command.title
