@@ -595,7 +595,7 @@
         "C70"
       ],
       "state": "in-progress",
-      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
+      "testedCommit": "8dfbd16a613006f3082b9ba8a03bc1408856bf0d",
       "commands": [
         "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
         "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
@@ -606,14 +606,15 @@
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W13*.test.mjs\""
       ],
-      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect",
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter",
       "failures": [],
       "skipped": [
         "Public inbound server, hosted services and distribution review"
       ],
       "receipts": [
         "SESSION.md",
-        "integration-tests.txt"
+        "integration-tests.txt",
+        "W08-evidence/windows.txt"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
@@ -650,21 +651,22 @@
         "C27"
       ],
       "state": "in-progress",
-      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
+      "testedCommit": "1cd9c588a8a0df638ff707f57712b30590e9afd2",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W19*.test.mjs\""
       ],
-      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console",
+      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation",
       "failures": [],
       "skipped": [
         "Physical devices, production transport and protected journal restore"
       ],
       "receipts": [
         "SESSION.md",
-        "integration-tests.txt"
+        "integration-tests.txt",
+        "W08-evidence/windows.txt"
       ],
       "rollback": "Revoke session generation and unpair affected worker.",
       "blockers": [],
@@ -701,14 +703,14 @@
         "C26"
       ],
       "state": "in-progress",
-      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
+      "testedCommit": "d5953ef92aaa4032efce6ea2137ec0f521364f85",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W46*.test.mjs\""
       ],
-      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor",
+      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts",
       "failures": [],
       "skipped": [
         "Protected platform witness, dual-host qualification, W04-R10 and W05-R12"
@@ -746,25 +748,36 @@
         "C44",
         "C56"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "8dfbd16a613006f3082b9ba8a03bc1408856bf0d",
       "commands": [
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node --test \"acceptance/W07*.test.mjs\"",
+        "node tools/intake/parity.ts --order W07 --offline",
+        "node tools/intake/compose.ts --check"
+      ],
+      "results": "Review-only graph. Inherited tests, consent, redaction, durable drift block, restore and rollback passed.",
+      "failures": [
+        "Reactivation after drift fixed by persistent version block"
+      ],
+      "skipped": [
+        "Platform, personal data and production gates"
+      ],
+      "receipts": [
+        "W08.md",
+        "W08-evidence/windows.txt"
+      ],
+      "rollback": "Disable recipe and reactivate last approved version.",
+      "blockers": [],
+      "next": "Keep physical capture disabled. Qualify editor separately.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W07.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W07 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "Qualification pending"
-      ],
-      "receipts": [],
-      "rollback": "Disable recipe and reactivate last approved version.",
-      "blockers": [],
-      "next": "Verify reviewable value-free teaching drafts."
+      ]
     },
     "W08": {
       "order": "W08",
@@ -784,25 +797,39 @@
         "C15",
         "C29"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "8dfbd16a613006f3082b9ba8a03bc1408856bf0d",
       "commands": [
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node --test \"acceptance/W08*.test.mjs\"",
+        "node tools/intake/parity.ts --order W08 --offline",
+        "node tools/intake/compose.ts --check"
+      ],
+      "results": "Controlled handback, correction, pause, cancellation, expiry, contention and rollback passed. Orderly local P2 only.",
+      "failures": [
+        "Stale ticket and authorization delay fixed",
+        "Capacity and end-to-end deadline follow-up after 8dfbd16"
+      ],
+      "skipped": [
+        "Platform, personal data and production gates"
+      ],
+      "receipts": [
+        "W08.md",
+        "W08-evidence/windows.txt",
+        "W08-evidence/p2.json",
+        "W08-evidence/desktop.json"
+      ],
+      "rollback": "Invalidate outstanding decisions and retain the journal.",
+      "blockers": [],
+      "next": "Continue W30, qualify crash timing and freshness separately.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W08.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W08 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "Qualification pending"
-      ],
-      "receipts": [],
-      "rollback": "Invalidate outstanding decisions and retain the journal.",
-      "blockers": [],
-      "next": "Verify two private controllers and one durable handback."
+      ]
     },
     "W20": {
       "order": "W20",
@@ -966,7 +993,7 @@
         "C08",
         "C09"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -983,11 +1010,8 @@
       ],
       "receipts": [],
       "rollback": "Discard projection cache and reopen CLI.",
-      "blockers": [
-        "W06",
-        "W08"
-      ],
-      "next": "Verify W06, W08"
+      "blockers": [],
+      "next": "Verify bilingual cursor, attachment and scoped draft continuity."
     },
     "W42": {
       "order": "W42",
@@ -2517,8 +2541,7 @@
       "W13",
       "W19",
       "W46",
-      "W07",
-      "W08"
+      "W30"
     ],
     "releaseQualified": false
   }

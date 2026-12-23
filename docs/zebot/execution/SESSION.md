@@ -1,3 +1,9 @@
+# Decision review and controlled desktop
+
+[Windows 0.8.0-dev](W08.md) · [Ledger](status.json) · [Reproduce](../../../tools/portable/README.md)
+
+W07 and W08 passed limited synthetic review. W30 is active for controlled conversation work. W13 now verifies local invoice tool results. W19 offers read-only signed preview via node packages/devices/cli.ts en --preview. W46 compares quiescent W05 images against a separate synthetic continuity record. Six W46 tests passed locally. W04-R10 and W05-R12 remain open. No personal data, physical dispatch, release, Gate B or C. Older records follow.
+
 # Portable Windows development build
 
 [0.6.0-dev evidence and reproduction](W06.md) · [Current ledger](status.json)
