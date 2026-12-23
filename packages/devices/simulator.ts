@@ -19,6 +19,10 @@ function scope(name:string):Scope{
 // request, transport, private key, device path or operation is accepted.
 export class SimulatedDevices {
   #devices=new Map<string,Simulation>()
+  #permit?:(device:string,operation:Scope)=>boolean
+  constructor(permit?:(device:string,operation:Scope)=>boolean){
+    this.#permit=permit
+  }
   #preview?:typeof import('./preview.ts').preview
   static async withPreview(){
     const {preview}=await import('./preview.ts')
@@ -33,7 +37,8 @@ export class SimulatedDevices {
       const sim=this.#devices.get(peer.device)
       return sim?.binding===peer && request.clientSessionId===this.#session &&
         request.capability==='simulation' &&
-        sim.permissions.get(scope(request.operation))===request.arguments
+        sim.permissions.get(scope(request.operation))===request.arguments &&
+        (this.#permit===undefined||this.#permit(peer.device,scope(request.operation))===true)
     },
     (request,peer)=>{
       if(request.operation==='preview' && this.#preview) return this.#preview()

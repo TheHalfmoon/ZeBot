@@ -117,3 +117,62 @@ test('E06 Nod personal secret controls',()=>{
   ])
     assert.equal(unsafe(text), false, text);
 });
+
+import {localAnchor} from '../packages/fencing/anchor.ts'
+test('W12 independent head refuses restoration of both pre-delete files, lost anchor and scope substitution',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-rollback-'))
+  const store=localAnchor(join(root,'authority.sqlite'))
+  t.after(()=>{store.close();rmSync(root,{recursive:true,force:true})})
+  const file=join(root,'facts'),ledger=join(root,'proof')
+  const config={file,ledger,profile:'synthetic',active:()=>true,source:()=>note.text,
+    now:()=>1,anchor:{store,scope:'private'}}
+  const initial=new Memory(config)
+  const id=initial.save(owner,note)
+  initial.close()
+  for(const name of [file,ledger])copyFileSync(name,name+'.before')
+  const live=new Memory(config)
+  live.erase(owner,id,1)
+  live.close()
+  const reopened=new Memory(config)
+  assert.deepEqual(reopened.export(owner),[])
+  reopened.close()
+  assert.throws(()=>new Memory({...config,anchor:undefined}))
+  assert.throws(()=>new Memory({...config,anchor:{store,scope:'other'}}))
+  for(const name of [file,ledger])copyFileSync(name+'.before',name)
+  assert.throws(()=>new Memory(config),/denied/)
+})
+test('W12 independent head preserves observed expiry on a rejected operation',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-expiry-'))
+  const store=localAnchor(join(root,'authority.sqlite'))
+  let time=1
+  const config={file:join(root,'facts'),ledger:join(root,'guard'),profile:'synthetic',
+    active:()=>true,source:()=>note.text,now:()=>time,anchor:{scope:'home',store}}
+  const data=new Memory(config)
+  t.after(()=>{data.close();store.close();rmSync(root,{recursive:true,force:true})})
+  data.save(owner,note)
+  time=60
+  assert.throws(()=>data.save(owner,note))
+  data.close()
+  time=1
+  const reopened=new Memory(config)
+  try{assert.deepEqual(reopened.export(owner),[])}finally{reopened.close()}
+})
+
+test('W12 failed external expiry commit fences the local profile across clock reversal and reopen',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-fence-'))
+  const store=localAnchor(join(root,'head'))
+  let time=1,available=true
+  const boundary={current:store.current,replace:(...args)=>available&&store.replace(...args)}
+  const config={file:join(root,'facts'),ledger:join(root,'guard'),profile:'synthetic',
+    active:()=>true,source:()=>note.text,now:()=>time,anchor:{scope:'home',store:boundary}}
+  const data=new Memory(config)
+  t.after(()=>{data.close();store.close();rmSync(root,{recursive:true,force:true})})
+  data.save(owner,note)
+  time=60
+  available=false
+  assert.throws(()=>data.export(owner))
+  data.close()
+  time=1
+  available=true
+  assert.throws(()=>new Memory(config),/denied/)
+})

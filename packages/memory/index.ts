@@ -11,6 +11,7 @@ import type {Owner} from '../../apps/owner/index.ts'
 
 type Actor = {workspace:string, subject:string}
 type Settings = {
+  anchor?:{scope:string,store:import('../fencing/anchor.ts').Anchor}
   codec?:ReturnType<typeof factCodec>
   profile:'synthetic', file:string, ledger:string, now:()=>number,
   active:(actor:Actor)=>boolean,
@@ -31,12 +32,17 @@ function deny():never {throw Error('memory denied')}
 export class Memory {
   #db:DatabaseSync
   #settings:Settings
+  #anchor?:Settings['anchor']
   constructor(settings:Settings) {
     if (settings.profile!=='synthetic' || !settings.file || !settings.ledger ||
         [settings.file,settings.ledger].some(path=>path.startsWith(':')||path.startsWith('file:'))) deny()
     const fresh = !existsSync(settings.file)
     if(fresh !== !existsSync(settings.ledger)) throw Error('memory continuity missing')
     this.#settings=settings
+    if(settings.anchor){
+      if(!identifier(settings.anchor.scope))deny()
+      this.#anchor={scope:'memory:'+settings.anchor.scope,store:settings.anchor.store}
+    }
     const db=this.#db=new DatabaseSync(settings.file)
     try {
       db.prepare('ATTACH DATABASE ? AS guard').run(settings.ledger)
@@ -54,25 +60,63 @@ export class Memory {
       const sealed=db.prepare("SELECT 1 FROM guard.sqlite_schema WHERE name='seal'").get()
       if(Boolean(sealed)!==Boolean(codec)) throw Error('memory format mismatch')
       if(codec && codec.open('check',0,String(db.prepare('SELECT probe FROM guard.seal').get()?.probe))!=='v1') deny()
+      if(fresh&&this.#anchor){
+        db.exec('CREATE TABLE guard.installation(id TEXT NOT NULL) STRICT')
+        db.prepare('INSERT INTO guard.installation VALUES(?)').run(randomUUID())
+        if(this.#anchor.store.replace(this.#anchor.scope,null,this.#head())!==true)deny()
+      }
+      const installed=db.prepare("SELECT 1 FROM guard.sqlite_schema WHERE name='installation'").get()
+      if(!!installed!==!!this.#anchor)deny()
       this.#transaction(()=>{})
     } catch(error) {db.close(); throw error}
   }
 
   close(){if(this.#db.isOpen) this.#db.close();this.#settings.codec?.close()}
 
+  // Bind the logical deletion ledger, including the high water clock, to
+  // an independent W46 store. Never advance it using restored facts.
+  #head(){
+    const sha=createHash('sha256')
+    sha.update(JSON.stringify(['ZeBot.memory.v1',this.#anchor?.scope,
+      this.#db.prepare('SELECT id FROM guard.installation').all(),
+      this.#db.prepare('SELECT high FROM guard.clock').all()]))
+    for(const row of this.#db.prepare('SELECT id,rev,digest,expires FROM guard.head ORDER BY id').iterate())
+      sha.update(JSON.stringify(row))
+    return sha.digest('hex')
+  }
   #transaction<T>(work:(now:number)=>T):T {
     this.#db.exec('BEGIN IMMEDIATE')
     try {
+      const anchor=this.#anchor
+      if(anchor&&this.#db.prepare("SELECT 1 FROM guard.sqlite_schema WHERE name='unconfirmed'").get())deny()
+      const prior=anchor?this.#head():''
+      if(anchor&&anchor.store.current(anchor.scope)!==prior)deny()
+      const commit=()=>{
+        if(anchor){
+          const next=this.#head()
+          try{
+            if(next===prior?anchor.store.current(anchor.scope)!==prior:
+              anchor.store.replace(anchor.scope,prior,next)!==true)deny()
+          }catch{
+            // Never roll back an observed expiry into a readable store.
+            // Leave this local image fenced for independent reconciliation.
+            this.#db.exec('ROLLBACK; CREATE TABLE guard.unconfirmed(id INTEGER) STRICT')
+            deny()
+          }
+        }
+        this.#db.exec('COMMIT')
+      }
       const now=reconcile(this.#db,this.#settings.now())
       // A rejected request must not undo observed expiry, even if the clock then rolls back.
       this.#db.exec('SAVEPOINT operation')
       let result:T
       try { result=work(now) }
       catch(error) {
-        this.#db.exec('ROLLBACK TO operation; COMMIT')
+        this.#db.exec('ROLLBACK TO operation')
+        commit()
         throw error
       }
-      this.#db.exec('COMMIT')
+      commit()
       return result
     } catch(error) {if(this.#db.isTransaction) this.#db.exec('ROLLBACK'); throw error}
   }
@@ -150,14 +194,14 @@ export class Memory {
 }
 
 // Owner-only. The caller resolves the authenticated member and holds the data key.
-export function openOwnerMemory(owner:Owner,config:Pick<Settings,'file'|'ledger'|'now'|'source'> & {
+export function openOwnerMemory(owner:Owner,config:Pick<Settings,'file'|'ledger'|'now'|'source'|'anchor'> & {
   key:Buffer,workspace:string,grantFor:(member:Actor)=>string
 }){
   const {workspace,file,ledger,now,source,grantFor}=config
   if(!identifier(workspace)||!owner.continuity().dispatchAllowed) deny()
   const codec=factCodec(config.key,workspace)
   try{
-    return new Memory({profile:'synthetic',file,ledger,now,source,codec,
+    return new Memory({profile:'synthetic',file,ledger,now,source,codec,anchor:config.anchor,
       active:member=>member.workspace===workspace &&
         owner.memoryAllowed(workspace,member.subject,grantFor({...member}))})
   } catch(error){codec.close();throw error}

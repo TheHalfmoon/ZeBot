@@ -163,3 +163,63 @@ test('AW46 whole W05 rollback cannot sign over a newer image at any transfer cut
   assert.equal(f.reopen().phase,'pending')
   assert.throws(()=>step(target,active,consume,f.next),/stale/)
 })
+
+import {localAnchor} from '../packages/fencing/anchor.ts'
+test('W46 independent anchor rejects a complete old witness, concurrent restoration and unanchored access',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-anchor-'))
+  const secret=randomBytes(32),keys=generateKeyPairSync('ed25519')
+  const owner=keys.publicKey.export({type:'spki',format:'der'}).toString('base64')
+  const headPath=join(root,'outside.sqlite'),file=join(root,'witness.sqlite'),copy=join(root,'restored.sqlite')
+  let anchor=localAnchor(headPath)
+  t.after(()=>{anchor.close();rmSync(root,{recursive:true,force:true})})
+  const original=new Continuity(file,secret,anchor)
+  const start=original.create('workspace',owner,'a'.repeat(64))
+  original.close()
+  cpSync(file,copy)
+  const before=new Continuity(copy,secret,anchor)
+  const current=new Continuity(file,secret,anchor)
+  const action={op:'consume',receipt:1}
+  const signature=sign(null,Buffer.from(statement(start,action)),keys.privateKey)
+  try{
+    assert.deepEqual(before.read('workspace'),start)
+    current.advance(start,action,signature)
+    assert.throws(()=>before.advance(start,action,signature),/anchor mismatch/)
+  }finally{current.close();before.close()}
+  anchor.close()
+  anchor=localAnchor(headPath)
+  const stale=new Continuity(copy,secret,anchor)
+  const live=new Continuity(file,secret,anchor)
+  const noAnchor=new Continuity(file,secret)
+  try{
+    assert.throws(()=>stale.read('workspace'),/anchor mismatch/)
+    assert.throws(()=>noAnchor.read('workspace'),/invalid witness/)
+    assert.equal(live.read('workspace').phase,'pending')
+    assert.throws(()=>live.advance(start,action,signature),/stale/)
+  }finally{stale.close();live.close();noAnchor.close()}
+})
+test('W46 anchor loss, refusal and lost acknowledgement never silently re-provision',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-loss-'))
+  const secret=randomBytes(32),keys=generateKeyPairSync('ed25519')
+  const owner=keys.publicKey.export({type:'spki',format:'der'}).toString('base64')
+  const backing=localAnchor(join(root,'outside.sqlite'))
+  let mode='normal'
+  const boundary={current:backing.current,replace(...args){
+    if(mode==='refuse')return false
+    const applied=backing.replace(...args)
+    if(mode==='lost')throw Error('response lost')
+    return applied
+  }}
+  const w=new Continuity(join(root,'state.sqlite'),secret,boundary)
+  const duplicate=new Continuity(join(root,'new.sqlite'),secret,boundary)
+  t.after(()=>{duplicate.close();w.close();backing.close();rmSync(root,{recursive:true,force:true})})
+  const state=w.create('office',owner,'b'.repeat(64))
+  assert.throws(()=>duplicate.create('office',owner,state.digest),/already/)
+  const action={op:'consume',receipt:1}
+  const advance=()=>w.advance(state,action,sign(null,Buffer.from(statement(state,action)),keys.privateKey))
+  mode='refuse'
+  assert.throws(advance,/stale anchor/)
+  assert.deepEqual(w.read('office'),state)
+  mode='lost'
+  assert.throws(advance,/response lost/)
+  assert.throws(advance,/anchor mismatch/)
+})

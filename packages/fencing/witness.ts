@@ -1,6 +1,7 @@
 // Synthetic separate authority. The caller must never restore this database
 // with an owner snapshot. See README.md for the unqualified trust boundary.
 import {createHmac,createPublicKey,randomUUID,verify} from 'node:crypto'
+import type {Anchor} from './anchor.ts'
 import {DatabaseSync} from 'node:sqlite'
 
 type Checkpoint=Readonly<{
@@ -62,7 +63,9 @@ function transition(current:Checkpoint,command:Command):Checkpoint {
 export class Continuity {
   #db:DatabaseSync
   #secret:Buffer
-  constructor(path:string,secret:Uint8Array) {
+  #anchor:Anchor|undefined
+  constructor(path:string,secret:Uint8Array,anchor?:Anchor) {
+    this.#anchor=anchor
     if(secret.byteLength!==32) throw Error('witness key required')
     this.#secret=Buffer.from(secret)
     this.#db=new DatabaseSync(path,{allowExtension:false})
@@ -76,7 +79,9 @@ export class Continuity {
     if(this.#db.isOpen)this.#db.close()
   }
   #mac(record:string) {
-    return createHmac('sha256',this.#secret).update(record).digest('hex')
+    const mac=createHmac('sha256',this.#secret)
+    if(this.#anchor)mac.update('ZeBot.anchored.v1\0')
+    return mac.update(record).digest('hex')
   }
   // Out-of-band provisioning only. Never call as fallback for a missing record.
   create(workspace:string,owner:string,initial:string):Checkpoint {
@@ -85,12 +90,22 @@ export class Continuity {
     const state:Checkpoint=Object.freeze({workspace,incarnation:randomUUID(),owner,epoch:1,sequence:1,
       digest:digest(initial),floor:0,phase:'active',target:null})
     const record=JSON.stringify(state)
-    this.#db.prepare('INSERT INTO continuity VALUES (?,?,?)').run(workspace,record,this.#mac(record))
+    const mac=this.#mac(record)
+    this.#db.exec('BEGIN IMMEDIATE')
+    try{
+      this.#db.prepare('INSERT INTO continuity VALUES (?,?,?)').run(workspace,record,mac)
+      if(this.#anchor&&this.#anchor.replace('witness:'+workspace,null,mac)!==true)throw Error('anchor already provisioned')
+      this.#db.exec('COMMIT')
+    }catch(error){
+      if(this.#db.isTransaction)this.#db.exec('ROLLBACK')
+      throw error
+    }
     return state
   }
   read(workspace:string):Checkpoint {
     const row=this.#db.prepare('SELECT record,mac FROM continuity WHERE workspace=?').get(workspace)
     if(!row||typeof row.record!=='string'||row.mac!==this.#mac(row.record)) throw Error('missing or invalid witness')
+    if(this.#anchor&&this.#anchor.current('witness:'+workspace)!==row.mac)throw Error('anchor mismatch')
     const state=JSON.parse(row.record) as Checkpoint
     if(state.workspace!==workspace) throw Error('witness scope')
     return Object.freeze(state)
@@ -108,6 +123,10 @@ export class Continuity {
       const record=JSON.stringify(next)
       if(this.#db.prepare('UPDATE continuity SET record=?, mac=? WHERE workspace=?')
         .run(record,this.#mac(record),state.workspace).changes!==1) throw Error('missing witness')
+      // Publish the exact state at the independent boundary first. A lost
+      // acknowledgement or a failed local commit prevents further dispatch.
+      if(this.#anchor&&this.#anchor.replace('witness:'+state.workspace,this.#mac(JSON.stringify(state)),this.#mac(record))!==true)
+        throw Error('stale anchor')
       this.#db.exec('COMMIT')
       return Object.freeze(next)
     }catch(error){
