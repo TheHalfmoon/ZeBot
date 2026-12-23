@@ -1,0 +1,112 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import http from 'node:http'
+import {once} from 'node:events'
+import {models,generate} from '../packages/teams/local.mjs'
+
+const model='local:latest'
+const messages=[{role:'system',content:'Use Arabic.'},{role:'user',content:'Hello',extra:'discard'}]
+const input={provider:'ollama',model,messages,onToken:()=>{}}
+
+async function fixture(t,mode={}){
+  const seen=[]
+  const server=http.createServer(async(req,res)=>{
+    let raw=''
+    for await(const chunk of req) raw+=chunk
+    const body=raw?JSON.parse(raw):undefined
+    seen.push({path:req.url,headers:req.headers,body})
+    if(mode.redirect) return res.writeHead(307,{location:'/unexpected'}).end()
+    if(mode.stall) return
+    const json=value=>res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(value))
+    if(req.url==='/api/tags') return json({models:[{name:model,model},{name:'gpt:cloud'},
+      {name:'gpt:20b-cloud'},{name:'alias',remote_host:'remote'},{name:'other',remote_model:'hidden'}]})
+    if(req.url==='/api/show') return json({model_info:{},remote_host:mode.remote?'remote':''})
+    if(req.url==='/v1/models') return json({data:[{id:model}]})
+    if(req.url==='/unexpected') return res.writeHead(403).end()
+    const lm=req.url==='/v1/chat/completions'
+    res.writeHead(200,{'content-type':lm?'text/event-stream':'application/x-ndjson'})
+    const line=(content,done=false)=>lm?
+      'data: '+JSON.stringify({model,choices:[{delta:{content},finish_reason:done?'stop':null}]})+'\r\n\r\n':
+      JSON.stringify({model,message:{role:'assistant',content},done})+'\n'
+    const bytes=Buffer.from((lm?': heartbeat\r\n\r\n':'')+line('مرحبا'))
+    const split=bytes.indexOf(Buffer.from('م'))+1
+    res.write(bytes.subarray(0,split))
+    setImmediate(()=>{
+      res.write(bytes.subarray(split))
+      if(mode.hold) return
+      if(mode.truncate) return res.end()
+      if(mode.invalid) return res.end('not-json\n')
+      const usage='data: '+JSON.stringify({model,choices:[],usage:{total_tokens:42}})+'\n\n'
+      res.end(line('!')+line('',true)+(lm?usage+'data: [DONE]\n\n':''))
+    })
+  })
+  server.listen(0,'127.0.0.1')
+  await once(server,'listening')
+  t.after(()=>{server.close();server.closeAllConnections()})
+  const ports=[]
+  const request=http.request
+  t.mock.method(http,'request',(options,callback)=>{
+    assert.equal(options.hostname,'127.0.0.1')
+    assert.equal(options.agent,false)
+    ports.push(options.port)
+    return request({...options,port:server.address().port},callback)
+  })
+  return {seen,ports}
+}
+
+for(const [provider,port] of [['ollama',11434],['ollama-local',11435],['lmstudio',1234]]){
+  test('W11 '+provider+' discovers and streams Arabic over fixed loopback',async t=>{
+    const {seen,ports}=await fixture(t)
+    assert.deepEqual(await models(provider),[model])
+    const tokens=[]
+    const answer=await generate({...input,provider,onToken:s=>tokens.push(s)})
+    assert.deepEqual(tokens,['مرحبا','!'])
+    assert.equal(answer,'مرحبا!')
+    assert.deepEqual([...new Set(ports)],[port])
+    assert.deepEqual(seen.map(r=>r.path),provider==='lmstudio'?
+      ['/v1/models','/v1/models','/v1/chat/completions']:['/api/tags','/api/tags','/api/show','/api/chat'])
+    for(const call of seen) assert.equal(call.headers.authorization,undefined)
+    assert.deepEqual(seen.at(-1).body.messages,[messages[0],{role:'user',content:'Hello'}])
+    assert.equal(seen.at(-1).body.stream,true)
+  })
+}
+test('W11 blocks remote aliases, redirects, unknown routes and unsolicited models before prompt delivery',async t=>{
+  const mode={remote:true}
+  const {seen}=await fixture(t,mode)
+  await assert.rejects(models('https://example.invalid'),{code:'INVALID_REQUEST'})
+  await assert.rejects(generate({...input,model:'gpt:cloud'}),{code:'MODEL_UNAVAILABLE'})
+  await assert.rejects(generate({...input,model:'absent'}),{code:'MODEL_UNAVAILABLE'})
+  await assert.rejects(generate(input),{code:'MODEL_UNAVAILABLE'})
+  mode.redirect=true
+  await assert.rejects(generate(input),{code:'UNAVAILABLE'})
+  assert.deepEqual(seen.map(r=>r.path),['/api/tags','/api/tags','/api/show','/api/tags'])
+  assert.ok(seen.every(r=>!r.body?.messages))
+})
+
+test('W11 stop interrupts a live response and a cancelled prompt never starts',async t=>{
+  const {seen}=await fixture(t,{hold:true})
+  const controller=new AbortController()
+  const tokens=[]
+  const args={...input,signal:controller.signal,onToken:s=>{tokens.push(s);controller.abort()}}
+  await assert.rejects(generate(args),{code:'ABORTED',name:'AbortError'})
+  await assert.rejects(generate(args),{code:'ABORTED'})
+  assert.deepEqual(tokens,['مرحبا'])
+  assert.equal(seen.length,3)
+})
+
+test('W11 rejects unfinished or malformed responses and bounds stalled discovery',async t=>{
+  const mode={truncate:true}
+  await fixture(t,mode)
+  await assert.rejects(generate(input),{code:'TRUNCATED'})
+  mode.truncate=false
+  mode.invalid=true
+  await assert.rejects(generate({...input,provider:'lmstudio'}),{code:'INVALID_RESPONSE'})
+  mode.stall=true
+  const timeout=AbortSignal.timeout
+  t.mock.method(AbortSignal,'timeout',()=>timeout(50))
+  await assert.rejects(models('ollama'),{code:'TIMEOUT'})
+  mode.stall=false
+  mode.hold=true
+  t.mock.method(AbortSignal,'timeout',ms=>timeout(ms===300000?100:ms))
+  await assert.rejects(generate(input),{code:'TIMEOUT'})
+})

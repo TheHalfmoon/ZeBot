@@ -6,15 +6,21 @@ const {mkdirSync,mkdtempSync,rmSync,writeFileSync}=require('node:fs')
 const {fork}=require('node:child_process')
 const {reportBridge}=require('./bridge.cjs')
 const smoke=process.argv.includes('--smoke')
+const chatSmoke=process.argv.includes('--chat-smoke')
+const phase=process.argv.includes('--reopen')?'reopen':'first'
+const testId=process.env.ZEBOT_CHAT_TEST
+if(chatSmoke&&(!/^[a-f0-9]{32}$/.test(testId)||smoke))throw Error('Isolated chat test profile required')
+const testFolder=chatSmoke?join(app.getPath('temp'),'ze-chat-'+testId):null
 const evidence=smoke&&process.env.ZEBOT_REPORT_EVIDENCE
 const start=performance.now()
-const root=smoke?mkdtempSync(join(app.getPath('temp'),'ze-report-smoke-')):join(app.getPath('appData'),'ZeBot','synthetic-reports')
+const root=chatSmoke?join(testFolder,'profile'):smoke?mkdtempSync(join(app.getPath('temp'),'ze-report-smoke-')):join(app.getPath('appData'),'ZeBot','synthetic-reports')
 mkdirSync(root,{recursive:true,mode:0o700})
 app.setPath('userData',join(root,'view'))
+if(!smoke&&!chatSmoke&&!app.requestSingleInstanceLock())app.exit(0)
 app.disableHardwareAcceleration()
 app.commandLine.appendSwitch('disable-background-networking')
 const page=pathToFileURL(join(__dirname,'report.html')).href
-const allowed=new Set(['report.html','report.js','report.css'].map(file=>pathToFileURL(join(__dirname,file)).href))
+const allowed=new Set(['report.html','report.js','report.css','chat.js','chat.css'].map(file=>pathToFileURL(join(__dirname,file)).href))
 let window,busy=false,child,pending,blocked=0,rss=0
 const timings=[]
 function release(value){
@@ -42,15 +48,17 @@ app.whenReady().then(async()=>{
   child.on('message',message=>{rss=Math.max(rss,message.rss);release(message.result)})
   child.on('exit',()=>release(null))
   child.on('error',()=>release(null))
-  window=new BrowserWindow({title:'ZeBot',show:!smoke,width:1080,height:830,minWidth:460,minHeight:560,
+  window=new BrowserWindow({title:'ZeBot',show:!smoke&&!chatSmoke,width:1080,height:830,minWidth:460,minHeight:560,
     autoHideMenuBar:true,backgroundColor:'#f5f7f4',webPreferences:{
       preload:join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,
-      webSecurity:true,spellcheck:false,devTools:false,backgroundThrottling:!smoke
+      webSecurity:true,spellcheck:false,devTools:false,additionalArguments:smoke?['--report-verification']:[],backgroundThrottling:!smoke&&!chatSmoke
     }})
   const painted=new Promise(resolve=>window.once('ready-to-show',resolve))
   const ownerReady=Promise.withResolvers()
   const view=window.webContents
   const bridge=reportBridge(view,page)
+  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root})
+  app.once('before-quit',closeChat)
   view.setWindowOpenHandler(()=>({action:'deny'}))
   view.on('will-navigate',event=>event.preventDefault())
   view.on('did-start-navigation',()=>bridge.revoke())
@@ -63,7 +71,7 @@ app.whenReady().then(async()=>{
     return token
   })
   ipcMain.handle('report',async(event,envelope)=>{
-    if(busy)return null
+    if(busy){bridge.authenticate(event,envelope);return null}
     busy=true
     const before=performance.now()
     try{
@@ -86,6 +94,14 @@ app.whenReady().then(async()=>{
     }catch{return null}finally{busy=false}
   })
   await window.loadURL(page)
+  if(chatSmoke){
+    await Promise.all([painted,ownerReady.promise])
+    await require('./chat-smoke.cjs')(view,testFolder,phase)
+    closeChat()
+    if(child.connected)child.disconnect()
+    app.exit(0)
+    return
+  }
   if(!smoke)return
   await Promise.all([painted,ownerReady.promise])
   const startupMs=Math.round(performance.now()-start)

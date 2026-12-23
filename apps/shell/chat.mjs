@@ -1,0 +1,172 @@
+// Trusted local synthetic profile. Use only behind the authenticated desktop owner.
+// Reuse W30 index.ts SQLite transactions and scoped turns/drafts. Adapt OpenWorker
+// O10 draftKey and O06 user/assistant projection, Zain C09 send-time draft clearing,
+// Nod E01 retry targeting. See README.md for pins, notices and upstream paths.
+// New glue snapshots W11 route selection and instructions per conversation.
+import {DatabaseSync} from 'node:sqlite'
+import {randomUUID} from 'node:crypto'
+import {join} from 'node:path'
+import {lstatSync} from 'node:fs'
+
+function text(value,max,empty=false){
+  if(typeof value!=='string'||value.length>max||value.includes('\0')||(!empty&&!value.trim()))
+    throw Error('Invalid text')
+  return value
+}
+function route(provider,model){
+  if(!['ollama','ollama-local','lmstudio'].includes(provider)||typeof model!=='string'||
+      !/^[\w][\w.:+/@-]{0,255}$/.test(model)||model.includes('://'))throw Error('Invalid local model')
+  return {provider,model}
+}
+const key=id=>'zebot:composer-draft:v1:'+id
+
+export function openChat(root){
+  if(!lstatSync(root).isDirectory())throw Error('Invalid local profile')
+  const file=join(root,'conversations.sqlite')
+  const existing=lstatSync(file,{throwIfNoEntry:false})
+  if(existing&&(!existing.isFile()||existing.nlink!==1))throw Error('Invalid local database')
+  const db=new DatabaseSync(file,{allowExtension:false})
+  function transaction(fn){
+    db.exec('BEGIN IMMEDIATE')
+    try{
+      const result=fn()
+      db.exec('COMMIT')
+      return result
+    }catch(error){
+      if(db.isTransaction)db.exec('ROLLBACK')
+      throw error
+    }
+  }
+  const botById=id=>{
+    const row=db.prepare('SELECT payload FROM bots WHERE id=?').get(id)
+    if(!row)throw Error('Unknown bot')
+    return JSON.parse(row.payload)
+  }
+  const saveBot=bot=>db.prepare('INSERT OR REPLACE INTO bots VALUES(?,?)').run(bot.id,JSON.stringify(bot))
+  function select(id){
+    if(!db.prepare('SELECT 1 FROM threads WHERE id=?').get(id))throw Error('Unknown conversation')
+    db.prepare('UPDATE focus SET id=?').run(id)
+  }
+  function create(bot,title=''){
+    const id=randomUUID()
+    db.prepare('INSERT INTO threads VALUES(?,?,?,0,0)').run(id,title,JSON.stringify(bot))
+    select(id)
+    return id
+  }
+  try{
+    db.exec(`PRAGMA locking_mode=EXCLUSIVE;PRAGMA synchronous=FULL;PRAGMA secure_delete=ON;
+      CREATE TABLE IF NOT EXISTS bots(id TEXT PRIMARY KEY,payload TEXT NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,title TEXT,bot TEXT,pinned INTEGER,archived INTEGER) STRICT;
+      CREATE TABLE IF NOT EXISTS focus(id TEXT,running INTEGER) STRICT;
+      CREATE TABLE IF NOT EXISTS turns(scope TEXT,seq INTEGER,payload TEXT,PRIMARY KEY(scope,seq)) STRICT;
+      CREATE TABLE IF NOT EXISTS drafts(scope TEXT PRIMARY KEY,seq INTEGER,payload TEXT) STRICT`)
+    transaction(()=>{
+      if(!db.prepare('SELECT id FROM focus').get()){
+        const ze={id:'ze',name:'Ze',instructions:'',provider:'ollama',model:''}
+        saveBot(ze)
+        db.exec("INSERT INTO focus VALUES('',0)")
+        create(ze)
+      }
+      // The exclusive writer died or shut down. Never replay an interrupted call.
+      db.exec('UPDATE focus SET running=0')
+    })
+  }catch(error){db.close();throw error}
+  function state(){
+    const {id,running}=db.prepare('SELECT id,running FROM focus').get()
+    const bots=db.prepare('SELECT payload FROM bots ORDER BY rowid').all().map(row=>JSON.parse(row.payload))
+    const threads=db.prepare('SELECT * FROM threads ORDER BY pinned DESC,rowid DESC').all().map(row=>{
+      const bot=JSON.parse(row.bot)
+      return {id:row.id,title:row.title,pinned:!!row.pinned,archived:!!row.archived,botId:bot.id}
+    })
+    const bot=JSON.parse(db.prepare('SELECT bot FROM threads WHERE id=?').get(id).bot)
+    const current={...threads.find(row=>row.id===id),bot,name:bot.name,provider:bot.provider,
+      model:bot.model,instructions:bot.instructions}
+    const draft=db.prepare('SELECT payload FROM drafts WHERE scope=?').get(key(id))?.payload??''
+    const messages=db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq').all(id)
+      .map(row=>JSON.parse(row.payload))
+    return {bots,threads,current,draft,messages,running:!!running}
+  }
+  function append(id,seq,message){
+    db.prepare('INSERT INTO turns VALUES(?,?,?)').run(id,seq,JSON.stringify(message))
+  }
+  function run(command={}){
+    const {op='state'}=command
+    if(op==='state')return state()
+    return transaction(()=>{
+      const {current,messages,draft,running}=state()
+      const {id,bot}=current
+      if(running!==(op==='finish'||op==='abort'))throw Error('Generation state changed')
+      switch(op){
+        case 'new': create(botById(command.botId??bot.id));break
+        case 'select': select(text(command.id,64));break
+        case 'rename':
+          db.prepare('UPDATE threads SET title=? WHERE id=?').run(text(command.title,200).trim(),id)
+          break
+        case 'pin': db.prepare('UPDATE threads SET pinned=1-pinned WHERE id=?').run(id);break
+        case 'archive': db.prepare('UPDATE threads SET archived=1-archived WHERE id=?').run(id);break
+        case 'delete':{
+          db.prepare('DELETE FROM turns WHERE scope=?').run(id)
+          db.prepare('DELETE FROM drafts WHERE scope=?').run(key(id))
+          db.prepare('DELETE FROM threads WHERE id=?').run(id)
+          const next=db.prepare('SELECT id FROM threads WHERE archived=0 ORDER BY pinned DESC,rowid DESC').get()
+          if(next)select(next.id)
+          else create(botById('ze'))
+          break
+        }
+        case 'draft':{
+          const value=text(command.text,32768,true)
+          if(value)db.prepare('INSERT OR REPLACE INTO drafts VALUES(?,?,?)').run(key(id),messages.length,value)
+          else db.prepare('DELETE FROM drafts WHERE scope=?').run(key(id))
+          break
+        }
+        case 'bot':{
+          const chosen={id:command.id===undefined?randomUUID():botById(text(command.id,64)).id,
+            name:text(command.name,80).trim(),instructions:text(command.instructions??'',8192,true),
+            ...route(command.provider,command.model)}
+          saveBot(chosen)
+          create(chosen)
+          break
+        }
+        case 'configure':{
+          const chosen={...botById(bot.id),...route(command.provider,command.model)}
+          saveBot(chosen)
+          if(messages.length||draft)create(chosen)
+          else db.prepare('UPDATE threads SET bot=? WHERE id=?').run(JSON.stringify(chosen),id)
+          break
+        }
+        case 'start':
+        case 'retry':{
+          if(!bot.model)throw Error('Choose a model first')
+          route(bot.provider,bot.model)
+          let target=id,index=messages.length,value=command.text
+          if(op==='retry'){
+            index=command.index??messages.findLastIndex(m=>m.role==='user')
+            if(!Number.isSafeInteger(index)||messages[index]?.role!=='user')throw Error('Select a user message')
+            value??=messages[index].content
+            target=create(bot)
+            for(let i=0;i<index;i++)append(target,i+1,messages[i])
+          }
+          const content=text(value,32768)
+          append(target,index+1,{role:'user',content})
+          db.prepare('DELETE FROM drafts WHERE scope=?').run(key(target))
+          const title=Array.from(content.trim().replace(/\s+/g,' ')).slice(0,64).join('')
+          db.prepare("UPDATE threads SET title=? WHERE id=? AND title=''").run(title,target)
+          db.exec('UPDATE focus SET running=1')
+          break
+        }
+        // Only the trusted inference controller may complete or abort a generation.
+        case 'finish':
+        case 'abort':{
+          const interrupted=op==='abort'
+          const content=text(command.text??'',1048576,interrupted)
+          if(content.trim())append(id,messages.length+1,{role:'assistant',content,...(interrupted?{interrupted:true}:{})})
+          db.exec('UPDATE focus SET running=0')
+          break
+        }
+        default: throw Error('Unsupported chat command')
+      }
+      return state()
+    })
+  }
+  return {run,close(){if(db.isOpen)db.close()}}
+}

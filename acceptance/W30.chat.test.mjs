@@ -1,0 +1,96 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {openChat} from '../apps/shell/chat.mjs'
+
+function setup(t){
+  const root=mkdtempSync(join(tmpdir(),'ze-local-chat-'))
+  let chat=openChat(root)
+  t.after(()=>{chat.close();rmSync(root,{recursive:true,force:true})})
+  return {
+    run:(op,args={})=>chat.run({op,...args}),
+    restart(){chat.close();chat=openChat(root);return chat.run({op:'state'})},
+    root
+  }
+}
+const route={provider:'ollama',model:'local:small'}
+test('Standalone Ollama remains a distinct pinned local route across restart and abort',t=>{
+  const {run,restart}=setup(t)
+  const local={provider:'ollama-local',model:'qwen3:0.6b'}
+  run('configure',local)
+  const state=run('start',{text:'مرحبا Ze'})
+  assert.equal(state.current.bot.provider,'ollama-local')
+  assert.deepEqual(state.messages,[{role:'user',content:'مرحبا Ze'}])
+  const stopped=run('abort',{text:''})
+  assert.equal(stopped.running,false)
+  assert.deepEqual(stopped.messages,state.messages)
+  assert.equal(restart().current.bot.provider,'ollama-local')
+  assert.deepEqual(run('configure',route).messages,[])
+})
+test('W30 one writer, per-thread draft, Arabic turns, title, pins, archiving and deletion survive restart',t=>{
+  const {run,restart,root}=setup(t)
+  assert.equal(run('state').current.bot.name,'Ze')
+  assert.throws(()=>run('start',{text:'unconfigured'}))
+  assert.throws(()=>openChat(root))
+  const id=run('configure',route).current.id
+  run('draft',{text:'مسودة'})
+  run('new')
+  assert.equal(run('state').draft,'')
+  assert.equal(run('select',{id}).draft,'مسودة')
+  assert.equal(run('start',{text:'ما الوقت؟'}).running,true)
+  assert.throws(()=>run('new'))
+  assert.throws(()=>run('start',{text:'busy'}))
+  assert.equal(run('finish',{text:'اختبار'}).draft,'')
+  run('rename',{title:'Local thread'})
+  run('pin')
+  run('archive')
+  const restored=restart()
+  assert.ok(restored.threads.find(row=>row.id===id&&row.pinned&&row.archived&&row.title==='Local thread'))
+  assert.deepEqual(run('select',{id}).messages.map(m=>m.content),['ما الوقت؟','اختبار'])
+  run('delete')
+  assert.ok(!restart().threads.some(row=>row.id===id))
+  assert.throws(()=>run('select',{id}))
+})
+test('W30 changing a bot or provider never hands off history or drafts to the new route',t=>{
+  const {run,restart}=setup(t)
+  assert.throws(()=>run('configure',{provider:'https://invalid',model:'bad'}))
+  const original=run('bot',{name:'Second',instructions:'Test only',...route}).current
+  run('start',{text:'first'});run('finish',{text:'reply'})
+  run('draft',{text:'Unsent'})
+  const alternate={provider:'lmstudio',model:'other'}
+  const changed=run('configure',alternate)
+  assert.notEqual(changed.current.id,original.id)
+  assert.equal(changed.draft,'')
+  assert.deepEqual(changed.messages,[])
+  assert.equal(changed.current.bot.provider,'lmstudio')
+  run('bot',{id:original.botId,name:'Updated',instructions:'Other',...alternate})
+  restart()
+  const old=run('select',{id:original.id})
+  assert.deepEqual(old.current.bot,original.bot)
+  assert.equal(old.draft,'Unsent')
+  assert.deepEqual(old.messages.map(m=>m.content),['first','reply'])
+  assert.equal(run('new',{botId:original.botId}).current.bot.name,'Updated')
+})
+test('W30 stopped or interrupted generations never replay and retries branch at a user turn',t=>{
+  const {run,restart}=setup(t)
+  const original=run('configure',route).current.id
+  run('start',{text:'one'})
+  assert.equal(run('abort',{text:'partial'}).messages.at(-1).interrupted,true)
+  assert.throws(()=>run('finish',{text:'late'}))
+  run('start',{text:'two'})
+  const interrupted=restart()
+  assert.equal(interrupted.running,false)
+  assert.equal(interrupted.messages.length,3)
+  assert.throws(()=>run('retry',{index:1}))
+  const edited=run('retry',{index:0,text:'edited'})
+  assert.equal(edited.running,true)
+  assert.notEqual(edited.current.id,original)
+  assert.deepEqual(edited.messages,[{role:'user',content:'edited'}])
+  run('abort',{text:''})
+  assert.equal(run('select',{id:original}).messages.length,3)
+  const regenerated=run('retry')
+  assert.equal(regenerated.messages.at(-1).content,'two')
+  assert.equal(regenerated.current.bot.model,route.model)
+})

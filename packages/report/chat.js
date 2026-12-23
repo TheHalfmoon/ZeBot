@@ -1,0 +1,490 @@
+// OpenWorker O01 via labs/owner-spike/ui/view.tsx. Adapted controlled draft,
+// IME-safe composer and Enter handling. MIT, Copyright (c) 2024 Andrew Ng.
+// See labs/owner-spike/ui/notices/OpenWorker-LICENSE.txt. The preload owns
+// persistence and local inference. Model output never becomes HTML or URLs.
+;(()=>{
+  const api=window.ze
+  if(!api||api.reportSmoke)return
+  const $=id=>document.getElementById(id)
+  const node=(tag,cls='',text='')=>{
+    const el=document.createElement(tag)
+    if(cls)el.className=cls
+    if(text)el.textContent=text
+    return el
+  }
+  const add=(parent,tag,id='',cls='',text='')=>{
+    const el=node(tag,cls,text)
+    if(id)el.id=id
+    parent.append(el)
+    return el
+  }
+  const paths={
+    plus:'M12 5v14M5 12h14',edit:'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3',
+    report:'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4',
+    copy:'M9 9h11v12H9zM15 6V3H4v12h2',
+    pin:'M7 3h10l-1 8 3 4H5l3-4zM12 15v6',
+    menu:'M3 5h18v14H3zM9 5v14',send:'M12 20V4m-7 7 7-7 7 7',
+    stop:'M6 6h12v12H6z',moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+    sun:'M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+    archive:'M3 4h18v5H3zM5 9v11h14V9m-9 4h4',down:'M6 9l6 6 6-6',
+    retry:'M4 10a8 8 0 1 1 1 7M4 4v6h6',close:'M6 6l12 12M18 6 6 18',
+    settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',
+    back:'M20 12H4m7-7-7 7 7 7',more:'M4 12h1m6 0h1m6 0h1',
+    chat:'M4 4h16v13H9l-5 4z',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+    search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6'
+  }
+  function icon(key){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 24 24')
+    svg.setAttribute('aria-hidden','true')
+    const path=document.createElementNS(svg.namespaceURI,'path')
+    path.setAttribute('d',paths[key])
+    svg.append(path)
+    return svg
+  }
+  const root=document.documentElement
+  const tr=(en,ar)=>root.lang==='ar'?ar:en
+  const brand=document.querySelector('header strong')
+  const reports=node('div')
+  reports.id='reports'
+  reports.hidden=true
+  reports.append(...document.body.children)
+  document.body.append(reports)
+  const chat=add(document.body,'div','chat')
+  function label(button,name,key,compact=false){
+    button.title=button.ariaLabel=name
+    button.replaceChildren()
+    if(key)button.append(icon(key))
+    if(!compact)add(button,'span','','',name)
+  }
+  function button(parent,id,action,cls='',name='',key,compact=false){
+    const b=add(parent,'button',id,cls)
+    b.type='button'
+    b.onclick=action
+    label(b,name,key,compact)
+    return b
+  }
+  const narrow=matchMedia('(max-width:760px)')
+  const sidebar=add(chat,'aside','chatSide')
+  const sideTop=add(sidebar,'div','','z-row')
+  sideTop.append(brand.cloneNode(true))
+  const hide=button(sideTop,'chatHide',()=>toggleSide(false),'z-icon')
+  const start=button(sidebar,'chatNew',()=>act({op:'new',botId:state.current.botId}),'z-primary')
+  const botsHead=add(sidebar,'div','','z-row')
+  const botsLabel=add(botsHead,'h2')
+  const botNew=button(botsHead,'chatBotNew',()=>setup('new'),'z-icon')
+  const bots=add(sidebar,'div','chatBots')
+  const threadHead=add(sidebar,'div','','z-row')
+  const threadLabel=add(threadHead,'h2')
+  const archive=button(threadHead,'chatArchiveView',()=>{archived=!archived;historyList()},'z-icon')
+  const find=add(sidebar,'div','','z-search')
+  find.append(icon('search'))
+  const search=add(find,'input','chatSearch')
+  search.type='search'
+  search.dir='auto'
+  search.oninput=historyList
+  const threads=add(sidebar,'div','chatThreads')
+  const reportsButton=button(sidebar,'chatReports',()=>{
+    chat.hidden=true
+    reports.hidden=false
+    back.focus()
+  })
+  const back=button(reports.querySelector('nav'),'backToChat',()=>{
+    reports.hidden=true
+    chat.hidden=false
+    render()
+    prompt.focus()
+  })
+  reports.querySelector('nav').prepend(back)
+  const main=add(chat,'div','chatMain')
+  main.setAttribute('role','main')
+  const bar=add(main,'div','chatBar')
+  const menu=button(bar,'chatMenu',()=>toggleSide(sidebar.hidden),'z-icon')
+  const title=add(bar,'bdi','chatTitle')
+  const more=button(bar,'chatMore',threadOptions,'z-icon')
+  const themeButton=button(bar,'chatTheme',()=>{$('theme').click();themeLabel()},'z-icon')
+  const locale=button(bar,'chatLocale',()=>{$('locale').click();render()})
+  const scroll=add(main,'div','chatScroll')
+  const welcome=add(scroll,'div','chatWelcome')
+  const messages=add(scroll,'div','chatMessages')
+  messages.setAttribute('role','log')
+  messages.setAttribute('aria-live','off')
+  const bottom=add(main,'div','chatBottom')
+  const jump=button(bottom,'chatJump',()=>end(),'z-icon')
+  jump.hidden=true
+  const problem=add(bottom,'div','chatError')
+  problem.setAttribute('role','alert')
+  const composer=add(bottom,'div','chatComposer')
+  const prompt=add(composer,'textarea','chatPrompt')
+  prompt.dir='auto'
+  prompt.rows=2
+  const tools=add(composer,'div','','z-row')
+  const model=button(tools,'chatModel',()=>setup('configure'))
+  const status=add(tools,'small','chatStatus')
+  status.setAttribute('role','status')
+  const send=button(tools,'chatSend',submit,'z-primary z-icon')
+  const stop=button(tools,'chatStop',()=>act({op:'stop'}),'z-primary z-icon')
+  const note=add(bottom,'small','chatNote')
+  const dialog=add(chat,'dialog','chatDialog')
+  dialog.setAttribute('aria-labelledby','chatDialogTitle')
+  let state,archived=false,busy=false,dirty=false,timer,partial='',stream,saving=Promise.resolve()
+  function toggleSide(open){
+    sidebar.hidden=!open
+    chat.classList.toggle('z-open',open)
+    menu.setAttribute('aria-expanded',String(open))
+    if(narrow.matches)main.inert=open
+    if(!open)menu.focus()
+    else hide.focus()
+  }
+  narrow.onchange=()=>{main.inert=false;toggleSide(!narrow.matches)}
+  sidebar.hidden=narrow.matches
+  function themeLabel(){
+    const dark=root.classList.contains('dark')
+    label(themeButton,dark?tr('Light theme','المظهر الفاتح'):tr('Dark theme','المظهر الداكن'),dark?'sun':'moon',true)
+  }
+  function render(){
+    label(hide,tr('Hide sidebar','إخفاء القائمة'),'menu',true)
+    label(menu,tr('Toggle sidebar','عرض القائمة أو إخفاؤها'),'menu',true)
+    menu.setAttribute('aria-expanded',String(!sidebar.hidden))
+    label(start,tr('New chat','محادثة جديدة'),'plus')
+    label(botNew,tr('Create bot','إنشاء مساعد'),'plus',true)
+    label(reportsButton,tr('Invoice reports','تقارير الفواتير'),'report')
+    label(back,tr('Chat','المحادثة'),'back')
+    label(locale,tr('العربية','English'))
+    themeLabel()
+    label(more,tr('Chat options','خيارات المحادثة'),'more',true)
+    label(jump,tr('Latest message','آخر رسالة'),'down',true)
+    label(stop,tr('Stop response','إيقاف الرد'),'stop',true)
+    label(send,tr('Send message','إرسال الرسالة'),'send',true)
+    note.textContent=tr('Test data only · Shift + Enter for a new line','بيانات تجريبية فقط · Shift + Enter لسطر جديد')
+    botsLabel.textContent=tr('Bots','المساعدون')
+    search.placeholder=search.ariaLabel=tr('Find a chat','بحث في المحادثات')
+    if(!state){controls();return}
+    const {current}=state,bot=current.bot
+    title.textContent=current.title||tr('New chat','محادثة جديدة')
+    prompt.placeholder=prompt.ariaLabel=tr('Message ','راسل ')+bot.name
+    label(model,bot.model||tr('Choose model','اختيار نموذج'),'settings')
+    if(bot.model)model.title=providers[bot.provider]+' · '+bot.model
+    bots.replaceChildren()
+    for(const b of state.bots){
+      const row=add(bots,'div','','z-row')
+      const select=button(row,'',()=>act({op:'new',botId:b.id}),'z-item',b.name)
+      select.prepend(node('bdi','z-avatar',Array.from(b.name)[0]))
+      select.title=tr('Start a chat with ','بدء محادثة مع ')+b.name
+      select.setAttribute('aria-current',String(current.botId===b.id))
+      if(b.id!=='ze')button(row,'',()=>setup('edit',b),'z-icon',tr('Edit ','تعديل ')+b.name,'edit',true)
+    }
+    historyList()
+    welcome.hidden=!!state.messages.length||state.running
+    welcome.replaceChildren()
+    if(!welcome.hidden){
+      const logo=brand.querySelector('svg').cloneNode(true)
+      welcome.append(logo)
+      add(welcome,'h1','','',tr('How can I help?','كيف يمكنني مساعدتك؟'))
+      if(!bot.model){
+        add(welcome,'p','','',tr('Choose a local model to start chatting with ','اختر نموذجًا محليًا لبدء المحادثة مع ')+bot.name+'.')
+        button(welcome,'chatSetup',()=>setup('configure'),'z-primary',tr('Connect a model','ربط نموذج'),'settings')
+      }else{
+        const choices=add(welcome,'div','','z-choices')
+        for(const [name,text] of [
+          [tr('Brainstorm','أفكار جديدة'),tr('Suggest three creative ways to learn a new language.','اقترح ثلاث طرق مبتكرة لتعلّم لغة جديدة.')],
+          [tr('Explain','شرح مبسّط'),tr('Explain why the sky is blue using a simple analogy.','اشرح لي لماذا تبدو السماء زرقاء باستخدام تشبيه بسيط.')],
+          [tr('Write code','كتابة كود'),tr('Show me a Python function that sorts dates with a short explanation.','اكتب دالة بلغة بايثون لترتيب التواريخ مع شرح قصير.')]
+        ])button(choices,'',()=>{prompt.setRangeText(text,prompt.selectionStart,prompt.selectionEnd,'end');changed();prompt.focus()},'',name)
+      }
+    }
+    transcript()
+    controls()
+  }
+  function historyList(){
+    if(!state)return
+    threadLabel.textContent=archived?tr('Archived','المؤرشفة'):tr('Chats','المحادثات')
+    label(archive,archived?tr('Show chats','عرض المحادثات'):tr('Show archive','عرض الأرشيف'),archived?'chat':'archive',true)
+    const query=search.value.trim().toLocaleLowerCase()
+    threads.replaceChildren()
+    for(const t of state.threads.filter(t=>!!t.archived===archived&&t.title.toLocaleLowerCase().includes(query))
+      .sort((a,b)=>Number(b.pinned)-Number(a.pinned))){
+      const el=button(threads,'',()=>act({op:'select',id:t.id}),'z-item',t.title||tr('New chat','محادثة جديدة'),t.pinned?'pin':'chat')
+      el.lastChild.dir='auto'
+      el.setAttribute('aria-current',String(t.id===state.current.id))
+      el.disabled=busy||state.running
+    }
+    if(!threads.childElementCount)add(threads,'small','','',query?tr('No matching chats','لا توجد نتائج'):tr('No chats here yet','لا توجد محادثات هنا بعد'))
+  }
+  function modal(name){
+    dialog.replaceChildren()
+    const head=add(dialog,'div','','z-row')
+    add(head,'h2','chatDialogTitle','',name)
+    button(head,'',()=>dialog.close(),'z-icon',tr('Close','إغلاق'),'close',true)
+    dialog.showModal()
+  }
+  function field(name,tag,id,value,max){
+    const group=add(dialog,'label','','',name)
+    const el=add(group,tag,id)
+    el.dir='auto'
+    if(max)el.maxLength=max
+    el.value=value
+    return el
+  }
+  const providers={ollama:'Ollama · 11434','ollama-local':'Ollama · 11435',lmstudio:'LM Studio · 1234'}
+  function setup(mode,bot=state.current.bot){
+    const custom=mode!=='configure'
+    modal(mode==='new'?tr('Create bot','إنشاء مساعد'):custom?tr('Edit bot','تعديل المساعد'):tr('Local model','النموذج المحلي'))
+    let name,instructions
+    if(custom){
+      name=field(tr('Name','الاسم'),'input','chatName',mode==='new'?'':bot.name,80)
+      instructions=field(tr('Instructions','التعليمات'),'textarea','chatInstructions',mode==='new'?'':bot.instructions,8192)
+    }
+    const provider=field(tr('Local server','الخادم المحلي'),'select','chatProvider','')
+    for(const [id,title] of Object.entries(providers))provider.add(new Option(title,id))
+    provider.value=bot.provider
+    const models=field(tr('Model','النموذج'),'select','chatModels','')
+    const info=add(dialog,'small','chatModelInfo')
+    info.setAttribute('role','status')
+    const refresh=button(dialog,'chatRefresh',discover,'',tr('Find models','البحث عن النماذج'),'retry')
+    add(dialog,'p','','',custom||state.messages.length||prompt.value?
+      tr('Saving opens a new chat. This conversation and its draft stay in history.','سيفتح الحفظ محادثة جديدة. ستبقى المحادثة الحالية ومسودتها في السجل.'):
+      tr('Messages go to the selected server on this device.','تُرسل الرسائل إلى الخادم المحدد على هذا الجهاز.'))
+    const apply=button(dialog,'chatApply',()=>{
+      if(custom&&!name.value.trim()){name.focus();return}
+      const route={provider:provider.value,model:models.value}
+      if(!route.model)return
+      dialog.close()
+      act(custom?{op:'bot',...route,name:name.value,instructions:instructions.value,...(mode==='edit'?{id:bot.id}:{})}:{op:'configure',...route})
+    },'z-primary',tr('Save model','حفظ النموذج'))
+    if(custom)label(apply,tr('Save bot','حفظ المساعد'))
+    let scan=0
+    async function discover(){
+      const request=++scan
+      models.replaceChildren()
+      refresh.disabled=models.disabled=apply.disabled=true
+      info.textContent=tr('Looking for installed models…','جارٍ البحث عن النماذج المثبتة…')
+      try{
+        const list=await api.run({op:'models',provider:provider.value})
+        if(request!==scan)return
+        if(!list.length){
+          info.textContent=tr('Load a model in the selected server, then try again.','حمّل نموذجًا على الخادم المحدد ثم أعد البحث.')
+          return
+        }
+        for(const value of list)models.add(new Option(value,value))
+        if(bot.provider===provider.value&&list.includes(bot.model))models.value=bot.model
+        models.disabled=apply.disabled=false
+        info.textContent=tr('Connected · ','متصل · ')+list.length+tr(' available',' متاح')
+      }catch{
+        if(request===scan)info.textContent=tr('Start the selected server and check the port, then try again.','شغّل الخادم المحدد وتحقق من المنفذ ثم أعد البحث.')
+      }finally{if(request===scan)refresh.disabled=false}
+    }
+    provider.onchange=discover
+    void discover()
+    ;(name||provider).focus()
+  }
+  function threadOptions(){
+    const t=state.current
+    modal(tr('Chat options','خيارات المحادثة'))
+    const input=field(tr('Conversation name','اسم المحادثة'),'input','chatRename',t.title,200)
+    const perform=cmd=>{dialog.close();act(cmd)}
+    const rename=button(dialog,'chatRenameSave',()=>{if(input.value.trim())perform({op:'rename',title:input.value})},'z-primary',tr('Rename','إعادة تسمية'),'edit')
+    input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)rename.click()}
+    button(dialog,'chatPin',()=>perform({op:'pin'}),'',t.pinned?tr('Unpin','إلغاء التثبيت'):tr('Pin','تثبيت'),'pin')
+    button(dialog,'chatArchive',()=>perform({op:'archive'}),'',t.archived?tr('Unarchive','إلغاء الأرشفة'):tr('Archive','أرشفة'),'archive')
+    button(dialog,'chatDelete',()=>{
+      dialog.close()
+      modal(tr('Delete chat?','حذف المحادثة؟'))
+      add(dialog,'p','','',tr('All messages and the draft will be removed permanently.','ستُحذف كل الرسائل والمسودة نهائيًا.'))
+      button(dialog,'chatDeleteConfirm',()=>perform({op:'delete'}),'z-danger',tr('Delete permanently','حذف نهائي'),'trash')
+    },'z-danger',tr('Delete chat','حذف المحادثة'),'trash')
+    input.select()
+  }
+  function edit(index){
+    modal(tr('Edit in a new chat','تعديل في محادثة جديدة'))
+    const text=field(tr('Your original chat will be kept.','ستبقى المحادثة الأصلية محفوظة.'),'textarea','chatEdit',state.messages[index].content,32768)
+    button(dialog,'chatResend',()=>{
+      if(!text.value.trim())return
+      dialog.close()
+      act({op:'retry',index,text:text.value})
+    },'z-primary',tr('Send edit','إرسال التعديل'),'send')
+    text.focus()
+  }
+  function copyButton(parent,text){
+    const b=button(parent,'',async()=>{
+      try{
+        await navigator.clipboard.writeText(text)
+        label(b,tr('Copied','تم النسخ'))
+      }catch{label(b,tr('Copy failed','تعذّر النسخ'))}
+      setTimeout(()=>label(b,tr('Copy','نسخ'),'copy',true),1600)
+    },'z-icon',tr('Copy','نسخ'),'copy',true)
+  }
+  function markdown(parent,text){
+    // Bound DOM creation for unusually long or heavily formatted replies.
+    if(text.length>100000||(text.match(/[\n*`]/g)?.length??0)>3000){
+      parent.dir='auto'
+      parent.classList.add('z-plain')
+      parent.textContent=text
+      return
+    }
+    const parts=text.split(/^```/m)
+    for(let k=0;k<parts.length;k++){
+      const part=parts[k]
+      if(k%2){
+        const box=add(parent,'div','','z-code')
+        box.dir='ltr'
+        const head=add(box,'div','','z-row')
+        const first=part.indexOf('\n'),code=first<0?part:part.slice(first+1)
+        add(head,'bdi','','',first<0?'':part.slice(0,first).slice(0,50))
+        copyButton(head,code)
+        add(add(box,'pre'),'code','','',code)
+        continue
+      }
+      const lines=part.trim().split(/\n/)
+      for(const line of lines){
+        const lead=line.match(/^(#{1,6} |[-*] |> )/)
+        const block=add(parent,'div','',lead?.[1].startsWith('#')?'z-heading':lead?.[1]==='> '?'z-quote':'')
+        block.dir='auto'
+        if(lead&&/[-*]/.test(lead[1]))block.append('• ')
+        const body=lead?line.slice(lead[0].length):line
+        for(const token of body.split(/(\x60[^\x60]+\x60|\*\*[^*]+\*\*)/g)){
+          if(token.startsWith('**')&&token.endsWith('**')&&token.length>4)add(block,'strong','','',token.slice(2,-2))
+          else if(token.startsWith('`')&&token.endsWith('`')&&token.length>2)add(block,'code','','',token.slice(1,-1))
+          else block.append(token)
+        }
+        if(!line)block.className='z-space'
+      }
+    }
+  }
+  function transcript(){
+    messages.replaceChildren()
+    let lastUser=-1
+    for(const [index,msg] of state.messages.entries()){
+      const user=msg.role==='user'
+      if(user)lastUser=index
+      const row=add(messages,'article','',user?'z-user':'z-bot')
+      const heading=add(row,'strong','','',user?tr('You','أنت'):state.current.bot.name)
+      if(msg.interrupted)heading.append(tr(' · Interrupted',' · انقطع الرد'))
+      const body=add(row,'div','','z-content')
+      if(user){body.dir='auto';body.textContent=msg.content}
+      else markdown(body,msg.content)
+      const actions=add(row,'div','','z-actions')
+      copyButton(actions,msg.content)
+      if(user)button(actions,'',()=>edit(index),'z-icon z-mutate',tr('Edit in a new chat','تعديل في محادثة جديدة'),'edit',true)
+      if(lastUser>=0&&(!user||index===state.messages.length-1)){
+        const target=lastUser
+        button(actions,'',()=>act({op:'retry',index:target}),'z-mutate',tr('Retry in new chat','إعادة المحاولة في محادثة جديدة'),'retry')
+      }
+    }
+    stream=null
+    if(state.running){
+      const row=add(messages,'article','','z-bot')
+      add(row,'strong','','',state.current.bot.name)
+      stream=add(row,'div','chatStream','z-content',partial)
+      stream.dir='auto'
+    }
+    end()
+  }
+  function end(){
+    scroll.scrollTop=scroll.scrollHeight
+    jump.hidden=true
+  }
+  scroll.onscroll=()=>{jump.hidden=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<60}
+  function controls(){
+    const locked=busy||!state||state.running
+    for(const b of [start,botNew,more,model,...chat.querySelectorAll('#chatSetup,#chatBots button,#chatThreads button,.z-mutate,.z-choices button')])b.disabled=locked
+    prompt.disabled=locked
+    send.hidden=!!state?.running
+    stop.hidden=!state?.running
+    send.disabled=locked||(!prompt.value.trim()&&!!state?.current.bot.model)
+    stop.disabled=busy
+    status.textContent=state?.running?tr('Responding…','جارٍ الرد…'):busy?tr('Working…','جارٍ التنفيذ…'):''
+    if(state&&!state.current.bot.model)label(send,tr('Choose model','اختيار نموذج'),'settings',true)
+  }
+  function error(reason){
+    problem.replaceChildren()
+    if(!reason)return
+    add(problem,'span','','',tr('Could not complete this request. Check the local server and selected model.','تعذّر إكمال الطلب. تحقّق من الخادم المحلي والنموذج المحدد.'))
+    if(state&&!state.running)button(problem,'',()=>setup('configure'),'',tr('Model settings','إعدادات النموذج'))
+    else button(problem,'',()=>act({op:'state'}),'',tr('Reload','إعادة تحميل'))
+  }
+  function changed(){
+    dirty=true
+    clearTimeout(timer)
+    timer=setTimeout(()=>flush().catch(error),240)
+    controls()
+  }
+  async function flush(){
+    clearTimeout(timer)
+    if(!dirty)return saving
+    const text=prompt.value
+    dirty=false
+    saving=saving.catch(()=>{}).then(()=>api.run({op:'draft',text})).catch(e=>{dirty=true;throw e})
+    return saving
+  }
+  let generation=0
+  function load(next){
+    state=next
+    archived=state.current.archived
+    dirty=false
+    prompt.value=state.draft
+    render()
+  }
+  async function act(command){
+    if(busy||state?.running&&!['stop','state'].includes(command.op))return
+    busy=true
+    const token=++generation
+    error(null)
+    controls()
+    try{
+      await flush()
+      if(command.op!=='stop')partial=''
+      const next=await api.run(command)
+      if(token!==generation)return
+      if(command.op!=='state')search.value=''
+      load(next)
+      if(narrow.matches)toggleSide(false)
+    }catch(e){if(token===generation)error(e)}
+    finally{
+      busy=false
+      controls()
+      if(!chat.hidden&&!dialog.open)(state?.running?stop:prompt).focus()
+    }
+  }
+  function submit(){
+    if(!state.current.bot.model)return setup('configure')
+    if(prompt.value.trim())act({op:'start',text:prompt.value})
+  }
+  prompt.maxLength=32768
+  prompt.oninput=changed
+  prompt.onblur=()=>{if(dirty)flush().catch(error)}
+  prompt.onkeydown=e=>{
+    if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&!e.repeat){
+      e.preventDefault()
+      submit()
+    }
+  }
+  window.addEventListener('keydown',e=>{
+    if(chat.hidden||e.isComposing||e.keyCode===229)return
+    if((e.ctrlKey||e.metaKey)&&['KeyK','KeyN'].includes(e.code)){
+      e.preventDefault()
+      e.stopPropagation()
+      if(dialog.open||e.repeat)return
+      if(e.code==='KeyK'){toggleSide(true);search.focus()}
+      else start.click()
+    }
+    if(e.key==='Escape'&&!dialog.open){
+      if(narrow.matches&&!sidebar.hidden)toggleSide(false)
+      else if(state?.running)stop.click()
+    }
+  },true)
+  api.listen(event=>{
+    if(typeof event.delta==='string'){
+      partial+=event.delta
+      if(stream){stream.append(event.delta);if(jump.hidden)end()}
+    }else if(event.state){
+      generation++
+      partial=''
+      load(event.state)
+      error(event.error)
+      if(!chat.hidden&&!dialog.open&&!busy)prompt.focus()
+    }
+  })
+  render()
+  act({op:'state'})
+})()

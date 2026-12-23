@@ -16,7 +16,7 @@ exports.reportBridge=function(view,page,clock=()=>performance.now()){
       current={token:randomUUID(),frame:event.senderFrame,sequence:0,last:clock()}
       return current.token
     },
-    authenticate(event,envelope){
+    authenticate(event,envelope,chat=false){
       const now=clock()
       if(!current || !owned(event) || current.frame!==event.senderFrame ||
          envelope?.token!==current.token || envelope.sequence!==current.sequence+1 ||
@@ -26,6 +26,7 @@ exports.reportBridge=function(view,page,clock=()=>performance.now()){
       const session=current
       const valid=()=>current===session && owned(event) && session.frame===event.senderFrame &&
         clock()-session.last<900000
+      if(chat)return {valid}
       const payload=envelope.payload
       if(payload==='choose'||payload==='reset'||payload==='pending'||payload==='history') return {action:payload,valid}
       return {...reportIntent(payload),valid}

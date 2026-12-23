@@ -10,3 +10,18 @@ contextBridge.exposeInMainWorld('localReport',{
   run:(action,language,date,slot,review)=>send([action,language,date,slot,...(review?[review]:[])]),
   history:()=>send('history'), pending:()=>send('pending'), choose:()=>send('choose'), reset:()=>send('reset')
 })
+
+contextBridge.exposeInMainWorld('ze',{
+  reportSmoke:process.argv.includes('--report-verification'),
+  run:async payload=>{
+    const token=await identity
+    const result=await ipcRenderer.invoke('chat',{token,sequence:++sequence,payload})
+    if(result.error)throw Error(result.error)
+    return result.value
+  },
+  listen:callback=>{
+    const receive=(_event,update)=>callback(update)
+    ipcRenderer.on('chat:event',receive)
+    return ()=>ipcRenderer.removeListener('chat:event',receive)
+  }
+})
