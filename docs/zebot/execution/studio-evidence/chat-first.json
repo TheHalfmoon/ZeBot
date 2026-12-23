@@ -1,0 +1,142 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T13:32:49.072Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T13:32:50.610Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T13:32:52.970Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T13:32:53.024Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-23T13:32:55.349Z",
+      "partial": "Tok",
+      "firstTextMs": 579,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-23T13:32:55.352Z",
+      "prompt": "What is the capital of Japan? Reply with the city followed by the code 887152. One line only.",
+      "answer": "Tokyo, 887152",
+      "interrupted": false,
+      "firstTextMs": 579,
+      "elapsedMs": 2326,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-23T13:32:56.060Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "887152",
+      "interrupted": false,
+      "firstTextMs": 458,
+      "elapsedMs": 695,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-23T13:32:58.110Z",
+      "expectedCapital": "Tokyo",
+      "expectedCode": 887152,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T13:32:58.159Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-23T13:32:59.207Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "السماء في يوم صافٍ تُظهر صورة أبيض.",
+      "interrupted": false,
+      "firstTextMs": 532,
+      "elapsedMs": 1046,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-23T13:33:00.525Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T13:33:00.540Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-23T13:33:02.859Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-23T13:33:02.911Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-23T13:33:03.329Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1",
+      "interrupted": true,
+      "firstTextMs": 369,
+      "elapsedMs": 417,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-23T13:33:05.213Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-23T13:33:09.500Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1. One\n2. Two\n3. Three\n4. Four\n5. Five\n6. Six\n7. Seven\n8. Eight\n9. Nine\n10. Ten\n11. Eleven\n12. Twelve\n13. Thirteen\n14. Fourteen\n15. Fifteen\n16. Sixteen\n17. Seventeen\n18. Eighteen\n19. Nineteen\n20. Twenty\n21. Twenty-one\n22. Twenty-two\n23. Twenty-three\n24. Twenty-four\n25. Twenty-five",
+      "interrupted": false,
+      "firstTextMs": 240,
+      "elapsedMs": 4284,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-23T13:33:11.641Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T13:33:11.643Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "eecbf167462e09b0988f90c56f192e75be5fc6d2245574ed396f52c4db162cf6"
+}

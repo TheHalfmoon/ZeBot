@@ -1,3 +1,7 @@
+# Windows local studio
+
+Packaged revision 5182ac8c64dedabd1ef6e9459a87bc1f8bb0a595 on codex/zebot-engineering. [Run, evidence and recovery](LOCAL-STUDIO.md) · [Ledger](status.json). Four fresh desktop launches passed with local Qwen and Llama, team synthesis, a real Markdown question, memory correction and deletion, and a connected local MCP tool. Use disposable data only. Windows tests 101 passed. No order closure or release approval. Continue with bot controls and scoped conversation transfer. Retain existing dependencies and review gates.
+
 # Windows local inference and MCP
 
 Branch codex/zebot-engineering. Packaged source 450879c5bfb2407da97c87da553d5b882392a49e. Find the evidence commit with `git log -1 --diff-filter=A -- docs/zebot/execution/LOCAL-CHAT.md`. [Run, test, recover and review limitations](LOCAL-CHAT.md) · [Ledger](status.json).
