@@ -1,0 +1,35 @@
+✔ AW12 stale index, pre-delete data restore and offline reconnect (392.1075ms)
+✔ PI source, consent, private scope, correction, revocation and retention (172.5798ms)
+✔ reject a bare password selected from a credential-bearing page (75.2372ms)
+✔ PN12 retrieve ten private facts (205.9682ms)
+✔ E06 Nod personal secret controls (1.2851ms)
+✔ W12 independent head refuses restoration of both pre-delete files, lost anchor and scope substitution (291.1829ms)
+✔ W12 independent head preserves observed expiry on a rejected operation (126.3819ms)
+✔ W12 failed external expiry commit fences the local profile across clock reversal and reopen (119.3101ms)
+✔ W13 owner scope rejects unsupported operations, paths and changed arguments (13.9952ms)
+✔ W13 W04 rejects invalid authority before MCP connection or policy call (26.404ms)
+✔ W13 approved report access is scoped to one fixture and rechecked on every use (2509.3466ms)
+✔ W13 isolates local tools, resources and prompts and refuses swapped names (3167.7217ms)
+✔ W13 revocation after dispatch blocks release and reconnect without a new grant (1725.1433ms)
+✔ W13 explicit revoke interrupts in-flight consent and invalidates sibling handles (2381.3456ms)
+✔ W13 locked, stale, expired and non-boolean policy results cannot release data (6760.7672ms)
+✔ W13 reconnect never revives a previously expired operation after clock rollback (1.374ms)
+✔ W19 a grant belongs to one registration and consent is still required (42.0143ms)
+✔ W19 deferred requests recheck consent, session, owner, grant and continuity (44.7773ms)
+✔ W19 restart cannot inherit a prior device grant or session generation (5.1226ms)
+✔ Lease expiry includes uncertainty and requires fresh admission (2.2133ms)
+✔ Revoke and clock regression permanently fence admitted sessions (0.4122ms)
+✔ AW46 freeze, irreversible release and lost replies fence old snapshots (101.6077ms)
+✔ A late correction supersedes frozen handoff and corrupt storage fails closed (60.4834ms)
+✔ Shared witness serializes competing snapshots and isolates workspaces (62.5585ms)
+✔ AW46 whole W05 rollback cannot sign over a newer image at any transfer cut (1473.4519ms)
+✔ W46 independent anchor rejects a complete old witness, concurrent restoration and unanchored access (91.2916ms)
+✔ W46 anchor loss, refusal and lost acknowledgement never silently re-provision (56.0417ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21501.7026
