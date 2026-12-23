@@ -31,3 +31,7 @@ The authenticated owner path uses a distinct W04 grant bound to the exact URI an
 ## Preview a review prompt
 
 The bundled report peer copies the test peer's SDK prompts/list and prompts/get flow. review_invoice uses the existing checked source and the fixed fixture and language selectors. The desktop verifies every returned message against the local template, then renders plain text. A new selection removes it. No automatic model invocation, conversation mutation or personal input is involved. The authenticated owner route requires a distinct prompts/get grant scoped to the exact fixture, language and session. The desktop sample retains its separate worker consent model.
+
+## Uncertain responses
+
+If the SDK rejects an operation after dispatch, the connection is retired and the catalog is discarded. This applies to tool, resource and prompt requests. The caller must request a new connection and check the previous outcome independently. An explicit abort still follows the existing cancellation path. A valid structured tool error remains distinct from a broken transport. Refresh also rejects duplicate or missing cursors and bounds cursor strings to 4,096 characters. Local Streamable HTTP tests exercise lost sessions, malformed JSON, incompatible initialization, expired and repeated pagination cursors and renamed tools. See acceptance/W13.test.mjs.

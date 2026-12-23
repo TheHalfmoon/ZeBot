@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto'
 import {connectPeer,connectionSlot} from '../packages/mcp/session.mjs'
 import {fixture} from '../packages/mcp/peer.mjs'
 
-async function httpPeer(t,mutate=()=>{}){
+async function httpPeer(t,mutate=()=>{},intercept){
   const {server,transport}=await fixture()
   mutate(server)
   const token=randomUUID()
@@ -15,6 +15,7 @@ async function httpPeer(t,mutate=()=>{}){
     try{
       const body=[]
       for await(const chunk of req) body.push(chunk)
+      if(intercept&&body.length&&intercept(JSON.parse(Buffer.concat(body).toString()),res))return
       const response=await transport.handleRequest(new Request(endpoint,{
         method:req.method,headers:req.headers,...(body.length?{body:Buffer.concat(body)}:{})
       }))
@@ -117,4 +118,63 @@ test('W13 session-bound stdio reports compute verified totals without granting f
   connections.close(connection)
   await assert.rejects(invoke('report-01'),/Denied/)
   assert.throws(()=>session.discover())
+})
+
+const staged={skip:!process.env.ZEBOT_MCP_STAGE}
+for(const mode of ['expired','repeated','renamed'])test('W13 '+mode+' catalog stops before invocation',staged,async t=>{
+  let changed=false,calls=0,pages=0
+  const tool=name=>({name,inputSchema:{type:'object',properties:{}}})
+  const peer=await httpPeer(t,server=>{
+    server.setRequestHandler('tools/list',async({params})=>{
+      if(changed)pages++
+      if(!params?.cursor)return {tools:[tool('first')],nextCursor:'last'}
+      if(changed&&mode==='expired')throw Error('Expired cursor')
+      if(changed&&mode==='repeated')return {tools:[tool('last')],nextCursor:'last'}
+      return {tools:[tool(changed?'replacement':'last')]}
+    })
+    server.setRequestHandler('tools/call',async()=>{calls++;return {content:[]}})
+  })
+  const session=await connectPeer(peer,()=>true)
+  t.after(()=>session.close())
+  changed=true
+  await assert.rejects(session.invoke('tools/call','first'))
+  assert.equal(pages,2)
+  assert.equal(calls,0)
+  assert.throws(()=>session.discover())
+  await assert.rejects(session.invoke('tools/call','first'),/Denied/)
+})
+
+for(const [method,name] of [['tools/call','echo'],['resources/read','synthetic://local/report'],['prompts/get','summary']])
+for(const mode of ['lost','malformed'])test('W13 '+mode+' '+method+' reply retires the channel without resubmission',staged,async t=>{
+  let calls=0
+  const peer=await httpPeer(t,undefined,(frame,res)=>{
+    if(frame.method!==method)return false
+    calls++
+    if(mode==='lost')res.writeHead(404,{'content-type':'application/json'}).end('{}')
+    else res.writeHead(200,{'content-type':'application/json'}).end('{')
+    return true
+  })
+  const session=await connectPeer(peer,()=>true)
+  t.after(()=>session.close())
+  await assert.rejects(session.invoke(method,name),/Unconfirmed operation/)
+  assert.equal(calls,1)
+  assert.notEqual(session.health().state,'ready')
+  assert.throws(()=>session.discover())
+  await assert.rejects(session.invoke(method,name),/Denied/)
+  assert.equal(calls,1)
+})
+
+test('W13 incompatible local protocol version fails initialization once',staged,async t=>{
+  let attempts=0
+  const peer=await httpPeer(t,undefined,(frame,res)=>{
+    if(frame.method!=='initialize')return false
+    attempts++
+    res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({
+      jsonrpc:'2.0',id:frame.id,result:{protocolVersion:'1900-01-01',capabilities:{},
+        serverInfo:{name:'fixture',version:'1.0.0'}}
+    }))
+    return true
+  })
+  await assert.rejects(connectPeer(peer,()=>true))
+  assert.equal(attempts,1)
 })

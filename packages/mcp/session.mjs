@@ -65,7 +65,7 @@ export async function connectPeer(peer,permit,signal){
           }
           cursor=listed.nextCursor
           if(cursor===undefined) break
-          if(!cursor || cursors.has(cursor) || page===19) throw Error('Invalid pagination')
+          if(typeof cursor!=='string'||!cursor||cursor.length>4096||cursors.has(cursor) || page===19) throw Error('Invalid pagination')
           cursors.add(cursor)
         }
       }
@@ -119,11 +119,20 @@ export async function connectPeer(peer,permit,signal){
       if(!catalog.has(kind+'/'+name)) throw Error('Undiscovered operation')
       await refresh([kind],options.signal)
       check(method,name,params)
+      if(!['tools/call','resources/read','prompts/get'].includes(method))throw Error('Unsupported method')
       let result
-      if(method==='tools/call') result=await client.callTool({name,arguments:params},options)
-      else if(method==='resources/read') result=await client.readResource({uri:name},options)
-      else if(method==='prompts/get') result=await client.getPrompt({name,arguments:params},options)
-      else throw Error('Unsupported method')
+      try{
+        if(method==='tools/call')result=await client.callTool({name,arguments:params},options)
+        else if(method==='resources/read')result=await client.readResource({uri:name},options)
+        else result=await client.getPrompt({name,arguments:params},options)
+      }catch(error){
+        // Reuse refresh's retirement boundary. A rejected transport cannot
+        // establish whether the peer applied the request. Never replay it.
+        if(options.signal.aborted)throw error
+        retire('unavailable')
+        await close().catch(()=>{})
+        throw Error('Unconfirmed operation')
+      }
       options.signal.throwIfAborted()
       check(method,name,params)
       await refresh([kind],options.signal)
