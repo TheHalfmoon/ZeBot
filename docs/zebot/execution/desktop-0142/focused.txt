@@ -1,0 +1,29 @@
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+✔ AW04 maps an authenticated caller to its workspace, bot revision and account (31.0661ms)
+✔ AW04 denies a stolen handle from a sibling principal before network (4.907ms)
+✔ AW04 denies sibling bot, shared name, changed subject, revoked epoch and expired grant before network (21.3725ms)
+✔ AW04 rejects malformed requests with an error code and no network call (0.8225ms)
+✔ AW04 denies by default and refuses locked profiles or locked key references (5.2065ms)
+✔ AW04 keeps secrets behind OS key references (8.9588ms)
+✔ PB23 limits four parallel child reservations of 30 units against cap 100 (24.623ms)
+✔ PB23 refuses self-delegation, capabilities the parent does not hold and unenrolled children (2.1839ms)
+✔ PB23 returns one redacted reply and exposes zero private facts across scopes (3.9004ms)
+✔ PB23 hides quoted secrets, authorization headers, tokens and URL credentials in linear time (1217.7889ms)
+✔ PE13 records an occurrence once and keeps an expired slot missed after crash, clock rewind and restart (158.7492ms)
+✔ PE13 keeps a revoked owner from running an occurrence when another workspace has the same epoch (5.7152ms)
+✔ PE13 requires an authenticated schedule grant and refuses scheduled work after rollback (6.319ms)
+✔ PE13 treats timezone aliases as one slot and binds a run to the scope used for arming (26.0328ms)
+✔ W04 separates request methods from bridge controls and expires idle connections (1.7096ms)
+✔ PE13 resolves a repeated local time during a timezone fold once, at its first instant (13.7988ms)
+✔ W04 rollback revokes new session generations and disables bridge access (1.6296ms)
+✔ W04 lists the files named by the work order (4.8495ms)
+✔ W30 exact line preview distinguishes stated amounts from calculated subtotals (18.6247ms)
+✔ W30 refuses partial, oversized, ambiguous and mixed invoice inputs (2.1642ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2583.7525
