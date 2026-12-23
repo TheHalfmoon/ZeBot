@@ -3,8 +3,8 @@
 import {hash} from 'node:crypto'
 import {lstatSync,mkdirSync,realpathSync,writeFileSync} from 'node:fs'
 import {join,relative,resolve} from 'node:path'
-import {openOwner,Reader} from '../../apps/owner/index.ts'
-import {calculateReport,type ReportOptions} from './index.ts'
+import {openOwner,Reader,type Owner} from '../../apps/owner/index.ts'
+import {calculateReport,verifyReport,type ReportOptions} from './index.ts'
 import {readInvoice} from './reader.ts'
 
 type Action='prepare'|'cancel'|'save'|'recover'|'open'
@@ -19,24 +19,29 @@ function directory(path:string,create:boolean){
 
 // Independent arithmetic uses integer gross and discount sums separately.
 // Certificate binds the exact output bytes, including language and date.
-function observe(path:string,bytes:Buffer,digest:string) {
+function observe(path:string,bytes:Buffer,digest:string,request:ReportOptions) {
   const raw=readInvoice(path)
   if(sha(raw)!==digest) throw Error('CHANGED')
   const report=JSON.parse(raw.toString('utf8')) as ReturnType<typeof calculateReport>
-  const {rows}:{rows:[string,number,number][]}=JSON.parse(bytes.toString('utf8'))
-  let gross=0,discount=0
-  for(const [index,[invoice,g,d]] of rows.entries()){
-    gross+=g
-    discount+=d
-    const item=report.citations[index]
-    if(item?.invoice!==invoice || item.source!=='/rows/'+index || item.gross!==g || item.discount!==d ||
-       item.net!==g-d || report.net[index]!==g-d) throw Error('ROW')
-  }
-  if(report.total!==gross-discount || report.inputDigest!==sha(bytes)) throw Error('MISMATCH')
+  if(!verifyReport(bytes,report,request)) throw Error('MISMATCH')
   return report
 }
 
-export function reportAction(action:Action,request:Request) {
+// A single worker owns the database for its lifetime. CLI invocations still close after each action.
+type Profile={database?:string,owner?:Owner}
+export function createReportSession(root:string){
+  const profile:Profile={}
+  let closed=false
+  return {
+    run(action:Action,request:Request){
+      if(closed || request.root!==root)throw Error('PROFILE')
+      return perform(action,request,profile)
+    },
+    close(){closed=true;profile.owner?.close()}
+  }
+}
+export function reportAction(action:Action,request:Request){return perform(action,request)}
+function perform(action:Action,request:Request,profile?:Profile) {
   const {id,language,date,signal}=request
   if(!['prepare','cancel','save','recover','open'].includes(action) ||
      typeof id!=='string'||!/^[a-z0-9_-]{1,48}$/.test(id) || !request.root ||
@@ -44,20 +49,23 @@ export function reportAction(action:Action,request:Request) {
   signal?.throwIfAborted()
   const bytes=readInvoice(request.input)
   const preview=calculateReport(bytes,request)
+  if(!verifyReport(bytes,preview,request)) throw Error('MISMATCH')
   const encoded=JSON.stringify(preview)+'\n',digest=sha(encoded)
   const root=resolve(request.root),create=action==='save'||action==='prepare'
   directory(root,false)
   for(const child of ['data','witness','reports']) directory(join(root,child),create)
   const database=join(root,'data','owner.sqlite')
   if(!create && !lstatSync(database).isFile()) throw Error('MISSING')
-  const owner=openOwner({database,witnessDirectory:join(root,'witness'),workspace:'report-workspace',
+  if(profile?.database && profile.database!==database) throw Error('PROFILE')
+  const owner=profile?.owner??openOwner({database,witnessDirectory:join(root,'witness'),workspace:'report-workspace',
     ownerKey:'report-local',profile:'profile-synthetic'})
+  if(profile){profile.database=database;profile.owner=owner}
   try {
     if(!owner.continuity().dispatchAllowed) throw Error('HOLD')
     const run='run-'+id,effect='effect-'+id,ref='report-'+id,grantRef='grant-'+id
     const path=join(root,'reports',ref+'.json')
     const content=JSON.stringify([preview.inputDigest,language,date,digest])
-    if(create){
+    if(create && !owner.lookupCommand(principal,id)){
       const accepted=owner.submit({principal,channel,originalId:id,commandId:id,content,run})
       if(!accepted.ok) throw Error(accepted.error.code)
     }
@@ -100,7 +108,7 @@ export function reportAction(action:Action,request:Request) {
     if(!current || current.attempt!==1 || current.state==='cancelled') throw Error('UNCONFIRMED')
     const reader=new Reader(database)
     try {
-      const report=observe(path,bytes,digest)
+      const report=observe(path,bytes,digest,request)
       let receipts=reader.receipts(effect)
       if(!receipts.length && current.state!=='settled' && action==='recover'){
         // Lost acknowledgement. Rebuild from the separately observed artifact.
@@ -118,19 +126,21 @@ export function reportAction(action:Action,request:Request) {
       if(reader.effectState(effect)!=='settled'||!reader.verifyJournal().ok) throw Error('HOLD')
       return {state:'verified' as const,report,receipt}
     } finally {reader.close()}
-  } finally {owner.close()}
+  } finally {if(!profile)owner.close()}
 }
 
 if(import.meta.main){
-  const [action,root,id,language,date,input,...extra]=process.argv.slice(2)
+  const [action,root,id,language,date,input,inputDigest,...extra]=process.argv.slice(2)
   const ar=language==='ar'
   try {
     if(!action || !root || !id || !date || !input || (language!=='en' && !ar) || extra.length) throw Error('ARGS')
-    const result=reportAction(action as Action,{root,id,language,date,input})
-    if(result.state==='cancelled') console.log(ar?'أُلغي الطلب':'Request cancelled')
+    const result=reportAction(action as Action,{root,id,language,date,input,inputDigest})
+    if(process.env.ZEBOT_REPORT_JSON==='1') console.log(JSON.stringify(result))
+    else if(result.state==='cancelled') console.log(ar?'أُلغي الطلب':'Request cancelled')
     else {
       console.log(result.state==='verified'?(ar?'حُفظ التقرير وتحققنا منه':'Saved and verified'):
         (ar?'معاينة فقط':'Preview only'),result.report.date,result.report.display)
+      console.log(ar?'الفاتورة | الإجمالي − الخصم = الصافي (هللة)':'Invoice | gross − discount = net (halalas)')
       for(const row of result.report.citations) console.log(row.invoice,row.gross,'−',row.discount,'=',row.net,row.source)
       if(result.state==='verified') console.log(ar?'إيصال':'Receipt',result.receipt.receiptRef,result.receipt.digest)
     }
@@ -141,7 +151,7 @@ if(import.meta.main){
     } else {
     console.error(ar?'تعذّر تأكيد التقرير. تحقّق من الطلب والملف ثم استخدم recover.':
       'Report unconfirmed. Check the request and file, then use recover.')
-    console.error('node packages/report/durable.ts prepare|save|cancel|open|recover <existing-profile-folder> <id> en|ar YYYY-MM-DD <report-01.json>')
+    console.error('node packages/report/durable.ts prepare|save|cancel|open|recover <existing-profile-folder> <id> en|ar YYYY-MM-DD <approved-invoice.json> [input-digest]')
     process.exitCode=1
     }
   }

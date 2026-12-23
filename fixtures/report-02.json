@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "fixture": "report-02",
+  "currency": "SAR",
+  "scale": 2,
+  "columns": [
+    "invoice",
+    "gross",
+    "discount"
+  ],
+  "rows": [
+    [
+      "C",
+      11010,
+      1005
+    ],
+    [
+      "D",
+      2200,
+      200
+    ],
+    [
+      "E",
+      500,
+      500
+    ]
+  ],
+  "selected": [
+    "gross",
+    "discount"
+  ]
+}

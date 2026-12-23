@@ -1,3 +1,12 @@
 const {contextBridge,ipcRenderer}=require('electron')
-contextBridge.exposeInMainWorld('localReport',{run:(action,language,date,slot)=>
-  ipcRenderer.invoke('report',[action,language,date,slot])})
+// Main-world scripts never receive the document capability or the IPC API.
+let sequence=0
+const identity=ipcRenderer.invoke('report:bind')
+async function send(payload){
+  const token=await identity
+  return ipcRenderer.invoke('report',{token,sequence:++sequence,payload})
+}
+contextBridge.exposeInMainWorld('localReport',{
+  run:(action,language,date,slot)=>send([action,language,date,slot]),
+  choose:()=>send('choose'), reset:()=>send('reset')
+})

@@ -1,4 +1,4 @@
-import {readSelected} from './index.ts'
+import {readSelected,approvedName} from './index.ts'
 
 function localDate() {
   const today = new Date()
@@ -6,7 +6,7 @@ function localDate() {
 }
 
 const help = [
-  'node packages/report/cli.ts <en|ar> <report-01.json> [YYYY-MM-DD]',
+  'node packages/report/cli.ts <en|ar> <report-01.json|report-02.json|report-03.json> [YYYY-MM-DD]',
   'Preview only. Reads one selected synthetic file locally. No model, upload or saved changes. Press Ctrl+C to cancel.',
   'معاينة محلية للملف التجريبي المحدد فقط، دون نموذج أو رفع أو حفظ. للإلغاء اضغط Ctrl+C.',
   'node packages/report/cli.ts ar fixtures/report-01.json'
@@ -32,13 +32,13 @@ if (import.meta.main) {
         console.log(item.invoice,'|',item.gross,'−',item.discount,'=',item.net,' ',item.source)
       }
       console.log(ar ? 'الصافي' : 'Total',report.display)
-      console.log('report-01 SHA-256',report.inputDigest)
+      console.log(approvedName(report.inputDigest)+' SHA-256',report.inputDigest)
     } catch (error) {
       if (error instanceof Error && error.message === 'DATE') {
         console.error(ar ? 'أدخل تاريخًا صحيحًا بصيغة YYYY-MM-DD.' : 'Enter a valid date as YYYY-MM-DD.')
       } else {
-        console.error(ar ? 'تعذّرت القراءة. اختر الملف التجريبي الأصلي report-01.json وحاول مجددًا.' :
-          'Cannot read selection. Choose the original synthetic report-01.json file and retry.')
+        console.error(ar ? 'تعذّرت القراءة. اختر أحد الملفات التجريبية report-01 أو report-02 أو report-03 وحاول مجددًا.' :
+          'Cannot read selection. Choose an approved test invoice (report-01, report-02 or report-03) and retry.')
       }
       process.exitCode = 1
     }

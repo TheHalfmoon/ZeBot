@@ -1,12 +1,13 @@
-// Adapted from labs/owner-spike/ui/main.ts. A single local page and no remote transports.
-const {app,BrowserWindow,ipcMain,session}=require('electron')
+// Adapted from labs/owner-spike/ui/main.ts. No network transport or arbitrary renderer paths.
+const {app,BrowserWindow,ipcMain,session,dialog}=require('electron')
 const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
-const {mkdirSync,mkdtempSync,rmSync}=require('node:fs')
-const {execFile}=require('node:child_process')
-const {promisify}=require('node:util')
-const {reportIntent}=require('./intent.cjs')
+const {mkdirSync,mkdtempSync,rmSync,writeFileSync}=require('node:fs')
+const {fork}=require('node:child_process')
+const {reportBridge}=require('./bridge.cjs')
 const smoke=process.argv.includes('--smoke')
+const evidence=smoke&&process.env.ZEBOT_REPORT_EVIDENCE
+const start=performance.now()
 const root=smoke?mkdtempSync(join(app.getPath('temp'),'ze-report-smoke-')):join(app.getPath('appData'),'ZeBot','synthetic-reports')
 mkdirSync(root,{recursive:true,mode:0o700})
 app.setPath('userData',join(root,'view'))
@@ -14,52 +15,125 @@ app.disableHardwareAcceleration()
 app.commandLine.appendSwitch('disable-background-networking')
 const page=pathToFileURL(join(__dirname,'report.html')).href
 const allowed=new Set(['report.html','report.js','report.css'].map(file=>pathToFileURL(join(__dirname,file)).href))
-let window,busy=false
+let window,busy=false,child,pending,blocked=0,rss=0
+const timings=[]
+function release(value){
+  if(!pending)return
+  clearTimeout(pending.timer)
+  pending.resolve(value)
+  pending=null
+}
+function call(request){
+  if(pending||!child?.connected)return Promise.resolve(null)
+  return new Promise(resolve=>{
+    pending={resolve,timer:setTimeout(()=>{child.kill();release(null)},30000)}
+    child.send(request,error=>{if(error){child.kill();release(null)}})
+  })
+}
 app.whenReady().then(async()=>{
-  session.defaultSession.webRequest.onBeforeRequest((details,callback)=>callback({cancel:!allowed.has(details.url)}))
+  session.defaultSession.webRequest.onBeforeRequest((details,callback)=>{
+    if(/^https?:|^wss?:/.test(details.url))blocked++
+    callback({cancel:!allowed.has(details.url)})
+  })
   session.defaultSession.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false))
   session.defaultSession.setPermissionCheckHandler(()=>false)
-  window=new BrowserWindow({title:'ZeBot',show:!smoke,width:910,height:800,minWidth:490,minHeight:600,
-    autoHideMenuBar:true,backgroundColor:'#f5f5f1',webPreferences:{
+  child=fork(join(__dirname,'worker.mjs'),[root],{execPath:process.env.ZEBOT_REPORT_NODE,execArgv:[],
+    windowsHide:true,env:{SystemRoot:process.env.SystemRoot,TMP:root,TEMP:root}})
+  child.on('message',message=>{rss=Math.max(rss,message.rss);release(message.result)})
+  child.on('exit',()=>release(null))
+  child.on('error',()=>release(null))
+  window=new BrowserWindow({title:'ZeBot',show:!smoke,width:1080,height:830,minWidth:460,minHeight:560,
+    autoHideMenuBar:true,backgroundColor:'#f5f7f4',webPreferences:{
       preload:join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,
       webSecurity:true,spellcheck:false,devTools:false,backgroundThrottling:!smoke
     }})
   const view=window.webContents
+  const bridge=reportBridge(view,page)
   view.setWindowOpenHandler(()=>({action:'deny'}))
   view.on('will-navigate',event=>event.preventDefault())
-  ipcMain.handle('report',async(event,payload)=>{
-    if(busy || event.sender!==view || event.senderFrame!==view.mainFrame || event.senderFrame.url!==page) return null
+  view.on('did-start-navigation',()=>bridge.revoke())
+  view.on('render-process-gone',()=>bridge.revoke())
+  view.on('destroyed',()=>bridge.revoke())
+  ipcMain.handle('report:bind',async event=>{
+    const token=bridge.issue(event)
+    if(!await call({action:'bind'}))throw Error('Local profile unavailable')
+    return token
+  })
+  ipcMain.handle('report',async(event,envelope)=>{
+    if(busy)return null
     busy=true
+    const before=performance.now()
     try{
-      const {action,id,language,date}=reportIntent(payload)
-      const {stdout}=await promisify(execFile)(process.env.ZEBOT_REPORT_NODE,
-        [join(__dirname,'durable.ts'),action,root,id,language,date,join(__dirname,'../../fixtures/report-01.json')],
-        {maxBuffer:16384,windowsHide:true,timeout:30000,encoding:'utf8'})
-      return stdout.trim()
+      const {action,valid}=bridge.authenticate(event,envelope)
+      let input
+      if(action==='choose'){
+        const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
+        const choice=await dialog.showOpenDialog(window,{
+          title:ar?'اختر فاتورة تجريبية واحدة':'Choose one approved test invoice',
+          defaultPath:join(__dirname,'../../fixtures'),properties:['openFile','dontAddToRecent'],
+          filters:[{name:'JSON',extensions:['json']}]})
+        if(choice.canceled)return {dismissed:true}
+        if(choice.filePaths.length!==1)return null
+        input=choice.filePaths[0]
+      }
+      if(!valid())return null
+      const result=await call({action,input,payload:envelope.payload})
+      if(smoke)timings.push({action,ms:Math.round(performance.now()-before)})
+      return valid()?result:null
     }catch{return null}finally{busy=false}
   })
   await window.loadURL(page)
-  if(smoke){
-    const passed=await view.executeJavaScript(`(async()=>{
-      const click=async id=>{
-        document.getElementById(id).click()
-        while(document.body.ariaBusy==='true') await new Promise(resolve=>setTimeout(resolve,40))
-        const message=document.querySelector('output').textContent
-        if(!message.includes('95.00') && id!=='cancel') throw Error(id)
-        if(id==='cancel'&&!message.includes('أُلغي')) throw Error('cancel')
-      }
-      await click('prepare');await click('save');await click('open');await click('recover')
-      document.getElementById('locale').click()
-      if(document.documentElement.dir!=='rtl') throw Error('rtl')
-      await click('prepare');await click('cancel')
-      return true
-    })()`)
-    console.log('W06 desktop smoke',passed)
-    app.exit(passed?0:1)
+  if(!smoke)return
+  const startupMs=Math.round(performance.now()-start)
+  const js=script=>view.executeJavaScript(script)
+  async function capture(name){
+    if(!evidence)return
+    await new Promise(resolve=>setTimeout(resolve,180))
+    const image=await view.capturePage(undefined,{stayHidden:true})
+    if(image.isEmpty())throw Error('Empty capture')
+    writeFileSync(join(evidence,name+'.png'),image.toPNG())
   }
-}).catch(error=>{console.error(error);app.exit(1)})
+  async function click(id){
+    const message=await js(`(async()=>{
+      const button=document.getElementById('${id}')
+      if(button.disabled || !button.getClientRects().length)throw Error('Unavailable control')
+      button.click()
+      while(document.body.ariaBusy==='true')await new Promise(resolve=>setTimeout(resolve,25))
+      if(document.documentElement.scrollWidth>innerWidth)throw Error('horizontal overflow')
+      return document.querySelector('output').textContent
+    })()`)
+    if(id==='cancel'?!message.includes('أُلغي'):!message.includes('95.00'))throw Error(id+' '+message)
+  }
+  await capture('start')
+  await click('prepare')
+  await capture('preview')
+  await click('save')
+  await click('open')
+  await click('recover')
+  await capture('verified')
+  await js("document.getElementById('locale').click();document.getElementById('theme').click()")
+  if(!await js("document.documentElement.dir==='rtl'"))throw Error('rtl')
+  await click('prepare')
+  await capture('arabic')
+  await click('cancel')
+  if(evidence){
+    await js("document.getElementById('locale').click()")
+    for(let n=2;n<=21;n++){
+      await js("document.getElementById('slot').value='"+n+"'")
+      await click('prepare')
+      await click('save')
+    }
+    const metrics={startupMs,blockedRendererNetwork:blocked,peakObservedWorkerRss:rss,
+      electronWorkingSetKiB:app.getAppMetrics().reduce((sum,p)=>sum+p.memory.workingSetSize,0),timings}
+    writeFileSync(join(evidence,'desktop.json'),JSON.stringify(metrics,null,2)+'\n')
+  }
+  if(blocked)throw Error('Unexpected renderer network request')
+  console.log('W06 desktop smoke true')
+  child.disconnect()
+  app.exit(0)
+}).catch(error=>{console.error(error);child?.kill();app.exit(1)})
 if(smoke){
-  setTimeout(()=>app.exit(1),90000).unref()
+  setTimeout(()=>{child?.kill();app.exit(1)},evidence?240000:90000).unref()
   process.on('exit',()=>{try{rmSync(root,{recursive:true,force:true})}catch{}})
 }
-app.on('window-all-closed',()=>app.quit())
+app.on('window-all-closed',()=>{if(child?.connected)child.disconnect();app.quit()})

@@ -1,0 +1,151 @@
+"""Local Windows x64 W06 development folder. No downloads, package scripts or release."""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = Path('D:/ZeBot-Astra/builds')
+ZIP = Path(tempfile.gettempdir()) / 'zebot-w02-runtime/electron-win32-x64.zip'
+NODE = Path('D:/zain-build/tools/node-v26.12.1-win-x64/node-v26.12.1-win-x64/node.exe')
+# W02-UI.md release checksum and packages/report/desktop.mjs executable pin.
+ARCHIVE = '5099bdc11c6a78edff35851491c1f8228a1c2e844e1b376eee219402c42c6011'
+EXECUTABLE = '1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778'
+VERSION = '0.6.0-dev'
+DEPENDENCIES = [
+    *('apps/owner/' + name for name in (
+        'consumer.ts', 'features.generated.ts', 'index.ts', 'package.json', 'reader.ts',
+        'store.ts', 'migrations/001.sql', 'migrations/002.sql', 'notices/T3-Code-LICENSE.txt')),
+    *('packages/report/' + name for name in (
+        'README.md', 'bridge.cjs', 'cli.ts', 'desktop.mjs', 'durable.ts', 'index.ts',
+        'intent.cjs', 'package.json', 'preload.cjs', 'reader.ts', 'report.css',
+        'report.html', 'report.js', 'select.ts', 'window.cjs', 'worker.mjs')),
+    *('packages/policy/' + name for name in (
+        'grants.ts', 'index.ts', 'keyring.ts', 'package.json', 'session.ts', 'timezone.ts')),
+    'packages/contracts/index.ts', 'packages/contracts/wire.ts',
+    'packages/contracts/package.json', 'packages/contracts/v1.schema.json',
+    'tools/intake/compose.ts', 'tools/intake/closure.ts',
+    'tools/intake/notice-check.ts', 'tools/intake/toolchains.json',
+    'fixtures/report-01.json', 'fixtures/report-02.json', 'fixtures/report-03.json',
+    'labs/owner-spike/ui/notices/OpenWorker-LICENSE.txt',
+    'labs/owner-spike/ui/notices/Electron-LICENSE.txt',
+    'labs/owner-spike/notices/Effect-LICENSE.txt', 'labs/owner-spike/notices/T3-Code-LICENSE.txt',
+    'tools/portable/bootstrap.cjs', 'tools/portable/README.md', 'docs/zebot/execution/W02-UI.md',
+]
+
+
+def git(*args):
+    return subprocess.check_output(['git', '-C', ROOT, *args])
+
+
+def checksum(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def put(path, data):
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+
+
+def sources(app, revision, preview):
+    # Git's object store supplies committed bytes, including fixture line endings.
+    if not preview:
+        if git('status', '--porcelain', '--', 'tools/portable/build.py', *DEPENDENCIES):
+            raise ValueError('Commit or reconcile changed build inputs first. Use --preview for local checks.')
+        archive = git('archive', '--format=zip', revision, '--', *DEPENDENCIES)
+        with zipfile.ZipFile(io.BytesIO(archive)) as source:
+            if {x.filename for x in source.infolist() if not x.is_dir()} != set(DEPENDENCIES):
+                raise ValueError('Package inputs differ from the reviewed source list')
+            source.extractall(app)
+    else:
+        for name in DEPENDENCIES:
+            src = ROOT / name
+            if src.is_symlink() or not src.resolve().is_relative_to(ROOT) or not src.is_file():
+                raise ValueError(name)
+            (app / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, app / name)
+    # Only reviewed local workspace edges. Node refuses direct TS under node_modules.
+    features = app / 'apps/owner/features.generated.ts'
+    imports = features.read_text(encoding='utf-8')
+    for package in ('contracts', 'policy'):
+        edge = f'"@zebot/{package}"'
+        if imports.count(edge) != 1:
+            raise ValueError('Unrecognized feature composition')
+        imports = imports.replace(edge, f'"../../packages/{package}/index.ts"')
+    if '@zebot/' in imports:
+        raise ValueError('Unexpected workspace dependency')
+    features.write_text(imports, encoding='utf-8', newline='\n')
+    shutil.copyfile(app / 'tools/portable/bootstrap.cjs', app / 'bootstrap.cjs')
+    put(app / 'package.json', dict(name='zebot-dev', productName='ZeBot Development',
+                                   version=VERSION, main='bootstrap.cjs', private=True, type='module'))
+
+
+def build(preview):
+    if sys.platform != 'win32':
+        raise ValueError('Windows x64 required')
+    revision = git('rev-parse', 'HEAD').decode().strip()
+    archive = ZIP.read_bytes()
+    if hashlib.sha256(archive).hexdigest() != ARCHIVE:
+        raise ValueError('W02 ZIP mismatch')
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    label = 'preview' if preview else 'portable'
+    folder = Path(tempfile.mkdtemp(prefix=f'ZeBot-{VERSION}-{label}-{revision[:8]}-', dir=OUTPUT))
+    print('Assembling', folder, flush=True)
+    with zipfile.ZipFile(io.BytesIO(archive)) as electron:
+        for entry in electron.infolist():
+            if entry.filename != 'resources/default_app.asar':
+                electron.extract(entry, folder)
+    exe = folder / 'ZeBot.exe'
+    (folder / 'electron.exe').rename(exe)
+    if checksum(exe) != EXECUTABLE:
+        raise ValueError('W02 executable mismatch')
+    app = folder / 'resources/app'
+    app.mkdir(parents=True)
+    sources(app, revision, preview)
+    config = json.loads((app / 'tools/intake/toolchains.json').read_text())
+    if config['personalData']['enabled'] is not False:
+        raise ValueError('Development profile must stay synthetic')
+    node = folder / 'resources/node'
+    node.mkdir()
+    for name in ('node.exe', 'LICENSE'):
+        shutil.copyfile(NODE.parent / name, node / name)
+    if checksum(node / 'node.exe') != config['node']['win32']:
+        raise ValueError('W01 Node mismatch')
+    if checksum(node / 'LICENSE') != 'cbc91dba25c546898544155e1c0fce897f00e3f1df0afc795b8da891d38f92d9':
+        raise ValueError('Node license mismatch')
+    shutil.copyfile(app / 'tools/portable/README.md', folder / 'README.md')
+    env = os.environ.copy()
+    for key in ('NODE_PATH', 'NODE_OPTIONS', 'ELECTRON_RUN_AS_NODE', 'ZEBOT_REPORT_NODE'):
+        env.pop(key, None)
+    evidence = folder / 'evidence'
+    evidence.mkdir()
+    env['ZEBOT_REPORT_EVIDENCE'] = str(evidence)
+    with tempfile.TemporaryDirectory(prefix='ze-portable-smoke-') as temp:
+        env.update(TEMP=temp, TMP=temp, APPDATA=temp, LOCALAPPDATA=temp)
+        run = subprocess.run([exe, '--smoke'], cwd=temp, env=env, timeout=260,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             creationflags=subprocess.CREATE_NO_WINDOW)
+    if run.returncode or b'W06 desktop smoke true' not in run.stdout:
+        raise ValueError(f'Unexpected smoke result {run.returncode}. {run.stdout[-1000:]!r}')
+    for name in ('start.png', 'preview.png', 'verified.png', 'arabic.png', 'desktop.json'):
+        if not (evidence / name).stat().st_size:
+            raise ValueError('Missing smoke artifact ' + name)
+    (folder / 'smoke.txt').write_text('W06 desktop smoke true\n', encoding='utf-8')
+    files = {f.relative_to(folder).as_posix(): checksum(f) for f in sorted(folder.rglob('*')) if f.is_file()}
+    put(folder / 'manifest.json', dict(version=VERSION, mode=label, revision=revision, dirtyPreview=preview,
+        smoke='passed', platform='win32-x64', node=config['node']['version'], electron='44.10.1',
+        electronZipSha256=ARCHIVE, sha256=files))
+    print('Verified', exe, revision, len(files), 'files', flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--preview', action='store_true', help='Test uncommitted local source, flagged in manifest')
+    build(parser.parse_args().preview)

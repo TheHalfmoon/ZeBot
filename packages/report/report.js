@@ -3,45 +3,111 @@
 const byId=id=>document.getElementById(id)
 const output=document.querySelector('output')
 const labels={
-  en:{locale:'العربية',tag:'Local workspace',heading:'Invoice report',intro:'Check the net amount after discounts. This sample stays on your computer.',
-    fixture:'Synthetic file',dateLabel:'Report date',slotLabel:'Report number',prepare:'Preview',save:'Save report',cancel:'Cancel',
-    open:'Open saved report',recover:'Recover',hint:'To reopen a report, use the same language, date and number. After a cancellation, choose a new number.',
-    empty:'Preview the calculation before saving.',busy:'Checking the local report…',error:'No confirmed result. Check the date and report number. For interrupted saves, use Recover.'},
-  ar:{locale:'English',tag:'مساحة العمل المحلية',heading:'تقرير الفواتير',intro:'راجِع الصافي بعد الخصم. تبقى بيانات المثال على جهازك.',
-    fixture:'ملف تجريبي',dateLabel:'تاريخ التقرير',slotLabel:'رقم التقرير',prepare:'معاينة',save:'حفظ التقرير',cancel:'إلغاء',
-    open:'فتح تقرير محفوظ',recover:'استرداد',hint:'لفتح التقرير استخدم اللغة والتاريخ والرقم نفسها. بعد الإلغاء اختر رقمًا جديدًا.',
-    empty:'راجِع الحساب قبل الحفظ.',busy:'جارٍ التحقق من التقرير المحلي…',error:'لم نتمكن من تأكيد النتيجة. تحقق من التاريخ والرقم، واستخدم الاسترداد إذا انقطع الحفظ.'}
+  en:{locale:'العربية',tag:'On this device',heading:'Invoice review',intro:'Check each discount and the final amount before saving a local report.',
+    details:'Report details',resultLabel:'Calculation',fixture:'Test invoice',choose:'Choose file',reset:'Use original sample',
+    consent:'Choose one approved sample (report-01, 02 or 03). ZeBot reads only the selected file.',
+    dateLabel:'Report date',slotLabel:'Report number',prepare:'Preview report',save:'Save report',cancel:'Cancel',
+    open:'Open saved report',recover:'Recover',hint:'Use the same file, language, date and number to reopen. If a save was interrupted, choose Recover.',
+    restriction:'Local calculation · No AI model or upload · Test files only',
+    empty:'Preview to see the invoice breakdown.',busy:'Checking the local report…',error:'Could not verify this report. Check the file, date and number. Use a new number after cancellation. If the session expired, restart ZeBot and choose Recover.',
+    invalid:'Choose an unchanged report sample. Your previous selection is still active.',cancelled:'Request cancelled. Choose a new number to start again.',
+    prepared:'Net amount · Preview',verified:'Net amount · Verified',invoice:'Invoice',net:'Net',gross:'Gross',discount:'Discount',
+    receipt:'Receipt',terms:'Amounts in SAR. Each row comes from the corresponding invoice in the selected file.',
+    dark:'Use dark theme',light:'Use light theme'},
+  ar:{locale:'English',tag:'على هذا الجهاز',heading:'مراجعة الفواتير',intro:'راجِع الخصومات والمبلغ النهائي قبل حفظ التقرير على جهازك.',
+    details:'تفاصيل التقرير',resultLabel:'نتيجة الحساب',fixture:'فاتورة تجريبية',choose:'اختيار ملف',reset:'استخدام المثال الأصلي',
+    consent:'اختر مثالاً معتمداً من الملفات 01 أو 02 أو 03. يقرأ زيبوت الملف المحدد فقط.',
+    dateLabel:'تاريخ التقرير',slotLabel:'رقم التقرير',prepare:'معاينة التقرير',save:'حفظ التقرير',cancel:'إلغاء',
+    open:'فتح تقرير محفوظ',recover:'استرداد',hint:'لفتح التقرير اختر الملف واللغة والتاريخ والرقم نفسها. إذا انقطع الحفظ، اختر استرداد.',
+    restriction:'حساب محلي · دون نموذج ذكاء اصطناعي أو رفع ملفات · ملفات تجريبية فقط',
+    empty:'اختر المعاينة لعرض تفاصيل الفواتير.',busy:'جارٍ التحقق من التقرير المحلي…',error:'تعذّر التحقق من التقرير. راجِع الملف والتاريخ والرقم. بعد الإلغاء اختر رقماً جديداً. عند انتهاء الجلسة أعد تشغيل زيبوت واختر استرداد.',
+    invalid:'اختر ملفاً تجريبياً دون تعديلات. لم يتغيّر اختيارك السابق.',cancelled:'أُلغي الطلب. اختر رقماً جديداً للبدء من جديد.',
+    prepared:'صافي المبلغ · معاينة',verified:'صافي المبلغ · تم التحقق',invoice:'الفاتورة',net:'الصافي',gross:'الإجمالي',discount:'الخصم',
+    receipt:'الإيصال',terms:'المبالغ بالريال السعودي. يطابق كل صف فاتورة في الملف المحدد.',
+    dark:'استخدام المظهر الداكن',light:'استخدام المظهر الفاتح'}
 }
-let lang='en',prepared=false,busy=false
+let lang='en',busy=false
 const today=new Date()
 byId('date').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10)
-function controls(){
+function theme(dark){
+  document.documentElement.classList.toggle('dark',dark)
+  byId('theme').ariaLabel=byId('theme').title=labels[lang][dark?'light':'dark']
+}
+byId('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'))
+theme(matchMedia('(prefers-color-scheme: dark)').matches)
+function controls(state){
+  busy=state
   document.body.ariaBusy=String(busy)
   for(const el of document.querySelectorAll('button,input'))el.disabled=busy
-  for(const id of ['save','cancel'])byId(id).disabled=busy||!prepared
+}
+function show(message,error=false){
+  output.className=error?'error':''
+  output.textContent=message
+  byId('breakdown').hidden=byId('confirm').hidden=true
+  byId('emptyArt').hidden=false
 }
 function reset(){
-  prepared=false
   document.documentElement.lang=lang
   document.documentElement.dir=lang==='ar'?'rtl':'ltr'
   for(const [id,text] of Object.entries(labels[lang]))if(byId(id))byId(id).textContent=text
-  output.className=''
-  output.textContent=labels[lang].empty
-  controls()
+  theme(document.documentElement.classList.contains('dark'))
+  show(labels[lang].empty)
+}
+function display({state,report,receipt}){
+  const t=labels[lang]
+  if(state==='cancelled')return show(t.cancelled)
+  show(t[state])
+  const amount=document.createElement('strong')
+  amount.textContent=report.display
+  output.append(amount)
+  const body=document.querySelector('tbody')
+  body.replaceChildren()
+  for(const row of report.citations){
+    const tr=body.insertRow()
+    tr.title=row.source
+    for(const value of [row.invoice,row.gross,row.discount,row.net]){
+      const cell=tr.insertCell()
+      cell.textContent=typeof value==='number'?(value/100).toFixed(2):value
+      if(cell.cellIndex===0){
+        const source=document.createElement('small')
+        source.dir='ltr'
+        source.textContent=row.source
+        cell.append(source)
+      }
+    }
+  }
+  byId('receipt').textContent=receipt?t.receipt+' · '+receipt.receiptRef:t.terms
+  byId('emptyArt').hidden=true
+  byId('breakdown').hidden=false
+  byId('confirm').hidden=state!=='prepared'
 }
 async function send(action){
-  if(busy||!byId('date').reportValidity()||!byId('slot').reportValidity())return
-  busy=true
-  controls()
-  output.textContent=labels[lang].busy
-  const result=await window.localReport.run(action,lang,byId('date').value,byId('slot').value).catch(()=>null)
-  output.className=result?'':'error'
-  output.textContent=result||labels[lang].error
-  prepared=!!result&&action==='prepare'
-  busy=false
-  controls()
+  const choosing=['choose','reset'].includes(action)
+  if(busy||(!choosing&&(!byId('date').reportValidity()||!byId('slot').reportValidity())))return
+  controls(true)
+  const t=labels[lang]
+  const previous=output.cloneNode(true)
+  output.textContent=t.busy
+  try{
+    if(choosing){
+      const selection=await window.localReport[action]()
+      if(selection?.dismissed){output.replaceChildren(...previous.childNodes);return}
+      if(!selection?.fixture)throw Error()
+      byId('filename').textContent=selection.fixture+'.json'
+      byId('reset').hidden=action==='reset'
+      reset()
+    }else{
+      const result=await window.localReport.run(action,lang,byId('date').value,byId('slot').value)
+      if(!result)throw Error()
+      display(result)
+    }
+  }catch{show(choosing?t.invalid:t.error,true)}
+  finally{
+    controls(false)
+    byId(byId('confirm').hidden?(choosing?'choose':'prepare'):'save').focus()
+  }
 }
-for(const action of ['prepare','save','cancel','open','recover'])byId(action).onclick=()=>send(action)
+for(const action of ['prepare','save','cancel','open','recover','choose','reset'])byId(action).onclick=()=>send(action)
 byId('locale').onclick=()=>{lang=lang==='en'?'ar':'en';reset()}
 for(const input of document.querySelectorAll('input')){
   input.oninput=reset
