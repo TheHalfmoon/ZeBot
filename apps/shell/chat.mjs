@@ -7,6 +7,7 @@ import {DatabaseSync} from 'node:sqlite'
 import {randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {calculateReport,verifyReport,identifyInvoice} from '../../packages/report/index.ts'
+import {unsafe} from '../../packages/memory/indexer.ts'
 import {references} from '../../packages/report/documents.mjs'
 import {readInvoice} from '../../packages/report/reader.ts'
 import {join} from 'node:path'
@@ -36,6 +37,32 @@ function text(value,max,empty=false){
   if(typeof value!=='string'||value.length>max||value.includes('\0')||(!empty&&!value.trim()))
     throw Error('Invalid text')
   return value
+}
+// Conversation content only, following W30 scoped transfer. Never transfer
+// a provider, authorization, external path, system message or receipt.
+const transferLimit=4*1024*1024
+function portable(input){
+  const exact=(row,keys)=>row&&typeof row==='object'&&!Array.isArray(row)&&
+    Object.keys(row).every(key=>keys.includes(key))
+  if(!exact(input,['format','title','draft','turns'])||input.format!=='ZeBot.chat.v1'||
+     !Array.isArray(input.turns)||input.turns.length>10000)throw Error('Invalid chat')
+  const title=text(input.title,200,true)
+  const draft=text(input.draft,32768,true)
+  if(unsafe(title,draft))throw Error('Sensitive text')
+  let previous
+  const turns=input.turns.map(row=>{
+    if(!exact(row,['role','content','interrupted'])||!['user','assistant'].includes(row.role)||
+       (row.interrupted!==undefined&&row.interrupted!==true))throw Error('Invalid turn')
+    const content=text(row.content,row.role==='user'?32768:1048576)
+    if(unsafe(content))throw Error('Sensitive text')
+    if(row.role==='assistant'&&(previous?.role!=='user'||!!previous.interrupted!==!!row.interrupted))
+      throw Error('Unpaired answer')
+    if(row.role==='user'&&previous?.role==='user'&&!previous.interrupted)throw Error('Unpaired question')
+    previous=row
+    return {role:row.role,content,...(row.interrupted?{interrupted:true}:{})}
+  })
+  if(previous?.role==='user'&&!previous.interrupted)throw Error('Unfinished')
+  return {format:input.format,title,draft,turns}
 }
 function route(provider,model){
   if(!['ollama','ollama-local','lmstudio'].includes(provider)||typeof model!=='string'||
@@ -159,6 +186,20 @@ export function openChat(root){
   function run(command={}){
     const {op='state'}=command
     if(op==='state')return state()
+    if(op==='export'){
+      const {current,draft,running}=state()
+      if(running||command.id!==current.id)throw Error('Changed conversation')
+      const turns=[]
+      let size=0
+      for(const row of db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq').iterate(current.id)){
+        size+=Buffer.byteLength(row.payload)
+        if(size>transferLimit||turns.length===10000)throw Error('Limit')
+        turns.push(JSON.parse(row.payload))
+      }
+      const data=JSON.stringify(portable({format:'ZeBot.chat.v1',title:current.title,draft,turns}))
+      if(Buffer.byteLength(data)>transferLimit)throw Error('Limit')
+      return {data}
+    }
     if(op==='older'){
       const {id}=db.prepare('SELECT id FROM focus').get()
       if(command.id!==id||command.before===undefined)throw Error('Wrong thread')
@@ -181,6 +222,15 @@ export function openChat(root){
       const {id,bot}=current
       if(running!==(op==='finish'||op==='abort'))throw Error('Generation state changed')
       switch(op){
+        case 'import':{
+          if(command.id!==id||typeof command.data!=='string'||Buffer.byteLength(command.data)>transferLimit)
+            throw Error('Invalid transfer')
+          const copy=portable(JSON.parse(command.data))
+          const target=create(bot,copy.title)
+          copy.turns.forEach((turn,i)=>append(target,i+1,turn))
+          if(copy.draft)db.prepare('INSERT INTO drafts VALUES(?,?,?)').run(key(target),copy.turns.length,copy.draft)
+          break
+        }
         case 'disconnect':
           if(!bot.model)throw Error('Choose a model first')
           db.prepare('INSERT OR IGNORE INTO disconnected VALUES(?)').run(binding(bot))

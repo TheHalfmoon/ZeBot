@@ -452,6 +452,36 @@
     input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)rename.click()}
     button(dialog,'chatPin',()=>perform({op:'pin'}),'',t.pinned?tr('Unpin','إلغاء التثبيت'):tr('Pin','تثبيت'),'pin')
     button(dialog,'chatArchive',()=>perform({op:'archive'}),'',t.archived?tr('Unarchive','إلغاء الأرشفة'):tr('Archive','أرشفة'),'archive')
+    button(dialog,'chatTransfer',()=>{
+      dialog.close()
+      modal(tr('Transfer chat','نقل المحادثة'),'chatTransferClose')
+      add(dialog,'p','','',tr('Test data only. JSON includes the entire conversation and draft in plain text. Review before copying. Limits are 4 MiB and 10,000 messages.','بيانات تجريبية فقط. يتضمن ملف JSON كامل المحادثة والمسودة بنص واضح. راجعه قبل النسخ. الحد ٤ ميبيبايت و١٠ آلاف رسالة.'))
+      const area=field(tr('Paste a trusted ZeBot chat or export this one','الصق محادثة موثوقة أو صدّر المحادثة الحالية'),'textarea','chatTransferData','',4194304)
+      area.rows=7
+      const note=add(dialog,'p','chatTransferNote')
+      note.setAttribute('role','status')
+      const actions=add(dialog,'div','','z-row')
+      const show=button(actions,'chatExport',async()=>{
+        show.disabled=area.disabled=true
+        try{
+          await flush()
+          const result=await api.run({op:'export',id:t.id,revision:state.revision})
+          if(!area.isConnected||!dialog.open)return
+          area.value=result.data
+          area.readOnly=true
+          copyButton(actions,result.data)
+          note.textContent=tr('Export ready. Copy only to a trusted location.','التصدير جاهز. انسخ إلى مكان موثوق فقط.')
+        }catch{
+          note.textContent=tr('Export failed. Check size and sensitive content.','تعذّر التصدير. تحقق من الحجم والمحتوى الحساس.')
+          show.disabled=false
+        }finally{area.disabled=false}
+      },'',tr('Export this chat','تصدير هذه المحادثة'))
+      const restore=button(dialog,'chatImport',()=>perform({op:'import',id:t.id,data:area.value}),'z-primary',
+        tr('Import into a new chat with ','استيراد إلى محادثة جديدة مع ')+t.name)
+      restore.disabled=true
+      area.oninput=()=>{restore.disabled=!area.value.trim();show.disabled=!!area.value}
+      add(dialog,'small','','',tr('Future messages can share this history with the selected local model. Nothing is sent on import.','قد تشارك الرسائل اللاحقة هذا السجل مع النموذج المحلي. لا يتم الإرسال عند الاستيراد.')+' '+t.model)
+    },'',tr('Import or export chat','استيراد أو تصدير المحادثة'))
     button(dialog,'chatDelete',()=>{
       dialog.close()
       modal(tr('Delete chat?','حذف المحادثة؟'))
@@ -604,7 +634,8 @@
       return
     }
     const code=reason.message??reason
-    if(code==='BUDGET')add(problem,'span','','',tr('Daily local limit reached. Unresolved requests still count after midnight UTC.','بلغت الحد المحلي اليومي. تظل الطلبات المعلقة محسوبة بعد منتصف الليل بالتوقيت العالمي.'))
+    if(code==='TRANSFER')add(problem,'span','','',tr('Import failed. Check the format, size and sensitive content.','تعذر الاستيراد. تحقق من التنسيق والحجم والمحتوى الحساس.'))
+    else if(code==='BUDGET')add(problem,'span','','',tr('Daily local limit reached. Unresolved requests still count after midnight UTC.','بلغت الحد المحلي اليومي. تظل الطلبات المعلقة محسوبة بعد منتصف الليل بالتوقيت العالمي.'))
     else if(code==='MODEL_UNAVAILABLE')add(problem,'span','','',tr('The selected model is unavailable. Check the server and find models again.','النموذج المحدد غير متاح. تحقق من الخادم ثم ابحث عن النماذج مجددًا.'))
     else if(code==='TIMEOUT')add(problem,'span','','',tr('The local server took too long. Retry when ready.','استغرق الخادم المحلي وقتًا طويلًا. أعد المحاولة عندما يكون جاهزًا.'))
     else add(problem,'span','','',tr('Could not complete this request. Check the local server and selected model.','تعذّر إكمال الطلب. تحقّق من الخادم المحلي والنموذج المحدد.'))
@@ -652,7 +683,7 @@
       if(command.op!=='state')search.value=''
       load(next)
       if(narrow.matches)toggleSide(false)
-    }catch(e){if(token===generation)error(e)}
+    }catch(e){if(token===generation)error(command.op==='import'&&String(e).includes('INVALID_REQUEST')?'TRANSFER':e)}
     finally{
       busy=false
       controls()

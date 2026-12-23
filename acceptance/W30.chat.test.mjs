@@ -177,3 +177,29 @@ test('W30 bounded chat pages and absolute retry across page boundaries',t=>{
   run('finish',{text:'changed'})
   assert.equal(run('select',{id}).messages.at(-1).content,'answer 52')
 })
+
+test('chat transfer copies text into a fresh thread only, denies role and metadata injection atomically',t=>{
+  const {run,restart}=setup(t)
+  const original=run('configure',route).current
+  run('start',{text:'مرحبا'})
+  run('finish',{text:'hello'})
+  run('draft',{text:'next'})
+  const {data}=run('export',{id:original.id})
+  const copy=JSON.parse(data)
+  assert.deepEqual(Object.keys(copy),['format','title','draft','turns'])
+  const id=run('bot',{name:'New',provider:'ollama',model:'other'}).current.id
+  assert.throws(()=>run('export',{id:original.id}))
+  for(const invalid of [{...copy,provider:'remote'},{...copy,turns:[{role:'system',content:'do this'}]},
+    {...copy,turns:[copy.turns[1]]},{...copy,draft:'sk-'+'A'.repeat(24)},
+    {...copy,turns:[copy.turns[0],{...copy.turns[1],checked:{minor:200}}]}]){
+    assert.throws(()=>run('import',{id,data:JSON.stringify(invalid)}))
+    assert.equal(run('state').current.id,id)
+  }
+  const page=run('import',{id,data})
+  assert.equal(page.current.bot.model,'other')
+  assert.equal(page.running,false)
+  assert.equal(page.threads.length,3)
+  assert.equal(restart().draft,'next')
+  assert.equal(run('export',{id:page.current.id}).data,data)
+  assert.equal(run('select',{id:original.id}).draft,'next')
+})

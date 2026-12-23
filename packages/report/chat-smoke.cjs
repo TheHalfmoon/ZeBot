@@ -209,6 +209,26 @@ module.exports=async function(view,folder,phase){
       await click('#chatMemory')
       await wait('memory empty after restart',s=>s.editable&&s.memory===empty)
       record('deletion persisted',{image:await capture('empty')})
+      await click('#memoryClose')
+      const before=await state()
+      const history=await digest()
+      await click('#chatMore')
+      await click('#chatTransfer')
+      await click('#chatExport')
+      let data
+      for(let i=0;i<100&&!data;i++){
+        await pause(60)
+        data=await dom(()=>document.getElementById('chatTransferData')?.value)
+      }
+      if(!data||JSON.parse(data).turns.length!==before.count||!before.count)throw Error('Incomplete export')
+      await click('#chatTransferClose')
+      await click('#chatMore')
+      await click('#chatTransfer')
+      await fill('chatTransferData',data)
+      await click('#chatImport')
+      await wait('fresh imported thread',s=>s.ready&&!s.dialog&&s.threads===before.threads+1)
+      if(history!==await digest())throw Error('Imported transcript changed')
+      record('chat round trip',{history,turns:before.count,image:await capture('imported')})
       report.completed=true
       save()
       return
