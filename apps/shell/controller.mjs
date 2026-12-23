@@ -1,7 +1,7 @@
 // Reuse W30 private store and W11 loopback routes. Only this owner finishes a turn.
 import '../../packages/report/calculate.js'
 import '../../packages/report/verify.js'
-import {openChat,sampleNet,sampleNetQuestion} from './chat.mjs'
+import {chatHistory,openChat,sampleNet,sampleNetQuestion} from './chat.mjs'
 import {reserveLocal} from '../../packages/teams/desktop.mjs'
 import * as local from '../../packages/teams/local.mjs'
 
@@ -22,7 +22,8 @@ export function controller(root,emit,adapter=local){
     const turns=store.context()
     const messages=[turns.at(-1)]
     let bytes=Buffer.byteLength(JSON.stringify(messages))
-    for(let i=turns.length-2;i>0&&messages.length<511;i--){
+    const maxMessages=1+2*chatHistory(state.current.bot.historyPairs)
+    for(let i=turns.length-2;i>0&&messages.length<maxMessages;i--){
       const reply=turns[i],question=turns[i-1]
       if(reply.role!=='assistant'||reply.interrupted||question.role!=='user'||question.interrupted)continue
       if(reply.localOnly||globalThis.zeVerify.compute(question.content)||
@@ -62,6 +63,7 @@ export function controller(root,emit,adapter=local){
         throw Object.assign(Error('Model unavailable'),{code:'MODEL_UNAVAILABLE'})
       if(current.id!==store.run().current.id)throw Error('Changed conversation')
     }
+    if(['start','retry'].includes(command.op))chatHistory(store.run().current.bot.historyPairs)
     const state=store.run(command)
     if(['start','retry'].includes(command.op)){
       const input=store.context().at(-1)?.content

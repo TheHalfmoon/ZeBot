@@ -364,6 +364,8 @@
     return el
   }
   const providers={ollama:'Ollama · 11434','ollama-local':'Ollama · 11435',lmstudio:'LM Studio · 1234'}
+  const historyLabel=n=>n===0?tr('Only the current message','الرسالة الحالية فقط'):
+    tr('Up to ','حتى ')+(n??255)+tr(' previous exchanges',' من الرسائل والردود السابقة')
   function setup(mode,bot=state.current.bot){
     const custom=mode!=='configure'
     modal(mode==='new'?tr('Create bot','إنشاء مساعد'):custom?tr('Edit bot','تعديل المساعد'):tr('Local model','النموذج المحلي'))
@@ -380,6 +382,11 @@
     for(const [id,title] of Object.entries(providers))provider.add(new Option(title,id))
     provider.value=bot.provider
     const models=field(tr('Model','النموذج'),'select','chatModels','')
+    const history=field(tr('Chat history sent to this model','سجل المحادثة المرسل إلى النموذج'),'select','chatHistoryLimit','')
+    for(const n of [0,2,8,32,255])history.add(new Option(historyLabel(n),String(n)))
+    history.value=String(mode==='new'?255:bot.historyPairs??255)
+    add(dialog,'small','','',tr('Applies to direct chat. Instructions still apply. Earlier chats keep their settings.',
+      'للمحادثة المباشرة فقط. تظل التعليمات سارية وتحتفظ المحادثات السابقة بإعداداتها.'))
     const info=add(dialog,'small','chatModelInfo')
     info.setAttribute('role','status')
     const refresh=button(dialog,'chatRefresh',discover,'',tr('Find models','البحث عن النماذج'),'retry')
@@ -388,7 +395,7 @@
       tr('Messages go to the selected server on this device.','تُرسل الرسائل إلى الخادم المحدد على هذا الجهاز.'))
     const apply=button(dialog,'chatApply',()=>{
       if(custom&&!name.value.trim()){name.focus();return}
-      const route={provider:provider.value,model:models.value}
+      const route={provider:provider.value,model:models.value,historyPairs:Number(history.value)}
       if(!route.model)return
       dialog.close()
       act(custom?{op:'bot',...route,template:mode==='edit'?bot.template:template.value.startsWith('copy/')?'':template.value,name:name.value,instructions:instructions.value,...(mode==='edit'?{id:bot.id}:{})}:{op:'configure',...route})
@@ -461,11 +468,11 @@
           card.open=item.seq===current
           add(card,'summary','','','#'+item.seq+' · '+prior.name+(item.seq===current?tr(' · Current',' · الحالي'):''))
           add(card,'small','','',item.created?new Date(item.created).toLocaleString(root.lang):tr('Earlier profile','ملف سابق'))
-          const labels={name:tr('Name','الاسم'),provider:tr('Server','الخادم'),model:tr('Model','النموذج'),instructions:tr('Instructions','التعليمات')}
+          const labels={historyPairs:tr('Chat history','سجل المحادثة'),name:tr('Name','الاسم'),provider:tr('Server','الخادم'),model:tr('Model','النموذج'),instructions:tr('Instructions','التعليمات')}
           for(const key of Object.keys(labels)){
             if(item.seq!==current&&prior[key]===bot[key])continue
             add(card,'strong','','',labels[key])
-            add(card,'div','','studio-content',(key==='provider'?providers[prior[key]]:prior[key])||'—').dir='auto'
+            add(card,'div','','studio-content',(key==='historyPairs'?historyLabel(prior[key]):key==='provider'?providers[prior[key]]:prior[key])||'—').dir='auto'
           }
           if(item.seq!==current)button(card,'',()=>{
             dialog.close()
@@ -541,7 +548,8 @@
       const available=!!t.model&&!t.disconnected
       if(!available)note.textContent=tr('Choose a connected model before importing.','اختر نموذجًا متصلًا قبل الاستيراد.')
       area.oninput=()=>{restore.disabled=!available||!area.value.trim();openFile.disabled=show.disabled=!!area.value}
-      add(dialog,'small','','',tr('Future messages can share this history with the selected local model. Nothing is sent on import.','قد تشارك الرسائل اللاحقة هذا السجل مع النموذج المحلي. لا يتم الإرسال عند الاستيراد.')+' '+t.model)
+      add(dialog,'small','','',tr('Nothing is sent on import. History available to the local model on future messages · ',
+        'لا يتم الإرسال عند الاستيراد. السجل المتاح للنموذج المحلي في الرسائل اللاحقة · ')+historyLabel(t.bot.historyPairs)+' · '+t.model)
     },'',tr('Import or export chat','استيراد أو تصدير المحادثة'))
     button(dialog,'chatDelete',()=>{
       dialog.close()

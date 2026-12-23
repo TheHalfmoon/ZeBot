@@ -76,6 +76,15 @@ function portable(input){
   if(previous?.role==='user'&&!previous.interrupted)throw Error('Unfinished')
   return {format:input.format,title,draft,turns}
 }
+// Preserve the legacy 511-message ceiling when no smaller limit is chosen.
+export function chatHistory(value=255){
+  if(![0,2,8,32,255].includes(value))throw Error('Invalid history limit')
+  return value
+}
+function historySetting(value){
+  const historyPairs=chatHistory(value)
+  return historyPairs===255?{}:{historyPairs}
+}
 function route(provider,model){
   if(!['ollama','ollama-local','lmstudio'].includes(provider)||typeof model!=='string'||
       !/^[\w][\w.:+/@-]{0,255}$/.test(model)||model.includes('://'))throw Error('Invalid local model')
@@ -111,7 +120,7 @@ export function openChat(root){
   function publicBot(bot){
     const {id,name,model,provider,instructions,template}=bot
     if(unsafe(name,instructions))throw Error('Sensitive bot profile')
-    return {id,name,model,provider,instructions,...(template?{template}:{})}
+    return {id,name,model,provider,instructions,...historySetting(bot.historyPairs),...(template?{template}:{})}
   }
   function saveBot(bot,force=false){
     publicBot(bot)
@@ -331,6 +340,8 @@ export function openChat(root){
           const chosen={id:command.id===undefined?randomUUID():botById(text(command.id,64)).id,
             name:text(command.name,80).trim(),instructions:text(command.instructions??'',8192,true),
             ...route(command.provider,command.model)}
+          const prior=command.id===undefined?undefined:botById(chosen.id)
+          Object.assign(chosen,historySetting(command.historyPairs===undefined?prior?.historyPairs:command.historyPairs))
           if(command.template){
             if(typeof command.template!=='string'||!/^[a-z][a-z0-9-]{0,63}$/.test(command.template))throw Error('Template')
             chosen.template=command.template
@@ -340,7 +351,9 @@ export function openChat(root){
           break
         }
         case 'configure':{
-          const chosen={...botById(bot.id),...route(command.provider,command.model)}
+          const {historyPairs,...profile}=botById(bot.id)
+          const chosen={...profile,...route(command.provider,command.model),
+            ...historySetting(command.historyPairs===undefined?historyPairs:command.historyPairs)}
           saveBot(chosen)
           if(messages.length||draft)create(chosen)
           else db.prepare('UPDATE threads SET bot=? WHERE id=?').run(JSON.stringify(chosen),id)
