@@ -1,3 +1,9 @@
+# Windows engineering checkpoint · 0.14.1-dev
+
+Branch codex/zebot-engineering · [PR 1](https://github.com/TheHalfmoon/ZeBot/pull/1) · [Application and clean regression](desktop-0141/README.md) · [Verification and owner adapter evidence](desktop-014/README.md) · [Registry](competitive/README.md)
+
+Read [status.json](status.json) for W11, W12, W13, W19, W30 and W46. All six remain open. Keep Gate B and Gate C, synthetic data, no hosted requests, purchases, real device actions, merge or release. NB12 remains deferred. Use sequential Windows verification to avoid memory contention. The latest packaged run at f2189c8ef6df20cd497e2a3cd6956508c4e82b8c passed all five phases. A subsequent timing failure in PB23 led to [the redaction fix](https://github.com/TheHalfmoon/ZeBot/commit/3f5d6a3ed2fdf788aca171a54ddfbcb45dc85496) and [invoice previews](https://github.com/TheHalfmoon/ZeBot/commit/af7fecc07f742ec068355641f62e4ff51700cac1). Both passed the 20 focused W04 and invoice tests and TypeScript. Rebuild and exercise the 0.14.2-dev package, rerun clean acceptance, extend W11 authenticated provider selection and test revocation. Follow the portable instructions linked above. No independent hardware storage, real devices, hosted protocols or production qualification is established.
+
 # Windows development checkpoint · 0.13.7-dev
 
 [Product commit](https://github.com/TheHalfmoon/ZeBot/commit/b8294371caab97251cda289d40155b441bac9bc5) · [Regression](desktop-0137/windows.txt) · [Ten acceptance scenarios](desktop-0136/README.md) · [Earlier model failures](desktop-0136/comparisons.json) · [Competitive registry](competitive/README.md)
