@@ -27,3 +27,21 @@ export function verifySource(uri,response){
   const {fixture,currency,scale,rows}=JSON.parse(source.text)
   return {fixture,currency,scale,rows}
 }
+
+export const review='review_invoice'
+export function invoicePrompt(input){
+  const {fixture,language}=input??{}
+  if(!isDeepStrictEqual(input,{fixture,language})||!['en','ar'].includes(language))throw Error('Invalid selection')
+  const {rows}=JSON.parse(invoiceSource(sourceUri(fixture)).text)
+  const instruction=language==='ar'?
+    'راجع الفاتورة. اطرح الخصم من الإجمالي لكل بند، ثم اجمع الصافي واذكر أي بند صافي قيمته صفر. المبالغ بالهللات. اعرض النتيجة بالريال السعودي.':
+    'Subtract each discount from its gross amount. Sum the net amounts and flag any zero-net rows. Inputs are in halalas. Report the result in SAR.'
+  const columns=language==='ar'?'البند | الإجمالي | الخصم':'Item | Gross | Discount'
+  const text=[instruction,fixture,columns,...rows.map(row=>row.join(' | '))].join('\n')
+  return {messages:[{role:'user',content:{type:'text',text}}]}
+}
+export function verifyPrompt(input,response){
+  const expected=invoicePrompt(input)
+  if(!isDeepStrictEqual(response,expected))throw Error('Unverified prompt')
+  return expected.messages[0].content.text
+}

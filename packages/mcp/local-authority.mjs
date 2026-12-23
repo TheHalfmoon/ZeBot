@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {isDecimal,isId} from '../policy/session.ts'
 import {readInvoice} from '../report/reader.ts'
 import {identifyInvoice,verifyReport} from '../report/index.ts'
-import {fixtures,sourceUri,verifySource} from './sources.mjs'
+import {fixtures,sourceUri,verifySource,review,verifyPrompt} from './sources.mjs'
 import {connectAuthorized} from './session.mjs'
 
 function deny(){throw Error('Denied')}
@@ -22,6 +22,11 @@ function selection(request){
       typeof date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||
       new Date(date).toISOString().slice(0,10)!==date)deny()
     return {target:'reports',operation,name,input:{fixture,date,language}}
+  }
+  if(operation==='prompts/get'&&name===review){
+    const {fixture,language}=input??{}
+    if(!isDeepStrictEqual(input,{fixture,language})||!fixtures.includes(fixture)||!['ar','en'].includes(language))deny()
+    return {target:'reports',operation,name,input:{fixture,language}}
   }
   if(!isDeepStrictEqual(input,{}))deny()
   if(operation==='resources/read'&&fixtures.some(id=>sourceUri(id)===name))return {target:'reports',operation,name,input:{}}
@@ -41,6 +46,7 @@ export function localScope(session,request){
 
 function project({operation,target,name,input},reply){
   if(target==='reports'&&operation==='resources/read')return verifySource(name,reply)
+  if(name===review)return verifyPrompt(input,reply)
   if(name==='report_net'){
     if(reply.content?.length!==1||reply.content[0].type!=='text')deny()
     const report=JSON.parse(reply.content[0].text)

@@ -4,11 +4,17 @@ import {sdk} from './session.mjs'
 import {readInvoice} from '../report/reader.ts'
 import {calculateReport,identifyInvoice,verifyReport} from '../report/index.ts'
 
-import {fixtures,sourceUri,invoiceSource} from './sources.mjs'
+import {fixtures,sourceUri,invoiceSource,review,invoicePrompt} from './sources.mjs'
 
 const {Server}=await sdk('server')
 const {StdioServerTransport}=await sdk('server','stdio')
-const server=new Server({name:'zebot-reports',version:'1.0.0'},{capabilities:{tools:{},resources:{}}})
+const server=new Server({name:'zebot-reports',version:'1.0.0'},{capabilities:{tools:{},resources:{},prompts:{}}})
+server.setRequestHandler('prompts/list',async()=>({prompts:[{name:review,
+  arguments:[{name:'fixture',required:true},{name:'language',required:true}]}]}))
+server.setRequestHandler('prompts/get',async({params})=>{
+  if(params.name!==review)throw Error('Unknown prompt')
+  return invoicePrompt(params.arguments)
+})
 server.setRequestHandler('resources/list',async()=>({resources:fixtures.map(name=>({
   name,uri:sourceUri(name),mimeType:'application/json'
 }))}))

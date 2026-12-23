@@ -87,3 +87,29 @@ test('W13 desktop source review reads one fixed resource and rejects supplied UR
   assert.deepEqual(await inFlight,denied('revoked'))
   assert.deepEqual(await run(command),denied('revoked'))
 })
+
+import {invoicePrompt,verifyPrompt} from '../packages/mcp/sources.mjs'
+
+test('W13 checked prompt rejects additional messages and substituted rows',()=>{
+  const input={fixture:'report-02',language:'en'}
+  const response=invoicePrompt(input)
+  response.messages.push(response.messages[0])
+  assert.throws(()=>verifyPrompt(input,response))
+  response.messages.pop()
+  response.messages[0].content.text+='!'
+  assert.throws(()=>verifyPrompt(input,response))
+  assert.throws(()=>invoicePrompt({...input,path:'other'}))
+})
+
+test('W13 local preview is bilingual, fixture-bound and stops on revoke',stage,async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  const preview={op:'preview',fixture:'report-02',language:'ar'}
+  assert.deepEqual(await run(preview),denied('disconnected'))
+  assert.deepEqual(await run({op:'connect'}),connected)
+  assert.match((await run(preview)).preview,/الخصم/)
+  assert.match((await run({...preview,language:'en'})).preview,/C . 11010 . 1005/)
+  const pending=run(preview)
+  await run({op:'revoke'})
+  assert.deepEqual(await pending,denied('revoked'))
+})

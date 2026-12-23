@@ -165,3 +165,14 @@ test('W13 owner resource access cannot switch invoices, use a tool or survive re
   await third.revoke()
   await assert.rejects(third.invoke(source))
 })
+
+test('W13 grant for a review prompt cannot select a different language or release a tool',staged,async t=>{
+  const request={operation:'prompts/get',name:'review_invoice',input:{language:'en',fixture:'report-02'}}
+  const access=setup(request)
+  await assert.rejects(openLocalOperation(access,report))
+  const op=await openLocalOperation(access,request)
+  t.after(op.close)
+  assert.deepEqual(Object.keys(await op.discover()),['prompts/review_invoice'])
+  assert.match(await op.invoke(request),/C . 11010 . 1005/)
+  await assert.rejects(op.invoke({...request,input:{...request.input,language:'ar'}}))
+})

@@ -254,8 +254,8 @@
     const status=add(pane,'div','connectionStatus')
     status.setAttribute('role','status')
     const scope=add(pane,'p','connectionScope','',tr(
-      'Allow read-only access to the three bundled invoice samples. Review source rows or calculate the net total. Personal files, remote servers and writes are unsupported.',
-      'اسمح بقراءة عينات الفواتير الثلاث المرفقة فقط لمراجعة البنود أو حساب الإجمالي الصافي. لا تدعم الأداة الملفات الشخصية أو الخوادم البعيدة أو الكتابة.'))
+      'Allow read-only access to the three bundled invoice samples. Review source rows, preview a prompt or calculate the net total. Personal files, remote servers and writes are unsupported.',
+      'اسمح بقراءة عينات الفواتير الثلاث المرفقة فقط لمراجعة البنود أو معاينة طلب أو حساب الإجمالي الصافي. لا تدعم الأداة الملفات الشخصية أو الخوادم البعيدة أو الكتابة.'))
     const connect=button(pane,'connectionConnect',()=>request('connect'),'z-primary',tr('Allow and connect','السماح والاتصال'),'link')
     connect.setAttribute('aria-describedby',scope.id)
     const row=add(pane,'div','','z-row')
@@ -267,6 +267,7 @@
     fixture.dir='ltr'
     for(const id of ['report-01','report-02','report-03'])fixture.add(new Option(id+'.json',id))
     const source=button(pane,'connectionSource',()=>request('source'),'',tr('Review source rows','مراجعة بنود المصدر'))
+    const preview=button(pane,'connectionPreview',()=>request('preview'),'',tr('Preview review prompt','معاينة طلب المراجعة'))
     const invoke=button(pane,'connectionInvoke',()=>request('invoke'),'z-primary',tr('Calculate net total','حساب الإجمالي الصافي'))
     const cancel=button(pane,'connectionCancel',()=>request('cancel'),'',tr('Cancel request','إلغاء الطلب'),'close')
     const result=add(pane,'div','connectionResult')
@@ -280,7 +281,7 @@
     let sequence=0,connected=false,available=false,mayRevoke=false
     function controls(pending=''){
       const active=!!pending
-      const cancellable=['connect','probe','invoke','source'].includes(pending)
+      const cancellable=['connect','probe','invoke','source','preview'].includes(pending)
       refresh.disabled=connect.disabled=active
       connect.hidden=connected
       row.hidden=!mayRevoke
@@ -288,7 +289,7 @@
       probe.disabled=active||!connected
       revoke.disabled=active&&!cancellable
       fixture.disabled=active||!connected
-      source.disabled=invoke.disabled=active||!available
+      preview.disabled=source.disabled=invoke.disabled=active||!available
       cancel.hidden=!cancellable
     }
     async function request(op){
@@ -314,6 +315,13 @@
         tools.append(tr('Read-only tool · ','أداة للقراءة فقط · '))
         add(tools,'code','','','report_net').dir='ltr'
       }else if(connected)tools.textContent=tr('Check tools to find the invoice calculator.','افحص الأدوات للعثور على حاسبة الفواتير.')
+      if(op==='preview'&&connected&&available&&reply.fixture===sample&&typeof reply.preview==='string'){
+        add(result,'strong','','',tr('Preview only · Nothing sent to a model','معاينة فقط · لم يُرسل شيء إلى أي نموذج'))
+        const text=add(result,'div','connectionPrompt','studio-content',reply.preview)
+        text.dir='auto'
+        text.tabIndex=0
+        result.scrollIntoView({block:'nearest'})
+      }
       if(op==='source'&&connected&&available&&reply.source?.fixture===sample){
         const table=add(result,'table','connectionRows')
         add(table,'caption','','',tr('Checked against the bundled file · ','تمت المطابقة مع الملف المرفق · ')+sample+' · SAR')

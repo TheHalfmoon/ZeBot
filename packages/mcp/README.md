@@ -27,3 +27,7 @@ Desktop development uses desktop.mjs to adapt the existing W13 connectionSlot, f
 The local report peer exposes three fixed JSON resources through the standard SDK resources/list and resources/read methods. sources.mjs reuses the W13 peer registration pattern, W06 readInvoice and identifyInvoice. Only an exact match to the locally approved bytes can produce a table. The UI accepts a fixture choice and has no URI or path input. Changing the selection clears the result. Revoke and cancel suppress stale reads.
 
 The authenticated owner path uses a distinct W04 grant bound to the exact URI and operation. A report_net grant alone cannot read the resource. Owner policies using connectAuthorized directly must authorize resources/read separately from tools/call. See acceptance/W13.authority.test.mjs and acceptance/W13.desktop.test.mjs. This checks the three bundled synthetic files only. No user files, external services or production claims.
+
+## Preview a review prompt
+
+The bundled report peer copies the test peer's SDK prompts/list and prompts/get flow. review_invoice uses the existing checked source and the fixed fixture and language selectors. The desktop verifies every returned message against the local template, then renders plain text. A new selection removes it. No automatic model invocation, conversation mutation or personal input is involved. The authenticated owner route requires a distinct prompts/get grant scoped to the exact fixture, language and session. The desktop sample retains its separate worker consent model.
