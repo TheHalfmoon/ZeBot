@@ -214,6 +214,14 @@ export function openChat(root){
       return {versions:db.prepare('SELECT seq,created,payload FROM bot_versions WHERE id=? AND seq<? ORDER BY seq DESC LIMIT 20')
         .all(id,before).map(({seq,created,payload})=>({seq,created,bot:publicBot(JSON.parse(payload))}))}
     }
+    if(op==='previewTransfer'){
+      const {current,running}=state()
+      if(running||current.id!==command.id||typeof command.data!=='string'||Buffer.byteLength(command.data)>transferLimit)
+        throw Error('Invalid transfer')
+      const data=JSON.stringify(portable(JSON.parse(command.data)))
+      if(Buffer.byteLength(data)>transferLimit)throw Error('Limit')
+      return {data}
+    }
     if(op==='export'){
       const {current,draft,running}=state()
       if(running||command.id!==current.id)throw Error('Changed conversation')

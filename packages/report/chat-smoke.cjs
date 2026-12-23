@@ -24,7 +24,7 @@ module.exports=async function(view,folder,phase){
     if(!get('chatPrompt'))return {}
     return {
       revisionCount:get('botVersions')?.querySelectorAll('details').length,botNames:get('chatBots')?.textContent,
-      posts:get('groupPosts')?.textContent,messageStatus:get('groupMessageStatus')?.textContent,
+      transferNote:get('chatTransferNote')?.textContent,posts:get('groupPosts')?.textContent,messageStatus:get('groupMessageStatus')?.textContent,
       rosterReady:get('teamGroups')?.open&&!get('teamGroups').inert&&get('teamShelf').dataset.loaded==='true',teams:get('teamShelf')?.textContent,
       savedNotice:get('teamNotice')?.textContent,library:get('teamLibrary')?.textContent,task:get('teamTask')?.value,
       deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
@@ -300,6 +300,11 @@ module.exports=async function(view,folder,phase){
       const shown=await dom(()=>document.getElementById('teamUpdates').textContent)
       if(!shown.includes('Sunday')||!shown.includes('Shared with the lead'))throw Error('Missing correction history')
       record('revised task completed',{steps,answer:result.answer,shown,mentionsSunday:/sunday/i.test(result.answer),image:await capture('revised')})
+      await click('#teamClose')
+      await wait('chat after recovery',s=>s.ready&&!s.dialog)
+      const verified=await turn('local arithmetic','17 + 25')
+      if(!verified.startsWith('42')||!verified.includes('Ze Verify'))throw Error('Calculator failed')
+      record('verified chat result',{image:await capture('calculator')})
       report.completed=true
       save()
       return
@@ -323,10 +328,16 @@ module.exports=async function(view,folder,phase){
         data=await dom(()=>document.getElementById('chatTransferData')?.value)
       }
       if(!data||JSON.parse(data).turns.length!==before.count||!before.count)throw Error('Incomplete export')
+      await click('#chatSaveFile')
+      await wait('verified file export',s=>s.transferNote?.includes('Saved and checked'))
+      if(readFileSync(join(folder,'chat-transfer.json'),'utf8')!==data)throw Error('Transfer mismatch')
+      record('verified chat file',{image:await capture('chat-file')})
       await click('#chatTransferClose')
       await click('#chatMore')
       await click('#chatTransfer')
-      await fill('chatTransferData',data)
+      await click('#chatOpenFile')
+      await wait('preview chat file',s=>s.transferNote?.includes('Review this file'))
+      if(await dom(()=>document.getElementById('chatTransferData').value)!==data)throw Error('File preview mismatch')
       await click('#chatImport')
       await wait('fresh imported thread',s=>s.ready&&!s.dialog&&s.threads===before.threads+1)
       if(!await dom(()=>Array.from(document.querySelectorAll('#chatMessages article strong:first-child'))

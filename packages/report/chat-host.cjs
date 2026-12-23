@@ -1,7 +1,8 @@
 // W06 process boundary, same top-level frame checks and synthetic profile.
 const {fork}=require('node:child_process')
 const {join}=require('node:path')
-exports.installChat=function({ipcMain,view,bridge,root}){
+exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
+  let selecting=false
   let child,serial=0,valid
   const pending=new Map()
   function clear(){
@@ -32,18 +33,36 @@ exports.installChat=function({ipcMain,view,bridge,root}){
     try{
       const auth=bridge.authenticate(event,envelope,true)
       if(!auth.valid()||pending.size>=8)return {error:'DENIED'}
+      const {op}=envelope.payload
+      const save=op==='saveChatFile'
+      const files=require('./transfer.cjs')
+      let path,command=envelope.payload
+      if(save||op==='openChatFile'){
+        if(selecting)return {error:'BUSY'}
+        selecting=true
+        try{path=await selectTransfer(save)}finally{selecting=false}
+        if(!auth.valid())throw Error()
+        if(!path)return {value:{cancelled:true}}
+        command={op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
+        if(!save)command.data=files.load(path)
+      }
       if(!child)connect()
       valid=auth.valid
       const id=++serial
-      return await new Promise(resolve=>{
+      const result=await new Promise(resolve=>{
         const timer=setTimeout(clear,envelope.payload?.op==='connection'?90000:30000)
         pending.set(id,result=>{
           clearTimeout(timer)
           pending.delete(id)
           resolve(auth.valid()?result:{error:'DENIED'})
         })
-        child.send({id,command:envelope.payload},err=>{if(err&&pending.has(id))clear()})
+        child.send({id,command},err=>{if(err&&pending.has(id))clear()})
       })
+      if(save&&!result.error){
+        if(!auth.valid()||!result.value?.data||envelope.payload.preview!==result.value.data)throw Error()
+        return {value:files.save(path,result.value.data)}
+      }
+      return result
     }catch{return {error:'DENIED'}}
   })
   return clear

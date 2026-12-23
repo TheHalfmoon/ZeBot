@@ -496,19 +496,43 @@
       const note=add(dialog,'p','chatTransferNote')
       note.setAttribute('role','status')
       const actions=add(dialog,'div','','z-row')
+      async function file(save){
+        const value=area.value
+        dialog.inert=true
+        try{
+          await flush()
+          const result=await api.run({op:save?'saveChatFile':'openChatFile',id:t.id,revision:state.revision,
+            ...(save?{preview:value}:{})})
+          if(!dialog.open||!area.isConnected||result.cancelled)return
+          if(save){
+            note.textContent=tr('Saved and checked the new file.','تم حفظ الملف الجديد والتحقق منه.')
+          }else{
+            area.value=result.data
+            area.oninput()
+            note.textContent=!available?tr('Choose a connected model before importing.','اختر نموذجًا متصلًا قبل الاستيراد.'):tr('Review this file before importing.','راجع هذا الملف قبل الاستيراد.')
+          }
+        }catch{note.textContent=save?tr('Could not confirm save. Check the selected folder for plain text copies before retrying. Use a new name on local storage.','تعذّر تأكيد الحفظ. تحقق من النسخ النصية بالمجلد قبل المحاولة باسم جديد على الجهاز.'):
+          tr('Cannot open this file. Check the chat format, size and contents.','لا يمكن فتح الملف. تحقق من التنسيق والحجم والمحتوى.')}
+        finally{dialog.inert=false}
+      }
+      const openFile=button(actions,'chatOpenFile',()=>file(false),'',tr('Open JSON','فتح JSON'))
+      const saveFile=button(actions,'chatSaveFile',()=>file(true),'',tr('Save new file','حفظ ملف جديد'))
+      saveFile.hidden=true
       const show=button(actions,'chatExport',async()=>{
-        show.disabled=area.disabled=true
+        openFile.disabled=show.disabled=area.disabled=true
         try{
           await flush()
           const result=await api.run({op:'export',id:t.id,revision:state.revision})
           if(!area.isConnected||!dialog.open)return
           area.value=result.data
           area.readOnly=true
+          openFile.hidden=true
+          saveFile.hidden=false
           copyButton(actions,result.data)
           note.textContent=tr('Export ready. Copy only to a trusted location.','التصدير جاهز. انسخ إلى مكان موثوق فقط.')
         }catch{
           note.textContent=tr('Export failed. Check size and sensitive content.','تعذّر التصدير. تحقق من الحجم والمحتوى الحساس.')
-          show.disabled=false
+          openFile.disabled=show.disabled=false
         }finally{area.disabled=false}
       },'',tr('Export this chat','تصدير هذه المحادثة'))
       const restore=button(dialog,'chatImport',()=>perform({op:'import',id:t.id,data:area.value}),'z-primary',
@@ -516,7 +540,7 @@
       restore.disabled=true
       const available=!!t.model&&!t.disconnected
       if(!available)note.textContent=tr('Choose a connected model before importing.','اختر نموذجًا متصلًا قبل الاستيراد.')
-      area.oninput=()=>{restore.disabled=!available||!area.value.trim();show.disabled=!!area.value}
+      area.oninput=()=>{restore.disabled=!available||!area.value.trim();openFile.disabled=show.disabled=!!area.value}
       add(dialog,'small','','',tr('Future messages can share this history with the selected local model. Nothing is sent on import.','قد تشارك الرسائل اللاحقة هذا السجل مع النموذج المحلي. لا يتم الإرسال عند الاستيراد.')+' '+t.model)
     },'',tr('Import or export chat','استيراد أو تصدير المحادثة'))
     button(dialog,'chatDelete',()=>{

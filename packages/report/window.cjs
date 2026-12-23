@@ -57,7 +57,18 @@ app.whenReady().then(async()=>{
   const ownerReady=Promise.withResolvers()
   const view=window.webContents
   const bridge=reportBridge(view,page)
-  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root})
+  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,
+    async selectTransfer(save){
+      if(chatSmoke)return join(testFolder,'chat-transfer.json')
+      const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
+      const filters=[{name:'ZeBot JSON',extensions:['json']}]
+      const choice=save?await dialog.showSaveDialog(window,{filters,defaultPath:'ZeBot-chat.json',
+        title:ar?'حفظ نسخة تجريبية في ملف جديد':'Save test chat to a new file',properties:['dontAddToRecent']}):
+        await dialog.showOpenDialog(window,{filters,title:ar?'اختر محادثة تجريبية':'Choose a test chat',
+          properties:['openFile','dontAddToRecent']})
+      if(!choice.canceled)return save?choice.filePath:choice.filePaths[0]
+    }
+  })
   app.once('before-quit',closeChat)
   view.setWindowOpenHandler(()=>({action:'deny'}))
   view.on('will-navigate',event=>event.preventDefault())

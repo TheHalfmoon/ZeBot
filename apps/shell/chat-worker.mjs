@@ -90,7 +90,7 @@ async function execute({id,command}){
       process.send?.({id,value:terminal})
       return
     }
-    if(!reading&&!['older','export','versions'].includes(command.op)){
+    if(!reading&&!['older','export','previewTransfer','versions'].includes(command.op)){
       revision=randomUUID()
       terminal=undefined
     }
