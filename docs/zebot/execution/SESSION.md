@@ -1,3 +1,7 @@
+# Windows checkpoint · 0.14.16-dev
+
+On codex/zebot-engineering, PR 1, [0.14.16](desktop-01416/README.md) passed a packaged memory and connection check. Application aff5a64d6201b7079ecedea8b7e80f92ee148b64 and test revision 75026cd0ea942dd8083fe71056b6ba7870c3cae2 have 19 focused checks. [0.14.15](desktop-01415/README.md) passed all five launches and detached 361 + 12 test partitions. Continue W19 single-use simulated consent, W11 group history and W04 provider integration with all [active gates](status.json) intact. No real hardware, personal data or hosted credentials were used.
+
 # Windows checkpoint · 0.14.14-dev
 
 Branch codex/zebot-engineering, PR 1. [Application ed0ea306b6a032fb276f9135ea610acc2314bc53](desktop-01414/README.md) passed all five packaged phases, 113 W11 tests and the deterministic benchmark. A checked invoice draft now excludes model text. [0.14.13](desktop-01413/README.md) tested stale memory views. [0.14.12](desktop-01412/README.md) passed the detached 357 workspace and 12 historical tests. See [competitive follow-ups](competitive/README.md). Continue live desktop owner binding, local adapter and worker interruption checks under the existing gates.

@@ -1,0 +1,20 @@
+✔ W06 session binds the current window, isolated document, sequence and idle lifetime (6.6347ms)
+✔ W06 checking a worker never extends a session or revives an invalid frame (0.3948ms)
+✔ W11 ollama discovers and streams Arabic over fixed loopback (63.4427ms)
+✔ W11 ollama-local discovers and streams Arabic over fixed loopback (14.6791ms)
+✔ W11 lmstudio discovers and streams Arabic over fixed loopback (12.3384ms)
+✔ W11 blocks remote aliases, redirects, unknown routes and unsolicited models before prompt delivery (13.1415ms)
+✔ W11 stop interrupts a live response and a cancelled prompt never starts (10.0066ms)
+✔ W11 rejects unfinished or malformed responses and bounds stalled discovery (193.3815ms)
+✔ W11 private authority checks cover discovery, metadata, dispatch and publication (14.3764ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (836.2764ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (275.904ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (455.7406ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2281.17
