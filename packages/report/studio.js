@@ -811,9 +811,10 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
           tr('Checked against a separate record on this computer.','تمت المطابقة مع سجل منفصل على هذا الجهاز.'):
           tr('Earlier profile · No separate recovery check.','ملف سابق · لا يوجد تحقق منفصل للاستعادة.')
         if(insert){
+          // Refresh sibling cards even when the composer is full.
+          draw()
           // Recheck scope, revision and content after edits, expiry or deletion.
           if(!items.some(m=>m.id===insert.id&&m.scope===insert.scope&&m.revision===insert.revision&&m.text===insert.text)){
-            draw()
             throw Error('Changed')
           }
           const block=(prompt.value?'\n\n':'')+insert.text

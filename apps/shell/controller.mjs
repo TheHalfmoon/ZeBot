@@ -50,7 +50,7 @@ export function controller(root,emit,adapter=local,authorize){
       active=undefined
       emit({state:final})
     }catch(error){
-      if(active===job)emit({state:stop(error.code==='DENIED'),error:error.code??'UNAVAILABLE'})
+      if(active===job)emit({state:stop(true),error:error?.code??'UNAVAILABLE'})
     }
   }
   async function run(command){

@@ -24,6 +24,8 @@ test('W30 only the local adapter can publish an answer, stopped streams cannot c
   assert.equal(calls[0].messages.at(-1).content,'One')
   const stopped=await c.run({op:'stop'})
   assert.equal(stopped.running,false)
+  assert.equal(stopped.messages.at(-1).content,'A')
+  assert.equal(stopped.messages.at(-1).interrupted,true)
   await c.run({op:'new'})
   await new Promise(resolve=>setImmediate(resolve))
   assert.equal((await c.run({op:'state'})).messages.length,0)
@@ -120,4 +122,26 @@ test('Direct chat remembers the selected history ceiling per conversation and ne
   assert.equal(old.current.bot.historyPairs,0)
   await c.run({op:'start',text:'later'})
   assert.deepEqual(calls.at(-1).slice(1),[{role:'user',content:'later'}])
+})
+
+test('W30 failed streams discard partial output before persistence even on transport loss',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-dropped-'))
+  const events=[]
+  const adapter={generate:async request=>{
+    request.onToken('partial receiver content')
+    throw Object.assign(Error('connection lost'),{code:'TRUNCATED'})
+  }}
+  let c=controller(root,event=>events.push(event),adapter)
+  t.after(()=>{c.close();rmSync(root,{recursive:true,force:true})})
+  await c.run({op:'configure',model:'m',provider:'ollama-local'})
+  await c.run({op:'start',text:'Synthetic question'})
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(events.at(-1).error,'TRUNCATED')
+  assert.equal(events.at(-1).state.messages.length,1)
+  c.close()
+  c=controller(root,()=>{},adapter)
+  const {messages}=await c.run({op:'state'})
+  assert.equal(messages.length,1)
+  assert.equal(messages[0].role,'user')
+  assert.ok(messages[0].interrupted)
 })
