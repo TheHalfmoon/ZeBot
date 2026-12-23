@@ -4,6 +4,7 @@ import {mkdtempSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {once,EventEmitter} from 'node:events'
+import {spawnSync} from 'node:child_process'
 import {DatabaseSync} from 'node:sqlite'
 import {openTeam,reserveLocal} from '../packages/teams/desktop.mjs'
 
@@ -94,4 +95,36 @@ test('W11 local allowance renews settled usage only, resists clock reversal',t=>
   assert.throws(reserve)
   clock.mock.mockImplementation(()=>now-86400000)
   assert.throws(reserve)
+})
+
+test('W11 abrupt owner exit retains holds, interrupts outstanding work and never repeats completed steps',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-team-cut-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true,maxRetries:4}))
+  // Exit from the second generation without calling close or signalling success.
+  const program=[
+    "import {openTeam} from './packages/teams/desktop.mjs'",
+    "let calls=0",
+    "const owner=openTeam(process.argv[1],()=>{},{async generate(){if(++calls===2)process.exit(73);return 'completed'}})",
+    "owner.run(JSON.parse(process.argv[2]),JSON.parse(process.argv[3]))"
+  ].join('\n')
+  const cut=spawnSync(process.execPath,['--input-type=module','-e',program,root,
+    JSON.stringify({...task,mode:'sequential'}),JSON.stringify(profiles)],{windowsHide:true,timeout:30000})
+  assert.equal(cut.status,73,cut.stderr.toString())
+  let replay=0
+  for(let i=0;i<2;i++){
+    const team=openTeam(root,()=>{},{async generate(){replay++;return 'unexpected'}})
+    try{
+      const result=team.run({op:'status'})
+      assert.equal(result.status,'interrupted')
+      assert.equal(result.running,false)
+      assert.equal(result.answer,'')
+      assert.deepEqual(result.steps.map(row=>row.status),['done','interrupted','interrupted','interrupted'])
+      assert.equal(result.steps[0].text,'completed')
+    }finally{team.close()}
+  }
+  assert.equal(replay,0)
+  const db=new DatabaseSync(join(root,'local-budgets.sqlite'),{readOnly:true})
+  try{
+    assert.deepEqual(db.prepare('SELECT status FROM team_holds ORDER BY rowid').all().map(r=>r.status),['settled','held'])
+  }finally{db.close()}
 })
