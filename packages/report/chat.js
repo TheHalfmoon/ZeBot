@@ -245,7 +245,19 @@
     button(head,closeId,()=>dialog.close(),'z-icon',tr('Close','إغلاق'),'close',true)
     dialog.showModal()
   }
+  function appendDraft(text,hint){
+    const block=(prompt.value?'\n\n':'')+text+'\n'
+    if(prompt.value.length+block.length>prompt.maxLength){
+      hint.textContent=tr('Shorten your draft and try again.','اختصر المسودة ثم أعد المحاولة.')
+      return
+    }
+    prompt.value+=block
+    changed()
+    dialog.close()
+    prompt.focus()
+  }
   function connectionMenu(){
+    const thread=state.current.id
     modal(tr('Connections','الاتصالات'),'connectionClose')
     const pane=add(dialog,'div','connectionPane')
     const header=add(pane,'div','','z-row')
@@ -267,7 +279,7 @@
     fixture.dir='ltr'
     for(const id of ['report-01','report-02','report-03'])fixture.add(new Option(id+'.json',id))
     const source=button(pane,'connectionSource',()=>request('source'),'',tr('Review source rows','مراجعة بنود المصدر'))
-    const preview=button(pane,'connectionPreview',()=>request('preview'),'',tr('Preview review prompt','معاينة طلب المراجعة'))
+    const preview=button(pane,'connectionPreview',()=>request('preview'),'',tr('Preview invoice prompt','معاينة طلب المراجعة'))
     const invoke=button(pane,'connectionInvoke',()=>request('invoke'),'z-primary',tr('Calculate net total','حساب الإجمالي الصافي'))
     const cancel=button(pane,'connectionCancel',()=>request('cancel'),'',tr('Cancel request','إلغاء الطلب'),'close')
     const result=add(pane,'div','connectionResult')
@@ -320,6 +332,12 @@
         const text=add(result,'div','connectionPrompt','studio-content',reply.preview)
         text.dir='auto'
         text.tabIndex=0
+        const append=button(result,'connectionAppend',()=>{
+          if(token!==sequence||!dialog.open||!append.isConnected||!connected||sample!==fixture.value||
+             state.current.id!==thread||prompt.disabled||busy)return
+          appendDraft(reply.preview,status)
+        },'z-primary',tr('Add to draft','إضافة إلى المسودة'))
+        append.disabled=prompt.disabled||busy
         result.scrollIntoView({block:'nearest'})
       }
       if(op==='source'&&connected&&available&&reply.source?.fixture===sample){
@@ -364,15 +382,7 @@
         const amount=value=>(value/10**doc.scale).toFixed(doc.scale)
         const lines=[doc.fixture+'.json · '+doc.currency,tr('Invoice | Gross | Discount','الفاتورة | الإجمالي | الخصم'),
           ...doc.rows.map(([invoice,gross,discount])=>[invoice,amount(gross),amount(discount)].join(' | '))]
-        const block=(prompt.value?'\n\n':'')+lines.join('\n')+'\n'
-        if(prompt.value.length+block.length>prompt.maxLength){
-          hint.textContent=tr('Shorten your draft and try again.','اختصر المسودة ثم أعد المحاولة.')
-          return
-        }
-        prompt.value+=block
-        changed()
-        dialog.close()
-        prompt.focus()
+        appendDraft(lines.join('\n'),hint)
       }catch{hint.textContent=tr('Select an unchanged sample invoice.','اختر ملف فاتورة تجريبية غير معدّل.')}
       finally{pending=false}
     }

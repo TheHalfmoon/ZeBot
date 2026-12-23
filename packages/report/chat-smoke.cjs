@@ -474,6 +474,8 @@ module.exports=async function(view,folder,phase){
         record('memory deleted',{image:await capture('deleted')})
         await click('#memoryClose')
       }
+      const priorDraft=await dom(()=>document.getElementById('chatPrompt').value)
+      await fill('chatPrompt','Review this sample')
       await click('#chatConnections')
       async function expect(code){
         for(let n=0;n<900;n++){
@@ -517,6 +519,16 @@ module.exports=async function(view,folder,phase){
       await click('#connectionRevoke')
       await expect('revoked')
       await click('#connectionConnect')
+      await expect('connected')
+      await click('#connectionPreview')
+      await expect('connected')
+      const preview=await dom(()=>document.getElementById('connectionPrompt').textContent)
+      await click('#connectionAppend')
+      const inserted=await dom(()=>document.getElementById('chatPrompt').value)
+      if(inserted!=='Review this sample\n\n'+preview+'\n')throw Error('Prompt draft mismatch')
+      record('appended without sending',{image:await capture('draft')})
+      await fill('chatPrompt',priorDraft)
+      await click('#chatConnections')
       await expect('connected')
       await click('#connectionRevoke')
       await expect('revoked')
