@@ -1,13 +1,13 @@
 // Trusted synthetic owner only. Reuse W13 connectAuthorized (N02/C24/C58),
 // W04 index.ts authorize and desktop.mjs report verification. See README.md.
-import {hash} from 'node:crypto'
+import {hash,randomUUID} from 'node:crypto'
 import {isDeepStrictEqual} from 'node:util'
 import {join} from 'node:path'
 import {isDecimal,isId} from '../policy/session.ts'
 import {readInvoice} from '../report/reader.ts'
 import {identifyInvoice,verifyReport} from '../report/index.ts'
 import {fixtures,sourceUri,verifySource,review,verifyPrompt} from './sources.mjs'
-import {connectAuthorized} from './session.mjs'
+import {connectAuthorized,sdk} from './session.mjs'
 
 function deny(){throw Error('Denied')}
 
@@ -64,18 +64,15 @@ function project({operation,target,name,input},reply){
 // A reconnect shares the owner's clock history. The owner must persist
 // revocation across process restarts when using a durable grant book.
 const observed=new WeakMap()
-export async function openLocalOperation(access,request){
+function bindGrant(access,request,controller,scopeFor){
   const {connections,connection,sessions,currentEpoch,ring,grants,ceiling,grantId,permit,now=Date.now}=access
   const identity=structuredClone(access.identity)
-  const approved=selection(request)
-  const {target,operation,name,input}=approved
-  const key=operation.split('/')[0]+'/'+name
-  const controller=new AbortController()
+  const {operation,name,input}=selection(request)
   const initial=structuredClone(grants.get(grantId))
   if(!initial||!isId(grantId)||initial.id!==grantId||!isDecimal(initial.version)||
     initial.parent!==undefined||initial.source!==undefined||initial.delegatedTo!==undefined||
     typeof permit!=='function')deny()
-  let lastTime=-1,session,busy=false
+  let lastTime=-1
   function requireGrant(){
     if(controller.signal.aborted)deny()
     const time=now()
@@ -86,12 +83,29 @@ export async function openLocalOperation(access,request){
     if(!resolved.ok)deny()
     const record=resolved.session
     if(!ring.lookup(record.applicationKeyRef,record.principal).ok)deny()
-    const checked=grants.check({grantId,capability:'mcp',operation,scope:localScope(record,{operation,name,input}),
+    const checked=grants.check({grantId,capability:'mcp',operation,scope:scopeFor(record,{operation,name,input}),
       subject:record.subject,targetPrincipal:record.principal},record,time,record.epoch,ceiling)
     if(!checked.ok&&checked.code==='EXPIRED'&&isDeepStrictEqual(grants.get(grantId),initial))
       grants.get(grantId).state='expired'
     if(!checked.ok||checked.grant.state!=='active'||!isDeepStrictEqual(initial,checked.grant))deny()
+    return resolved.identity
   }
+  function revokeGrant(){
+    const live=grants.get(grantId)
+    if(isDeepStrictEqual(live,initial))live.state='revoked'
+  }
+  return {requireGrant,revokeGrant}
+}
+
+export async function openLocalOperation(access,request){
+  const {connections,connection,sessions,currentEpoch,ring,permit}=access
+  const identity=structuredClone(access.identity)
+  const approved=selection(request)
+  const {target,operation,name,input}=approved
+  const key=operation.split('/')[0]+'/'+name
+  const controller=new AbortController()
+  const {requireGrant,revokeGrant}=bindGrant(access,request,controller,localScope)
+  let session,busy=false
   async function close(){
     controller.abort()
     await session?.close()
@@ -133,8 +147,7 @@ export async function openLocalOperation(access,request){
   return Object.freeze({
     close,
     async revoke(){
-      const live=grants.get(grantId)
-      if(isDeepStrictEqual(live,initial))live.state='revoked'
+      revokeGrant()
       await close()
     },
     discover:()=>perform(()=>{
@@ -147,4 +160,96 @@ export async function openLocalOperation(access,request){
       return project(approved,await session.invoke(operation,name,input,controller.signal))
     })
   })
+}
+
+// Owner opt-in for a single read-only local tool. No listener, arbitrary
+// peer, forwarding metadata, transport credentials or inherited grant.
+export function invoiceGatewayScope(session,request){
+  const approved=selection(request)
+  if(approved.target!=='reports'||approved.name!=='report_net')deny()
+  return 'mcp-inbound-'+hash('sha256',localScope(session,request))
+}
+
+export async function openInvoiceGateway(access,inboundId,request){
+  if(!isId(inboundId)||inboundId===access.grantId)deny()
+  const command=structuredClone(request)
+  const identity=structuredClone(access.identity)
+  const {permit}=access
+  const controller=new AbortController()
+  const pinned={...access,identity}
+  const inbound=bindGrant({...pinned,grantId:inboundId},command,controller,invoiceGatewayScope)
+  const forward=bindGrant(pinned,command,controller,localScope)
+  function check(operation){
+    forward.requireGrant()
+    const actor=inbound.requireGrant()
+    const envelope={version:1,request_id:randomUUID(),client_session_id:identity.handle,
+      workspace_id:actor.workspace,capability:'mcp',operation,target:'invoice-gateway',
+      arguments:{name:'preview_invoice',input:structuredClone(command.input)}}
+    if(permit(actor,envelope)!==true)deny()
+    inbound.requireGrant()
+    forward.requireGrant()
+  }
+  check('connect')
+  const {Server,InMemoryTransport}=await sdk('server')
+  check('connect')
+  const [transport,privateEnd]=InMemoryTransport.createLinkedPair()
+  const server=new Server({name:'zebot-invoice-preview',version:'1.0.0'},{capabilities:{tools:{}}})
+  let outbound,busy=false,closing
+  function close(){
+    if(!closing){
+      closing=Promise.resolve().then(async()=>{
+        await Promise.allSettled([outbound?.close(),server.close()])
+      })
+      controller.abort()
+    }
+    return closing
+  }
+  server.onclose=()=>{void close()}
+  try{
+    outbound=await openLocalOperation({...pinned,permit(actor,envelope){
+      inbound.requireGrant()
+      const allowed=permit(actor,envelope)
+      inbound.requireGrant()
+      return allowed===true
+    }},command)
+    // Register only this fixed projection. Never proxy the outbound catalog.
+    function handle(method,action){
+      server.setRequestHandler(method,async(...args)=>{
+        try{return await action(...args)}catch{deny()}
+      })
+    }
+    handle('tools/list',async({params})=>{
+      check('tools/list')
+      if(params?.cursor!==undefined)deny()
+      await outbound.discover()
+      check('tools/list')
+      return {tools:[{name:'preview_invoice',description:'Read the approved sample invoice total.',
+        inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true}}]}
+    })
+    handle('tools/call',async({params},extra)=>{
+      if(busy||params.name!=='preview_invoice'||!isDeepStrictEqual(params.arguments??{},{})||
+         Object.keys(params).some(k=>!['name','arguments'].includes(k)))deny()
+      busy=true
+      const signal=extra.mcpReq.signal
+      const cancel=()=>{void close()}
+      signal.addEventListener('abort',cancel,{once:true})
+      try{
+        check('tools/call')
+        signal.throwIfAborted()
+        const result=await outbound.invoke(command)
+        signal.throwIfAborted()
+        check('tools/call')
+        return {content:[{type:'text',text:JSON.stringify(result)}]}
+      }finally{
+        signal.removeEventListener('abort',cancel)
+        busy=false
+      }
+    })
+    await server.connect(privateEnd)
+    check('ready')
+    return Object.freeze({transport,close,get closed(){return controller.signal.aborted},async revoke(){inbound.revokeGrant();await close()}})
+  }catch{
+    await close()
+    deny()
+  }
 }
