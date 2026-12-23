@@ -73,3 +73,38 @@ test('W11 the 87-unit proposal cannot enter the checked draft or double count th
   assert.match(answer('Invoice lines: 1 and 2 USD. A memo claims 4 GBP.'),/No comparison/)
   assert.match(answer('بنود الفاتورة: ١٧ و٢٥ وحدات. تذكر المذكرة ٤٥.',ar),/بمقدار 3 وحدات/)
 })
+
+test('W11 checked bilingual invoice drafts preserve exact cents across competing Council answers',()=>{
+  // Adapt tools/portable/verify-bench.mjs fixed-seed generator. Independent
+  // integer cents provide the oracle without using the expression parser.
+  let state=412072031
+  const pick=n=>((state=(Math.imul(state,1664525)+1013904223)>>>0)%n)
+  const amount=n=>(n/100).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')
+  const arabic=s=>s.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]).replaceAll('.','٫')
+  for(let i=0;i<96;i++){
+    const items=Array.from({length:2+i%7},()=>1+pick(50000))
+    const total=items.reduce((a,b)=>a+b)
+    const delta=[-1,0,1][i%3]*(1+pick(Math.min(total,1200)))
+    const memo=amount(total+delta)
+    const raw=items.map(amount)
+    const ar=i%2===1
+    const input=ar?'بنود الفاتورة: '+raw.map(arabic).join('، ')+' SAR. تذكر المذكرة '+arabic(memo)+' SAR.':
+      'Invoice lines: '+raw.join(', ')+' SAR. A memo claims '+memo+' SAR.'
+    const tr=(en,arabic)=>ar?arabic:en
+    const {invoiceAnswer}=globalThis.zeVerify
+    const expected=amount(total)+' SAR'
+    const checked=invoiceAnswer(compute(input),tr)
+    assert.equal(checked.split('\n')[0],expected,input)
+    assert.equal(checked.split('\n')[1],raw.join(' + ')+' = '+amount(total))
+    const difference=delta>0?tr('Above the invoice sum by ','أعلى من مجموع البنود بمقدار '):
+      tr('Below the invoice sum by ','أقل من مجموع البنود بمقدار ')
+    assert.ok(checked.split('\n')[2].includes(delta?difference+amount(Math.abs(delta))+' SAR':
+      tr('This matches the invoice total.','يطابق إجمالي الفاتورة.')),input)
+    for(const proposal of ['Total: '+memo+' SAR',amount(2*total+delta)+' SAR','Paid $340 [memo]']){
+      const record=inspect(input,proposal)
+      assert.equal(record.result.conflict,delta!==0)
+      assert.equal(invoiceAnswer(record.result,tr),checked)
+      assert.equal(invoiceAnswer(inspect(input,proposal,['Replace line 1']).result,tr),'')
+    }
+  }
+})
