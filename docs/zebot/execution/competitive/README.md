@@ -2,7 +2,40 @@
 
 [Comparisons and acceptance scenarios](capabilities.csv) · [Source checks and revisions](sources.csv) · [Prior coverage](../coverage.md) · [Work-order state](../status.json)
 
-The 23 December 2026 review covers all 36 named references, two additional projects and selected earlier comparisons. Its 61 rows group into 26 user capabilities. Rows track evidence and test ideas. They confer no parity, production approval, comparative score or implementation credit. The comparison uses [ZeBot e0d56dc](https://github.com/TheHalfmoon/ZeBot/commit/e0d56dc6b8b611cd015557ab0b68e22ab694e5ef) as its baseline. Changes under development require their own evidence.
+The 23 December 2026 extension adds 29 comparisons to the original 61. The 90 comparisons now cover 46 user capability groups. None establishes competitive parity. CI001–061 retain their [original baseline](https://github.com/TheHalfmoon/ZeBot/commit/e0d56dc6b8b611cd015557ab0b68e22ab694e5ef). CI062–090 compare [0.13.7-dev](../SESSION.md) against public material. Platform describes the cited surface. Unknown tier means entitlement needs confirmation. Evidence dates are discovery dates. The status column records partial implementation, open work or identity uncertainty.
+
+## Historical reconciliation
+
+Run `python docs/zebot/execution/competitive/reconcile.py` with the pinned Git history available. It checks the [10,596 unique coverage IDs](https://github.com/TheHalfmoon/ZeBot/blob/1081db05ec18b636fd1541f176468c13dd113215/docs/zebot/final-plan/COVERAGE.csv) against [requirements](https://github.com/TheHalfmoon/ZeBot/blob/1081db05ec18b636fd1541f176468c13dd113215/docs/zebot/final-plan/REQUIREMENTS.csv), orders and current platform rows.
+
+| Historical population | Rows | Treatment |
+|---|---:|---|
+| Behaviors | 2,780 | 516 canonical groups. Keep 2,264 additional variants for platform or dependency testing. |
+| Other platform records | 3,986 | 2,573 catalog entries, 1,316 tools, 75 triggers, 9 capabilities, 7 fallbacks, 4 definitions and 2 resources. No inference of connected accounts. |
+| Indexed headings | 3,500 | 17 point to existing groups. 3,483 deferred topics contribute no group. |
+| Plan and curated entries | 330 | 302 V2 requirements and 28 curated items. These anchor requirements and add no behavior groups. |
+
+The first two rows already contain all 6,766 FP IDs. Across the entire register 7,113 records link to 330 distinct requirement IDs in the wider 2,054-row plan. The historical first-variant links yield 4,502 groups including catalog records. Neither this count nor the new comparisons is a delivery total. Keep the 46 comparison groups separate and join by prior ID where available. Semantically similar records without an established mapping remain separate evidence.
+
+## Integrated product mapping
+
+The following acceptance extensions use existing orders. Feature codes refer to the pinned requirements. Each extension remains open under its parent dependencies and [current gates](../engineering-gates.json). Group permissions still require W38. The [0.13.7 Council run](../desktop-0137/chat-reopen.json) illustrates why showing different figures cannot establish arithmetic correctness.
+
+| Ze capability | Anchor | Orders | Acceptance extension |
+|---|---|---|---|
+| Brain | I04, I11 | W12 W46 | Correct a linked preference and prove a restored snapshot cannot reintroduce it. |
+| Spaces | B24, G06 | W04 W12 W38 | Switch spaces and deny access to the former files, agents and accounts. |
+| Canvas | A12, K13 | W23 W26 | Edit and reopen a chart with its source links intact. |
+| Radar | E06, E07 | W16 W43 | Deduplicate two reports of one change and identify its source. |
+| Replay | J13 | W05 W08 W39 | Display an uncertain effect and disable unsupported undo. |
+| Teach | J06, J07 | W07 W22 | Capture a demonstration and reject replay until its permissions are reviewed. |
+| Router | C12, C13 | W11 W31 | Reject a cheaper model that violates privacy or lacks the required context. |
+| Marketplace | F35, J09 | W22 W33 | Preview a skill update and block an unreviewed grant expansion. |
+| Timeline | N09 | W05 W30 | Reopen a corrected task and show ordered, deduplicated events. |
+| Briefing | N01 | W09 W16 | Exclude a revoked calendar from the next weekly brief. |
+| Handoff | D22, E15 | W19 W35 W46 | Fence the previous owner before a new device can act. |
+| Compare | K12 | W11 W24 W28 | Compare identical inputs, latency and independently verified answers. Preserve the incorrect $340 output beside 42. |
+| Inbox | N07 | W08 W30 | Put decisions, failures and completions in one view and reject stale approval. |
 
 ## What should change the product
 

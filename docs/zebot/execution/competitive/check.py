@@ -43,6 +43,7 @@ def validate():
             linked = sources.get((ref, checked))
             check(linked and linked['http'] == '200' and linked['revision'] == source['revision'], ref)
     registry = list(rows(HERE / 'capabilities.csv'))
+    check({'platform', 'account_tier', 'baseline'} <= registry[0].keys(), 'Comparison scope')
     ids, features = set(), set()
     for row in registry:
         code = row['id']
