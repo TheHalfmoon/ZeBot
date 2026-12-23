@@ -81,4 +81,5 @@ dd code{font-size:12px;font-weight:400;user-select:all}
 #pendingList{width:100%;margin-top:8px}
 #taskRows{display:grid;gap:8px}
 #taskRows button{text-align:start}
-#taskInfo{color:var(--muted)}
+#taskInfo{color:var(--muted);margin-block:12px 18px}
+#query::placeholder{color:var(--muted);opacity:1}

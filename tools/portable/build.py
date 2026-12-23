@@ -21,7 +21,7 @@ NODE = Path('D:/zain-build/tools/node-v26.12.1-win-x64/node-v26.12.1-win-x64/nod
 # W02-UI.md release checksum and packages/report/desktop.mjs executable pin.
 ARCHIVE = '5099bdc11c6a78edff35851491c1f8228a1c2e844e1b376eee219402c42c6011'
 EXECUTABLE = '1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778'
-VERSION = '0.8.3-dev'
+VERSION = '0.8.4-dev'
 DEPENDENCIES = [
     'apps/inbox/index.ts', 'apps/inbox/report.ts',
     *('apps/owner/' + name for name in (
@@ -163,11 +163,16 @@ def build(preview):
     env['ZEBOT_REPORT_EVIDENCE'] = str(evidence)
     with smoke_directory() as temp:
         env.update(TEMP=temp, TMP=temp, APPDATA=temp, LOCALAPPDATA=temp)
-        run = subprocess.run([exe, '--smoke'], cwd=temp, env=env, timeout=260,
-                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                             creationflags=subprocess.CREATE_NO_WINDOW)
-    if run.returncode or b'W06 desktop smoke true' not in run.stdout:
-        raise ValueError(f'Unexpected smoke result {run.returncode}. {run.stdout[-1000:]!r}')
+        # Electron helpers may outlive the main process and retain inherited pipes.
+        # Wait for the tested executable, then inspect its bounded local log.
+        with tempfile.TemporaryFile(mode='w+b', dir=temp) as log:
+            run = subprocess.run([exe, '--smoke'], cwd=temp, env=env, timeout=260,
+                                 stdout=log, stderr=subprocess.STDOUT,
+                                 creationflags=subprocess.CREATE_NO_WINDOW)
+            log.seek(max(0, os.fstat(log.fileno()).st_size - 65536))
+            output = log.read(65536)
+    if run.returncode or b'W06 desktop smoke true' not in output:
+        raise ValueError(f'Unexpected smoke result {run.returncode}. {output[-1000:]!r}')
     for name in ('start.png', 'actions.png', 'tasks.png', 'paused.png', 'decision.png', 'preview.png', 'verified.png', 'arabic.png', 'desktop.json'):
         if not (evidence / name).stat().st_size:
             raise ValueError('Missing smoke artifact ' + name)

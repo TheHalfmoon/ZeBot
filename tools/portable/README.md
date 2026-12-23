@@ -1,8 +1,8 @@
-# ZeBot 0.8.0-dev for Windows x64
+# ZeBot development build for Windows x64
 
 This local, unsigned development folder runs the W06 report experience. Open **ZeBot.exe** only in a complete build folder with a successful `manifest.json`. Keep its runtime files and notices together. No separate Node installation, cloud account, administrator rights or installer is needed to run it. No external redistribution or production approval is implied.
 
-Choose English or Arabic and preview a controlled test report. Use Details to inspect the decision, pause, resume or approve once. Save and reopen it with the same report details. Cancel a pending preview or recover an interrupted operation. Use only bundled synthetic data. This build has no general chat, live inference or personal data support. The portable folder includes its own runtimes. Saved reports and Electron profile data remain on the computer under `%APPDATA%\ZeBot\synthetic-reports`. They are shared by local W06 builds.
+See manifest.json for the exact build version and source revision. Open Actions or press Ctrl+K to filter commands. Choose English or Arabic and preview a controlled test report. Use Details to inspect the decision, pause, resume or approve once. Save and reopen it with the same report details. Use Pending reports with the same sample selected to review a paused report after restart. Cancel a pending preview or recover an interrupted operation. Use only bundled synthetic data. This build has no general chat, live inference or personal data support. The portable folder includes its own runtimes. Saved reports and Electron profile data remain on the computer under `%APPDATA%\ZeBot\synthetic-reports`. They are shared by local W06 builds.
 
 ## Reproduce from the repository
 
