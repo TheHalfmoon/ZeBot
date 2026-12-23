@@ -1,0 +1,148 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T15:19:02.421Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T15:19:04.624Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "signed simulated preview",
+      "at": "2026-12-23T15:19:07.121Z",
+      "receipt": "Signed simulation passed · #1 · 87d28c14cacf7399 · Preview sample invoice · SAR 95.00",
+      "image": "chat-first-device.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T15:19:09.569Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T15:19:09.730Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-23T15:19:12.043Z",
+      "partial": "Tok",
+      "firstTextMs": 900,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-23T15:19:12.046Z",
+      "prompt": "What is the capital of Japan? Reply with the city followed by the code 129481. One line only.",
+      "answer": "Tokyo, 129481",
+      "interrupted": false,
+      "firstTextMs": 900,
+      "elapsedMs": 2312,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-23T15:19:13.079Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "129481",
+      "interrupted": false,
+      "firstTextMs": 847,
+      "elapsedMs": 1032,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-23T15:19:14.422Z",
+      "expectedCapital": "Tokyo",
+      "expectedCode": 129481,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T15:19:14.532Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-23T15:19:16.101Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "السماء يُظهر اللون الأبيض في يوم صافٍ.",
+      "interrupted": false,
+      "firstTextMs": 1517,
+      "elapsedMs": 1567,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-23T15:19:17.983Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T15:19:18.009Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-23T15:19:20.339Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-23T15:19:20.394Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-23T15:19:21.081Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1",
+      "interrupted": true,
+      "firstTextMs": 542,
+      "elapsedMs": 685,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-23T15:19:22.748Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-23T15:19:27.858Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1. One\n2. Two\n3. Three\n4. Four\n5. Five\n6. Six\n7. Seven\n8. Eight\n9. Nine\n10. Ten\n11. Eleven\n12. Twelve\n13. Thirteen\n14. Fourteen\n15. Fifteen\n16. Sixteen\n17. Seventeen\n18. Eighteen\n19. Nineteen\n20. Twenty\n21. Twenty-one\n22. Twenty-two\n23. Twenty-three\n24. Twenty-four\n25. Twenty-five",
+      "interrupted": false,
+      "firstTextMs": 349,
+      "elapsedMs": 5108,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-23T15:19:29.580Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T15:19:29.581Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "f9c25591e43cfcc0f6e8e46345d2a372f5098a4dcfd0aac192c6b83a2cf852e5"
+}

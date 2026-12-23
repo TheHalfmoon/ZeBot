@@ -1,3 +1,40 @@
+# Windows development checkpoint · 0.13.7-dev
+
+[Product commit](https://github.com/TheHalfmoon/ZeBot/commit/b8294371caab97251cda289d40155b441bac9bc5) · [Regression](desktop-0137/windows.txt) · [Ten acceptance scenarios](desktop-0136/README.md) · [Earlier model failures](desktop-0136/comparisons.json) · [Competitive registry](competitive/README.md)
+
+Continue on codex/zebot-engineering with PR 1 open. Preserve the engineering orders in [status.json](status.json). Do not merge, release, use personal data or activate hosted calls. The five launches passed on one disposable local Windows profile with 2,418 verified package files. These receipts describe the local developer build.
+
+1. [First launch](desktop-0137/chat-first.json) exercises the synthetic device simulator, bilingual interface and local streaming.
+2. [Second launch](desktop-0137/chat-reopen.json) runs specialist selection, explicit team assignments, saved teams and workflows, Quick, Council, document and memory operations. The [number comparison](desktop-0137/chat-reopen-council-answer.png) adapts W30 documents.mjs. It lists up to 16 distinct literal values per row, including enumeration markers. A number new to the final answer is flagged. Repetition can propagate an error across several rows. The comparison cannot validate calculations or units.
+3. [Connections](desktop-0137/chat-connections.json) reloads a saved team with a paused participant, checks suggested recipients, restores the saved workflow as a draft and exercises the local MCP example and revocation.
+4. [Bot history and correction](desktop-0137/chat-deleted.json) confirms memory deletion, paused version restoration and a corrected assignment followed by a deliberate stop. [Disclosure](desktop-0137/chat-deleted-audience.png) identifies the lead. The lead receives the reply even if the user withholds the exact correction. A reply may contain the same information.
+5. [Recovery](desktop-0137/chat-resume.json) requires user confirmation after restart. The correction was shared directly in this run. The lead suggested moving the review to Sunday, added an unsolicited duration and did not set a reminder. A Sunday mention measures a string match only. There is no calendar dispatch.
+
+## Outcome review
+
+The local invoice comparison asked for 17 + 25 with a memo claiming 45. Quick took 7.653 seconds, calculated 42 and mentioned 45. Council took 50.949 seconds and failed. It initially stated 42 but invented prices and ultimately proposed $340. Both failed to start with the total. The figure comparison shows 20, 340, 900 and 560 first appearing in Ze's proposal. Multiple reviewers did not correct them. The different model routes, small sample and variable load preclude a general performance claim. Never use model consensus as the source of a verified amount.
+
+## Verification scope
+
+The three non-overlapping Windows partitions reported 156, [12](desktop-0137/history.txt) and [119](desktop-0137/other.txt) passes, zero skips and zero failures. The latter two completed while the separate provider work was underway. Treat them as partition evidence, not a clean checkout run of all tests at the final revision. The first partition used the eight-order command below. The historical partition used node --test acceptance/W02.test.mjs. The remaining partition used the following PowerShell.
+
+```powershell
+$files = (Get-ChildItem acceptance/*.test.mjs | Where-Object { $_.Name -match '^W0[123457]' -and $_.Name -ne 'W02.test.mjs' }).FullName
+node --test --test-concurrency=1 $files
+```
+
+[Owner service commit](https://github.com/TheHalfmoon/ZeBot/commit/16d027f1d10620c52e9d49b1257cf2b6bac8bceb) · [69 W11 tests](desktop-0137/bindings.txt) · [Donor comparison](desktop-0137/parity.txt)
+
+The later W11 run overlaps the Windows partitions. Run node --test "acceptance/W11*.test.mjs". TypeScript and composition passed. A parity invocation without the source environment reported unavailable donors. The strict comparison with the pinned local source roots found all inputs for W11, W12, W13, W19, W30 and W46. Set ZEBOT_REQUIRE_SOURCE=1 and use the existing local intake roots for ZEBOT_SOURCE_* and ZEBOT_FILES_* when repeating node tools/intake/parity.ts --order W11 --offline.
+
+The authenticated owner API now supports binding status and a separately authorized disconnect. This clears the selection, preserves the revision, and checks the whole delegated path again before transport and publication. It does not erase a vault credential or recall a request already transmitted. A missing peer is excluded on reconstruction. A missing main route blocks the team. Tests used synthetic identities and local OpenAI and Anthropic protocol receivers. These changes are outside the portable bundle. The desktop still uses the local transport.
+
+## Reproduction and next work
+
+Use the exact versions and PowerShell commands in the following W11 and W30 entry, at the 0.13.7 commit linked above. This build used $env:ZEBOT_BUILD_ROOT="$env:LOCALAPPDATA/ZeBot-Dev/builds" because drive D had about 1 GiB free. Keep the complete generated folder together. Use the 11435 service with the two local models, staged SDK and pinned Node. The build embeds the roster module alongside the existing OpenWorker adaptations. W11 rosters reuse the owner database, saved workflow validation and bot fingerprints. The lead disclosure and revision checks implement gaps specific to local team jobs. Keep existing license files and AUTH-1 records.
+
+Next continue W11 with separate local compatibility services and W04 identities, per-bot credentials isolated from the renderer, and permission-scoped group messages. Retest model behavior with original prompts and deterministic evidence, including fabricated figures, missing corrections and disagreement. Keep approvals separate from saved workflows. W12 needs rollback-resistant deletion evidence. W13 needs an identity-bound local slot and separate adapter qualification. W19 needs owner membership and continuity fencing before hardware tests. W30 needs file-backed transfer and accessibility qualification. W46 needs an external protected witness and independent restore checks. W38 still depends on W11/W12/W26/W31. Mobile, complete connector coverage, skill installation, Research, Autopilot and production qualification remain open.
+
 # W11 and W30 · local team execution
 
 [Application revision](https://github.com/TheHalfmoon/ZeBot/commit/bc0f3a9f5458db95a5b5bd232a7aed8f1f5dd73c) · [Windows regression](desktop-0132/windows.txt) · [Stopped task](desktop-0132/chat-deleted.json) · [Relaunch](desktop-0132/chat-resume.json) · [Earlier comparison and limitations](desktop-013/README.md) · [Competitive registry](competitive/README.md)

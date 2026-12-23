@@ -471,7 +471,7 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "bc0f3a9f5458db95a5b5bd232a7aed8f1f5dd73c",
+      "testedCommit": "16d027f1d10620c52e9d49b1257cf2b6bac8bceb",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -481,7 +481,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -516,7 +516,19 @@
         "desktop-013/chat-deleted.json",
         "desktop-0132/windows.txt",
         "desktop-0132/chat-deleted.json",
-        "desktop-0132/chat-resume.json"
+        "desktop-0132/chat-resume.json",
+        "desktop-0136/README.md",
+        "desktop-0136/comparisons.json",
+        "desktop-0137/windows.txt",
+        "desktop-0137/history.txt",
+        "desktop-0137/other.txt",
+        "desktop-0137/parity.txt",
+        "desktop-0137/chat-first.json",
+        "desktop-0137/chat-reopen.json",
+        "desktop-0137/chat-connections.json",
+        "desktop-0137/chat-deleted.json",
+        "desktop-0137/chat-resume.json",
+        "desktop-0137/bindings.txt"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
@@ -1072,7 +1084,7 @@
         "C09"
       ],
       "state": "in-progress",
-      "testedCommit": "bc0f3a9f5458db95a5b5bd232a7aed8f1f5dd73c",
+      "testedCommit": "b8294371caab97251cda289d40155b441bac9bc5",
       "commands": [
         "node --test acceptance/W30.test.mjs",
         "node tools/intake/parity.ts --order W30 --offline",
@@ -1082,7 +1094,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node --test \"acceptance/W30*.test.mjs\""
       ],
-      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately.",
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed.",
       "failures": [
         "Stale phase and competing writer regression corrected",
         "Package exceeded report target in first run. Repeat passed. Performance qualification open.",
@@ -1119,7 +1131,18 @@
         "desktop-013/chat-deleted.json",
         "desktop-0132/windows.txt",
         "desktop-0132/chat-deleted.json",
-        "desktop-0132/chat-resume.json"
+        "desktop-0132/chat-resume.json",
+        "desktop-0136/README.md",
+        "desktop-0136/comparisons.json",
+        "desktop-0137/windows.txt",
+        "desktop-0137/history.txt",
+        "desktop-0137/other.txt",
+        "desktop-0137/parity.txt",
+        "desktop-0137/chat-first.json",
+        "desktop-0137/chat-reopen.json",
+        "desktop-0137/chat-connections.json",
+        "desktop-0137/chat-deleted.json",
+        "desktop-0137/chat-resume.json"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],

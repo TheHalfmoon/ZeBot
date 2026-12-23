@@ -1,0 +1,44 @@
+{
+  "phase": "deleted",
+  "started": "2026-12-23T15:22:09.169Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T15:22:11.105Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "deletion persisted",
+      "at": "2026-12-23T15:22:16.501Z",
+      "image": "chat-deleted-empty.png"
+    },
+    {
+      "step": "chat round trip",
+      "at": "2026-12-23T15:22:18.978Z",
+      "history": "1e2bc926eb97b3dd2cce0c994de57979ada757b0813190dba1e311c450a506f0",
+      "turns": 4,
+      "image": "chat-deleted-imported.png"
+    },
+    {
+      "step": "version comparison",
+      "at": "2026-12-23T15:22:21.585Z",
+      "image": "chat-deleted-versions.png"
+    },
+    {
+      "step": "assistant restored and resumed",
+      "at": "2026-12-23T15:22:21.754Z"
+    },
+    {
+      "step": "correction audience",
+      "at": "2026-12-23T15:22:24.195Z",
+      "audience": "The lead receives replies that may repeat your change. Also send the exact change to the lead for this run · Ze · Ollama · 11435 · qwen2.5-coder:1.5b",
+      "image": "chat-deleted-audience.png"
+    },
+    {
+      "step": "corrected task stopped",
+      "at": "2026-12-23T15:22:24.492Z"
+    }
+  ],
+  "completed": true
+}

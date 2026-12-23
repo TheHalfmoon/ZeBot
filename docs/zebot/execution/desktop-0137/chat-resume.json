@@ -1,0 +1,47 @@
+{
+  "phase": "resume",
+  "started": "2026-12-23T15:22:28.606Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T15:22:30.523Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "review before resumption",
+      "at": "2026-12-23T15:22:32.951Z",
+      "review": "Resume unfinished workCompleted replies will be reused. New local requests may consume additional units. Review the task below. Pending calls · 2 · Atlas · Ollama · 11435 · llama3.2:3b / Ze · Ollama · 11435 · qwen2.5-coder:1.5bAtlas · Ollama · 11435 · llama3.2:3b · Shared with the lead · Move the review to Sunday.Replies may repeat changes to the lead · Ze · Ollama · 11435 · qwen2.5-coder:1.5bConfirm and resume",
+      "image": "chat-resume-resume.png"
+    },
+    {
+      "step": "revised task completed",
+      "at": "2026-12-23T15:22:39.304Z",
+      "steps": [
+        {
+          "name": "Ze",
+          "model": "Contributor · Ollama · 11435 · qwen2.5-coder:1.5b · Reserved units 2499 · 1549 ms · Independently check for errors, risks and unsupported assumptions.",
+          "status": "Done",
+          "response": "Set aside 30 minutes to review the project updates and make notes."
+        },
+        {
+          "name": "Atlas",
+          "model": "Contributor · Ollama · 11435 · llama3.2:3b · Reserved units 5121 · 2127 ms · Move the review to Sunday.",
+          "status": "Done",
+          "response": "Consider setting a reminder for Sunday to review the week's progress and plan for the upcoming week."
+        },
+        {
+          "name": "Ze",
+          "model": "Lead · Ollama · 11435 · qwen2.5-coder:1.5b · Reserved units 2918 · 1880 ms",
+          "status": "Done",
+          "response": "Set aside 30 minutes to review the project updates and make notes. Consider moving the review to Sunday to ensure thorough completion."
+        }
+      ],
+      "answer": "Set aside 30 minutes to review the project updates and make notes. Consider moving the review to Sunday to ensure thorough completion.",
+      "shown": "Check the answer against this change · Shared with the lead · AtlasMove the review to Sunday.",
+      "mentionsSunday": true,
+      "image": "chat-resume-revised.png"
+    }
+  ],
+  "completed": true
+}
