@@ -33,3 +33,21 @@ test('W30 only the local adapter can publish an answer, stopped streams cannot c
   assert.equal(events.at(-1).state.messages.at(-1).content,'AB')
   assert.ok(!calls[1].messages.some(m=>m.content==='One'))
 })
+
+test('Cancelled prompts and malformed streams never enter later context',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-interrupt-'))
+  const events=[],calls=[]
+  const c=controller(root,e=>events.push(e),{generate:async request=>{
+    calls.push(request)
+    request.onToken(calls.length===1?'bad\0text':'ok')
+    return 'ok'
+  }})
+  t.after(()=>{c.close();rmSync(root,{recursive:true,force:true})})
+  await c.run({op:'configure',model:'m',provider:'ollama-local'})
+  await c.run({op:'start',text:'do not replay'})
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(events.at(-1).state.running,false)
+  assert.equal(events.at(-1).state.messages[0].interrupted,true)
+  await c.run({op:'start',text:'next'})
+  assert.deepEqual(calls[1].messages.filter(m=>m.role!=='system'),[{role:'user',content:'next'}])
+})

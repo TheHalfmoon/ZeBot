@@ -163,6 +163,7 @@
     const {current}=state,bot=current.bot
     title.textContent=current.title||tr('New chat','محادثة جديدة')
     prompt.placeholder=prompt.ariaLabel=tr('Message ','راسل ')+bot.name
+    if(state.current.disconnected)note.textContent=tr('Model disconnected. Open model settings to reconnect.','النموذج غير متصل. افتح إعدادات النموذج لإعادة الاتصال.')
     label(model,bot.model||tr('Choose model','اختيار نموذج'),'settings')
     if(bot.model)model.title=providers[bot.provider]+' · '+bot.model
     bots.replaceChildren()
@@ -253,6 +254,10 @@
       act(custom?{op:'bot',...route,name:name.value,instructions:instructions.value,...(mode==='edit'?{id:bot.id}:{})}:{op:'configure',...route})
     },'z-primary',tr('Save model','حفظ النموذج'))
     if(custom)label(apply,tr('Save bot','حفظ المساعد'))
+    if(!custom&&bot.model)button(dialog,'chatConnection',()=>{
+      dialog.close()
+      act({op:state.current.disconnected?'reconnect':'disconnect'})
+    },'',state.current.disconnected?tr('Reconnect · ','إعادة الاتصال · ')+bot.model:tr('Disconnect · ','قطع الاتصال · ')+bot.model)
     let scan=0
     async function discover(){
       const request=++scan
@@ -391,7 +396,7 @@
     prompt.disabled=locked
     send.hidden=!!state?.running
     stop.hidden=!state?.running
-    send.disabled=locked||(!prompt.value.trim()&&!!state?.current.bot.model)
+    send.disabled=locked||!!state?.current.disconnected||(!prompt.value.trim()&&!!state?.current.bot.model)
     stop.disabled=busy
     status.textContent=state?.running?tr('Responding…','جارٍ الرد…'):busy?tr('Working…','جارٍ التنفيذ…'):''
     if(state&&!state.current.bot.model)label(send,tr('Choose model','اختيار نموذج'),'settings',true)
@@ -399,7 +404,15 @@
   function error(reason){
     problem.replaceChildren()
     if(!reason)return
-    add(problem,'span','','',tr('Could not complete this request. Check the local server and selected model.','تعذّر إكمال الطلب. تحقّق من الخادم المحلي والنموذج المحدد.'))
+    if(['STALE','OFFLINE','DENIED'].includes(reason.message??reason)){
+      add(problem,'span','','',tr('Session changed. Reload before continuing. Copy any unsaved draft first.','تغيرت الجلسة. انسخ أي مسودة غير محفوظة ثم أعد التحميل.'))
+      button(problem,'',()=>location.reload(),'',tr('Reload','إعادة تحميل'))
+      return
+    }
+    const code=reason.message??reason
+    if(code==='MODEL_UNAVAILABLE')add(problem,'span','','',tr('The selected model is unavailable. Check the server and find models again.','النموذج المحدد غير متاح. تحقق من الخادم ثم ابحث عن النماذج مجددًا.'))
+    else if(code==='TIMEOUT')add(problem,'span','','',tr('The local server took too long. Retry when ready.','استغرق الخادم المحلي وقتًا طويلًا. أعد المحاولة عندما يكون جاهزًا.'))
+    else add(problem,'span','','',tr('Could not complete this request. Check the local server and selected model.','تعذّر إكمال الطلب. تحقّق من الخادم المحلي والنموذج المحدد.'))
     if(state&&!state.running)button(problem,'',()=>setup('configure'),'',tr('Model settings','إعدادات النموذج'))
     else button(problem,'',()=>act({op:'state'}),'',tr('Reload','إعادة تحميل'))
   }
@@ -414,7 +427,12 @@
     if(!dirty)return saving
     const text=prompt.value
     dirty=false
-    saving=saving.catch(()=>{}).then(()=>api.run({op:'draft',text})).catch(e=>{dirty=true;throw e})
+    const source=state
+    saving=saving.catch(()=>{}).then(async()=>{
+      if(source!==state)throw Error('STALE')
+      const result=await api.run({op:'draft',text,revision:source.revision})
+      if(source===state)source.revision=result.revision
+    }).catch(e=>{if(source===state)dirty=true;throw e})
     return saving
   }
   let generation=0
@@ -432,9 +450,9 @@
     error(null)
     controls()
     try{
-      await flush()
+      if(command.op!=='state')await flush()
       if(command.op!=='stop')partial=''
-      const next=await api.run(command)
+      const next=await api.run({...command,revision:state?.revision})
       if(token!==generation)return
       if(command.op!=='state')search.value=''
       load(next)
@@ -447,7 +465,7 @@
     }
   }
   function submit(){
-    if(!state.current.bot.model)return setup('configure')
+    if(state.current.disconnected||!state.current.bot.model)return setup('configure')
     if(prompt.value.trim())act({op:'start',text:prompt.value})
   }
   prompt.maxLength=32768
@@ -474,6 +492,7 @@
     }
   },true)
   api.listen(event=>{
+    if(event.error==='OFFLINE'){generation++;error(event.error);return}
     if(typeof event.delta==='string'){
       partial+=event.delta
       if(stream){stream.append(event.delta);if(jump.hidden)end()}

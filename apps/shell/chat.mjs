@@ -18,6 +18,7 @@ function route(provider,model){
       !/^[\w][\w.:+/@-]{0,255}$/.test(model)||model.includes('://'))throw Error('Invalid local model')
   return {provider,model}
 }
+const binding=bot=>JSON.stringify([bot.id,bot.provider,bot.model])
 const key=id=>'zebot:composer-draft:v1:'+id
 
 export function openChat(root){
@@ -55,6 +56,7 @@ export function openChat(root){
   }
   try{
     db.exec(`PRAGMA locking_mode=EXCLUSIVE;PRAGMA synchronous=FULL;PRAGMA secure_delete=ON;
+      CREATE TABLE IF NOT EXISTS disconnected(binding TEXT PRIMARY KEY) STRICT;
       CREATE TABLE IF NOT EXISTS bots(id TEXT PRIMARY KEY,payload TEXT NOT NULL) STRICT;
       CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,title TEXT,bot TEXT,pinned INTEGER,archived INTEGER) STRICT;
       CREATE TABLE IF NOT EXISTS focus(id TEXT,running INTEGER) STRICT;
@@ -68,9 +70,16 @@ export function openChat(root){
         create(ze)
       }
       // The exclusive writer died or shut down. Never replay an interrupted call.
+      markInterrupted()
       db.exec('UPDATE focus SET running=0')
     })
   }catch(error){db.close();throw error}
+  function markInterrupted(){
+    db.exec(`UPDATE turns SET payload=json_set(payload,'$.interrupted',json('true'))
+      WHERE scope=(SELECT id FROM focus WHERE running=1)
+        AND seq=(SELECT max(seq) FROM turns WHERE scope=(SELECT id FROM focus WHERE running=1))
+        AND json_extract(payload,'$.role')='user'`)
+  }
   function state(){
     const {id,running}=db.prepare('SELECT id,running FROM focus').get()
     const bots=db.prepare('SELECT payload FROM bots ORDER BY rowid').all().map(row=>JSON.parse(row.payload))
@@ -79,7 +88,8 @@ export function openChat(root){
       return {id:row.id,title:row.title,pinned:!!row.pinned,archived:!!row.archived,botId:bot.id}
     })
     const bot=JSON.parse(db.prepare('SELECT bot FROM threads WHERE id=?').get(id).bot)
-    const current={...threads.find(row=>row.id===id),bot,name:bot.name,provider:bot.provider,
+    const disconnected=!!db.prepare('SELECT 1 FROM disconnected WHERE binding=?').get(binding(bot))
+    const current={disconnected,...threads.find(row=>row.id===id),bot,name:bot.name,provider:bot.provider,
       model:bot.model,instructions:bot.instructions}
     const draft=db.prepare('SELECT payload FROM drafts WHERE scope=?').get(key(id))?.payload??''
     const messages=db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq').all(id)
@@ -97,6 +107,13 @@ export function openChat(root){
       const {id,bot}=current
       if(running!==(op==='finish'||op==='abort'))throw Error('Generation state changed')
       switch(op){
+        case 'disconnect':
+          if(!bot.model)throw Error('Choose a model first')
+          db.prepare('INSERT OR IGNORE INTO disconnected VALUES(?)').run(binding(bot))
+          break
+        case 'reconnect':
+          db.prepare('DELETE FROM disconnected WHERE binding=?').run(binding(bot))
+          break
         case 'new': create(botById(command.botId??bot.id));break
         case 'select': select(text(command.id,64));break
         case 'rename':
@@ -136,6 +153,7 @@ export function openChat(root){
         }
         case 'start':
         case 'retry':{
+          if(current.disconnected)throw Error('Model disconnected')
           if(!bot.model)throw Error('Choose a model first')
           route(bot.provider,bot.model)
           let target=id,index=messages.length,value=command.text
@@ -159,6 +177,7 @@ export function openChat(root){
         case 'abort':{
           const interrupted=op==='abort'
           const content=text(command.text??'',1048576,interrupted)
+          if(interrupted)markInterrupted()
           if(content.trim())append(id,messages.length+1,{role:'assistant',content,...(interrupted?{interrupted:true}:{})})
           db.exec('UPDATE focus SET running=0')
           break

@@ -1,0 +1,88 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {fork} from 'node:child_process'
+import {once} from 'node:events'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+
+function fixture(t){
+  const root=mkdtempSync(join(tmpdir(),'ze-channel-'))
+  let worker,serial=0
+  const pending=new Map()
+  const frames=[]
+  async function close(){
+    if(!worker?.connected)return
+    const exited=once(worker,'exit')
+    worker.disconnect()
+    await exited
+  }
+  t.after(async()=>{await close();rmSync(root,{recursive:true,force:true,maxRetries:4})})
+  async function launch(){
+    await close()
+    worker=fork(new URL('../apps/shell/chat-worker.mjs',import.meta.url),[root],{
+      windowsHide:true,execArgv:['--permission','--allow-fs-read='+process.cwd(),'--allow-fs-read='+root,'--allow-fs-write='+root]
+    })
+    worker.on('message',frame=>{
+      frames.push(frame)
+      if(frame.event)return
+      pending.get(frame.id)?.resolve(frame)
+      pending.delete(frame.id)
+    })
+    worker.on('exit',code=>{
+      for(const p of pending.values())p.reject(Error('Worker exit '+code))
+      pending.clear()
+    })
+  }
+  function send(op,revision,args={}){
+    const id=++serial
+    return new Promise((resolve,reject)=>{
+      pending.set(id,{resolve,reject})
+      worker.send({id,command:{op,revision,...args}})
+    })
+  }
+  return {launch,send,frames}
+}
+
+test('W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread',async t=>{
+  const {launch,send}=fixture(t)
+  await launch()
+  const initial=(await send('state')).value
+  assert.ok(initial.revision)
+  assert.equal((await send('state')).value.revision,initial.revision)
+  assert.equal((await send('new')).error,'STALE')
+  const results=await Promise.all([send('new',initial.revision),send('delete',initial.revision)])
+  const next=results[0].value
+  assert.notEqual(next.revision,initial.revision)
+  assert.equal(results[1].error,'STALE')
+  assert.equal((await send('draft',initial.revision,{text:'wrong thread'})).error,'STALE')
+  assert.equal((await send('state')).value.draft,'')
+  await launch()
+  assert.equal((await send('delete',next.revision)).error,'STALE')
+  const restored=(await send('state')).value
+  assert.notEqual(restored.revision,next.revision)
+  assert.equal(restored.current.id,next.current.id)
+  assert.equal(restored.threads.length,2)
+  assert.equal((await send('draft',restored.revision,{text:'fresh'})).value.draft,'fresh')
+  assert.notEqual((await send('models',undefined,{provider:'invalid'})).error,'STALE')
+})
+
+test('W30 immediate adapter refusal cannot publish a later stale running state',async t=>{
+  const {launch,send,frames}=fixture(t)
+  await launch()
+  const initial=(await send('state')).value
+  // Rejected by local.safeName before discovery. No network access is granted.
+  const configured=(await send('configure',initial.revision,{provider:'ollama',model:'synthetic-cloud'})).value
+  const start=await send('start',configured.revision,{text:'Controlled failure'})
+  const current=(await send('state')).value
+  const terminal=frames.find(frame=>frame.event?.state)
+  assert.equal(terminal.event.error,'MODEL_UNAVAILABLE')
+  assert.equal(terminal.event.state.running,false)
+  assert.ok(terminal.event.state.revision)
+  assert.notEqual(terminal.event.state.revision,configured.revision)
+  assert.deepEqual(current,terminal.event.state)
+  if(frames.indexOf(terminal)<frames.indexOf(start))assert.deepEqual(start.value,current)
+  else assert.notEqual(start.value.revision,current.revision)
+  assert.equal((await send('stop',configured.revision)).error,'STALE')
+  assert.equal((await send('state')).value.messages.length,1)
+})

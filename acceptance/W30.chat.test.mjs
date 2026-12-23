@@ -25,7 +25,7 @@ test('Standalone Ollama remains a distinct pinned local route across restart and
   assert.deepEqual(state.messages,[{role:'user',content:'مرحبا Ze'}])
   const stopped=run('abort',{text:''})
   assert.equal(stopped.running,false)
-  assert.deepEqual(stopped.messages,state.messages)
+  assert.deepEqual(stopped.messages,[{...state.messages[0],interrupted:true}])
   assert.equal(restart().current.bot.provider,'ollama-local')
   assert.deepEqual(run('configure',route).messages,[])
 })
@@ -93,4 +93,16 @@ test('W30 stopped or interrupted generations never replay and retries branch at 
   const regenerated=run('retry')
   assert.equal(regenerated.messages.at(-1).content,'two')
   assert.equal(regenerated.current.bot.model,route.model)
+})
+
+test('Model disconnection follows a pinned bot route across restart without affecting other bots',t=>{
+  const {run,restart}=setup(t)
+  const ze=run('configure',route).current
+  run('disconnect')
+  assert.equal(restart().current.disconnected,true)
+  assert.throws(()=>run('start',{text:'blocked'}))
+  assert.equal(run('bot',{...route,name:'Other',instructions:''}).current.disconnected,false)
+  run('select',{id:ze.id})
+  assert.equal(run('reconnect').current.disconnected,false)
+  assert.ok(run('start',{text:'continue'}).running)
 })

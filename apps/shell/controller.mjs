@@ -14,11 +14,23 @@ export function controller(root,emit,adapter=local){
   }
   async function stream(state,job){
     const {model,provider,instructions}=state.current.bot
-    const messages=state.messages.filter(m=>!m.interrupted).map(({role,content})=>({role,content}))
+    // Only whole completed pairs plus the explicitly requested prompt.
+    // Bound transport before serialization. Never replay stopped attempts.
+    const turns=state.messages
+    const messages=[turns.at(-1)]
+    let bytes=Buffer.byteLength(JSON.stringify(messages))
+    for(let i=turns.length-2;i>0&&messages.length<511;i--){
+      const reply=turns[i],question=turns[i-1]
+      if(reply.role!=='assistant'||reply.interrupted||question.role!=='user'||question.interrupted)continue
+      bytes+=Buffer.byteLength(JSON.stringify([question,reply]))
+      if(bytes>900000||reply.content.length>262144)break
+      messages.unshift(question,reply)
+    }
     messages.unshift({role:'system',content:instructions?.trim()||'You are Ze, a helpful local assistant. Reply in the language of the question. You cannot perform external actions.'})
     try{
       const text=await adapter.generate({model,provider,messages,signal:job.abort.signal,onToken:delta=>{
         if(active!==job)return
+        if(typeof delta!=='string'||delta.includes('\0'))throw Error('Malformed output')
         job.text+=delta
         if(job.text.length>1048576)throw Error('Response limit')
         emit({delta})
@@ -35,6 +47,12 @@ export function controller(root,emit,adapter=local){
     if(!command||typeof command.op!=='string'||['abort','finish'].includes(command.op))throw Error('Denied')
     if(command.op==='models')return adapter.models(command.provider)
     if(command.op==='stop')return stop()
+    if(command.op==='reconnect'){
+      const {current}=store.run()
+      if(!current.disconnected||!(await adapter.models(current.provider)).includes(current.model))
+        throw Object.assign(Error('Model unavailable'),{code:'MODEL_UNAVAILABLE'})
+      if(current.id!==store.run().current.id)throw Error('Changed conversation')
+    }
     const state=store.run(command)
     if(['start','retry'].includes(command.op)){
       active={abort:new AbortController(),text:''}

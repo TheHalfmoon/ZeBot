@@ -6,7 +6,7 @@ exports.installChat=function({ipcMain,view,bridge,root}){
   const pending=new Map()
   function clear(){
     valid=null
-    for(const settle of pending.values())settle({error:'UNAVAILABLE'})
+    for(const settle of pending.values())settle({error:'OFFLINE'})
     pending.clear()
     const old=child
     child=null
@@ -24,7 +24,7 @@ exports.installChat=function({ipcMain,view,bridge,root}){
         else clear()
       }else pending.get(message.id)?.(message)
     })
-    for(const name of ['error','exit'])worker.once(name,()=>{if(child===worker)clear()})
+    for(const name of ['error','exit'])worker.once(name,()=>{if(child===worker){if(valid?.())view.send('chat:event',{error:'OFFLINE'});clear()}})
   }
   for(const name of ['did-start-navigation','render-process-gone','destroyed'])view.on(name,clear)
   ipcMain.handle('chat',async(event,envelope)=>{
