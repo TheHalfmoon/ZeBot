@@ -165,6 +165,7 @@ test('W11 C11 lifetime expires across owner rebuild and cannot reopen on clock r
 })
 
 for(const [provider,path] of [
+  ['ollama','/v1/chat/completions'],['lmstudio','/v1/chat/completions'],
   ['deepseek','/v1/chat/completions'],['xai','/v1/chat/completions'],
   ['gemini','/v1beta/openai/chat/completions'],['openrouter','/api/v1/chat/completions'],
   ['openai-compatible','/v1/chat/completions']
@@ -185,6 +186,8 @@ for(const [provider,path] of [
   assert.deepEqual(released,['Hello'])
 })
 for(const [label,change] of [
+  ['cloud model',{provider:'ollama',model:'demo:cloud'}],
+  ['hosted LM Studio',{provider:'lmstudio',endpoint:'https://example.invalid/v1/chat/completions'}],
   ['path mismatch',{provider:'openrouter'}],
   ['unknown version',{provider:'deepseek',version:'v2'}],
   ['hosted endpoint',{provider:'gemini',endpoint:'https://example.invalid/v1beta/openai/chat/completions'}],
@@ -272,3 +275,31 @@ test('W11 ancestor disconnect during leaf key lookup blocks transmission',async 
   assert.deepEqual(released,[])
   assert.equal(editor.binding('ze').configured,false)
 })
+
+for(const saved of [true,false])for(const edge of ['prompt','key','registry','permit','configure','expiry']){
+  test('W11 rechecks ancestor authority after '+edge+' with preferences '+saved,async t=>{
+    const {access,profiles,seen,released,run}=await setup(t)
+    const config={...access,preferences:saved?access.preferences:undefined}
+    let lookups=0
+    config.prompt=input=>{
+      if(edge==='prompt')access.ring.lock('oskey:ze')
+      return access.prompt(input)
+    }
+    config.key=(...args)=>{
+      lookups++
+      if(edge==='permit')config.permit=()=>false
+      if(edge==='configure')config.configure=()=>false
+      if(edge==='expiry'){
+        const late=Date.now()+21000
+        t.mock.method(Date,'now',()=>late)
+      }
+      if(edge==='key')access.ring.lock('oskey:ze')
+      if(edge==='registry')profiles[0].selection.enabled=false
+      return access.key(...args)
+    }
+    await assert.rejects(run('peer','delegated',config),/held/)
+    assert.equal(lookups,edge==='prompt'?0:1)
+    assert.deepEqual(seen,[])
+    assert.deepEqual(released,[])
+  })
+}

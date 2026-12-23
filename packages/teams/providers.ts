@@ -29,6 +29,8 @@ type Access = {
 // Explicit compatibility routes for trusted local contract receivers only.
 // No endpoint guessing, redirects, automatic retries or fallback accounts.
 const compatible=new Map([
+  ['lmstudio','/v1/chat/completions'],
+  ['ollama','/v1/chat/completions'],
   ['deepseek','/v1/chat/completions'],
   ['xai','/v1/chat/completions'],
   ['openrouter','/api/v1/chat/completions'],
@@ -37,6 +39,10 @@ const compatible=new Map([
 ])
 
 function supported(route:Route){
+  // Reuse local.mjs safeName for owner-pinned local compatibility servers.
+  if((route.provider==='ollama'||route.provider==='lmstudio')&&
+     (route.model.length>256||!/^[a-z0-9_][a-z0-9_./:@+-]*$/i.test(route.model)||
+      /(?:^|[-.:/@_])cloud(?:$|[-.:/@_])|ollama\.com|\.\./i.test(route.model)))return false
   if(route.version!=='v1')return false
   const url=new URL(route.endpoint)
   if(route.provider==='anthropic')return url.pathname==='/v1/messages'
@@ -157,13 +163,23 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       return [{...bot,selection:saved.selection}]
     }).map(bot=>({...bot,delegates:bot.delegates.filter(id=>!missing.has(id))}))
   }
+  const pinned=new Map(profiles.map(b=>[b.id,structuredClone(b.selection)]))
   const active=new Map<string,readonly string[]>()
   function bound(path:readonly string[]|undefined){
-    if(!choices)return true
-    if(!path?.length||path.some(id=>choices.read(id)?.revision!==revisions.get(id)))return false
-    // Recheck all revisions together after policy callbacks have returned.
-    const lookup=db.prepare("SELECT revision FROM bot_choices WHERE workspace=? AND bot=? AND digest<>''")
-    return path.every(id=>revisions.has(id)&&lookup.get(workspace,id)?.revision===revisions.get(id))
+    if(!path?.length||!initial)return false
+    if(choices&&path.some(id=>choices.read(id)?.revision!==revisions.get(id)))return false
+    // A later policy or vault callback can revoke an earlier participant.
+    // Inspect the whole path again, including sessions without saved choices.
+    const available=access.available()
+    if(caller()?.scope!==initial.scope)return false
+    const lookup=choices&&db.prepare("SELECT revision FROM bot_choices WHERE workspace=? AND bot=? AND digest<>''")
+    return path.every(id=>{
+      const route=pinned.get(id)
+      if(!route||!access.ring.lookup(route.credential,initial.principal).ok)return false
+      const matches=available.filter(r=>r.instanceId===route.instanceId&&r.model===route.model)
+      return matches.length===1&&isDeepStrictEqual(matches[0],route)&&
+        (!lookup||revisions.has(id)&&lookup.get(workspace,id)?.revision===revisions.get(id))
+    })
   }
   const current=(bot:Bot)=>{
     if(!choices)return true
@@ -181,7 +197,7 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
           access.configure(actor.principal,b.id,structuredClone(b.selection))===true) &&
         access.permit(actor.principal,q,chain)===true
     },
-    async dispatch(input,signal){
+    async dispatch(input,signal,recheck){
       const route=input.route
       const anthropic=route.provider==='anthropic'
       if(!supported(route))throw Error('Unsupported route')
@@ -192,12 +208,12 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       const system=[input.persona,input.instructions,input.language].join('\n')
       const user={role:'user',content:text}
       const actor=caller()
+      const check=()=>bound(active.get(input.request))
+      recheck(check)
       if (!actor || !access.ring.lookup(route.credential,actor.principal).ok) throw Error('Denied')
       const key=access.key(actor.principal,workspace,input.bot,structuredClone(route))
-      if (!key || !/^[!-~]+$/.test(key) || !caller() ||
-          !access.ring.lookup(route.credential,actor.principal).ok ||
-          !access.available().some(r=>isDeepStrictEqual(r,route)) ||
-          !bound(active.get(input.request))) throw Error('Denied')
+      if (!key || !/^[!-~]+$/.test(key))throw Error('Denied')
+      recheck(check)
       const headers:Record<string,string>={'content-type':'application/json'}
       if (anthropic) {
         headers['x-api-key']=key
@@ -236,7 +252,7 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       const result=await team.run(q)
       const answer=pending.get(q.request)
       if (!answer || !caller() || !result.artifacts.includes('response') ||
-          !bound(q.path)) throw Error('Denied')
+          !bound(q.path) || Date.now()>=q.expires) throw Error('Denied')
       return {...result,artifacts:[access.release(q,answer)]}
     } finally {
       pending.delete(q.request)

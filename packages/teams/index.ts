@@ -25,7 +25,7 @@ export type Dispatch = {
   persona:string, instructions:string, language:string,
   tools:string[], permissions:string[], connections:string[]
 }
-export type Adapter = (input:Dispatch, signal:AbortSignal)=>Promise<{
+export type Adapter = (input:Dispatch, signal:AbortSignal, recheck:(bound:()=>boolean)=>void)=>Promise<{
   tokens:number, cost:number, artifacts:string[]
 }>
 export interface Owner {
@@ -122,7 +122,15 @@ export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], ow
           request:q.request,bot:bot.id,route,memoryScope,intent:q.intent,evidence:q.evidence,
           tokens:q.tokens,maxCost,persona:bot.persona,instructions:bot.instructions,language:bot.language,
           tools:intersect('tools'),permissions:intersect('permissions'),connections:intersect('connections')
-        }),signal)
+        }),signal,bound=>{
+          signal.throwIfAborted()
+          resolve(q)
+          if(!bound())throw Error('Denied')
+          budget.deadline()
+          // A synchronous vault call can outlast the deadline before timers run.
+          if(Date.now()>=expires)throw Error('Expired')
+          signal.throwIfAborted()
+        })
         signal.throwIfAborted()
         resolve(q)
         budget.deadline()
