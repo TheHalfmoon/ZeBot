@@ -1,3 +1,7 @@
+# W46 synthetic owner recovery · e9bbae89
+
+Branch codex/zebot-engineering, PR 1. [Dispatch and settlement](desktop-01420/witness/README.md) use W05 and an independent synthetic witness. Preserve the pending receipt after any uncertain outcome. Follow [the coordinator contract](../../../packages/fencing/README.md) for independent lookup and signed settlement. Continue protected W04 binding, interruption and handover tests alongside the five other [active orders](status.json). The packaged application remains [0.14.20-dev](desktop-01420/README.md). Gate B and Gate C remain held and NB12 stays deferred.
+
 # Windows checkpoint · 0.14.20-dev
 
 Branch codex/zebot-engineering, PR 1. [Application a9014639e77323be8d0eeee9a1be7678a6220bff](desktop-01420/README.md) passed five launches. [Owner service 8fdca0d7145e8509eb3f04752a8fc1ca4887464b](../../../packages/mcp/README.md) passed 43 SDK checks. Preserve [0.14.18 restart failure](desktop-01418/README.md), [0.14.19 transport failure evidence](desktop-01419/README.md) and the [0.14.17 signed simulation](desktop-01417/README.md). Reproduce using the portable verifier and pinned offline SDK stage. Keep all [active orders and gates](status.json). Continue W11 provider ownership, W12 and W46 recovery cuts, W13 scoped operation qualification, W19 device consent and W30 interaction checks. Desktop testing remains synthetic and does not qualify mobile, hardware, hosted accounts or release.

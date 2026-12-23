@@ -1,0 +1,130 @@
+[
+  {
+    "order": "W11",
+    "localBlobMatches": [
+      "C02",
+      "C11",
+      "C12",
+      "C34",
+      "C47",
+      "C54",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": []
+  },
+  {
+    "order": "W12",
+    "localBlobMatches": [
+      "C23",
+      "C31",
+      "C32",
+      "C53",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": []
+  },
+  {
+    "order": "W13",
+    "localBlobMatches": [
+      "C24",
+      "C58",
+      "C59",
+      "C62",
+      "C70",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": []
+  },
+  {
+    "order": "W19",
+    "localBlobMatches": [
+      "C03",
+      "C19",
+      "C24",
+      "C25",
+      "C26",
+      "C27",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": []
+  },
+  {
+    "order": "W30",
+    "localBlobMatches": [
+      "C08",
+      "C09",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": []
+  },
+  {
+    "order": "W46",
+    "localBlobMatches": [
+      "C14",
+      "C18",
+      "C26",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": []
+  }
+]

@@ -1,0 +1,14 @@
+✔ Ze Verify keeps the independent invoice total through the recorded $340 failure (12.5804ms)
+✔ Ze Verify refuses unsupported invoice interpretations and ambiguous dates (63.0807ms)
+✔ Ze Verify screens numerical context, unsupported citations, actions and stale corrections (1.4512ms)
+✔ W11 the recorded Council memo substitution is not treated as a citation or a checked total (1.727ms)
+✔ W11 the 87-unit proposal cannot enter the checked draft or double count the memo (1.8666ms)
+✔ W11 checked bilingual invoice drafts preserve exact cents across competing Council answers (29.3364ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.2077
