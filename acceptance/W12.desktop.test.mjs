@@ -144,3 +144,36 @@ test('W12 desktop resumes initial head publication and leaves abandoned first at
   assert.ok(existsSync(head)&&!existsSync(staged))
   assert.throws(()=>openDesktopMemories(root+':stream'))
 })
+
+test('W12 Windows explicit duration survives reopen and observed expiry survives clock reversal',windows,t=>{
+  const parent=mkdtempSync(join(tmpdir(),'ze-expiry-'))
+  const root=join(parent,'profile')
+  mkdirSync(root)
+  const start=Date.now(),day=86400000
+  t.mock.timers.enable({apis:['Date'],now:start})
+  let store=openDesktopMemories(root)
+  t.after(()=>{store.close();rmSync(parent,{recursive:true,force:true,maxRetries:5})})
+  const run=(command,bot='ze')=>store.run(command,bot).items
+  const reopen=()=>{store.close();store=openDesktopMemories(root)}
+  const [note]=run({op:'add',scope:'bot',text:'Preview the example schedule.'})
+  const edit={op:'edit',id:note.id,revision:1,text:'Preview the revised example schedule.'}
+  for(const days of [0,366,0.5,'7',null])assert.throws(()=>run({...edit,days}))
+  t.mock.timers.tick(day)
+  const [edited]=run(edit)
+  assert.equal(edited.expires,start+30*day)
+  const change={...edit,revision:2,days:7}
+  assert.throws(()=>run(change,'other'))
+  const [shorter]=run(change)
+  assert.equal(shorter.expires,start+8*day)
+  reopen()
+  assert.deepEqual(run({op:'list'}),[shorter])
+  assert.throws(()=>run(change))
+  t.mock.timers.tick(7*day-1)
+  assert.deepEqual(run({op:'list'}),[shorter])
+  t.mock.timers.tick(1)
+  assert.deepEqual(run({op:'list'}),[])
+  t.mock.timers.setTime(start+day)
+  reopen()
+  assert.deepEqual(run({op:'list'}),[])
+  assert.throws(()=>run({...change,revision:3,days:30}))
+})

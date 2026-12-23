@@ -692,7 +692,43 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const search=input(panel,tr('Search memories','البحث في الذكريات'),'input','memorySearch',200)
     search.type='search'
     const list=add(panel,'div','memoryItems')
-    let items=[],loading=false,editing=null,confirming=null
+    let items=[],loading=false,editing=null,confirming=null,expiryTimer
+    // Refresh the visible projection after suspension or a clock jump.
+    // The owner still decides expiry and checks revisions on every operation.
+    function prune(){
+      clearTimeout(expiryTimer)
+      if(!dialog.open||!panel.isConnected)return
+      const now=Date.now()
+      const visible=items.filter(item=>Number.isSafeInteger(item.expires)&&item.expires>now)
+      const removed=visible.length!==items.length
+      items=visible
+      if(editing&&!items.some(item=>item.id===editing.id&&item.revision===editing.revision)){
+        editing=null
+        text.value=''
+        scope.value='bot'
+        days.value='30'
+        status.textContent=tr('This memory expired or changed.','انتهت صلاحية هذه الذكرى أو تغيرت.')
+      }
+      if(removed){
+        confirming=null
+        draw()
+      }
+      if(items.length){
+        const delay=items.reduce((ms,item)=>Math.min(ms,item.expires-now),60000)
+        expiryTimer=setTimeout(checkExpiry,delay)
+      }
+      return removed
+    }
+    function checkExpiry(){
+      if(prune()&&!loading)void request({op:'list'})
+    }
+    window.addEventListener('focus',checkExpiry)
+    document.addEventListener('visibilitychange',checkExpiry)
+    dialog.addEventListener('close',()=>{
+      clearTimeout(expiryTimer)
+      window.removeEventListener('focus',checkExpiry)
+      document.removeEventListener('visibilitychange',checkExpiry)
+    },{once:true})
     search.oninput=()=>{confirming=null;draw()}
     text.oninput=controls
     function controls(){
@@ -757,6 +793,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         const result=await api.memory(command)
         if(!dialog.open||!panel.isConnected||getState()?.current.id!==current.id)return
         items=result.items
+        prune()
         continuity.dataset.state=result.continuity
         continuity.textContent=result.continuity==='separate'?
           tr('Checked against a separate record on this computer.','تمت المطابقة مع سجل منفصل على هذا الجهاز.'):

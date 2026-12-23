@@ -498,6 +498,21 @@ module.exports=async function(view,folder,phase){
       const revised=await expiration()
       if(!(revised>=earliest&&revised<=Date.now()+7*86400000&&revised<initialExpiry))throw Error('Wrong expiry')
       record('edited memory duration',{image:await capture('duration')})
+      await click('.memory-edit')
+      // Advance only this hidden renderer for one synchronous focus event.
+      // The owner keeps real time, so its next list still has the note.
+      const cleared=await dom(deadline=>{
+        const clock=Date.now
+        try{
+          Date.now=()=>deadline
+          window.dispatchEvent(new Event('focus'))
+          return !document.getElementById('memoryText').value&&
+            !document.getElementById('memoryItems').querySelector('article')
+        }finally{Date.now=clock}
+      },revised)
+      if(!cleared)throw Error('Expired projection remained visible')
+      await wait('owner confirmed current note',s=>s.editable&&s.memory?.includes('Edited itinerary'))
+      record('stale renderer cleared on focus')
       await click('#memoryClose')
       await click('#chatMemory')
       await wait('reloaded duration',s=>s.editable&&s.memory?.includes('Edited itinerary'))
