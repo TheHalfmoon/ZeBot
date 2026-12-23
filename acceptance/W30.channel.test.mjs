@@ -6,7 +6,7 @@ import {mkdtempSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 
-function fixture(t){
+function fixture(t,challenge){
   const root=mkdtempSync(join(tmpdir(),'ze-channel-'))
   let worker,serial=0
   const pending=new Map()
@@ -25,7 +25,8 @@ function fixture(t){
     })
     worker.on('message',frame=>{
       if(frame.authorityCheck){
-        worker.send({authorityReply:frame.authorityCheck})
+        if(challenge)challenge(worker,frame.authorityCheck)
+        else worker.send({authorityReply:frame.authorityCheck})
         return
       }
       frames.push(frame)
@@ -118,4 +119,19 @@ test('W19 simulated device grants expire on worker restart even when the device 
   assert.equal((await devices(revoke)).error,'STALE')
   assert.ok((await devices({...probe,revision:next.revision})).error)
   assert.equal((await devices({...revoke,revision:next.revision})).value.items.length,0)
+})
+
+test('W30 renderer payloads cannot authorize local discovery or block unrelated state reads',{timeout:30000},async t=>{
+  const received=Promise.withResolvers()
+  const {launch,send}=fixture(t,(worker,nonce)=>{
+    worker.send({authorityReply:'different'})
+    received.resolve(nonce)
+  })
+  await launch()
+  const initial=(await send('state')).value
+  const pending=send('models',undefined,{provider:'ollama-local'})
+  const nonce=await received.promise
+  const state=await send('state',initial.revision,{authorityReply:nonce})
+  assert.equal(state.value.revision,initial.revision)
+  assert.equal((await pending).error,'DENIED')
 })
