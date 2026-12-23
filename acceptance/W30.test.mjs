@@ -23,7 +23,7 @@ function setup(t){
     return store
   }
   t.after(()=>{all.forEach(s=>s.close());inbox.close();owner.close();rmSync(root,{recursive:true,force:true})})
-  return {owner,open,view:inbox.view('desktop')}
+  return {root,owner,open,view:inbox.view('desktop')}
 }
 test('AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12',t=>{
   const {open,owner}=setup(t)
@@ -115,4 +115,37 @@ test('The waiting check holds the conversation writer through W08 authorization'
   assert.equal(a.decision(view,ticket,'approve').state,'approved')
   assert.ok(attempts>=2)
   assert.equal(b.progress(1,{task:'race',revision:1,phase:'checking',text:'checking'}).seq,2)
+})
+
+test('W30 indexed last 50 of 100k turns, exclusive pagination and stale scope',async t=>{
+  const {root,open,owner}=setup(t)
+  const thread=open()
+  thread.draft(0,'sample','en')
+  thread.send(1)
+  const {DatabaseSync}=await import('node:sqlite')
+  const db=new DatabaseSync(join(root,'thread.sqlite'))
+  try{
+    db.exec(`BEGIN;
+      WITH RECURSIVE n(i) AS (VALUES(3) UNION ALL SELECT i+1 FROM n WHERE i<100000)
+      INSERT INTO turns SELECT scope,i,json_set(payload,'$.seq',i) FROM turns,n WHERE seq=2;
+      UPDATE drafts SET seq=100000;
+      COMMIT`)
+  }finally{db.close()}
+  const ms=[]
+  for(let i=0;i<100;i++){
+    const start=performance.now()
+    const page=thread.recent()
+    ms.push(performance.now()-start)
+    assert.equal(page.events.length,50)
+    assert.equal(page.events[0].seq,99951)
+    assert.equal(page.events.at(-1).seq,100000)
+  }
+  t.diagnostic('100 page reads in ms '+JSON.stringify(ms.map(x=>+x.toFixed(3))))
+  t.diagnostic('nearest rank p95 ms '+ms.toSorted((a,b)=>a-b)[94])
+  assert.equal(thread.recent(99951).events.at(-1).seq,99950)
+  assert.deepEqual(thread.recent(1).events,[])
+  assert.throws(()=>thread.recent(100002))
+  assert.deepEqual(open({thread:'other'}).recent().events,[])
+  owner.revokeSession('alice')
+  assert.throws(()=>thread.recent())
 })

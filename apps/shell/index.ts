@@ -77,6 +77,18 @@ export function openConversation(settings:Settings){
   return {
     close(){if(db.isOpen)db.close()},
     read,
+    // Indexed backward pagination. before is exclusive, returned rows are chronological.
+    recent(before?:number){
+      return transaction(false,()=>{
+        const state=head()
+        const end=before??state.seq+1
+        if(!Number.isSafeInteger(end)||end<1||end>state.seq+1)deny()
+        const rows=db.prepare('SELECT payload FROM turns WHERE scope=? AND seq<? ORDER BY seq DESC LIMIT 50')
+          .all(scope,end).map(row=>JSON.parse(String(row.payload)) as Event)
+        if(rows.length!==Math.min(50,end-1)||rows.some((row,i)=>row.seq!==end-i-1))deny()
+        return {...state,events:rows.reverse()}
+      })
+    },
     draft(expected:number,text:string,language:Language){
       return append(expected,'draft',draft=>{
         if(!textOK(text)||!['en','ar'].includes(language))deny()
