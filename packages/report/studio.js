@@ -1,7 +1,7 @@
 // Reuse chat.js dialog, field and OpenWorker composer adaptations. See
 // labs/owner-spike/ui/notices/OpenWorker-LICENSE.txt. New owner projections
 // keep task output separate from chats and insert memory only on request.
-window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api,getState}){
+window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,field,tr,api,getState}){
   const prompt=chat.querySelector('#chatPrompt')
   const links=add(sidebar,'div','studioLinks')
   sidebar.querySelector('#chatConnections').before(links)
@@ -101,6 +101,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     void request({op:'list'})
   }
   function showTeams(){
+    const originalThread=getState().current.id
     const panel=pane(teams.textContent,'team',tr(
       'Synthetic data only. Selected bots receive the task. The lead combines their replies.',
       'بيانات تجريبية فقط. يتلقى المساعدون المحددون المهمة ويجمع القائد ردودهم.'))
@@ -453,6 +454,13 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const final=add(panel,'div','teamFinal')
     add(final,'h3','','',tr('Combined answer','الإجابة الموحّدة'))
     const verification=add(final,'aside','teamVerify','ze-check')
+    let reviewed
+    const useTotal=button(final,'teamUseTotal',()=>{
+      if(!reviewed||reviewed.result!==displayed||loading||running||prompt.disabled||
+        !dialog.open||!panel.isConnected||getState()?.current.id!==originalThread)return
+      appendDraft(reviewed.text,notice)
+    },'',tr('Add checked calculation to draft','إضافة الحساب المتحقق منه إلى المسودة'))
+    useTotal.hidden=true
     const proposal=add(final,'details','teamProposal')
     const proposalLabel=add(proposal,'summary','','',tr('Model proposal · Unverified','اقتراح النموذج · غير متحقق منه'))
     const answer=add(proposal,'div','teamAnswer','studio-content')
@@ -483,6 +491,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     }
     function controls(){
       const locked=loading||running
+      useTotal.disabled=locked||prompt.disabled
       leave.disabled=locked
       groups.inert=locked||groupBusy
       saved.inert=save.disabled=locked
@@ -592,6 +601,9 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       final.firstChild.textContent=result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
       const scoped=result.context?.length||!window.proposeTeam.taskOnly(list)
       const checked=result.answer&&window.zeVerify.render(verification,scoped?'':result.task,result.answer,list.filter(s=>s.corrected).map(s=>s.assignment),tr)
+      const calculation=window.zeVerify.invoiceAnswer(checked,tr)
+      reviewed=calculation?{text:calculation,result}:null
+      useTotal.hidden=!reviewed
       proposal.open=!checked
       proposalLabel.setAttribute('aria-label',result.answer&&list.length?
         proposalLabel.textContent+' · '+participant(list.at(-1)):proposalLabel.textContent)

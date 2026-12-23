@@ -850,7 +850,7 @@
     if(!source||source!==state)throw Error('STALE')
     return api.run({op,command,revision:source.revision})
   }
-  const context={chat,sidebar,dialog,modal,button,add,field,tr,getState:()=>state,act,render,
+  const context={chat,appendDraft,sidebar,dialog,modal,button,add,field,tr,getState:()=>state,act,render,
     api:{...api,devices:scoped('devices'),team:scoped('team'),memory:scoped('memory')}}
   studio=window.installStudio(context)
   documents=window.installDocuments(context)

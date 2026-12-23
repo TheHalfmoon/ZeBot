@@ -55,3 +55,21 @@ test('W11 the recorded Council memo substitution is not treated as a citation or
   assert.ok(!inspect(task,'Total: 17 + 25 = 42 units').issues.includes('different'))
   assert.deepEqual(claims('12. Price 3 USD [memo]\n13. No price').map(c=>c.value),['3'])
 })
+
+test('W11 the 87-unit proposal cannot enter the checked draft or double count the memo',()=>{
+  const {invoiceAnswer}=globalThis.zeVerify
+  const en=(a,b)=>a,ar=(a,b)=>b
+  const proposal='Based on the given evidence, the correct total of the invoice lines and memo is 87 units.'
+  const {result,issues}=inspect(task,proposal)
+  assert.ok(issues.includes('different'))
+  const draft=invoiceAnswer(result,en)
+  assert.ok(draft.startsWith('42 units'))
+  assert.ok(draft.includes('Above the invoice sum by 3 units'))
+  assert.ok(!draft.includes('87'))
+  assert.equal(invoiceAnswer(inspect(task,proposal,['Use the updated figures']).result,en),'')
+  const answer=(s,tr=en)=>invoiceAnswer(compute(s),tr)
+  assert.match(answer('Invoice lines: 0.1 and 0.2 SAR. A memo claims 0.29 SAR.'),/Below the invoice sum by 0.01 SAR/)
+  assert.match(answer('Invoice lines: 1 and 2 kg. A memo claims 3.0 kg.'),/matches/)
+  assert.match(answer('Invoice lines: 1 and 2 USD. A memo claims 4 GBP.'),/No comparison/)
+  assert.match(answer('بنود الفاتورة: ١٧ و٢٥ وحدات. تذكر المذكرة ٤٥.',ar),/بمقدار 3 وحدات/)
+})

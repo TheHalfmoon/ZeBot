@@ -65,6 +65,26 @@
     }
     return rows
   }
+  // A memo is a competing claim, never another invoice line. Derive this
+  // explanation solely from compute() and the exact W06 calculator.
+  function reconcile(result,tr){
+    if(!result?.source||!result.memo)return ''
+    const unit=s=>s.toLowerCase().replace(/^units$/,'unit')
+    const memo=result.memo+' '+result.memoUnit
+    const prefix=tr('Memo claim · ','ادعاء المذكرة · ')+memo+'. '
+    if(unit(result.unit)!==unit(result.memoUnit))
+      return prefix+tr('Different units. No comparison made.','الوحدات مختلفة. لم تتم المقارنة.')
+    const delta=window.zeCalculate('('+result.memo+') - ('+result.value+')')?.value
+    if(!delta)return prefix.trim()
+    if(delta==='0')return prefix+tr('This matches the invoice total.','يطابق إجمالي الفاتورة.')
+    return prefix+(delta.startsWith('-')?tr('Below the invoice sum by ','أقل من مجموع البنود بمقدار '):
+      tr('Above the invoice sum by ','أعلى من مجموع البنود بمقدار '))+
+      delta.replace(/^-/,'')+' '+result.unit+tr('. The memo is not a line item.','. المذكرة ليست بندًا في الفاتورة.')
+  }
+  function invoiceAnswer(result,tr){
+    if(!result?.source)return ''
+    return [result.value+' '+result.unit,result.expression+' = '+result.value,reconcile(result,tr)].filter(Boolean).join('\n')
+  }
   function inspect(task,answer='',corrections=[]){
     const result=corrections.length?null:compute(task)
     const mentions=claims(answer)
@@ -76,7 +96,8 @@
           const plain=digits(answer).replaceAll('**','')
           const declared=plain.match(/^\s*([+-]?\d+(?:\.\d+)?)\s+(?:units?\b|وحدات)/i)||
             plain.match(/(?:^|[.!?\n]\s+|\bbut\s+)(?:final answer:\s*)?(?:the\s+)?(?:(?:correct |invoice |final )?total\b|المجموع|الإجمالي)\s*(?:is|هو|[:=])\s*([+-]?\d+(?:\.\d+)?)(?!\d|[.,]\d|\s*[+*/-])/i)
-          if(declared&&scalar(declared[1])!==scalar(result.value))issues.add('different')
+          const combined=plain.match(/\b(?:correct |invoice |final )?total (?:of|for) (?:the )?invoice lines and (?:the )?memo (?:is|equals)\s*([+-]?\d+(?:\.\d+)?)(?!\d|[.,]\d|\s*[+*/-])/i)
+          if([declared,combined].some(m=>m&&scalar(m[1])!==scalar(result.value)))issues.add('different')
         }
         const allowed=[result.value,...claims(result.value).map(c=>c.value),...claims(task).map(c=>c.value)].map(scalar)
         if(!digits(answer).includes(result.value)||(/^\d+(\.\d+)?$/.test(result.value)&&
@@ -112,7 +133,7 @@
       line('strong',[result.value,result.unit].filter(Boolean).join(' ')).className='ze-value'
       line('div',result.expression)
       if(result.source)line('small',tr('Invoice lines · ','بنود الفاتورة · ')+result.source)
-      if(result.memo)line('div',tr('Memo claim · ','ادعاء المذكرة · ')+result.memo+' '+result.memoUnit)
+      if(result.memo)line('div',reconcile(result,tr))
     }
     const labels={
       conflict:tr('The memo conflicts with the invoice lines.','تتعارض المذكرة مع بنود الفاتورة.'),
@@ -129,5 +150,5 @@
     for(const issue of issues)line('div',labels[issue]).className='ze-warning'
     return result
   }
-  window.zeVerify={compute,claims,inspect,render}
+  window.zeVerify={invoiceAnswer,compute,claims,inspect,render}
 })()
