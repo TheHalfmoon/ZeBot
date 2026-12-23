@@ -385,6 +385,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     add(final,'h3','','',tr('Combined answer','الإجابة الموحّدة'))
     const answer=add(final,'div','teamAnswer','studio-content')
     answer.dir='auto'
+    const figures=add(final,'details','teamFigures')
     const updates=add(final,'div','teamUpdates')
     const saveName=input(final,tr('Workflow name','اسم مسار العمل'),'input','teamSaveName',80)
     const save=button(final,'teamSave',async()=>{
@@ -502,6 +503,25 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         if(details.lastChild.textContent!==item.text)details.lastChild.textContent=item.text||''
       })
       final.firstChild.textContent=result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
+      figures.replaceChildren()
+      figures.open=false
+      const comparison=result.answer&&list.length>1&&window.proposeTeam.figures(result.task,list)
+      figures.hidden=!comparison
+      if(comparison){
+        const format=values=>values.length?values.slice(0,16).join(' · ')+(values.length>16?' …':''):'—'
+        const {source,rows,novel}=comparison
+        add(figures,'summary','','',novel.length?
+          tr('New numbers in the answer · ','أرقام جديدة في الإجابة · ')+format(novel):
+          tr('Compare numbers','مقارنة الأرقام'))
+        add(figures,'small','','',tr('Literal matches only. Check calculations, units and context. The first 16 distinct values per row are shown.','مطابقة حرفية فقط. تحقق من الحسابات والوحدات والسياق. تُعرض أول ١٦ قيمة مختلفة لكل صف.'))
+        const line=(name,values)=>{
+          const row=add(figures,'div')
+          add(row,'bdi','','',name)
+          add(row,'bdi','','',format(values)).dir='ltr'
+        }
+        line(tr('Task','المهمة'),source)
+        list.forEach((step,i)=>line(steps.children[i].children[1].textContent.split(' · ')[0]+' · '+step.name,rows[i]))
+      }
       updates.replaceChildren()
       if(result.answer)for(const step of list.filter(s=>s.corrected)){
         const label=delivery(step)

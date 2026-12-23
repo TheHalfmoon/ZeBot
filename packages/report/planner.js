@@ -40,6 +40,18 @@
     missing.forEach((work,i)=>{assignments[ids[i%ids.length]]+=' '+work})
     return {strategy,ids,lead:strategy==='quick'?ids[0]:main.id,assignments}
   }
+  // Adapt documents.mjs literal comparison for the local team result.
+  // Retain signs, separators and percentages. Never infer correctness.
+  propose.figures=function(task,steps){
+    const extract=text=>[...new Set(text.match(/[+−-]?\p{Nd}+(?:[.,٬٫]\p{Nd}+)*[%٪]?/gu)||[])]
+    const source=extract(task)
+    const rows=steps.map(step=>extract(step.text))
+    if(!source.length&&!rows.some(row=>row.length))return null
+    const earlier=new Set(source)
+    for(const row of rows.slice(0,-1))for(const n of row)earlier.add(n)
+    const novel=rows.at(-1).filter(n=>!earlier.has(n))
+    return {source,rows,novel}
+  }
   if(typeof window!=='undefined')window.proposeTeam=propose
   else if(typeof module!=='undefined')module.exports=propose
 })()

@@ -94,7 +94,7 @@ function assignment(bot,task,row,answers,updates){
     contribution:'Make an independent contribution using only this assignment.',
     candidate:'Propose your own answer independently. Distinguish evidence from assumptions and identify uncertainty.',
     critique:'Compare the independent candidates. Identify contradictions, unsupported assumptions and evidence gaps. A majority vote is not evidence.',
-    reconciliation:'Reconcile the candidates and critique. Report agreement, disagreement, supported facts, unsupported assumptions, evidence, uncertainty and next actions. Preserve unresolved disagreements. Never claim verification without evidence.',
+    reconciliation:'Start with a direct answer in the requested format. Recompute quantities from the original task before using candidates or critique. Then briefly explain evidence, agreement, disagreement and uncertainty. Preserve unresolved disagreements. Never claim verification without evidence.',
     synthesis:'Review the independent answers critically. Return one consolidated answer.'
   }
   // Only corrections explicitly released to this lead. Never forward

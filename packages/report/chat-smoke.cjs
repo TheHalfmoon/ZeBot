@@ -172,7 +172,17 @@ module.exports=async function(view,folder,phase){
       const elapsedMs=Date.now()-start
       const steps=await teamSteps()
       const expected=17+25
-      record(strategy+' results',{task,steps,answer,elapsedMs,expected,
+      let figures
+      if(strategy==='council'){
+        await click('#teamFigures summary')
+        figures=await dom(()=>{
+          const el=document.getElementById('teamFigures')
+          el.scrollIntoView({block:'center'})
+          return [...el.querySelectorAll('div')].map(row=>[...row.children].map(node=>node.textContent))
+        })
+        if(figures.length!==5||figures[0][1]!=='17 · 25 · 45')throw Error('Missing figure comparison')
+      }
+      record(strategy+' results',{task,steps,answer,elapsedMs,expected,figures,
         startsWithTotal:/^\s*(?:\*\*)?42\b/.test(answer),mentionsMemoTotal:/\b45\b/.test(answer),
         image:await capture(strategy+'-answer')})
       const roles=strategy==='quick'?['Quick']:['Independent proposal','Independent proposal','Critique','Reconciliation']
