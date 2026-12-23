@@ -35,7 +35,7 @@ export function saveApproved(session:Session,view:View,ticket:Ticket,request:Req
   bound.inputDigest=before.report.inputDigest
   validate()
   view.consume(ticket)
-  const saved=session.run('save',bound)
+  const saved=session.run('save',{...bound,approvalExpires:ticket.expires})
   const reopened=session.run('open',bound)
   if(saved.state!=='verified'||!isDeepStrictEqual(saved,reopened))throw Error('Unconfirmed')
   return saved

@@ -26,6 +26,19 @@ test('W08 handback binds one report save and independently verifies reopened rec
   assert.equal(view.history('summary').at(-1).state,'cancelled')
   assert.throws(()=>saveApproved(session,view,again,request))
   assert.deepEqual(readdirSync(join(root,'reports')),[])
+  const stale={...request,id:'stale'}
+  session.run('prepare',stale)
+  const expiry=Date.now()+30000
+  const short=view.decide(view.propose(reportProposal(stale,expiry)),'approve')
+  const clock=Date.now
+  const delayed={...session,run(action,bound){
+    if(action!=='save')return session.run(action,bound)
+    assert.equal(bound.approvalExpires,expiry)
+    const fake=t.mock.method(Date,'now',()=>clock()+31000)
+    try{return session.run(action,bound)}finally{fake.mock.restore()}
+  }}
+  assert.throws(()=>saveApproved(delayed,view,short,stale),/EXPIRED/)
+  assert.deepEqual(readdirSync(join(root,'reports')),[])
   const next={...request,id:'final'}
   session.run('prepare',next)
   const accepted=view.decide(view.propose(reportProposal(next,Date.now()+120000)),'approve')

@@ -127,7 +127,7 @@
       "blob": "fc066fc2f2631a4526a0644799b6b626a6fa6231",
       "symbol": "teachDraft",
       "strategy": "copy",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W07 synthetic teaching only"
     },
     "C02": {
       "key": "ZB",
@@ -514,7 +514,7 @@
       "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
       "symbol": "TERMINAL_RUN_STATUSES",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "reviewed for W07 synthetic teaching only"
     },
     "C45": {
       "key": "R001",

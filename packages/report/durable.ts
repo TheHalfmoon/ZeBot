@@ -8,7 +8,7 @@ import {calculateReport,verifyReport,type ReportOptions} from './index.ts'
 import {readInvoice} from './reader.ts'
 
 type Action='prepare'|'cancel'|'save'|'recover'|'open'
-type Request=ReportOptions & {root:string,id:string,input:string}
+type Request=ReportOptions & {root:string,id:string,input:string,approvalExpires?:number}
 const principal='report-operator',channel='report-cli',source='report-writer'
 const sha=(v:string|Buffer)=>hash('sha256',v)
 
@@ -92,9 +92,11 @@ function perform(action:Action,request:Request,profile?:Profile) {
         if(!owner.stop(run,'user').ok) throw Error('STOP')
         throw Error('RESTART')
       }
+      const deadline=Math.min(Date.now()+60000,request.approvalExpires??Number.MAX_SAFE_INTEGER)
+      if(!Number.isSafeInteger(deadline)||deadline<=Date.now())throw Error('EXPIRED')
       // Explicit local save grants exactly one command in this synthetic profile.
       if(!owner.addGrant({id:grantRef,subject:principal,scopeRef:ref,version:1,device:'local',
-        expires:Date.now()+60000}).ok) throw Error('GRANT')
+        expires:deadline}).ok) throw Error('GRANT')
       const reserved=owner.reserveEffect({run,id:effect,step:'write',rev:1,businessKey:ref,executor:source,
         actionHash:digest,grantRef})
       if(!reserved.ok) throw Error(reserved.error.code)
@@ -102,7 +104,7 @@ function perform(action:Action,request:Request,profile?:Profile) {
       // Never adopt an existing artifact after a failed exclusive create.
       if(lstatSync(path,{throwIfNoEntry:false})) throw Error('OCCUPIED')
       const sent=owner.dispatch(effect,({permitUntil})=>{
-        if(Date.now()>=permitUntil) throw Error('EXPIRED')
+        if(Date.now()>=Math.min(permitUntil,deadline)) throw Error('EXPIRED')
         writeFileSync(path,encoded,{flag:'wx',mode:0o600,flush:true})
         return {acknowledged:true,receipt:{source,receiptRef:ref,digest,disposition:'received'}}
       })
