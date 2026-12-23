@@ -8,6 +8,7 @@ import {tmpdir,cpus,totalmem,platform,arch} from 'node:os'
 import {join} from 'node:path'
 import {hash,randomInt} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
+import {quantityScore} from './quantity-score.mjs'
 import {openTeam} from '../../packages/teams/desktop.mjs'
 
 const argv=process.argv.slice(2)
@@ -86,10 +87,7 @@ const deterministic=[...report.fixtures,...report.randomized]
 report.deterministicSummary={count:deterministic.length,passRate:rate(deterministic,r=>r.passed),...latency(deterministic)}
 function score(task,text,expected){
   const {issues}=verify.inspect(task,text)
-  const match=text.match(/^\s*(?:\*\*)?([+-]?\d+(?:\.\d+)?)(?:\*\*)?\s+units?\b/i)
-  const opening=match?.[1]??null
-  const quantities=[...text.matchAll(/(?<![\w.+-])([+-]?\d+(?:\.\d+)?)\s+units?\b/gi)].map(m=>m[1].replace(/\.0+$/,''))
-  return {opening,mentionsExpected:quantities.includes(expected),correct:opening!==null&&opening.replace(/\.0+$/,'')===expected,issues}
+  return {...quantityScore(text,expected),issues}
 }
 async function execute(c,index,strategy){
   const root=mkdtempSync(join(tmpdir(),'ze-verify-'))
