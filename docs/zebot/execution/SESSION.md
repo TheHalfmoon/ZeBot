@@ -1,3 +1,9 @@
+# Verified Windows checkpoint · 0.14.5-dev
+
+[Windows evidence](desktop-0145/README.md) · [History settings and matched live benchmark](desktop-0144/README.md) · [Active orders](status.json)
+
+Continue on codex/zebot-engineering, PR 1. Application 952a0fb4664599239fb67134eb61b26dd6b49dd8 passed all five launches and 20 focused SDK checks. The clean 3cd9a698 checkout passed 336 workspace tests and 12 W02 historical tests. Repeat the clean partitions after further changes. Continue W12 and W46 independent restoration checks with Windows DPAPI, W11 durable provider integration, W13 individually authorized adapters, W19 membership continuity and W30 accessibility. Keep the synthetic profile and Gate B and C limits below.
+
 # Verified Windows checkpoint · 0.14.3-dev
 
 [Evidence and reproduction commands](desktop-0143/README.md) · [0.14.2 negative result](desktop-0142/README.md) · [Active ledger](status.json) · [PR 1](https://github.com/TheHalfmoon/ZeBot/pull/1)
