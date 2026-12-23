@@ -141,7 +141,7 @@ app.whenReady().then(async()=>{
   }
   if(blocked)throw Error('Unexpected renderer network request')
   console.log('W06 desktop smoke true')
-  child.disconnect()
+  await new Promise(resolve=>{child.once('exit',resolve);child.disconnect()})
   app.exit(0)
 }).catch(error=>{console.error(error);child?.kill();app.exit(1)})
 if(smoke){

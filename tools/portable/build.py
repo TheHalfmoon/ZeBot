@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+from contextlib import contextmanager
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,6 +89,24 @@ def sources(app, revision, preview):
                                    version=VERSION, main='bootstrap.cjs', private=True, type='module'))
 
 
+@contextmanager
+def smoke_directory():
+    directory = tempfile.TemporaryDirectory(prefix='ze-portable-smoke-')
+    try:
+        yield directory.name
+    finally:
+        # Windows can retain Electron file handles briefly after process exit.
+        # Only retry cleanup of this build's own disposable directory.
+        for attempt in range(40):
+            try:
+                directory.cleanup()
+                break
+            except PermissionError:
+                if attempt == 39:
+                    raise
+                time.sleep(0.25)
+
+
 def build(preview):
     if sys.platform != 'win32':
         raise ValueError('Windows x64 required')
@@ -127,7 +147,7 @@ def build(preview):
     evidence = folder / 'evidence'
     evidence.mkdir()
     env['ZEBOT_REPORT_EVIDENCE'] = str(evidence)
-    with tempfile.TemporaryDirectory(prefix='ze-portable-smoke-') as temp:
+    with smoke_directory() as temp:
         env.update(TEMP=temp, TMP=temp, APPDATA=temp, LOCALAPPDATA=temp)
         run = subprocess.run([exe, '--smoke'], cwd=temp, env=env, timeout=260,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
