@@ -1,3 +1,9 @@
+# Windows checkpoint · 0.14.12-dev
+
+On codex/zebot-engineering, PR 1, application 3dd21d7407a5e071375905c2cb0b0f9c993f1783 passed the [packaged memory and narrow MCP journey](desktop-01412/README.md). [0.14.11](desktop-01411/README.md) records the separate W11 owner service and 50 provider checks. The last full desktop run on [0.14.10](desktop-01410/README.md) passed all five launches and 355 workspace plus 12 historical tests. Its Council proposal omitted the correct invoice result. Preserve the independent calculation and counterexamples.
+
+Rebuild with python -I tools/portable/build.py and run python -I tools/portable/chat.py PACKAGE_DIRECTORY. Use the pinned toolchain, staged local SDK and [partition commands](desktop-0143/README.md). No pending build or local process is needed to recover this checkpoint. Continue W11 W04 owner-bound local provider selection, W12 expiry and deletion across restart, W13 separately scoped adapters, W19 membership, W30 narrow interaction checks and W46 restore cuts. Keep the [active orders](status.json), Gate B and C and NB12 restrictions. The Windows development build uses disposable data. No merge or release.
+
 # Windows checkpoint · 0.14.10-dev
 
 Branch codex/zebot-engineering, PR 1. [Application 3e4da4519163a3c3ada06c6f8667e3d392551c93](desktop-01410/README.md) passed the isolated MCP connection journey after [23 SDK tests on the preview](desktop-0149/README.md). [0.14.8](desktop-0148/README.md) passed five launches and clean partitions of 352 and 12. Repeat the full packaged and clean checks at the newest product revision. Use [status](status.json) and preserve all active orders and existing gates.
