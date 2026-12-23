@@ -105,6 +105,10 @@ function assignment(bot,task,row,answers){
   ]
 }
 
+function capacity(mode,count,requested){
+  return mode==='sequential'||availableParallelism()<2||freemem()<512*1024*1024?1:Math.min(count,requested,2)
+}
+
 export function openTeam(root,emit=()=>{},adapter=local){
   const db=database(root,'team-jobs.sqlite')
   let active
@@ -133,16 +137,20 @@ export function openTeam(root,emit=()=>{},adapter=local){
     db.exec('COMMIT')
   }catch(error){db.close();throw error}
 
-  function publish(state){
-    save(state)
+  function notify(state){
     try{emit(structuredClone(state))}catch{/* Lost view. Recover from persisted status. */}
+  }
+  function publish(state){
+    if(active?.state===state)state.elapsedMs=active.previousMs+Math.round(performance.now()-active.started)
+    save(state)
+    notify(state)
   }
   function end(job,status,error){
     if(job!==active)return
     active=undefined
     job.abort.abort()
     const state=job.state
-    state.elapsedMs=Math.round(performance.now()-job.started)
+    state.elapsedMs=job.previousMs+Math.round(performance.now()-job.started)
     state.running=false
     state.status=status
     if(error)state.error=error
@@ -155,18 +163,27 @@ export function openTeam(root,emit=()=>{},adapter=local){
     const {state,bots,abort}=job
     const bot=bots[index],row=state.steps[index]
     const started=performance.now()
+    const controller=new AbortController()
+    job.inFlight.set(index,controller)
+    const signal=AbortSignal.any([abort.signal,controller.signal,AbortSignal.timeout(300000)])
+    function checkCurrent(){
+      signal.throwIfAborted()
+      if(job!==active||state.steps[index]!==row||job.inFlight.get(index)!==controller)reject('STALE')
+    }
     row.status='running'
     const messages=assignment(bot,state.task,row,answers)
     let settle
     function beforeDispatch(){
+      checkCurrent()
+      if(settle)reject('CONFLICT')
       settle=reserveLocal(root,bot,messages)
-      row.budget=settle.units
+      row.budget+=settle.units
       publish(state)
+      checkCurrent()
     }
     if(adapter!==local)beforeDispatch()
-    publish(state)
-    if(job!==active)return
-    const signal=AbortSignal.any([abort.signal,AbortSignal.timeout(300000)])
+    else publish(state)
+    checkCurrent()
     let size=0
     const text=await adapter.generate({provider:bot.provider,model:bot.model,messages,signal,beforeDispatch:adapter===local?beforeDispatch:undefined,onToken:chunk=>{
       signal.throwIfAborted()
@@ -177,7 +194,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
     if(typeof text!=='string'||!text.trim()||text.includes('\0')||text.length>48000)reject('INVALID_RESPONSE')
     settle()
     row.text=text
-    row.elapsedMs=Math.round(performance.now()-started)
+    row.elapsedMs+=Math.round(performance.now()-started)
     row.status='done'
     if(index===bots.length-1)state.answer=text
     else publish(state)
@@ -185,14 +202,25 @@ export function openTeam(root,emit=()=>{},adapter=local){
   async function execute(job){
     try{
       const {scheduled:count,concurrency:width,steps}=job.state
-      for(let i=0;i<count&&job===active;i+=width){
-        await Promise.all(Array.from({length:Math.min(width,count-i)},(_,offset)=>step(job,i+offset)))
+      // A revision invalidates only its author and the downstream review.
+      // Await every dispatched slot before reusing its capacity.
+      async function attempt(index){
+        const row=steps[index]
+        const answers=index<count?undefined:steps.slice(0,index).map(({phase,text},i)=>({index:i,phase,text}))
+        try{await step(job,index,answers)}
+        catch(error){if(steps[index]===row)throw error}
+        finally{job.inFlight.delete(index)}
       }
-      for(let i=count;i<steps.length&&job===active;i++){
-        const answers=steps.slice(0,i).map(({phase,text},index)=>({index,phase,text}))
-        await step(job,i,answers)
+      while(active===job){
+        const pending=steps.map((s,i)=>i<count&&s.status!=='done'?i:-1).filter(i=>i>=0)
+        if(pending.length){
+          await Promise.all(pending.slice(0,width).map(attempt))
+          continue
+        }
+        const review=steps.findIndex(s=>s.status!=='done')
+        if(review<0){end(job,'done');break}
+        await attempt(review)
       }
-      end(job,'done')
     }catch(error){
       end(job,'failed',['BUDGET','MODEL_UNAVAILABLE','TIMEOUT','TRUNCATED','INVALID_RESPONSE']
         .includes(error?.code)?error.code:'UNAVAILABLE')
@@ -206,6 +234,51 @@ export function openTeam(root,emit=()=>{},adapter=local){
     run(command,bots){
       if(!db.isOpen)reject()
       const {op,ids,lead,task,mode,strategy='team',assignments={},concurrency=2}=command
+      if(op==='correct'||op==='resume'){
+        if(typeof command.id!=='string'||!Array.isArray(bots))reject()
+        const prior=status(command.id)
+        if(!prior.scheduled||!Number.isSafeInteger(prior.revision)||command.revision!==prior.revision)reject('STALE')
+        const selected=prior.steps.map(step=>{
+          const matches=bots.filter(b=>b.id===step.botId)
+          const bot=matches[0]
+          if(matches.length!==1||bot.disconnected||fingerprint(bot)!==step.binding)reject('STALE_TEAM')
+          validate(bot)
+          return structuredClone(bot)
+        })
+        // Prior reservations still count, including uncertain dispatches.
+        const clean=step=>({...step,status:'queued',text:''})
+        if(op==='correct'){
+          const {index,focus}=command
+          if(!active||active.state.id!==prior.id||!Number.isSafeInteger(index)||index<0||
+             index>=prior.scheduled||typeof focus!=='string'||!focus.trim()||focus.length>4096||
+             focus.includes('\0')||focus===prior.steps[index].assignment)reject()
+          const job=active,state=job.state
+          const steps=state.steps.map((row,i)=>i===index||i>=state.scheduled?clean(row):row)
+          steps[index].assignment=focus
+          // Commit before cancelling anything. execute() retains the array and
+          // each unaffected attempt retains its own row by identity.
+          const revision=state.revision+1
+          save({...state,steps,answer:'',revision})
+          state.steps.splice(0,steps.length,...steps)
+          state.answer=''
+          state.revision=revision
+          for(const [i,controller] of job.inFlight)
+            if(i===index||i>=state.scheduled)controller.abort()
+          if(job===active)notify(state)
+          return structuredClone(state)
+        }
+        if(active||!['failed','interrupted','cancelled'].includes(prior.status))reject()
+        const state={...prior,revision:prior.revision+1,status:'running',running:true,answer:'',
+          concurrency:capacity(prior.mode,prior.scheduled,prior.concurrency),
+          steps:prior.steps.map(step=>step.status==='done'?step:clean(step))}
+        delete state.error
+        // Move the resumed job to the most recent position for restart recovery.
+        db.prepare('INSERT OR REPLACE INTO jobs VALUES(?,?)').run(state.id,JSON.stringify(state))
+        const job={state,bots:selected,abort:new AbortController(),inFlight:new Map(),started:performance.now(),previousMs:state.elapsedMs}
+        active=job
+        queueMicrotask(()=>void execute(job))
+        return structuredClone(state)
+      }
       if(op==='saved')return db.prepare('SELECT job AS id,title FROM saved ORDER BY rowid DESC').all()
       if(op==='forget'){
         if(db.prepare('DELETE FROM saved WHERE job=?').run(command.id).changes!==1)reject()
@@ -235,6 +308,8 @@ export function openTeam(root,emit=()=>{},adapter=local){
       if(op==='history')return db.prepare('SELECT payload FROM jobs ORDER BY rowid DESC LIMIT 20')
         .all().map(row=>JSON.parse(row.payload))
       if(op==='stop'){
+        if((command.id!==undefined&&command.id!==active?.state.id)||
+           (command.revision!==undefined&&command.revision!==active?.state.revision))reject('STALE')
         if(active)end(active,'cancelled')
         return status()
       }
@@ -265,11 +340,11 @@ export function openTeam(root,emit=()=>{},adapter=local){
       }))
       // Only schedule a second request with CPU and memory headroom. The
       // local model server remains free to serialize inference internally.
-      const width=mode==='sequential'||availableParallelism()<2||freemem()<512*1024*1024?1:Math.min(ids.length,concurrency)
-      const state={id:randomUUID(),running:true,steps,answer:'',task,mode,status:'running',
+      const width=capacity(mode,ids.length,concurrency)
+      const state={id:randomUUID(),revision:1,running:true,steps,answer:'',task,mode,status:'running',
         strategy,scheduled:ids.length,concurrency:width,elapsedMs:0}
       save(state)
-      const job={state,bots:selected,abort:new AbortController(),started:performance.now()}
+      const job={state,bots:selected,abort:new AbortController(),inFlight:new Map(),started:performance.now(),previousMs:0}
       active=job
       queueMicrotask(()=>void execute(job))
       return structuredClone(state)

@@ -239,10 +239,24 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const actions=add(panel,'div','','studio-actions')
     const start=button(actions,'teamStart',()=>request({op:'start',ids:selected().map(b=>b.id),
       strategy:strategy.value,assignments:focuses(),lead:strategy.value==='quick'?selected()[0].id:lead.value,task:task.value.trim(),mode:mode.value}),'z-primary',tr('Start task','بدء المهمة'))
-    const stop=button(actions,'teamStop',()=>request({op:'stop'}),'z-danger',tr('Stop team','إيقاف الفريق'),'stop')
+    const stop=button(actions,'teamStop',()=>request({op:'stop',id:displayed.id,revision:displayed.revision}),'z-danger',tr('Stop team','إيقاف الفريق'),'stop')
     const reload=button(actions,'teamRefresh',()=>request({op:'status'}),'',tr('Refresh','تحديث'),'retry')
     const status=add(panel,'div','teamStatus','studio-status')
     status.setAttribute('role','status')
+    const correction=add(panel,'details','teamRevision')
+    add(correction,'summary','','',tr('Change an assignment','تعديل مهمة أحد المشاركين'))
+    add(correction,'small','','',tr('The original task stays the same. This replaces one focus and repeats any dependent reviews. Earlier reservations may still count.','تبقى المهمة الأصلية كما هي. يتغير تكليف مشارك واحد وتُعاد المراجعات التابعة له. قد تبقى الحجوزات السابقة محسوبة.'))
+    const member=input(correction,tr('Contributor','المشارك'),'select','teamCorrectMember')
+    const focus=input(correction,tr('New focus','التكليف الجديد'),'textarea','teamCorrection',4096)
+    const correct=button(correction,'teamCorrect',()=>request({op:'correct',id:displayed.id,revision:displayed.revision,
+      index:Number(member.value),focus:focus.value.trim()}),'z-primary',tr('Apply change','تطبيق التعديل'))
+    member.onchange=()=>{focus.value=displayed.steps[Number(member.value)]?.assignment||'';controls()}
+    focus.oninput=controls
+    const recovery=add(panel,'details','teamRecovery')
+    add(recovery,'summary','','',tr('Resume unfinished work','استئناف العمل المتبقي'))
+    const remaining=add(recovery,'p')
+    const resume=button(recovery,'teamResume',()=>request({op:'resume',id:displayed.id,revision:displayed.revision}),
+      'z-primary',tr('Confirm and resume','تأكيد الاستئناف'))
     const previous=add(panel,'div','teamAssignment','studio-content')
     previous.dir='auto'
     const reuse=button(panel,'teamReuse',()=>{task.value=previous.textContent;task.oninput();task.focus()},
@@ -301,10 +315,28 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       start.hidden=running
       stop.hidden=!running
       stop.disabled=loading
+      correction.hidden=!running||!displayed?.revision
+      member.disabled=focus.disabled=loading||unavailable
+      correct.disabled=focus.disabled||!focus.value.trim()||focus.value.trim()===displayed?.steps[Number(member.value)]?.assignment
+      recovery.hidden=running||!displayed?.revision||!['cancelled','interrupted','failed'].includes(displayed.status)
+      resume.disabled=locked||unavailable
       reload.hidden=!unavailable
     }
     function display(result){
+      const changed=displayed?.id!==result.id||displayed?.revision!==result.revision
       displayed=result
+      status.dataset.revision=String(result.revision||0)
+      if(changed){
+        recovery.open=correction.open=false
+        member.replaceChildren()
+        for(const [index,item] of result.steps.slice(0,result.scheduled||0).entries())
+          member.add(new Option(item.name+' · '+route(item),String(index)))
+        focus.value=result.steps[0]?.assignment||''
+      }
+      if(!result.running){
+        const pending=result.steps.filter(s=>s.status!=='done')
+        remaining.textContent=tr('Completed replies will be reused. New local requests may consume additional units. Review the task below. Pending calls · ','ستُستخدم الردود المكتملة. قد تستهلك الطلبات المحلية وحدات إضافية. راجع المهمة أدناه. الطلبات المتبقية · ')+pending.length+' · '+pending.map(s=>s.name+' · '+route(s)).join(' / ')
+      }
       running=result.running
       status.dataset.running=String(running)
       const list=result.steps

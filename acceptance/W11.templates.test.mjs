@@ -117,3 +117,39 @@ test('W11 suggestions require review, clear on changed input and never run a pro
     assert.equal(template.value,expected)
   }
 })
+
+// Opt-in behavioral comparison only. Use the same installed model, local
+// account and synthetic request. No permissions or model downloads.
+if(process.env.ZEBOT_COMPARE_ROLES==='1')test('W11 live template comparison',async t=>{
+  const {openTeam}=await import('../packages/teams/desktop.mjs')
+  const {mkdtempSync,rmSync}=await import('node:fs')
+  const {tmpdir}=await import('node:os')
+  const {join}=await import('node:path')
+  const folder=mkdtempSync(join(tmpdir(),'ze-role-'))
+  const model='llama3.2:3b'
+  const task='Apply your assigned role to this release note. Build 12 must reject an empty name. Select Save with a blank name to reproduce. Expected: show an error. Target language for translation: Arabic. Keep it under 80 words.'
+  const profiles=['translator','qa-engineer'].map(id=>{
+    const ui=mount()
+    ui.select(id)
+    return {id,model,provider:'ollama-local',name:ui.name.value,instructions:ui.instructions.value}
+  })
+  let resolve
+  const team=openTeam(folder,row=>{if(!row.running)resolve(row)})
+  t.after(()=>{team.close();rmSync(folder,{recursive:true,force:true,maxRetries:4})})
+  const results=[]
+  for(const bot of profiles){
+    const done=new Promise(finish=>{resolve=finish})
+    team.run({op:'start',strategy:'quick',mode:'sequential',task,ids:[bot.id]},profiles)
+    const {answer,status,elapsedMs}=await done
+    results.push({role:bot.id,status,elapsedMs,answer})
+  }
+  const checks={
+    arabic:/\p{Script=Arabic}/u.test(results[0].answer),
+    keepsBuild:/12|١٢/.test(results[0].answer),
+    testStructure:/expected|actual|steps|متوقع|خطوات/i.test(results[1].answer),
+    distinct:results[0].answer!==results[1].answer
+  }
+  t.diagnostic(JSON.stringify({model,task,results,checks}))
+  assert.ok(results.every(r=>r.status==='done'))
+  assert.ok(Object.values(checks).every(Boolean))
+})

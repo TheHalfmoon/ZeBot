@@ -32,7 +32,7 @@ env = dict(os.environ, ZEBOT_CHAT_TEST=token, TEMP=str(temp), TMP=str(temp),
 for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE'):
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
-for phase in (('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted')):
+for phase in (('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')):
     args = [folder / 'ZeBot.exe', '--chat-smoke']
     if phase != 'first':
         args.append('--' + phase)

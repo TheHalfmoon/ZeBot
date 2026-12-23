@@ -226,3 +226,100 @@ test('W11 user-saved workflow survives restart without restoring grants, output 
   assert.throws(()=>run({op:'restore',id}))
   assert.equal(run({op:'status',id}).answer,'private result')
 })
+
+test('a correction during synthesis reruns only one specialist and all dependent work',async t=>{
+  const calls=[]
+  let ready
+  const reviewing=new Promise(resolve=>{ready=resolve})
+  const {run,final}=setup(t,{async generate({model,messages,signal}){
+    calls.push({model,messages,signal})
+    if(calls.length===4){
+      ready()
+      return new Promise(resolve=>signal.addEventListener('abort',()=>resolve('stale synthesis')))
+    }
+    return 'reply '+calls.length
+  }})
+  const done=final()
+  const {id,revision}=run({...task,mode:'sequential'})
+  await reviewing
+  const correction={op:'correct',id,revision,index:1,focus:'Change date to Sunday'}
+  run(correction)
+  assert.throws(()=>run(correction))
+  const state=await done
+  assert.equal(calls.length,6)
+  assert.equal(calls[3].signal.aborted,true)
+  assert.match(JSON.stringify(calls[4].messages),/Sunday/)
+  assert.doesNotMatch(JSON.stringify(calls[5].messages),/reply 2|stale synthesis/)
+  assert.deepEqual(state.steps.map(s=>s.text),['reply 1','reply 5','reply 3','reply 6'])
+})
+test('resumption requires matching configuration and cannot repeat completed local work',async t=>{
+  let n=0
+  const {run,final,restart}=setup(t,{async generate(){if(++n===2)throw Error('stopped');return 'reply '+n}})
+  let done=final()
+  run({...task,mode:'sequential'})
+  const {id,revision}=await done
+  restart()
+  const resume={op:'resume',id,revision}
+  assert.throws(()=>run(resume,profiles.map(b=>({...b,model:'new'}))))
+  done=final()
+  run(resume)
+  assert.throws(()=>run(resume))
+  const result=await done
+  assert.equal(result.steps[0].text,'reply 1')
+  assert.equal(result.answer,'reply 5')
+  assert.equal(n,5)
+})
+
+test('a failed correction write leaves the original dispatch and revision intact',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-team-write-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true,maxRetries:4}))
+  openTeam(root).close()
+  const db=new DatabaseSync(join(root,'team-jobs.sqlite'))
+  try{
+    db.exec(`CREATE TRIGGER refuse_correction BEFORE UPDATE ON jobs
+      WHEN json_extract(new.payload,'$.revision')=2 BEGIN SELECT raise(ABORT,'write refused'); END`)
+  }finally{db.close()}
+  const calls=[]
+  let finish
+  const done=new Promise(resolve=>{finish=resolve})
+  const team=openTeam(root,state=>{if(!state.running)finish(state)},{
+    generate:({signal})=>new Promise(resolve=>calls.push({signal,resolve}))
+  })
+  try{
+    const {id,revision}=team.run({...task,strategy:'quick',ids:['one']},profiles)
+    await new Promise(resolve=>setImmediate(resolve))
+    assert.throws(()=>team.run({op:'correct',id,revision,index:0,focus:'new focus'},profiles),/write refused/)
+    assert.equal(calls[0].signal.aborted,false)
+    calls[0].resolve('original')
+    const result=await done
+    assert.equal(result.revision,revision)
+    assert.equal(result.answer,'original')
+    assert.equal(result.steps[0].assignment,'')
+    assert.equal(calls.length,1)
+  }finally{team.close()}
+})
+
+test('resume rejects stale stops and late replies while retaining previous reservations',async t=>{
+  const calls=[]
+  const {run,final,restart}=setup(t,{generate:({signal})=>new Promise(resolve=>calls.push({signal,resolve}))})
+  const {id,revision}=run({...task,strategy:'quick',ids:['one']})
+  await new Promise(resolve=>setImmediate(resolve))
+  const stop={op:'stop',id,revision}
+  const cancelled=run(stop)
+  const done=final()
+  const resumed=run({op:'resume',id,revision})
+  assert.throws(()=>run(stop),/STALE/)
+  assert.throws(()=>run({...stop,id:'other',revision:resumed.revision}),/STALE/)
+  calls[0].resolve('late')
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(calls[1].signal.aborted,false)
+  calls[1].resolve('current')
+  const result=await done
+  assert.equal(result.answer,'current')
+  assert.ok(result.elapsedMs>=cancelled.elapsedMs)
+  assert.equal(result.steps[0].budget,2*cancelled.steps[0].budget)
+  const usage=run({op:'usage',id:'one'})
+  assert.equal(usage.held,cancelled.steps[0].budget)
+  assert.equal(usage.used,result.steps[0].budget)
+  assert.deepEqual(restart(),result)
+})

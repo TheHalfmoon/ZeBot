@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['first','reopen','connections','deleted'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['first','reopen','connections','deleted','resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -34,7 +34,7 @@ module.exports=async function(view,folder,phase){
       count:get('chatMessages').childElementCount,threads:get('chatThreads').querySelectorAll('button').length,
       info:get('chatModelInfo')?.textContent,scanned:get('chatRefresh')?.disabled===false,
       apply:get('chatApply')?.disabled===false,dialog:get('chatDialog').open,
-      team:get('teamStatus')?.dataset.running,answer:get('teamAnswer')?.textContent,
+      team:get('teamStatus')?.dataset.running,teamRev:get('teamStatus')?.dataset.revision,recover:get('teamRecovery')?.hidden===false,answer:get('teamAnswer')?.textContent,
       recent:get('teamRecent')?.querySelectorAll('button').length,
       strategy:get('teamStrategy')?.value,canStart:get('teamStart')?.disabled===false,
       memory:get('memoryItems')?.textContent,editable:get('memoryText')?.disabled===false,
@@ -244,6 +244,22 @@ module.exports=async function(view,folder,phase){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='resume'){
+      delete report.model
+      await click('#chatTeams')
+      await wait('task recovered after relaunch',s=>s.recover&&s.teamRev==='2'&&s.team==='false')
+      await click('#teamRecovery summary')
+      record('review before resumption',{image:await capture('resume')})
+      await click('#teamResume')
+      await wait('resumption accepted',s=>s.teamRev==='3')
+      const result=await wait('resumed task complete',s=>s.team==='false'&&s.answer,900000)
+      const steps=await teamSteps()
+      if(!steps[1]?.model.includes('Sunday')||steps.some(row=>!row.response))throw Error('Lost corrected assignment')
+      record('revised task completed',{steps,answer:result.answer,image:await capture('revised')})
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='deleted'){
       delete report.model
       const prior=JSON.parse(readFileSync(join(folder,'chat-connections.json'),'utf8'))
@@ -293,6 +309,23 @@ module.exports=async function(view,folder,phase){
       await click('#chatPauseBot')
       await wait('explicitly resumed',s=>!s.dialog&&!s.botNames.includes('Paused'))
       record('assistant restored and resumed')
+      await click('#chatTeams')
+      await wait('team editor',s=>s.team==='false')
+      await fill('teamStrategy','team')
+      await fill('teamMode','sequential')
+      await fill('teamTask','Suggest one brief reminder for the weekly review. Reply in one sentence.')
+      await click('#teamSuggest')
+      await wait('reminder proposal',s=>s.canStart)
+      await click('#teamStart')
+      await wait('initial task',s=>s.team==='true'&&s.teamRev==='1')
+      await click('#teamRevision summary')
+      await fill('teamCorrectMember','1')
+      await fill('teamCorrection','Move the review to Sunday.')
+      await click('#teamCorrect')
+      await wait('revision accepted',s=>s.teamRev==='2')
+      await click('#teamStop')
+      await wait('stopped task',s=>s.recover)
+      record('corrected task stopped')
       report.completed=true
       save()
       return
