@@ -669,6 +669,10 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const scope=input(panel,tr('Visible to','متاح لـ'),'select','memoryScope')
     const names={bot:tr('Only ','فقط ')+current.bot.name,shared:tr('All bots','كل المساعدين')}
     for(const value of ['bot','shared'])scope.add(new Option(names[value],value))
+    const expiry=input(panel,tr('Expiration','انتهاء الصلاحية'),'select','memoryExpiry')
+    expiry.add(new Option(tr('Keep current date','الاحتفاظ بالتاريخ الحالي'),'keep'))
+    expiry.add(new Option(tr('Set a new duration from today','تحديد مدة جديدة من اليوم'),'change'))
+    expiry.onchange=controls
     const days=input(panel,tr('Keep for days (1–365)','مدة الاحتفاظ بالأيام (١–٣٦٥)'),'input','memoryDays')
     days.type='number'
     days.min='1'
@@ -678,7 +682,8 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const text=input(panel,tr('Memory','الذكرى'),'textarea','memoryText',4096)
     const actions=add(panel,'div','','studio-actions')
     const save=button(actions,'memorySave',()=>request(editing?
-      {op:'edit',id:editing.id,scope:editing.scope,revision:editing.revision,text:text.value.trim()}:
+      {op:'edit',id:editing.id,scope:editing.scope,revision:editing.revision,text:text.value.trim(),
+        ...(expiry.value==='change'?{days:days.valueAsNumber}:{})}:
       {op:'add',days:days.valueAsNumber,scope:scope.value,text:text.value.trim()}),'z-primary',tr('Save memory','حفظ الذكرى'))
     const reset=button(actions,'memoryReset',()=>edit(null),'',tr('Cancel edit','إلغاء التعديل'))
     const reload=button(actions,'memoryRefresh',()=>request({op:'list'}),'',tr('Refresh','تحديث'),'retry')
@@ -694,13 +699,18 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       text.disabled=reload.disabled=reset.disabled=loading
       scope.disabled=loading||!!editing
       reset.hidden=!editing
-      days.parentElement.hidden=!!editing
-      days.disabled=loading
-      save.disabled=loading||!text.value.trim()||(!editing&&(!days.value||!days.validity.valid))
+      expiry.parentElement.hidden=!editing
+      expiry.disabled=loading||!editing
+      const setDays=!editing||expiry.value==='change'
+      days.parentElement.hidden=!setDays
+      days.disabled=loading||!setDays
+      save.disabled=loading||!text.value.trim()||(setDays&&(!days.value||!days.validity.valid))
       for(const b of list.querySelectorAll('button'))b.disabled=loading
     }
     function edit(item){
       editing=item
+      expiry.value='keep'
+      days.value='30'
       confirming=null
       text.value=item?.text||''
       scope.value=item?.scope||'bot'
@@ -716,7 +726,11 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         const meta=add(card,'small')
         add(meta,'bdi','','',names[item.scope])
         meta.append(tr(' · Manual entry',' · إدخال يدوي'))
-        if(Number.isSafeInteger(item.expires))meta.append(tr(' · Expires ',' · تنتهي في ')+new Date(item.expires).toLocaleDateString(document.documentElement.lang))
+        if(Number.isSafeInteger(item.expires)){
+          const date=new Date(item.expires)
+          meta.append(tr(' · Expires ',' · تنتهي في '))
+          add(meta,'time','','',date.toLocaleString(document.documentElement.lang,{dateStyle:'medium',timeStyle:'short'})).dateTime=date.toISOString()
+        }
         meta.append(tr(' · Revision ',' · الإصدار ')+item.revision)
         add(card,'div','','studio-content',item.text).dir='auto'
         const row=add(card,'div','','studio-actions')
@@ -770,6 +784,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         else{
           if(command.op!=='delete'||command.id===editing?.id){
             editing=null
+            days.value='30'
             text.value=''
             scope.value='bot'
           }
