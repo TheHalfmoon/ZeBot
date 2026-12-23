@@ -323,3 +323,28 @@ test('resume rejects stale stops and late replies while retaining previous reser
   assert.equal(usage.used,result.steps[0].budget)
   assert.deepEqual(restart(),result)
 })
+
+test('W11 binds drafts, retries and workflows to the reviewed membership revision',async t=>{
+  let calls=0
+  const {run,final,restart}=setup(t,{async generate(){return 'response '+(++calls)}})
+  const draft={op:'rosterSave',title:'Review',ids:task.ids,lead:'two',paused:['three']}
+  const {id,revision}=run(draft)
+  const roster={id,revision}
+  const start={...task,ids:['one'],roster}
+  assert.throws(()=>run({...start,lead:'three'}))
+  assert.throws(()=>run({...start,ids:['three']}))
+  const complete=final()
+  const saved=run(start)
+  assert.throws(()=>run({...draft,id,revision}))
+  await complete
+  run({op:'save',id:saved.id,title:'Weekly'})
+  assert.deepEqual(run({op:'restore',id:saved.id}).roster,roster)
+  const interrupted=run(start)
+  run({op:'stop'})
+  restart()
+  run({...draft,id,revision,paused:['one']})
+  assert.throws(()=>run(start))
+  assert.throws(()=>run({op:'restore',id:saved.id}))
+  assert.throws(()=>run({op:'resume',id:interrupted.id,revision:1}))
+  assert.equal(calls,2)
+})

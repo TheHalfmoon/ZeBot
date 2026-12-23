@@ -143,7 +143,11 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
           const plan=await api.team(cmd)
           if(!panel.isConnected||!dialog.open||running)return
           if(cmd.op==='restore'){
-            setPool()
+            if(plan.roster){
+              const row=await api.team({op:'rosterRead',id:plan.roster.id})
+              if(!panel.isConnected||!dialog.open||running||loading||row.revision!==plan.roster.revision)throw Error('Changed')
+              setPool(row.ids.filter(id=>!row.paused.includes(id)),row)
+            }else setPool()
             task.value=plan.task
             mode.value=plan.mode
             applyProposal(plan)
@@ -215,7 +219,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     async function groupRequest(command={op:'rosterList'},use=false){
       if(groupBusy||loading||running)return
       groupBusy=true
-      groups.inert=true
+      controls()
       groupNote.textContent=''
       try{
         const row=await api.team(command)
@@ -229,6 +233,12 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
           notice.textContent=tr('Team loaded. Check the current task and recipients before starting.','تم تحميل الفريق. راجع المهمة الحالية والمستلمين قبل البدء.')
           task.focus()
           return
+        }
+        if(command.id&&command.id===rosterRef?.id&&['rosterSave','rosterDelete'].includes(command.op)){
+          for(const c of checks)c.check.checked=false
+          lead.value=''
+          setPool()
+          notice.textContent=tr('Team changed. Review the recipients again.','تغير الفريق. راجع المستلمين مجددًا.')
         }
         if(command.op==='rosterSave'||(command.op==='rosterDelete'&&editingGroup?.id===command.id))editGroup()
         const rows=command.op==='rosterList'?row:await api.team({op:'rosterList'})
@@ -247,15 +257,16 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         }
         if(command.op==='rosterSave')groupNote.textContent=tr('Team saved','تم حفظ الفريق')
       }catch{groupNote.textContent=tr('Check the original assistants and models. Reopen My teams to refresh.','راجع المساعدين والنماذج الأصلية. أعد فتح فرقي للتحديث.')}
-      finally{groupBusy=false;groups.inert=loading||running}
+      finally{groupBusy=false;controls()}
     }
     groups.ontoggle=()=>{if(groups.open)void groupRequest()}
     updateGroup()
-    let activePool=bots,groupLead
+    let activePool=bots,groupLead,rosterRef
     const leave=button(panel,'groupLeave',()=>{setPool();notice.textContent='';controls()},'')
     leave.hidden=true
     function setPool(ids,row){
       activePool=ids?ids.map(id=>bots.find(b=>b.id===id)):bots
+      rosterRef=row?{id:row.id,revision:row.revision}:undefined
       groupLead=row?.lead
       leave.hidden=!row
       leave.textContent=row?row.title+tr(' · Show all assistants',' · إظهار جميع المساعدين'):''
@@ -335,7 +346,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     }
     const hint=add(panel,'small','teamHint')
     const actions=add(panel,'div','','studio-actions')
-    const start=button(actions,'teamStart',()=>request({op:'start',ids:selected().map(b=>b.id),
+    const start=button(actions,'teamStart',()=>request({op:'start',roster:rosterRef,ids:selected().map(b=>b.id),
       strategy:strategy.value,assignments:focuses(),lead:strategy.value==='quick'?selected()[0].id:lead.value,task:task.value.trim(),mode:mode.value}),'z-primary',tr('Start task','بدء المهمة'))
     const stop=button(actions,'teamStop',()=>request({op:'stop',id:displayed.id,revision:displayed.revision}),'z-danger',tr('Stop team','إيقاف الفريق'),'stop')
     const reload=button(actions,'teamRefresh',()=>request({op:'status'}),'',tr('Refresh','تحديث'),'retry')
@@ -411,7 +422,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       hint.textContent=lead.options.length<2?tr('Configure a local assistant first.','أعدّ مساعدًا محليًا أولاً.'):
         auto?'':!ready?(quick?tr('Select exactly one assistant.','اختر مساعدًا واحدًا.'):council?tr('Select 2 to 16 contributors.','اختر من ٢ إلى ١٦ مشاركًا.'):tr('Select 1 to 16 contributors.','اختر من ١ إلى ١٦ مشاركًا.')):
         tr('Local calls · ','طلبات محلية · ')+calls+tr(' · Maximum output tokens · ',' · الحد الأقصى لرموز الإخراج · ')+(calls*2048)+tr(' · Maximum concurrent requests · ',' · الحد الأقصى للطلبات المتزامنة · ')+(mode.value==='parallel'?Math.min(2,count):1)
-      start.disabled=locked||unavailable||auto||!ready||(!quick&&!lead.value)||!task.value.trim()
+      start.disabled=locked||groupBusy||unavailable||auto||!ready||(!quick&&!lead.value)||!task.value.trim()
       start.hidden=running
       stop.hidden=!running
       stop.disabled=loading

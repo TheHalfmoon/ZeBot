@@ -120,6 +120,13 @@ export function openTeam(root,emit=()=>{},adapter=local){
   // W11 preferences.ts pattern: bind reusable work to the exact local
   // configuration. A saved job is never permission to start another one.
   const fingerprint=b=>hash('sha256',JSON.stringify([b.id,b.name,b.instructions,b.provider,b.model]))
+  function checkRoster(ref,recipients,bots){
+    if(ref===undefined)return
+    if(!ref||typeof ref.id!=='string'||!Number.isSafeInteger(ref.revision))reject('STALE_TEAM')
+    const row=rosters({op:'rosterRead',id:ref.id},bots)
+    if(ref.revision!==row.revision||recipients.some(id=>!row.ids.includes(id)||row.paused.includes(id)))reject('STALE_TEAM')
+    return {id:row.id,revision:row.revision}
+  }
   function status(id){
     const row=id===undefined?db.prepare('SELECT payload FROM jobs ORDER BY rowid DESC LIMIT 1').get():
       db.prepare('SELECT payload FROM jobs WHERE id=?').get(id)
@@ -236,11 +243,15 @@ export function openTeam(root,emit=()=>{},adapter=local){
     run(command,bots){
       if(!db.isOpen)reject()
       const {op,ids,lead,task,mode,strategy='team',assignments={},concurrency=2}=command
-      if(typeof op==='string'&&op.startsWith('roster'))return rosters(command,bots)
+      if(typeof op==='string'&&op.startsWith('roster')){
+        if(active&&['rosterSave','rosterDelete'].includes(op))reject('BUSY')
+        return rosters(command,bots)
+      }
       if(op==='correct'||op==='resume'){
         if(typeof command.id!=='string'||!Array.isArray(bots))reject()
         const prior=status(command.id)
         if(!prior.scheduled||!Number.isSafeInteger(prior.revision)||command.revision!==prior.revision)reject('STALE')
+        checkRoster(prior.roster,prior.steps.map(s=>s.botId),bots)
         const selected=prior.steps.map(step=>{
           const matches=bots.filter(b=>b.id===step.botId)
           const bot=matches[0]
@@ -290,6 +301,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
       if(op==='save'||op==='restore'){
         if(typeof command.id!=='string'||!Array.isArray(bots))reject()
         const job=status(command.id)
+        checkRoster(job.roster,job.steps.map(s=>s.botId),bots)
         if(job.status!=='done'||!job.scheduled||!job.steps.every(step=>{
           const matching=bots.filter(b=>b.id===step.botId)
           const bot=matching[0]
@@ -303,7 +315,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
         }
         if(!db.prepare('SELECT 1 FROM saved WHERE job=?').get(job.id))reject()
         const members=job.steps.slice(0,job.scheduled)
-        return {strategy:job.strategy,mode:job.mode,task:job.task,lead:job.steps.at(-1).botId,
+        return {...(job.roster?{roster:job.roster}:{}),strategy:job.strategy,mode:job.mode,task:job.task,lead:job.steps.at(-1).botId,
           ids:members.map(s=>s.botId),assignments:Object.fromEntries(members.filter(s=>s.assignment).map(s=>[s.botId,s.assignment]))}
       }
       if(op==='usage')return localUsage(root,bots.find(b=>b.id===command.id))
@@ -326,6 +338,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
       for(const [id,text] of Object.entries(assignments))
         if(!ids.includes(id)||typeof text!=='string'||!text.trim()||text.length>4096||text.includes('\0'))reject()
       const reviewers=strategy==='quick'?[]:strategy==='team'?[lead]:[lead,lead]
+      const roster=checkRoster(command.roster,[...ids,...reviewers],bots)
       const selected=[...ids,...reviewers].map(id=>{
         const matches=bots.filter(bot=>bot.id===id)
         if(matches.length!==1)reject()
@@ -344,7 +357,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
       // Only schedule a second request with CPU and memory headroom. The
       // local model server remains free to serialize inference internally.
       const width=capacity(mode,ids.length,concurrency)
-      const state={id:randomUUID(),revision:1,running:true,steps,answer:'',task,mode,status:'running',
+      const state={...(roster?{roster}:{}),id:randomUUID(),revision:1,running:true,steps,answer:'',task,mode,status:'running',
         strategy,scheduled:ids.length,concurrency:width,elapsedMs:0}
       save(state)
       const job={state,bots:selected,abort:new AbortController(),inFlight:new Map(),started:performance.now(),previousMs:0}
