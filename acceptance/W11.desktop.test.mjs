@@ -240,7 +240,7 @@ test('a correction during synthesis reruns only one specialist and all dependent
     return 'reply '+calls.length
   }})
   const done=final()
-  const {id,revision}=run({...task,mode:'sequential'})
+  const {id,revision}=run({...task,lead:'one',mode:'sequential'})
   await reviewing
   const correction={op:'correct',id,revision,index:1,focus:'Change date to Sunday'}
   run(correction)
@@ -355,7 +355,7 @@ test('W11 releases only the selected correction to Council, never to siblings or
     calls.push(JSON.parse(messages.at(-1).content))
     return 'independent answer'
   }})
-  const {id,revision}=run({...task,strategy:'council',assignments:{one:'private A',two:'private B',three:'private C'}})
+  const {id,revision}=run({...task,lead:'one',strategy:'council',assignments:{one:'private A',two:'private B',three:'private C'}})
   const command={op:'correct',id,revision,index:1,focus:'Sunday'}
   assert.throws(()=>run({...command,shareWithLead:'true'}))
   run({...command,shareWithLead:true})

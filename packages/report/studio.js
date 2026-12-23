@@ -107,6 +107,12 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const bots=getState().bots.filter(b=>!b.disconnected&&!b.disabled&&b.enabled!==false)
     const displayName=bot=>bots.some(other=>other!==bot&&other.name===bot.name)?
       bot.name+' ('+(bots.indexOf(bot)+1)+')':bot.name
+    const participant=item=>{
+      const bot=bots.find(b=>b.id===item.botId&&b.name===item.name)
+      return (bot?displayName(bot):item.name)+' · '+route(item)
+    }
+    const delivery=step=>step.shareWithLead?tr('Shared with the lead','تمت المشاركة مع القائد'):
+      tr('Sent directly to the contributor','أُرسل مباشرةً إلى المشارك')
     const history=add(panel,'details','teamHistory')
     add(history,'summary','','',tr('Recent tasks','المهام الأخيرة'))
     const recent=add(history,'div','teamRecent')
@@ -446,15 +452,22 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         recovery.open=correction.open=false
         member.replaceChildren()
         for(const [index,item] of result.steps.slice(0,result.scheduled||0).entries())
-          member.add(new Option(item.name+' · '+route(item),String(index)))
+          member.add(new Option(participant(item),String(index)))
         shareUpdate.checked=false
         disclosure.hidden=result.strategy==='quick'||!result.steps.length
-        audience.textContent=tr('Also send this update to the lead for this run · ','أرسل هذا التعديل إلى القائد أيضًا لهذه المهمة · ')+(result.steps.at(-1)?.name||'')
+        audience.textContent=disclosure.hidden?'':tr(
+          'The lead receives replies that may repeat your change. Also send the exact change to the lead for this run · ',
+          'يتلقى القائد الردود التي قد تكرر تعديلك. أرسل نص التعديل أيضًا إلى القائد لهذه المهمة · ')+participant(result.steps.at(-1))
         focus.value=result.steps[0]?.assignment||''
       }
       if(!result.running){
         const pending=result.steps.filter(s=>s.status!=='done')
-        remaining.textContent=tr('Completed replies will be reused. New local requests may consume additional units. Review the task below. Pending calls · ','ستُستخدم الردود المكتملة. قد تستهلك الطلبات المحلية وحدات إضافية. راجع المهمة أدناه. الطلبات المتبقية · ')+pending.length+' · '+pending.map(s=>s.name+' · '+route(s)).join(' / ')
+        remaining.textContent=tr('Completed replies will be reused. New local requests may consume additional units. Review the task below. Pending calls · ','ستُستخدم الردود المكتملة. قد تستهلك الطلبات المحلية وحدات إضافية. راجع المهمة أدناه. الطلبات المتبقية · ')+pending.length+' · '+pending.map(participant).join(' / ')
+        for(const step of result.steps.filter(s=>s.corrected)){
+          add(remaining,'span','','studio-content',participant(step)+' · '+delivery(step)+' · '+step.assignment).dir='auto'
+        }
+        if(result.strategy!=='quick'&&result.steps.some(s=>s.corrected))
+          add(remaining,'small','','',tr('Replies may repeat changes to the lead · ','قد تكرر الردود التعديلات للقائد · ')+participant(result.steps.at(-1)))
       }
       running=result.running
       status.dataset.running=String(running)
@@ -491,7 +504,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       final.firstChild.textContent=result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
       updates.replaceChildren()
       if(result.answer)for(const step of list.filter(s=>s.corrected)){
-        const label=step.shareWithLead?tr('Shared with the lead','تمت المشاركة مع القائد'):tr('Contributor only','للمشارك فقط')
+        const label=delivery(step)
         add(updates,'small','','',tr('Check the answer against this change · ','راجع الإجابة وفق هذا التعديل · ')+label+' · '+step.name)
         add(updates,'div','','studio-content',step.assignment).dir='auto'
       }
