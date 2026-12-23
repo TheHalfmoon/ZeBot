@@ -118,6 +118,17 @@ app.whenReady().then(async()=>{
     if(id==='cancel'?!message.includes('أُلغي'):!message.includes('95.00'))throw Error(id+' '+message)
   }
   await capture('start')
+  await js("document.getElementById('commands').click()")
+  await capture('actions')
+  if(!await js(`(()=>{
+    const q=document.getElementById('query')
+    q.value='preview'
+    q.dispatchEvent(new Event('input'))
+    const items=document.getElementById('matches').children
+    const ok=q===document.activeElement&&items.length===1&&items[0].textContent==='Preview report'
+    document.getElementById('dismiss').click()
+    return ok
+  })()`))throw Error('Command filter')
   await click('prepare')
   await capture('preview')
   await js("document.getElementById('review').click()")

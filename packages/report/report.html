@@ -5,7 +5,7 @@
 <body>
 <header>
 <strong dir="ltr"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 5h29L18 20H6L15 11H4zM32 31H3l15-15h12l-9 9h11z"/></svg>ZeBot</strong>
-<nav><button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button id="locale"></button></nav>
+<nav><button id="commands" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"></button><button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button id="locale"></button></nav>
 </header>
 <main>
 <p class="tag"><i></i><span id="tag"></span></p>
@@ -48,4 +48,8 @@
 <p id="decisionStatus" role="status"></p>
 <dl id="ticket"></dl>
 <div class="actions"><button id="approve" class="primary"></button><button id="pause"></button><button id="resume"></button></div>
+</dialog>
+<dialog id="palette" aria-labelledby="commands">
+<div class="dialogHead"><input type="search" id="query" autocomplete="off" maxlength="80" autofocus><button id="dismiss"></button></div>
+<div id="matches"></div><p id="noMatch" role="status" hidden></p>
 </dialog></body></html>

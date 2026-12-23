@@ -69,3 +69,11 @@ dt{color:var(--muted)}
 dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 dd code{font-size:12px;font-weight:400;user-select:all}
 #confirm button{padding-inline:8px}
+
+#palette{width:min(460px,94%);padding:18px}
+#palette .dialogHead{gap:10px}
+#query{flex:1;min-width:0}
+#matches{display:grid;gap:4px;margin-block-start:14px}
+#matches button{text-align:start;border-color:transparent}
+#matches button:focus-visible{background:var(--result)}
+@media(max-width:540px){header{padding-inline:10px}nav button{padding-inline:9px}header strong{font-size:17px}header strong svg{width:21px}}

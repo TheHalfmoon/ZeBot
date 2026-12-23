@@ -3,7 +3,7 @@
 const byId=id=>document.getElementById(id)
 const output=document.querySelector('output')
 const labels={
-  en:{decisionTitle:'Review this save',review:'Details',closeReview:'Close',approve:'Approve once',pause:'Pause',resume:'Resume',
+  en:{commands:'Actions',dismiss:'Close',noMatch:'No matching actions',find:'Find an action',decisionTitle:'Review this save',review:'Details',closeReview:'Close',approve:'Approve once',pause:'Pause',resume:'Resume',
     pending:'Waiting for your decision',paused:'Paused · Nothing will be saved',fields:['Action','Account','Destination','Expires','Revision','Operation ID'],locale:'العربية',tag:'On this device',heading:'Invoice review',intro:'Check each discount and the final amount before saving a local report.',
     details:'Report details',resultLabel:'Calculation',fixture:'Test invoice',choose:'Choose file',reset:'Use original sample',
     consent:'Choose one approved sample (report-01, 02 or 03). ZeBot reads only the selected file.',
@@ -15,7 +15,7 @@ const labels={
     prepared:'Net amount · Preview',verified:'Net amount · Verified',invoice:'Invoice',net:'Net',gross:'Gross',discount:'Discount',
     receipt:'Receipt',terms:'Amounts in SAR. Each row comes from the corresponding invoice in the selected file.',
     dark:'Use dark theme',light:'Use light theme'},
-  ar:{decisionTitle:'مراجعة الحفظ',review:'التفاصيل',closeReview:'إغلاق',approve:'موافقة لمرة واحدة',pause:'إيقاف مؤقت',resume:'استئناف',
+  ar:{commands:'إجراءات',dismiss:'إغلاق',noMatch:'لا توجد إجراءات مطابقة',find:'ابحث عن إجراء',decisionTitle:'مراجعة الحفظ',review:'التفاصيل',closeReview:'إغلاق',approve:'موافقة لمرة واحدة',pause:'إيقاف مؤقت',resume:'استئناف',
     pending:'بانتظار قرارك',paused:'متوقف مؤقتاً · لن يتم الحفظ',fields:['الإجراء','الحساب','الوجهة','تنتهي المهلة','المراجعة','معرّف العملية'],locale:'English',tag:'على هذا الجهاز',heading:'مراجعة الفواتير',intro:'راجِع الخصومات والمبلغ النهائي قبل حفظ التقرير على جهازك.',
     details:'تفاصيل التقرير',resultLabel:'نتيجة الحساب',fixture:'فاتورة تجريبية',choose:'اختيار ملف',reset:'استخدام المثال الأصلي',
     consent:'اختر مثالاً معتمداً من الملفات 01 أو 02 أو 03. يقرأ زيبوت الملف المحدد فقط.',
@@ -141,7 +141,7 @@ async function send(action){
 }
 for(const action of ['prepare','save','cancel','open','recover','choose','reset','pause','resume','approve'])byId(action).onclick=()=>send(action)
 byId('locale').onclick=()=>{lang=lang==='en'?'ar':'en';reset()}
-for(const input of document.querySelectorAll('input')){
+for(const input of document.querySelectorAll('.fields input')){
   input.oninput=reset
   input.onkeydown=e=>{
     if(e.isComposing||e.keyCode===229)return
@@ -149,3 +149,52 @@ for(const input of document.querySelectorAll('input')){
   }
 }
 reset()
+
+// Local projection of available controls. No permission, save or approval shortcuts.
+const palette=byId('palette'),query=byId('query'),matches=byId('matches')
+function filterCommands(){
+  matches.replaceChildren()
+  const term=query.value.trim().toLocaleLowerCase(lang)
+  for(const id of ['choose','prepare','review','open','recover','reset','theme','locale']){
+    const target=byId(id)
+    if(!target.getClientRects().length||target.disabled)continue
+    const text=target.title||target.textContent
+    if(!text.toLocaleLowerCase(lang).includes(term))continue
+    const item=document.createElement('button')
+    item.textContent=text
+    item.onclick=()=>{
+      palette.close()
+      if(!busy&&!inbox.open&&target.getClientRects().length)target.click()
+    }
+    matches.append(item)
+  }
+  byId('noMatch').hidden=!!matches.childElementCount
+}
+function openCommands(){
+  if(busy||inbox.open||palette.open)return
+  query.placeholder=query.ariaLabel=labels[lang].find
+  query.value=''
+  filterCommands()
+  palette.showModal()
+  query.focus()
+}
+byId('commands').onclick=openCommands
+byId('dismiss').onclick=()=>palette.close()
+query.oninput=filterCommands
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.keyCode===229||e.altKey||e.shiftKey)return
+  if(e.ctrlKey||e.metaKey){
+    if(e.code==='KeyK'){e.preventDefault();openCommands()}
+    return
+  }
+  if(!palette.open)return
+  if(e.target===query&&e.key==='Enter'){
+    e.preventDefault()
+    matches.firstElementChild?.click()
+  }else if(['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault()
+    const items=[query,...matches.children]
+    const i=items.indexOf(document.activeElement)
+    items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()
+  }
+})
