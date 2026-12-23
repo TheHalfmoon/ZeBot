@@ -72,3 +72,13 @@ Keep the original [platform rows](../feature-parity.csv), [review sources](../re
 Use the existing capability label for a matching user outcome. Keep one row per competitor and distinct feature, even when a source mentions several platforms. Use `prior_refs` for related FP, NB and R identifiers. A representative FP link locates the behavior family, with platform-specific obligations retained in the original table. Never sum the inventories. Keep CI IDs stable. For changed evidence append a dated source entry and update the corresponding comparison, gap and test. Preserve failed attempts. To qualify an outcome, attach a dated run with the negative case and update the authoritative work-order record separately.
 
 Run `python docs/zebot/execution/competitive/check.py` for an offline check of names, prior IDs, work orders, checked source references and local evidence paths. Append `council`, `W11` or another search term to print matching scenarios and source URLs. The check performs no network calls.
+
+## Windows follow-up evidence for the recorded comparisons
+
+| Registry | Verified local behavior | Remaining comparison |
+| --- | --- | --- |
+| CI024, CI048 | [Independent loopback credentials](../desktop-01411/README.md) and [grant-specific MCP prompts](../desktop-0149/README.md) reject stale authority. | Real channel identities and managed accounts with independent refresh and revocation. |
+| CI052 | [Council discrepancy](../desktop-01410/full/chat-reopen.json) preserved. The model combined 17, 25 and a competing claim of 45 into 87. The separate check reported 42. [Checked draft](../desktop-01414/README.md) excludes the model proposal. | General evidence ranking and unsupported claims outside the accepted invoice grammar. |
+| CI069, CI070, CI077 | [Explicit durations](../desktop-01412/README.md) and [expiry checks](../desktop-01413/README.md) apply to manually entered notes. | Source-level provenance for automatic memory and separate mention suppression. Deleting a note does not erase content previously pasted into chat. |
+
+The original baselines and acceptance scenarios remain intact. None of these comparisons is closed.

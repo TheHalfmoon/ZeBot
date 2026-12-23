@@ -1,3 +1,7 @@
+# Windows checkpoint · 0.14.14-dev
+
+Branch codex/zebot-engineering, PR 1. [Application ed0ea306b6a032fb276f9135ea610acc2314bc53](desktop-01414/README.md) passed all five packaged phases, 113 W11 tests and the deterministic benchmark. A checked invoice draft now excludes model text. [0.14.13](desktop-01413/README.md) tested stale memory views. [0.14.12](desktop-01412/README.md) passed the detached 357 workspace and 12 historical tests. See [competitive follow-ups](competitive/README.md). Continue live desktop owner binding, local adapter and worker interruption checks under the existing gates.
+
 # Windows checkpoint · 0.14.12-dev
 
 On codex/zebot-engineering, PR 1, application 3dd21d7407a5e071375905c2cb0b0f9c993f1783 passed the [packaged memory and narrow MCP journey](desktop-01412/README.md). [0.14.11](desktop-01411/README.md) records the separate W11 owner service and 50 provider checks. The last full desktop run on [0.14.10](desktop-01410/README.md) passed all five launches and 355 workspace plus 12 historical tests. Its Council proposal omitted the correct invoice result. Preserve the independent calculation and counterexamples.

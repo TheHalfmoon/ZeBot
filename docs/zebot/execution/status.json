@@ -471,7 +471,7 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "b2c2b33debb0cf9d17fc4569d6cb9a7acc2b7ff0",
+      "testedCommit": "ed0ea306b6a032fb276f9135ea610acc2314bc53",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -481,7 +481,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -545,7 +545,8 @@
         "desktop-0144/benchmark.json",
         "desktop-0147/README.md",
         "desktop-0148/README.md",
-        "desktop-01411/README.md"
+        "desktop-01411/README.md",
+        "desktop-01414/README.md"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
@@ -596,7 +597,7 @@
         "C53"
       ],
       "state": "in-progress",
-      "testedCommit": "3dd21d7407a5e071375905c2cb0b0f9c993f1783",
+      "testedCommit": "d3e1ffd800b13b92389dec789f4b45967c5d0aa6",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -606,7 +607,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W12 --offline"
       ],
-      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows.",
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content.",
       "failures": [],
       "skipped": [
         "Personal data, database encryption, external ledger rollback and privacy qualification"
@@ -634,7 +635,8 @@
         "desktop-0144/windows.txt",
         "desktop-0147/README.md",
         "desktop-0146/README.md",
-        "desktop-01412/README.md"
+        "desktop-01412/README.md",
+        "desktop-01413/README.md"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
@@ -829,7 +831,7 @@
         "C26"
       ],
       "state": "in-progress",
-      "testedCommit": "0334a3560e95f3de28108bad137cd42035f8b4a6",
+      "testedCommit": "d3e1ffd800b13b92389dec789f4b45967c5d0aa6",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -837,7 +839,7 @@
         "node --test \"acceptance/W46*.test.mjs\"",
         "node tools/intake/parity.ts --order W46 --offline"
       ],
-      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives.",
+      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives. Windows owner and separate head retain observed expiration after reopening under earlier test time.",
       "failures": [],
       "skipped": [
         "Protected platform witness, dual-host qualification, W04-R10 and W05-R12"
@@ -854,7 +856,8 @@
         "desktop-0143/windows.txt",
         "desktop-0144/windows.txt",
         "desktop-0147/README.md",
-        "desktop-0146/README.md"
+        "desktop-0146/README.md",
+        "desktop-01413/README.md"
       ],
       "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
       "blockers": [],
