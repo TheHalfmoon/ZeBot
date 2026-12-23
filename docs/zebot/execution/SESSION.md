@@ -1,3 +1,9 @@
+# Verified Windows checkpoint · 0.14.7-dev
+
+[Evidence](desktop-0147/README.md) · [Memory and strict source checks](desktop-0146/README.md) · [Active orders](status.json)
+
+Resume on codex/zebot-engineering, PR 1. Application 0334a3560e95f3de28108bad137cd42035f8b4a6 passed five launches, 351 workspace and 12 historical tests. Preserve the model failure receipts. Continue W11 owner binding and W30 accessibility. W12 and W46 still require independent protected storage qualification. W13 and W19 need authenticated desktop integration. Keep Gate B and C restrictions and NB12 deferral.
+
 # Verified Windows checkpoint · 0.14.5-dev
 
 [Windows evidence](desktop-0145/README.md) · [History settings and matched live benchmark](desktop-0144/README.md) · [Active orders](status.json)

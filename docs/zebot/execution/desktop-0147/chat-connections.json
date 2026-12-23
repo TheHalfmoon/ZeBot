@@ -1,0 +1,124 @@
+{
+  "phase": "connections",
+  "started": "2026-12-23T18:15:56.236Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T18:15:56.591Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "document discussion persisted",
+      "at": "2026-12-23T18:15:56.594Z"
+    },
+    {
+      "step": "council result persisted",
+      "at": "2026-12-23T18:15:58.906Z",
+      "image": "chat-connections-council-recovered.png"
+    },
+    {
+      "step": "private draft after restart",
+      "at": "2026-12-23T18:16:01.267Z",
+      "image": "chat-connections-private-draft.png"
+    },
+    {
+      "step": "team restored without previous task",
+      "at": "2026-12-23T18:16:01.529Z",
+      "assigned": [
+        "Atlas"
+      ],
+      "image": "chat-connections-roster-loaded.png"
+    },
+    {
+      "step": "workflow restored for review",
+      "at": "2026-12-23T18:16:01.879Z",
+      "image": "chat-connections-restored-workflow.png"
+    },
+    {
+      "step": "team result persisted",
+      "at": "2026-12-23T18:16:04.240Z",
+      "image": "chat-connections-team-recovered.png"
+    },
+    {
+      "step": "edited memory persisted",
+      "at": "2026-12-23T18:16:05.016Z",
+      "image": "chat-connections-memory-recovered.png"
+    },
+    {
+      "step": "memory deleted",
+      "at": "2026-12-23T18:16:05.316Z",
+      "image": "chat-connections-deleted.png"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-23T18:16:05.437Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:16:06.320Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:16:06.445Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:16:06.553Z"
+    },
+    {
+      "step": "invoice resource",
+      "at": "2026-12-23T18:16:08.719Z",
+      "rows": [
+        [
+          "C",
+          "110.10",
+          "10.05"
+        ],
+        [
+          "D",
+          "22.00",
+          "2.00"
+        ],
+        [
+          "E",
+          "5.00",
+          "5.00"
+        ]
+      ],
+      "image": "chat-connections-source.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:16:08.836Z"
+    },
+    {
+      "step": "report_net",
+      "at": "2026-12-23T18:16:09.091Z",
+      "total": "report-02SAR 120.05",
+      "image": "chat-connections-result.png"
+    },
+    {
+      "step": "cancelled",
+      "at": "2026-12-23T18:16:09.201Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-23T18:16:09.310Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:16:09.746Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-23T18:16:09.854Z"
+    },
+    {
+      "step": "reconnected and revoked",
+      "at": "2026-12-23T18:16:11.489Z",
+      "image": "chat-connections-revoked.png"
+    }
+  ],
+  "completed": true
+}
