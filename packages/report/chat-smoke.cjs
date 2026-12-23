@@ -49,6 +49,7 @@ module.exports=async function(view,folder,phase){
     throw Error('Timeout during '+label)
   }
   async function capture(name){
+    await view.executeJavaScript('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
     for(let n=0;n<5;n++){
       await pause(180)
       try{
@@ -201,6 +202,11 @@ module.exports=async function(view,folder,phase){
       await original()
       if(!(await state()).model.includes(model))throw Error('Ze changed when creating Atlas')
       record('independent bot selection restored',{model})
+      await fill('chatSearch','capital of')
+      await wait('body search',s=>s.threads>0&&s.threads<4)
+      if(!await dom(()=>Array.from(document.querySelectorAll('#chatThreads button')).some(b=>b.textContent.startsWith('Smoke original '))))throw Error('Missing content match')
+      record('message search after rename',{image:await capture('search')})
+      await fill('chatSearch','')
     }
     report.completed=true
     record('UI sequence complete')

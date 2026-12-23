@@ -106,3 +106,21 @@ test('Model disconnection follows a pinned bot route across restart without affe
   assert.equal(run('reconnect').current.disconnected,false)
   assert.ok(run('start',{text:'continue'}).running)
 })
+
+test('Scoped text search includes persisted replies, excludes unsent drafts and deleted threads',t=>{
+  const {run,restart}=setup(t)
+  const {id}=run('configure',route).current
+  run('start',{text:'Where?'})
+  run('finish',{text:'Riyadh الرياض'})
+  const draft=run('draft',{text:'do not index'})
+  assert.equal(draft.messages,undefined)
+  assert.equal(draft.draft,'do not index')
+  run('new')
+  restart()
+  assert.deepEqual(run('search',{query:'RIYADH'}),[id])
+  assert.deepEqual(run('search',{query:'الرياض'}),[id])
+  assert.deepEqual(run('search',{query:'index'}),[])
+  run('select',{id})
+  run('delete')
+  assert.deepEqual(run('search',{query:'Riyadh'}),[])
+})

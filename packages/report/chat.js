@@ -82,7 +82,22 @@
   const search=add(find,'input','chatSearch')
   search.type='search'
   search.dir='auto'
-  search.oninput=historyList
+  let matching=new Set(),searchTimer,searchEpoch=0
+  search.maxLength=256
+  search.oninput=()=>{
+    const query=search.value.trim(),epoch=++searchEpoch
+    clearTimeout(searchTimer)
+    matching=new Set()
+    historyList()
+    if(query)searchTimer=setTimeout(async()=>{
+      try{
+        const ids=await api.run({op:'search',query})
+        if(epoch!==searchEpoch||search.value.trim()!==query)return
+        matching=new Set(ids)
+        historyList()
+      }catch(e){if(epoch===searchEpoch)error(e)}
+    },180)
+  }
   const threads=add(sidebar,'div','chatThreads')
   const reportsButton=button(sidebar,'chatReports',()=>{
     chat.hidden=true
@@ -158,7 +173,7 @@
     label(send,tr('Send message','إرسال الرسالة'),'send',true)
     note.textContent=tr('Test data only · Shift + Enter for a new line','بيانات تجريبية فقط · Shift + Enter لسطر جديد')
     botsLabel.textContent=tr('Bots','المساعدون')
-    search.placeholder=search.ariaLabel=tr('Find a chat','بحث في المحادثات')
+    search.placeholder=search.ariaLabel=tr('Search messages','ابحث في الرسائل')
     if(!state){controls();return}
     const {current}=state,bot=current.bot
     title.textContent=current.title||tr('New chat','محادثة جديدة')
@@ -203,7 +218,7 @@
     label(archive,archived?tr('Show chats','عرض المحادثات'):tr('Show archive','عرض الأرشيف'),archived?'chat':'archive',true)
     const query=search.value.trim().toLocaleLowerCase()
     threads.replaceChildren()
-    for(const t of state.threads.filter(t=>!!t.archived===archived&&t.title.toLocaleLowerCase().includes(query))
+    for(const t of state.threads.filter(t=>!!t.archived===archived&&(t.title.toLocaleLowerCase().includes(query)||matching.has(t.id)))
       .sort((a,b)=>Number(b.pinned)-Number(a.pinned))){
       const el=button(threads,'',()=>act({op:'select',id:t.id}),'z-item',t.title||tr('New chat','محادثة جديدة'),t.pinned?'pin':'chat')
       el.lastChild.dir='auto'

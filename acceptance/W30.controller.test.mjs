@@ -51,3 +51,17 @@ test('Cancelled prompts and malformed streams never enter later context',async t
   await c.run({op:'start',text:'next'})
   assert.deepEqual(calls[1].messages.filter(m=>m.role!=='system'),[{role:'user',content:'next'}])
 })
+
+test('An unfinished prompt cannot enter a new request after owner restart',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-restore-'))
+  const {openChat}=await import('../apps/shell/chat.mjs')
+  const store=openChat(root)
+  store.run({op:'configure',model:'m',provider:'ollama'})
+  store.run({op:'start',text:'unfinished'})
+  store.close()
+  let sent
+  const c=controller(root,()=>{},{generate:async args=>{sent=args.messages;return 'done'}})
+  t.after(()=>{c.close();rmSync(root,{recursive:true,force:true})})
+  await c.run({op:'start',text:'fresh'})
+  assert.deepEqual(sent.slice(1),[{role:'user',content:'fresh'}])
+})

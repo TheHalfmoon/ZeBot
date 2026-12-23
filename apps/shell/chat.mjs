@@ -102,6 +102,18 @@ export function openChat(root){
   function run(command={}){
     const {op='state'}=command
     if(op==='state')return state()
+    if(op==='search'){
+      const query=text(command.query,256).trim().toLowerCase()
+      return db.prepare("SELECT DISTINCT scope FROM turns WHERE instr(lower(json_extract(payload,'$.content')),?)>0").all(query).map(r=>r.scope)
+    }
+    if(op==='draft')return transaction(()=>{
+      const {id,running}=db.prepare('SELECT id,running FROM focus').get()
+      if(running)throw Error('Generation state changed')
+      const draft=text(command.text,32768,true)
+      if(draft)db.prepare('INSERT OR REPLACE INTO drafts VALUES(?,(SELECT coalesce(max(seq),0) FROM turns WHERE scope=?),?)').run(key(id),id,draft)
+      else db.prepare('DELETE FROM drafts WHERE scope=?').run(key(id))
+      return {draft}
+    })
     return transaction(()=>{
       const {current,messages,draft,running}=state()
       const {id,bot}=current
@@ -128,12 +140,6 @@ export function openChat(root){
           const next=db.prepare('SELECT id FROM threads WHERE archived=0 ORDER BY pinned DESC,rowid DESC').get()
           if(next)select(next.id)
           else create(botById('ze'))
-          break
-        }
-        case 'draft':{
-          const value=text(command.text,32768,true)
-          if(value)db.prepare('INSERT OR REPLACE INTO drafts VALUES(?,?,?)').run(key(id),messages.length,value)
-          else db.prepare('DELETE FROM drafts WHERE scope=?').run(key(id))
           break
         }
         case 'bot':{

@@ -14,7 +14,7 @@ const chat=controller(process.argv[2],event=>{
 })
 async function execute({id,command}){
   try{
-    if(command?.op==='models'){
+    if(['models','search'].includes(command?.op)){
       process.send?.({id,value:await chat.run(command)})
       return
     }
@@ -43,7 +43,7 @@ async function execute({id,command}){
 // state and must not delay a stop request while a local provider is offline.
 let queue=Promise.resolve()
 process.on('message',request=>{
-  if(request?.command?.op==='models')void execute(request)
+  if(['models','search'].includes(request?.command?.op))void execute(request)
   else queue=queue.then(()=>execute(request))
 })
 process.on('disconnect',()=>{chat.close();process.exit(0)})

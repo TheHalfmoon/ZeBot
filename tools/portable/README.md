@@ -1,8 +1,25 @@
 # ZeBot development build for Windows x64
 
-This local, unsigned development folder runs the W06 report experience. Open **ZeBot.exe** only in a complete build folder with a successful `manifest.json`. Keep its runtime files and notices together. No separate Node installation, cloud account, administrator rights or installer is needed to run it. No external redistribution or production approval is implied.
+This local, unsigned development folder opens a local conversation with Ze. Open **ZeBot.exe** only in a complete build folder with a successful `manifest.json`. Keep its runtime files and notices together. No separate Node installation, cloud account, administrator rights or installer is needed to run it. No external redistribution or production approval is implied.
 
-See manifest.json for the exact build version and source revision. Open Actions or press Ctrl+K to filter commands. Choose English or Arabic and preview a controlled test report. Use Details to inspect the decision, pause, resume or approve once. Save and reopen it with the same report details. History lists the latest 50 local report actions. Filter by sample, report number, date, language or outcome. Reopening a verified save requires the same sample and a fresh receipt check. Use Pending reports with the same sample selected to review a paused report after restart. Cancel a pending preview or recover an interrupted operation. Use only bundled synthetic data. This build has no general chat, live inference or personal data support. The portable folder includes its own runtimes. Saved reports and Electron profile data remain on the computer under `%APPDATA%\ZeBot\synthetic-reports`. They are shared by local W06 builds.
+See manifest.json for the exact build version and source revision. Select Choose model. Select the server and a discovered model, then save. Start with disposable messages only. ZeBot stores conversations, drafts and bot settings in local SQLite without personal-data protection. Use the plus beside Bots for an independent assistant. Model changes preserve previous chats on their original routes. Use Disconnect in model settings to disable a bot route. Ctrl+K searches messages and Ctrl+N starts a chat.
+
+Use a trusted, already installed Ollama server on loopback port 11434 or 11435, or an LM Studio local server on port 1234. The local service is a separate prerequisite. There are no model weights or API keys in this folder. On a machine with the existing D:\ollama\models cache and Ollama installed, the following PowerShell command sequence starts a standalone service for this session. Skip this if it is already running.
+
+```powershell
+$env:OLLAMA_HOST = '127.0.0.1:11435'
+$env:OLLAMA_MODELS = 'D:/ollama/models'
+$env:OLLAMA_NO_CLOUD = '1'
+ollama serve
+```
+
+Select Ollama on port 11435 in ZeBot. Stop your standalone terminal server with Ctrl+C when finished. A loopback connection alone does not guarantee the external runtime's own privacy configuration. Avoid remote model proxies.
+
+Open Invoice reports to use the separate verified workflow. Open Actions to filter commands. Choose English or Arabic and preview a controlled test report. Use Details to inspect the decision, pause, resume or approve once. Save and reopen it with the same report details. History lists the latest 50 local report actions. Filter by sample, report number, date, language or outcome. Reopening a verified save requires the same sample and a fresh receipt check. Use Pending reports with the same sample selected to review a paused report after restart. Cancel a pending preview or recover an interrupted operation. Use only bundled synthetic data. The portable folder includes Electron and Node. Conversations, saved reports and Electron profile data remain on the computer under `%APPDATA%\ZeBot\synthetic-reports`. They are shared by local W06 builds.
+
+## Live development verification
+
+Run `python -I tools/portable/chat.py <complete-build-folder>` from this checkout. This local test expects qwen2.5-coder:1.5b and llama3.2:3b on port 11435 and the unavailable-service case on port 1234. It verifies hashes, starts the package twice in a fresh synthetic profile, and writes test-only screenshots and JSON to the printed directory. Inspect generated answers separately from workflow checks. Delete only that disposable test directory after closing the test. The default build test exercises reports without requiring inference.
 
 ## Reproduce from the repository
 
