@@ -639,6 +639,11 @@
       const body=add(row,'div','','z-content')
       if(user){body.dir='auto';body.textContent=msg.content}
       else markdown(body,msg.content)
+      if(!user&&msg.netConflict){
+        const warning=add(row,'aside','','z-checked')
+        add(warning,'strong','','',tr('Check this reply against the verified net total','قارن هذا الرد بالصافي المتحقق منه'))
+        add(warning,'bdi','','','SAR '+msg.netConflict).dir='ltr'
+      }
       if(!user&&msg.reference){
         const card=add(row,'aside','','z-reference')
         add(card,'strong','','',tr('Matching lines in your message','سطور مطابقة في رسالتك'))

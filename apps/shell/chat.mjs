@@ -14,7 +14,18 @@ import {join} from 'node:path'
 import {lstatSync} from 'node:fs'
 
 // Derive a receipt only for a single verbatim copy of approved sample rows.
-function checkSample(content){
+export function sampleNetQuestion(content){
+  return /^report-0[123]\.json · SAR\n/.test(content)&&
+    ['What is the net total after discounts? Give the number only.',
+      'What is the net total after discounts?','ما هو الصافي بعد الخصومات؟','ما هو الصافي بعد الخصومات؟ أجب بالرقم فقط.']
+      .includes(content.slice(content.lastIndexOf('\n')+1))
+}
+export function sampleNet(content){
+  if(!sampleNetQuestion(content))return
+  const checked=checkSample(content,true)
+  if(checked)return (checked.minor/100).toFixed(2)
+}
+function checkSample(content,netOnly=false){
   const match=[...content.matchAll(/^report-0([123])\.json · SAR$/gm)]
   if(match.length!==1)return
   try{
@@ -26,6 +37,7 @@ function checkSample(content){
     const lines=content.slice(match[0].index).split('\n')
     if(!['Invoice | Gross | Discount','الفاتورة | الإجمالي | الخصم'].includes(lines[1]))return
     if(!rows.every(([id,g,d],i)=>lines[i+2]===[id,amount(g),amount(d)].join(' | ')))return
+    if(netOnly&&lines.length!==rows.length+3)return
     if(lines[rows.length+2]?.includes('|'))return
     const request={language:'en',date:new Date().toISOString().slice(0,10)}
     const report=calculateReport(bytes,request)
@@ -156,7 +168,7 @@ export function openChat(root){
       .all(id,before).reverse()
     if(before!==Number.MAX_SAFE_INTEGER&&rows.at(-1)?.seq!==before)throw Error('Stale cursor')
     const messages=rows.map(row=>{
-      const {checked:discarded,reference:ignored,...message}=JSON.parse(row.payload)
+      const {checked:discarded,reference:ignored,netConflict:ignoredConflict,localOnly:privateFlag,...message}=JSON.parse(row.payload)
       if(message.role==='user'){
         const checked=checkSample(message.content)
         if(checked)message.checked=checked
@@ -165,6 +177,11 @@ export function openChat(root){
     })
     for(let i=1;i<messages.length;i++){
       if(messages[i].role!=='assistant'||messages[i-1].role!=='user')continue
+      const previous=messages[i-1]
+      if(previous.checked&&sampleNetQuestion(previous.content)){
+        const expected=sampleNet(previous.content)
+        if(expected&&messages[i].content.trim()!==expected)messages[i].netConflict=expected
+      }
       const reference=references(messages[i-1].content,messages[i].content)
       if(reference)messages[i].reference=reference
     }
@@ -228,7 +245,7 @@ export function openChat(root){
       const turns=[]
       let size=0
       for(const row of db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq').iterate(current.id)){
-        const {imported:origin,...message}=JSON.parse(row.payload)
+        const {imported:origin,localOnly:privateFlag,...message}=JSON.parse(row.payload)
         size+=Buffer.byteLength(JSON.stringify(message))
         if(size>transferLimit||turns.length===10000)throw Error('Limit')
         turns.push(message)
@@ -359,7 +376,7 @@ export function openChat(root){
           const interrupted=op==='abort'
           const content=text(command.text??'',1048576,interrupted)
           if(interrupted)markInterrupted()
-          if(content.trim())append(id,offset+messages.length+1,{role:'assistant',content,...(interrupted?{interrupted:true}:{})})
+          if(content.trim())append(id,offset+messages.length+1,{role:'assistant',content,...(command.localOnly===true?{localOnly:true}:{}),...(interrupted?{interrupted:true}:{})})
           db.exec('UPDATE focus SET running=0')
           break
         }

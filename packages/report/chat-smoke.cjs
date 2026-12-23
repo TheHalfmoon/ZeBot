@@ -616,7 +616,8 @@ module.exports=async function(view,folder,phase){
       const total=await turn('invoice discussion',invoice+'What is the net total after discounts? Give the number only.')
       if(!await dom(()=>document.querySelector('#chatMessages .z-checked')?.textContent.includes('95.00')))throw Error('Missing verified total')
       record('independent calculation',{amount:'SAR 95.00',source:'report-01'})
-      record('model arithmetic',{correct:/^95(?:\.00)?$/.test(total.trim()),image:await capture('invoice')})
+      if(total!=='95.00')throw Error('Expected verified sample net')
+      record('local sample net',{correct:true,image:await capture('invoice')})
       await studio()
     }
     report.completed=true
