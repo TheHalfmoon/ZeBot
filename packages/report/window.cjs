@@ -154,11 +154,34 @@ app.whenReady().then(async()=>{
   await click('open')
   await click('recover')
   await capture('verified')
+  await js(`(async()=>{
+    document.getElementById('activity').click()
+    while(document.body.ariaBusy==='true')await new Promise(resolve=>setTimeout(resolve,25))
+    if(!document.querySelector('#events button'))throw Error('No verified history')
+  })()`)
+  await capture('history')
+  if(!await js(`(async()=>{
+    const search=document.getElementById('filterHistory')
+    search.value='approved'
+    search.dispatchEvent(new Event('input'))
+    if(document.querySelectorAll('#events li').length!==1)return false
+    document.querySelector('#events button').click()
+    while(document.body.ariaBusy==='true')await new Promise(resolve=>setTimeout(resolve,25))
+    return !document.getElementById('timeline').open&&document.querySelector('output').textContent.includes('95.00')
+  })()`))throw Error('History reopen')
   await js("document.getElementById('locale').click();document.getElementById('theme').click()")
   if(!await js("document.documentElement.dir==='rtl'"))throw Error('rtl')
   await click('prepare')
   await capture('arabic')
   await click('cancel')
+  await js(`(async()=>{
+    document.getElementById('activity').click()
+    while(document.body.ariaBusy==='true')await new Promise(resolve=>setTimeout(resolve,25))
+    const list=document.getElementById('events')
+    if(!list.firstElementChild?.textContent.includes('تم الإلغاء')||list.scrollWidth>list.clientWidth)throw Error('RTL history')
+  })()`)
+  await capture('history-ar')
+  await js("document.getElementById('exitHistory').click()")
   if(evidence){
     await js("document.getElementById('locale').click()")
     for(let n=2;n<=21;n++){

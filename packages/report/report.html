@@ -22,7 +22,7 @@
 <div class="fields"><label><span id="dateLabel"></span><input type="date" required id="date"></label>
 <label><span id="slotLabel"></span><input id="slot" type="number" value="1" min="1" max="999" required></label></div>
 <button id="prepare" class="primary"></button>
-<button id="pendingList" aria-haspopup="dialog"></button><div class="actions"><button id="open"></button><button id="recover"></button></div>
+<div class="actions"><button id="pendingList" aria-haspopup="dialog"></button><button id="activity" aria-haspopup="dialog"></button></div><div class="actions"><button id="open"></button><button id="recover"></button></div>
 <p id="hint"></p>
 </section>
 <section id="result" aria-labelledby="resultLabel">
@@ -57,4 +57,10 @@
 <div class="dialogHead"><h2 id="tasksTitle"></h2><button id="exitTasks"></button></div>
 <p id="taskInfo" role="status"></p>
 <div id="taskRows"></div>
+</dialog>
+<dialog id="timeline" aria-labelledby="activity">
+<div class="dialogHead"><h2 id="activityTitle"></h2><button id="exitHistory"></button></div>
+<input id="filterHistory" type="search" maxlength="80" autocomplete="off" autofocus>
+<p id="activityInfo" role="status"></p>
+<ol id="events"></ol>
 </dialog></body></html>

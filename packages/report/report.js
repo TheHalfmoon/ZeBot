@@ -3,7 +3,10 @@
 const byId=id=>document.getElementById(id)
 const output=document.querySelector('output')
 const labels={
-  en:{pendingList:'Pending reports',tasksTitle:'Pending reports',exitTasks:'Close',none:'No pending reports for this sample.',pick:'Select a report to review it again.',commands:'Actions',dismiss:'Close',noMatch:'No matching actions',find:'Find an action',decisionTitle:'Review this save',review:'Details',closeReview:'Close',approve:'Approve once',pause:'Pause',resume:'Resume',
+  en:{activity:'History',activityTitle:'Report history',exitHistory:'Close',findReport:'Search recent activity',
+    recent:'Up to 50 recent actions · newest first',noReports:'No report activity yet.',otherSample:'Select this sample first to reopen.',
+    timelineLabels:{prepare:'Previewed',pause:'Paused',resume:'Resumed',approve:'Approved and verified',save:'Saved and verified',cancel:'Cancelled'},
+    pendingList:'Pending reports',tasksTitle:'Pending reports',exitTasks:'Close',none:'No pending reports for this sample.',pick:'Select a report to review it again.',commands:'Actions',dismiss:'Close',noMatch:'No matching actions',find:'Find an action',decisionTitle:'Review this save',review:'Details',closeReview:'Close',approve:'Approve once',pause:'Pause',resume:'Resume',
     pending:'Waiting for your decision',paused:'Paused · Nothing will be saved',fields:['Action','Account','Destination','Expires','Revision','Operation ID'],locale:'العربية',tag:'On this device',heading:'Invoice review',intro:'Check each discount and the final amount before saving a local report.',
     details:'Report details',resultLabel:'Calculation',fixture:'Test invoice',choose:'Choose file',reset:'Use original sample',
     consent:'Choose one approved sample (report-01, 02 or 03). ZeBot reads only the selected file.',
@@ -15,7 +18,10 @@ const labels={
     prepared:'Net amount · Preview',verified:'Net amount · Verified',invoice:'Invoice',net:'Net',gross:'Gross',discount:'Discount',
     receipt:'Receipt',terms:'Amounts in SAR. Each row comes from the corresponding invoice in the selected file.',
     dark:'Use dark theme',light:'Use light theme'},
-  ar:{pendingList:'تقارير معلّقة',tasksTitle:'تقارير معلّقة',exitTasks:'إغلاق',none:'لا توجد تقارير معلّقة لهذه العينة.',pick:'اختر تقريرًا لمراجعته مجددًا.',commands:'إجراءات',dismiss:'إغلاق',noMatch:'لا توجد إجراءات مطابقة',find:'ابحث عن إجراء',decisionTitle:'مراجعة الحفظ',review:'التفاصيل',closeReview:'إغلاق',approve:'موافقة لمرة واحدة',pause:'إيقاف مؤقت',resume:'استئناف',
+  ar:{activity:'السجل',activityTitle:'سجل التقارير',exitHistory:'إغلاق',findReport:'بحث في النشاط الأخير',
+    recent:'آخر ٥٠ إجراءً كحد أقصى · الأحدث أولًا',noReports:'لا توجد تقارير بعد.',otherSample:'اختر هذه العينة أولًا لإعادة الفتح.',
+    timelineLabels:{prepare:'تمت المعاينة',pause:'متوقف مؤقتًا',resume:'تم الاستئناف',approve:'تمت الموافقة والتحقق',save:'تم الحفظ والتحقق',cancel:'تم الإلغاء'},
+    pendingList:'تقارير معلّقة',tasksTitle:'تقارير معلّقة',exitTasks:'إغلاق',none:'لا توجد تقارير معلّقة لهذه العينة.',pick:'اختر تقريرًا لمراجعته مجددًا.',commands:'إجراءات',dismiss:'إغلاق',noMatch:'لا توجد إجراءات مطابقة',find:'ابحث عن إجراء',decisionTitle:'مراجعة الحفظ',review:'التفاصيل',closeReview:'إغلاق',approve:'موافقة لمرة واحدة',pause:'إيقاف مؤقت',resume:'استئناف',
     pending:'بانتظار قرارك',paused:'متوقف مؤقتاً · لن يتم الحفظ',fields:['الإجراء','الحساب','الوجهة','تنتهي المهلة','المراجعة','معرّف العملية'],locale:'English',tag:'على هذا الجهاز',heading:'مراجعة الفواتير',intro:'راجِع الخصومات والمبلغ النهائي قبل حفظ التقرير على جهازك.',
     details:'تفاصيل التقرير',resultLabel:'نتيجة الحساب',fixture:'فاتورة تجريبية',choose:'اختيار ملف',reset:'استخدام المثال الأصلي',
     consent:'اختر مثالاً معتمداً من الملفات 01 أو 02 أو 03. يقرأ زيبوت الملف المحدد فقط.',
@@ -155,7 +161,7 @@ const palette=byId('palette'),query=byId('query'),matches=byId('matches')
 function filterCommands(){
   matches.replaceChildren()
   const term=query.value.trim().toLocaleLowerCase(lang)
-  for(const id of ['choose','prepare','review','pendingList','open','recover','reset','theme','locale']){
+  for(const id of ['choose','prepare','review','pendingList','activity','open','recover','reset','theme','locale']){
     const target=byId(id)
     if(!target.getClientRects().length||target.disabled)continue
     const text=target.title||target.textContent
@@ -231,4 +237,71 @@ byId('pendingList').onclick=async()=>{
     }
   }finally{controls(false)}
   tasks.showModal()
+}
+
+// OpenWorker O05 ordered activity, scoped to local controlled report observations.
+const timeline=byId('timeline'),filterHistory=byId('filterHistory')
+byId('exitHistory').onclick=()=>timeline.close()
+timeline.onclose=()=>{
+  byId('events').replaceChildren()
+  filterHistory.oninput=null
+  filterHistory.value=''
+}
+byId('activity').onclick=async()=>{
+  if(busy||inbox.open||tasks.open||timeline.open)return
+  const t=labels[lang],list=byId('events'),info=byId('activityInfo')
+  controls(true)
+  let history
+  try{history=await window.localReport.history()}catch{history=null}finally{controls(false)}
+  const rows=history?.events?.slice().reverse()
+  filterHistory.placeholder=filterHistory.ariaLabel=t.findReport
+  filterHistory.hidden=!rows?.length
+  function render(){
+    const term=filterHistory.value.trim().toLocaleLowerCase(lang)
+    list.replaceChildren()
+    for(const row of rows??[]){
+      if(!Object.hasOwn(t.timelineLabels,row.action))continue
+      const label=t.timelineLabels[row.action]
+      const caption=[row.fixture+'.json',row.date,'#'+row.slot,row.language.toUpperCase()].join(' · ')
+      if(!(label+' '+caption).toLocaleLowerCase(lang).includes(term))continue
+      const item=document.createElement('li'),details=document.createElement('div')
+      const title=document.createElement('strong'),meta=document.createElement('small')
+      title.textContent=label
+      if(Number.isSafeInteger(row.total)){
+        const amount=document.createElement('bdi')
+        amount.textContent=new Intl.NumberFormat(lang,{style:'currency',currency:'SAR'}).format(row.total/100)
+        title.append(' · ',amount)
+      }
+      meta.dir='ltr'
+      meta.textContent=caption
+      details.append(title,meta)
+      item.append(details)
+      if(row.action==='approve'||row.action==='save'){
+        item.className='saved'
+        if(byId('filename').textContent===row.fixture+'.json'){
+          const reopen=document.createElement('button')
+          reopen.textContent=t.open
+          reopen.onclick=()=>{
+            timeline.close()
+            lang=row.language
+            byId('date').value=row.date
+            byId('slot').value=row.slot
+            reset()
+            void send('open')
+          }
+          item.append(reopen)
+        }else{
+          const note=document.createElement('small')
+          note.textContent=t.otherSample
+          details.append(note)
+        }
+      }
+      list.append(item)
+    }
+    info.textContent=!rows?t.error:!rows.length?t.noReports:!list.childElementCount?t.noMatch:t.recent
+    list.scrollTop=0
+  }
+  filterHistory.oninput=render
+  render()
+  timeline.showModal()
 }

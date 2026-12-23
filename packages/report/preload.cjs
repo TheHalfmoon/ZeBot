@@ -8,5 +8,5 @@ async function send(payload){
 }
 contextBridge.exposeInMainWorld('localReport',{
   run:(action,language,date,slot,review)=>send([action,language,date,slot,...(review?[review]:[])]),
-  pending:()=>send('pending'), choose:()=>send('choose'), reset:()=>send('reset')
+  history:()=>send('history'), pending:()=>send('pending'), choose:()=>send('choose'), reset:()=>send('reset')
 })

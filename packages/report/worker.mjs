@@ -7,6 +7,7 @@ import {randomUUID} from 'node:crypto'
 import {join} from 'node:path'
 import {reportIntent} from './intent.cjs'
 import {ConnectionRegistry} from '../policy/session.ts'
+import {reportThread} from './thread.ts'
 
 if(!process.send) throw Error('Owner channel required')
 const registry=new ConnectionRegistry(()=>performance.now())
@@ -14,6 +15,10 @@ const root=process.argv[2]
 const session=createReportSession(root)
 const sample=join(import.meta.dirname,'../../fixtures/report-01.json')
 let connection,reviewer,grant,preview,inbox,reviewKey
+const thread=reportThread(root,session,()=>{
+  const caller=registry.lookup(connection)
+  return caller?.principal==='report-operator'&&caller.channel==='report-desktop'
+})
 function views(){
   inbox??=new DecisionInbox({file:join(root,'decisions.sqlite'),workspace:'report-workspace',
     now:Date.now,owner:session.authority(),authorize:handle=>{
@@ -38,6 +43,10 @@ function receive({action,input,payload}){
     return {fixture:grant.fixture}
   }
   if(!registry.lookup(connection)) throw Error('Expired')
+  if(action==='history'){
+    if(payload!=='history')throw Error('Invalid history request')
+    return thread.history()
+  }
   if(action==='choose'||action==='reset'){
     const path=action==='reset'?sample:input
     grant={input:path,...selectInvoice(path)}
@@ -99,6 +108,14 @@ function receive({action,input,payload}){
 process.on('message',message=>{
   let result
   try{ result=receive(message) }catch{ result=null }
+  if(result&&['prepare','pause','resume','approve','save','cancel'].includes(message.action)){
+    // Record only after success. Never replay or replace an authoritative reply
+    // if the independent projection cannot be persisted.
+    try{
+      const [action,language,date,slot]=message.payload
+      thread.record({action,fixture:grant.fixture,language,date,slot,total:result.report?.total})
+    }catch{ /* A projection miss is not an owner failure. */ }
+  }
   process.send?.({result,rss:process.memoryUsage.rss()})
 })
-process.on('disconnect',()=>{inbox?.close();session.close();process.exit(0)})
+process.on('disconnect',()=>{thread.close();inbox?.close();session.close();process.exit(0)})

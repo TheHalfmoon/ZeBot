@@ -78,8 +78,19 @@ dd code{font-size:12px;font-weight:400;user-select:all}
 #matches button:focus-visible{background:var(--result)}
 @media(max-width:540px){header{padding-inline:10px}nav button{padding-inline:9px}header strong{font-size:17px}header strong svg{width:21px}}
 
-#pendingList{width:100%;margin-top:8px}
 #taskRows{display:grid;gap:8px}
 #taskRows button{text-align:start}
 #taskInfo{color:var(--muted);margin-block:12px 18px}
 #query::placeholder{color:var(--muted);opacity:1}
+
+#timeline{width:min(600px,95%)}
+#filterHistory{margin-block:18px 10px}
+#filterHistory::placeholder{color:var(--muted);opacity:1}
+#activityInfo{font-size:13px;color:var(--muted)}
+#events{list-style:none;max-height:48vh;overflow:auto;padding:0 6px;margin:12px 0 0}
+#events li{display:flex;align-items:center;gap:12px;padding:15px 4px;border-top:1px solid var(--line);flex-wrap:wrap}
+#events li::before{content:'';border:2px solid var(--muted);border-radius:50%;width:7px;height:7px}
+#events li.saved::before{background:var(--accent);border-color:var(--accent)}
+#events li div{flex:1;min-width:0}
+#events small{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+:lang(ar) #events small[dir=ltr]{text-align:right}
