@@ -1,3 +1,11 @@
+# Verified Windows checkpoint · 0.14.3-dev
+
+[Evidence and reproduction commands](desktop-0143/README.md) · [0.14.2 negative result](desktop-0142/README.md) · [Active ledger](status.json) · [PR 1](https://github.com/TheHalfmoon/ZeBot/pull/1)
+
+On codex/zebot-engineering the application at 84ad647d8037112b9ad7646511834d9b8688a0bb passed all five packaged phases and both separate clean Windows partitions (331 workspace and 12 historical). Newer changes at 82fe2c3677344cc6f1266e77c410a7be17adb1d5 passed TypeScript and 137 focused W11/W30 tests including direct chat history caps and owner account selection. Exercise the new portable build, compare strategies via node tools/portable/verify-bench.mjs --seed=412072031 --live=2, then repeat the clean partitions. Keep workloads sequential. Benchmark output is zeVerifyBench.json under the temporary directory. Scrub paths and inspect generated answers before archiving.
+
+All six orders remain in progress. The authenticated provider editor is an owner service. Portable settings still use the local adapter. Continue W04 session wiring, per-bot provider management, grant-bound group delivery, W12 and W46 restoration, W13 adapter qualification, W19 owner integration and W30 accessibility. Preserve Gate B and Gate C, the no-hosted and synthetic data limits and the NB12 deferral. No release, merge, financial or physical operations.
+
 # Windows engineering checkpoint · 0.14.1-dev
 
 Branch codex/zebot-engineering · [PR 1](https://github.com/TheHalfmoon/ZeBot/pull/1) · [Application and clean regression](desktop-0141/README.md) · [Verification and owner adapter evidence](desktop-014/README.md) · [Registry](competitive/README.md)

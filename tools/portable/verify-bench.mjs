@@ -46,10 +46,10 @@ const report={
   hardware:{os:platform(),arch:arch(),cpu:cpus()[0]?.model,logicalProcessors:cpus().length,ramBytes:totalmem()},
   settings:{provider,endpoint:'http://127.0.0.1:11435',models,instructions,mode:'sequential',maxOutputTokens:2048,
     sampling:'Ollama defaults. Seed controls generated tasks only.',timeoutMs:105000},
-  scope:'Synthetic arithmetic. Each pair shares its task and lead. Council adds a second candidate, critique and reconciliation. No grading of prose or task side effects.',
+  scope:'Synthetic arithmetic. Each set shares a task and lead. Team adds a second participant and synthesis. Council adds a second participant, critique and reconciliation. Smart measures its calculator branch only. No grading of prose or task side effects.',
   unmeasured:{tokenUsage:null,serverCpu:null,serverMemory:null,gpu:null,citationCorrectness:null,
-    factualAccuracy:null,duplicateEffects:null,failureRecovery:null,smartRouting:null,team:null},
-  metricNotes:'Null means unmeasured. Node CPU and peak RSS cover the harness only. Calculation score requires an exact opening integer in units. Issue flags are verifier signals, not independent judgments.',
+    factualAccuracy:null,duplicateEffects:null,failureRecovery:null,smartModelRouting:null},
+  metricNotes:'Null means unmeasured. Node CPU and peak RSS cover the harness only. Opening-format score requires an exact opening integer in units. A separate metric measures mentions of the expected quantity, which may be contradicted elsewhere. Issue flags are verifier signals, not independent judgments.',
   fixtures:[],randomized:[],inference:[]
 }
 const output=join(tmpdir(),'zeVerifyBench.json')
@@ -72,7 +72,10 @@ report.fixtures=[
   check('01/02/2026','February',null,null,['date']),
   check('=SUM(17,25)','42 [unknown]','42','',['citation']),
   check('17 + 25','42 sent','42','',['action']),
-  check('17 + 25','42','42','',['correction'],['Schedule Sunday']),
+  // Corrections invalidate the original deterministic receipt (W11.verify).
+  check('17 + 25','42',null,null,['correction'],['Schedule Sunday']),
+  check('17 + 25','42',null,null,['correction'],['Use 26 instead of 25']),
+  check('17 + 26','43','43',''),
   check('احسب ١٧ + ٢٥','٤٢','42','')
 ]
 for(const c of cases){
@@ -85,7 +88,8 @@ function score(task,text,expected){
   const {issues}=verify.inspect(task,text)
   const match=text.match(/^\s*(?:\*\*)?([+-]?\d+(?:\.\d+)?)(?:\*\*)?\s+units?\b/i)
   const opening=match?.[1]??null
-  return {opening,correct:opening!==null&&opening.replace(/\.0+$/,'')===expected,issues}
+  const quantities=[...text.matchAll(/(?<![\w.+-])([+-]?\d+(?:\.\d+)?)\s+units?\b/gi)].map(m=>m[1].replace(/\.0+$/,''))
+  return {opening,mentionsExpected:quantities.includes(expected),correct:opening!==null&&opening.replace(/\.0+$/,'')===expected,issues}
 }
 async function execute(c,index,strategy){
   const root=mkdtempSync(join(tmpdir(),'ze-verify-'))
@@ -103,34 +107,42 @@ async function execute(c,index,strategy){
     })
     const ms=round(performance.now()-started),used=process.cpuUsage(cpu)
     const steps=final.steps.map(s=>({model:s.model,phase:s.phase,status:s.status,ms:s.elapsedMs,
-      score:s.text&&s.phase!=='critique'?score(c.task,s.text,c.expected):null}))
+      text:s.text??'',score:s.text&&s.phase!=='critique'?score(c.task,s.text,c.expected):null}))
     const complete=final.status==='done'&&!!final.answer
     return {...c,strategy,lead:lead.model,status:deadline?'timeout':final.status,error:final.error??null,
       ms,nodeCpuMs:(used.user+used.system)/1000,nodePeakRssKiB:process.resourceUsage().maxRSS,
-      steps,complete,score:complete?score(c.task,final.answer,c.expected):null}
+      steps,complete,answer:final.answer??'',score:complete?score(c.task,final.answer,c.expected):null}
   }finally{
     clearTimeout(timer)
     owner?.close()
     rmSync(root,{recursive:true,force:true,maxRetries:4})
   }
 }
+// Same compute() branch as an unassigned Smart request in studio.js.
+report.smartCalculator=cases.map(c=>{
+  const start=performance.now()
+  const result=verify.compute(c.task)
+  return {...c,ms:round(performance.now()-start),value:result?.value,unit:result?.unit,
+    passed:result?.value===c.expected&&result?.unit==='units'&&result?.conflict===true}
+})
+report.smartSummary={count:cases.length,accuracy:rate(report.smartCalculator,r=>r.passed),...latency(report.smartCalculator)}
 function summarize(){
-  report.inferenceSummary=['quick','council'].map(strategy=>{
+  report.inferenceSummary=['quick','team','council'].map(strategy=>{
     const rows=report.inference.filter(r=>r.strategy===strategy),done=rows.filter(r=>r.complete)
     return {strategy,attempts:rows.length,completionRate:rate(rows,r=>r.complete),
-      calculationAccuracy:rate(done,r=>r.score.correct),extraNumberRate:rate(done,r=>r.score.issues.includes('extra')),
+      openingAccuracy:rate(done,r=>r.score.correct),expectedQuantityMentionRate:rate(done,r=>r.score.mentionsExpected),extraNumberRate:rate(done,r=>r.score.issues.includes('extra')),
       ...latency(rows)}
   })
   persist()
 }
 summarize()
 for(let i=0;i<live;i++){
-  for(const strategy of ['quick','council']){
+  for(const strategy of ['quick','team','council']){
     const row=await execute(cases[i],i,strategy)
     report.inference.push(row)
     summarize()
     console.log(JSON.stringify({case:i+1,strategy,ms:row.ms,status:row.status,score:row.score}))
   }
 }
-console.log(JSON.stringify({deterministic:report.deterministicSummary,live:report.inferenceSummary}))
-if(deterministic.some(r=>!r.passed)||report.inference.some(r=>!r.complete))process.exitCode=1
+console.log(JSON.stringify({deterministic:report.deterministicSummary,smart:report.smartSummary,live:report.inferenceSummary}))
+if(report.smartSummary.accuracy!==1||deterministic.some(r=>!r.passed)||report.inference.some(r=>!r.complete))process.exitCode=1
