@@ -190,7 +190,17 @@ importers:
 
   packages/contracts: {}
 
+  packages/devices: {}
+
+  packages/fencing: {}
+
+  packages/memory: {}
+
   packages/policy: {}
+
+  packages/report: {}
+
+  packages/teams: {}
 
   tools/intake: {}
 

@@ -136,7 +136,7 @@
       "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
       "symbol": "createTeam",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C03": {
       "key": "ZB",
@@ -190,7 +190,7 @@
       "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
       "symbol": "routeZeBot",
       "strategy": "copy",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C09": {
       "key": "ZB",
@@ -217,7 +217,7 @@
       "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
       "symbol": "ModelRouteBudgetTracker",
       "strategy": "extract",
-      "disposition": "reviewed for W02 synthetic host only"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C12": {
       "key": "ZB",
@@ -226,7 +226,7 @@
       "blob": "8909410b571428186042af76563cc30bc6542911",
       "symbol": "ProviderInstanceRegistry",
       "strategy": "extract",
-      "disposition": "reviewed for W02 synthetic host only"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C13": {
       "key": "ZB",
@@ -343,7 +343,7 @@
       "blob": "60438a6b82eaf2bc0c58f92b79ddea83007b883f",
       "symbol": "Registry",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C26": {
       "key": "AD",
@@ -352,7 +352,7 @@
       "blob": "df2e392f4503daa8d62cbc0c757c3b245ca9ede6",
       "symbol": "LeaseWindow|WithAuthority",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C27": {
       "key": "AD",
@@ -836,12 +836,18 @@
       "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
       "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
       "blob": "c20a76125e06431a708ad635eb47947e5add8069",
-      "symbols": ["EffectOutboxV2", "PROCESS_BOUND_EFFECT_TYPES"],
+      "symbols": [
+        "EffectOutboxV2",
+        "PROCESS_BOUND_EFFECT_TYPES"
+      ],
       "destination": "apps/owner/consumer.ts",
       "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
       "changes": "Keep the rule that a consumed effect still running after process loss becomes unknown_outcome. Remove CoreBridge activation and the Build-only effect union. A sent effect without a receipt is held and never resent automatically.",
       "notice": "docs/zebot/execution/W05.md",
-      "tests": ["AW05", "PN14"]
+      "tests": [
+        "AW05",
+        "PN14"
+      ]
     },
     {
       "unit": "C15",
@@ -850,12 +856,16 @@
       "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
       "path": "apps/server/src/orchestration-v2/CommandReceiptStore.ts",
       "blob": "c2b4ea238d5b5f3dcbf4e0dbaf396586a5d66e96",
-      "symbols": ["CommandReceiptStoreV2"],
+      "symbols": [
+        "CommandReceiptStoreV2"
+      ],
       "destination": "apps/owner/index.ts",
       "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
       "changes": "Keep insert-if-absent command receipts and lookup by command ID. Add the workspace principal and bind the receipt to the content digest.",
       "notice": "docs/zebot/execution/W05.md",
-      "tests": ["AW05"]
+      "tests": [
+        "AW05"
+      ]
     },
     {
       "unit": "C16",
@@ -864,12 +874,16 @@
       "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
       "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
       "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
-      "symbols": ["reconcileOrphanedRunReceipts"],
+      "symbols": [
+        "reconcileOrphanedRunReceipts"
+      ],
       "destination": "apps/owner/reader.ts",
       "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
       "changes": "Read stored receipts through an independent read-only connection instead of the Build-only ledger. Missing evidence stays unresolved.",
       "notice": "docs/zebot/execution/W05.md",
-      "tests": ["AW05"]
+      "tests": [
+        "AW05"
+      ]
     },
     {
       "unit": "C75",
@@ -878,12 +892,126 @@
       "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
       "path": "packages/shared/src/nodeSqliteClient.ts",
       "blob": "a5f58e66773f162473b212e3e4f5f313fcbb95bb",
-      "symbols": ["SqliteClientConfig", "layer"],
+      "symbols": [
+        "SqliteClientConfig",
+        "layer"
+      ],
       "destination": "apps/owner/store.ts",
       "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
       "changes": "Keep the node:sqlite connection, WAL, synchronous FULL and BEGIN IMMEDIATE writes on one owner connection. Replace the Effect layer and workers with synchronous calls. Synthetic SQLite only; personal data stays disabled until an encrypted driver is qualified.",
       "notice": "docs/zebot/execution/W05.md",
-      "tests": ["AW05"]
+      "tests": [
+        "AW05"
+      ]
+    },
+    {
+      "unit": "C25",
+      "key": "AD",
+      "order": "W19",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/registry.go",
+      "blob": "60438a6b82eaf2bc0c58f92b79ddea83007b883f",
+      "symbols": [
+        "Registry"
+      ],
+      "destination": "packages/devices/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Port single-workspace owner, active instance and tombstone checks. No persistent admission or peer proof.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W19.test.mjs"
+      ]
+    },
+    {
+      "unit": "C26",
+      "key": "AD",
+      "order": "W46",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/lease.go",
+      "blob": "df2e392f4503daa8d62cbc0c757c3b245ca9ede6",
+      "symbols": [
+        "LeaseWindow",
+        "WithAuthority"
+      ],
+      "destination": "packages/fencing/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Port sequence, uncertainty and deadline rules, additionally close on clock regression. No external witness.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W46.test.mjs"
+      ]
+    },
+    {
+      "unit": "C08",
+      "key": "ZB",
+      "order": "W06",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/zeBot.ts",
+      "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
+      "symbols": [
+        "routeZeBot"
+      ],
+      "destination": "packages/report/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse the addressed command grammar with the W02 local calculator and bounded file reader.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W06.test.mjs"
+      ]
+    },
+    {
+      "unit": "C02",
+      "key": "ZB",
+      "order": "W11",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/BotTeam.ts",
+      "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
+      "symbols": [
+        "createTeam"
+      ],
+      "destination": "packages/teams/roles.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt team role separation and routing.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W11.test.mjs"
+      ]
+    },
+    {
+      "unit": "C11",
+      "key": "ZB",
+      "order": "W11",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+      "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+      "symbols": [
+        "ModelRouteBudgetTracker"
+      ],
+      "destination": "packages/teams/reserve.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Move route budget reservation to the owner database.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W11.test.mjs"
+      ]
+    },
+    {
+      "unit": "C12",
+      "key": "ZB",
+      "order": "W11",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/provider/ProviderInstanceRegistry.ts",
+      "blob": "8909410b571428186042af76563cc30bc6542911",
+      "symbols": [
+        "ProviderInstanceRegistry"
+      ],
+      "destination": "packages/teams/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt provider lookup per assigned member.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W11.test.mjs"
+      ]
     }
   ],
   "dependencyNotices": [

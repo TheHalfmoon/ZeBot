@@ -21,7 +21,7 @@ export function parity(order:string){
     assert.equal(pin.commit,src.sha)
     const files=process.env['ZEBOT_FILES_'+pin.key]
     const local=process.env['ZEBOT_SOURCE_'+pin.key]
-    if(files&&['R023','R191','R015'].includes(pin.key)){
+    if(files&&['R023','R191','R015','R074'].includes(pin.key)){
       assert.equal(blob(readOrdinary(resolve(files),pin.path)),pin.blob,src.unit)
       compared.push(src.unit)
       continue

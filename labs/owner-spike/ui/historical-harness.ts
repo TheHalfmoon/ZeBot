@@ -1,7 +1,7 @@
 // Historical 18-cut harness digest across later workspace additions.
 // W05 adds the apps/owner workspace importer to pnpm-lock.yaml, as its work order
-// requires. This check removes only that exact importer block and the two empty
-// importer entries that pnpm wrote with it. It accepts the result only when the
+// requires. This check removes that exact importer block and the reviewed empty
+// importer entries listed below. It accepts the result only when the
 // remaining lockfile has the digest pinned before W05. Every other lockfile
 // change, and every change to the harness files, still changes the digest.
 import {createHash} from 'node:crypto'
@@ -32,12 +32,16 @@ const sha = (data: string | Buffer) => createHash('sha256').update(data).digest(
 
 export function historicalLockfile(lock: string): string | null {
   if (sha(lock) === historicalLock) return lock
+  // Dependency-free synthetic workspaces added after W05.
+  for (const name of ['devices','fencing','memory','report','teams']) {
+    lock = lock.replace(`\n  packages/${name}: {}\n`, '')
+  }
   if (!lock.includes(w05Importers) || !lock.includes(w05EmptyImporters)) return null
   const restored = lock.replace(w05Importers, '').replace(w05EmptyImporters, '')
   return sha(restored) === historicalLock ? restored : null
 }
 
-/** Digest of the historical harness, with only the recorded W05 lockfile additions removed. */
+/** Digest of the historical harness, with only the recorded lockfile additions removed. */
 export function historicalDigest(): string {
   const root = join(import.meta.dirname, '..')
   const lock = readFileSync(join(root, '../../pnpm-lock.yaml'), 'utf8')
