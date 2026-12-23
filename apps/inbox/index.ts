@@ -143,7 +143,7 @@ export class DecisionInbox {
           // C15 receipt first. An interrupted handback cannot mint a second permit.
           const key='decision-'+digest([workspace,principal,t.id])
           const result=owner.submit({principal,originalId:key,commandId:key,channel:'private-inbox',
-            content:t.digest,run:key})
+            content:t.digest,run:key,decisionId:t.id})
           if(!result.ok||result.duplicate)deny()
           const now=this.#advance()
           return transition(t,t.expires<=now?'expired':'consumed',now)

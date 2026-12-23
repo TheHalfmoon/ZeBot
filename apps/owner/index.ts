@@ -85,6 +85,8 @@ export interface OwnerOptions {
 }
 
 export interface SubmitRequest {
+  /** Private inbox commands record a decision only and cannot run effects. */
+  decisionId?: string
   principal: string
   channel: string
   originalId: string
@@ -659,6 +661,12 @@ export function openOwner(options: OwnerOptions) {
       if (!request || ![request.principal, request.channel, request.originalId, request.commandId, request.run].every(validId)
         || typeof request.content !== 'string') return fail('INVALID')
       if (Buffer.byteLength(request.content) > 1024 * 1024) return fail('INVALID')
+      const decision = request.decisionId !== undefined
+      if (decision) {
+        const key = 'decision-' + sha256(JSON.stringify([options.workspace, request.principal, request.decisionId]))
+        if (!validId(request.decisionId) || request.channel !== 'private-inbox' || request.originalId !== key ||
+            request.commandId !== key || request.run !== key || !/^[0-9a-f]{64}$/.test(request.content)) return fail('INVALID')
+      }
       const digest = sha256(JSON.stringify([request.principal, request.channel, request.originalId, request.run, request.content]))
       return mutate(() => {
         if (Number(workspaceRow().admission) === 0 || admissionStopped) return fail('UNAVAILABLE', 'admission stopped')
@@ -687,8 +695,40 @@ export function openOwner(options: OwnerOptions) {
         const seq = appendEvent('Accepted', request.run, request.commandId, digest)
         store.run('INSERT INTO command(id, principal, digest, replyRef, seq) VALUES (?, ?, ?, ?, ?) ON CONFLICT(principal, id) DO NOTHING',
           request.commandId, request.principal, digest, request.run, seq)
+        if (decision) {
+          store.run("UPDATE run SET state = 'completed' WHERE id = ?", request.run)
+          appendEvent('DecisionRecorded', request.run, request.commandId, digest)
+        }
         return {ok: true as const, run: request.run, duplicate: false, seq}
       }, options.fault)
+    },
+
+    finalizeLocalReport(id: string, content: string, digest: string) {
+      if (options.workspace !== 'report-workspace' || options.profile !== 'profile-synthetic' ||
+          !validId(id) || !/^[a-z0-9_-]{1,48}$/.test(id) || typeof content !== 'string' ||
+          !/^[a-f0-9]{64}$/.test(digest)) return fail('INVALID')
+      const run = 'run-' + id, effect = 'effect-' + id, ref = 'report-' + id
+      const command = sha256(JSON.stringify(['report-operator', 'report-cli', id, run, content]))
+      return mutate(() => {
+        if (continuityState !== 'established' || storeUnavailable || sessionRevoked('report-operator')) return fail('DENIED')
+        const row = store.get(`SELECT r.state FROM run r JOIN command c ON c.replyRef=r.id AND c.principal=r.principal
+          JOIN effect e ON e.run=r.id JOIN verification v ON v.effect=e.id JOIN receipt a ON a.effect=e.id
+          WHERE r.id=? AND r.principal='report-operator' AND c.id=? AND c.digest=?
+          AND e.id=? AND e.businessKey=? AND e.executor='report-writer' AND e.step='write' AND e.kind='action'
+          AND e.state='settled' AND e.actionHash=? AND e.attempt=1
+          AND v.reader='independent-reader' AND v.state='verified' AND v.expectedHash=e.actionHash
+          AND v.observedHash=e.actionHash AND v.evidenceRef=a.receiptRef
+          AND a.digest=e.actionHash AND a.source=e.executor AND a.disposition='received' AND a.attempt=1
+          AND a.receiptRef IN (?,?) AND (SELECT count(*) FROM receipt WHERE effect=e.id)=1
+          AND NOT EXISTS (SELECT 1 FROM effect WHERE run=r.id AND id<>e.id)
+          AND NOT EXISTS (SELECT 1 FROM outbox WHERE effect=e.id)`,
+          run, id, command, effect, ref, digest, ref, ref+'-recovered')
+        if (row?.state === 'completed') return {ok: true as const}
+        if (row?.state !== 'accepted') return fail('DENIED')
+        store.run("UPDATE run SET state='completed' WHERE id=?", run)
+        appendEvent('ReportCompleted', run, effect, digest)
+        return {ok: true as const}
+      })
     },
 
     lookupCommand(principal: string, id: string) {
@@ -739,7 +779,7 @@ export function openOwner(options: OwnerOptions) {
         }
         const run = store.get('SELECT * FROM run WHERE id = ?', request.run)
         if (!run) return fail('INVALID')
-        if (run.state === 'cancelled') return fail('DENIED')
+        if (run.state === 'cancelled' || run.state === 'completed') return fail('DENIED')
         if (sessionRevoked(String(run.principal))) return fail('DENIED')
         if (!grantUsable(request.grantRef)) {
           const grant = store.get('SELECT revokedAt FROM grantRow WHERE id = ?', request.grantRef)
@@ -810,7 +850,7 @@ export function openOwner(options: OwnerOptions) {
         const run = store.get('SELECT * FROM run WHERE id = ?', String(effect.run)) as Row
         const row = workspaceRow()
         const outbox = store.get('SELECT * FROM outbox WHERE effect = ?', id)
-        if (run.state === 'cancelled' || !outbox || Number(outbox.stopGen) !== Number(run.stopGen)) {
+        if (run.state === 'cancelled' || run.state === 'completed' || !outbox || Number(outbox.stopGen) !== Number(run.stopGen)) {
           cancelUnsent(id)
           return {ok: false as const, outcome: 'cancelled'}
         }
@@ -964,6 +1004,7 @@ export function openOwner(options: OwnerOptions) {
       return mutate(() => {
         const run = store.get('SELECT * FROM run WHERE id = ?', runId)
         if (!run) return fail('INVALID')
+        if (run.state === 'completed') return fail('DENIED')
         store.run('UPDATE workspace SET stopGeneration = stopGeneration + 1 WHERE id = ?', options.workspace)
         const generation = Number(workspaceRow().stopGeneration)
         if (run.state !== 'cancelled') store.run("UPDATE run SET state = 'cancelled', stopGen = ? WHERE id = ?", Number(run.stopGen) + 1, runId)
@@ -1074,7 +1115,7 @@ export function openOwner(options: OwnerOptions) {
       return mutate(() => {
         const effect = store.get('SELECT * FROM effect WHERE id = ?', request.effect)
         if (!effect || effect.state !== 'settled' || effect.kind !== 'action') return fail('DENIED')
-        const run = store.get('SELECT principal FROM run WHERE id = ?', String(effect.run))
+        const run = store.get("SELECT principal FROM run WHERE id = ? AND state <> 'completed'", String(effect.run))
         if (!run || request.approver === run.principal) return fail('DENIED')
         const member = store.get('SELECT role, revokedAt FROM member WHERE subject = ?', request.approver)
         if (!member || member.revokedAt !== null || member.role !== 'approver') return fail('DENIED')
@@ -1136,7 +1177,7 @@ export function openOwner(options: OwnerOptions) {
         || approval.approver === approval.requester || sessionRevoked(String(approval.approver))
         || approval.profile !== options.profile) return {...fail('DENIED'), executed: false}
       const originalRun = store.get('SELECT * FROM run WHERE id = ?', String(original.run))
-      if (!originalRun || sessionRevoked(String(originalRun.principal))) return {...fail('DENIED'), executed: false}
+      if (!originalRun || originalRun.state === 'completed' || sessionRevoked(String(originalRun.principal))) return {...fail('DENIED'), executed: false}
       if (original.grantRef !== null && !grantUsable(String(original.grantRef))) return {...fail('DENIED'), executed: false}
       if (Number(workspaceRow().admission) === 0 || admissionStopped) return {...fail('UNAVAILABLE', 'admission stopped'), executed: false}
       if (outstandingRequests(store) >= MAX_OUTSTANDING_ADAPTER_REQUESTS) return {...fail('BUSY'), executed: false}
@@ -1297,7 +1338,7 @@ export function openOwner(options: OwnerOptions) {
       const outbox = store.get('SELECT * FROM outbox WHERE effect = ?', id)
       const blocked = current.state !== 'reserved' || current.kind !== 'compensation' || !compensationApprovalValid(current)
         || !original || original.state !== 'settled'
-        || run.state === 'cancelled' || !outbox
+        || run.state === 'cancelled' || run.state === 'completed' || !outbox
         || Number(outbox.stopGen) !== Number(run.stopGen) || sessionRevoked(String(run.principal))
         || (original.grantRef !== null && !grantUsable(String(original.grantRef)))
         || Number(workspaceRow().admission) === 0 || admissionStopped || continuityState !== 'established'

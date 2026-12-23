@@ -130,6 +130,9 @@ function perform(action:Action,request:Request,profile?:Profile) {
         owner.reconcile(effect,()=>({result:'present',digest}))
       }
       if(reader.effectState(effect)!=='settled'||!reader.verifyJournal().ok) throw Error('HOLD')
+      if(action!=='open' && owner.run(run)?.state!=='completed'){
+        if(!owner.finalizeLocalReport(id,content,digest).ok||!reader.verifyJournal().ok) throw Error('HOLD')
+      }
       return {state:'verified' as const,report,receipt}
     } finally {reader.close()}
   } finally {if(!profile)owner.close()}
