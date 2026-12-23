@@ -225,7 +225,7 @@ test('W46 anchor loss, refusal and lost acknowledgement never silently re-provis
 })
 
 import {readFileSync} from 'node:fs'
-import {dispatchSnapshot} from '../packages/fencing/snapshot.ts'
+import {dispatchSnapshot,settleSnapshot} from '../packages/fencing/snapshot.ts'
 
 function dispatchFixture(t,expire=false){
   const f=JSON.parse(readFileSync('fixtures/W05.json','utf8'))
@@ -265,7 +265,16 @@ function dispatchFixture(t,expire=false){
   const sends=[]
   const dispatch=(request=action,proof=signature)=>dispatchSnapshot(authority,options,initial,request,proof,effect=>{sends.push(effect.id)})
   const approve=request=>sign(null,Buffer.from(statement(initial,request)),pair.privateKey)
-  return {dispatch,sends,action,initial,authority,approve,elapse(ms){offset=ms},restore(){
+  const observation={businessKey:f.effect.businessKey,attempt:1,digest:f.effect.actionHash}
+  const reconcile=result=>{
+    const gate=openOwner(options)
+    try{return gate.reconcile(action.effect,()=>result)}finally{gate.close()}
+  }
+  const settle=(state,seen=observation,proof)=>{
+    const command={op:'settle',digest:ownerSnapshot(options,f.workspace)}
+    return settleSnapshot(authority,options,state,seen,proof??sign(null,Buffer.from(statement(state,command)),pair.privateKey))
+  }
+  return {dispatch,sends,action,initial,authority,approve,observation,reconcile,settle,elapse(ms){offset=ms},restore(){
     authority.close()
     authority=new Continuity(database,secret,anchor)
     rmSync(folder,{recursive:true,force:true})
@@ -321,5 +330,23 @@ test('W46 signed image survives normal elapsed time but refuses pre-entry clock 
   elapse(1)
   assert.throws(()=>dispatch({...action,receipt:2}),/proof/)
   assert.equal(dispatch().invoked,true)
+  assert.deepEqual(sends,[action.effect])
+})
+
+test('W46 only independently reconciled W05 state can clear the signed effect hold',t=>{
+  const {dispatch,observation,authority,reconcile,settle,sends,action}=dispatchFixture(t)
+  const {pending}=dispatch()
+  reconcile({result:'unknown'})
+  assert.throws(()=>settle(pending),/unreconciled/)
+  assert.equal(reconcile({result:'present',digest:observation.digest}).outcome,'verified')
+  for(const patch of [{attempt:2},{businessKey:'other'},{digest:'0'.repeat(64)}])
+    assert.throws(()=>settle(pending,{...observation,...patch}),/unverified/)
+  assert.throws(()=>settle(pending,observation,Buffer.alloc(64)),/proof/)
+  assert.deepEqual(authority.read(pending.workspace),pending)
+  const active=settle(pending)
+  assert.equal(active.phase,'active')
+  assert.equal(active.floor,1)
+  assert.equal(Object.hasOwn(active,'pendingEffect'),false)
+  assert.throws(()=>settle(pending),/stale/)
   assert.deepEqual(sends,[action.effect])
 })

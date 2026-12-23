@@ -18,7 +18,8 @@ export function ownerSnapshot(image:Image,workspace:string){
   return inspectSnapshot(image,workspace).digest
 }
 
-function inspectSnapshot({database,witnessDirectory}:Image,workspace:string,effect?:string){
+type Observation={businessKey:string,attempt:number,digest:string}
+function inspectSnapshot({database,witnessDirectory}:Image,workspace:string,effect?:string,observed?:Observation){
   const local=new Witness(witnessDirectory)
   const db=new DatabaseSync(database,{readOnly:true,allowExtension:false})
   try {
@@ -41,7 +42,20 @@ function inspectSnapshot({database,witnessDirectory}:Image,workspace:string,effe
     // Project declarations target Node 24. serialize() requires the pinned Node 26.
     const bytes=(db as DatabaseSync & {serialize():Uint8Array}).serialize()
     const digest=hash('sha256',JSON.stringify(['ZeBot.W05.image.v1',r,hash('sha256',bytes)]))
-    if(effect&&!db.prepare("SELECT 1 FROM effect WHERE id=? AND state='reserved' AND kind='action'").get(effect))
+    // Adapt W05 report completion's independent-reader and outbox checks.
+    // A lost acknowledgment can leave no receipt even after verified lookup.
+    if(observed){
+      if(!effect||!Number.isSafeInteger(observed.attempt)||observed.attempt<1||
+         typeof observed.businessKey!=='string'||typeof observed.digest!=='string'||
+         !db.prepare(`SELECT 1 FROM effect e JOIN verification v ON v.effect=e.id
+          WHERE e.id=? AND e.kind='action' AND e.state='settled'
+          AND e.businessKey=? AND e.attempt=? AND e.actionHash=?
+          AND v.reader='independent-reader' AND v.state='verified'
+          AND v.expectedHash=e.actionHash AND v.observedHash=e.actionHash
+          AND NOT EXISTS (SELECT 1 FROM outbox WHERE effect=e.id)`)
+          .get(effect,observed.businessKey,observed.attempt,observed.digest))
+        throw Error('unverified effect')
+    }else if(effect&&!db.prepare("SELECT 1 FROM effect WHERE id=? AND state='reserved' AND kind='action'").get(effect))
       throw Error('ineligible reservation')
     return {digest,highestTime:r.highestTime}
   } finally {local.close();db.close()}
@@ -99,4 +113,15 @@ export function dispatchSnapshot(authority:Continuity,options:OwnerOptions,expec
     })
     return {pending,result,invoked}
   }finally{owner.close()}
+}
+
+// Only the coordinator may supply the independent observation and signed
+// successor. Never synthesize a result from an attempted send or its receipt.
+export function settleSnapshot(authority:Continuity,image:Image,expected:Checkpoint,
+  observed:Observation,signature:Uint8Array){
+  const state=structuredClone(expected)
+  if(!authority.anchored||state.phase!=='pending'||!state.pendingEffect||!observed)
+    throw Error('missing hold')
+  const {digest}=inspectSnapshot(image,state.workspace,state.pendingEffect,structuredClone(observed))
+  return authority.advance(state,{op:'settle',digest},signature)
 }
