@@ -263,6 +263,24 @@ module.exports=async function(view,folder,phase){
     await click('#groupPost')
     await wait('addressed message saved',s=>s.posts?.includes('blue cover'))
     record('addressed message',{image:await capture('message')})
+    for(let i=1;i<=50;i++){
+      const label='Notebook section '+i+'.'
+      await fill('groupMessage',label)
+      await click('#groupPost')
+      await wait('stored group post',s=>s.posts?.includes(label))
+    }
+    await click('#groupPosts label:last-of-type input')
+    await click('#groupEarlier')
+    await wait('earlier page',s=>s.messageStatus?.startsWith('Page 2')&&s.posts?.includes('blue cover'))
+    const selections=()=>dom(()=>Array.from(document.querySelectorAll('#groupPosts input:checked'),el=>
+      el.closest('label').querySelector('.studio-content').textContent))
+    if((await selections()).join()!=='Notebook section 50.')throw Error('Recent message selection lost')
+    await click('#groupPosts label:last-of-type input')
+    await click('#groupNewer')
+    await wait('newer page',s=>s.messageStatus?.startsWith('Page 1')&&s.posts?.includes('Notebook section 1.'))
+    const selectedPosts=await selections()
+    if(selectedPosts.length!==2||!selectedPosts.includes('Notebook section 50.')||!selectedPosts.some(x=>x.includes('blue cover')))throw Error('Earlier message selection lost')
+    record('group selection across pages',{selectedPosts,image:await capture('group-page')})
     await click('#groupLeave')
     const draftBefore=await dom(()=>document.getElementById('chatPrompt').value)
     await compareModes()

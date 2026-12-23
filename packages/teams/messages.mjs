@@ -7,6 +7,7 @@ function reject(code='INVALID_REQUEST'){
   throw Object.assign(Error(code),{code})
 }
 const fields={
+  messagePage:['op','id','revision','before'],
   messageList:['op','id','revision','before'],
   messagePost:['op','id','revision','text','recipients'],
   messageContext:['op','id','revision','recipients','seqs']
@@ -37,13 +38,15 @@ export function openMessages(db,rosters){
     function message(row){
       return {seq:row.seq,author:'user',text:row.text,revision,recipients:audience(JSON.parse(row.recipients))}
     }
-    if(op==='messageList'){
+    if(op==='messageList'||op==='messagePage'){
       // Full history is for the local owner only. A new roster revision
       // must never inherit the previous membership's conversation.
       if(!positive(before))reject()
-      return db.prepare(`SELECT seq,text,recipients FROM team_messages
-        WHERE roster=? AND revision=? AND seq<? ORDER BY seq DESC LIMIT 50`)
-        .all(id,revision,before).reverse().map(message)
+      const page=db.prepare(`SELECT seq,text,recipients FROM team_messages
+        WHERE roster=? AND revision=? AND seq<? ORDER BY seq DESC LIMIT 51`)
+        .all(id,revision,before)
+      const rows=page.slice(0,50).reverse().map(message)
+      return op==='messageList'?rows:{rows,older:page.length>50?rows[0].seq:null}
     }
     const targets=audience(recipients)
     if(op==='messagePost'){

@@ -281,6 +281,10 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       thread.open=false
       thread.hidden=!row
       historyList.replaceChildren()
+      shownMessages=[]
+      pageStack=[]
+      olderCursor=null
+      earlier.hidden=newer.hidden=true
       draft.value=messageStatus.textContent=''
       audienceChoice.replaceChildren(new Option(tr('All active members','كل المشاركين النشطين'),''))
       for(const b of activePool)audienceChoice.add(new Option('@'+displayName(b)+' · '+route(b),b.id))
@@ -295,6 +299,11 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     thread.hidden=true
     add(thread,'summary','','',tr('Group messages','رسائل الفريق'))
     add(thread,'small','','',tr('Messages stay local until you select them for a task. Every contributor and the lead must be on the recipient list. Team edits start a new history.','تبقى الرسائل محلية حتى تختارها لمهمة. يجب أن تشمل قائمة المستلمين جميع المشاركين والقائد. تعديل الفريق يبدأ سجلًا جديدًا.'))
+    let shownMessages=[],pageStack=[],olderCursor=null
+    const navigation=add(thread,'div','','studio-actions')
+    const earlier=button(navigation,'groupEarlier',()=>loadThread(false,[...pageStack,olderCursor]),'',tr('Earlier messages','الرسائل السابقة'))
+    const newer=button(navigation,'groupNewer',()=>loadThread(false,pageStack.slice(0,-1)),'',tr('Newer messages','الرسائل الأحدث'))
+    earlier.hidden=newer.hidden=true
     const historyList=add(thread,'div','groupPosts')
     const audienceChoice=input(thread,tr('Message audience','مستلمو الرسالة'),'select','groupAudience')
     const draft=input(thread,tr('Message','رسالة'),'textarea','groupMessage',4096)
@@ -303,7 +312,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     messageStatus.setAttribute('role','status')
     const picked=()=>[...historyList.querySelectorAll('input:checked')].map(el=>Number(el.value))
     let threadBusy=false
-    async function loadThread(send=false){
+    async function loadThread(send=false,pages=send?[]:pageStack){
       const target=rosterRef
       if(!target||threadBusy||running||loading)return
       threadBusy=true
@@ -315,18 +324,33 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
           if(rosterRef!==target)return
           draft.value=''
         }
-        const rows=await api.team({op:'messageList',...target})
+        const {rows,older}=await api.team({op:'messagePage',...target,...(pages.length?{before:pages.at(-1)}:{})})
         if(rosterRef!==target||!panel.isConnected)return
         const active=picked()
+        const retained=shownMessages.filter(m=>active.includes(m.seq)&&!rows.some(r=>r.seq===m.seq))
+        shownMessages=[...retained,...rows]
+        pageStack=pages
+        olderCursor=older
+        earlier.hidden=older===null
+        newer.hidden=!pages.length
         historyList.replaceChildren()
-        for(const row of rows){
+        historyList.scrollTop=0
+        for(const row of shownMessages){
+          if(retained.length&&row===retained[0])add(historyList,'strong','','',tr('From other pages','من صفحات أخرى'))
+          if(retained.length&&row===rows[0])add(historyList,'strong','','',tr('This page','هذه الصفحة'))
           const label=add(historyList,'label')
           const check=add(label,'input')
           check.type='checkbox'
           check.value=String(row.seq)
           check.dataset.audience=JSON.stringify(row.recipients)
           check.checked=active.includes(row.seq)
-          check.onchange=controls
+          check.onchange=()=>{
+            if(picked().length>16){
+              check.checked=false
+              messageStatus.textContent=tr('Select up to 16 messages.','اختر حتى ١٦ رسالة.')
+            }
+            controls()
+          }
           add(label,'small','','',tr('You → ','أنت ← ')+row.recipients.map(id=>'@'+displayName(activePool.find(b=>b.id===id))).join(' · '))
           add(label,'div','','studio-content',row.text).dir='auto'
           if(row.recipients.length===1){
@@ -338,7 +362,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
             },'group-direct',tr('Ask this assistant privately','اسأل هذا المساعد على انفراد'))
           }
         }
-        messageStatus.textContent=rows.length?tr('Select messages to include in this task.','اختر الرسائل التي تريد تضمينها في المهمة.'):tr('No messages yet.','لا رسائل بعد.')
+        messageStatus.textContent=rows.length?tr('Page ','صفحة ')+(pages.length+1)+tr(' · Select up to 16 messages for this task.',' · اختر حتى ١٦ رسالة لهذه المهمة.'):tr('No messages yet.','لا رسائل بعد.')
       }catch{messageStatus.textContent=tr('Unable to load or save. Check the team and avoid sensitive data.','تعذر التحميل أو الحفظ. راجع الفريق وتجنب المعلومات الحساسة.')}
       finally{threadBusy=false;controls()}
     }

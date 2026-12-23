@@ -273,7 +273,7 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
     run(command,bots){
       if(!db.isOpen)reject()
       const {op,ids,lead,task,mode,strategy='team',assignments={},concurrency=2}=command
-      if(op==='messageList'||op==='messagePost')return thread(command,bots)
+      if(op==='messageList'||op==='messagePage'||op==='messagePost')return thread(command,bots)
       if(typeof op==='string'&&op.startsWith('roster')){
         if(active&&['rosterSave','rosterDelete'].includes(op))reject('BUSY')
         return rosters(command,bots)

@@ -93,3 +93,24 @@ test('W11 owner history reopens in chronological pages without implicit dispatch
   assert.throws(()=>again({...list,before:0}))
   assert.deepEqual(again({op:'messageContext',id,revision,recipients:['a']}),[])
 })
+
+test('W11 page cursors follow the selected roster revision across gaps and refuse stale membership',t=>{
+  const {ref,run,post,roster,context}=setup(t)
+  const other=roster({...draft,title:'Separate'})
+  const rows=[]
+  for(let i=0;i<100;i++){
+    rows.push(post('Note '+i,['a']))
+    run({op:'messagePost',id:other.id,revision:other.revision,text:'Other',recipients:['b']})
+  }
+  const base={...ref,op:'messagePage'}
+  const latest=run(base)
+  assert.deepEqual(latest.rows,rows.slice(50))
+  assert.equal(latest.older,rows[50].seq)
+  post('New',['a','b'])
+  const older=run({...base,before:latest.older})
+  assert.deepEqual(older,{rows:rows.slice(0,50),older:null})
+  assert.throws(()=>context(['a','b'],[older.rows[0].seq,latest.rows[0].seq]))
+  assert.throws(()=>run({...base,before:-1}))
+  roster({...draft,...ref,title:'Revised'})
+  assert.throws(()=>run({...base,before:latest.older}),{code:'STALE_TEAM'})
+})
