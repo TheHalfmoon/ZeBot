@@ -45,10 +45,17 @@
     }catch{return null}
   }
   // Numeric mentions retain their containing line. Agreement is never proof.
+  // Display math delimiters are not citations. Keep the enclosed equation
+  // available for numerical comparison, including in historical replies.
+  const plainMath=text=>text.replace(/\\[\[\]]/g,' ')
   function claims(raw){
     const rows=[]
-    for(const [i,line] of raw.slice(0,48000).split('\n').entries()){
-      const text=digits(line).replace(/^\s*(?:[1-9][.)]|[-*•])\s+/,'')
+    const lines=raw.slice(0,48000).split('\n')
+    for(const [i,line] of lines.entries()){
+      const plain=plainMath(digits(line))
+      const numbered=/^\s*[1-9]\d{0,3}\.\s+/
+      const series=numbered.test(digits(lines[i-1]||''))||numbered.test(digits(lines[i+1]||''))
+      const text=series?plain.replace(numbered,''):plain.replace(/^\s*(?:[1-9]\d{0,3}\)|[1-9]\.|[-*•])\s+/,'')
       const refs=text.match(/\[[^\]\n]{1,100}\]/g)||[]
       const clean=text.replace(/\[[^\]\n]{1,100}\]/g,' ')
       for(const m of clean.matchAll(/([$€£]|(?:USD|GBP|EUR|SAR)\s+)?([+-]?\d+(?:[.,]\d+)*)(?:\s*(%|٪|units?\b|وحدات|kg\b|km\b|g\b|m\b|USD\b|SAR\b|EUR\b|GBP\b))?/gi)){
@@ -65,6 +72,12 @@
     if(result){
       if(result.conflict)issues.add('conflict')
       if(answer){
+        if(result.source){
+          const plain=digits(answer).replaceAll('**','')
+          const declared=plain.match(/^\s*([+-]?\d+(?:\.\d+)?)\s+(?:units?\b|وحدات)/i)||
+            plain.match(/(?:^|[.!?\n]\s+|\bbut\s+)(?:final answer:\s*)?(?:the\s+)?(?:(?:correct |invoice |final )?total\b|المجموع|الإجمالي)\s*(?:is|هو|[:=])\s*([+-]?\d+(?:\.\d+)?)(?!\d|[.,]\d|\s*[+*/-])/i)
+          if(declared&&scalar(declared[1])!==scalar(result.value))issues.add('different')
+        }
         const allowed=[result.value,...claims(result.value).map(c=>c.value),...claims(task).map(c=>c.value)].map(scalar)
         if(!digits(answer).includes(result.value)||(/^\d+(\.\d+)?$/.test(result.value)&&
           !mentions.some(c=>scalar(c.value)===scalar(result.value))))issues.add('missing')
@@ -74,7 +87,7 @@
         if(/start with the correct total/i.test(task)&&scalar(digits(answer).match(/^\s*(?:\*\*)?(\d+(?:\.\d+)?)/)?.[1]||'')!==scalar(result.value))issues.add('format')
       }
     }else if(/\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}/.test(digits(task)))issues.add('date')
-    if(/\[[^\]\n]+\]|https?:\/\//i.test(answer))issues.add('citation')
+    if(/\[[^\]\n]+\]|https?:\/\//i.test(plainMath(answer)))issues.add('citation')
     if(/\b(?:sent|paid|booked|scheduled|deleted|completed|executed|transferred)\b|تم (?:الإرسال|الحذف|الدفع|الحجز)/i.test(answer))issues.add('action')
     for(const edit of corrections){
       const words=digits(edit).match(/\b(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|\d+(?:\.\d+)?/gi)||[]
@@ -103,6 +116,7 @@
     }
     const labels={
       conflict:tr('The memo conflicts with the invoice lines.','تتعارض المذكرة مع بنود الفاتورة.'),
+      different:tr('The proposed total differs from the invoice sum.','يختلف المجموع المقترح عن مجموع بنود الفاتورة.'),
       missing:tr('The proposal omits the calculated value.','لم يتضمن الاقتراح القيمة المحسوبة.'),
       extra:tr('The proposal introduces additional numbers. Review their source.','يتضمن الاقتراح أرقامًا إضافية. راجع مصدرها.'),
       unit:tr('Check the units and currencies in the proposal.','تحقق من الوحدات والعملات في الاقتراح.'),

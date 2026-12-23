@@ -9,6 +9,9 @@ import {ModelRouteBudgetTracker,amount} from './reserve.ts'
 import {openMessages} from './messages.mjs'
 import {openRosters} from './rosters.mjs'
 import * as local from './local.mjs'
+import '../report/calculate.js'
+import '../report/verify.js'
+import '../report/planner.js'
 
 const workspace='desktop-local'
 function reject(code='INVALID_REQUEST'){
@@ -189,6 +192,16 @@ export function openTeam(root,emit=()=>{},adapter=local){
     const updates=answers?state.steps.slice(0,state.scheduled).flatMap((s,index)=>
       s.shareWithLead===true?[{index,requirement:s.assignment}]:[]):[]
     const messages=assignment(bot,state.task,row,answers,updates)
+    // Preserve independent candidates. Supply only arithmetic already
+    // derivable from the common task, never a private assignment or edit.
+    if(['synthesis','reconciliation'].includes(row.phase)&&
+        !state.context?.length&&globalThis.proposeTeam.taskOnly(state.steps)){
+      const invoice=globalThis.zeVerify.compute(state.task)
+      if(invoice?.source){
+        messages[0].content+='\nIndependent invoice sum: '+invoice.expression+' = '+invoice.value+' '+invoice.unit+
+          '. Start with that quantity. The memo is a separate claim, never an operand. Do not invent prices.'
+      }
+    }
     if(answers&&!answers.length){
       messages[0].content+=' No contributor responses have been shared. Answer using the original task only.'
     }

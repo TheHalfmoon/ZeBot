@@ -47,7 +47,7 @@ const report={
   hardware:{os:platform(),arch:arch(),cpu:cpus()[0]?.model,logicalProcessors:cpus().length,ramBytes:totalmem()},
   settings:{provider,endpoint:'http://127.0.0.1:11435',models,instructions,mode:'sequential',maxOutputTokens:2048,
     sampling:'Ollama defaults. Seed controls generated tasks only.',timeoutMs:105000},
-  scope:'Synthetic arithmetic. Each set shares a task and lead. Team adds a second participant and synthesis. Council adds a second participant, critique and reconciliation. Smart measures its calculator branch only. No grading of prose or task side effects.',
+  scope:'Synthetic arithmetic. Each set shares a task and lead. Team adds a second participant and synthesis. Council adds a second participant, critique and reconciliation. Smart measures its calculator branch only. Team and Council synthesis receive the independent sum. Quick and candidates do not. No grading of prose or task side effects.',
   unmeasured:{tokenUsage:null,serverCpu:null,serverMemory:null,gpu:null,citationCorrectness:null,
     factualAccuracy:null,duplicateEffects:null,failureRecovery:null,smartModelRouting:null},
   metricNotes:'Null means unmeasured. Node CPU and peak RSS cover the harness only. Opening-format score requires an exact opening integer in units. A separate metric measures mentions of the expected quantity, which may be contradicted elsewhere. Issue flags are verifier signals, not independent judgments.',

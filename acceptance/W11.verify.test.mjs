@@ -39,3 +39,19 @@ test('Ze Verify screens numerical context, unsupported citations, actions and st
   assert.equal(inspect('17+25','43',['Use 26 instead of 25']).result,null)
   assert.equal(inspect('17+25','42. No action taken.').issues.includes('missing'),false)
 })
+
+test('W11 the recorded Council memo substitution is not treated as a citation or a checked total',()=>{
+  const proposal=String.raw`**Final Answer:** The correct total is **62 units**.
+\[ \text{Total} = 17 + 45 = 62 \]`
+  const record=inspect(task,proposal)
+  assert.equal(record.result.value,'42')
+  assert.ok(record.issues.includes('different'))
+  assert.ok(!record.issues.includes('citation'))
+  assert.ok(record.mentions.some(x=>x.value==='45'))
+  assert.ok(inspect(task,'2 units. But the lines sum to 42 units.').issues.includes('different'))
+  assert.ok(!inspect(task,'42. The lines are 17 and 25.').issues.includes('missing'))
+  assert.ok(!inspect(task,'The memo total is 45 units, but the invoice total is 42 units.').issues.includes('different'))
+  assert.ok(inspect(task,'The final total is 45. The lines add to 42 units.').issues.includes('different'))
+  assert.ok(!inspect(task,'Total: 17 + 25 = 42 units').issues.includes('different'))
+  assert.deepEqual(claims('12. Price 3 USD [memo]\n13. No price').map(c=>c.value),['3'])
+})

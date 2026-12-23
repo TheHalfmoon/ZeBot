@@ -190,6 +190,10 @@ module.exports=async function(view,folder,phase){
         if(figures.length!==5||figures[0][1]!=='17 · 25 · 45')throw Error('Missing figure comparison')
       }
       const verified=await dom(()=>document.getElementById('teamVerify').innerText)
+      if(await dom(()=>document.getElementById('teamProposal').open))throw Error('Proposal obscures the verified answer')
+      await click('#teamProposal summary')
+      if(!await dom(()=>document.getElementById('teamAnswer').getClientRects().length))throw Error('Proposal unavailable')
+      await click('#teamProposal summary')
       if(!verified.includes('42 units')||!verified.includes('conflicts'))throw Error('Model displaced calculation')
       await dom(()=>document.getElementById('teamVerify').scrollIntoView({block:'center'}))
       record(strategy+' results',{verified,task,steps,answer,elapsedMs,expected,figures,

@@ -19,3 +19,14 @@ test('Smart suggests scoped division of work in both languages without dispatch 
   assert.equal(window.proposeTeam(bots,'Calculate total','quick').lead,'data-analyst')
   assert.equal(window.proposeTeam(bots,' '),null)
 })
+
+test('Only generated focus combinations preserve common-task verification',()=>{
+  const suggest=window.proposeTeam
+  for(const ar of [false,true])for(const mode of ['quick','team','council']){
+    const proposal=suggest(bots,'Calculate the total using only evidence. Review the contradiction.',mode,ar)
+    const steps=Object.values(proposal.assignments).map(assignment=>({assignment}))
+    assert.ok(suggest.taskOnly(steps))
+    assert.equal(suggest.taskOnly([...steps,{assignment:'Use 26 instead'}]),false)
+    assert.equal(suggest.taskOnly([{...steps[0],corrected:true}]),false)
+  }
+})

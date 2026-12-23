@@ -82,7 +82,8 @@
 .ze-check{border:1px solid var(--accent);border-radius:14px;margin-block:12px;padding:14px;overflow-wrap:anywhere}
 .ze-check .ze-value{display:block;font-size:26px;line-height:1.35;margin-block:4px}
 .ze-check .ze-warning{border-inline-start:3px solid currentColor;padding-inline-start:10px;margin-block-start:8px}
-#teamFinal h4{margin-block:16px 6px}
+#teamProposal{margin-block:16px 6px}
+#teamProposal summary{cursor:pointer;font-weight:600;padding-block:6px}
 #teamThread{margin-block:14px}
 #teamThread summary{cursor:pointer}
 #groupPosts{max-height:30vh;overflow:auto}

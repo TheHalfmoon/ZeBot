@@ -396,3 +396,37 @@ test('W11 a private message cannot reach a different reviewer, workflow or later
   await second
   assert.doesNotMatch(JSON.stringify(calls.slice(1)),/indigo canary/)
 })
+
+for(const strategy of ['team','council'])test('W11 '+strategy+' receives independent invoice arithmetic only during final synthesis',async t=>{
+  const prompts=[]
+  const {run,final}=setup(t,{async generate({messages}){
+    prompts.push(messages[0].content)
+    return '62 units'
+  }})
+  const done=final()
+  run({...task,strategy,mode:'sequential',task:'Invoice lines: 17 and 25 units. A memo claims 45 units.'})
+  const state=await done
+  assert.equal(state.answer,'62 units')
+  assert.ok(prompts.slice(0,-1).every(x=>!x.includes('Independent invoice sum')))
+  assert.match(prompts.at(-1),/Independent invoice sum: 17 \+ 25 = 42 units/)
+})
+
+test('W11 a restored arithmetic change never reasserts the old task sum',async t=>{
+  const prompts=[]
+  const {run,final}=setup(t,{async generate({messages}){
+    prompts.push(messages[0].content)
+    return '43 units'
+  }})
+  const finished=final()
+  const start={...task,strategy:'council',mode:'sequential',task:'Invoice lines: 17 and 25 units.'}
+  const {id,revision}=run(start)
+  run({op:'correct',id,revision,index:1,focus:'Use 26 instead of 25',shareWithLead:true})
+  await finished
+  run({op:'save',id,title:'Corrected'})
+  const restored=run({op:'restore',id})
+  assert.equal(restored.assignments.two,'Use 26 instead of 25')
+  const next=final()
+  run({...start,assignments:restored.assignments})
+  await next
+  assert.ok(prompts.every(x=>!x.includes('Independent invoice sum')))
+})
