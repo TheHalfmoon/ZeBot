@@ -35,3 +35,5 @@ The bundled report peer copies the test peer's SDK prompts/list and prompts/get 
 ## Uncertain responses
 
 If the SDK rejects an operation after dispatch, the connection is retired and the catalog is discarded. This applies to tool, resource and prompt requests. The caller must request a new connection and check the previous outcome independently. An explicit abort still follows the existing cancellation path. A valid structured tool error remains distinct from a broken transport. Refresh also rejects duplicate or missing cursors and bounds cursor strings to 4,096 characters. Local Streamable HTTP tests exercise lost sessions, malformed JSON, incompatible initialization, expired and repeated pagination cursors and renamed tools. See acceptance/W13.test.mjs.
+
+The local Streamable HTTP adapter applies W11's 1 MiB limit to each entire HTTP response, including chunked data, before handing bytes to the SDK parser. Both the content length hint and the delivered bytes are checked. Long event streams may exhaust the limit and require an explicit reconnect. This limit does not cover arbitrary stdio peers. Only the pinned local stdio programs are supported.

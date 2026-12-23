@@ -21,9 +21,25 @@ export async function connectPeer(peer,permit,signal){
     if(url.origin!=='http://127.0.0.1:'+url.port || url.href!==url.origin+'/mcp' ||
        typeof peer.token!=='string' || !/^[A-Za-z0-9_-]{16,128}$/.test(peer.token)) throw Error('Invalid peer')
     const headers={authorization:'Bearer '+peer.token}
-    const request=(input,init)=>{
+    const request=async(input,init)=>{
       if(new URL(input instanceof Request?input.url:input).href!==url.href) throw Error('Endpoint changed')
-      return fetch(input,{...init,redirect:'error'})
+      const response=await fetch(input,{...init,redirect:'error'})
+      if(!response.body)return response
+      // Adapt W11 readReply's decoded byte budget before SDK parsing.
+      // Explicit local sessions use bounded HTTP responses, including errors.
+      let remaining=1048576
+      if(Number(response.headers.get('content-length'))>remaining){
+        await response.body.cancel()
+        throw Error('Oversized MCP response')
+      }
+      const body=response.body.pipeThrough(new TransformStream({
+        transform(chunk,controller){
+          remaining-=chunk.byteLength
+          if(remaining<0)throw Error('Oversized MCP response')
+          controller.enqueue(chunk)
+        }
+      }))
+      return new Response(body,{status:response.status,statusText:response.statusText,headers:response.headers})
     }
     transport=new StreamableHTTPClientTransport(url,{requestInit:{headers},fetch:request})
   } else if(peer.kind==='stdio'){

@@ -470,7 +470,10 @@ module.exports=async function(view,folder,phase){
           document.getElementById('teamLead').value===document.querySelector('#teamMembers input:checked').value&&
           [...document.querySelectorAll('#teamAssignments textarea')].every(el=>!el.value)))throw Error('Unexpected team defaults')
         await click('#teamThread summary')
-        await wait('addressed message recovered',s=>s.posts?.includes('blue cover'))
+        await wait('latest page after restart',s=>s.posts?.includes('Notebook section 50.')&&s.messageStatus?.startsWith('Page 1'))
+        if(!await dom(()=>!document.querySelector('#groupPosts input:checked')))throw Error('Selection survived restart')
+        await click('#groupEarlier')
+        await wait('addressed message recovered',s=>s.posts?.includes('blue cover')&&s.messageStatus?.startsWith('Page 2'))
         await click('.group-direct')
         await wait('single recipient',s=>s.strategy==='quick')
         record('private draft after restart',{image:await capture('private-draft')})

@@ -178,3 +178,22 @@ test('W13 incompatible local protocol version fails initialization once',staged,
   await assert.rejects(connectPeer(peer,()=>true))
   assert.equal(attempts,1)
 })
+
+for(const chunked of [true,false])test('W13 response budget before SDK parsing, chunked '+chunked,staged,async t=>{
+  let calls=0
+  const peer=await httpPeer(t,undefined,(frame,res)=>{
+    if(frame.method!=='tools/call')return false
+    calls++
+    const body=JSON.stringify({jsonrpc:'2.0',id:frame.id,result:{content:[{type:'text',text:'z'.repeat(1048576)}]}})
+    res.setHeader('content-type','application/json')
+    if(chunked)res.write(body)
+    else res.setHeader('content-length',Buffer.byteLength(body))
+    res.end(chunked?undefined:body)
+    return true
+  })
+  const session=await connectPeer(peer,()=>true)
+  t.after(()=>session.close())
+  await assert.rejects(session.invoke('tools/call','echo'),/Unconfirmed operation/)
+  assert.equal(calls,1)
+  assert.throws(()=>session.discover())
+})
