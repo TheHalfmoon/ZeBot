@@ -471,7 +471,7 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "0334a3560e95f3de28108bad137cd42035f8b4a6",
+      "testedCommit": "a7942a546d8f70e22a967c44fe0c0793ec2a4152",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -481,7 +481,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -543,7 +543,8 @@
         "desktop-0144/windows.txt",
         "desktop-0144/README.md",
         "desktop-0144/benchmark.json",
-        "desktop-0147/README.md"
+        "desktop-0147/README.md",
+        "desktop-0148/README.md"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
@@ -674,7 +675,7 @@
         "C70"
       ],
       "state": "in-progress",
-      "testedCommit": "952a0fb4664599239fb67134eb61b26dd6b49dd8",
+      "testedCommit": "3e4da4519163a3c3ada06c6f8667e3d392551c93",
       "commands": [
         "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
         "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
@@ -688,7 +689,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W13 --offline"
       ],
-      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI.",
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer.",
       "failures": [],
       "skipped": [
         "Public inbound server, hosted services and distribution review"
@@ -718,7 +719,9 @@
         "desktop-0143/windows.txt",
         "desktop-0144/windows.txt",
         "desktop-0145/README.md",
-        "desktop-0145/mcp.txt"
+        "desktop-0145/mcp.txt",
+        "desktop-0149/README.md",
+        "desktop-01410/README.md"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
@@ -1126,7 +1129,7 @@
         "C09"
       ],
       "state": "in-progress",
-      "testedCommit": "0334a3560e95f3de28108bad137cd42035f8b4a6",
+      "testedCommit": "3e4da4519163a3c3ada06c6f8667e3d392551c93",
       "commands": [
         "node --test acceptance/W30.test.mjs",
         "node tools/intake/parity.ts --order W30 --offline",
@@ -1136,7 +1139,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node --test \"acceptance/W30*.test.mjs\""
       ],
-      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches.",
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches. Distinct accessible names passed in packaged team controls. Explicit prompt append preserved existing draft.",
       "failures": [
         "Stale phase and competing writer regression corrected",
         "Package exceeded report target in first run. Repeat passed. Performance qualification open.",
@@ -1199,7 +1202,10 @@
         "desktop-0144/windows.txt",
         "desktop-0144/README.md",
         "desktop-0144/benchmark.json",
-        "desktop-0147/README.md"
+        "desktop-0147/README.md",
+        "desktop-0148/README.md",
+        "desktop-0149/README.md",
+        "desktop-01410/README.md"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],

@@ -1,3 +1,9 @@
+# Windows checkpoint · 0.14.10-dev
+
+Branch codex/zebot-engineering, PR 1. [Application 3e4da4519163a3c3ada06c6f8667e3d392551c93](desktop-01410/README.md) passed the isolated MCP connection journey after [23 SDK tests on the preview](desktop-0149/README.md). [0.14.8](desktop-0148/README.md) passed five launches and clean partitions of 352 and 12. Repeat the full packaged and clean checks at the newest product revision. Use [status](status.json) and preserve all active orders and existing gates.
+
+Next work includes W11 authenticated owner and desktop account selection, W13 scoped adapters, W30 assistive technology and draft recovery, W12 and W46 protected continuity and W19 consent management. The generated credentials are confined to the synthetic service. No hosted, physical, mobile or production qualification. Preserve the [inference counterexamples](desktop-0147/README.md).
+
 # Verified Windows checkpoint · 0.14.7-dev
 
 [Evidence](desktop-0147/README.md) · [Memory and strict source checks](desktop-0146/README.md) · [Active orders](status.json)
