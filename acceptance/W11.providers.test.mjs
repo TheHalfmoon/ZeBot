@@ -29,7 +29,7 @@ async function setup(t,settingsOverride={}) {
       if(settings.revoke) connections.close(connection)
       res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(peer?
         {model:id,stop_reason:'end_turn',content:[{type:'text',text:'Research'}],usage:{input_tokens:5,output_tokens:3}}:
-        {model:id,choices:[{finish_reason:'stop',message:{content:'Hello',...settings.message}}],usage:{prompt_tokens:6,completion_tokens:2,total_tokens:8,...settings.usage}}))
+        {model:id,choices:[{finish_reason:'stop',message:{role:'assistant',content:'Hello',...settings.message}}],usage:{prompt_tokens:6,completion_tokens:2,total_tokens:8,...settings.usage}}))
     })
     server.listen(0,'127.0.0.1')
     await once(server,'listening')
@@ -95,7 +95,7 @@ test('W11 denied redirects and mid-flight revocation retain holds and release no
   assert.equal(db.prepare("SELECT count(*) n FROM team_holds WHERE status='held'").get().n,2)
 })
 
-for(const variant of [{message:{tool_calls:[{}]}},{message:{function_call:{}}},{usage:{prompt_tokens_details:{cached_tokens:2}}}])
+for(const variant of [{message:{role:'user'}},{message:{refusal:'declined'}},{usage:{prompt_tokens_details:{cache_write_tokens:2}}},{message:{tool_calls:[{}]}},{message:{function_call:{}}},{usage:{prompt_tokens_details:{cached_tokens:2}}}])
   test('W11 refuses mixed tool results and cached usage '+JSON.stringify(variant),async t=>{
     const {run,settings,released}=await setup(t)
     Object.assign(settings,variant)
@@ -162,4 +162,60 @@ test('W11 C11 lifetime expires across owner rebuild and cannot reopen on clock r
   t.mock.method(Date,'now',()=>now+1000)
   await assert.rejects(run('ze','rewound',{...access}),/expired/)
   assert.equal(seen.length,1)
+})
+
+for(const [provider,path] of [
+  ['deepseek','/v1/chat/completions'],['xai','/v1/chat/completions'],
+  ['gemini','/v1beta/openai/chat/completions'],['openrouter','/api/v1/chat/completions'],
+  ['openai-compatible','/v1/chat/completions']
+])test('W11 '+provider+' compatibility profile uses only the pinned loopback account',async t=>{
+  const {run,seen,released,settings}=await setup(t,{initialize([root]){
+    const route=root.selection
+    route.provider=provider
+    route.endpoint=new URL(path,route.endpoint).href
+  }})
+  assert.equal((await run('ze')).provider,provider)
+  assert.equal(seen[0].url,path)
+  assert.equal(seen[0].headers.authorization,'Bearer synthetic-ze')
+  assert.equal(seen[0].body.max_tokens,20)
+  assert.equal(seen[0].body.max_completion_tokens,undefined)
+  assert.deepEqual(released,['Hello'])
+  settings.usage={prompt_cache_hit_tokens:1}
+  await assert.rejects(run('ze','cache'),/held/)
+  assert.deepEqual(released,['Hello'])
+})
+for(const [label,change] of [
+  ['path mismatch',{provider:'openrouter'}],
+  ['unknown version',{provider:'deepseek',version:'v2'}],
+  ['hosted endpoint',{provider:'gemini',endpoint:'https://example.invalid/v1beta/openai/chat/completions'}],
+  ['unknown provider',{provider:'not-registered'}]
+])test('W11 compatibility preflight denies '+label+' before holds or credential lookup',async t=>{
+  const {run,seen,access,db}=await setup(t,{initialize([root]){Object.assign(root.selection,change)}})
+  let requests=0
+  access.key=()=>{requests++;return null}
+  await assert.rejects(run('ze'),/Denied/)
+  assert.equal(requests,0)
+  assert.equal(seen.length,0)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM team_holds').get().n,0)
+})
+
+test('W11 loopback provider ignores proxy settings and the global dispatcher',async t=>{
+  let proxied=0
+  const proxy=createServer((_req,res)=>{proxied++;res.writeHead(502).end()})
+  proxy.listen(0,'127.0.0.1')
+  await once(proxy,'listening')
+  t.after(()=>{proxy.close();proxy.closeAllConnections()})
+  const original={...process.env}
+  const endpoint='http://127.0.0.1:'+proxy.address().port
+  const keys={NODE_USE_ENV_PROXY:'1',NO_PROXY:'',no_proxy:'',HTTP_PROXY:endpoint,http_proxy:endpoint}
+  t.after(()=>{for(const key of Object.keys(keys)){
+    if(original[key]===undefined)delete process.env[key]
+    else process.env[key]=original[key]
+  }})
+  Object.assign(process.env,keys)
+  t.mock.method(globalThis,'fetch',()=>{throw Error('Unexpected global fetch')})
+  const {run,seen}=await setup(t,{initialize([root]){root.selection.provider='openai-compatible'}})
+  await run('ze')
+  assert.equal(seen.length,1)
+  assert.equal(proxied,0)
 })

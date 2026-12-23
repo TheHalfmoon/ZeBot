@@ -35,3 +35,17 @@ The optional pricing record accepts a positive integer revision and non-negative
 ## W11 local chat route
 
 local.mjs adapts the Zain streamHasContent and postCancelledStream patterns from apps/server/src/modelGateway/CapabilityReportHarness.ts at dac15f2df131f5e6c1074fd84d999c76ee749e29, blob 6788f4406776dd92c3c267debb159d5dd3ef6b6e. Retain the [T3 Code notice](../../apps/owner/notices/T3-Code-LICENSE.txt). The original probe consumes completed responses. The desktop must deliver incremental NDJSON and SSE and cancel the request on Stop. It reuses the bounded provider response pattern, confirms the selected model, rejects redirects and advertised remote Ollama models and uses fixed loopback addresses. A local listener remains trusted. Local model metadata does not guarantee backend isolation. LM Studio has protocol fixture coverage only. Hosted routes, billing, team reservations and delegation are outside this chat adapter.
+
+## Local compatibility contract checks
+
+The W11 authenticated owner adapter now also recognizes the following OpenAI-compatible contract shapes on numeric loopback hosts only. Configure each instance with a distinct owner-approved account, endpoint, key reference, model and price. Compatibility here means a single text response with assistant role, finish reason stop, and matched token counts. Nonzero cache reads or writes, mixed tool payloads, refusals and incomplete responses cannot settle as simple text.
+
+| Provider key | Required path |
+| --- | --- |
+| deepseek, xai, openai-compatible | /v1/chat/completions |
+| openrouter | /api/v1/chat/completions |
+| gemini | /v1beta/openai/chat/completions |
+
+Reuse the existing C11 budget and C12 registry checks, W04 identity, W11 OpenAI request and response validation and local.mjs direct Node transport. Validate the provider, endpoint shape and version before holding any part of the chain budget and again before dispatch. Loopback calls use one direct request without redirects or global fetch. No automatic fallback or endpoint guessing is allowed. Metering is conservative and does not reconcile provider invoices.
+
+Run node --test "acceptance/W11*.test.mjs" with pinned Node. The receivers are local HTTP test services. The test exercises different paths, synthetic account headers, explicit output caps, rejection before credential lookup, same-session revocation and a loopback proxy sentinel. It does not establish live provider behavior, advertised model catalogs, networked credentials, native Gemini protocol support or the desktop account interface. These owner modules are outside the 0.12.0-dev portable dependency list.
