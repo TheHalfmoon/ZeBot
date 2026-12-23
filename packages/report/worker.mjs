@@ -44,6 +44,17 @@ function receive({action,input,payload}){
     preview=null
     return {fixture:grant.fixture}
   }
+  if(action==='pending'){
+    if(!session.resume())return []
+    // O08 private filter. Return only resumable metadata for the selected fixture.
+    const rows=[]
+    for(const ticket of views()[0].list('Ze')){
+      const parts=/^desk-(en|ar)-(\d{4})(\d{2})(\d{2})-([1-9]\d{0,2})(?:-(report-0[23]))?$/.exec(ticket.id)
+      if(!parts||(parts[6]??'report-01')!==grant.fixture||!['pending','paused'].includes(ticket.state))continue
+      rows.push({language:parts[1],date:parts.slice(2,5).join('-'),slot:parts[5],state:ticket.state})
+    }
+    return rows.reverse()
+  }
   const intent=reportIntent(payload)
   if(!grant.inputDigest)grant={input:sample,...selectInvoice(sample)}
   if(intent.action!==action)throw Error('Invalid action')

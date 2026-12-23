@@ -9,6 +9,7 @@ type Language='en'|'ar'
 type Attachment={kind:'file'|'screen'|'image'|'voice',handle:string,digest:string,total:number,received:number}
 type Draft={text:string,language:Language,attachments:Attachment[]}
 type Progress={task:string,revision:number,phase:'waiting'|'running'|'checking'|'stopped',text:string}
+const phases:Progress['phase'][]=['waiting','running','checking','stopped']
 type Event={seq:number,kind:'draft'|'attachment'|'user'|'progress',text:string,language:Language,
   direction:'rtl'|'ltr',attachments:Attachment[],task?:string,revision?:number,phase?:Progress['phase']}
 type View=ReturnType<DecisionInbox['view']>
@@ -114,19 +115,25 @@ export function openConversation(settings:Settings){
     progress(expected:number,{task,revision,phase,text}:Progress){
       return append(expected,'progress',()=>{
         if(!valid(task)||!Number.isSafeInteger(revision)||revision<1||!textOK(text)||
-          !['waiting','running','checking','stopped'].includes(phase))deny()
+          !phases.includes(phase))deny()
         const prior=latest(task)
-        if(prior&&(revision<Number(prior.revision)||(revision===prior.revision&&prior.phase==='stopped')))deny()
+        if(prior){
+          const from=phases.indexOf(prior.phase as Progress['phase'])
+          if(from<0||revision<Number(prior.revision)||(revision===prior.revision&&phases.indexOf(phase)<=from))deny()
+        }
         db.prepare('INSERT OR REPLACE INTO progress VALUES(?,?,?,?)').run(scope,task,revision,phase)
       },{task,revision,phase,text})
     },
     decision(view:View,ticket:Ticket,action:Parameters<View['decide']>[1]){
-      check()
-      const current=latest(ticket.id)
-      if(!current||current.phase!=='waiting'||current.revision!==ticket.revision||
-         ticket.account!==account||!view.belongsTo(owner,workspace,principal))deny()
-      check()
-      return view.decide(ticket,action)
+      // Lock order is projection then inbox. Keep competing progress writers
+      // out until the authoritative W08 compare-and-swap has returned.
+      return transaction(true,()=>{
+        const current=latest(ticket.id)
+        if(!current||current.phase!=='waiting'||current.revision!==ticket.revision||
+           ticket.account!==account||!view.belongsTo(owner,workspace,principal))deny()
+        check()
+        return view.decide(ticket,action)
+      })
     },
     search(query:string){
       if(!textOK(query)||!query.trim())deny()

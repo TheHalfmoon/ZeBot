@@ -33,6 +33,23 @@ export function createReportSession(root:string){
   const profile:Profile={}
   let closed=false
   return {
+    resume(){
+      if(closed)throw Error('PROFILE')
+      if(profile.owner)return true
+      directory(root,false)
+      const database=join(root,'data','owner.sqlite')
+      try{
+        for(const child of ['data','witness','reports'])directory(join(root,child),false)
+        if(!lstatSync(database).isFile())throw Error('PROFILE')
+      }catch(error){
+        if((error as NodeJS.ErrnoException).code==='ENOENT'&&!lstatSync(database,{throwIfNoEntry:false}))return false
+        throw error
+      }
+      profile.owner=openOwner({database,witnessDirectory:join(root,'witness'),workspace:'report-workspace',
+        ownerKey:'report-local',profile:'profile-synthetic'})
+      profile.database=database
+      return true
+    },
     authority():Owner{
       if(closed||!profile.owner)throw Error('PROFILE')
       return profile.owner

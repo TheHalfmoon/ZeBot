@@ -72,9 +72,47 @@ test('PA06-07 PN09 stale approvals stay invalid after reconnect and correction',
   b.progress(1,{task:'task',revision:2,phase:'waiting',text:'Changed'})
   online=true
   assert.throws(()=>a.decision(view,old,'approve'))
-  assert.throws(()=>a.progress(2,{task:'task',revision:1,phase:'complete',text:'stale'}))
+  assert.throws(()=>a.progress(2,{task:'task',revision:1,phase:'checking',text:'stale'}))
   assert.equal(a.decision(view,next,'approve').state,'approved')
   for(const [i,phase] of ['running','checking','stopped'].entries())
     b.progress(2+i,{task:'task',revision:2,phase,text:phase})
   assert.deepEqual(open().read().events.map(e=>e.phase),['waiting','waiting','running','checking','stopped'])
+})
+
+test('A delayed waiting phase cannot re-enable an approval after checking',t=>{
+  const {open,view}=setup(t)
+  const a=open(),b=open()
+  const original={id:'review',agent:'Ze',effect:'Review',destination:'desk',account:'one',inputs:'a'.repeat(64),expires:5000}
+  const first=view.propose(original)
+  const second=view.correct(first,{...original,destination:'desk2'})
+  const ticket=view.correct(second,{...original,destination:'desk3'})
+  assert.equal(ticket.revision,3)
+  const update=phase=>({task:ticket.id,revision:3,phase,text:phase})
+  a.progress(0,update('waiting'))
+  b.progress(1,update('running'))
+  a.progress(2,update('checking'))
+  assert.throws(()=>b.progress(3,update('waiting')))
+  assert.throws(()=>b.progress(3,update('running')))
+  assert.throws(()=>b.decision(view,ticket,'approve'))
+  assert.equal(view.history(ticket.id).at(-1).state,'pending')
+  assert.equal(open().read().seq,3)
+})
+
+test('The waiting check holds the conversation writer through W08 authorization',t=>{
+  const {open,view}=setup(t)
+  const b=open()
+  const ticket=view.propose({id:'race',agent:'Ze',effect:'Review',destination:'desk',account:'one',inputs:'a'.repeat(64),expires:5000})
+  b.progress(0,{task:'race',revision:1,phase:'waiting',text:'waiting'})
+  let attempts=0,contend=false
+  const a=open({authorized:()=>{
+    if(contend && ++attempts===2){
+      assert.throws(()=>b.progress(1,{task:'race',revision:1,phase:'checking',text:'checking'}),
+        error=>error.errcode===5)
+    }
+    return true
+  }})
+  contend=true
+  assert.equal(a.decision(view,ticket,'approve').state,'approved')
+  assert.ok(attempts>=2)
+  assert.equal(b.progress(1,{task:'race',revision:1,phase:'checking',text:'checking'}).seq,2)
 })

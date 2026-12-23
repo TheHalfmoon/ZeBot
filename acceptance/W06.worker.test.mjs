@@ -73,3 +73,39 @@ test('W06 CLI prints the selected invoice digest label',()=>{
   assert.equal(cli.status,0,cli.stderr)
   assert.match(cli.stdout,/report-02 SHA-256/)
 })
+
+test('W08 pending reports survive a worker restart without carrying approval or file grants',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-task-restart-'))
+  let child
+  async function start(){
+    child=fork(resolve('packages/report/worker.mjs'),[root],{windowsHide:true})
+    await send('bind')
+  }
+  async function send(action,key){
+    const received=once(child,'message')
+    child.send({action,payload:[action,'en','2026-12-23','1',...(key?[key]:[])]})
+    return (await received)[0].result
+  }
+  async function stop(){
+    const done=once(child,'exit')
+    child.disconnect()
+    await done
+  }
+  t.after(async()=>{
+    if(child?.connected)await stop()
+    rmSync(root,{recursive:true,force:true,maxRetries:4})
+  })
+  await start()
+  assert.deepEqual(await send('pending'),[])
+  const first=await send('prepare')
+  const paused=await send('pause',first.decision.reviewKey)
+  await stop()
+  await start()
+  assert.deepEqual(await send('pending'),[{language:'en',date:'2026-12-23',slot:'1',state:'paused'}])
+  assert.equal(await send('resume',paused.decision.reviewKey),null)
+  const fresh=await send('prepare')
+  assert.equal(fresh.decision.state,'paused')
+  assert.notEqual(fresh.decision.reviewKey,paused.decision.reviewKey)
+  assert.equal((await send('cancel',fresh.decision.reviewKey)).state,'cancelled')
+  assert.deepEqual(await send('pending'),[])
+})

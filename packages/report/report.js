@@ -3,7 +3,7 @@
 const byId=id=>document.getElementById(id)
 const output=document.querySelector('output')
 const labels={
-  en:{commands:'Actions',dismiss:'Close',noMatch:'No matching actions',find:'Find an action',decisionTitle:'Review this save',review:'Details',closeReview:'Close',approve:'Approve once',pause:'Pause',resume:'Resume',
+  en:{pendingList:'Pending reports',tasksTitle:'Pending reports',exitTasks:'Close',none:'No pending reports for this sample.',pick:'Select a report to review it again.',commands:'Actions',dismiss:'Close',noMatch:'No matching actions',find:'Find an action',decisionTitle:'Review this save',review:'Details',closeReview:'Close',approve:'Approve once',pause:'Pause',resume:'Resume',
     pending:'Waiting for your decision',paused:'Paused · Nothing will be saved',fields:['Action','Account','Destination','Expires','Revision','Operation ID'],locale:'العربية',tag:'On this device',heading:'Invoice review',intro:'Check each discount and the final amount before saving a local report.',
     details:'Report details',resultLabel:'Calculation',fixture:'Test invoice',choose:'Choose file',reset:'Use original sample',
     consent:'Choose one approved sample (report-01, 02 or 03). ZeBot reads only the selected file.',
@@ -15,7 +15,7 @@ const labels={
     prepared:'Net amount · Preview',verified:'Net amount · Verified',invoice:'Invoice',net:'Net',gross:'Gross',discount:'Discount',
     receipt:'Receipt',terms:'Amounts in SAR. Each row comes from the corresponding invoice in the selected file.',
     dark:'Use dark theme',light:'Use light theme'},
-  ar:{commands:'إجراءات',dismiss:'إغلاق',noMatch:'لا توجد إجراءات مطابقة',find:'ابحث عن إجراء',decisionTitle:'مراجعة الحفظ',review:'التفاصيل',closeReview:'إغلاق',approve:'موافقة لمرة واحدة',pause:'إيقاف مؤقت',resume:'استئناف',
+  ar:{pendingList:'تقارير معلّقة',tasksTitle:'تقارير معلّقة',exitTasks:'إغلاق',none:'لا توجد تقارير معلّقة لهذه العينة.',pick:'اختر تقريرًا لمراجعته مجددًا.',commands:'إجراءات',dismiss:'إغلاق',noMatch:'لا توجد إجراءات مطابقة',find:'ابحث عن إجراء',decisionTitle:'مراجعة الحفظ',review:'التفاصيل',closeReview:'إغلاق',approve:'موافقة لمرة واحدة',pause:'إيقاف مؤقت',resume:'استئناف',
     pending:'بانتظار قرارك',paused:'متوقف مؤقتاً · لن يتم الحفظ',fields:['الإجراء','الحساب','الوجهة','تنتهي المهلة','المراجعة','معرّف العملية'],locale:'English',tag:'على هذا الجهاز',heading:'مراجعة الفواتير',intro:'راجِع الخصومات والمبلغ النهائي قبل حفظ التقرير على جهازك.',
     details:'تفاصيل التقرير',resultLabel:'نتيجة الحساب',fixture:'فاتورة تجريبية',choose:'اختيار ملف',reset:'استخدام المثال الأصلي',
     consent:'اختر مثالاً معتمداً من الملفات 01 أو 02 أو 03. يقرأ زيبوت الملف المحدد فقط.',
@@ -155,7 +155,7 @@ const palette=byId('palette'),query=byId('query'),matches=byId('matches')
 function filterCommands(){
   matches.replaceChildren()
   const term=query.value.trim().toLocaleLowerCase(lang)
-  for(const id of ['choose','prepare','review','open','recover','reset','theme','locale']){
+  for(const id of ['choose','prepare','review','pendingList','open','recover','reset','theme','locale']){
     const target=byId(id)
     if(!target.getClientRects().length||target.disabled)continue
     const text=target.title||target.textContent
@@ -198,3 +198,37 @@ document.addEventListener('keydown',e=>{
     items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()
   }
 })
+
+// A held key must never activate a newly focused confirmation.
+document.addEventListener('keydown',event=>{
+  if(event.repeat&&event.key==='Enter'){
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  }
+},true)
+const tasks=byId('tasks')
+byId('exitTasks').onclick=()=>tasks.close()
+byId('pendingList').onclick=async()=>{
+  if(busy||inbox.open||tasks.open)return
+  const t=labels[lang],list=byId('taskRows')
+  list.replaceChildren()
+  controls(true)
+  try{
+    const rows=await window.localReport.pending()
+    byId('taskInfo').textContent=!rows?t.error:rows.length?t.pick:t.none
+    for(const row of rows??[]){
+      const item=document.createElement('button')
+      item.textContent=[row.date,'#'+row.slot,row.language.toUpperCase(),t[row.state]].join(' · ')
+      item.onclick=()=>{
+        tasks.close()
+        lang=row.language
+        byId('date').value=row.date
+        byId('slot').value=row.slot
+        reset()
+        void send('prepare')
+      }
+      list.append(item)
+    }
+  }finally{controls(false)}
+  tasks.showModal()
+}

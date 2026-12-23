@@ -134,6 +134,19 @@ app.whenReady().then(async()=>{
   await js("document.getElementById('review').click()")
   await click('pause')
   await capture('paused')
+  await js("document.getElementById('closeReview').click();document.getElementById('pendingList').click()")
+  if(!await js(`(async()=>{
+    while(document.body.ariaBusy==='true')await new Promise(resolve=>setTimeout(resolve,25))
+    const items=document.getElementById('taskRows').children
+    const repeat=new KeyboardEvent('keydown',{key:'Enter',repeat:true,cancelable:true,bubbles:true})
+    return items.length===1&&items[0].textContent.includes('Paused')&&!items[0].dispatchEvent(repeat)
+  })()`))throw Error('Pending report')
+  await capture('tasks')
+  await js(`(async()=>{
+    document.querySelector('#taskRows button').click()
+    while(document.body.ariaBusy==='true')await new Promise(resolve=>setTimeout(resolve,25))
+    document.getElementById('review').click()
+  })()`)
   await click('resume')
   if(!await js("document.getElementById('decisionStatus').textContent.includes('Waiting')"))throw Error('resume failed')
   await capture('decision')

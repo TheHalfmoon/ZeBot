@@ -9,7 +9,7 @@ import {createReportSession} from '../packages/report/durable.ts'
 import {DecisionInbox} from '../apps/inbox/index.ts'
 import {reportProposal,saveApproved} from '../apps/inbox/report.ts'
 
-test('W08 completed report and decision release both slots while live work stays bounded',t=>{
+test('W08 approved report can use the final runnable slot while ordinary commands stay bounded',t=>{
   const root=mkdtempSync(join(tmpdir(),'ze-capacity-'))
   const session=createReportSession(root)
   let inbox
@@ -24,17 +24,22 @@ test('W08 completed report and decision release both slots while live work stays
   assert.equal(owner.finalizeLocalReport(request.id,content,digest).ok,false)
   assert.equal(owner.run(command.run).state,'accepted')
   const add=id=>owner.submit({principal,channel:'test',originalId:id,commandId:id,run:id,content:id})
-  for(let i=0;i<MAX_READY_RUNS-2;i++)assert.equal(add('live-'+i).ok,true)
+  for(let i=0;i<MAX_READY_RUNS-1;i++)assert.equal(add('live-'+i).ok,true)
   inbox=new DecisionInbox({file:join(root,'inbox.sqlite'),workspace,owner,now:Date.now,
     authorize:()=>({principal,private:true})})
   const view=inbox.view('private')
   const ticket=view.decide(view.propose(reportProposal(request,Date.now()+120000)),'approve')
   const decision='decision-'+hash('sha256',JSON.stringify([workspace,principal,ticket.id]))
+  const receipt={principal,channel:'private-inbox',originalId:decision,commandId:decision,
+    run:decision,content:ticket.digest}
+  assert.equal(add('overflow').error.code,'BUSY')
+  assert.equal(owner.submit(receipt).error.code,'BUSY')
+  assert.equal(owner.submit({...receipt,decisionId:'wrong'}).error.code,'INVALID')
+  assert.equal(owner.run(decision),undefined)
   const result=saveApproved(session,view,ticket,request)
   assert.equal(result.state,'verified')
   assert.deepEqual(owner.lookupCommand(principal,request.id),command)
-  assert.equal(owner.submit({principal,channel:'private-inbox',originalId:decision,commandId:decision,
-    run:decision,content:ticket.digest,decisionId:ticket.id}).duplicate,true)
+  assert.equal(owner.submit({...receipt,decisionId:ticket.id}).duplicate,true)
   assert.throws(()=>view.consume(ticket))
   assert.equal(owner.addGrant({id:'extra',subject:principal,scopeRef:'extra',version:1,
     device:'local',expires:Date.now()+60000}).ok,true)
@@ -44,7 +49,6 @@ test('W08 completed report and decision release both slots while live work stays
     assert.equal(owner.reserveEffect({run,step:'extra',rev:2,businessKey:'extra',executor:'report-writer',
       actionHash:digest,grantRef:'extra'}).error.code,'DENIED')
   }
-  assert.equal(add('replacement').ok,true)
   const next={...request,id:'second'}
   session.run('prepare',next)
   assert.equal(add('overflow').error.code,'BUSY')

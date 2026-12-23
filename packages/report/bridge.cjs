@@ -27,7 +27,7 @@ exports.reportBridge=function(view,page,clock=()=>performance.now()){
       const valid=()=>current===session && owned(event) && session.frame===event.senderFrame &&
         clock()-session.last<900000
       const payload=envelope.payload
-      if(payload==='choose'||payload==='reset') return {action:payload,valid}
+      if(payload==='choose'||payload==='reset'||payload==='pending') return {action:payload,valid}
       return {...reportIntent(payload),valid}
     }
   }

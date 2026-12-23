@@ -683,22 +683,24 @@ export function openOwner(options: OwnerOptions) {
           if (command.digest !== digest) return fail('CONFLICT')
           return {ok: true as const, run: String(command.replyRef), duplicate: true, seq: Number(workspaceRow().seq)}
         }
-        const ready = Number(store.get(`SELECT count(*) AS n FROM run WHERE state IN ${READY_STATES}`)?.n ?? 0)
-        if (ready >= MAX_READY_RUNS) return fail('BUSY')
+        // A validated inbox receipt is terminal on insertion. It cannot queue
+        // work, even when the report being approved occupies the final slot.
+        if (!decision) {
+          const ready = Number(store.get(`SELECT count(*) AS n FROM run WHERE state IN ${READY_STATES}`)?.n ?? 0)
+          if (ready >= MAX_READY_RUNS) return fail('BUSY')
+        }
         if (store.get('SELECT id FROM run WHERE id = ?', request.run)) return fail('CONFLICT')
         const row = workspaceRow()
         store.run(`INSERT INTO run(id, thread, bot, botVersion, principal, parent, rev, epoch, stopGen, state, deadline)
-          VALUES (?, NULL, NULL, NULL, ?, NULL, 0, ?, ?, 'accepted', NULL)`, request.run, request.principal, Number(row.epoch), Number(row.stopGeneration))
+          VALUES (?, NULL, NULL, NULL, ?, NULL, 0, ?, ?, ?, NULL)`, request.run, request.principal,
+          Number(row.epoch), Number(row.stopGeneration), decision ? 'completed' : 'accepted')
         // C15 insert-if-absent: the first committed reply is kept for every retry.
         store.run('INSERT INTO inbox(principal, channel, originalId, digest, run) VALUES (?, ?, ?, ?, ?)',
           request.principal, request.channel, request.originalId, digest, request.run)
         const seq = appendEvent('Accepted', request.run, request.commandId, digest)
         store.run('INSERT INTO command(id, principal, digest, replyRef, seq) VALUES (?, ?, ?, ?, ?) ON CONFLICT(principal, id) DO NOTHING',
           request.commandId, request.principal, digest, request.run, seq)
-        if (decision) {
-          store.run("UPDATE run SET state = 'completed' WHERE id = ?", request.run)
-          appendEvent('DecisionRecorded', request.run, request.commandId, digest)
-        }
+        if (decision) appendEvent('DecisionRecorded', request.run, request.commandId, digest)
         return {ok: true as const, run: request.run, duplicate: false, seq}
       }, options.fault)
     },
