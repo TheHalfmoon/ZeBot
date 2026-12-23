@@ -5,8 +5,30 @@
 // New glue snapshots W11 route selection and instructions per conversation.
 import {DatabaseSync} from 'node:sqlite'
 import {randomUUID} from 'node:crypto'
+import {fileURLToPath} from 'node:url'
+import {calculateReport,verifyReport} from '../../packages/report/index.ts'
+import {readInvoice} from '../../packages/report/reader.ts'
 import {join} from 'node:path'
 import {lstatSync} from 'node:fs'
+
+// Derive a receipt only for a single verbatim copy of approved sample rows.
+function checkSample(content){
+  const match=[...content.matchAll(/^report-0([123])\.json · SAR$/gm)]
+  if(match.length!==1)return
+  try{
+    const fixture='report-0'+match[0][1]
+    const bytes=readInvoice(fileURLToPath(new URL('../../fixtures/'+fixture+'.json',import.meta.url)))
+    const {rows,scale}=JSON.parse(bytes.toString('utf8'))
+    const amount=n=>(n/10**scale).toFixed(scale)
+    const lines=content.slice(match[0].index).split('\n')
+    if(!['Invoice | Gross | Discount','الفاتورة | الإجمالي | الخصم'].includes(lines[1]))return
+    if(!rows.every(([id,g,d],i)=>lines[i+2]===[id,amount(g),amount(d)].join(' | ')))return
+    if(lines[rows.length+2]?.includes('|'))return
+    const request={language:'en',date:new Date().toISOString().slice(0,10)}
+    const report=calculateReport(bytes,request)
+    if(verifyReport(bytes,report,request))return {fixture,minor:report.total}
+  }catch{ /* Unavailable samples never earn a verification label. */ }
+}
 
 function text(value,max,empty=false){
   if(typeof value!=='string'||value.length>max||value.includes('\0')||(!empty&&!value.trim()))
@@ -171,7 +193,7 @@ export function openChat(root){
             for(let i=0;i<index;i++)append(target,i+1,messages[i])
           }
           const content=text(value,32768)
-          append(target,index+1,{role:'user',content})
+          append(target,index+1,{role:'user',content,checked:checkSample(content)})
           db.prepare('DELETE FROM drafts WHERE scope=?').run(key(target))
           const title=Array.from(content.trim().replace(/\s+/g,' ')).slice(0,64).join('')
           db.prepare("UPDATE threads SET title=? WHERE id=? AND title=''").run(title,target)

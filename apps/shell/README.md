@@ -25,3 +25,11 @@ The following files were inspected at the pinned Git blobs. The adaptations use 
 | Nod E02 streamsForChat | afc30dfed7e1710f469b93556b9ab0d77cb375b2 | Scope active progress to the selected conversation and reject stale updates. |
 
 Zain revision dac15f2df131f5e6c1074fd84d999c76ee749e29. OpenWorker revision 5cc16c23c8dd9f196f26d341b825fac956fc9e7a. Nod revision 0e04b9c609823b5c6092ea695623b1bbf8008700.
+
+## Desktop local conversation
+
+The authenticated W06 frame and sequence check in packages/report/bridge.cjs also protects the separate chat IPC handler. chat-host.cjs uses the W06 private Node fork pattern with a distinct single-profile writer. chat-worker.mjs issues ephemeral revisions. Mutations cannot outlive the focused state or the worker. The owner accepts user turns, model choices and draft edits. Only controller.mjs can commit assistant replies. It forwards the pinned local route, instructions, a suffix of complete exchanges and the explicit current prompt. Interrupted prompts remain visible and require explicit retry. Selecting a bot starts an independent thread. A model change with history or a draft opens a fresh conversation. Disconnection applies to the bot, provider and model combination.
+
+AUTH-1 adaptations reuse the W30 SQLite transaction and draft pattern above. O01, O06 and O10 supply composer, projection and draft semantics, C09 the send boundary and E01 the retry target. The upstream server-specific callbacks cannot open the W05 controlled local profile. The shell uses the existing isolated OpenWorker-derived Electron view, W06 preload and approved sample picker. The paperclip imports only columns from digest-approved invoice samples into the visible draft. Generic file uploads remain disabled. User and model content goes to text nodes, with a limited Markdown subset and code copy. No model-initiated file access, tool use, URL navigation or automatic send.
+
+The chat database is local unencrypted SQLite. The development profile is single-user and disposable. Draft writes return only draft and revision. Message search operates on saved content. Conversation switching still reads the entire selected transcript. This differs from the report projection's indexed 50-event pages. No protected deletion, personal-data or production claim.

@@ -218,6 +218,8 @@ module.exports=async function(view,folder,phase){
       await language('en')
       if(await dom(()=>document.getElementById('chatPrompt').value)!==invoice)throw Error('Lost draft')
       const total=await turn('invoice discussion',invoice+'What is the net total after discounts? Give the number only.')
+      if(!await dom(()=>document.querySelector('#chatMessages .z-checked')?.textContent.includes('95.00')))throw Error('Missing verified total')
+      record('independent calculation',{amount:'SAR 95.00',source:'report-01'})
       record('model arithmetic',{correct:/^95(?:\.00)?$/.test(total.trim()),image:await capture('invoice')})
     }
     report.completed=true

@@ -418,6 +418,12 @@
       const body=add(row,'div','','z-content')
       if(user){body.dir='auto';body.textContent=msg.content}
       else markdown(body,msg.content)
+      if(user&&msg.checked){
+        const card=add(row,'aside','','z-checked')
+        const amount=new Intl.NumberFormat(tr('en','ar'),{style:'currency',currency:'SAR'}).format(msg.checked.minor/100)
+        add(card,'strong','','',tr('Verified sample total','إجمالي العينة المتحقق منه')+' · '+amount)
+        add(card,'small','','',msg.checked.fixture+' · '+tr('Calculated locally. Model answers can differ.','حساب محلي. قد تختلف إجابة النموذج.'))
+      }
       const actions=add(row,'div','','z-actions')
       copyButton(actions,msg.content)
       if(user)button(actions,'',()=>edit(index),'z-icon z-mutate',tr('Edit in a new chat','تعديل في محادثة جديدة'),'edit',true)

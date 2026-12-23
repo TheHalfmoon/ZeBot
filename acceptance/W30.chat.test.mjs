@@ -124,3 +124,14 @@ test('Scoped text search includes persisted replies, excludes unsent drafts and 
   run('delete')
   assert.deepEqual(run('search',{query:'Riyadh'}),[])
 })
+
+test('W30 locally checked sample is scoped to unchanged rows, never an assistant claim',t=>{
+  const {run,restart}=setup(t)
+  run('configure',route)
+  const text='report-01.json · SAR\nInvoice | Gross | Discount\nA | 70.00 | 5.00\nB | 30.00 | 0.00\nDiscuss.'
+  const sample=run('start',{text}).messages[0]
+  assert.deepEqual(sample.checked,{fixture:'report-01',minor:9500})
+  assert.equal(run('finish',{text}).messages[1].checked,undefined)
+  assert.deepEqual(restart().messages[0].checked,sample.checked)
+  assert.equal(run('retry',{index:0,text:text.replace('70.00','75.00')}).messages[0].checked,undefined)
+})

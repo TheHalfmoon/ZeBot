@@ -107,3 +107,6 @@
   #chat #chatPrompt{min-height:36px;margin:0}
   #chatBar{min-height:48px;padding-block:5px}
 }
+
+#chat .z-checked{align-self:stretch;margin-block:12px 0;padding:13px 18px;background:var(--result);border-inline-start:3px solid var(--accent);border-radius:10px}
+#chat .z-checked strong{color:var(--accent)}
