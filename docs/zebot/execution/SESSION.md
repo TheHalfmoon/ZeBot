@@ -1,4 +1,47 @@
-# Synthetic feature checkpoint
+# ZeBot integration checkpoint
+
+The branch is `codex/zebot-engineering`. Tested implementation [3d4e64e](https://github.com/TheHalfmoon/ZeBot/commit/3d4e64ef1a069f46166238b740a26a45260ee2c5) follows a662913. The first commit adding [integration-tests.txt](integration-tests.txt) is the evidence revision. Resolve it with `git log -1 --diff-filter=A -- docs/zebot/execution/integration-tests.txt`. Use `git show --stat 3d4e64e` for all 43 changed files.
+
+## Try the development build
+
+- [Windows report desktop](../../../packages/report/README.md). With the W02 Electron runtime and pinned Node, run `node packages/report/desktop.mjs`. Choose language, date and report number. Preview the bundled invoice, save it and reopen using the same three values. The total is SAR 95.00. The bilingual desktop smoke passed through the native controls. Only the published synthetic input is enabled.
+- [Device console](../../../packages/devices/README.md). Run `node packages/devices/cli.ts en` or choose ar. Try `pair Desk`, `allow 1 bell`, `try 1 bell`, `deny 1 bell` and `revoke 1`. The simulated session starts without permissions and clears on exit. The separate device owner journal is restart tested.
+- [Bot profiles](../../../packages/teams/README.md) select routes per bot with revision checks, connection identity, key references and shared reservations. Two loopback receivers handled OpenAI Chat and Anthropic Messages requests. No hosted account or billing test.
+- [Memory](../../../packages/memory/PROVENANCE.md) checks W05 authority and protects fact content using Nod's authenticated encryption pattern. Reopening a stale data copy with its current deletion ledger removes deleted facts. Whole-profile rollback remains open.
+- [MCP](../../../packages/mcp/README.md) uses the exact [SDK source stage](../../../tools/intake/mcp-sdk/README.md), including twenty verified archives. Local stdio and Streamable HTTP tests exercise two pages, tools, prompts, resources, cancellation, denied credentials, fresh reconnection and revocation. The controlled peer does not count as a live connector.
+- [Continuity](../../../packages/fencing/README.md) exercises durable pending holds and signed freeze, release and acceptance against a separate synthetic authority. Neither an HMAC nor a second database on the same computer proves external freshness.
+
+## Reproduce Windows verification
+
+Use Node 26.12.1 and pnpm 12.14.0 with the W01 vetted store and installed frozen workspace. Follow the SDK stage instructions first. Set ZEBOT_MCP_STAGE to that trusted scratch directory.
+
+```powershell
+node node_modules/typescript/bin/tsc --noEmit
+node tools/intake/index.ts check --offline
+node tools/intake/compose.ts --check
+node --test acceptance/W02.test.mjs
+$files = (Get-ChildItem acceptance/*.test.mjs | Where-Object Name -ne W02.test.mjs).FullName
+node --test --test-concurrency=1 $files
+node packages/report/desktop.mjs --smoke
+```
+
+Final local partitions passed 12/12 and 158/158, no skipped, cancelled or failed tests. The desktop smoke ran separately. Timing is development evidence only. CI separates the historical, MCP and remaining workspace tests and runs all three even if one fails.
+
+## Failure analysis and independent review
+
+The W02 controller starts its 30-second watchdog at fork. Before forwarding it awaits initialization, a contender, a bridge and two independent B views. The owner can exit while the controller awaits other children. Line 86 then sends on a closed channel. Run `node docs/zebot/execution/reproduce-w02-delay.mjs` on its own. It delays a real bridge reply until the owner exits. The pinned Node run showed SIGKILL at 30,043 ms followed by ERR_IPC_CHANNEL_CLOSED at controls.ts line 86. The first reproduction surfaced the unhandled child error. The diagnostic now captures it. The original log lacks the exit signal, so its precise trigger remains unproven.
+
+Acceptance runs each cut in its own sequential turn to reduce process contention and names the candidate and cut on failure. The historical harness, timeouts, assertion set and recorded Gate A selection are unchanged. An initial serialized run failed waiting for A readiness at before-decision while B passed. The independent rerun passed both. Slow starts still require monitoring. Do not promote B or treat any timing retry as reference hardware qualification.
+
+An independent reviewer identified stale memory authority, revocation during source lookup, mixed tool responses, unpriced cached tokens and expired save reservations. Regression tests now cover each case. The initial owner-memory test was red before the new entry point existed. This review covers the inspected changes only. External continuity, privacy and release approvals remain outstanding.
+
+## Resume
+
+Use [status.json](status.json) for six in-progress orders and [supplemental-orders.json](supplemental-orders.json) for S01–S04. Complete each next action before promotion. Keep candidate A provisional, W04-R10 and W05-R12 open, and Gates B and C pending. No mobile, general chat, real-device, marketplace, hosted provider or production readiness follows from this run. For rollback disable the affected entry point, preserve the highest witness and unresolved holds, and use the order-specific rollback instructions. Never restore a stale authority over a current one.
+
+## Earlier package checkpoint
+
+### Synthetic feature checkpoint
 
 These packages are excluded from production composition. AUTH-1 covers these adaptations. No new external dependencies. Retain the T3 Code license with Zain adaptations and the Nod license and notice with memory. Keep all distribution on hold pending component review.
 
@@ -41,7 +84,7 @@ node --test "acceptance/*.test.mjs"
 
 The final Windows run passed 140/140 with zero skipped. The new packages account for 19 tests. Source recovery validated 1,080 historical cases. No physical rerun. Initial missing-module tests were red. Frozen install restored missing workspace links. The first combined run passed 132/138 with W01 offline install, A and B crash trials and three digest-related checks failing. Restored the historical lock reconstruction in both verifiers. Isolated W01 passed 16/16 and W02 passed 27/27. A subsequent serial run passed 139/140 with candidate B ERR_IPC_CHANNEL_CLOSED at controls.ts line 86. Preserve that intermittent issue for investigation even though the final normal run passed. No clock or timeout threshold was relaxed.
 
-## Next actions
+## Earlier next actions (superseded by the ledger)
 
 1. Connect the W06 preview to the W05 owner transaction. Bind the source digest, date, language and cancellation to the receipt, reopen independently and exercise crash boundaries.
 2. Connect W11 to authenticated workspace sessions with explicit budget lifetime. Verify provider isolation and concurrent reservation under scheduler load. Integrate W12 with the owner and qualify encryption and independent deletion recovery.

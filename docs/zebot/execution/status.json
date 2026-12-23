@@ -368,7 +368,7 @@
       ],
       "rollback": "Stop admission, drain queued reads, retain uncertain keys and restore compatible database snapshot.",
       "blockers": [],
-      "next": "W06, W11, W12, W13, W19 and W46 are eligible",
+      "next": "W06, W11, W12, W13, W19 and W46 are in progress",
       "independentReview": {
         "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
         "agentId": "b078ea43-5a2d-4ec3-8a2e-f58d6852e005",
@@ -395,27 +395,35 @@
         "C08",
         "C22"
       ],
-      "state": "eligible",
-      "testedCommit": null,
+      "state": "in-progress",
+      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
       "commands": [
+        "node tools/intake/index.ts check --offline",
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node tools/intake/compose.ts --check",
+        "node --test \"acceptance/W06*.test.mjs\"",
+        "node packages/report/desktop.mjs --smoke"
+      ],
+      "results": "Bilingual Windows report window and CLI, W05 receipts, cancellation, reopen and lost-ack recovery",
+      "failures": [],
+      "skipped": [
+        "User files, production packaging and platform sign-off"
+      ],
+      "receipts": [
+        "SESSION.md",
+        "integration-tests.txt"
+      ],
+      "rollback": "Remove fixture grant and generated local report.",
+      "blockers": [],
+      "next": "Qualify desktop IPC identity, accessibility and file consent beyond the fixed fixture.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W06.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W06 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run; eligible after W05"
-      ],
-      "receipts": [],
-      "rollback": "Remove fixture grant and generated local report.",
-      "blockers": [
-        "W05"
-      ],
-      "next": "Verify W05"
+      ]
     },
     "W11": {
       "order": "W11",
@@ -451,27 +459,34 @@
         "C47",
         "C54"
       ],
-      "state": "eligible",
-      "testedCommit": null,
+      "state": "in-progress",
+      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
       "commands": [
+        "node tools/intake/index.ts check --offline",
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node tools/intake/compose.ts --check",
+        "node --test \"acceptance/W11*.test.mjs\""
+      ],
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations",
+      "failures": [],
+      "skipped": [
+        "Hosted accounts, OS credential vault, scheduler load and independent identity approval"
+      ],
+      "receipts": [
+        "SESSION.md",
+        "integration-tests.txt"
+      ],
+      "rollback": "Cancel delegated tasks and preserve single-user local mode.",
+      "blockers": [],
+      "next": "Bind the profile editor to the authenticated owner and qualify provider pricing and vault isolation.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W11.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W11 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run; eligible after W05"
-      ],
-      "receipts": [],
-      "rollback": "Cancel delegated tasks and preserve single-user local mode.",
-      "blockers": [
-        "W05"
-      ],
-      "next": "Verify W05"
+      ]
     },
     "W12": {
       "order": "W12",
@@ -509,27 +524,34 @@
         "C32",
         "C53"
       ],
-      "state": "eligible",
-      "testedCommit": null,
+      "state": "in-progress",
+      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
       "commands": [
+        "node tools/intake/index.ts check --offline",
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node tools/intake/compose.ts --check",
+        "node --test \"acceptance/W12*.test.mjs\""
+      ],
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery",
+      "failures": [],
+      "skipped": [
+        "Personal data, database encryption, external ledger rollback and privacy qualification"
+      ],
+      "receipts": [
+        "SESSION.md",
+        "integration-tests.txt"
+      ],
+      "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
+      "blockers": [],
+      "next": "Integrate the OS vault and verify protected deletion history across whole-profile restoration.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W12.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W12 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run; eligible after W05"
-      ],
-      "receipts": [],
-      "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
-      "blockers": [
-        "W05"
-      ],
-      "next": "Verify W05"
+      ]
     },
     "W13": {
       "order": "W13",
@@ -559,27 +581,38 @@
         "C62",
         "C70"
       ],
-      "state": "eligible",
-      "testedCommit": null,
+      "state": "in-progress",
+      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
       "commands": [
+        "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
+        "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
+        "node tools/intake/mcp-sdk/emit.mjs <fresh-stage>",
+        "Set ZEBOT_MCP_STAGE to the verified stage",
+        "node tools/intake/index.ts check --offline",
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node tools/intake/compose.ts --check",
+        "node --test \"acceptance/W13*.test.mjs\""
+      ],
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect",
+      "failures": [],
+      "skipped": [
+        "Public inbound server, hosted services and distribution review"
+      ],
+      "receipts": [
+        "SESSION.md",
+        "integration-tests.txt"
+      ],
+      "rollback": "Disable incoming server and quarantine changed descriptors.",
+      "blockers": [],
+      "next": "Qualify gateway authorization, schema drift and live-service adapters individually.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W13.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W13 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run; eligible after W05"
-      ],
-      "receipts": [],
-      "rollback": "Disable incoming server and quarantine changed descriptors.",
-      "blockers": [
-        "W05"
-      ],
-      "next": "Verify W05"
+      ]
     },
     "W19": {
       "order": "W19",
@@ -603,9 +636,27 @@
         "C26",
         "C27"
       ],
-      "state": "eligible",
-      "testedCommit": null,
+      "state": "in-progress",
+      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
       "commands": [
+        "node tools/intake/index.ts check --offline",
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node tools/intake/compose.ts --check",
+        "node --test \"acceptance/W19*.test.mjs\""
+      ],
+      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console",
+      "failures": [],
+      "skipped": [
+        "Physical devices, production transport and protected journal restore"
+      ],
+      "receipts": [
+        "SESSION.md",
+        "integration-tests.txt"
+      ],
+      "rollback": "Revoke session generation and unpair affected worker.",
+      "blockers": [],
+      "next": "Bind owner membership and continuity to device dispatch and qualify supported physical platforms.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W19.test.mjs",
@@ -614,18 +665,7 @@
         "go -C native/binding test -mod=readonly -count=1 ./...",
         "node tools/intake/parity.ts --order W19 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run; eligible after W05"
-      ],
-      "receipts": [],
-      "rollback": "Revoke session generation and unpair affected worker.",
-      "blockers": [
-        "W05"
-      ],
-      "next": "Verify W05"
+      ]
     },
     "W46": {
       "order": "W46",
@@ -647,27 +687,34 @@
         "C18",
         "C26"
       ],
-      "state": "eligible",
-      "testedCommit": null,
+      "state": "in-progress",
+      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
       "commands": [
+        "node tools/intake/index.ts check --offline",
+        "node node_modules/typescript/bin/tsc --noEmit",
+        "node tools/intake/compose.ts --check",
+        "node --test \"acceptance/W46*.test.mjs\""
+      ],
+      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor",
+      "failures": [],
+      "skipped": [
+        "Protected platform witness, dual-host qualification, W04-R10 and W05-R12"
+      ],
+      "receipts": [
+        "SESSION.md",
+        "integration-tests.txt"
+      ],
+      "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
+      "blockers": [],
+      "next": "Wire the external protected witness through W04 and W05, then independently verify restore and handover cuts.",
+      "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
         "node --test acceptance/W46.test.mjs",
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W46 --offline",
         "node tools/intake/compose.ts --check"
-      ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run; eligible after W05"
-      ],
-      "receipts": [],
-      "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
-      "blockers": [
-        "W05"
-      ],
-      "next": "Verify W05"
+      ]
     },
     "W07": {
       "order": "W07",
@@ -2447,5 +2494,23 @@
   "supplement": "supplemental-orders.json",
   "base": "base-decision.json",
   "featureCoverage": "feature-parity.csv",
-  "inventory": "inventory.json"
+  "inventory": "inventory.json",
+  "program": {
+    "core": 46,
+    "supplemental": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "inProgress": [
+      "W06",
+      "W11",
+      "W12",
+      "W13",
+      "W19",
+      "W46"
+    ],
+    "releaseQualified": false
+  }
 }
