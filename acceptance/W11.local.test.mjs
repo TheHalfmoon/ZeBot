@@ -110,3 +110,24 @@ test('W11 rejects unfinished or malformed responses and bounds stalled discovery
   t.mock.method(AbortSignal,'timeout',ms=>timeout(ms===300000?100:ms))
   await assert.rejects(generate(input),{code:'TIMEOUT'})
 })
+
+test('W11 private authority checks cover discovery, metadata, dispatch and publication',async t=>{
+  const {seen}=await fixture(t)
+  for(const denied of [1,2,3,4]){
+    seen.length=0
+    let calls=0,holds=0
+    await assert.rejects(generate({...input,authorize:async()=>++calls!==denied,
+      beforeDispatch:()=>{holds++}}),{code:'DENIED'})
+    assert.equal(seen.length,denied-1)
+    assert.equal(holds,denied===4?1:0)
+  }
+  seen.length=0
+  await assert.rejects(models('ollama',async()=>{throw Error('private')}),{code:'DENIED'})
+  assert.equal(seen.length,0)
+  const abort=new AbortController()
+  await assert.rejects(generate({...input,signal:abort.signal,authorize:async()=>{
+    abort.abort()
+    return true
+  }}),{code:'ABORTED'})
+  assert.equal(seen.length,0)
+})

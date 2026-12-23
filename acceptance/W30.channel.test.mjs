@@ -24,6 +24,10 @@ function fixture(t){
       windowsHide:true,execArgv:['--permission','--allow-fs-read='+process.cwd(),'--allow-fs-read='+root,'--allow-fs-write='+root]
     })
     worker.on('message',frame=>{
+      if(frame.authorityCheck){
+        worker.send({authorityReply:frame.authorityCheck})
+        return
+      }
       frames.push(frame)
       if(frame.event)return
       pending.get(frame.id)?.resolve(frame)

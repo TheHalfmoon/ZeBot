@@ -3,9 +3,10 @@ const {fork}=require('node:child_process')
 const {join}=require('node:path')
 exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
   let selecting=false
-  let child,serial=0,valid
+  let child,serial=0,valid,watch
   const pending=new Map()
   function clear(){
+    clearInterval(watch)
     valid=null
     for(const settle of pending.values())settle({error:'OFFLINE'})
     pending.clear()
@@ -19,8 +20,15 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
       env:{SystemRoot:process.env.SystemRoot,TMP:root,TEMP:root,
         ZEBOT_MCP_STAGE:require('electron').app.isPackaged?join(process.resourcesPath,'mcp'):process.env.ZEBOT_MCP_STAGE}})
     child=worker
+    watch=setInterval(()=>{if(child===worker&&!valid?.())clear()},1000)
+    watch.unref()
     worker.on('message',message=>{
       if(child!==worker)return
+      if(message.authorityCheck){
+        if(!worker.connected||!valid?.()){clear();return}
+        worker.send({authorityReply:message.authorityCheck},err=>{if(err&&child===worker)clear()})
+        return
+      }
       if(message.event){
         if(valid?.())view.send('chat:event',message.event)
         else clear()
@@ -46,8 +54,8 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
         command={op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
         if(!save)command.data=files.load(path)
       }
-      if(!child)connect()
-      valid=auth.valid
+      if(child&&!valid?.()){clear();return {error:'DENIED'}}
+      if(!child){connect();valid=auth.valid}
       const id=++serial
       const result=await new Promise(resolve=>{
         const timer=setTimeout(clear,envelope.payload?.op==='connection'?90000:30000)

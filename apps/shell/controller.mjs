@@ -5,15 +5,15 @@ import {chatHistory,openChat,sampleNet,sampleNetQuestion} from './chat.mjs'
 import {reserveLocal} from '../../packages/teams/desktop.mjs'
 import * as local from '../../packages/teams/local.mjs'
 
-export function controller(root,emit,adapter=local){
+export function controller(root,emit,adapter=local,authorize){
   const store=openChat(root)
   let active
-  function stop(){
+  function stop(discard=false){
     const job=active
     if(!job)return store.run()
     active=undefined
     job.abort.abort()
-    return store.run({op:'abort',text:job.text.slice(0,1048576)})
+    return store.run({op:'abort',text:discard?'':job.text.slice(0,1048576)})
   }
   async function stream(state,job){
     const {model,provider,instructions}=state.current.bot
@@ -37,7 +37,7 @@ export function controller(root,emit,adapter=local){
       let settle
       const beforeDispatch=()=>{settle=reserveLocal(root,state.current.bot,messages)}
       if(adapter!==local)beforeDispatch()
-      const text=await adapter.generate({model,provider,messages,beforeDispatch:adapter===local?beforeDispatch:undefined,signal:job.abort.signal,onToken:delta=>{
+      const text=await adapter.generate({model,provider,messages,authorize,beforeDispatch:adapter===local?beforeDispatch:undefined,signal:job.abort.signal,onToken:delta=>{
         if(active!==job)return
         if(typeof delta!=='string'||delta.includes('\0'))throw Error('Malformed output')
         job.text+=delta
@@ -50,16 +50,16 @@ export function controller(root,emit,adapter=local){
       active=undefined
       emit({state:final})
     }catch(error){
-      if(active===job)emit({state:stop(),error:error.code??'UNAVAILABLE'})
+      if(active===job)emit({state:stop(error.code==='DENIED'),error:error.code??'UNAVAILABLE'})
     }
   }
   async function run(command){
     if(!command||typeof command.op!=='string'||['abort','finish'].includes(command.op))throw Error('Denied')
-    if(command.op==='models')return adapter.models(command.provider)
+    if(command.op==='models')return adapter.models(command.provider,authorize)
     if(command.op==='stop')return stop()
     if(command.op==='reconnect'){
       const {current}=store.run()
-      if(!current.disconnected||!(await adapter.models(current.provider)).includes(current.model))
+      if(!current.disconnected||!(await adapter.models(current.provider,authorize)).includes(current.model))
         throw Object.assign(Error('Model unavailable'),{code:'MODEL_UNAVAILABLE'})
       if(current.id!==store.run().current.id)throw Error('Changed conversation')
     }
@@ -82,5 +82,5 @@ export function controller(root,emit,adapter=local){
     }
     return state
   }
-  return {run,close(){if(active)stop();store.close()}}
+  return {run,close(discard=false){if(active)stop(discard);store.close()}}
 }

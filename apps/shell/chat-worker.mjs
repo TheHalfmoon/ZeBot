@@ -7,6 +7,23 @@ import {desktopConnection} from '../../packages/mcp/desktop.mjs'
 import {randomUUID} from 'node:crypto'
 if(!process.send)throw Error('Private channel required')
 // A revision belongs to this worker and its current focus, never to the profile on disk.
+// The fork parent owns the authenticated frame. No renderer command can
+// answer this challenge. It carries no prompt, route or session token.
+const challenges=new Map()
+function authorize(){
+  return new Promise(resolve=>{
+    if(!process.connected||challenges.size>=64)return resolve(false)
+    const id=randomUUID()
+    function settle(ok){
+      clearTimeout(timer)
+      challenges.delete(id)
+      resolve(ok)
+    }
+    const timer=setTimeout(()=>settle(false),5000)
+    challenges.set(id,settle)
+    process.send({authorityCheck:id},error=>{if(error)settle(false)})
+  })
+}
 const connection=desktopConnection()
 let team,memories,devices,deviceRevision
 let revision=randomUUID(),terminal
@@ -17,7 +34,7 @@ const chat=controller(process.argv[2],event=>{
     event={...event,state:terminal}
   }
   process.send?.({event})
-})
+},undefined,authorize)
 async function execute({id,command}){
   try{
     if(command?.op==='connection'){
@@ -54,7 +71,7 @@ async function execute({id,command}){
     if(command?.op==='team'||command?.op==='memory'){
       const request=command.command
       if(command.op==='team'){
-        team??=openTeam(process.argv[2])
+        team??=openTeam(process.argv[2],undefined,undefined,authorize)
         if(['history','status','stop'].includes(request?.op)){
           process.send?.({id,value:team.run(request)})
           return
@@ -102,7 +119,13 @@ async function execute({id,command}){
 // state and must not delay a stop request while a local provider is offline.
 let queue=Promise.resolve()
 process.on('message',request=>{
+  if(request?.authorityReply){
+    challenges.get(request.authorityReply)?.(true)
+    return
+  }
   if(['models','search','connection'].includes(request?.command?.op))void execute(request)
   else queue=queue.then(()=>execute(request))
 })
-process.on('disconnect',async()=>{devices?.close();team?.close();memories?.close();chat.close();await connection.close();process.exit(0)})
+process.on('disconnect',async()=>{
+  for(const settle of challenges.values())settle(false)
+  devices?.close();team?.close();memories?.close();chat.close(true);await connection.close();process.exit(0)})

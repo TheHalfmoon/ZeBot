@@ -24,8 +24,14 @@ exports.reportBridge=function(view,page,clock=()=>performance.now()){
       current.sequence++
       current.last=now
       const session=current
-      const valid=()=>current===session && owned(event) && session.frame===event.senderFrame &&
-        clock()-session.last<900000
+      const valid=()=>{
+      try{
+        const age=clock()-session.last
+        if(current===session&&owned(event)&&session.frame===event.senderFrame&&age>=0&&age<900000)return true
+      }catch{/* The frame may have been destroyed. */}
+      if(current===session)revoke()
+      return false
+    }
       if(chat)return {valid}
       const payload=envelope.payload
       if(payload==='documents'||payload==='attach'||payload==='example'||payload==='choose'||payload==='reset'||payload==='pending'||payload==='history') return {action:payload,valid}

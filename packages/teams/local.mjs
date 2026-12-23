@@ -72,7 +72,17 @@ function remote(info){
        info.details?.remote_host || info.details?.remote_model || info.details?.format==='remote')
 }
 
-async function discover(provider,signal){
+async function allowed(authorize,signal){
+  if(signal?.aborted)fail('ABORTED')
+  if(authorize){
+    let ok
+    try{ok=await authorize()}catch{fail('DENIED')}
+    if(ok!==true)fail('DENIED')
+    if(signal?.aborted)fail('ABORTED')
+  }
+}
+async function discover(provider,signal,authorize){
+  await allowed(authorize,signal)
   const lm=provider==='lmstudio'
   const result=await request(provider,lm?'/v1/models':'/api/tags',undefined,signal)
   const entries=lm?result?.data:result?.models
@@ -87,11 +97,11 @@ async function discover(provider,signal){
   return [...ids].filter(id=>!blocked.has(id))
 }
 
-export async function models(provider){
-  return discover(provider)
+export async function models(provider,authorize){
+  return discover(provider,undefined,authorize)
 }
 
-export async function generate({provider,model,messages,signal,onToken,beforeDispatch}={}){
+export async function generate({provider,model,messages,signal,onToken,beforeDispatch,authorize}={}){
   if(!Array.isArray(messages) || !messages.length || messages.length>512 ||
      typeof onToken!=='function' || (signal!==undefined && !(signal instanceof AbortSignal))) fail('INVALID_REQUEST')
   const conversation=Array.from(messages,item=>{
@@ -100,16 +110,18 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
        !content.trim() || content.length>262144) fail('INVALID_REQUEST')
     return {role,content}
   })
-  if(!safeName(model) || !(await discover(provider,signal)).includes(model)) fail('MODEL_UNAVAILABLE')
+  if(!safeName(model) || !(await discover(provider,signal,authorize)).includes(model)) fail('MODEL_UNAVAILABLE')
   const lm=provider==='lmstudio'
   if(!lm){
+    await allowed(authorize,signal)
     const info=await request(provider,'/api/show',{model},signal)
     if(remote(info) || info.error || !info.model_info ||
        (Array.isArray(info.capabilities) && !info.capabilities.includes('completion'))) fail('MODEL_UNAVAILABLE')
   }
   let text='',stopped=false
   const body={model,messages:conversation,stream:true,...(lm?{max_tokens:2048}:{options:{num_predict:2048}})}
-  signal?.throwIfAborted()
+  if(signal?.aborted)fail('ABORTED')
+  await allowed(authorize,signal)
   beforeDispatch?.()
   await request(provider,lm?'/v1/chat/completions':'/api/chat',body,signal,line=>{
     const trimmed=line.trim()
@@ -133,7 +145,7 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
     if(delta.content){
       text+=delta.content
       onToken(delta.content)
-      signal?.throwIfAborted()
+      if(signal?.aborted)fail('ABORTED')
     }
     if(lm){
       if(choice.finish_reason!=null){
@@ -148,5 +160,6 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
   })
   if(signal?.aborted) fail('ABORTED')
   if(!text.trim()) fail()
+  await allowed(authorize,signal)
   return text
 }

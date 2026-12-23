@@ -118,7 +118,7 @@ function capacity(mode,count,requested){
   return mode==='sequential'||availableParallelism()<2||freemem()<512*1024*1024?1:Math.min(count,requested,2)
 }
 
-export function openTeam(root,emit=()=>{},adapter=local){
+export function openTeam(root,emit=()=>{},adapter=local,authorize){
   const db=database(root,'team-jobs.sqlite')
   let active,rosters,thread
   function save(state){
@@ -223,7 +223,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
     else publish(state)
     checkCurrent()
     let size=0
-    const text=await adapter.generate({provider:bot.provider,model:bot.model,messages,signal,beforeDispatch:adapter===local?beforeDispatch:undefined,onToken:chunk=>{
+    const text=await adapter.generate({authorize,provider:bot.provider,model:bot.model,messages,signal,beforeDispatch:adapter===local?beforeDispatch:undefined,onToken:chunk=>{
       signal.throwIfAborted()
       if(typeof chunk!=='string'||(size+=chunk.length)>48000)reject('INVALID_RESPONSE')
     }})
