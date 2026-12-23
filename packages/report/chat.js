@@ -740,7 +740,7 @@
     return api.run({op,command,revision:source.revision})
   }
   const context={chat,sidebar,dialog,modal,button,add,field,tr,getState:()=>state,act,render,
-    api:{...api,team:scoped('team'),memory:scoped('memory')}}
+    api:{...api,devices:scoped('devices'),team:scoped('team'),memory:scoped('memory')}}
   studio=window.installStudio(context)
   documents=window.installDocuments(context)
   render()

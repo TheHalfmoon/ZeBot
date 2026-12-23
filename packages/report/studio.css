@@ -42,3 +42,11 @@
   #chat #chatComposer #chatStatus{margin:0;flex:1}
   #chatBar{padding-inline:6px}
 }
+
+#chatDevices{grid-column:1/-1}
+#deviceList article{border:1px solid var(--line);padding:16px;border-radius:14px;margin-block:10px}
+#deviceList .z-row{gap:8px;margin-block:10px;flex-wrap:wrap}
+#deviceList .z-row span{flex:1;min-width:105px}
+#deviceList small{display:block}
+#deviceList button[aria-pressed=true]{color:var(--accent)}
+#devicePair{margin-top:12px}

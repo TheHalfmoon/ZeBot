@@ -1,4 +1,5 @@
 // W06 private fork channel. Only the main process supplies the profile.
+import {SimulatedDevices} from '../../packages/devices/simulator.ts'
 import {openTeam} from '../../packages/teams/desktop.mjs'
 import {openMemories} from '../../packages/memory/desktop.mjs'
 import {controller} from './controller.mjs'
@@ -7,7 +8,7 @@ import {randomUUID} from 'node:crypto'
 if(!process.send)throw Error('Private channel required')
 // A revision belongs to this worker and its current focus, never to the profile on disk.
 const connection=desktopConnection()
-let team,memories
+let team,memories,devices,deviceRevision
 let revision=randomUUID(),terminal
 const chat=controller(process.argv[2],event=>{
   if(event.state){
@@ -25,6 +26,29 @@ async function execute({id,command}){
     }
     if(['models','search'].includes(command?.op)){
       process.send?.({id,value:await chat.run(command)})
+      return
+    }
+    if(command?.op==='devices'){
+      const request=command.command
+      devices??=await SimulatedDevices.withPreview()
+      deviceRevision??=randomUUID()
+      let receipt
+      if(command.revision!==revision||(request?.op!=='list'&&request?.revision!==deviceRevision)){
+        process.send?.({id,error:'STALE'})
+        return
+      }
+      if(request?.op!=='list'){
+        const {op,name,id:peer,scope,allow}=request
+        if(op==='register'&&devices.list().length<12)devices.register(name)
+        else if(op==='consent')devices.consent(peer,scope,allow)
+        else if(op==='probe'){
+          const row=devices.probe(peer,scope)
+          receipt={scope,id:peer,fingerprint:row.fingerprint,bells:row.bells,display:row.preview?.display}
+        }else if(op==='revoke')devices.revoke(peer)
+        else throw Error('Unsupported device request')
+        deviceRevision=randomUUID()
+      }
+      process.send?.({id,value:{items:devices.list(),revision:deviceRevision,receipt}})
       return
     }
     if(command?.op==='team'||command?.op==='memory'){
@@ -80,4 +104,4 @@ process.on('message',request=>{
   if(['models','search','connection'].includes(request?.command?.op))void execute(request)
   else queue=queue.then(()=>execute(request))
 })
-process.on('disconnect',async()=>{team?.close();memories?.close();chat.close();await connection.close();process.exit(0)})
+process.on('disconnect',async()=>{devices?.close();team?.close();memories?.close();chat.close();await connection.close();process.exit(0)})

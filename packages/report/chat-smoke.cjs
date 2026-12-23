@@ -23,6 +23,8 @@ module.exports=async function(view,folder,phase){
     const get=id=>document.getElementById(id)
     if(!get('chatPrompt'))return {}
     return {
+      deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
+      previewReady:get('deviceList')?.querySelector('.device-test-preview')?.disabled===false,
       ready:!!get('chatPrompt').placeholder&&!get('chatPrompt').disabled,
       title:get('chatTitle').textContent,model:get('chatModel').title,
       lang:document.documentElement.lang,dir:document.documentElement.dir,
@@ -295,6 +297,28 @@ module.exports=async function(view,folder,phase){
       report.completed=true
       save()
       return
+    }
+    if(phase==='first'||phase==='reopen'){
+      await click('#chatDevices')
+      await wait('session-only simulator',s=>s.deviceCount===0&&s.deviceStatus==='No simulated devices')
+      if(phase==='first'){
+        await fill('deviceName','Test tablet')
+        await click('#devicePair')
+        await wait('registration without grants',s=>s.deviceCount===1&&!s.previewReady)
+        await click('.device-preview')
+        await wait('explicit preview grant',s=>s.previewReady)
+        await click('.device-test-preview')
+        const receipt=await wait('signed preview',s=>s.deviceStatus.includes('95.00'))
+        record('signed simulated preview',{receipt:receipt.deviceStatus,image:await capture('device')})
+        await click('.device-preview')
+        await wait('permission removed',s=>s.deviceCount===1&&!s.previewReady)
+        await click('.device-revoke')
+        await wait('device revoked',s=>s.deviceCount===0)
+        await fill('deviceName','Session only')
+        await click('#devicePair')
+        await wait('temporary enrollment',s=>s.deviceCount===1)
+      }else record('simulated registrations cleared')
+      await click('#deviceClose')
     }
     if(phase==='first'){
       await configure(false)

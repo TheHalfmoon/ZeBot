@@ -86,3 +86,32 @@ test('W30 immediate adapter refusal cannot publish a later stale running state',
   assert.equal((await send('stop',configured.revision)).error,'STALE')
   assert.equal((await send('state')).value.messages.length,1)
 })
+
+test('W19 simulated device grants expire on worker restart even when the device ID is reused',async t=>{
+  const {launch,send}=fixture(t)
+  await launch()
+  let revision=(await send('state')).value.revision
+  const devices=command=>send('devices',revision,{command})
+  const list=async()=> (await devices({op:'list'})).value
+  const register=async()=> (await devices({op:'register',name:'Tablet',revision:(await list()).revision})).value
+  const first=await register()
+  const id=first.items[0].id
+  const probe={op:'probe',scope:'preview',id,revision:first.revision}
+  assert.ok((await devices(probe)).error)
+  const allow={op:'consent',id,scope:'preview',allow:true,revision:first.revision}
+  const permitted=(await devices(allow)).value
+  assert.equal((await devices(allow)).error,'STALE')
+  const result=(await devices({...probe,revision:permitted.revision})).value
+  assert.match(result.receipt.display,/95[.]00/)
+  const revoke={op:'revoke',id,revision:result.revision}
+  await launch()
+  assert.equal((await devices({op:'list'})).error,'STALE')
+  revision=(await send('state')).value.revision
+  assert.equal((await list()).items.length,0)
+  const next=await register()
+  assert.equal(next.items[0].id,id)
+  assert.notEqual(next.items[0].fingerprint,first.items[0].fingerprint)
+  assert.equal((await devices(revoke)).error,'STALE')
+  assert.ok((await devices({...probe,revision:next.revision})).error)
+  assert.equal((await devices({...revoke,revision:next.revision})).value.items.length,0)
+})

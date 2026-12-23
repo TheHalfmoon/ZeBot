@@ -7,11 +7,13 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
   sidebar.querySelector('#chatConnections').before(links)
   const teams=button(links,'chatTeams',showTeams)
   const memory=button(links,'chatMemory',showMemory)
-  for(const b of [teams,memory])b.setAttribute('aria-haspopup','dialog')
+  const devices=button(links,'chatDevices',showDevices)
+  for(const b of [teams,memory,devices])b.setAttribute('aria-haspopup','dialog')
   function refresh(){
     teams.textContent=tr('Teams','الفرق')
     memory.textContent=tr('Memory','الذاكرة')
-    teams.disabled=memory.disabled=!getState()?.current
+    devices.textContent=tr('Device simulator','محاكي الأجهزة')
+    devices.disabled=teams.disabled=memory.disabled=!getState()?.current
   }
   function pane(title,id,description){
     modal(title,id+'Close')
@@ -26,6 +28,78 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
   }
   const providers={ollama:'Ollama · 11434','ollama-local':'Ollama · 11435',lmstudio:'LM Studio · 1234'}
   const route=bot=>[providers[bot.provider]||bot.provider,bot.model].filter(Boolean).join(' · ')
+  // W19 CLI verbs, rendered with separate consent and test actions.
+  function showDevices(){
+    const panel=pane(devices.textContent,'device',tr(
+      'Simulated devices only. No network or hardware access. Closing the app or restarting its worker clears all registrations and permissions.',
+      'أجهزة محاكاة فقط. لا وصول للشبكة أو الأجهزة الحقيقية. تُمسح التسجيلات والأذونات عند إغلاق التطبيق أو إعادة تشغيل الخدمة.'))
+    add(panel,'small','','',tr('New devices have no permissions. Allow enables a test until removed. Test runs it once.','لا أذونات عند التسجيل. يسمح الإذن بالاختبار حتى إزالته. زر الاختبار ينفذه مرة واحدة.'))
+    const name=input(panel,tr('Device name','اسم الجهاز'),'input','deviceName',40)
+    const pair=button(panel,'devicePair',()=>request({op:'register',name:name.value.trim()}),'z-primary',tr('Register simulated device','تسجيل جهاز محاكاة'))
+    const status=add(panel,'div','deviceStatus','studio-status')
+    status.setAttribute('role','status')
+    const list=add(panel,'div','deviceList')
+    const refresh=button(panel,'deviceReload',()=>request({op:'list'}),'',tr('Reload devices','إعادة تحميل الأجهزة'))
+    const labels={status:tr('Read status','قراءة الحالة'),bell:tr('Increment test counter','زيادة عداد الاختبار'),preview:tr('Preview sample invoice','معاينة فاتورة تجريبية')}
+    let revision,busy=false
+    function draw(items){
+      list.replaceChildren()
+      for(const item of items){
+        const card=add(list,'article')
+        const identity='#'+item.id+' · '+item.name+' · '+item.fingerprint
+        add(card,'strong','','','#'+item.id+' · '+item.name).dir='auto'
+        add(card,'small','','',item.fingerprint+' · '+tr('Counter ','العداد ')+item.bells)
+        for(const [scope,label] of Object.entries(labels)){
+          const row=add(card,'div','','z-row')
+          const granted=item.permissions.includes(scope)
+          add(row,'span','','',label+' · '+(granted?tr('Allowed','مسموح'):tr('Off','معطّل')))
+          const toggle=button(row,'',()=>request({op:'consent',id:item.id,scope,allow:!granted}),
+            'device-'+scope,granted?tr('Remove','إزالة'):tr('Allow','سماح'))
+          toggle.setAttribute('aria-pressed',String(granted))
+          toggle.setAttribute('aria-label',[identity,label,tr('Permission','إذن')].join(' · '))
+          const test=button(row,'',()=>request({op:'probe',id:item.id,scope}),
+            'device-test-'+scope,tr('Test','اختبار'))
+          test.disabled=!granted
+          test.setAttribute('aria-label',[identity,label,test.textContent].join(' · '))
+        }
+        const revoke=button(card,'',()=>request({op:'revoke',id:item.id}),'z-danger device-revoke',tr('Revoke device','إلغاء تسجيل الجهاز'))
+        revoke.ariaLabel=revoke.textContent+' · '+identity
+      }
+    }
+    async function request(command){
+      if(busy)return
+      busy=true
+      panel.inert=true
+      try{
+        const result=await api.devices({...command,revision})
+        if(!panel.isConnected||!dialog.open)return
+        revision=result.revision
+        if(command.op==='register')name.value=''
+        draw(result.items)
+        const receipt=result.receipt
+        status.textContent=receipt?[tr('Signed simulation passed','نجحت المحاكاة الموقعة'),'#'+receipt.id,receipt.fingerprint,labels[receipt.scope],receipt.display??(receipt.scope==='bell'?receipt.bells:tr('Available','متاح'))].join(' · '):
+          command.op==='consent'?'#'+command.id+' · '+labels[command.scope]+' · '+(command.allow?tr('Allowed','مسموح'):tr('Off','معطّل')):
+          result.items.length?tr('Registered devices · ','الأجهزة المسجلة · ')+result.items.length:tr('No simulated devices','لا توجد أجهزة محاكاة')
+        pair.disabled=result.items.length>=12
+        refresh.hidden=true
+      }catch(error){
+        if(/STALE|OFFLINE|DENIED/.test(error.message)){
+          status.textContent=tr('Session changed. Close this panel and copy any unsaved draft before reloading.','تغيرت الجلسة. أغلق اللوحة وانسخ أي مسودة غير محفوظة قبل إعادة التحميل.')
+          list.replaceChildren()
+          pair.disabled=true
+          refresh.textContent=tr('Reload app','إعادة تحميل التطبيق')
+          refresh.onclick=()=>location.reload()
+          refresh.hidden=false
+          return
+        }
+        status.textContent=tr('Could not confirm the change. Reload devices before trying again.','تعذّر تأكيد التغيير. أعد تحميل الأجهزة قبل المحاولة مرة أخرى.')
+        refresh.hidden=false
+        list.replaceChildren()
+        pair.disabled=true
+      }finally{panel.inert=false;busy=false}
+    }
+    void request({op:'list'})
+  }
   function showTeams(){
     const panel=pane(teams.textContent,'team',tr(
       'Synthetic data only. Selected bots receive the task. The lead combines their replies.',
