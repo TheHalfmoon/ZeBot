@@ -7,6 +7,7 @@ import {DatabaseSync} from 'node:sqlite'
 import {randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {calculateReport,verifyReport,identifyInvoice} from '../../packages/report/index.ts'
+import {references} from '../../packages/report/documents.mjs'
 import {readInvoice} from '../../packages/report/reader.ts'
 import {join} from 'node:path'
 import {lstatSync} from 'node:fs'
@@ -103,6 +104,39 @@ export function openChat(root){
         AND seq=(SELECT max(seq) FROM turns WHERE scope=(SELECT id FROM focus WHERE running=1))
         AND json_extract(payload,'$.role')='user'`)
   }
+  // W30 recent(before) projection. Zero-based offsets map to one-based SQL seq.
+  function page(id,before=Number.MAX_SAFE_INTEGER){
+    if(!Number.isSafeInteger(before)||before<1)throw Error('Invalid cursor')
+    const rows=db.prepare('SELECT seq,payload FROM turns WHERE scope=? AND seq<=? ORDER BY seq DESC LIMIT 50')
+      .all(id,before).reverse()
+    if(before!==Number.MAX_SAFE_INTEGER&&rows.at(-1)?.seq!==before)throw Error('Stale cursor')
+    const messages=rows.map(row=>{
+      const {checked:discarded,reference:ignored,...message}=JSON.parse(row.payload)
+      if(message.role==='user'){
+        const checked=checkSample(message.content)
+        if(checked)message.checked=checked
+      }
+      return message
+    })
+    for(let i=1;i<messages.length;i++){
+      if(messages[i].role!=='assistant'||messages[i-1].role!=='user')continue
+      const reference=references(messages[i-1].content,messages[i].content)
+      if(reference)messages[i].reference=reference
+    }
+    return {offset:rows.length?rows[0].seq-1:0,messages}
+  }
+  // Model input is independent from whichever page the renderer has loaded.
+  function context(){
+    const {id}=db.prepare('SELECT id FROM focus').get()
+    const items=[]
+    let bytes=0
+    for(const row of db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq DESC LIMIT 512').iterate(id)){
+      bytes+=Buffer.byteLength(row.payload)
+      if(bytes>900000&&items.length)break
+      items.push(JSON.parse(row.payload))
+    }
+    return items.reverse()
+  }
   function state(){
     const {id,running}=db.prepare('SELECT id,running FROM focus').get()
     const bots=db.prepare('SELECT payload FROM bots ORDER BY rowid').all().map(row=>JSON.parse(row.payload))
@@ -117,16 +151,7 @@ export function openChat(root){
     const current={disconnected,...threads.find(row=>row.id===id),bot,name:bot.name,provider:bot.provider,
       model:bot.model,instructions:bot.instructions}
     const draft=db.prepare('SELECT payload FROM drafts WHERE scope=?').get(key(id))?.payload??''
-    const messages=db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq').all(id)
-      .map(row=>{
-        const {checked:discarded,...message}=JSON.parse(row.payload)
-        if(message.role==='user'){
-          const checked=checkSample(message.content)
-          if(checked)message.checked=checked
-        }
-        return message
-      })
-    return {bots,threads,current,draft,messages,running:!!running}
+    return {bots,threads,current,draft,...page(id),running:!!running}
   }
   function append(id,seq,message){
     db.prepare('INSERT INTO turns VALUES(?,?,?)').run(id,seq,JSON.stringify(message))
@@ -134,6 +159,11 @@ export function openChat(root){
   function run(command={}){
     const {op='state'}=command
     if(op==='state')return state()
+    if(op==='older'){
+      const {id}=db.prepare('SELECT id FROM focus').get()
+      if(command.id!==id||command.before===undefined)throw Error('Wrong thread')
+      return page(id,command.before)
+    }
     if(op==='search'){
       const query=text(command.query,256).trim().toLowerCase()
       return db.prepare("SELECT DISTINCT scope FROM turns WHERE instr(lower(json_extract(payload,'$.content')),?)>0").all(query).map(r=>r.scope)
@@ -147,7 +177,7 @@ export function openChat(root){
       return {draft}
     })
     return transaction(()=>{
-      const {current,messages,draft,running}=state()
+      const {current,messages,offset,draft,running}=state()
       const {id,bot}=current
       if(running!==(op==='finish'||op==='abort'))throw Error('Generation state changed')
       switch(op){
@@ -194,16 +224,15 @@ export function openChat(root){
           if(current.disconnected)throw Error('Model disconnected')
           if(!bot.model)throw Error('Choose a model first')
           route(bot.provider,bot.model)
-          let target=id,index=messages.length,value=command.text
+          let target=id,index=offset+messages.length,value=command.text
           if(op==='retry'){
-            index=command.index??messages.findLastIndex(m=>m.role==='user')
-            if(!Number.isSafeInteger(index)||messages[index]?.role!=='user')throw Error('Select a user message')
-            value??=messages[index].content
+            index=command.index??(offset+messages.findLastIndex(m=>m.role==='user'))
+            if(!Number.isSafeInteger(index)||index<0||index>=offset+messages.length)throw Error('Invalid turn')
+            const original=JSON.parse(db.prepare('SELECT payload FROM turns WHERE scope=? AND seq=?').get(id,index+1).payload)
+            if(original.role!=='user')throw Error('Select a user message')
+            value??=original.content
             target=create(bot)
-            for(let i=0;i<index;i++){
-              const {checked:discarded,...turn}=messages[i]
-              append(target,i+1,turn)
-            }
+            db.prepare('INSERT INTO turns SELECT ?,seq,payload FROM turns WHERE scope=? AND seq<=?').run(target,id,index)
           }
           const content=text(value,32768)
           append(target,index+1,{role:'user',content})
@@ -219,7 +248,7 @@ export function openChat(root){
           const interrupted=op==='abort'
           const content=text(command.text??'',1048576,interrupted)
           if(interrupted)markInterrupted()
-          if(content.trim())append(id,messages.length+1,{role:'assistant',content,...(interrupted?{interrupted:true}:{})})
+          if(content.trim())append(id,offset+messages.length+1,{role:'assistant',content,...(interrupted?{interrupted:true}:{})})
           db.exec('UPDATE focus SET running=0')
           break
         }
@@ -228,5 +257,5 @@ export function openChat(root){
       return state()
     })
   }
-  return {run,close(){if(db.isOpen)db.close()}}
+  return {run,context,close(){if(db.isOpen)db.close()}}
 }

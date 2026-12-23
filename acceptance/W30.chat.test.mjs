@@ -151,3 +151,29 @@ test('W30 persistent transcript metadata cannot forge a verified invoice',t=>{
   t.after(()=>{next.close();rmSync(root,{recursive:true,force:true})})
   assert.ok(next.run().messages.every(m=>!m.checked))
 })
+
+test('W30 bounded chat pages and absolute retry across page boundaries',t=>{
+  const {run,restart}=setup(t)
+  run('configure',route)
+  for(let i=0;i<53;i++){
+    run('start',{text:'question '+i})
+    run('finish',{text:'answer '+i})
+  }
+  const {offset,messages,current}=restart()
+  assert.equal(messages.length,50)
+  assert.equal(offset,56)
+  const id=current.id
+  const older=run('older',{id,before:offset})
+  assert.equal(older.offset,6)
+  assert.equal(older.messages[0].content,'question 3')
+  assert.equal(run('older',{id,before:6}).messages.length,6)
+  assert.throws(()=>run('older',{id:'foreign',before:6}))
+  assert.throws(()=>run('older',{id,before:200}))
+  assert.throws(()=>run('retry',{index:7}))
+  const branch=run('retry',{index:6})
+  assert.notEqual(branch.current.id,id)
+  assert.equal(branch.messages.at(-1).content,'question 3')
+  assert.equal(branch.messages.length,7)
+  run('finish',{text:'changed'})
+  assert.equal(run('select',{id}).messages.at(-1).content,'answer 52')
+})

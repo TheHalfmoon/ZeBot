@@ -440,7 +440,7 @@
     button(dialog,'chatResend',()=>{
       if(!text.value.trim())return
       dialog.close()
-      act({op:'retry',index,text:text.value})
+      act({op:'retry',index:state.offset+index,text:text.value})
     },'z-primary',tr('Send edit','إرسال التعديل'),'send')
     text.focus()
   }
@@ -492,6 +492,25 @@
   }
   function transcript(){
     messages.replaceChildren()
+    if(state.offset>0&&!state.running){
+      const older=button(messages,'chatOlder',async()=>{
+        const source=state
+        older.disabled=true
+        try{
+          await flush()
+          if(source!==state||busy)return
+          const page=await api.run({op:'older',before:source.offset,id:source.current.id,revision:source.revision})
+          if(source!==state||busy||!older.isConnected||dialog.open)return
+          const bottom=scroll.scrollHeight-scroll.scrollTop
+          source.messages=page.messages.concat(source.messages)
+          source.offset=page.offset
+          transcript()
+          scroll.scrollTop=scroll.scrollHeight-bottom
+          messages.querySelector('#chatOlder')?.focus({preventScroll:true})
+        }catch(e){if(source===state)error(e)}
+        finally{older.disabled=false}
+      },'z-mutate',tr('Load earlier messages','تحميل الرسائل السابقة'))
+    }
     let lastUser=-1
     for(const [index,msg] of state.messages.entries()){
       const user=msg.role==='user'
@@ -502,6 +521,15 @@
       const body=add(row,'div','','z-content')
       if(user){body.dir='auto';body.textContent=msg.content}
       else markdown(body,msg.content)
+      if(!user&&msg.reference){
+        const card=add(row,'aside','','z-reference')
+        add(card,'strong','','',tr('Matching lines in your message','سطور مطابقة في رسالتك'))
+        for(const {name,line,text} of msg.reference.passages){
+          add(card,'small','','',name+' · '+line).dir='auto'
+          add(card,'div','','',text).dir='auto'
+        }
+        if(msg.reference.missing)add(card,'strong','','z-mismatch',tr('Check the numbers. Some do not appear in these lines.','تحقّق من الأرقام. بعضها لا يظهر في هذه السطور.'))
+      }
       if(user&&msg.checked){
         const card=add(row,'aside','','z-checked')
         const amount=new Intl.NumberFormat(tr('en','ar'),{style:'currency',currency:'SAR'}).format(msg.checked.minor/100)
@@ -513,7 +541,7 @@
       if(user)button(actions,'',()=>edit(index),'z-icon z-mutate',tr('Edit in a new chat','تعديل في محادثة جديدة'),'edit',true)
       if(lastUser>=0&&(!user||index===state.messages.length-1)){
         const target=lastUser
-        button(actions,'',()=>act({op:'retry',index:target}),'z-mutate',tr('Retry in new chat','إعادة المحاولة في محادثة جديدة'),'retry')
+        button(actions,'',()=>act({op:'retry',index:state.offset+target}),'z-mutate',tr('Retry in new chat','إعادة المحاولة في محادثة جديدة'),'retry')
       }
     }
     stream=null

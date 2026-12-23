@@ -4,7 +4,7 @@
 // The host supplies the current bot from its own authenticated thread.
 // No model commands, implicit extraction or automatic prompt injection.
 import {hash,randomUUID} from 'node:crypto'
-import {lstatSync,linkSync,unlinkSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {lstatSync,renameSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {isAbsolute,join} from 'node:path'
 import {openOwner} from '../../apps/owner/index.ts'
 import {openWindowsMemory} from './windows.ts'
@@ -41,8 +41,8 @@ export function openMemories(root){
     try{
       const staged=join(root,name+'.ready')
       writeFileSync(staged,name,{flag:'wx',flush:true,mode:0o600})
-      linkSync(staged,pointer)
-      unlinkSync(staged)
+      // The chat worker already holds the exclusive profile lock.
+      renameSync(staged,pointer)
       return store
     }catch(error){store.close();throw error}
   }

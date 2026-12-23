@@ -44,3 +44,13 @@ Close ZeBot before removing the specific build folder. To discard reports separa
 Reuses the W02 Electron runtime and the W06 renderer, launcher checks and owner entry point. The bootstrap supplies bundled Node and resolves the two generated workspace imports to local package files at build time. The remaining runtime source bytes come from the checkout or the selected commit as indicated by the build mode. No pnpm links, donor install scripts or downloads are used.
 
 Keep the Nod license and notice in resources/app/packages/memory and the source trace in resources/app/apps/shell. Keep Electron's LICENSE and LICENSES.chromium.html at the folder root, Node's LICENSE in resources/node, the OpenWorker and Electron notices under resources/app/labs/owner-spike/ui/notices, and the T3 Code and Effect notices under resources/app/labs/owner-spike/notices. See resources/app/packages/report/README.md for source adaptations. Dependency and distribution qualification remains open.
+
+## Local studio
+
+Configure Ze and another bot on the standalone server. Open Teams, check contributors, explicitly choose a lead and enter an assignment. The lead receives the task and each contribution. Review individual responses and the combined answer. Cancel from Teams or disconnect a participating route. Sequential mode runs independent contributions in order before synthesis. Reopen Teams to find recent results.
+
+Direct and team calls share a conservative allowance of 2,000,000 units per bot per UTC day. Each call reserves serialized input bytes plus 2,048 maximum output tokens. These accounting units do not measure actual token usage or price. Uncertain calls remain reserved across days.
+
+Use Memory to explicitly save, correct or remove synthetic facts. Select one bot or shared visibility. Entries expire after 30 days by default. A separate Windows DPAPI key protects stored memory text. Inserting a fact into a draft copies it into ordinary unencrypted chat storage. Deleting the fact leaves those copies in place.
+
+The plus near the message box accepts up to three UTF-8 test documents totaling 8,192 bytes. Review and remove files before insertion. Drafts and sent messages retain the quoted text. Clear the draft or delete the conversation to remove that copy. Never select sensitive files. Model answers may be wrong. Only the separate locally calculated invoice card verifies a total.

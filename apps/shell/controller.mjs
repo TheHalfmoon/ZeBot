@@ -17,7 +17,7 @@ export function controller(root,emit,adapter=local){
     const {model,provider,instructions}=state.current.bot
     // Only whole completed pairs plus the explicitly requested prompt.
     // Bound transport before serialization. Never replay stopped attempts.
-    const turns=state.messages
+    const turns=store.context()
     const messages=[turns.at(-1)]
     let bytes=Buffer.byteLength(JSON.stringify(messages))
     for(let i=turns.length-2;i>0&&messages.length<511;i--){

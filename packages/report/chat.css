@@ -120,3 +120,7 @@
 
 #chat .z-checked{align-self:stretch;margin-block:12px 0;padding:13px 18px;background:var(--result);border-inline-start:3px solid var(--accent);border-radius:10px}
 #chat .z-checked strong{color:var(--accent)}
+
+#chat .z-reference{margin-block:12px;padding-inline-start:14px;border-inline-start:2px solid var(--accent);overflow-wrap:anywhere}
+#chat .z-reference small,#chat .z-reference strong{display:block;margin-block:6px}
+#chat .z-reference .z-mismatch{font-weight:650;text-decoration:underline;text-underline-offset:4px}
