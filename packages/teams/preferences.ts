@@ -3,13 +3,17 @@
 import type {DatabaseSync} from 'node:sqlite'
 import {createHash} from 'node:crypto'
 import {isKeyReference} from '../policy/keyring.ts'
+import {costByCategory} from './reserve.ts'
 import type {Route} from './index.ts'
 
 function fingerprint(r:Route){
-  return createHash('sha256').update(JSON.stringify([r.provider,r.version,r.instanceId,r.account,
-    r.credential,r.model,r.endpoint,r.context,r.microUnitsPerToken])).digest('hex')
+  costByCategory(r,0,0)
+  const fields:(string|number)[]=[r.provider,r.version,r.instanceId,r.account,
+    r.credential,r.model,r.endpoint,r.context,r.microUnitsPerToken]
+  if(r.pricing)fields.push(r.pricing.revision,r.pricing.input,r.pricing.output)
+  return createHash('sha256').update(JSON.stringify(fields)).digest('hex')
 }
-type Selection=Pick<Route,'instanceId'|'model'|'account'|'credential'|'provider'>
+type Selection=Route
 type Authority={available:()=>readonly Route[],allowed:(workspace:string,bot:string,route:Route)=>boolean}
 
 // Trusted owner only. A changed registry row requires fresh user selection.
@@ -41,6 +45,7 @@ export function preferences(db:DatabaseSync,workspace:string,authority:Authority
       const selection=route(bot,r=>r.instanceId===instanceId && r.model===model &&
         r.account===account && r.credential===credential && r.provider===provider)
       const digest=fingerprint(selection)
+      if(digest!==fingerprint(choice)) throw Error('Stale selection')
       const result=expected===0?
         db.prepare('INSERT OR IGNORE INTO bot_choices VALUES(?,?,1,?)').run(workspace,bot,digest):
         db.prepare('UPDATE bot_choices SET digest=?,revision=revision+1 WHERE workspace=? AND bot=? AND revision=?')

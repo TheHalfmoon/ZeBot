@@ -5,10 +5,9 @@ import {once} from 'node:events'
 import {DatabaseSync} from 'node:sqlite'
 import {ConnectionRegistry, SessionTable} from '../packages/policy/session.ts'
 import {Keyring} from '../packages/policy/keyring.ts'
-import {preferences} from '../packages/teams/preferences.ts'
-import {authenticatedTeam} from '../packages/teams/providers.ts'
+import {authenticatedTeam,authenticatedPreferences} from '../packages/teams/providers.ts'
 
-async function setup(t) {
+async function setup(t,settingsOverride={}) {
   const db=new DatabaseSync(':memory:')
   t.after(()=>db.close())
   const connections=new ConnectionRegistry(Date.now)
@@ -42,18 +41,20 @@ async function setup(t) {
         credential:'oskey:'+id,endpoint:'http://127.0.0.1:'+server.address().port+(peer?'/v1/messages':'/v1/chat/completions'),
         version:'v1',context:200,microUnitsPerToken:1,enabled:true}})
   }
+  settingsOverride.initialize?.(profiles)
   const access={connections,connection,sessions,identity,ring,currentEpoch:()=>'1',
     available:()=>profiles.map(p=>p.selection),permit:()=>true,
     key:(principal,workspace,bot,route)=>principal==='alice'&&workspace==='office'&&route.credential==='oskey:'+bot?'synthetic-'+bot:null,
     prompt:()=>({text:'Synthetic prompt',reservedInput:100}),
     release:(q,text)=>{released.push(text);return 'result'+q.request}}
-  access.preferences=preferences(db,'office',{available:access.available,allowed:()=>true})
+  access.configure=(principal,bot,route)=>principal==='alice' && route.instanceId===bot
+  access.preferences=authenticatedPreferences(db,'office',access)
   for(const p of profiles) access.preferences.choose(p.id,0,p.selection)
   const team=authenticatedTeam(db,'office',profiles,access)
   const run=(id,request=id,config=access)=>(config===access?team:authenticatedTeam(db,'office',profiles,config)).run({
     path:id==='ze'?['ze']:['ze',id],request,dataClass:'synthetic',intent:'preview',
     evidence:[],tokens:120,expires:Date.now()+20000})
-  return {db,access,settings,seen,released,run}
+  return {db,access,settings,seen,released,run,profiles,team}
 }
 
 test('W11 independent authenticated providers use distinct local endpoints and settle shared reservations',async t=>{
@@ -107,4 +108,58 @@ test('W11 an old session cannot use a revised provider selection',async t=>{
   access.preferences.choose('peer',1,access.available()[1])
   await assert.rejects(run('peer'),/Denied/)
   assert.deepEqual(seen,[])
+})
+
+test('W11 authenticated selection rechecks workspace, bot, generation and credential before writing',async t=>{
+  const {access,db,team}=await setup(t)
+  const change=(config,bot='peer')=>authenticatedPreferences(db,'office',config).choose(bot,1,access.available()[1])
+  assert.equal(team.edit,undefined)
+  assert.throws(()=>change({...access,connection:{verified:true}}))
+  assert.throws(()=>change({...access,currentEpoch:()=> '3'}))
+  assert.throws(()=>change({...access,identity:{...access.identity,workspace:'wrong'}}))
+  assert.throws(()=>change(access,'ze'))
+  const delegated=authenticatedPreferences(db,'office',access)
+  access.ring.lock('oskey:peer')
+  assert.throws(()=>delegated.choose('peer',1,access.available()[1]))
+  access.connections.close(access.connection)
+  assert.throws(()=>delegated.read('ze'))
+  assert.deepEqual(db.prepare('SELECT revision FROM bot_choices').all().map(r=>r.revision),[1,1])
+})
+test('W11 split prices settle actual units and reject stale or malformed revisions',async t=>{
+  const {db,run,access,seen}=await setup(t,{initialize:profiles=>{
+    Object.assign(profiles[0].selection,{microUnitsPerToken:3,pricing:{revision:1,input:1,output:3}})
+  }})
+  await run('ze','first')
+  assert.equal(db.prepare('SELECT cost FROM team_holds').get().cost,12)
+  const route=access.available()[0]
+  route.pricing.revision++
+  await assert.rejects(run('ze','drift'))
+  assert.throws(()=>access.preferences.choose('ze',1,{...route,pricing:{...route.pricing,revision:1}}))
+  for(const pricing of [{revision:0,input:1,output:1},{revision:2,input:4,output:1},{revision:2,input:1.2,output:2}]){
+    route.pricing=pricing
+    assert.throws(()=>access.preferences.choose('ze',1,route))
+  }
+  assert.equal(seen.length,1)
+})
+test('W11 issued generation shares lifetime across reconnects and keeps ambiguous holds across renewal',async t=>{
+  const {access,run,settings,seen}=await setup(t,{initialize:profiles=>{profiles[0].maxTokensPerSession=125}})
+  await run('ze','spent')
+  const reconnect={...access,connection:access.connections.issue('alice','desktop')}
+  await assert.rejects(run('ze','reconnect',reconnect),/budget/)
+  const generation=g=>({...reconnect,sessions:new SessionTable([{...access.identity,generation:g}])})
+  settings.redirect=true
+  await assert.rejects(run('ze','unknown',generation('2')),/held/)
+  settings.redirect=false
+  await assert.rejects(run('ze','new',generation('3')),/budget/)
+  assert.equal(seen.length,2)
+})
+test('W11 C11 lifetime expires across owner rebuild and cannot reopen on clock rewind',async t=>{
+  const {access,run,seen}=await setup(t)
+  await run('ze','start')
+  const now=Date.now()
+  t.mock.method(Date,'now',()=>now+1800000)
+  await assert.rejects(run('ze','expired',{...access}),/expired/)
+  t.mock.method(Date,'now',()=>now+1000)
+  await assert.rejects(run('ze','rewound',{...access}),/expired/)
+  assert.equal(seen.length,1)
 })

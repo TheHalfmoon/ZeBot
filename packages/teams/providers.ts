@@ -5,12 +5,15 @@ import type {DatabaseSync} from 'node:sqlite'
 import type {SessionTable, ConnectionRegistry, IdentityRequest, VerifiedConnection} from '../policy/session.ts'
 import {hideSecrets,type Keyring} from '../policy/keyring.ts'
 import {createTeam,type Bot,type Request,type Route,type Dispatch} from './index.ts'
-import {amount} from './reserve.ts'
+import {amount,costByCategory} from './reserve.ts'
+import {preferences} from './preferences.ts'
+import {isId} from '../policy/session.ts'
 
 type Access = {
   sessions: SessionTable, connections: ConnectionRegistry, connection: VerifiedConnection,
   identity: IdentityRequest, currentEpoch:(workspace:string)=>string|undefined, ring: Keyring,
   available:()=>readonly Route[],
+  configure:(principal:string,bot:string,route:Route)=>boolean,
   preferences?:Pick<ReturnType<typeof import('./preferences.ts').preferences>,'read'>,
   permit:(principal:string,q:Request,chain:Bot[])=>boolean,
   // Vault must match the complete pinned endpoint, model, account and credential.
@@ -39,19 +42,45 @@ async function readReply(response: Response) {
   } finally { await reader.cancel() }
 }
 
-export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[],access:Access) {
+function bind(workspace:string,access:Access){
+  const {sessions,connections,connection,ring,currentEpoch}=access
   const identity=structuredClone(access.identity)
-  const connection=access.connection
-  function caller(){
-    const result=access.sessions.resolve(identity,access.connections.lookup(connection),
-      access.currentEpoch,ref=>access.ring.isUnlocked(ref))
-    if (!result.ok || result.identity.workspace!==workspace ||
-        !access.ring.lookup(result.session.applicationKeyRef,result.identity.principal).ok) return
-    return result.identity
+  return ()=>{
+    const result=sessions.resolve(identity,connections.lookup(connection),currentEpoch,ref=>ring.isUnlocked(ref))
+    if (!result.ok || result.identity.workspace!==workspace || !isId(result.session.generation) ||
+        !ring.lookup(result.session.applicationKeyRef,result.identity.principal).ok) return
+    const {principal,epoch,generation}=result.session
+    return {...result.identity,scope:JSON.stringify([principal,epoch,generation])}
   }
-  const choices=access.preferences
+}
+
+export function authenticatedPreferences(db:DatabaseSync,workspace:string,access:Access){
+  const caller=bind(workspace,access)
+  const {configure,ring,available}=access
+  const store=preferences(db,workspace,{available,allowed:(_,bot,route)=>{
+    const actor=caller()
+    return !!actor && (actor.bot!==bot || actor.account===route.account) &&
+      configure(actor.principal,bot,structuredClone(route))===true &&
+      !!caller() && ring.lookup(route.credential,actor.principal).ok
+  }})
+  return {
+    read(bot:string){
+      if(!caller())throw Error('Denied')
+      return store.read(bot)
+    },
+    choose(bot:string,revision:number,route:Route){
+      if(!caller())throw Error('Denied')
+      return store.choose(bot,revision,structuredClone(route))
+    }
+  }
+}
+
+export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[],access:Access) {
+  const caller=bind(workspace,access)
+  const initial=caller()
+  const choices=access.preferences && authenticatedPreferences(db,workspace,access)
   const revisions=new Map<string,number>()
-  if(choices) profiles=profiles.map(bot=>{
+  if(choices && initial) profiles=profiles.map(bot=>{
     const saved=choices.read(bot.id)
     if(!saved)throw Error('Missing provider selection')
     revisions.set(bot.id,saved.revision)
@@ -67,9 +96,10 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
     available:access.available,
     authorize(q,chain){
       const actor=caller(), root=chain[0]!
-      return !!actor && actor.bot===root.id && actor.botRevision===String(root.revision) &&
+      return !!actor && actor.scope===initial?.scope && actor.bot===root.id && actor.botRevision===String(root.revision) &&
         actor.account===root.selection.account &&
-        chain.every(b=>current(b) && access.ring.lookup(b.selection.credential,actor.principal).ok) &&
+        chain.every(b=>access.ring.lookup(b.selection.credential,actor.principal).ok && current(b) &&
+          access.configure(actor.principal,b.id,structuredClone(b.selection))===true) &&
         access.permit(actor.principal,q,chain)===true
     },
     async dispatch(input,signal){
@@ -86,7 +116,10 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       const actor=caller()
       if (!actor || !access.ring.lookup(route.credential,actor.principal).ok) throw Error('Denied')
       const key=access.key(actor.principal,workspace,input.bot,structuredClone(route))
-      if (!key || !/^[!-~]+$/.test(key)) throw Error('Denied')
+      if (!key || !/^[!-~]+$/.test(key) || !caller() ||
+          !access.ring.lookup(route.credential,actor.principal).ok ||
+          !access.available().some(r=>isDeepStrictEqual(r,route)) ||
+          (choices && revisions.get(input.bot)!==choices.read(input.bot)?.revision)) throw Error('Denied')
       const headers:Record<string,string>={'content-type':'application/json'}
       if (anthropic) {
         headers['x-api-key']=key
@@ -113,19 +146,20 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       const answer=anthropic?result[0].text:result[0].message.content
       if (typeof answer!=='string' || !answer.trim() || answer.includes(key)) throw Error('Unsafe result')
       pending.set(input.request,hideSecrets(answer))
-      return {tokens,cost:amount(tokens*route.microUnitsPerToken),artifacts:['response']}
+      return {tokens,cost:costByCategory(route,sent,received),artifacts:['response']}
     },
     publish(q,h){return h==='response' && pending.has(q.request)}
-  })
+  },initial?.scope)
   const active=new Set<string>()
-  return {...team,async run(input:Request){
+  return {stop:team.stop,singleAssistant:team.singleAssistant,async run(input:Request){
     const q=structuredClone(input)
     if (active.has(q.request)) throw Error('Busy')
     active.add(q.request)
     try {
       const result=await team.run(q)
       const answer=pending.get(q.request)
-      if (!answer || !caller() || !result.artifacts.includes('response')) throw Error('Denied')
+      if (!answer || !caller() || !result.artifacts.includes('response') ||
+          (choices && q.path.some(id=>choices.read(id)?.revision!==revisions.get(id)))) throw Error('Denied')
       return {...result,artifacts:[access.release(q,answer)]}
     } finally {
       pending.delete(q.request)

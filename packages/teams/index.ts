@@ -3,12 +3,12 @@ import type { DatabaseSync } from 'node:sqlite'
 import {isDeepStrictEqual as entryEqual} from 'node:util'
 import {isKeyReference} from '../policy/keyring.ts'
 import {createPlanner, type Profile, type Selection} from './roles.ts'
-import {amount, ModelRouteBudgetTracker} from './reserve.ts'
+import {amount, costByCategory, type Price, ModelRouteBudgetTracker} from './reserve.ts'
 export {teamRoles} from './roles.ts'
 
-export type Route = Selection & {
+export type Route = Selection & Price & {
   provider:string, endpoint:string, account:string, credential:string, version:string,
-  context:number, microUnitsPerToken:number, enabled:boolean
+  context:number, enabled:boolean
 }
 export type Bot = Profile & {
   selection:Route, name:string, persona:string, instructions:string, voice:string,
@@ -48,12 +48,12 @@ function verify(p:Bot) {
     throw Error('Invalid profile')
   amount(p.maxTokensPerSession)
   amount(p.maxCost)
-  amount(r.microUnitsPerToken)
+  costByCategory(r,0,0)
 }
 
-export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], owner:Owner) {
+export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], owner:Owner, budgetScope?:string) {
   if (!id(workspace) || profiles.length>17) throw Error('Invalid team')
-  const budget=new ModelRouteBudgetTracker(db,workspace)
+  const budget=new ModelRouteBudgetTracker(db,workspace,budgetScope)
   const active=new Map<string,{controller:AbortController, path:string[]}>()
   let single=false
   function compile(input:Bot[]) {
@@ -110,11 +110,13 @@ export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], ow
       const intersect=(key:'tools'|'permissions'|'connections')=>
         bot[key].filter(t=>chain.every(p=>p[key].includes(t)))
       const controller=new AbortController()
-      const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(Math.max(0,q.expires-Date.now()))])
+      const expires=Math.min(q.expires,budget.deadline())
+      const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(Math.max(0,expires-Date.now()))])
       const settle=budget.reserve(q.request,chain,q.tokens,maxCost)
       active.set(q.request,{controller,path:q.path})
       try {
         resolve(q)
+        budget.deadline()
         signal.throwIfAborted()
         const reply=await owner.dispatch(structuredClone({
           request:q.request,bot:bot.id,route,memoryScope,intent:q.intent,evidence:q.evidence,
@@ -123,6 +125,7 @@ export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], ow
         }),signal)
         signal.throwIfAborted()
         resolve(q)
+        budget.deadline()
         const tokens=amount(reply.tokens), cost=amount(reply.cost)
         if (tokens>q.tokens || cost>maxCost) throw Error('Provider exceeded ceiling')
         if (!Array.isArray(reply.artifacts) || reply.artifacts.length>16) throw Error()

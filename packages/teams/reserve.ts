@@ -7,11 +7,28 @@ export function amount(value: number) {
   return value
 }
 
+// C11 starts the clock at first authorization. Preserve that default and the
+// highest observation across reconnects. A different window never frees a hold.
+export const DEFAULT_MAX_DURATION_MS=30*60*1000
+
+// Adapted from Zain usagePricing.costByCategory in integer micro-units.
+export type Price={microUnitsPerToken:number,pricing?:{revision:number,input:number,output:number}}
+export function costByCategory(route:Price,input:number,output:number) {
+  const cap=amount(route.microUnitsPerToken)
+  const rates=route.pricing
+  if(rates===undefined)return amount(cap*amount(input+output))
+  if(!amount(rates.revision)||amount(rates.input)>cap||amount(rates.output)>cap)
+    throw Error('Invalid pricing')
+  return amount(amount(input*rates.input)+amount(output*rates.output))
+}
+
 type Limit = {id:string, maxTokensPerSession:number, maxCost:number}
 export class ModelRouteBudgetTracker {
   #db:DatabaseSync
   #workspace:string
-  constructor(db:DatabaseSync, workspace:string) {
+  #scope:string
+  constructor(db:DatabaseSync, workspace:string, scope='') {
+    this.#scope=scope
     this.#db=db
     this.#workspace=workspace
     db.exec(`CREATE TABLE IF NOT EXISTS team_holds(
@@ -21,7 +38,25 @@ export class ModelRouteBudgetTracker {
     CREATE TABLE IF NOT EXISTS team_scopes(
       workspace TEXT NOT NULL, bot TEXT NOT NULL, request TEXT NOT NULL,
       PRIMARY KEY(workspace,bot,request)
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS team_windows(
+      workspace TEXT NOT NULL, scope TEXT NOT NULL, started INTEGER NOT NULL, highest INTEGER NOT NULL,
+      PRIMARY KEY(workspace,scope)
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS team_requests(
+      workspace TEXT NOT NULL, request TEXT NOT NULL, scope TEXT NOT NULL, PRIMARY KEY(workspace,request)
     ) STRICT`)
+  }
+
+  deadline(){
+    if(!this.#scope) return Number.MAX_SAFE_INTEGER
+    const now=amount(Date.now())
+    const row=this.#db.prepare(`INSERT INTO team_windows VALUES(?,?,?,?)
+      ON CONFLICT(workspace,scope) DO UPDATE SET highest=max(highest,excluded.highest)
+      RETURNING started,highest`).get(this.#workspace,this.#scope,now,now)!
+    const end=amount(Number(row.started)+DEFAULT_MAX_DURATION_MS)
+    if(now<Number(row.highest)||now>=end)throw Error('Route budget expired')
+    return end
   }
 
   reserve(request:string, limits:Limit[], tokens:number, cost:number) {
@@ -31,14 +66,18 @@ export class ModelRouteBudgetTracker {
     db.exec('BEGIN IMMEDIATE')
     try {
       const usage=db.prepare(`SELECT coalesce(sum(tokens),0) tokensUsed, coalesce(sum(cost),0) costUsed
-        FROM team_scopes JOIN team_holds USING(workspace,request) WHERE workspace=? AND bot=?`)
+        FROM team_scopes JOIN team_holds USING(workspace,request)
+        LEFT JOIN team_requests USING(workspace,request)
+        WHERE workspace=? AND bot=? AND
+          (status='held' OR scope IS NULL OR scope='' OR scope=? OR ?='')`)
       for (const limit of limits) {
-        const row=usage.get(workspace,limit.id)!
+        const row=usage.get(workspace,limit.id,this.#scope,this.#scope)!
         if (tokens > amount(limit.maxTokensPerSession)-Number(row.tokensUsed) ||
             cost > amount(limit.maxCost)-Number(row.costUsed)) throw Error('Route budget exhausted')
         db.prepare('INSERT INTO team_scopes VALUES(?,?,?)').run(workspace,limit.id,request)
       }
       db.prepare("INSERT INTO team_holds VALUES(?,?,'held',?,?)").run(workspace,request,tokens,cost)
+      db.prepare('INSERT INTO team_requests VALUES(?,?,?)').run(workspace,request,this.#scope)
       db.exec('COMMIT')
     } catch (e) {
       db.exec('ROLLBACK')
