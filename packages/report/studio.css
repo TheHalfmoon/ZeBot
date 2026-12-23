@@ -3,7 +3,7 @@
 #chat #studioLinks button{border:1px solid var(--line);background:var(--paper);padding-inline:5px}
 #chat #studioLinks button:hover:enabled{background:var(--wash);border-color:var(--accent)}
 #chatDialog:has(.studio-panel){width:min(600px,94vw);padding:clamp(16px,3vw,26px);scrollbar-gutter:stable}
-#chatDialog:has(.studio-panel)>.z-row{position:sticky;top:-1px;background:var(--paper);z-index:1}
+#chatDialog:has(.studio-panel)>.z-row{position:relative;background:var(--paper);z-index:1}
 .studio-panel{overflow-wrap:anywhere}
 #chatDialog .studio-panel p{margin:10px 0 18px;line-height:1.55}
 #chatDialog .studio-panel small{margin-top:6px;font-size:13px}
@@ -50,3 +50,16 @@
 #deviceList small{display:block}
 #deviceList button[aria-pressed=true]{color:var(--accent)}
 #devicePair{margin-top:12px}
+
+#teamGuide{display:block;margin-block:12px;line-height:1.6}
+#teamHint{display:block;line-height:1.6}
+#teamAssignments:not(:empty){max-height:25vh;overflow:auto;border-block-end:1px solid var(--line);padding:0 4px 12px}
+#chatDialog #teamAssignments textarea{min-height:58px}
+#teamSuggest{border:1px solid var(--line);align-self:flex-end}
+
+#teamSaved{margin-bottom:12px}
+#teamSaved summary{cursor:pointer}
+#teamLibrary .z-row{justify-content:space-between}
+#teamLibrary button:first-child{min-width:0;white-space:normal;text-align:start;overflow-wrap:anywhere}
+#teamNotice:not(:empty){display:block;color:var(--accent)}
+#teamSave{margin-block-start:10px;border:1px solid var(--line)}

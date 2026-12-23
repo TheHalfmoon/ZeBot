@@ -55,7 +55,7 @@ async function execute({id,command}){
       const request=command.command
       if(command.op==='team'){
         team??=openTeam(process.argv[2])
-        if(request?.op!=='start'){
+        if(['history','status','stop'].includes(request?.op)){
           process.send?.({id,value:team.run(request)})
           return
         }

@@ -261,6 +261,10 @@ export function openChat(root){
           const chosen={id:command.id===undefined?randomUUID():botById(text(command.id,64)).id,
             name:text(command.name,80).trim(),instructions:text(command.instructions??'',8192,true),
             ...route(command.provider,command.model)}
+          if(command.template){
+            if(typeof command.template!=='string'||!/^[a-z][a-z0-9-]{0,63}$/.test(command.template))throw Error('Template')
+            chosen.template=command.template
+          }
           saveBot(chosen)
           create(chosen)
           break

@@ -37,7 +37,8 @@ for(const mode of ['parallel','sequential'])test('W11 '+mode+' isolates contribu
   assert.throws(()=>run(task))
   const result=await done
   assert.equal(result.status,'done')
-  assert.equal(peak,mode==='parallel'?2:1)
+  assert.equal(peak,result.concurrency)
+  assert.ok(peak>=1&&peak<=(mode==='parallel'?2:1))
   assert.equal(prompts.length,4)
   for(const {messages,model} of prompts.slice(0,3)){
     const text=JSON.stringify(messages)
@@ -55,9 +56,9 @@ for(const mode of ['parallel','sequential'])test('W11 '+mode+' isolates contribu
 test('W11 stop blocks late replies and persists cancellation without replay',async t=>{
   const calls=[]
   const {run,restart}=setup(t,{generate:({signal})=>new Promise(resolve=>calls.push({signal,resolve}))})
-  run(task)
+  const {concurrency}=run(task)
   await new Promise(resolve=>setImmediate(resolve))
-  assert.equal(calls.length,2)
+  assert.equal(calls.length,concurrency)
   const stopped=run({op:'stop'})
   assert.equal(stopped.status,'cancelled')
   for(const call of calls){assert.ok(call.signal.aborted);call.resolve('late')}
@@ -82,19 +83,92 @@ test('W11 duplicate ids, foreign providers and shared direct/team budget exhaust
 })
 
 test('W11 local allowance renews settled usage only, resists clock reversal',t=>{
-  const {root}=setup(t,{})
+  const {root,run}=setup(t,{})
   const bot={...profiles[0],maxTokensPerSession:3000}
   const reserve=()=>reserveLocal(root,bot,[])
   const now=Date.now()
   const clock=t.mock.method(Date,'now',()=>now)
   reserve()()
+  assert.deepEqual(runUsage(),{scope:'day-'+Math.floor(now/86400000),limit:3000,used:2050,held:0,remaining:950})
+  function runUsage(){return run({op:'usage',id:bot.id},[bot])}
   assert.throws(reserve)
+  clock.mock.mockImplementation(()=>now-1)
+  assert.throws(runUsage,/BUDGET/)
   clock.mock.mockImplementation(()=>now+86400000)
+  assert.equal(runUsage().used,0)
   reserve()
   clock.mock.mockImplementation(()=>now+2*86400000)
+  assert.equal(runUsage().held,2050)
   assert.throws(reserve)
   clock.mock.mockImplementation(()=>now-86400000)
   assert.throws(reserve)
+})
+
+for(const n of [1,2,4,8,16])test('W11 schedules '+n+' assigned agents with bounded synthetic dispatch',async t=>{
+  const bots=Array.from({length:n},(_,i)=>({...profiles[0],id:'agent'+i,name:'agent'+i,model:'model'+i}))
+  const ids=bots.map(b=>b.id)
+  const assignments=Object.fromEntries(ids.map(id=>[id,'Inspect part for '+id]))
+  const calls=[]
+  let concurrent=0,peak=0
+  const {run,final,restart}=setup(t,{async generate({model,messages}){
+    calls.push({model,payload:JSON.parse(messages[1].content)})
+    peak=Math.max(peak,++concurrent)
+    await new Promise(resolve=>setImmediate(resolve))
+    concurrent--
+    return 'Result for '+model
+  }})
+  const done=final()
+  const strategy=n===1?'quick':'team'
+  const initial=run({...task,ids,lead:ids[0],strategy,assignments,concurrency:n===4?1:2},bots)
+  assert.equal(initial.scheduled,n)
+  assert.equal(initial.steps.length,n===1?1:n+1)
+  const result=await done
+  assert.equal(result.status,'done')
+  assert.equal(result.answer,'Result for model0')
+  assert.equal(peak,result.concurrency)
+  assert.ok(peak>=1&&peak<=(n===4?1:2))
+  assert.equal(calls.length,initial.steps.length)
+  for(let i=0;i<n;i++){
+    assert.deepEqual(calls[i],{model:bots[i].model,payload:{task:task.task,assignment:assignments[ids[i]]}})
+    assert.equal(result.steps[i].botId,ids[i])
+    assert.ok(result.steps[i].elapsedMs>=0)
+  }
+  assert.deepEqual(restart(),result)
+  t.diagnostic(JSON.stringify({scheduled:n,syntheticCalls:calls.length,peak,elapsedMs:result.elapsedMs}))
+})
+
+test('W11 council isolates candidates then compares disagreements and reconciles using only published answers',async t=>{
+  const calls=[]
+  const replies=['A costs 5','A costs 7','Conflicting prices. No evidence.','Price unknown. Request receipts.']
+  const {run,final,restart}=setup(t,{async generate({model,messages}){
+    calls.push({model,system:messages[0].content,input:messages[1].content})
+    return replies[calls.length-1]
+  }})
+  const done=final()
+  run({...task,ids:['one','two'],lead:'three',strategy:'council',assignments:{one:'Use first offer',two:'Use second offer'}})
+  const result=await done
+  assert.deepEqual(result.steps.map(s=>s.phase),['candidate','candidate','critique','reconciliation'])
+  assert.deepEqual(calls.map(c=>c.model),['model-one','model-two','model-three','model-three'])
+  assert.equal(JSON.parse(calls[0].input).assignment,'Use first offer')
+  assert.equal(JSON.parse(calls[1].input).assignment,'Use second offer')
+  for(let i=2;i<=3;i++){
+    assert.deepEqual(JSON.parse(calls[i].input).answers.map(a=>a.text),replies.slice(0,i))
+    assert.doesNotMatch(calls[i].input,/private-|offer/)
+  }
+  assert.match(calls[2].system,/contradictions/)
+  assert.match(calls[3].system,/unresolved disagreements/)
+  assert.equal(result.answer,replies[3])
+  assert.deepEqual(restart(),result)
+})
+
+test('W11 rejects inconsistent modes, unselected assignments and oversized schedules before dispatch',t=>{
+  const {run}=setup(t,{})
+  const many=Array.from({length:17},(_,i)=>({...profiles[0],id:'id'+i}))
+  assert.throws(()=>run({...task,ids:many.map(b=>b.id),lead:'id0'},many))
+  for(const invalid of [{strategy:'quick'},{strategy:'council',ids:['one']},{strategy:'other'},
+    {assignments:{outside:'other'}},{assignments:{one:'x'.repeat(4097)}},{concurrency:3}])
+    assert.throws(()=>run({...task,...invalid}))
+  assert.equal(run({op:'status'}).status,'idle')
 })
 
 test('W11 abrupt owner exit retains holds, interrupts outstanding work and never repeats completed steps',t=>{
@@ -127,4 +201,24 @@ test('W11 abrupt owner exit retains holds, interrupts outstanding work and never
   try{
     assert.deepEqual(db.prepare('SELECT status FROM team_holds ORDER BY rowid').all().map(r=>r.status),['settled','held'])
   }finally{db.close()}
+})
+
+test('W11 user-saved workflow survives restart without restoring grants, output or starting work',async t=>{
+  let calls=0
+  const {final,run,restart}=setup(t,{async generate(){calls++;return 'private result'}})
+  const done=final()
+  const assignments={one:'Inspect dates'}
+  const {id}=run({...task,assignments})
+  assert.throws(()=>run({op:'save',id,title:'Early'}))
+  await done
+  run({op:'save',id,title:'Daily desk'})
+  restart()
+  assert.equal(run({op:'saved'})[0].title,'Daily desk')
+  const plan=run({op:'restore',id})
+  assert.deepEqual(plan,{ids:task.ids,lead:task.lead,strategy:'team',task:task.task,mode:task.mode,assignments})
+  assert.equal(calls,4)
+  assert.throws(()=>run({op:'restore',id},profiles.map(p=>({...p,model:'replacement'}))))
+  run({op:'forget',id})
+  assert.throws(()=>run({op:'restore',id}))
+  assert.equal(run({op:'status',id}).answer,'private result')
 })

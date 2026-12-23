@@ -23,6 +23,7 @@ module.exports=async function(view,folder,phase){
     const get=id=>document.getElementById(id)
     if(!get('chatPrompt'))return {}
     return {
+      savedNotice:get('teamNotice')?.textContent,library:get('teamLibrary')?.textContent,task:get('teamTask')?.value,
       deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
       previewReady:get('deviceList')?.querySelector('.device-test-preview')?.disabled===false,
       ready:!!get('chatPrompt').placeholder&&!get('chatPrompt').disabled,
@@ -33,6 +34,8 @@ module.exports=async function(view,folder,phase){
       info:get('chatModelInfo')?.textContent,scanned:get('chatRefresh')?.disabled===false,
       apply:get('chatApply')?.disabled===false,dialog:get('chatDialog').open,
       team:get('teamStatus')?.dataset.running,answer:get('teamAnswer')?.textContent,
+      recent:get('teamRecent')?.querySelectorAll('button').length,
+      strategy:get('teamStrategy')?.value,canStart:get('teamStart')?.disabled===false,
       memory:get('memoryItems')?.textContent,editable:get('memoryText')?.disabled===false,
       documentReady:get('documentInsert')?.disabled===false
     }
@@ -142,9 +145,44 @@ module.exports=async function(view,folder,phase){
   const note='The example notebook has a green cover.'
   const edited='The example notebook has a purple cover.'
   const empty='No saved memories yet.'
+  const teamSteps=()=>dom(()=>Array.from(document.querySelectorAll('#teamSteps li'),row=>({
+    name:row.querySelector('bdi').textContent,model:row.querySelector('small').textContent,
+    status:row.querySelector('span').textContent,response:row.querySelector('details div').textContent
+  })))
+  async function compareModes(){
+    const task='Calculate the total. Invoice lines list 17 and 25 units. A memo claims 45. Review the contradiction using only this evidence. Start with the correct total, then briefly explain.'
+    for(const strategy of ['quick','council']){
+      const requested=strategy==='quick'?'quick':'smart'
+      await fill('teamStrategy',requested)
+      await fill('teamTask',task)
+      await click('#teamSuggest')
+      await wait(strategy+' proposal',s=>s.strategy===strategy&&s.canStart)
+      const selected=await dom(()=>Array.from(document.querySelectorAll('#teamMembers input[type=checkbox]:checked'),
+        input=>input.closest('label').querySelector('bdi').textContent))
+      const assignments=await dom(()=>Array.from(document.querySelectorAll('#teamAssignments textarea'),el=>el.value.trim()))
+      if(selected.length!==(strategy==='quick'?1:2)||assignments.length!==selected.length||
+         assignments.some(text=>!text)||new Set(assignments).size!==selected.length)throw Error('Unexpected automatic selection')
+      record(strategy+' proposal',{requested,strategy,selected,assignments,image:await capture(strategy+'-proposal')})
+      const start=Date.now()
+      await click('#teamStart')
+      await wait(strategy+' dispatch',s=>s.team==='true')
+      const {answer}=await wait(strategy+' completion',s=>s.team==='false',900000)
+      const elapsedMs=Date.now()-start
+      const steps=await teamSteps()
+      const expected=17+25
+      record(strategy+' results',{task,steps,answer,elapsedMs,expected,
+        startsWithTotal:/^\s*(?:\*\*)?42\b/.test(answer),mentionsMemoTotal:/\b45\b/.test(answer),
+        image:await capture(strategy+'-answer')})
+      const roles=strategy==='quick'?['Quick']:['Independent proposal','Independent proposal','Critique','Reconciliation']
+      if(!answer?.trim()||steps.length!==roles.length||steps.at(-1).response!==answer||
+        steps.some((s,i)=>!s.model.startsWith(roles[i]+' · '))||
+        steps.some(s=>s.status!=='Done'||!s.response.trim()))throw Error('Incomplete '+strategy+' response')
+    }
+  }
   async function studio(){
     await click('#chatTeams')
-    await wait('team loaded',s=>s.team==='false')
+    await wait('team loaded',s=>s.team==='false'&&s.strategy==='smart')
+    await fill('teamStrategy','team')
     const lead=await dom(model=>{
       const rows=Array.from(document.querySelectorAll('#teamMembers label'))
       const pick=name=>{
@@ -164,14 +202,15 @@ module.exports=async function(view,folder,phase){
     await wait('team progress',s=>s.team==='true')
     record('team started',{image:await capture('team-running')})
     const {answer}=await wait('team synthesis',s=>s.team==='false',900000)
-    const steps=await dom(()=>Array.from(document.querySelectorAll('#teamSteps li'),row=>({
-      name:row.querySelector('bdi').textContent,model:row.querySelector('small').textContent,
-      status:row.querySelector('span').textContent,response:row.querySelector('details div').textContent
-    })))
+    const steps=await teamSteps()
     record('team results',{steps,answer,image:await capture('team')})
     if(!answer?.trim()||steps.length!==3||steps.some(s=>s.status!=='Done'||!s.response.trim())||
       !steps.slice(0,2).some(s=>s.model.includes(model))||!steps.slice(0,2).some(s=>s.model.includes('llama3.2:3b'))||
       steps[2].name!=='Atlas'||steps[2].response!==answer)throw Error('Unexpected team result')
+    await fill('teamSaveName','Notebook group')
+    await click('#teamSave')
+    await wait('saved assignment',s=>s.savedNotice==='Saved locally')
+    await compareModes()
     await click('#teamClose')
     const example='# Example notebook\nInventory code '+randomInt(100000,1000000)
     writeFileSync(join(folder,'example.md'),example,{flag:'wx'})
@@ -243,10 +282,22 @@ module.exports=async function(view,folder,phase){
       if(existsSync(reopened)){
         const prior=JSON.parse(readFileSync(reopened,'utf8'))
         const result=prior.events.find(e=>e.step==='team results')
+        const council=prior.events.find(e=>e.step==='council results')
         if(prior.events.find(e=>e.step==='document answer')?.digest!==await digest())throw Error('Document discussion lost')
         record('document discussion persisted')
-        if(!prior.completed||!result?.answer)throw Error('Incomplete studio evidence')
+        if(!prior.completed||!result?.answer||!council?.answer)throw Error('Incomplete studio evidence')
         await click('#chatTeams')
+        await wait('council recovered',s=>s.team==='false'&&s.answer===council.answer)
+        if(JSON.stringify(await teamSteps())!==JSON.stringify(council.steps))throw Error('Lost council steps')
+        record('council result persisted',{image:await capture('council-recovered')})
+        await click('#teamSaved summary')
+        await wait('saved workflow list',s=>s.library?.includes('Notebook group'))
+        await click('#teamLibrary button')
+        await wait('restored without replay',s=>s.strategy==='team'&&s.task?.includes('blue notebook')&&s.team==='false')
+        record('workflow restored for review',{image:await capture('restored-workflow')})
+        await click('#teamHistory summary')
+        await wait('team history',s=>s.recent===3)
+        await click('#teamRecent button:last-child')
         await wait('team result recovered',s=>s.team==='false'&&s.answer===result.answer)
         record('team result persisted',{image:await capture('team-recovered')})
         await click('#teamClose')
