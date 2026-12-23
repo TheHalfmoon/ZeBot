@@ -27,9 +27,10 @@ const aliases=new Map([['اقتران','pair'],['عرض','list'],['سماح','al
   ['اختبر','try'],['إلغاء','revoke'],['خروج','exit']])
 
 if(import.meta.main){
-  const sim=new SimulatedDevices()
+  const preview=process.argv[3]==="--preview"
+  const sim=preview?await SimulatedDevices.withPreview():new SimulatedDevices()
   let ar=process.argv[2]==='ar'
-  const instructions=()=>console.log(ar?help.ar:help.en)
+  const instructions=()=>console.log(ar?help.ar:help.en,preview?(ar?"\npreview لمعاينة تقرير تجريبي دون حفظ":"\npreview reads report-01 without saving"):"")
   const print=(row:ReturnType<SimulatedDevices['register']>)=>{
     console.log('#'+row.id,'·',row.name,'·',row.fingerprint,'·',ar?'الأذونات':'Permissions',
       row.permissions.join(', ')||(ar?'لا شيء':'none'),'·',ar?'الرنات':'Bells',row.bells)
@@ -50,7 +51,11 @@ if(import.meta.main){
           rows.forEach(print)
         }else if(command==='pair') print(sim.register(args.join(' ')))
         else if(args.length===2 && (command==='allow'||command==='deny')) print(sim.consent(id,permission,command==='allow'))
-        else if(args.length===2 && command==='try') print(sim.probe(id,permission))
+        else if(args.length===2 && command==='try') {
+          const row=sim.probe(id,permission)
+          print(row)
+          if(row.preview) console.log(ar? "معاينة فقط":"Preview only",row.preview.display)
+        }
         else if(args.length===1 && command==='revoke'){
           sim.revoke(id)
           console.log(ar?'أُلغي الاقتران':'Revoked','#'+id)

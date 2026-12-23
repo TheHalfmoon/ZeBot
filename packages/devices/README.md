@@ -35,3 +35,11 @@ exit
 The first attempt is denied. After consent the simulated bell counter reaches one. The status request proves the peer is available without changing its counter. Every new simulated device has a different ID, signing key and empty permission set. Use the displayed ID even when two names match. Switch language with `ar` or `en`.
 
 The simulator reuses DeviceOwner, its pairing and dispatch proofs, and the W06 bilingual CLI pattern. It runs entirely in memory. Session exit discards the SQLite database, ephemeral keys and permissions. No real device, filesystem action, audio output or network connection is involved. Keep the simulator separate from physical enrollments.
+
+## Opt-in local report preview
+
+Run `node packages/devices/cli.ts en --preview`. Use `pair Desk`, `allow 1 preview` and `try 1 preview` to see SAR 95.00. Use `deny 1 preview` or `revoke 1` to stop subsequent requests. Without the flag the simulator stays in memory and refuses this grant.
+
+The adapter directly reuses W06 readInvoice, identifyInvoice, calculateReport and verifyReport. Its only input is the reviewed report-01 fixture at the repository path. The preview uses English and the fixed synthetic date 2028-02-29. It has no save path or external effects. Each signed request binds a fresh permission identifier issued on grant. Removing and restoring a permission invalidates outstanding signatures. DeviceOwner checks the installation and permission again before synchronous delivery. Revocation cannot retract an already delivered preview.
+
+Run `node --test "acceptance/W19*.test.mjs"` for the read-only CLI and pending-work checks.

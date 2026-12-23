@@ -42,3 +42,38 @@ test('Bilingual terminal flow lists and revokes permissions without network or f
   assert.match(run.stdout,/لا أجهزة/)
   assert.doesNotMatch(run.stdout,/PRIVATE KEY/)
 })
+
+test('Signed local preview rejects pending work after grant rotation or replacement',async t=>{
+  const sim=await SimulatedDevices.withPreview()
+  t.after(()=>sim.close())
+  const {id}=sim.register('Desk')
+  assert.throws(()=>sim.prepare(id,'preview'),/denied/)
+  sim.consent(id,'preview',true)
+  const stale=sim.prepare(id,'preview')
+  sim.consent(id,'preview',false)
+  sim.consent(id,'preview',true)
+  assert.throws(stale,/denied/)
+  const fresh=sim.prepare(id,'preview')
+  const {preview}=fresh()
+  assert.equal(preview.total,9500)
+  assert.equal(preview.citations[0].source,'/rows/0')
+  assert.throws(fresh,/spent/)
+  const pending=sim.prepare(id,'preview')
+  sim.revoke(id)
+  const other=sim.register('Desk')
+  assert.throws(pending,/inactive/)
+  assert.throws(()=>sim.probe(other.id,'preview'),/denied/)
+})
+
+test('CLI local report requires explicit mode and scope under read-only permission',()=>{
+  for(const mode of [[],['--preview']]){
+    const result=spawnSync(process.execPath,['--permission','--allow-fs-read=packages/devices',
+      '--allow-fs-read=packages/report','--allow-fs-read=fixtures/report-01.json',
+      'packages/devices/cli.ts','en',...mode],{
+      input:'pair Desk\ntry 1 preview\nallow 1 preview\ntry 1 preview\ndeny 1 preview\ntry 1 preview\nexit\n',
+      encoding:'utf8',timeout:20000})
+    assert.equal(result.status,0,result.stderr)
+    assert.equal(result.stdout.match(/Preview only SAR 95\.00/g)?.length??0,mode.length,result.stdout)
+    assert.equal(result.stdout.match(/Permission denied/g)?.length,3-mode.length)
+  }
+})

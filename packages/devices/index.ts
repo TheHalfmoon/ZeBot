@@ -61,18 +61,18 @@ function verifier(key:string) {
 // Synthetic only. One trusted owner and workspace per dedicated database.
 // Trusted owner pins the approved key out of band. Proof of possession cannot
 // replace that approval. A restored file requires independent W46 validation.
-export class DeviceOwner {
+export class DeviceOwner<Result=void> {
   #db:DatabaseSync
   #scope:string
   #owner:string
   #permit:(request:Envelope,target:Peer)=>boolean
-  #send:(request:Envelope,target:Peer)=>void
+  #send:(request:Envelope,target:Peer)=>Result
   #registry=new Registry()
   #active=new Map<string,Peer>()
   #closed=false
 
   constructor(path:string,workspaceId:string,owner:string,
-    permit:(request:Envelope,target:Peer)=>boolean, send:(request:Envelope,target:Peer)=>void) {
+    permit:(request:Envelope,target:Peer)=>boolean, send:(request:Envelope,target:Peer)=>Result) {
     this.#scope=label(workspaceId)
     this.#owner=label(owner)
     this.#permit=permit
@@ -170,7 +170,7 @@ export class DeviceOwner {
       // stay consumed, including a crash before delivery. Never auto-retry.
       this.#db.prepare('INSERT INTO consumed VALUES (?)').run(request.requestId)
       permit()
-      this.#send(request,peer)
+      return this.#send(request,peer)
     })
   }
 }

@@ -1,17 +1,17 @@
-// W19 synthetic onboarding. No network, filesystem or physical device access.
+// W19 synthetic onboarding. Optional read-only local W06 preview.
 import {generateKeyPairSync,hash,randomUUID,sign} from 'node:crypto'
 import {DeviceOwner} from './index.ts'
 
 type Peer=ReturnType<DeviceOwner['inventory']>[number]
-type Scope='status'|'bell'
+type Scope='status'|'bell'|'preview'
 type Simulation={
   binding:Peer
-  permissions:Set<Scope>
+  permissions:Map<Scope,string>
   bells:number
   prove:(challenge:string)=>Buffer
 }
 function scope(name:string):Scope{
-  if(name!=='status'&&name!=='bell') throw Error('invalid permission')
+  if(name!=='status'&&name!=='bell'&&name!=='preview') throw Error('invalid permission')
   return name
 }
 
@@ -19,16 +19,24 @@ function scope(name:string):Scope{
 // request, transport, private key, device path or operation is accepted.
 export class SimulatedDevices {
   #devices=new Map<string,Simulation>()
+  #preview?:typeof import('./preview.ts').preview
+  static async withPreview(){
+    const {preview}=await import('./preview.ts')
+    const sim=new SimulatedDevices()
+    sim.#preview=preview
+    return sim
+  }
   #next=1
   #session=randomUUID()
   #owner=new DeviceOwner(':memory:','simulator','local',
     (request,peer)=>{
       const sim=this.#devices.get(peer.device)
       return sim?.binding===peer && request.clientSessionId===this.#session &&
-        request.capability==='simulation' && request.arguments==='{}' &&
-        sim.permissions.has(scope(request.operation))
+        request.capability==='simulation' &&
+        sim.permissions.get(scope(request.operation))===request.arguments
     },
     (request,peer)=>{
+      if(request.operation==='preview' && this.#preview) return this.#preview()
       if(request.operation==='bell') this.#lookup(peer.device).bells++
     })
   #lookup(id:string){
@@ -39,7 +47,7 @@ export class SimulatedDevices {
   #inspect({binding,permissions,bells}:Simulation){
     return Object.freeze({id:binding.device,name:binding.nickname,bells,
       fingerprint:hash('sha256',Buffer.from(binding.key,'base64')).slice(0,16),
-      permissions:Object.freeze([...permissions].sort())})
+      permissions:Object.freeze([...permissions.keys()].sort())})
   }
   register(name:string){
     if(typeof name!=='string'||!/^\p{L}[\p{L}\p{N}\p{M} _-]{0,39}$/u.test(name)||name!==name.trim())
@@ -50,7 +58,7 @@ export class SimulatedDevices {
       key:publicKey.export({format:'der',type:'spki'}).toString('base64')})
     const prove=(challenge:string)=>sign(null,Buffer.from(challenge),privateKey)
     const binding=proof.finish(prove(proof.bytes))
-    const sim:Simulation={binding,permissions:new Set(),bells:0,prove}
+    const sim:Simulation={binding,permissions:new Map(),bells:0,prove}
     this.#devices.set(device,sim)
     return this.#inspect(sim)
   }
@@ -58,16 +66,23 @@ export class SimulatedDevices {
   consent(id:string,permission:string,allow:boolean){
     const sim=this.#lookup(id)
     if(typeof allow!=='boolean') throw Error('invalid consent')
-    if(allow) sim.permissions.add(scope(permission))
+    if(permission==='preview'&&!this.#preview) throw Error('preview disabled')
+    if(allow) sim.permissions.set(scope(permission),JSON.stringify({grant:randomUUID()}))
     else sim.permissions.delete(scope(permission))
     return this.#inspect(sim)
   }
-  probe(id:string,permission:string){
+  prepare(id:string,permission:string){
     const sim=this.#lookup(id)
     const proof=this.#owner.challenge(sim.binding,{requestId:randomUUID(),clientSessionId:this.#session,
-      capability:'simulation',operation:scope(permission),arguments:'{}'})
-    proof.finish(sim.prove(proof.bytes))
-    return this.#inspect(sim)
+      capability:'simulation',operation:scope(permission),arguments:sim.permissions.get(scope(permission))??'{}'})
+    const signature=sim.prove(proof.bytes)
+    return ()=>{
+      const preview=proof.finish(signature)
+      return {...this.#inspect(sim),preview}
+    }
+  }
+  probe(id:string,permission:string){
+    return this.prepare(id,permission)()
   }
   revoke(id:string){
     this.#owner.revoke(this.#lookup(id).binding)
