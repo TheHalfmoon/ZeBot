@@ -4,10 +4,15 @@ import {sdk} from './session.mjs'
 import {readInvoice} from '../report/reader.ts'
 import {calculateReport,identifyInvoice,verifyReport} from '../report/index.ts'
 
+import {fixtures,sourceUri,invoiceSource} from './sources.mjs'
+
 const {Server}=await sdk('server')
 const {StdioServerTransport}=await sdk('server','stdio')
-const server=new Server({name:'zebot-reports',version:'1.0.0'},{capabilities:{tools:{}}})
-const fixtures=['report-01','report-02','report-03']
+const server=new Server({name:'zebot-reports',version:'1.0.0'},{capabilities:{tools:{},resources:{}}})
+server.setRequestHandler('resources/list',async()=>({resources:fixtures.map(name=>({
+  name,uri:sourceUri(name),mimeType:'application/json'
+}))}))
+server.setRequestHandler('resources/read',async({params})=>({contents:[invoiceSource(params.uri)]}))
 server.setRequestHandler('tools/list',async()=>({tools:[{
   name:'report_net',description:'Calculate and verify net amounts for a bundled invoice set.',
   inputSchema:{type:'object',additionalProperties:false,required:['fixture','language','date'],

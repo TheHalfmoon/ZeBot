@@ -5,7 +5,7 @@ import {connectionSlot} from './session.mjs'
 import {readInvoice} from '../report/reader.ts'
 import {identifyInvoice,verifyReport} from '../report/index.ts'
 
-const fixtures=['report-01','report-02','report-03']
+import {fixtures,sourceUri,verifySource} from './sources.mjs'
 const date='2028-02-29'
 const tool='report_net'
 const peer={kind:'stdio',application:'reports'}
@@ -40,8 +40,10 @@ export function desktopConnection(){
     try{
       const permit=(method,name,args)=>{
         if(current!==grant || closed)return false
-        if(method!=='tools/call')return ['connect','ready','discover','tools/list','ping'].includes(method)
         const job=grant.job
+        if(method==='resources/read')return job?.op==='source'&&!job.controller.signal.aborted&&
+          name===sourceUri(job.fixture)&&args&&Object.keys(args).length===0
+        if(method!=='tools/call')return ['connect','ready','discover','tools/list','resources/list','ping'].includes(method)
         return job?.op==='invoke' && !job.controller.signal.aborted && name===tool &&
           args?.fixture===job.fixture && args.language===job.language && args.date===date &&
           Object.keys(args).length===3
@@ -49,7 +51,8 @@ export function desktopConnection(){
       const session=await slot.connect(peer,()=>permit)
       if(current!==grant)return result(grant.ended)
       const catalog=session.discover()
-      if(Object.keys(catalog).length!==1 || catalog['tools/'+tool]?.annotations?.readOnlyHint!==true)
+      if(Object.keys(catalog).length!==1+fixtures.length ||
+        !fixtures.every(id=>catalog['resources/'+sourceUri(id)]?.mimeType==='application/json') || catalog['tools/'+tool]?.annotations?.readOnlyHint!==true)
         throw Error('Unexpected report catalog')
       grant.session=session
       state='connected'
@@ -75,8 +78,8 @@ export function desktopConnection(){
       return result('cancelled')
     }
     if(!grant?.session || state!=='connected')return status()
-    if(grant.job || !['invoke','probe'].includes(op) ||
-       (op==='invoke' && (!fixtures.includes(fixture)||!['en','ar'].includes(language))))return result('unavailable')
+    if(grant.job || !['invoke','source','probe'].includes(op) ||
+       (op!=='probe' && (!fixtures.includes(fixture)||!['en','ar'].includes(language))))return result('unavailable')
     const job={op,fixture,language,controller:new AbortController()}
     grant.job=job
     const {signal}=job.controller
@@ -84,6 +87,14 @@ export function desktopConnection(){
       if(op==='probe'){
         await grant.session.probe()
         return current===grant?status():result(grant.ended)
+      }
+      if(op==='source'){
+        const uri=sourceUri(fixture)
+        const reply=await grant.session.invoke('resources/read',uri,{},signal)
+        if(current!==grant)return result(grant.ended)
+        signal.throwIfAborted()
+        if(grant.session.health().state!=='ready')throw Error('Unavailable')
+        return {...result('connected'),source:verifySource(uri,reply)}
       }
       const args={fixture,language,date}
       const reply=await grant.session.invoke('tools/call',tool,args,signal)

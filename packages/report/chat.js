@@ -254,8 +254,8 @@
     const status=add(pane,'div','connectionStatus')
     status.setAttribute('role','status')
     const scope=add(pane,'p','connectionScope','',tr(
-      'Allow read-only access to the three bundled invoice samples. This tool calculates the net total. Personal files, remote servers and writes are unsupported.',
-      'اسمح بقراءة عينات الفواتير الثلاث المرفقة فقط لحساب الإجمالي الصافي. لا تدعم الأداة الملفات الشخصية أو الخوادم البعيدة أو الكتابة.'))
+      'Allow read-only access to the three bundled invoice samples. Review source rows or calculate the net total. Personal files, remote servers and writes are unsupported.',
+      'اسمح بقراءة عينات الفواتير الثلاث المرفقة فقط لمراجعة البنود أو حساب الإجمالي الصافي. لا تدعم الأداة الملفات الشخصية أو الخوادم البعيدة أو الكتابة.'))
     const connect=button(pane,'connectionConnect',()=>request('connect'),'z-primary',tr('Allow and connect','السماح والاتصال'),'link')
     connect.setAttribute('aria-describedby',scope.id)
     const row=add(pane,'div','','z-row')
@@ -266,6 +266,7 @@
     const fixture=add(label,'select','connectionFixture')
     fixture.dir='ltr'
     for(const id of ['report-01','report-02','report-03'])fixture.add(new Option(id+'.json',id))
+    const source=button(pane,'connectionSource',()=>request('source'),'',tr('Review source rows','مراجعة بنود المصدر'))
     const invoke=button(pane,'connectionInvoke',()=>request('invoke'),'z-primary',tr('Calculate net total','حساب الإجمالي الصافي'))
     const cancel=button(pane,'connectionCancel',()=>request('cancel'),'',tr('Cancel request','إلغاء الطلب'),'close')
     const result=add(pane,'div','connectionResult')
@@ -279,7 +280,7 @@
     let sequence=0,connected=false,available=false,mayRevoke=false
     function controls(pending=''){
       const active=!!pending
-      const cancellable=['connect','probe','invoke'].includes(pending)
+      const cancellable=['connect','probe','invoke','source'].includes(pending)
       refresh.disabled=connect.disabled=active
       connect.hidden=connected
       row.hidden=!mayRevoke
@@ -287,7 +288,7 @@
       probe.disabled=active||!connected
       revoke.disabled=active&&!cancellable
       fixture.disabled=active||!connected
-      invoke.disabled=active||!available
+      source.disabled=invoke.disabled=active||!available
       cancel.hidden=!cancellable
     }
     async function request(op){
@@ -313,6 +314,21 @@
         tools.append(tr('Read-only tool · ','أداة للقراءة فقط · '))
         add(tools,'code','','','report_net').dir='ltr'
       }else if(connected)tools.textContent=tr('Check tools to find the invoice calculator.','افحص الأدوات للعثور على حاسبة الفواتير.')
+      if(op==='source'&&connected&&available&&reply.source?.fixture===sample){
+        const table=add(result,'table','connectionRows')
+        add(table,'caption','','',tr('Checked against the bundled file · ','تمت المطابقة مع الملف المرفق · ')+sample+' · SAR')
+        const head=add(add(table,'thead'),'tr')
+        for(const title of [tr('Invoice','الفاتورة'),tr('Gross','الإجمالي'),tr('Discount','الخصم')]){
+          add(head,'th','','',title).scope='col'
+        }
+        const body=add(table,'tbody')
+        const format=new Intl.NumberFormat(root.lang,{minimumFractionDigits:2,maximumFractionDigits:2})
+        for(const [id,gross,discount] of reply.source.rows){
+          const row=add(body,'tr')
+          add(row,'th','','',id).scope='row'
+          for(const value of [gross,discount])add(row,'td','','',format.format(value/100))
+        }
+      }
       if(op==='invoke'&&connected){
         if(available&&reply.fixture===sample&&Number.isSafeInteger(reply.total)){
           add(result,'bdi','','',sample).dir='ltr'

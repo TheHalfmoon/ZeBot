@@ -99,7 +99,8 @@ test('W13 session-bound stdio reports compute verified totals without granting f
   const access={connections,connection,identity,sessions,ring,currentEpoch:()=> '1',
     permit:(actor,envelope)=>actor.principal==='alice'&&envelope.workspace_id==='office'&&
       envelope.target==='reports'&&envelope.client_session_id==='session'&&
-      (envelope.operation!=='tools/call'||envelope.arguments.input.fixture!=='report-03')}
+      (envelope.operation!=='tools/call'||envelope.arguments.input.fixture!=='report-03')&&
+      (envelope.operation!=='resources/read'||envelope.arguments.name!=='zebot://reports/report-03')}
   await assert.rejects(connectAuthorized(peer,{...access,connection:{verified:true}}),/Denied/)
   const session=await connectAuthorized(peer,access)
   t.after(()=>session.close())
@@ -111,6 +112,7 @@ test('W13 session-bound stdio reports compute verified totals without granting f
   assert.notEqual(next.total,result.total)
   assert.equal(next.language,'ar')
   await assert.rejects(invoke('report-03'),/Denied/)
+  await assert.rejects(session.invoke('resources/read','zebot://reports/report-03',{}),/Denied/)
   await assert.rejects(invoke('../../arbitrary'))
   connections.close(connection)
   await assert.rejects(invoke('report-01'),/Denied/)

@@ -6,6 +6,7 @@ import {join} from 'node:path'
 import {isDecimal,isId} from '../policy/session.ts'
 import {readInvoice} from '../report/reader.ts'
 import {identifyInvoice,verifyReport} from '../report/index.ts'
+import {fixtures,sourceUri,verifySource} from './sources.mjs'
 import {connectAuthorized} from './session.mjs'
 
 function deny(){throw Error('Denied')}
@@ -23,6 +24,7 @@ function selection(request){
     return {target:'reports',operation,name,input:{fixture,date,language}}
   }
   if(!isDeepStrictEqual(input,{}))deny()
+  if(operation==='resources/read'&&fixtures.some(id=>sourceUri(id)===name))return {target:'reports',operation,name,input:{}}
   if((operation==='tools/call'&&['echo','wait'].includes(name))||
     (operation==='resources/read'&&name==='synthetic://local/report')||
     (operation==='prompts/get'&&name==='summary'))return {target:'test',operation,name,input:{}}
@@ -37,7 +39,8 @@ export function localScope(session,request){
     session.channel,selection(request)]))
 }
 
-function project({name,input},reply){
+function project({operation,target,name,input},reply){
+  if(target==='reports'&&operation==='resources/read')return verifySource(name,reply)
   if(name==='report_net'){
     if(reply.content?.length!==1||reply.content[0].type!=='text')deny()
     const report=JSON.parse(reply.content[0].text)
@@ -102,7 +105,7 @@ export async function openLocalOperation(access,request){
     requireGrant()
     session=await connectAuthorized(peer,{connections,connection,sessions,currentEpoch,ring,identity,permit:authorize},controller.signal)
     const catalog=session.discover()
-    if(!Object.hasOwn(catalog,key)||target==='reports'&&catalog[key].annotations?.readOnlyHint!==true)deny()
+    if(!Object.hasOwn(catalog,key)||target==='reports'&&operation==='tools/call'&&catalog[key].annotations?.readOnlyHint!==true)deny()
     requireGrant()
   }catch{
     await close().catch(()=>{})

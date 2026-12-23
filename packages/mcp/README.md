@@ -21,3 +21,9 @@ The fixed peer {kind:'stdio',application:'reports'} serves report_net with fixtu
 ## Local Connections dialog
 
 Desktop development uses desktop.mjs to adapt the existing W13 connectionSlot, fixed W06 report peer and independent calculation. The authenticated preload exposes commands without endpoint or transport fields. Explicit consent lives only for the current worker. Revoke closes the slot, cancels work and invalidates pending results. The packaged SDK tree retains its LICENSE and dependency files. This isolated synthetic route has no production identity, cross-account or hosted service qualification.
+
+## Reviewing an invoice source
+
+The local report peer exposes three fixed JSON resources through the standard SDK resources/list and resources/read methods. sources.mjs reuses the W13 peer registration pattern, W06 readInvoice and identifyInvoice. Only an exact match to the locally approved bytes can produce a table. The UI accepts a fixture choice and has no URI or path input. Changing the selection clears the result. Revoke and cancel suppress stale reads.
+
+The authenticated owner path uses a distinct W04 grant bound to the exact URI and operation. A report_net grant alone cannot read the resource. Owner policies using connectAuthorized directly must authorize resources/read separately from tools/call. See acceptance/W13.authority.test.mjs and acceptance/W13.desktop.test.mjs. This checks the three bundled synthetic files only. No user files, external services or production claims.

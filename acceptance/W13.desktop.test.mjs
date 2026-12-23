@@ -69,3 +69,21 @@ test('W13 missing isolated stage reports unavailable without trying another tran
     if(original!==undefined)process.env.ZEBOT_MCP_STAGE=original
   }
 })
+
+test('W13 desktop source review reads one fixed resource and rejects supplied URIs',stage,async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  const command={...invoke,op:'source',fixture:'report-02'}
+  assert.deepEqual(await run(command),denied('disconnected'))
+  assert.deepEqual(await run({op:'connect'}),connected)
+  assert.deepEqual(await run({...command,uri:'file:///other'}),denied('unavailable'))
+  const pending=run(command)
+  assert.deepEqual(await run({op:'cancel'}),denied('cancelled'))
+  assert.deepEqual(await pending,denied('cancelled'))
+  const reply=await run(command)
+  assert.deepEqual(reply.source,{fixture:'report-02',currency:'SAR',scale:2,rows:[['C',11010,1005],['D',2200,200],['E',500,500]]})
+  const inFlight=run(command)
+  await run({op:'revoke'})
+  assert.deepEqual(await inFlight,denied('revoked'))
+  assert.deepEqual(await run(command),denied('revoked'))
+})

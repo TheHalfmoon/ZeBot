@@ -124,3 +124,6 @@
 #chat .z-reference{margin-block:12px;padding-inline-start:14px;border-inline-start:2px solid var(--accent);overflow-wrap:anywhere}
 #chat .z-reference small,#chat .z-reference strong{display:block;margin-block:6px}
 #chat .z-reference .z-mismatch{font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#connectionRows{width:100%;text-align:start;font-variant-numeric:tabular-nums}
+#connectionRows :is(th,td){padding:6px;text-align:start;border-block-end:1px solid var(--line)}
+#connectionRows caption{text-align:start;margin-block-end:10px}

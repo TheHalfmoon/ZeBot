@@ -140,3 +140,28 @@ test('W13 reconnect never revives a previously expired operation after clock rol
   access.now=()=>1000
   await assert.rejects(openLocalOperation(access,echo),/Denied/)
 })
+
+const source={operation:'resources/read',name:'zebot://reports/report-02',input:{}}
+test('W13 invoice resources require exact identifiers and verified local bytes',async()=>{
+  const {invoiceSource,verifySource}=await import('../packages/mcp/sources.mjs')
+  const item=invoiceSource(source.name)
+  assert.deepEqual(verifySource(source.name,{contents:[item]}).rows[0],['C',11010,1005])
+  for(const value of [{...item,text:item.text+' '},{...item,uri:source.name+'#edit'},{...item,blob:'extra'}])
+    assert.throws(()=>verifySource(source.name,{contents:[value]}))
+  for(const name of [source.name+'/..',source.name+'?query','file:///report-02','zebot://reports/report-04'])
+    assert.throws(()=>localScope(setup().identity,{...source,name}))
+})
+test('W13 owner resource access cannot switch invoices, use a tool or survive revocation',staged,async t=>{
+  const operation=await openLocalOperation(setup(source),source)
+  t.after(()=>operation.close())
+  assert.deepEqual(Object.keys(await operation.discover()),['resources/'+source.name])
+  assert.equal((await operation.invoke(source)).fixture,'report-02')
+  await assert.rejects(operation.invoke({...source,name:'zebot://reports/report-01'}))
+  const second=await openLocalOperation(setup(source),source)
+  t.after(()=>second.close())
+  await assert.rejects(second.invoke(report))
+  const third=await openLocalOperation(setup(source),source)
+  t.after(()=>third.close())
+  await third.revoke()
+  await assert.rejects(third.invoke(source))
+})
