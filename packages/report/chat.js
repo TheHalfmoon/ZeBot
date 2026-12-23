@@ -384,7 +384,7 @@
       if(template){
         template.add(new Option(tr('Blank assistant','مساعد فارغ'),''))
         for(const [role,title] of templates)template.add(new Option(title,role))
-        for(const b of state.bots)template.add(new Option(tr('Copy instructions from ','نسخ تعليمات ')+b.name+' · '+b.model,'copy/'+b.id))
+        for(const b of state.bots)template.add(new Option(tr('Copy instructions from ','نسخ تعليمات ')+b.name+' · '+providers[b.provider]+' · '+b.model+' · '+b.id.slice(0,8),'copy/'+b.id))
         template.onchange=()=>{
           const copy=state.bots.find(b=>'copy/'+b.id===template.value)
           const item=templates.find(t=>t[0]===template.value)
@@ -479,7 +479,9 @@
       const restore=button(dialog,'chatImport',()=>perform({op:'import',id:t.id,data:area.value}),'z-primary',
         tr('Import into a new chat with ','استيراد إلى محادثة جديدة مع ')+t.name)
       restore.disabled=true
-      area.oninput=()=>{restore.disabled=!area.value.trim();show.disabled=!!area.value}
+      const available=!!t.model&&!t.disconnected
+      if(!available)note.textContent=tr('Choose a connected model before importing.','اختر نموذجًا متصلًا قبل الاستيراد.')
+      area.oninput=()=>{restore.disabled=!available||!area.value.trim();show.disabled=!!area.value}
       add(dialog,'small','','',tr('Future messages can share this history with the selected local model. Nothing is sent on import.','قد تشارك الرسائل اللاحقة هذا السجل مع النموذج المحلي. لا يتم الإرسال عند الاستيراد.')+' '+t.model)
     },'',tr('Import or export chat','استيراد أو تصدير المحادثة'))
     button(dialog,'chatDelete',()=>{
@@ -573,6 +575,7 @@
       if(user)lastUser=index
       const row=add(messages,'article','',user?'z-user':'z-bot')
       const heading=add(row,'strong','','',user?tr('You','أنت'):state.current.bot.name)
+      if(msg.imported)heading.textContent=user?tr('Imported question','سؤال مستورد'):tr('Imported reply','رد مستورد')
       if(msg.interrupted)heading.append(tr(' · Interrupted',' · انقطع الرد'))
       const body=add(row,'div','','z-content')
       if(user){body.dir='auto';body.textContent=msg.content}

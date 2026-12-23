@@ -69,3 +69,10 @@ export const fold = (value: string) =>
   value.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').toLowerCase();
 export const foldQuote = (value: string) =>
   fold(value.replace(/[“”«»„‟]/g, '"').replace(/[‘’‚‛‹›]/g, "'"));
+
+// W12 credentialLabel adapted for document and chat text. Allow discussion
+// of credential management but reject obvious assignments and auth headers.
+export function sensitiveText(...values:string[]){
+  return unsafe(...values)||values.some(value=>
+    /\b(?:(?:basic|bearer)\s+[^\s]{4,}|(?:password|token|api[-_ ]?key|secret|authorization|cookie|credential)["']?\s*[:=]\s*\S)/i.test(value))
+}

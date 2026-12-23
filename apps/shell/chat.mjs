@@ -7,7 +7,7 @@ import {DatabaseSync} from 'node:sqlite'
 import {randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {calculateReport,verifyReport,identifyInvoice} from '../../packages/report/index.ts'
-import {unsafe} from '../../packages/memory/indexer.ts'
+import {sensitiveText as unsafe} from '../../packages/memory/indexer.ts'
 import {references} from '../../packages/report/documents.mjs'
 import {readInvoice} from '../../packages/report/reader.ts'
 import {join} from 'node:path'
@@ -134,7 +134,7 @@ export function openChat(root){
   // W30 recent(before) projection. Zero-based offsets map to one-based SQL seq.
   function page(id,before=Number.MAX_SAFE_INTEGER){
     if(!Number.isSafeInteger(before)||before<1)throw Error('Invalid cursor')
-    const rows=db.prepare('SELECT seq,payload FROM turns WHERE scope=? AND seq<=? ORDER BY seq DESC LIMIT 50')
+    const rows=db.prepare('SELECT seq,payload FROM turns WHERE scope=? AND seq<=? ORDER BY seq DESC LIMIT 51')
       .all(id,before).reverse()
     if(before!==Number.MAX_SAFE_INTEGER&&rows.at(-1)?.seq!==before)throw Error('Stale cursor')
     const messages=rows.map(row=>{
@@ -150,6 +150,7 @@ export function openChat(root){
       const reference=references(messages[i-1].content,messages[i].content)
       if(reference)messages[i].reference=reference
     }
+    if(rows.length===51){rows.shift();messages.shift()}
     return {offset:rows.length?rows[0].seq-1:0,messages}
   }
   // Model input is independent from whichever page the renderer has loaded.
@@ -192,9 +193,10 @@ export function openChat(root){
       const turns=[]
       let size=0
       for(const row of db.prepare('SELECT payload FROM turns WHERE scope=? ORDER BY seq').iterate(current.id)){
-        size+=Buffer.byteLength(row.payload)
+        const {imported:origin,...message}=JSON.parse(row.payload)
+        size+=Buffer.byteLength(JSON.stringify(message))
         if(size>transferLimit||turns.length===10000)throw Error('Limit')
-        turns.push(JSON.parse(row.payload))
+        turns.push(message)
       }
       const data=JSON.stringify(portable({format:'ZeBot.chat.v1',title:current.title,draft,turns}))
       if(Buffer.byteLength(data)>transferLimit)throw Error('Limit')
@@ -223,11 +225,12 @@ export function openChat(root){
       if(running!==(op==='finish'||op==='abort'))throw Error('Generation state changed')
       switch(op){
         case 'import':{
-          if(command.id!==id||typeof command.data!=='string'||Buffer.byteLength(command.data)>transferLimit)
+          if(!bot.model||current.disconnected||command.id!==id||typeof command.data!=='string'||Buffer.byteLength(command.data)>transferLimit)
             throw Error('Invalid transfer')
           const copy=portable(JSON.parse(command.data))
+          if(Buffer.byteLength(JSON.stringify(copy))>transferLimit)throw Error('Limit')
           const target=create(bot,copy.title)
-          copy.turns.forEach((turn,i)=>append(target,i+1,turn))
+          copy.turns.forEach((turn,i)=>append(target,i+1,{...turn,imported:true}))
           if(copy.draft)db.prepare('INSERT INTO drafts VALUES(?,?,?)').run(key(target),copy.turns.length,copy.draft)
           break
         }

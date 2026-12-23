@@ -227,6 +227,8 @@ module.exports=async function(view,folder,phase){
       await fill('chatTransferData',data)
       await click('#chatImport')
       await wait('fresh imported thread',s=>s.ready&&!s.dialog&&s.threads===before.threads+1)
+      if(!await dom(()=>Array.from(document.querySelectorAll('#chatMessages article strong:first-child'))
+        .filter(el=>el.parentElement.tagName==='ARTICLE').every(el=>el.textContent.startsWith('Imported'))))throw Error('Missing imported origin')
       if(history!==await digest())throw Error('Imported transcript changed')
       record('chat round trip',{history,turns:before.count,image:await capture('imported')})
       report.completed=true

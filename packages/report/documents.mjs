@@ -2,7 +2,7 @@
 // Return plain text for explicit quotation. Never issue a reusable file handle.
 import {basename,extname,isAbsolute} from 'node:path'
 import {readInvoice,MAX_INPUT} from './reader.ts'
-import {unsafe} from '../memory/indexer.ts'
+import {sensitiveText as unsafe} from '../memory/indexer.ts'
 import extensions from './extensions.cjs'
 
 export function documents(paths){
