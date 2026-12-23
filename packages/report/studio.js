@@ -273,6 +273,12 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     function setPool(ids,row){
       activePool=ids?ids.map(id=>bots.find(b=>b.id===id)):bots
       rosterRef=row?{id:row.id,revision:row.revision}:undefined
+      thread.open=false
+      thread.hidden=!row
+      historyList.replaceChildren()
+      draft.value=messageStatus.textContent=''
+      audienceChoice.replaceChildren(new Option(tr('All active members','كل المشاركين النشطين'),''))
+      for(const b of activePool)audienceChoice.add(new Option('@'+displayName(b)+' · '+route(b),b.id))
       groupLead=row?.lead
       leave.hidden=!row
       leave.textContent=row?row.title+tr(' · Show all assistants',' · إظهار جميع المساعدين'):''
@@ -280,17 +286,79 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       syncAssignments()
       updateMembers()
     }
+    const thread=add(panel,'details','teamThread')
+    thread.hidden=true
+    add(thread,'summary','','',tr('Group messages','رسائل الفريق'))
+    add(thread,'small','','',tr('Messages stay local until you select them for a task. Every contributor and the lead must be on the recipient list. Team edits start a new history.','تبقى الرسائل محلية حتى تختارها لمهمة. يجب أن تشمل قائمة المستلمين جميع المشاركين والقائد. تعديل الفريق يبدأ سجلًا جديدًا.'))
+    const historyList=add(thread,'div','groupPosts')
+    const audienceChoice=input(thread,tr('Message audience','مستلمو الرسالة'),'select','groupAudience')
+    const draft=input(thread,tr('Message','رسالة'),'textarea','groupMessage',4096)
+    const post=button(thread,'groupPost',()=>loadThread(true),'',tr('Save message','حفظ الرسالة'))
+    const messageStatus=add(thread,'small','groupMessageStatus')
+    messageStatus.setAttribute('role','status')
+    const picked=()=>[...historyList.querySelectorAll('input:checked')].map(el=>Number(el.value))
+    let threadBusy=false
+    async function loadThread(send=false){
+      const target=rosterRef
+      if(!target||threadBusy||running||loading)return
+      threadBusy=true
+      controls()
+      try{
+        if(send){
+          const recipients=audienceChoice.value?[audienceChoice.value]:activePool.map(b=>b.id)
+          await api.team({op:'messagePost',...target,recipients,text:draft.value.trim()})
+          if(rosterRef!==target)return
+          draft.value=''
+        }
+        const rows=await api.team({op:'messageList',...target})
+        if(rosterRef!==target||!panel.isConnected)return
+        const active=picked()
+        historyList.replaceChildren()
+        for(const row of rows){
+          const label=add(historyList,'label')
+          const check=add(label,'input')
+          check.type='checkbox'
+          check.value=String(row.seq)
+          check.dataset.audience=JSON.stringify(row.recipients)
+          check.checked=active.includes(row.seq)
+          check.onchange=controls
+          add(label,'small','','',tr('You → ','أنت ← ')+row.recipients.map(id=>'@'+displayName(activePool.find(b=>b.id===id))).join(' · '))
+          add(label,'div','','studio-content',row.text).dir='auto'
+          if(row.recipients.length===1){
+            button(historyList,'',()=>{
+              applyProposal({ids:row.recipients,lead:row.recipients[0],strategy:'quick',task:task.value,assignments:{}})
+              for(const el of historyList.querySelectorAll('input'))el.checked=el===check
+              controls()
+              task.focus()
+            },'group-direct',tr('Ask this assistant privately','اسأل هذا المساعد على انفراد'))
+          }
+        }
+        messageStatus.textContent=rows.length?tr('Select messages to include in this task.','اختر الرسائل التي تريد تضمينها في المهمة.'):tr('No messages yet.','لا رسائل بعد.')
+      }catch{messageStatus.textContent=tr('Unable to load or save. Check the team and avoid sensitive data.','تعذر التحميل أو الحفظ. راجع الفريق وتجنب المعلومات الحساسة.')}
+      finally{threadBusy=false;controls()}
+    }
+    thread.ontoggle=()=>{if(thread.open)void loadThread()}
+    draft.oninput=controls
+    const scopeNote=add(panel,'small','teamScope')
     const task=input(panel,tr('Task','المهمة'),'textarea','teamTask',8192)
+    const preview=add(panel,'aside','teamCalculator','ze-check')
+    preview.hidden=true
     const choices=add(panel,'div','','studio-fields')
     const strategy=input(choices,tr('Strategy','الاستراتيجية'),'select','teamStrategy')
     for(const [key,title] of [['smart',tr('Smart','ذكي')],['quick',tr('Quick','سريع')],['team',tr('Team','فريق')],['council',tr('Council','مجلس')]])
       strategy.add(new Option(title,key))
     const suggest=button(choices,'teamSuggest',()=>{
+      if(strategy.value==='smart'&&!picked().length&&window.zeVerify.render(preview,task.value,'',[],tr)){
+        notice.textContent=tr('Calculated locally. No model was called.','حُسبت النتيجة محليًا دون استدعاء نموذج.')
+        preview.scrollIntoView({block:'center'})
+        return
+      }
       const plan=window.proposeTeam(activePool,task.value,strategy.value,document.documentElement.lang==='ar')
       if(plan){if(groupLead&&plan.strategy!=='quick')plan.lead=groupLead;proposedStrategy=strategy.value;notice.textContent='';applyProposal(plan)}
     },'',tr('Suggest a team','اقتراح فريق'))
     let proposedTask,proposedStrategy
     function applyProposal(plan){
+      preview.hidden=true
       proposedTask=plan.task===undefined?task.value:undefined
       strategy.value=plan.strategy
       for(const c of checks)c.check.checked=plan.ids.includes(c.bot.id)
@@ -340,6 +408,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     strategy.onchange=()=>{proposedStrategy=strategy.value;controls()}
     mode.onchange=controls
     task.oninput=()=>{
+      preview.hidden=true
       if(proposedTask!==undefined&&task.value!==proposedTask){
         proposedTask=undefined
         strategy.value=proposedStrategy
@@ -352,7 +421,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     }
     const hint=add(panel,'small','teamHint')
     const actions=add(panel,'div','','studio-actions')
-    const start=button(actions,'teamStart',()=>request({op:'start',roster:rosterRef,ids:selected().map(b=>b.id),
+    const start=button(actions,'teamStart',()=>request({op:'start',contextSeqs:picked(),roster:rosterRef,ids:selected().map(b=>b.id),
       strategy:strategy.value,assignments:focuses(),lead:strategy.value==='quick'?selected()[0].id:lead.value,task:task.value.trim(),mode:mode.value}),'z-primary',tr('Start task','بدء المهمة'))
     const stop=button(actions,'teamStop',()=>request({op:'stop',id:displayed.id,revision:displayed.revision}),'z-danger',tr('Stop team','إيقاف الفريق'),'stop')
     const reload=button(actions,'teamRefresh',()=>request({op:'status'}),'',tr('Refresh','تحديث'),'retry')
@@ -383,6 +452,8 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     const steps=add(panel,'ol','teamSteps')
     const final=add(panel,'div','teamFinal')
     add(final,'h3','','',tr('Combined answer','الإجابة الموحّدة'))
+    const verification=add(final,'aside','teamVerify','ze-check')
+    const proposal=add(final,'h4','','',tr('Model proposal · Unverified','اقتراح النموذج · غير متحقق منه'))
     const answer=add(final,'div','teamAnswer','studio-content')
     answer.dir='auto'
     const figures=add(final,'details','teamFigures')
@@ -424,7 +495,9 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       lead.disabled=locked||quick||lead.options.length<2
       lead.parentElement.hidden=quick
       assignments.inert=locked
-      suggest.disabled=locked||!task.value.trim()||lead.options.length<2
+      const deterministic=auto&&!picked().length&&!!window.zeVerify.compute(task.value)
+      suggest.textContent=deterministic?tr('Calculate locally','احسب محليًا'):tr('Suggest a team','اقتراح فريق')
+      suggest.disabled=locked||!task.value.trim()||(!deterministic&&lead.options.length<2)
       const ready=count>=(council?2:1)&&count<=(quick?1:16)
       const calls=count+(quick?0:council?2:1)
       guide.textContent=auto?tr('Describe the work and select Suggest a team. Review the proposed mode and recipients before starting.','صف العمل واختر اقتراح فريق. راجع الوضع والمستلمين قبل البدء.'):
@@ -434,7 +507,17 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       hint.textContent=lead.options.length<2?tr('Configure a local assistant first.','أعدّ مساعدًا محليًا أولاً.'):
         auto?'':!ready?(quick?tr('Select exactly one assistant.','اختر مساعدًا واحدًا.'):council?tr('Select 2 to 16 contributors.','اختر من ٢ إلى ١٦ مشاركًا.'):tr('Select 1 to 16 contributors.','اختر من ١ إلى ١٦ مشاركًا.')):
         tr('Local calls · ','طلبات محلية · ')+calls+tr(' · Maximum output tokens · ',' · الحد الأقصى لرموز الإخراج · ')+(calls*2048)+tr(' · Maximum concurrent requests · ',' · الحد الأقصى للطلبات المتزامنة · ')+(mode.value==='parallel'?Math.min(2,count):1)
-      start.disabled=locked||groupBusy||unavailable||auto||!ready||(!quick&&!lead.value)||!task.value.trim()
+      thread.inert=locked||threadBusy
+      post.disabled=!draft.value.trim()
+      const recipients=new Set(selected().map(b=>b.id))
+      if(!quick&&lead.value)recipients.add(lead.value)
+      const invalid=[...historyList.querySelectorAll('input:checked')].some(el=>{
+        const permitted=JSON.parse(el.dataset.audience)
+        return [...recipients].some(id=>!permitted.includes(id))
+      })
+      scopeNote.textContent=!picked().length?'':invalid?tr('Selected messages cannot go to all recipients. Change the team or deselect the messages.','لا يجوز إرسال الرسائل المختارة لكل المستلمين. عدّل الفريق أو ألغِ الاختيار.'):
+        tr('Included messages · ','الرسائل المرفقة · ')+picked().length+' → '+activePool.filter(b=>recipients.has(b.id)).map(displayName).join(' · ')
+      start.disabled=locked||threadBusy||invalid||picked().length>16||groupBusy||unavailable||auto||!ready||(!quick&&!lead.value)||!task.value.trim()
       start.hidden=running
       stop.hidden=!running
       stop.disabled=loading
@@ -457,8 +540,8 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         shareUpdate.checked=false
         disclosure.hidden=result.strategy==='quick'||!result.steps.length
         audience.textContent=disclosure.hidden?'':tr(
-          'The lead receives replies that may repeat your change. Also send the exact change to the lead for this run · ',
-          'يتلقى القائد الردود التي قد تكرر تعديلك. أرسل نص التعديل أيضًا إلى القائد لهذه المهمة · ')+participant(result.steps.at(-1))
+          'Share the change and its reply with the lead. Leave unchecked to withhold both from review · ',
+          'شارك التعديل والرد مع القائد. اترك الخيار دون تحديد لحجبهما عن المراجعة · ')+participant(result.steps.at(-1))
         focus.value=result.steps[0]?.assignment||''
       }
       if(!result.running){
@@ -468,7 +551,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
           add(remaining,'span','','studio-content',participant(step)+' · '+delivery(step)+' · '+step.assignment).dir='auto'
         }
         if(result.strategy!=='quick'&&result.steps.some(s=>s.corrected))
-          add(remaining,'small','','',tr('Replies may repeat changes to the lead · ','قد تكرر الردود التعديلات للقائد · ')+participant(result.steps.at(-1)))
+          add(remaining,'small','','',tr('Only shared corrections and replies reach the lead · ','يتلقى القائد التعديلات والردود المصرح بمشاركتها فقط · ')+participant(result.steps.at(-1)))
       }
       running=result.running
       status.dataset.running=String(running)
@@ -503,6 +586,9 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         if(details.lastChild.textContent!==item.text)details.lastChild.textContent=item.text||''
       })
       final.firstChild.textContent=result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
+      const scoped=result.context?.length||list.some(s=>s.corrected)
+      const checked=result.answer&&window.zeVerify.render(verification,scoped?'':result.task,result.answer,list.filter(s=>s.corrected).map(s=>s.assignment),tr)
+      if(checked)final.firstChild.textContent=tr('Checked result','النتيجة المحسوبة')
       figures.replaceChildren()
       figures.open=false
       const comparison=result.answer&&list.length>1&&window.proposeTeam.figures(result.task,list)
@@ -529,7 +615,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         add(updates,'div','','studio-content',step.assignment).dir='auto'
       }
       answer.textContent=result.answer||''
-      save.hidden=saveName.parentElement.hidden=!result.steps[0]?.binding
+      save.hidden=saveName.parentElement.hidden=!!result.context?.length||list.some(s=>s.corrected&&!s.shareWithLead)||!result.steps[0]?.binding
       final.hidden=!result.answer
       if(result.error==='BUDGET')status.textContent=tr('The local model budget was exhausted.','نفدت ميزانية النموذج المحلي.')
       if(result.error==='MODEL_UNAVAILABLE')status.textContent=tr('Check that the selected model is available.','تحقق من توفر النموذج المحدد.')
@@ -545,6 +631,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         if(token!==serial||!panel.isConnected||!dialog.open)return
         const started=command.op==='start'
         const finished=running&&!result.running
+        if(started)for(const el of historyList.querySelectorAll('input'))el.checked=false
         display(result)
         if(started||finished||command.id){
           const destination=result.answer?final:status

@@ -1,4 +1,6 @@
 // Reuse W30 private store and W11 loopback routes. Only this owner finishes a turn.
+import '../../packages/report/calculate.js'
+import '../../packages/report/verify.js'
 import {openChat} from './chat.mjs'
 import {reserveLocal} from '../../packages/teams/desktop.mjs'
 import * as local from '../../packages/teams/local.mjs'
@@ -23,6 +25,7 @@ export function controller(root,emit,adapter=local){
     for(let i=turns.length-2;i>0&&messages.length<511;i--){
       const reply=turns[i],question=turns[i-1]
       if(reply.role!=='assistant'||reply.interrupted||question.role!=='user'||question.interrupted)continue
+      if(globalThis.zeVerify.compute(question.content))continue
       bytes+=Buffer.byteLength(JSON.stringify([question,reply]))
       if(bytes>900000||reply.content.length>262144)break
       messages.unshift(question,reply)
@@ -60,6 +63,15 @@ export function controller(root,emit,adapter=local){
     }
     const state=store.run(command)
     if(['start','retry'].includes(command.op)){
+      const input=store.context().at(-1)?.content
+      const checked=input&&globalThis.zeVerify.compute(input)
+      if(checked){
+        const ar=/[\u0600-\u06ff]/.test(input)
+        const output=[checked.value,checked.unit].filter(Boolean).join(' ')+
+          '\n'+(ar?'حساب مستقل':'Ze Verify')+' · '+checked.expression+
+          (checked.conflict?'\n'+(ar?'تتعارض المذكرة مع البنود':'Conflicting memo')+' · '+checked.memo+' '+checked.memoUnit:'')
+        return store.run({op:'finish',text:output})
+      }
       active={abort:new AbortController(),text:''}
       void stream(state,active)
     }

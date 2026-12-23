@@ -249,7 +249,7 @@ test('a correction during synthesis reruns only one specialist and all dependent
   assert.equal(calls.length,6)
   assert.equal(calls[3].signal.aborted,true)
   assert.match(JSON.stringify(calls[4].messages),/Sunday/)
-  assert.doesNotMatch(JSON.stringify(calls[5].messages),/reply 2|stale synthesis|Sunday/)
+  assert.doesNotMatch(JSON.stringify(calls[5].messages),/reply 2|reply 5|stale synthesis|Sunday/)
   assert.deepEqual(state.steps.map(s=>s.text),['reply 1','reply 5','reply 3','reply 6'])
 })
 test('resumption requires matching configuration and cannot repeat completed local work',async t=>{
@@ -372,4 +372,27 @@ test('W11 releases only the selected correction to Council, never to siblings or
   }
   run({op:'save',id,title:'Recheck'})
   assert.doesNotMatch(JSON.stringify(run({op:'restore',id})),/shareWithLead|userUpdates/)
+})
+
+test('W11 a private message cannot reach a different reviewer, workflow or later run',async t=>{
+  const calls=[]
+  const {run,final,restart}=setup(t,{async generate({messages}){calls.push(messages);return 'ack'}})
+  const {id,revision}=run({op:'rosterSave',title:'Design',ids:task.ids,lead:'two',paused:[]})
+  const roster={id,revision}
+  const {seq}=run({...roster,op:'messagePost',text:'indigo canary',recipients:['one']})
+  restart()
+  const start={...task,roster,ids:['one'],contextSeqs:[seq]}
+  assert.throws(()=>run(start))
+  assert.throws(()=>run({...start,ids:['one','two'],lead:'one'}))
+  assert.throws(()=>run({...start,roster:undefined}))
+  const first=final()
+  run({...start,strategy:'quick',lead:'one'})
+  const result=await first
+  assert.equal(calls.length,1)
+  assert.match(JSON.stringify(calls[0]),/indigo canary/)
+  assert.throws(()=>run({op:'save',id:result.id,title:'copy'}))
+  const second=final()
+  run({...start,contextSeqs:[]})
+  await second
+  assert.doesNotMatch(JSON.stringify(calls.slice(1)),/indigo canary/)
 })

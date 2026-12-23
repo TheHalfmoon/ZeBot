@@ -1,0 +1,41 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import '../packages/report/calculate.js'
+import '../packages/report/verify.js'
+const {compute,claims,inspect}=globalThis.zeVerify
+const original=JSON.parse(readFileSync(new URL('../docs/zebot/execution/desktop-0137/chat-reopen.json',import.meta.url),'utf8'))
+const {task,answer}=original.events.find(e=>e.step==='council results')
+test('Ze Verify keeps the independent invoice total through the recorded $340 failure',()=>{
+  const check=inspect(task,answer)
+  assert.equal(check.result.value,'42')
+  assert.equal(check.result.unit,'units')
+  assert.equal(check.result.memo,'45')
+  for(const issue of ['conflict','format','extra','unit'])assert.ok(check.issues.includes(issue),issue)
+  for(const proposal of ['42 is correct. Then $340','87, 87, 87','47 then 42','42. The memo says 45.']){
+    assert.equal(inspect(task,proposal).result.value,'42')
+  }
+  assert.equal(compute('Invoice lines 17 and 25 units. A memo claims 042 unit.').conflict,false)
+  assert.equal(compute('بنود الفاتورة: ١٧ و٢٥ وحدات').value,'42')
+})
+test('Ze Verify refuses unsupported invoice interpretations and ambiguous dates',()=>{
+  for(const input of ['Invoice lines list 17 and units.','Invoice lines list 17 kg and 25 g.',
+    'Invoice lines list 17 and 25 units. Also discount 50%.','USD 2 + EUR 3','2026-02-29 + 1 day',
+    '2025 - 03 - 05','01 - 02 - 2025','2025-06','2025/ 3/ 5','02/03/2026','1/0'])assert.equal(compute(input),null,input)
+  assert.ok(inspect('١٢/٠٤/٢٠٢٦','').issues.includes('date'))
+  assert.equal(compute('2028-02-28 + 1 day').value,'2028-02-29')
+  const fold=['05','06'].map(h=>compute('2026-11-01T'+h+':30Z in America/New_York'))
+  assert.equal(fold[0].value,fold[1].value)
+  assert.notEqual(fold[0].unit,fold[1].unit)
+})
+test('Ze Verify screens numerical context, unsupported citations, actions and stale corrections',()=>{
+  const [item]=claims('1. Price $340 [memo]')
+  assert.equal(item.value,'340')
+  assert.equal(item.unit,'$')
+  assert.deepEqual(item.refs,['[memo]'])
+  for(const flag of ['citation','action'])assert.ok(inspect('Check','Paid [invoice]').issues.includes(flag))
+  assert.ok(inspect('15% of 80','10').issues.includes('missing'))
+  assert.ok(inspect('17+25','42',['Use 2']).issues.includes('correction'))
+  assert.equal(inspect('17+25','43',['Use 26 instead of 25']).result,null)
+  assert.equal(inspect('17+25','42. No action taken.').issues.includes('missing'),false)
+})

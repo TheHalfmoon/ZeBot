@@ -24,6 +24,7 @@ module.exports=async function(view,folder,phase){
     if(!get('chatPrompt'))return {}
     return {
       revisionCount:get('botVersions')?.querySelectorAll('details').length,botNames:get('chatBots')?.textContent,
+      posts:get('groupPosts')?.textContent,messageStatus:get('groupMessageStatus')?.textContent,
       rosterReady:get('teamGroups')?.open&&!get('teamGroups').inert&&get('teamShelf').dataset.loaded==='true',teams:get('teamShelf')?.textContent,
       savedNotice:get('teamNotice')?.textContent,library:get('teamLibrary')?.textContent,task:get('teamTask')?.value,
       deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
@@ -153,8 +154,14 @@ module.exports=async function(view,folder,phase){
   })))
   async function compareModes(){
     const task='Calculate the total. Invoice lines list 17 and 25 units. A memo claims 45. Review the contradiction using only this evidence. Start with the correct total, then briefly explain.'
+    await fill('teamStrategy','smart')
+    await fill('teamTask',task)
+    await click('#teamSuggest')
+    const smart=await dom(()=>document.getElementById('teamCalculator').innerText)
+    if(!smart.includes('42 units')||!smart.includes('45')||!smart.includes('conflicts'))throw Error('Missing smart verification')
+    record('deterministic route',{task,smart,image:await capture('smart')})
     for(const strategy of ['quick','council']){
-      const requested=strategy==='quick'?'quick':'smart'
+      const requested=strategy
       await fill('teamStrategy',requested)
       await fill('teamTask',task)
       await click('#teamSuggest')
@@ -182,7 +189,10 @@ module.exports=async function(view,folder,phase){
         })
         if(figures.length!==5||figures[0][1]!=='17 · 25 · 45')throw Error('Missing figure comparison')
       }
-      record(strategy+' results',{task,steps,answer,elapsedMs,expected,figures,
+      const verified=await dom(()=>document.getElementById('teamVerify').innerText)
+      if(!verified.includes('42 units')||!verified.includes('conflicts'))throw Error('Model displaced calculation')
+      await dom(()=>document.getElementById('teamVerify').scrollIntoView({block:'center'}))
+      record(strategy+' results',{verified,task,steps,answer,elapsedMs,expected,figures,
         startsWithTotal:/^\s*(?:\*\*)?42\b/.test(answer),mentionsMemoTotal:/\b45\b/.test(answer),
         image:await capture(strategy+'-answer')})
       const roles=strategy==='quick'?['Quick']:['Independent proposal','Independent proposal','Critique','Reconciliation']
@@ -231,7 +241,16 @@ module.exports=async function(view,folder,phase){
     await click('#groupSave')
     await wait('saved people',s=>s.teams?.includes('Weekly reviewers'))
     record('team saved without task',{image:await capture('roster')})
-    await click('#teamGroups summary')
+    await click('#teamShelf .group-use')
+    await wait('message room ready',s=>s.savedNotice?.startsWith('Team loaded'))
+    await click('#teamThread summary')
+    await wait('thread ready',s=>s.messageStatus?.startsWith('No messages'))
+    await fill('groupAudience',lead)
+    await fill('groupMessage','Use a blue cover for the weekly notebook.')
+    await click('#groupPost')
+    await wait('addressed message saved',s=>s.posts?.includes('blue cover'))
+    record('addressed message',{image:await capture('message')})
+    await click('#groupLeave')
     await compareModes()
     await click('#teamClose')
     const example='# Example notebook\nInventory code '+randomInt(100000,1000000)
@@ -271,7 +290,7 @@ module.exports=async function(view,folder,phase){
       await wait('task recovered after relaunch',s=>s.recover&&s.teamRev==='2'&&s.team==='false')
       await click('#teamRecovery summary')
       const review=await dom(()=>document.getElementById('teamRecovery').textContent)
-      if(!review.includes('Shared with the lead')||!review.includes('Sunday')||!review.includes('Replies may repeat'))throw Error('Missing recovery disclosure')
+      if(!review.includes('Shared with the lead')||!review.includes('Sunday')||!review.includes('Only shared corrections'))throw Error('Missing recovery disclosure')
       record('review before resumption',{review,image:await capture('resume')})
       await click('#teamResume')
       await wait('resumption accepted',s=>s.teamRev==='3')
@@ -347,7 +366,7 @@ module.exports=async function(view,folder,phase){
       await fill('teamCorrectMember','1')
       await fill('teamCorrection','Move the review to Sunday.')
       const audience=await dom(()=>document.getElementById('teamShareUpdate').parentElement.textContent)
-      if(!audience.includes('may repeat')||!audience.includes('11435'))throw Error('Missing lead disclosure')
+      if(!audience.includes('withhold both')||!audience.includes('11435'))throw Error('Missing lead disclosure')
       record('correction audience',{audience,image:await capture('audience')})
       await click('#teamShareUpdate')
       await click('#teamCorrect')
@@ -382,6 +401,11 @@ module.exports=async function(view,folder,phase){
         if(!await dom(()=>document.getElementById('teamStrategy').value==='team'&&
           document.getElementById('teamLead').value===document.querySelector('#teamMembers input:checked').value&&
           [...document.querySelectorAll('#teamAssignments textarea')].every(el=>!el.value)))throw Error('Unexpected team defaults')
+        await click('#teamThread summary')
+        await wait('addressed message recovered',s=>s.posts?.includes('blue cover'))
+        await click('.group-direct')
+        await wait('single recipient',s=>s.strategy==='quick')
+        record('private draft after restart',{image:await capture('private-draft')})
         await fill('teamTask','Compare two options')
         await click('#teamSuggest')
         if(!await dom(()=>document.querySelectorAll('#teamMembers input:checked').length===1&&

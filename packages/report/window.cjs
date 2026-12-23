@@ -20,7 +20,7 @@ if(!smoke&&!chatSmoke&&!app.requestSingleInstanceLock())app.exit(0)
 app.disableHardwareAcceleration()
 app.commandLine.appendSwitch('disable-background-networking')
 const page=pathToFileURL(join(__dirname,'report.html')).href
-const allowed=new Set(['report.html','report.js','report.css','chat.js','chat.css','documents.js','studio.js','studio.css','templates.js','templates.css','planner.js'].map(file=>pathToFileURL(join(__dirname,file)).href))
+const allowed=new Set(['report.html','report.js','report.css','chat.js','chat.css','documents.js','studio.js','studio.css','templates.js','templates.css','planner.js','calculate.js','verify.js'].map(file=>pathToFileURL(join(__dirname,file)).href))
 let window,busy=false,child,pending,blocked=0,rss=0
 const timings=[]
 function release(value){

@@ -79,3 +79,13 @@
 #teamFigures{margin-block:12px;overflow-wrap:anywhere}
 #teamFigures summary{cursor:pointer;color:var(--accent)}
 #teamFigures>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:8px;border-block-end:1px solid var(--line)}
+.ze-check{border:1px solid var(--accent);border-radius:14px;margin-block:12px;padding:14px;overflow-wrap:anywhere}
+.ze-check .ze-value{display:block;font-size:26px;line-height:1.35;margin-block:4px}
+.ze-check .ze-warning{border-inline-start:3px solid currentColor;padding-inline-start:10px;margin-block-start:8px}
+#teamFinal h4{margin-block:16px 6px}
+#teamThread{margin-block:14px}
+#teamThread summary{cursor:pointer}
+#groupPosts{max-height:30vh;overflow:auto}
+#chatDialog #groupPosts input{width:18px;height:18px;min-height:0;accent-color:var(--accent)}
+#groupPosts label{padding:10px;border:1px solid var(--line);border-radius:12px}
+#teamScope:not(:empty){display:block;margin-block:10px}
