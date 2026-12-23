@@ -39,6 +39,7 @@ window.installDocuments=function({chat,button,add,tr,getState,modal,dialog}){
     let docs=[]
     function draw(){
       files.replaceChildren()
+      const checks=window.zeInvoicePreview(docs)
       docs.forEach((doc,index)=>{
         const card=add(files,'article')
         const row=add(card,'div','','z-row')
@@ -49,6 +50,28 @@ window.installDocuments=function({chat,button,add,tr,getState,modal,dialog}){
           ;(files.querySelector('button')||select).focus()
         },'z-icon document-remove',tr('Remove ','إزالة ')+doc.name,'close',true)
         remove.disabled=select.disabled
+        const check=checks[index]
+        if(check){
+          const summary=add(card,'strong','','invoice-summary',
+            tr('Ze Verify · Line subtotal','زي تحقق · مجموع البنود')+' · ')
+          add(summary,'bdi','','',check.id+' · '+check.total+' '+check.code).dir='ltr'
+          if(check.conflict)add(card,'p','','invoice-conflict',tr('Different subtotals or currencies for this invoice ID. Review the files.',
+            'تختلف المجاميع أو العملات لهذا المعرّف. راجع الملفات.'))
+          for(const item of check.rows){
+            const line=add(card,'div','',item.conflict?'invoice-conflict':'',tr('Line ','السطر ')+item.line+' · ')
+            add(line,'bdi','','',item.count+' × '+item.price+' = '+item.value+' '+check.code).dir='ltr'
+            if(item.conflict){
+              add(line,'span','','',tr(' · Conflict with stated amount ',' · اختلاف عن المبلغ المذكور '))
+              add(line,'bdi','','',item.amount).dir='ltr'
+            }
+          }
+          add(card,'small','','',tr('Arithmetic only. Check the source and any taxes or discounts separately.',
+            'الحساب فقط. تحقق من المصدر وأي ضرائب أو خصومات بشكل منفصل.'))
+        }else if(/\.csv$/i.test(doc.name)){
+          add(card,'p','','',tr('Calculation unavailable. Expected a single invoice with literal rows.',
+            'تعذّر الحساب. يلزم ملف فاتورة واحدة بصفوف قيم صريحة.'))
+          add(card,'code','','','invoice,quantity,unit_price,currency,amount').dir='ltr'
+        }
         add(card,'pre','','studio-content',doc.text).dir='auto'
       })
       insert.disabled=select.disabled||!docs.length

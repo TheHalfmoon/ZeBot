@@ -90,7 +90,7 @@ app.whenReady().then(async()=>{
       let input
       if(action==='documents'){
         const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
-        const choice=chatSmoke?{filePaths:[join(testFolder,'example.md')]}:await dialog.showOpenDialog(window,{
+        const choice=chatSmoke?{filePaths:[join(testFolder,'example.md'),join(testFolder,'lines.csv')]}:await dialog.showOpenDialog(window,{
           title:ar?'اختر ملفات تجريبية فقط':'Select disposable test documents only',
           properties:['openFile','multiSelections','dontAddToRecent'],
           filters:[{name:'UTF-8',extensions:require('./extensions.cjs')}]})

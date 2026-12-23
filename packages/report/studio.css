@@ -89,3 +89,5 @@
 #chatDialog #groupPosts input{width:18px;height:18px;min-height:0;accent-color:var(--accent)}
 #groupPosts label{padding:10px;border:1px solid var(--line);border-radius:12px}
 #teamScope:not(:empty){display:block;margin-block:10px}
+#documentList .invoice-summary{display:block;margin-block:10px 6px}
+#documentList .invoice-conflict{border-inline-start:3px solid currentColor;padding-inline-start:10px;font-weight:600;margin-block:6px}

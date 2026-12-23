@@ -636,7 +636,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         if(started||finished||command.id){
           const destination=result.answer?final:status
           requestAnimationFrame(()=>{
-            if(destination.isConnected&&dialog.open)destination.scrollIntoView({block:'center'})
+            if(destination.isConnected&&dialog.open)destination.scrollIntoView({block:destination===final?'start':'center'})
           })
         }
         if(running)timer=setTimeout(()=>request({op:'status'}),750)

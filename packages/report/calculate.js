@@ -164,6 +164,35 @@
     return {value:decimal(value),unit:value.unit,convert}
   }
   const window=globalThis.window||globalThis
+  // W06 calculateReport verifies only approved fixtures. For W30 preview
+  // reuse its all-or-nothing policy and compare literal CSV rows locally.
+  window.zeInvoicePreview=docs=>{
+    const parse=({name,text})=>{
+      if(!/\.csv$/i.test(name))return null
+      const lines=text.replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n')
+      if(text.length>8192||lines.length<2||lines.length>65||
+        lines.shift()!=='invoice,quantity,unit_price,currency,amount')return null
+      const rows=[]
+      let id,code,total='0'
+      for(const line of lines){
+        const match=/^([A-Za-z0-9_-]{1,32}),([1-9]\d{0,8}),((?:0|[1-9]\d{0,11})(?:\.\d{1,3})?),([A-Z]{3}),((?:0|[1-9]\d{0,20})(?:\.\d{1,3})?)$/.exec(line)
+        if(!match)return null
+        const [,invoice,count,price,currency,amount]=match
+        if(!currencies.includes(currency)||id&&(id!==invoice||code!==currency))return null
+        id=invoice
+        code=currency
+        const scale=code==='JPY'?0:code==='KWD'?3:2
+        if([price,amount].some(v=>(v.split('.')[1]||'').length>scale))return null
+        const value=decimal(combine(literal(count),'*',literal(price)))
+        total=decimal(combine(literal(total),'+',literal(value)))
+        rows.push({line:rows.length+2,count,price,value,amount,conflict:value!==decimal(literal(amount))})
+      }
+      return {id,code,total,rows}
+    }
+    const checks=docs.map(parse)
+    return checks.map(check=>check&&({...check,conflict:checks.some(other=>
+      other?.id===check.id&&(other.code!==check.code||other.total!==check.total))}))
+  }
   window.zeCalculate=text=>{
     if(typeof text!=='string'||text.length>512||/[\r\n\u2028\u2029]/.test(text.trim()))return null
     const prefix=/^\s*(?:\/ze(?:bot)?(?=\s|$)|(?:zebot|ze|زي بوت|زيبوت)[،,:])\s*/iu.exec(text)
