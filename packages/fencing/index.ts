@@ -27,3 +27,4 @@ export class LeaseWindow {
 }
 export function factory(){return new LeaseWindow()}
 export {Continuity,statement} from './witness.ts'
+export {advanceSnapshot,ownerSnapshot} from './snapshot.ts'

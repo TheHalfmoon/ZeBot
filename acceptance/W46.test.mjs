@@ -110,3 +110,56 @@ test('Shared witness serializes competing snapshots and isolates workspaces',t=>
     assert.throws(()=>rival.read('missing'),/witness/)
   } finally {rival.close()}
 })
+
+import {cpSync,mkdirSync} from 'node:fs'
+import {openOwner} from '../apps/owner/index.ts'
+import {advanceSnapshot,ownerSnapshot} from '../packages/fencing/snapshot.ts'
+
+test('AW46 whole W05 rollback cannot sign over a newer image at any transfer cut',t=>{
+  const f=setup(t)
+  const root=join(f.path,'..')
+  const image=name=>({database:join(root,name,'data','owner.sqlite'),witnessDirectory:join(root,name,'proof')})
+  const source=image('source'), stale=image('stale'), target=image('target')
+  const workspace='space'
+  for(const part of ['data','proof']) mkdirSync(join(root,'source',part),{recursive:true})
+  const open=()=>openOwner({...source,workspace,profile:'profile-synthetic',ownerKey:'owner-key-1',wallClock:()=>1000})
+  const first=open()
+  first.close()
+  cpSync(join(root,'source'),join(root,'stale'),{recursive:true})
+  const owner=open()
+  try {
+    assert.ok(owner.submit({principal:'alice',channel:'local',originalId:'job',commandId:'job',
+      content:'synthetic',run:'run-1'}).ok)
+  } finally {owner.close()}
+  cpSync(join(root,'source'),join(root,'target'),{recursive:true})
+  const digest=ownerSnapshot(source,workspace)
+  assert.equal(ownerSnapshot(target,workspace),digest)
+  assert.notEqual(ownerSnapshot(stale,workspace),digest)
+  const initial=f.move(f.initial,{op:'checkpoint',digest})
+  const step=(image,state,command,peer=f.old)=>advanceSnapshot(f.witness,image,state,command,
+    sign(null,Buffer.from(statement(state,command)),peer.privateKey))
+  const freeze={op:'freeze',target:f.key(f.next)}, release={op:'release'}, accept={op:'accept'}
+  const consume={op:'consume',receipt:1}
+  assert.throws(()=>step(stale,initial,freeze),/mismatch/)
+  assert.throws(()=>step(target,initial,consume,f.next),/proof/)
+  step(source,initial,freeze)
+  const frozen=f.reopen()
+  assert.throws(()=>step(stale,frozen,release),/mismatch/)
+  assert.throws(()=>step(source,frozen,consume),/fenced/)
+  assert.throws(()=>step(target,frozen,consume,f.next),/proof/)
+  step(source,frozen,release)
+  const released=f.reopen()
+  assert.throws(()=>step(source,released,consume),/fenced/)
+  assert.throws(()=>step(target,released,consume,f.next),/proof/)
+  assert.throws(()=>step(stale,released,accept,f.next),/mismatch/)
+  assert.throws(()=>step({...target,witnessDirectory:join(root,'missing')},released,accept,f.next),/invalid/)
+  step(target,released,accept,f.next)
+  const active=f.reopen()
+  assert.throws(()=>step(source,initial,consume),/stale/)
+  assert.throws(()=>step(source,active,consume),/proof/)
+  assert.throws(()=>step(stale,active,consume,f.next),/mismatch/)
+  assert.throws(()=>step(stale,active,{op:'checkpoint',digest:ownerSnapshot(stale,workspace)},f.next),/unsupported/)
+  step(target,active,consume,f.next)
+  assert.equal(f.reopen().phase,'pending')
+  assert.throws(()=>step(target,active,consume,f.next),/stale/)
+})

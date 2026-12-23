@@ -13,4 +13,14 @@ Use a separate trusted SQLite witness and secret, one row per workspace. Provisi
 - Zain C14 at dac15f2df131f5e6c1074fd84d999c76ee749e29 EffectOutbox.ts blob c20a76125e06431a708ad635eb47947e5add8069 informed commit before dispatch. Orcel C18 at de38c940dab9c067828168f4408f14f3dda63654 crates/orcel-jobs/src/lib.rs blob 3abf0ce2a627941716053beeb9ecabf8129210b8 informed unknown outcome quarantine. Both are behavioral references only.
 - Signed per-workspace transfer and checkpoint binding are new integration using Node crypto. Preserve W05 attribution and the Addat provenance under AUTH-1. No new runtime dependencies.
 
-The synthetic witness assumes independent trust in the file, provisioning path and secret. Its MAC cannot detect restoring an older valid witness file. This fixture does not verify remote receipts, supply protected hardware, enforce actual owner-side snapshot validation or qualify W04-R10 and W05-R12. Keep real profiles disabled pending protected service integration and independent review.
+The synthetic witness assumes independent trust in the file, provisioning path and secret. Its MAC cannot detect restoring an older valid witness file. This fixture does not verify remote receipts, supply protected hardware, intercept the live W05 dispatch path or qualify W04-R10 and W05-R12. Keep real profiles disabled pending protected service integration and independent review.
+
+## Offline W05 snapshot check
+
+Use Node 26.12.1 and run `node --test acceptance/W46.test.mjs`. The rollback test copies a closed synthetic W05 database and its local witness together, advances the original journal, and reopens the separate W46 witness at each transfer cut.
+
+The trusted coordinator starts with an independently reconciled, closed W05 profile. Keep both files quiescent throughout the check. Use `ownerSnapshot({database,witnessDirectory}, workspace)` on the original for provisioning. It reuses W05 Witness.read, Reader.verifyJournal and the checks in apps/owner/index.ts witnessSnapshot. It binds the final local witness record to the exact SQLite image, including committed WAL pages. Use exact copies in a private synthetic fixture. Vacuuming, exporting or rebuilding a logically equivalent database may change its digest. Serialization loads the image in memory.
+
+Use `advanceSnapshot(authority, image, expected, command, signature)` for freeze, release, accept and consume. It independently reads the local copy before the signed transition. A pending local hold or a mismatched image blocks the transition. A recovering peer cannot publish a replacement digest through this adapter. Keep raw Continuity operations and credentials exclusively with the trusted coordinator. It must validate initial provisioning, corrections and settlement independently.
+
+This check does not activate a copied W05 database, migrate its path binding, dispatch an effect or issue a remote receipt. It assumes the W46 authority survives separately and that both hosts use this adapter. The synthetic key and authority file remain copyable. W04-R10 and W05-R12 remain open.
