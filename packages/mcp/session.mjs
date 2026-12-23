@@ -1,4 +1,6 @@
 // Adapted from Nod remote.ts by n8n GmbH, Apache-2.0. See README.md.
+import {randomUUID} from 'node:crypto'
+import {isDeepStrictEqual} from 'node:util'
 import {join,isAbsolute} from 'node:path'
 import {pathToFileURL} from 'node:url'
 export function sdk(unit,entry='index'){
@@ -25,42 +27,87 @@ export async function connectPeer(peer,permit,signal){
     }
     transport=new StreamableHTTPClientTransport(url,{requestInit:{headers},fetch:request})
   } else if(peer.kind==='stdio'){
+    if(peer.application!==undefined && peer.application!=='reports') throw Error('Unknown application')
     const {StdioClientTransport}=await sdk('client','stdio')
-    transport=new StdioClientTransport({command:process.execPath,args:[join(import.meta.dirname,'peer.mjs')],
+    transport=new StdioClientTransport({command:process.execPath,args:[join(import.meta.dirname,peer.application==='reports'?'report-peer.mjs':'peer.mjs')],
       env:{ZEBOT_MCP_STAGE:process.env.ZEBOT_MCP_STAGE}})
   } else throw Error('Unknown peer')
-  let closed=false
+  let state='connecting',lastChecked=null
   const catalog=new Map()
-  const close=async()=>{closed=true;catalog.clear();await client.close()}
-  client.onclose=()=>{closed=true;catalog.clear()}
+  const retire=reason=>{
+    if(state==='ready'||state==='connecting')state=reason
+    catalog.clear()
+  }
+  const close=async()=>{retire('closed');await client.close()}
+  client.onclose=()=>retire('closed')
   const check=(method,name,params)=>{
     signal?.throwIfAborted()
-    if(closed || permit(method,name,structuredClone(params))!==true) throw Error('Denied')
+    if(!['connecting','ready'].includes(state) || permit(method,name,structuredClone(params))!==true) throw Error('Denied')
   }
   try{
     check('connect')
     await client.connect(transport,{timeout:60000,signal})
     const caps=client.getServerCapabilities()
-    for(const kind of ['tools','resources','prompts']){
-      if(!caps?.[kind]) continue
-      const method=kind+'/list', cursors=new Set()
-      let cursor
-      for(let page=0;page<20;page++){
-        check(method)
-        const listed=await client.request({method,params:cursor?{cursor}:{}},{timeout:15000,signal})
-        for(const item of listed[kind]){
-          const key=kind+'/'+(kind==='resources'?item.uri:item.name)
-          if(catalog.has(key)||catalog.size>=512) throw Error('Ambiguous catalog')
-          catalog.set(key,item)
+    async function scan(kinds,abort){
+      const found=new Map()
+      for(const kind of kinds){
+        if(!caps?.[kind]) continue
+        const method=kind+'/list', cursors=new Set()
+        let cursor
+        for(let page=0;page<20;page++){
+          check(method)
+          abort?.throwIfAborted()
+          const listed=await client.request({method,params:cursor?{cursor}:{}},{timeout:15000,signal:abort})
+          for(const item of listed[kind]){
+            const key=kind+'/'+(kind==='resources'?item.uri:item.name)
+            if(found.has(key)||found.size>=512) throw Error('Ambiguous catalog')
+            found.set(key,item)
+          }
+          cursor=listed.nextCursor
+          if(cursor===undefined) break
+          if(!cursor || cursors.has(cursor) || page===19) throw Error('Invalid pagination')
+          cursors.add(cursor)
         }
-        cursor=listed.nextCursor
-        if(cursor===undefined) break
-        if(!cursor || cursors.has(cursor) || page===19) throw Error('Invalid pagination')
-        cursors.add(cursor)
+      }
+      return found
+    }
+    const kinds=['tools','resources','prompts']
+    for(const [key,value] of await scan(kinds,signal))catalog.set(key,value)
+    check('ready')
+    state='ready'
+    lastChecked=Date.now()
+    const health=()=>({state,lastChecked})
+    async function refresh(requested,abort){
+      const expected=new Map([...catalog].filter(([key])=>requested.includes(key.split('/')[0])))
+      try{
+        const found=await scan(requested,abort)
+        abort?.throwIfAborted()
+        if(!isDeepStrictEqual(found,expected)){
+          retire('changed')
+          throw Error('Schema changed')
+        }
+      }catch(error){
+        if(!abort?.aborted){
+          retire('unavailable')
+          await close().catch(()=>{})
+        }
+        throw error
       }
     }
-    check('ready')
-    return {close,discover(){
+    return {close,health,async probe(){
+      check('ping')
+      try{
+        await client.ping({timeout:5000,signal})
+        await refresh(kinds,signal)
+        check('ping')
+        lastChecked=Date.now()
+        return health()
+      }catch(error){
+        retire('unavailable')
+        await close().catch(()=>{})
+        throw error
+      }
+    },discover(){
       check('discover')
       return structuredClone(Object.fromEntries(catalog))
     },async invoke(method,name,args={},abort){
@@ -70,12 +117,16 @@ export async function connectPeer(peer,permit,signal){
       options.signal.throwIfAborted()
       check(method,name,params)
       if(!catalog.has(kind+'/'+name)) throw Error('Undiscovered operation')
+      await refresh([kind],options.signal)
+      check(method,name,params)
       let result
       if(method==='tools/call') result=await client.callTool({name,arguments:params},options)
       else if(method==='resources/read') result=await client.readResource({uri:name},options)
       else if(method==='prompts/get') result=await client.getPrompt({name,arguments:params},options)
       else throw Error('Unsupported method')
       options.signal.throwIfAborted()
+      check(method,name,params)
+      await refresh([kind],options.signal)
       check(method,name,params)
       if(result.isError) throw Error('Tool failed')
       return result
@@ -120,4 +171,28 @@ export function connectionSlot(){
       throw error
     }
   }}
+}
+
+// W04 transport-bound subject with Orcel C24 RequestEnvelope scope. Owner-only
+// callbacks decide policy independently on every checkpoint, including release.
+export async function connectAuthorized(peer,access,signal){
+  const config=structuredClone(peer)
+  const identity=structuredClone(access.identity)
+  const {connections,connection,sessions,currentEpoch,ring,permit}=access
+  const target=config.kind==='http'?config.endpoint:(config.application??'test')
+  const resolve=()=>{
+    const result=sessions.resolve(identity,connections.lookup(connection),currentEpoch,
+      ref=>ring.isUnlocked(ref))
+    if(!result.ok||!ring.lookup(result.session.applicationKeyRef,result.identity.principal).ok)return
+    return result.identity
+  }
+  const original=resolve()
+  if(!original)throw Error('Denied')
+  return connectPeer(config,(operation,name,input)=>{
+    const actor=resolve()
+    if(!isDeepStrictEqual(original,actor))return false
+    const envelope={version:1,request_id:randomUUID(),client_session_id:identity.handle,
+      workspace_id:actor.workspace,capability:'mcp',operation,target,arguments:{name,input}}
+    return permit(actor,envelope)===true && isDeepStrictEqual(original,resolve())
+  },signal)
 }

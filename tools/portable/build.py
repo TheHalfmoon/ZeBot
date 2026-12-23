@@ -20,8 +20,9 @@ NODE = Path('D:/zain-build/tools/node-v26.12.1-win-x64/node-v26.12.1-win-x64/nod
 # W02-UI.md release checksum and packages/report/desktop.mjs executable pin.
 ARCHIVE = '5099bdc11c6a78edff35851491c1f8228a1c2e844e1b376eee219402c42c6011'
 EXECUTABLE = '1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778'
-VERSION = '0.6.0-dev'
+VERSION = '0.8.0-dev'
 DEPENDENCIES = [
+    'apps/inbox/index.ts', 'apps/inbox/report.ts',
     *('apps/owner/' + name for name in (
         'consumer.ts', 'features.generated.ts', 'index.ts', 'package.json', 'reader.ts',
         'store.ts', 'migrations/001.sql', 'migrations/002.sql', 'notices/T3-Code-LICENSE.txt')),
@@ -154,7 +155,7 @@ def build(preview):
                              creationflags=subprocess.CREATE_NO_WINDOW)
     if run.returncode or b'W06 desktop smoke true' not in run.stdout:
         raise ValueError(f'Unexpected smoke result {run.returncode}. {run.stdout[-1000:]!r}')
-    for name in ('start.png', 'preview.png', 'verified.png', 'arabic.png', 'desktop.json'):
+    for name in ('start.png', 'paused.png', 'decision.png', 'preview.png', 'verified.png', 'arabic.png', 'desktop.json'):
         if not (evidence / name).stat().st_size:
             raise ValueError('Missing smoke artifact ' + name)
     (folder / 'smoke.txt').write_text('W06 desktop smoke true\n', encoding='utf-8')

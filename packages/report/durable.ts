@@ -33,6 +33,10 @@ export function createReportSession(root:string){
   const profile:Profile={}
   let closed=false
   return {
+    authority():Owner{
+      if(closed||!profile.owner)throw Error('PROFILE')
+      return profile.owner
+    },
     run(action:Action,request:Request){
       if(closed || request.root!==root)throw Error('PROFILE')
       return perform(action,request,profile)

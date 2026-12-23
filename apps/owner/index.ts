@@ -1002,6 +1002,10 @@ export function openOwner(options: OwnerOptions) {
       })
     },
 
+    privateViewAllowed(workspace:string,principal:string) {
+      return workspace===options.workspace && validId(principal) && !storeUnavailable &&
+        continuityStillHolds() && !sessionRevoked(principal)
+    },
     sessionRevoked,
 
     armOccurrence(request: OccurrenceRequest) {

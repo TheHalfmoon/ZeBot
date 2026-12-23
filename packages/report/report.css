@@ -58,3 +58,14 @@ th:first-child,td:first-child{text-align:start}
 }
 td small{font:11px/1.5 Consolas,monospace}
 :lang(ar) td small{text-align:right}
+
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;width:min(540px,94%);box-shadow:0 20px 70px #0003}
+dialog::backdrop{background:rgba(8,24,22,.52)}
+.dialogHead{display:flex;align-items:center;justify-content:space-between}
+.dialogHead h2{margin:0}
+#decisionStatus{color:var(--accent);font-size:14px;font-weight:600;margin-block:12px}
+dl{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:20px 0;padding:18px;border-radius:13px;background:var(--result);font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+dd code{font-size:12px;font-weight:400;user-select:all}
+#confirm button{padding-inline:8px}

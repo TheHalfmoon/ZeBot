@@ -1,0 +1,19 @@
+# W08 private decision inbox
+
+Use this owner-side API only with trusted synthetic profiles. Create one DecisionInbox for a dedicated private SQLite file per workspace. Supply the W05 owner, a trusted clock and a W04 authorization callback resolving a private authenticated connection to its principal. Recheck membership, channel access, workspace, current epoch and any required capability inside that callback. Never accept an identity or private flag from the renderer. Closing a view must revoke its connection.
+
+Each view lists only its own pending, paused or approved tickets. Present the complete effect, account, destination, agent, revision, expiry and operation digest. Show the recorded state and disable actions on inactive or expired rows. Approval buys one handback. A correction requires fresh approval, resuming never implies approval and cancellation revokes an unsent decision. A correction after consume is held for reconciliation. The SQLite writer serializes ticket comparisons and append-only revision inserts across private views. Expiry uses a durable high-water clock. Invalidate all live requests before rollback. Keep both stores.
+
+For the W06 bridge first prepare a trusted controlled request through createReportSession. Supply session.authority() to the inbox, use workspace report-workspace and the verified report-operator principal. Propose reportProposal(request, expires), then pass the approved ticket to saveApproved with the same request. This rechecks input identity, records one W05 handback command, calls the scoped W06 save and compares a separate reopen result. A crash after consumption is ambiguous. Inspect W05 and recover the existing report without resending. Do not expose the direct W06 save entry point to this workflow.
+
+## COPY-FIRST trace
+
+The W08.race test launches two worker threads with independent W04 connections and separate SQLite writers for one ticket. Both call the same W05 owner on the main thread. The first writer pauses inside its authorization round trip until the second actually encounters SQLITE_BUSY. The winner then commits. The second writer retries the unchanged ticket and must observe stale authority. The test checks the persisted history and consumes the single successful decision once.
+
+AUTH-1 applies to these donor adaptations. The [OpenWorker license](../../labs/owner-spike/ui/notices/OpenWorker-LICENSE.txt) and [T3 Code license](../owner/notices/T3-Code-LICENSE.txt) remain in the repository. Retain both. No new runtime dependency.
+
+- OpenWorker 5cc16c23c8dd9f196f26d341b825fac956fc9e7a, surfaces/gui/src/components. O08 InboxView.tsx (9ff3fd0789c28b0065f79b5b670fe2f088ba90d3) supplies the per-agent filter. O02 InboxItemCard.tsx (ddcb9c08b44507bb45ecf0922824754599811cc0) and O03 ApprovalCard.tsx (034852278ecd471bc844d69c27ae77c9cdcc7287) inform the approval projection and one-request semantics. O05 AuditView.tsx (c17b82dc4920ec0fd78b044ec75cb4585f384167) informs private history. No React components are shipped here.
+- Zain dac15f2df131f5e6c1074fd84d999c76ee749e29, C15 CommandReceiptStore.ts (c2b4ea238d5b5f3dcbf4e0dbaf396586a5d66e96). Reuse the existing W05 receipt implementation and synchronous SQLite writer pattern. Preserve its outstanding command limit.
+- Lobster ccf81e11fc111a03c541166c85b6d009576c45a3, C29 src/resume.ts (0ce20e6d0426c7fcb242a41f54fd5ff49eaf1683) inspected only. Its unknown-prefix fallback is unsuitable for explicit authority. No code imported.
+
+Run node --test "acceptance/W08*.test.mjs". These tests cover the private model and report handback. The view is an API, not a rendered approval window. The synthetic sidecar has no external freshness protection. Restoring both stores, replay after host change, cross-process authentication, platform privacy, user interaction and release qualification remain separate gates.

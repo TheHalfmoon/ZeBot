@@ -6,8 +6,9 @@ import {randomUUID} from 'node:crypto'
 import {connectPeer,connectionSlot} from '../packages/mcp/session.mjs'
 import {fixture} from '../packages/mcp/peer.mjs'
 
-async function httpPeer(t){
+async function httpPeer(t,mutate=()=>{}){
   const {server,transport}=await fixture()
+  mutate(server)
   const token=randomUUID()
   const web=createServer(async(req,res)=>{
     if(req.headers.authorization!=='Bearer '+token) return res.writeHead(403).end()
@@ -63,4 +64,55 @@ test('W13 replacement requires fresh authority and never retries in-flight opera
   assert.ok(next.discover()['tools/echo'])
   await assert.rejects(next.invoke('tools/call','echo'),/Denied/)
   await assert.rejects(old.invoke('tools/call','echo'))
+})
+
+test('W13 changed tool schema closes the session before dispatch',{skip:!process.env.ZEBOT_MCP_STAGE},async t=>{
+  let changed=false,calls=0
+  const peer=await httpPeer(t,server=>{
+    server.setRequestHandler('tools/list',async()=>({tools:[{name:'local',inputSchema:{
+      type:'object',properties:{value:{type:changed?'number':'string'}}
+    }}]}))
+    server.setRequestHandler('tools/call',async()=>{calls++;return {content:[]}})
+  })
+  const session=await connectPeer(peer,()=>true)
+  t.after(()=>session.close())
+  assert.equal((await session.probe()).state,'ready')
+  changed=true
+  await assert.rejects(session.invoke('tools/call','local',{value:'a'}),/Schema changed/)
+  assert.equal(session.health().state,'changed')
+  assert.throws(()=>session.discover())
+  assert.equal(calls,0)
+})
+
+test('W13 session-bound stdio reports compute verified totals without granting file paths',{skip:!process.env.ZEBOT_MCP_STAGE},async t=>{
+  const {ConnectionRegistry,SessionTable}=await import('../packages/policy/session.ts')
+  const {Keyring}=await import('../packages/policy/keyring.ts')
+  const {connectAuthorized}=await import('../packages/mcp/session.mjs')
+  const connections=new ConnectionRegistry(Date.now)
+  const connection=connections.issue('alice','desktop')
+  const identity={handle:'session',principal:'alice',channel:'desktop',workspace:'office',
+    bot:'ze',botRevision:'1',account:'acctze',subject:'local',epoch:'1',generation:'1',
+    osAccount:'alice',applicationKeyRef:'oskey:app',profileUnlocked:true,displayName:'Alice'}
+  const sessions=new SessionTable([identity])
+  const ring=new Keyring([{ref:'oskey:app',owner:'alice',locked:false}])
+  const peer={kind:'stdio',application:'reports'}
+  const access={connections,connection,identity,sessions,ring,currentEpoch:()=> '1',
+    permit:(actor,envelope)=>actor.principal==='alice'&&envelope.workspace_id==='office'&&
+      envelope.target==='reports'&&envelope.client_session_id==='session'&&
+      (envelope.operation!=='tools/call'||envelope.arguments.input.fixture!=='report-03')}
+  await assert.rejects(connectAuthorized(peer,{...access,connection:{verified:true}}),/Denied/)
+  const session=await connectAuthorized(peer,access)
+  t.after(()=>session.close())
+  const invoke=(fixture,language='en')=>session.invoke('tools/call','report_net',{fixture,language,date:'2028-02-29'})
+  const result=JSON.parse((await invoke('report-01')).content[0].text)
+  assert.equal(result.total,9500)
+  const next=JSON.parse((await invoke('report-02','ar')).content[0].text)
+  assert.notEqual(next.inputDigest,result.inputDigest)
+  assert.notEqual(next.total,result.total)
+  assert.equal(next.language,'ar')
+  await assert.rejects(invoke('report-03'),/Denied/)
+  await assert.rejects(invoke('../../arbitrary'))
+  connections.close(connection)
+  await assert.rejects(invoke('report-01'),/Denied/)
+  assert.throws(()=>session.discover())
 })

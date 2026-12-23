@@ -38,8 +38,14 @@
 <table><thead><tr><th id="invoice"></th><th id="gross"></th><th id="discount"></th><th id="net"></th></tr></thead><tbody></tbody></table>
 <p id="receipt"></p>
 </div>
-<div class="actions" id="confirm" hidden><button id="save" class="primary"></button><button id="cancel"></button></div>
+<div class="actions" id="confirm" hidden><button id="save" class="primary"></button><button id="review"></button><button id="cancel"></button></div>
 </section>
 </div>
 <footer id="restriction"></footer>
-</main></body></html>
+</main>
+<dialog aria-labelledby="decisionTitle" id="inbox">
+<div class="dialogHead"><h2 id="decisionTitle"></h2><button id="closeReview"></button></div>
+<p id="decisionStatus" role="status"></p>
+<dl id="ticket"></dl>
+<div class="actions"><button id="approve" class="primary"></button><button id="pause"></button><button id="resume"></button></div>
+</dialog></body></html>

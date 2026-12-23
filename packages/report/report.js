@@ -3,7 +3,8 @@
 const byId=id=>document.getElementById(id)
 const output=document.querySelector('output')
 const labels={
-  en:{locale:'العربية',tag:'On this device',heading:'Invoice review',intro:'Check each discount and the final amount before saving a local report.',
+  en:{decisionTitle:'Review this save',review:'Details',closeReview:'Close',approve:'Approve once',pause:'Pause',resume:'Resume',
+    pending:'Waiting for your decision',paused:'Paused · Nothing will be saved',fields:['Action','Account','Destination','Expires','Revision','Operation ID'],locale:'العربية',tag:'On this device',heading:'Invoice review',intro:'Check each discount and the final amount before saving a local report.',
     details:'Report details',resultLabel:'Calculation',fixture:'Test invoice',choose:'Choose file',reset:'Use original sample',
     consent:'Choose one approved sample (report-01, 02 or 03). ZeBot reads only the selected file.',
     dateLabel:'Report date',slotLabel:'Report number',prepare:'Preview report',save:'Save report',cancel:'Cancel',
@@ -14,7 +15,8 @@ const labels={
     prepared:'Net amount · Preview',verified:'Net amount · Verified',invoice:'Invoice',net:'Net',gross:'Gross',discount:'Discount',
     receipt:'Receipt',terms:'Amounts in SAR. Each row comes from the corresponding invoice in the selected file.',
     dark:'Use dark theme',light:'Use light theme'},
-  ar:{locale:'English',tag:'على هذا الجهاز',heading:'مراجعة الفواتير',intro:'راجِع الخصومات والمبلغ النهائي قبل حفظ التقرير على جهازك.',
+  ar:{decisionTitle:'مراجعة الحفظ',review:'التفاصيل',closeReview:'إغلاق',approve:'موافقة لمرة واحدة',pause:'إيقاف مؤقت',resume:'استئناف',
+    pending:'بانتظار قرارك',paused:'متوقف مؤقتاً · لن يتم الحفظ',fields:['الإجراء','الحساب','الوجهة','تنتهي المهلة','المراجعة','معرّف العملية'],locale:'English',tag:'على هذا الجهاز',heading:'مراجعة الفواتير',intro:'راجِع الخصومات والمبلغ النهائي قبل حفظ التقرير على جهازك.',
     details:'تفاصيل التقرير',resultLabel:'نتيجة الحساب',fixture:'فاتورة تجريبية',choose:'اختيار ملف',reset:'استخدام المثال الأصلي',
     consent:'اختر مثالاً معتمداً من الملفات 01 أو 02 أو 03. يقرأ زيبوت الملف المحدد فقط.',
     dateLabel:'تاريخ التقرير',slotLabel:'رقم التقرير',prepare:'معاينة التقرير',save:'حفظ التقرير',cancel:'إلغاء',
@@ -26,7 +28,7 @@ const labels={
     receipt:'الإيصال',terms:'المبالغ بالريال السعودي. يطابق كل صف فاتورة في الملف المحدد.',
     dark:'استخدام المظهر الداكن',light:'استخدام المظهر الفاتح'}
 }
-let lang='en',busy=false
+let lang='en',busy=false,reviewKey
 const today=new Date()
 byId('date').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10)
 function theme(dark){
@@ -47,14 +49,41 @@ function show(message,error=false){
   byId('emptyArt').hidden=false
 }
 function reset(){
+  reviewKey=undefined
   document.documentElement.lang=lang
   document.documentElement.dir=lang==='ar'?'rtl':'ltr'
   for(const [id,text] of Object.entries(labels[lang]))if(byId(id))byId(id).textContent=text
   theme(document.documentElement.classList.contains('dark'))
   show(labels[lang].empty)
 }
-function display({state,report,receipt}){
+// O02 InboxItemCard and O03 ApprovalCard. Render one parked operation with a single-use approval.
+const inbox=byId('inbox')
+byId('review').onclick=()=>inbox.showModal()
+byId('closeReview').onclick=()=>inbox.close()
+function decisionCard(d){
+  reviewKey=d.reviewKey
+  const t=labels[lang],paused=d.state==='paused'
+  const list=byId('ticket')
+  list.replaceChildren()
+  const action=lang==='ar'?d.effect.replace(/^Save /,'حفظ '):d.effect
+  const values=[action,d.account,d.destination,new Date(d.expires).toLocaleTimeString(lang),d.revision,d.digest]
+  t.fields.forEach((label,i)=>{
+    const name=document.createElement('dt'),value=document.createElement('dd')
+    name.textContent=label
+    const body=document.createElement(i===5?'code':'bdi')
+    body.textContent=values[i]
+    value.append(body)
+    list.append(name,value)
+  })
+  byId('decisionStatus').textContent=t[d.state]
+  byId('review').textContent=paused?t.resume:t.review
+  byId('save').hidden=byId('approve').hidden=byId('pause').hidden=paused
+  byId('resume').hidden=!paused
+}
+function display({state,report,receipt,decision}){
   const t=labels[lang]
+  if(decision)decisionCard(decision)
+  if(state==='paused'||state==='pending')return
   if(state==='cancelled')return show(t.cancelled)
   show(t[state])
   const amount=document.createElement('strong')
@@ -87,7 +116,7 @@ async function send(action){
   controls(true)
   const t=labels[lang]
   const previous=output.cloneNode(true)
-  output.textContent=t.busy
+  if(!inbox.open)output.textContent=t.busy
   try{
     if(choosing){
       const selection=await window.localReport[action]()
@@ -97,17 +126,20 @@ async function send(action){
       byId('reset').hidden=action==='reset'
       reset()
     }else{
-      const result=await window.localReport.run(action,lang,byId('date').value,byId('slot').value)
+      const result=await window.localReport.run(action,lang,byId('date').value,byId('slot').value,['approve','pause','resume','cancel','save'].includes(action)?reviewKey:undefined)
       if(!result)throw Error()
+      if(action==='pause'||action==='resume')output.replaceChildren(...previous.childNodes)
+      if(action==='approve')inbox.close()
       display(result)
     }
-  }catch{show(choosing?t.invalid:t.error,true)}
+  }catch{inbox.close();show(choosing?t.invalid:t.error,true)}
   finally{
     controls(false)
-    byId(byId('confirm').hidden?(choosing?'choose':'prepare'):'save').focus()
+    if(inbox.open)byId(byId('resume').hidden?'approve':'resume').focus()
+    else byId(byId('confirm').hidden?(choosing?'choose':'prepare'):(byId('save').hidden?'review':'save')).focus()
   }
 }
-for(const action of ['prepare','save','cancel','open','recover','choose','reset'])byId(action).onclick=()=>send(action)
+for(const action of ['prepare','save','cancel','open','recover','choose','reset','pause','resume','approve'])byId(action).onclick=()=>send(action)
 byId('locale').onclick=()=>{lang=lang==='en'?'ar':'en';reset()}
 for(const input of document.querySelectorAll('input')){
   input.oninput=reset

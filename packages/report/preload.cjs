@@ -7,6 +7,6 @@ async function send(payload){
   return ipcRenderer.invoke('report',{token,sequence:++sequence,payload})
 }
 contextBridge.exposeInMainWorld('localReport',{
-  run:(action,language,date,slot)=>send([action,language,date,slot]),
+  run:(action,language,date,slot,review)=>send([action,language,date,slot,...(review?[review]:[])]),
   choose:()=>send('choose'), reset:()=>send('reset')
 })

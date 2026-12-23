@@ -92,6 +92,7 @@ app.whenReady().then(async()=>{
   const js=script=>view.executeJavaScript(script)
   async function capture(name){
     if(!evidence)return
+    await js("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))")
     // A hidden window's compositor can need another frame after load or resize.
     // Retry only image acquisition. Never repeat a user action.
     for(let attempt=0;attempt<5;attempt++){
@@ -119,7 +120,13 @@ app.whenReady().then(async()=>{
   await capture('start')
   await click('prepare')
   await capture('preview')
-  await click('save')
+  await js("document.getElementById('review').click()")
+  await click('pause')
+  await capture('paused')
+  await click('resume')
+  if(!await js("document.getElementById('decisionStatus').textContent.includes('Waiting')"))throw Error('resume failed')
+  await capture('decision')
+  await click('approve')
   await click('open')
   await click('recover')
   await capture('verified')

@@ -1,6 +1,9 @@
 // A private fork channel from the authenticated Electron main process only.
 import {createReportSession} from './durable.ts'
 import {selectInvoice} from './select.ts'
+import {DecisionInbox} from '../../apps/inbox/index.ts'
+import {reportProposal,saveApproved} from '../../apps/inbox/report.ts'
+import {randomUUID} from 'node:crypto'
 import {join} from 'node:path'
 import {reportIntent} from './intent.cjs'
 import {ConnectionRegistry} from '../policy/session.ts'
@@ -10,10 +13,25 @@ const registry=new ConnectionRegistry(()=>performance.now())
 const root=process.argv[2]
 const session=createReportSession(root)
 const sample=join(import.meta.dirname,'../../fixtures/report-01.json')
-let connection,grant,preview
+let connection,reviewer,grant,preview,inbox,reviewKey
+function views(){
+  inbox??=new DecisionInbox({file:join(root,'decisions.sqlite'),workspace:'report-workspace',
+    now:Date.now,owner:session.authority(),authorize:handle=>{
+      const actor=registry.lookup(handle)
+      if(actor)return {principal:actor.principal,private:true}
+    }})
+  return [inbox.view(connection),inbox.view(reviewer)]
+}
+function display(ticket){
+  const {effect,account,destination,revision,digest,expires,state}=ticket
+  reviewKey=digest+':'+randomUUID()
+  return {effect,account,destination,revision,digest,expires,state,reviewKey}
+}
 function receive({action,input,payload}){
   if(action==='bind'){
     registry.close(connection)
+    registry.close(reviewer)
+    reviewer=registry.issue('report-operator','report-inbox')
     connection=registry.issue('report-operator','report-desktop')
     grant={input:sample,fixture:'report-01'}
     preview=null
@@ -30,15 +48,46 @@ function receive({action,input,payload}){
   if(!grant.inputDigest)grant={input:sample,...selectInvoice(sample)}
   if(intent.action!==action)throw Error('Invalid action')
   const id=intent.id+(grant.fixture==='report-01'?'':'-'+grant.fixture)
-  if(['save','cancel'].includes(action)&&preview!==id) throw Error('Preview required')
+  const request={...intent,root,id,input:grant.input,inputDigest:grant.inputDigest}
+  if(action==='prepare'){
+    preview=null
+    const result=session.run('prepare',request)
+    const [primary,review]=views()
+    const previous=primary.history(id).at(-1)
+    const proposal=reportProposal(request,previous?.expires??Date.now()+600000)
+    const ticket=primary.propose(proposal)
+    if(!['pending','paused'].includes(ticket.state))throw Error('Inactive')
+    preview=review.list().find(item=>item.digest===ticket.digest)
+    if(!preview)throw Error('Missing')
+    return {...result,decision:display(preview)}
+  }
+  if(action==='open'||action==='recover'){
+    preview=null
+    return session.run(action,request)
+  }
+  if(preview?.id!==id || intent.review!==reviewKey)throw Error('Preview required')
+  reviewKey=null
+  const ticket=preview
   preview=null
-  const result=session.run(action,{...intent,root,id,input:grant.input,inputDigest:grant.inputDigest})
-  if(result.state==='prepared')preview=id
-  return result
+  const [primary,review]=views()
+  if(action==='cancel'){
+    primary.decide(ticket,'cancel')
+    return session.run('cancel',request)
+  }
+  if(action==='pause'||action==='resume'){
+    const updated=review.decide(ticket,action)
+    preview=primary.list().find(item=>item.digest===updated.digest)
+    return {state:updated.state,decision:display(updated)}
+  }
+  if(action!=='save'&&action!=='approve')throw Error('Denied')
+  const view=action==='save'?primary:review
+  // Revalidate selected bytes before either controller can approve.
+  if(selectInvoice(grant.input).inputDigest!==grant.inputDigest)throw Error('Changed')
+  return saveApproved(session,view,view.decide(ticket,'approve'),request)
 }
 process.on('message',message=>{
   let result
   try{ result=receive(message) }catch{ result=null }
   process.send?.({result,rss:process.memoryUsage.rss()})
 })
-process.on('disconnect',()=>{session.close();process.exit(0)})
+process.on('disconnect',()=>{inbox?.close();session.close();process.exit(0)})

@@ -24,13 +24,13 @@ for(const restricted of [true,false])test(restricted?
     }
     rmSync(root,{recursive:true,force:true,maxRetries:4})
   })
-  const send=async(action,input)=>{
+  const send=async(action,input,key)=>{
     const response=new Promise((resolve,reject)=>{
       const fail=code=>reject(Error('Worker exit '+code))
       child.once('exit',fail)
       child.once('message',({result})=>{child.off('exit',fail);resolve(result)})
     })
-    child.send({action,input,payload:[action,'en','2026-12-23','1']})
+    child.send({action,input,payload:[action,'en','2026-12-23','1',...(key?[key]:[])]})
     return response
   }
   assert.equal(await send('prepare'),null)
@@ -43,16 +43,29 @@ for(const restricted of [true,false])test(restricted?
   }
   assert.deepEqual(await send('choose',input),{fixture:'report-02'})
   assert.equal(await send('save'),null)
-  assert.equal((await send('prepare')).report.total,12005)
+  const original=await send('prepare')
+  assert.equal(original.report.total,12005)
   copyFileSync('fixtures/report-03.json',input)
-  assert.equal(await send('save'),null)
+  assert.equal(await send('save',null,original.decision.reviewKey),null)
   await send('choose',input)
-  assert.equal((await send('prepare')).report.total,4175)
+  const prior=await send('prepare')
+  assert.equal(prior.report.total,4175)
+  assert.equal(await send('save',null,original.decision.reviewKey),null)
   await send('bind')
   await send('choose',input)
   assert.equal(await send('save'),null)
-  await send('prepare')
-  assert.equal((await send('save')).state,'verified')
+  const draft=await send('prepare')
+  assert.equal(draft.decision.state,'pending')
+  assert.equal(await send('save',null,prior.decision.reviewKey),null)
+  const pause=await send('pause',null,draft.decision.reviewKey)
+  assert.equal(pause.state,'paused')
+  assert.notEqual(pause.decision.digest,draft.decision.digest)
+  assert.equal(await send('save'),null)
+  const resumed=await send('resume',null,pause.decision.reviewKey)
+  assert.equal(resumed.state,'pending')
+  assert.equal(await send('save',null,draft.decision.reviewKey),null)
+  assert.equal((await send('approve',null,resumed.decision.reviewKey)).state,'verified')
+  assert.equal(await send('save'),null)
   assert.equal((await send('open')).report.total,4175)
 })
 test('W06 CLI prints the selected invoice digest label',()=>{
