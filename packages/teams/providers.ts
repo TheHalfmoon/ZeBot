@@ -1,6 +1,11 @@
 // Owner-only bridge. Profiles, endpoint registry and credential bindings are trusted
 // control-plane inputs. Never deserialize an Access object from a client.
-import {randomUUID} from 'node:crypto'
+import {readInvoice} from '../report/reader.ts'
+import {dpapi} from '../memory/windows.ts'
+import {join,relative} from 'node:path'
+import {realpathSync,lstatSync,writeFileSync,unlinkSync} from 'node:fs'
+import type {Anchor} from '../fencing/anchor.ts'
+import {hash,randomBytes,randomUUID} from 'node:crypto'
 import {request as httpRequest,type IncomingMessage} from 'node:http'
 import {request as httpsRequest} from 'node:https'
 import {isDeepStrictEqual} from 'node:util'
@@ -100,7 +105,7 @@ async function readReply(response: Response) {
   } finally { await reader.cancel() }
 }
 
-function bind(workspace:string,access:Access){
+function bind(workspace:string,access:Omit<Access,'key'>){
   const {sessions,connections,connection,ring,currentEpoch}=access
   const identity=structuredClone(access.identity)
   return ()=>{
@@ -340,6 +345,80 @@ export function providerEditor(db:DatabaseSync,workspace:string,access:Access,bo
     clear(expected:number){
       consume(expected)
       return choices.disconnect(bot,expected)
+    }
+  }
+}
+
+// Trusted owner only. No credential input, IPC, hosted endpoint or recovery
+// by reprovisioning a missing envelope. The coordinator retains the anchor.
+export function windowsTestCredentials(workspace:string,access:Omit<Access,'key'>,root:string,anchor:Anchor){
+  const caller=bind(workspace,access)
+  const initial=caller()
+  const deny=():never=>{throw Error('Credential unavailable')}
+  function directory(){
+    if(process.platform!=='win32'||!/^[a-z]:[\\/]/i.test(root)||root.slice(2).includes(':')||
+       relative(root,realpathSync.native(root))!==''||!lstatSync(root).isDirectory())deny()
+  }
+  directory()
+  if(!initial)throw Error('Denied')
+  const {scope,principal}=initial
+  function address(bot:string,route:Route){
+    const id=JSON.stringify(['ZeBot.test.provider.v1',workspace,principal,bot,route.instanceId,
+      route.provider,route.version,route.endpoint,route.account,route.model,route.credential])
+    const name=hash('sha256',id)
+    return {name,file:join(root,name+'.dpapi'),binding:Buffer.from(name,'hex')}
+  }
+  function slot(bot:string,route:Route){
+    const url=new URL(route.endpoint)
+    const matches=access.available().filter(r=>r.instanceId===route.instanceId&&r.model===route.model)
+    if(!/^[a-z][a-z0-9_-]{0,63}$/i.test(bot)||!route.enabled||!supported(route)||
+       !['127.0.0.1','[::1]'].includes(url.hostname)||url.username||url.password||url.search||url.hash||
+       !['http:','https:'].includes(url.protocol)||url.href!==route.endpoint||
+       matches.length!==1||!isDeepStrictEqual(matches[0],route)||
+       initial?.bot===bot&&route.account!==initial.account||
+       caller()?.scope!==scope||access.configure(principal,bot,structuredClone(route))!==true||
+       !access.ring.lookup(route.credential,principal).ok||caller()?.scope!==scope)deny()
+    directory()
+    return address(bot,route)
+  }
+  const revoked='0'.repeat(64)
+  return {
+    provision(bot:string,selection:Route){
+      const route=structuredClone(selection)
+      const {name,file,binding}=slot(bot,route)
+      if(anchor.current(name)!==undefined)deny()
+      const bytes=randomBytes(32)
+      try{
+        const envelope=dpapi(true,binding,bytes)
+        slot(bot,route)
+        writeFileSync(file,envelope,{flag:'wx',flush:true})
+        if(!readInvoice(file).equals(envelope)||!anchor.replace(name,null,hash('sha256',envelope)))deny()
+      }finally{bytes.fill(0)}
+    },
+    revoke(bot:string,selection:Route){
+      const {name,file}=address(bot,structuredClone(selection))
+      if(caller()?.scope!==scope||access.canDisconnect?.(principal,workspace,bot)!==true||
+         caller()?.scope!==scope)deny()
+      directory()
+      const previous=anchor.current(name)
+      if(previous===revoked||!anchor.replace(name,previous??null,revoked))return false
+      try{unlinkSync(file)}catch{ /* Tombstone remains authoritative even if cleanup fails. */ }
+      return true
+    },
+    key(actor:string,space:string,bot:string,selection:Route){
+      if(actor!==principal||space!==workspace)return null
+      try{
+        const route=structuredClone(selection)
+        const {name,file,binding}=slot(bot,route)
+        const envelope=readInvoice(file)
+        const digest=hash('sha256',envelope)
+        if(anchor.current(name)!==digest)return null
+        const bytes=dpapi(false,binding,envelope)
+        try{
+          slot(bot,route)
+          return anchor.current(name)===digest?'synthetic-'+bytes.toString('hex'):null
+        }finally{bytes.fill(0)}
+      }catch{return null}
     }
   }
 }

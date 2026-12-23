@@ -15,7 +15,7 @@ function denied():never{throw Error('Windows memory unavailable')}
 // Use .NET Framework CurrentUser DPAPI via a fixed, noninteractive system
 // executable. Only raw bytes travel in the anonymous pipes. No profile input
 // is inserted into command text, environment variables or error messages.
-function dpapi(protect:boolean,binding:Buffer,value:Buffer){
+export function dpapi(protect:boolean,binding:Buffer,value:Buffer){
   const root=process.env.SystemRoot
   if(process.platform!=='win32'||!root)denied()
   const script=`

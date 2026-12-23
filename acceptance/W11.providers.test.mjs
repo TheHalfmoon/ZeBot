@@ -383,3 +383,66 @@ test('W11 ambiguous labels prevent selection but never trap a connected account'
   assert.deepEqual(editor.view(),{revision:1,configured:true,items:[]})
   assert.equal(editor.clear(1).configured,false)
 })
+
+import {windowsTestCredentials} from '../packages/teams/providers.ts'
+import {localAnchor} from '../packages/fencing/anchor.ts'
+import {mkdtempSync,readFileSync,readdirSync,writeFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+
+test('W11 Windows synthetic credentials survive reopen and reject rollback, substitution and stale access',
+  {skip:process.platform!=='win32'},async t=>{
+  const {access,profiles,run,seen}=await setup(t)
+  const root=mkdtempSync(join(tmpdir(),'ze-w11-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const coordinator=mkdtempSync(join(tmpdir(),'ze-w11-head-'))
+  const path=join(coordinator,'head.sqlite')
+  let anchor=localAnchor(path)
+  t.after(()=>{anchor.close();rmSync(coordinator,{recursive:true,force:true})})
+  const open=()=>windowsTestCredentials('office',access,root,anchor)
+  const vault=open()
+  const [ze,peer]=profiles.map(p=>p.selection)
+  vault.provision('ze',ze)
+  const file=join(root,readdirSync(root)[0])
+  const original=readFileSync(file)
+  vault.provision('peer',peer)
+  assert.throws(()=>vault.provision('ze',ze))
+  anchor.close()
+  anchor=localAnchor(path)
+  const restored=open()
+  const {key}=restored
+  const send=id=>run(id,'vault'+id,{...access,key})
+  await send('ze')
+  await send('peer')
+  const bearer=seen[0].headers.authorization.slice(7)
+  assert.ok(bearer.startsWith('synthetic-')&&bearer!==seen[1].headers['x-api-key'])
+  assert.ok(!original.includes(Buffer.from(bearer.slice(10),'hex')))
+  assert.ok(key('alice','office','ze',ze)===bearer)
+  assert.equal(key('bob','office','ze',ze),null)
+  assert.equal(key('alice','other','ze',ze),null)
+  const lookup=()=>key('alice','office','ze',ze)
+  for(const [field,value] of [['account','acctpeer'],['endpoint','https://example.org/v1/chat/completions'],['model','other'],['credential','oskey:peer']]){
+    const old=ze[field]
+    ze[field]=value
+    assert.equal(lookup(),null)
+    ze[field]=old
+  }
+  writeFileSync(file,readFileSync(join(root,readdirSync(root).find(f=>join(root,f)!==file))))
+  assert.equal(lookup(),null)
+  writeFileSync(file,original)
+  access.available=()=>[peer]
+  assert.throws(()=>restored.revoke('ze',ze))
+  access.canDisconnect=(actor,workspace,bot)=>actor==='alice'&&workspace==='office'&&bot==='ze'
+  assert.ok(restored.revoke('ze',ze))
+  writeFileSync(file,original)
+  anchor.close()
+  anchor=localAnchor(path)
+  access.available=()=>[ze,peer]
+  assert.equal(open().key('alice','office','ze',ze),null)
+  assert.throws(()=>open().provision('ze',ze))
+  access.ring.lock('oskey:peer')
+  assert.equal(key('alice','office','peer',peer),null)
+  access.connections.close(access.connection)
+  assert.throws(()=>open())
+  assert.equal(seen.length,2)
+})
