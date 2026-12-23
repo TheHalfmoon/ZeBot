@@ -368,7 +368,7 @@
       ],
       "rollback": "Stop admission, drain queued reads, retain uncertain keys and restore compatible database snapshot.",
       "blockers": [],
-      "next": "W06, W11, W12, W13, W19 and W46 are in progress",
+      "next": "W06 verified for controlled reports. Continue W07, W08, W11, W12, W13, W19 and W46.",
       "independentReview": {
         "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
         "agentId": "b078ea43-5a2d-4ec3-8a2e-f58d6852e005",
@@ -395,27 +395,38 @@
         "C08",
         "C22"
       ],
-      "state": "in-progress",
-      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
+      "state": "verified-synthetic",
+      "testedCommit": "43a9f4dd7b5208dbf1e08f72ae51ce56df6e7d5c",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W06*.test.mjs\"",
-        "node packages/report/desktop.mjs --smoke"
+        "node packages/report/desktop.mjs --smoke",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W06.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W06 --offline",
+        "node --test acceptance/W06.rollback.test.mjs",
+        "python -I tools/portable/build.py"
       ],
-      "results": "Bilingual Windows report window and CLI, W05 receipts, cancellation, reopen and lost-ack recovery",
-      "failures": [],
+      "results": "Windows controlled experience. Three approved invoices, independent arithmetic, receipt and rollback. 20 Windows W06 tests plus separate rollback. Packaged 20-pair IPC p95 358 ms.",
+      "failures": [
+        "Initial p95 2677 ms, CLI label and input consent corrected",
+        "First capture and temporary handle cleanup failures corrected"
+      ],
       "skipped": [
-        "User files, production packaging and platform sign-off"
+        "Personal files, platform accessibility and production qualification"
       ],
       "receipts": [
-        "SESSION.md",
-        "integration-tests.txt"
+        "W06.md",
+        "W06-evidence/windows.txt",
+        "W06-evidence/desktop.json"
       ],
       "rollback": "Remove fixture grant and generated local report.",
       "blockers": [],
-      "next": "Qualify desktop IPC identity, accessibility and file consent beyond the fixed fixture.",
+      "next": "Continue W07 and W08. Preserve synthetic limits.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -460,25 +471,26 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
+      "testedCommit": "43a9f4dd7b5208dbf1e08f72ae51ce56df6e7d5c",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W11*.test.mjs\""
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing.",
       "failures": [],
       "skipped": [
         "Hosted accounts, OS credential vault, scheduler load and independent identity approval"
       ],
       "receipts": [
         "SESSION.md",
-        "integration-tests.txt"
+        "integration-tests.txt",
+        "W06-evidence/windows.txt"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
-      "next": "Bind the profile editor to the authenticated owner and qualify provider pricing and vault isolation.",
+      "next": "Qualify vault integration, pricing reconciliation and load. Profile editor follows W30.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -525,25 +537,26 @@
         "C53"
       ],
       "state": "in-progress",
-      "testedCommit": "3d4e64ef1a069f46166238b740a26a45260ee2c5",
+      "testedCommit": "43a9f4dd7b5208dbf1e08f72ae51ce56df6e7d5c",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W12*.test.mjs\""
       ],
-      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery",
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows.",
       "failures": [],
       "skipped": [
         "Personal data, database encryption, external ledger rollback and privacy qualification"
       ],
       "receipts": [
         "SESSION.md",
-        "integration-tests.txt"
+        "integration-tests.txt",
+        "W06-evidence/windows.txt"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
-      "next": "Integrate the OS vault and verify protected deletion history across whole-profile restoration.",
+      "next": "Verify independent deletion history across full profile rollback and qualify the database driver.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -733,7 +746,7 @@
         "C44",
         "C56"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -746,14 +759,12 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "Qualification pending"
       ],
       "receipts": [],
       "rollback": "Disable recipe and reactivate last approved version.",
-      "blockers": [
-        "W06"
-      ],
-      "next": "Verify W06"
+      "blockers": [],
+      "next": "Verify reviewable value-free teaching drafts."
     },
     "W08": {
       "order": "W08",
@@ -773,7 +784,7 @@
         "C15",
         "C29"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -786,15 +797,12 @@
       "results": null,
       "failures": [],
       "skipped": [
-        "not run"
+        "Qualification pending"
       ],
       "receipts": [],
       "rollback": "Invalidate outstanding decisions and retain the journal.",
-      "blockers": [
-        "W05",
-        "W06"
-      ],
-      "next": "Verify W05, W06"
+      "blockers": [],
+      "next": "Verify two private controllers and one durable handback."
     },
     "W20": {
       "order": "W20",
@@ -2504,12 +2512,13 @@
       "S04"
     ],
     "inProgress": [
-      "W06",
       "W11",
       "W12",
       "W13",
       "W19",
-      "W46"
+      "W46",
+      "W07",
+      "W08"
     ],
     "releaseQualified": false
   }

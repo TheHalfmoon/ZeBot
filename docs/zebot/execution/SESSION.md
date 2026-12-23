@@ -1,3 +1,9 @@
+# Portable Windows development build
+
+[0.6.0-dev evidence and reproduction](W06.md) · [Current ledger](status.json)
+
+The tested package source is 43a9f4d. W06 passed the synthetic experience gate. W07 and W08 are active. W30 requires W08 qualification. No production distribution or personal files. The previous checkpoint below preserves the integration history.
+
 # ZeBot integration checkpoint
 
 The branch is `codex/zebot-engineering`. Tested implementation [3d4e64e](https://github.com/TheHalfmoon/ZeBot/commit/3d4e64ef1a069f46166238b740a26a45260ee2c5) follows a662913. The first commit adding [integration-tests.txt](integration-tests.txt) is the evidence revision. Resolve it with `git log -1 --diff-filter=A -- docs/zebot/execution/integration-tests.txt`. Use `git show --stat 3d4e64e` for all 43 changed files.

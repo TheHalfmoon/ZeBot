@@ -6,3 +6,4 @@
 /acceptance/** text eol=lf
 /docs/zebot/implementation-v1/trial-vectors.json text eol=lf
 /docs/zebot/execution/** text eol=lf
+/docs/zebot/execution/W06-evidence/*.png binary
