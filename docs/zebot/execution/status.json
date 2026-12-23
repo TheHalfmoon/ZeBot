@@ -471,16 +471,17 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "5182ac8c64dedabd1ef6e9459a87bc1f8bb0a595",
+      "testedCommit": "0363b5bcd39d9534660934f819c2e52c5786674e",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W11*.test.mjs\"",
         "python -I tools/portable/build.py",
-        "python -I tools/portable/chat.py <build-folder>"
+        "python -I tools/portable/chat.py <build-folder>",
+        "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -499,11 +500,18 @@
         "studio-evidence/chat-first.json",
         "studio-evidence/chat-reopen.json",
         "studio-evidence/chat-connections.json",
-        "studio-evidence/chat-deleted.json"
+        "studio-evidence/chat-deleted.json",
+        "DEVICE-STUDIO.md",
+        "desktop-012/windows.txt",
+        "desktop-012/pins.jsonl",
+        "desktop-012/chat-first.json",
+        "desktop-012/chat-reopen.json",
+        "desktop-012/chat-connections.json",
+        "desktop-012/chat-deleted.json"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
-      "next": "Integrate credential-backed profiles, reservations and team routing in the UI. Local Ollama alone is live verified.",
+      "next": "Connect credential-backed provider profiles, reconcile usage, verify hosted adapters on local services and enforce per-bot policies.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -550,16 +558,17 @@
         "C53"
       ],
       "state": "in-progress",
-      "testedCommit": "5182ac8c64dedabd1ef6e9459a87bc1f8bb0a595",
+      "testedCommit": "0363b5bcd39d9534660934f819c2e52c5786674e",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W12*.test.mjs\"",
         "python -I tools/portable/build.py",
-        "python -I tools/portable/chat.py <build-folder>"
+        "python -I tools/portable/chat.py <build-folder>",
+        "node tools/intake/parity.ts --order W12 --offline"
       ],
-      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches.",
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process.",
       "failures": [],
       "skipped": [
         "Personal data, database encryption, external ledger rollback and privacy qualification"
@@ -572,7 +581,14 @@
         "studio-evidence/chat-first.json",
         "studio-evidence/chat-reopen.json",
         "studio-evidence/chat-connections.json",
-        "studio-evidence/chat-deleted.json"
+        "studio-evidence/chat-deleted.json",
+        "DEVICE-STUDIO.md",
+        "desktop-012/windows.txt",
+        "desktop-012/pins.jsonl",
+        "desktop-012/chat-first.json",
+        "desktop-012/chat-reopen.json",
+        "desktop-012/chat-connections.json",
+        "desktop-012/chat-deleted.json"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
@@ -615,7 +631,7 @@
         "C70"
       ],
       "state": "in-progress",
-      "testedCommit": "5182ac8c64dedabd1ef6e9459a87bc1f8bb0a595",
+      "testedCommit": "0363b5bcd39d9534660934f819c2e52c5786674e",
       "commands": [
         "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
         "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
@@ -626,9 +642,10 @@
         "node tools/intake/compose.ts --check",
         "node --test \"acceptance/W13*.test.mjs\"",
         "python -I tools/portable/build.py",
-        "python -I tools/portable/chat.py <build-folder>"
+        "python -I tools/portable/chat.py <build-folder>",
+        "node tools/intake/parity.ts --order W13 --offline"
       ],
-      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery.",
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed.",
       "failures": [],
       "skipped": [
         "Public inbound server, hosted services and distribution review"
@@ -644,7 +661,14 @@
         "studio-evidence/chat-first.json",
         "studio-evidence/chat-reopen.json",
         "studio-evidence/chat-connections.json",
-        "studio-evidence/chat-deleted.json"
+        "studio-evidence/chat-deleted.json",
+        "DEVICE-STUDIO.md",
+        "desktop-012/windows.txt",
+        "desktop-012/pins.jsonl",
+        "desktop-012/chat-first.json",
+        "desktop-012/chat-reopen.json",
+        "desktop-012/chat-connections.json",
+        "desktop-012/chat-deleted.json"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
@@ -681,14 +705,17 @@
         "C27"
       ],
       "state": "in-progress",
-      "testedCommit": "1cd9c588a8a0df638ff707f57712b30590e9afd2",
+      "testedCommit": "0363b5bcd39d9534660934f819c2e52c5786674e",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
-        "node --test \"acceptance/W19*.test.mjs\""
+        "node --test \"acceptance/W19*.test.mjs\"",
+        "node tools/intake/parity.ts --order W19 --offline",
+        "python -I tools/portable/build.py",
+        "python -I tools/portable/chat.py <build-folder>"
       ],
-      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation",
+      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation. Packaged bilingual session simulator with isolated grants, signed preview and revocation. Restart rejects stale device revisions.",
       "failures": [],
       "skipped": [
         "Physical devices, production transport and protected journal restore"
@@ -696,7 +723,14 @@
       "receipts": [
         "SESSION.md",
         "integration-tests.txt",
-        "W08-evidence/windows.txt"
+        "W08-evidence/windows.txt",
+        "DEVICE-STUDIO.md",
+        "desktop-012/windows.txt",
+        "desktop-012/pins.jsonl",
+        "desktop-012/chat-first.json",
+        "desktop-012/chat-reopen.json",
+        "desktop-012/chat-connections.json",
+        "desktop-012/chat-deleted.json"
       ],
       "rollback": "Revoke session generation and unpair affected worker.",
       "blockers": [],
@@ -733,21 +767,25 @@
         "C26"
       ],
       "state": "in-progress",
-      "testedCommit": "d5953ef92aaa4032efce6ea2137ec0f521364f85",
+      "testedCommit": "0363b5bcd39d9534660934f819c2e52c5786674e",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
         "node tools/intake/compose.ts --check",
-        "node --test \"acceptance/W46*.test.mjs\""
+        "node --test \"acceptance/W46*.test.mjs\"",
+        "node tools/intake/parity.ts --order W46 --offline"
       ],
-      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts",
+      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification.",
       "failures": [],
       "skipped": [
         "Protected platform witness, dual-host qualification, W04-R10 and W05-R12"
       ],
       "receipts": [
         "SESSION.md",
-        "integration-tests.txt"
+        "integration-tests.txt",
+        "DEVICE-STUDIO.md",
+        "desktop-012/windows.txt",
+        "desktop-012/pins.jsonl"
       ],
       "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
       "blockers": [],
@@ -1025,7 +1063,7 @@
         "C09"
       ],
       "state": "in-progress",
-      "testedCommit": "5182ac8c64dedabd1ef6e9459a87bc1f8bb0a595",
+      "testedCommit": "0363b5bcd39d9534660934f819c2e52c5786674e",
       "commands": [
         "node --test acceptance/W30.test.mjs",
         "node tools/intake/parity.ts --order W30 --offline",
@@ -1035,14 +1073,14 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node --test \"acceptance/W30*.test.mjs\""
       ],
-      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion.",
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed.",
       "failures": [
         "Stale phase and competing writer regression corrected",
         "Package exceeded report target in first run. Repeat passed. Performance qualification open.",
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
       "skipped": [
-        "Full mobile and physical platforms, personal data, arbitrary files, import/export and P3 fleet qualification"
+        "Mobile, physical platforms, personal data, binary attachments, file-backed transfer and P3 fleet qualification"
       ],
       "receipts": [
         "W30.md",
@@ -1058,11 +1096,18 @@
         "studio-evidence/chat-first.json",
         "studio-evidence/chat-reopen.json",
         "studio-evidence/chat-connections.json",
-        "studio-evidence/chat-deleted.json"
+        "studio-evidence/chat-deleted.json",
+        "DEVICE-STUDIO.md",
+        "desktop-012/windows.txt",
+        "desktop-012/pins.jsonl",
+        "desktop-012/chat-first.json",
+        "desktop-012/chat-reopen.json",
+        "desktop-012/chat-connections.json",
+        "desktop-012/chat-deleted.json"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],
-      "next": "Qualify rendered page performance, controlled transfer, additional document formats and accessibility.",
+      "next": "Qualify file-backed transfer, rendered pagination, accessibility and additional document types.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",

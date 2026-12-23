@@ -1,3 +1,9 @@
+# Desktop 0.12.0-dev · resume here
+
+[Run, recovery and open gates](DEVICE-STUDIO.md) · [Tests](desktop-012/windows.txt) · [Source parity](desktop-012/pins.jsonl) · [Ledger](status.json)
+
+Branch codex/zebot-engineering. Application c90688c4ce2ce32722608a87a58a22c69d43d29f, test source 0363b5bcd39d9534660934f819c2e52c5786674e. Windows 120 passed. Four packaged launches passed with two local models, editable starter bots, scoped text transfer and a simulated device preview. Keep data disposable. No physical device, live hosted account, personal storage or production qualification. Next implement local contract-backed provider profiles across W11 desktop controls and owner authorization. Continue the six ongoing orders. Keep W14, W31 and W35 dependency gates intact. Historical checkpoints follow.
+
 # Windows local studio
 
 Packaged revision 5182ac8c64dedabd1ef6e9459a87bc1f8bb0a595 on codex/zebot-engineering. [Run, evidence and recovery](LOCAL-STUDIO.md) · [Ledger](status.json). Four fresh desktop launches passed with local Qwen and Llama, team synthesis, a real Markdown question, memory correction and deletion, and a connected local MCP tool. Use disposable data only. Windows tests 101 passed. No order closure or release approval. Continue with bot controls and scoped conversation transfer. Retain existing dependencies and review gates.
