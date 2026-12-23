@@ -5,7 +5,7 @@ import {once} from 'node:events'
 import {DatabaseSync} from 'node:sqlite'
 import {ConnectionRegistry, SessionTable} from '../packages/policy/session.ts'
 import {Keyring} from '../packages/policy/keyring.ts'
-import {authenticatedTeam,authenticatedPreferences} from '../packages/teams/providers.ts'
+import {authenticatedTeam,authenticatedPreferences,providerEditor} from '../packages/teams/providers.ts'
 
 async function setup(t,settingsOverride={}) {
   const db=new DatabaseSync(':memory:')
@@ -303,3 +303,83 @@ for(const saved of [true,false])for(const edge of ['prompt','key','registry','pe
     assert.deepEqual(released,[])
   })
 }
+
+test('W11 owner editor projects only approved labels and commits a one-time account choice',async t=>{
+  const {db,access,profiles,seen,released,run}=await setup(t)
+  const other={...profiles[1].selection,instanceId:'alternate',account:'other-account',credential:'oskey:peer2'}
+  const ring=new Keyring(['app','ze','peer','peer2'].map(id=>({ref:'oskey:'+id,owner:'alice',locked:false})))
+  const config={...access,ring,available:()=>[...access.available(),other],
+    canDisconnect:(_,w,b)=>w==='office'&&b==='peer',
+    configure:(_,b,r)=>b===r.instanceId||b==='peer'&&r.instanceId==='alternate',
+    key:(principal,w,b,r)=>r.credential==='oskey:peer2'?'synthetic-other':access.key(principal,w,b,r)}
+  const label=a=>a==='other-account'?'Writing':'Research'
+  assert.throws(()=>providerEditor(db,'office',config,'ze',label))
+  const editor=providerEditor(db,'office',config,'peer',label)
+  const view=editor.view()
+  assert.deepEqual(view.items.map(i=>[i.account,i.selected]),[['Research',true],['Writing',false]])
+  assert.doesNotMatch(JSON.stringify(view),/oskey|other-account|acctpeer|127\.0\.0\.1|credential|endpoint/)
+  const choice=view.items[1].id
+  assert.deepEqual(editor.select(1,choice),{revision:2,configured:true})
+  assert.throws(()=>editor.select(1,choice))
+  await run('peer','second',config)
+  assert.equal(seen[0].headers['x-api-key'],'synthetic-other')
+  assert.deepEqual(released,['Research'])
+  ring.lock('oskey:peer2')
+  const unavailable=editor.view()
+  assert.equal(unavailable.items.length,1)
+  assert.equal(unavailable.items[0].selected,false)
+  assert.deepEqual(editor.clear(2),{revision:3,configured:false})
+  await assert.rejects(run('peer','gone',config))
+  assert.equal(seen.length,1)
+})
+
+test('W11 editor refuses stale, forged, repriced and revoked selections',async t=>{
+  const {db,access,profiles}=await setup(t)
+  const config={...access,canDisconnect:()=>true}
+  const editor=providerEditor(db,'office',config,'peer',()=>'Research')
+  const id=editor.view().items[0].id
+  editor.view()
+  assert.throws(()=>editor.select(1,id))
+  editor.view()
+  assert.throws(()=>editor.select(1,'oskey:peer'))
+  const valid=editor.view().items[0].id
+  profiles[1].selection.microUnitsPerToken++
+  assert.throws(()=>editor.select(1,valid))
+  const last=editor.view().items[0].id
+  access.connections.close(access.connection)
+  assert.throws(()=>editor.select(1,last))
+  assert.throws(()=>editor.view())
+  assert.throws(()=>editor.clear(1))
+  assert.equal(db.prepare("SELECT revision FROM bot_choices WHERE bot='peer'").get().revision,1)
+})
+
+test('W11 rejects mislabeled accounts, duplicate routes and unsafe UI values',async t=>{
+  const {access,db,profiles}=await setup(t)
+  const route=profiles[1].selection
+  let label='Study'
+  const editor=providerEditor(db,'office',{...access,canDisconnect:()=>true},'peer',()=>label)
+  const stale=editor.view().items[0].id
+  label='Other'
+  assert.throws(()=>editor.select(1,stale))
+  const valid=editor.view().items[0].id
+  profiles.push({selection:{...route,account:'other'}})
+  assert.throws(()=>editor.select(1,valid))
+  assert.deepEqual(editor.view().items,[])
+  profiles.pop()
+  for(const changes of [{model:'oskey:peer'},{model:'demo/oskey:peer'},{context:0},{microUnitsPerToken:-1}]){
+    profiles[1].selection={...route,...changes}
+    assert.deepEqual(editor.view().items,[])
+  }
+  assert.equal(db.prepare("SELECT revision FROM bot_choices WHERE bot='peer'").get().revision,1)
+})
+
+test('W11 ambiguous labels prevent selection but never trap a connected account',async t=>{
+  const {access,db,profiles}=await setup(t)
+  const config={...access,canDisconnect:()=>true,configure:(_,b,r)=>b==='peer'&&r.provider==='anthropic'}
+  const editor=providerEditor(db,'office',config,'peer',()=>'Same')
+  const prior=editor.view().items[0].id
+  profiles.push({selection:{...profiles[1].selection,account:'other',instanceId:'distinct'}})
+  assert.throws(()=>editor.select(1,prior))
+  assert.deepEqual(editor.view(),{revision:1,configured:true,items:[]})
+  assert.equal(editor.clear(1).configured,false)
+})

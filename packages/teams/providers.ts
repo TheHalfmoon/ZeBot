@@ -1,5 +1,6 @@
 // Owner-only bridge. Profiles, endpoint registry and credential bindings are trusted
 // control-plane inputs. Never deserialize an Access object from a client.
+import {randomUUID} from 'node:crypto'
 import {request as httpRequest,type IncomingMessage} from 'node:http'
 import {request as httpsRequest} from 'node:https'
 import {isDeepStrictEqual} from 'node:util'
@@ -259,4 +260,86 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       active.delete(q.request)
     }
   }}
+}
+
+// Owner-held editor for a single approved bot. Only view()/select()/clear()
+// results cross a UI boundary. Never serialize the closure or its pinned routes.
+export function providerEditor(db:DatabaseSync,workspace:string,access:Access,bot:string,
+  accountLabel:(account:string)=>string|undefined){
+  const caller=bind(workspace,access)
+  const initial=caller()
+  const choices=authenticatedPreferences(db,workspace,access)
+  const options=new Map<string,{route:Route,account:string}>()
+  let revision=-1
+  function authorize(){
+    if(!initial||caller()?.scope!==initial.scope)throw Error('Denied')
+    const current=choices.binding(bot)
+    if(caller()?.scope!==initial.scope)throw Error('Denied')
+    return current
+  }
+  authorize()
+  function allowed(route:Route,routes:readonly Route[]){
+    if(!initial||route.enabled!==true||typeof route.model!=='string'||/oskey:|:\/\//i.test(route.model)||
+      !Number.isSafeInteger(route.context)||route.context<=0||
+      !Number.isSafeInteger(route.microUnitsPerToken)||route.microUnitsPerToken<0||
+      !/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(route.instanceId)||!supported(route)||
+      routes.filter(r=>r.instanceId===route.instanceId&&r.model===route.model).length!==1||
+      initial.bot===bot&&route.account!==initial.account||
+      access.configure(initial.principal,bot,structuredClone(route))!==true||
+      !access.ring.lookup(route.credential,initial.principal).ok)return false
+    const url=new URL(route.endpoint)
+    return ['127.0.0.1','[::1]'].includes(url.hostname)&&!url.username&&!url.password&&
+      !url.search&&!url.hash&&['http:','https:'].includes(url.protocol)&&url.href===route.endpoint
+  }
+  function visible(){
+    const routes=structuredClone(access.available())
+    if(routes.length>256)return []
+    const labels=new Map<string,{route:Route,account:string}|null>()
+    for(const route of routes){
+      if(!allowed(route,routes))continue
+      const account=accountLabel(route.account)
+      if(typeof account!=='string'||!account.trim()||!/^[\p{L}\p{N} _-]{1,48}$/u.test(account)||
+        !/^[a-z0-9_][a-z0-9_./:@+-]{0,255}$/i.test(route.model)||
+        hideSecrets(account)!==account||hideSecrets(route.model)!==route.model)continue
+      const label=JSON.stringify([route.provider,route.model,account.normalize('NFC').trim()])
+      labels.set(label,labels.has(label)?null:{route,account})
+    }
+    return [...labels.values()].filter(item=>item!==null)
+  }
+  function consume(expected:number){
+    const current=authorize()
+    if(revision<0||expected!==revision||current.revision!==revision)throw Error('Stale selection')
+    revision=-1
+    options.clear()
+  }
+  return {
+    view(){
+      revision=-1
+      options.clear()
+      const current=authorize()
+      let selected:Route|undefined
+      try{selected=choices.read(bot)?.selection}catch{ /* Allow disconnect of a lost account. */ }
+      const items=[]
+      for(const {route,account} of visible()){
+        const id=randomUUID()
+        options.set(id,{route,account})
+        items.push({id,provider:route.provider,model:route.model,account,context:route.context,
+          ceiling:route.microUnitsPerToken,selected:isDeepStrictEqual(selected,route)})
+      }
+      if(!isDeepStrictEqual(current,authorize()))throw Error('Stale selection')
+      revision=current.revision
+      return {...current,items}
+    },
+    select(expected:number,id:string){
+      const option=options.get(id)
+      consume(expected)
+      if(!option||!visible().some(item=>isDeepStrictEqual(item,option)))throw Error('Denied')
+      const saved=choices.choose(bot,expected,option.route)
+      return {revision:saved.revision,configured:true}
+    },
+    clear(expected:number){
+      consume(expected)
+      return choices.disconnect(bot,expected)
+    }
+  }
 }
