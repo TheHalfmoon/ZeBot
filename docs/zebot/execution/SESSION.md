@@ -23,3 +23,29 @@ Run `node packages/report/cli.ts en fixtures/report-01.json 2026-12-21` from the
 ## Recovery
 
 Keep these packages out of the owner composition until each gate passes. Discard disposable test stores on rollback. Revert the feature commit with its workspace entries and digest changes together. W02 uses the original lock and harness hashes after removing only the recorded importer additions.
+
+## Verification and continuity
+
+Branch `codex/zebot-engineering`. Tested commit `742b7bbfe1de1c3b73419ecbf35c75eda52680f4`. The evidence commit is the first commit adding [session-tests.txt](session-tests.txt), resolvable with `git log -1 --diff-filter=A -- docs/zebot/execution/session-tests.txt`. Use `git show --stat 742b7bb` for the 37 changed files.
+
+Windows, Node 26.12.1 and pnpm 12.14.0. Use the vetted pnpm store. From the repository root run
+
+```sh
+pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile
+node tools/intake/index.ts check --offline
+node tools/intake/compose.ts --check
+python -I docs/zebot/execution/check-recovery.py
+node node_modules/typescript/bin/tsc --noEmit
+node --test "acceptance/*.test.mjs"
+```
+
+The final Windows run passed 140/140 with zero skipped. The new packages account for 19 tests. Source recovery validated 1,080 historical cases. No physical rerun. Initial missing-module tests were red. Frozen install restored missing workspace links. The first combined run passed 132/138 with W01 offline install, A and B crash trials and three digest-related checks failing. Restored the historical lock reconstruction in both verifiers. Isolated W01 passed 16/16 and W02 passed 27/27. A subsequent serial run passed 139/140 with candidate B ERR_IPC_CHANNEL_CLOSED at controls.ts line 86. Preserve that intermittent issue for investigation even though the final normal run passed. No clock or timeout threshold was relaxed.
+
+## Next actions
+
+1. Connect the W06 preview to the W05 owner transaction. Bind the source digest, date, language and cancellation to the receipt, reopen independently and exercise crash boundaries.
+2. Connect W11 to authenticated workspace sessions with explicit budget lifetime. Verify provider isolation and concurrent reservation under scheduler load. Integrate W12 with the owner and qualify encryption and independent deletion recovery.
+3. Review and admit the pinned SDK dependency closure for W13. Test stdio and Streamable HTTP peers with loss and pagination before counting any integrations.
+4. Persist W19 enrollment epochs at the owner, verify peer proof, and enforce the binding at dispatch. W46 requires external non-rollback freshness evidence and irreversible owner release. Run dual-boot restore cuts before lifting W04 and W05 limitations.
+
+All six orders remain open. No personal data, live providers, external actions, devices, desktop or mobile distribution, production qualification or release authorized by this evidence. No change to Gate A, B or C.
