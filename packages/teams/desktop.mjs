@@ -6,6 +6,7 @@ import {join} from 'node:path'
 import {lstatSync} from 'node:fs'
 import {availableParallelism,freemem} from 'node:os'
 import {ModelRouteBudgetTracker,amount} from './reserve.ts'
+import {openRosters} from './rosters.mjs'
 import * as local from './local.mjs'
 
 const workspace='desktop-local'
@@ -111,7 +112,7 @@ function capacity(mode,count,requested){
 
 export function openTeam(root,emit=()=>{},adapter=local){
   const db=database(root,'team-jobs.sqlite')
-  let active
+  let active,rosters
   function save(state){
     db.prepare(`INSERT INTO jobs VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload`)
       .run(state.id,JSON.stringify(state))
@@ -127,6 +128,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
   }
   try{
     db.exec('PRAGMA locking_mode=EXCLUSIVE;CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,payload TEXT NOT NULL) STRICT;CREATE TABLE IF NOT EXISTS saved(job TEXT PRIMARY KEY,title TEXT NOT NULL) STRICT;BEGIN EXCLUSIVE')
+    rosters=openRosters(db)
     const previous=status()
     if(previous.running){
       previous.running=false
@@ -234,6 +236,7 @@ export function openTeam(root,emit=()=>{},adapter=local){
     run(command,bots){
       if(!db.isOpen)reject()
       const {op,ids,lead,task,mode,strategy='team',assignments={},concurrency=2}=command
+      if(typeof op==='string'&&op.startsWith('roster'))return rosters(command,bots)
       if(op==='correct'||op==='resume'){
         if(typeof command.id!=='string'||!Array.isArray(bots))reject()
         const prior=status(command.id)

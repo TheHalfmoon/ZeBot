@@ -68,3 +68,9 @@
 #botVersions summary{cursor:pointer;font-weight:600}
 #botVersions :is(strong,small){display:block;margin-top:12px}
 #botVersions button{margin-top:10px;border:1px solid var(--line)}
+#teamGroups,#teamRecovery,#teamRevision{margin-block:12px}
+#teamGroups summary,#teamRevision summary,#teamRecovery summary{cursor:pointer}
+#groupRoster{max-height:30vh;overflow:auto;margin-block:12px}
+#teamShelf .studio-actions{flex-wrap:wrap;border-block-end:1px solid var(--line);padding-block:6px}
+#teamShelf .group-use{flex:1;overflow-wrap:anywhere;white-space:normal;text-align:start}
+#teamGroups small,#teamRevision small{display:block;margin-block:10px}

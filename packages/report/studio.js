@@ -143,6 +143,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
           const plan=await api.team(cmd)
           if(!panel.isConnected||!dialog.open||running)return
           if(cmd.op==='restore'){
+            setPool()
             task.value=plan.task
             mode.value=plan.mode
             applyProposal(plan)
@@ -165,14 +166,111 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       finally{saved.inert=false}
     }
     saved.ontoggle=()=>{if(saved.open)void workflows()}
+    const groups=add(panel,'details','teamGroups')
+    add(groups,'summary','','',tr('My teams','فرقي'))
+    add(groups,'small','','',tr('Save people and a lead. Each new assignment starts without previous messages or permissions. Paused members stay out of the draft.','احفظ المشاركين والقائد. تبدأ كل مهمة دون رسائل أو أذونات سابقة. يُستبعد الأعضاء المتوقفون من المسودة.'))
+    const shelf=add(groups,'div','teamShelf')
+    const title=input(groups,tr('Team name','اسم الفريق'),'input','groupTitle',80)
+    let editingGroup,groupBusy=false
+    const roster=add(groups,'div','groupRoster','studio-fields')
+    const roles=bots.filter(bot=>bot.model).map(bot=>{
+      const choice=input(roster,displayName(bot)+' · '+route(bot),'select','member-'+bot.id)
+      for(const [key,label] of [['off',tr('Outside team','خارج الفريق')],['on',tr('Participating','مشارك')],['paused',tr('Paused','متوقف')]])
+        choice.add(new Option(label,key))
+      choice.onchange=updateGroup
+      return {choice,bot}
+    })
+    const captain=input(groups,tr('Team lead','قائد الفريق'),'select','groupLead')
+    const buttons=add(groups,'div','','studio-actions')
+    const saveGroup=button(buttons,'groupSave',()=>{
+      const ids=[],paused=[]
+      for(const {choice,bot} of roles){
+        if(choice.value!=='off')ids.push(bot.id)
+        if(choice.value==='paused')paused.push(bot.id)
+      }
+      void groupRequest({op:'rosterSave',...editingGroup,title:title.value.trim(),ids,paused,lead:captain.value})
+    },'z-primary',tr('Save team','حفظ الفريق'))
+    button(buttons,'groupNew',()=>editGroup(),'',tr('New team','فريق جديد'))
+    const groupNote=add(groups,'small','groupNote')
+    groupNote.setAttribute('role','status')
+    title.oninput=captain.onchange=updateGroup
+    function updateGroup(){
+      const before=captain.value
+      captain.replaceChildren(new Option(tr('Choose a lead','اختر قائدًا'),''))
+      for(const {choice,bot} of roles)if(choice.value==='on')captain.add(new Option(displayName(bot),bot.id))
+      captain.value=before
+      if(!captain.value)captain.selectedIndex=0
+      saveGroup.disabled=!title.value.trim()||!captain.value||roles.filter(r=>r.choice.value!=='off').length>16
+    }
+    function editGroup(row){
+      editingGroup=row?{id:row.id,revision:row.revision}:undefined
+      title.value=row?.title||''
+      for(const {choice,bot} of roles)
+        choice.value=row?.paused.includes(bot.id)?'paused':row?.ids.includes(bot.id)?'on':'off'
+      updateGroup()
+      captain.value=row?.lead||''
+      updateGroup()
+      title.focus()
+    }
+    async function groupRequest(command={op:'rosterList'},use=false){
+      if(groupBusy||loading||running)return
+      groupBusy=true
+      groups.inert=true
+      groupNote.textContent=''
+      try{
+        const row=await api.team(command)
+        if(!dialog.open||!panel.isConnected||running||loading)return
+        if(command.op==='rosterRead'){
+          if(!use){editGroup(row);return}
+          const ids=row.ids.filter(id=>!row.paused.includes(id))
+          setPool(ids,row)
+          applyProposal({ids,lead:row.lead,task:task.value,strategy:'team',assignments:{}})
+          groups.open=false
+          notice.textContent=tr('Team loaded. Check the current task and recipients before starting.','تم تحميل الفريق. راجع المهمة الحالية والمستلمين قبل البدء.')
+          task.focus()
+          return
+        }
+        if(command.op==='rosterSave'||(command.op==='rosterDelete'&&editingGroup?.id===command.id))editGroup()
+        const rows=command.op==='rosterList'?row:await api.team({op:'rosterList'})
+        shelf.dataset.loaded='true'
+        shelf.replaceChildren()
+        for(const {id,title,revision} of rows){
+          const card=add(shelf,'div','','studio-actions')
+          button(card,'',()=>groupRequest({op:'rosterRead',id},true),'group-use',title)
+          button(card,'',()=>groupRequest({op:'rosterRead',id}),'group-edit',tr('Edit','تعديل'),'edit')
+          const remove=button(card,'',()=>{
+            remove.hidden=true
+            const confirm=button(card,'',()=>groupRequest({op:'rosterDelete',id,revision}),'z-danger',tr('Confirm removal','تأكيد الإزالة'))
+            const cancel=button(card,'',()=>{confirm.remove();cancel.remove();remove.hidden=false},'',tr('Cancel','إلغاء'))
+            confirm.focus()
+          },'z-danger',tr('Remove','إزالة'))
+        }
+        if(command.op==='rosterSave')groupNote.textContent=tr('Team saved','تم حفظ الفريق')
+      }catch{groupNote.textContent=tr('Check the original assistants and models. Reopen My teams to refresh.','راجع المساعدين والنماذج الأصلية. أعد فتح فرقي للتحديث.')}
+      finally{groupBusy=false;groups.inert=loading||running}
+    }
+    groups.ontoggle=()=>{if(groups.open)void groupRequest()}
+    updateGroup()
+    let activePool=bots,groupLead
+    const leave=button(panel,'groupLeave',()=>{setPool();notice.textContent='';controls()},'')
+    leave.hidden=true
+    function setPool(ids,row){
+      activePool=ids?ids.map(id=>bots.find(b=>b.id===id)):bots
+      groupLead=row?.lead
+      leave.hidden=!row
+      leave.textContent=row?row.title+tr(' · Show all assistants',' · إظهار جميع المساعدين'):''
+      for(const c of checks)if(!activePool.includes(c.bot))c.check.checked=false
+      syncAssignments()
+      updateMembers()
+    }
     const task=input(panel,tr('Task','المهمة'),'textarea','teamTask',8192)
     const choices=add(panel,'div','','studio-fields')
     const strategy=input(choices,tr('Strategy','الاستراتيجية'),'select','teamStrategy')
     for(const [key,title] of [['smart',tr('Smart','ذكي')],['quick',tr('Quick','سريع')],['team',tr('Team','فريق')],['council',tr('Council','مجلس')]])
       strategy.add(new Option(title,key))
     const suggest=button(choices,'teamSuggest',()=>{
-      const plan=window.proposeTeam(bots,task.value,strategy.value,document.documentElement.lang==='ar')
-      if(plan){proposedStrategy=strategy.value;notice.textContent='';applyProposal(plan)}
+      const plan=window.proposeTeam(activePool,task.value,strategy.value,document.documentElement.lang==='ar')
+      if(plan){if(groupLead&&plan.strategy!=='quick')plan.lead=groupLead;proposedStrategy=strategy.value;notice.textContent='';applyProposal(plan)}
     },'',tr('Suggest a team','اقتراح فريق'))
     let proposedTask,proposedStrategy
     function applyProposal(plan){
@@ -280,20 +378,22 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
       interrupted:tr('Interrupted','انقطعت'),stopped:tr('Stopped','توقفت'),failed:tr('Failed','تعذّرت'),skipped:tr('Skipped','تم تخطيها')
     }
     let running=false,loading=true,unavailable=false,serial=0,timer
-    function selected(){return checks.filter(c=>c.check.checked).map(c=>c.bot)}
+    function selected(){return activePool.filter(b=>checks.some(c=>c.bot===b&&c.check.checked))}
     function updateMembers(){
       const before=lead.value
       lead.replaceChildren(new Option(tr('Choose a lead','اختر قائدًا'),''))
-      for(const b of bots.filter(bot=>bot.model))lead.add(new Option(displayName(b)+' · '+route(b),b.id))
-      if(bots.some(b=>b.id===before))lead.value=before
+      for(const b of activePool.filter(bot=>bot.model))lead.add(new Option(displayName(b)+' · '+route(b),b.id))
+      if(activePool.some(b=>b.id===before))lead.value=before
       controls()
     }
     function controls(){
       const locked=loading||running
+      leave.disabled=locked
+      groups.inert=locked||groupBusy
       saved.inert=save.disabled=locked
       for(const b of recent.querySelectorAll('button'))b.disabled=locked
       reuse.hidden=locked||!previous.textContent||!!task.value
-      for(const {check,bot} of checks)check.disabled=locked||!bot.model||(!check.checked&&selected().length>=16)
+      for(const {check,bot} of checks)check.disabled=locked||!activePool.includes(bot)||!bot.model||(!check.checked&&selected().length>=16)
       const quick=strategy.value==='quick',council=strategy.value==='council',auto=strategy.value==='smart'
       const count=selected().length
       strategy.disabled=task.disabled=locked

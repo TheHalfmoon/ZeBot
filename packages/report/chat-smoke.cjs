@@ -24,6 +24,7 @@ module.exports=async function(view,folder,phase){
     if(!get('chatPrompt'))return {}
     return {
       revisionCount:get('botVersions')?.querySelectorAll('details').length,botNames:get('chatBots')?.textContent,
+      rosterReady:get('teamGroups')?.open&&!get('teamGroups').inert&&get('teamShelf').dataset.loaded==='true',teams:get('teamShelf')?.textContent,
       savedNotice:get('teamNotice')?.textContent,library:get('teamLibrary')?.textContent,task:get('teamTask')?.value,
       deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
       previewReady:get('deviceList')?.querySelector('.device-test-preview')?.disabled===false,
@@ -211,6 +212,16 @@ module.exports=async function(view,folder,phase){
     await fill('teamSaveName','Notebook group')
     await click('#teamSave')
     await wait('saved assignment',s=>s.savedNotice==='Saved locally')
+    await click('#teamGroups summary')
+    await wait('team library loaded',s=>s.rosterReady)
+    await fill('groupTitle','Weekly reviewers')
+    const choices=await dom(()=>Array.from(document.querySelectorAll('#groupRoster select'),el=>el.id))
+    for(const id of choices)await fill(id,id==='member-'+lead?'on':'paused')
+    await fill('groupLead',lead)
+    await click('#groupSave')
+    await wait('saved people',s=>s.teams?.includes('Weekly reviewers'))
+    record('team saved without task',{image:await capture('roster')})
+    await click('#teamGroups summary')
     await compareModes()
     await click('#teamClose')
     const example='# Example notebook\nInventory code '+randomInt(100000,1000000)
@@ -344,6 +355,20 @@ module.exports=async function(view,folder,phase){
         await wait('council recovered',s=>s.team==='false'&&s.answer===council.answer)
         if(JSON.stringify(await teamSteps())!==JSON.stringify(council.steps))throw Error('Lost council steps')
         record('council result persisted',{image:await capture('council-recovered')})
+        await click('#teamGroups summary')
+        await wait('saved people recovered',s=>s.rosterReady&&s.teams.includes('Weekly reviewers'))
+        await click('#teamShelf .group-use')
+        await wait('roster loaded',s=>s.savedNotice?.startsWith('Team loaded')&&!s.task&&s.team==='false')
+        const assigned=await dom(()=>Array.from(document.querySelectorAll('#teamMembers input:checked'),el=>el.closest('label').querySelector('bdi').textContent))
+        if(assigned.length!==1||assigned[0]!=='Atlas')throw Error('Paused participant included')
+        if(!await dom(()=>document.getElementById('teamStrategy').value==='team'&&
+          document.getElementById('teamLead').value===document.querySelector('#teamMembers input:checked').value&&
+          [...document.querySelectorAll('#teamAssignments textarea')].every(el=>!el.value)))throw Error('Unexpected team defaults')
+        await fill('teamTask','Compare two options')
+        await click('#teamSuggest')
+        if(!await dom(()=>document.querySelectorAll('#teamMembers input:checked').length===1&&
+          document.querySelector('#teamMembers input:checked').closest('label').querySelector('bdi').textContent==='Atlas'))throw Error('Suggestion included paused member')
+        record('team restored without previous task',{assigned,image:await capture('roster-loaded')})
         await click('#teamSaved summary')
         await wait('saved workflow list',s=>s.library?.includes('Notebook group'))
         await click('#teamLibrary button')
