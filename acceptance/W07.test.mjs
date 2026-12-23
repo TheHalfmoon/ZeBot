@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {Teaching} from '../packages/teach/index.ts'
 
 function setup(t){
@@ -88,6 +91,39 @@ for(const [property,change] of [['slot',5],['role','button']]){
     assert.deepEqual(blocked.traces,[])
   })
 }
+test('AW07 drift survives database reopen and only a fresh review permits rollback',t=>{
+  const {fields,events}=setup(t)
+  const root=mkdtempSync(join(tmpdir(),'ze-teach-'))
+  const file=join(root,'recipes.sqlite')
+  let db=new DatabaseSync(file)
+  t.after(()=>{db.close();rmSync(root,{recursive:true,force:true})})
+  const open=(workspace='office')=>new Teaching(db,workspace,()=>true,()=>fields)
+  const teach=open(),other=open('other'),stale=open()
+  const {skillVersionId:id}=teach.capture(events)
+  teach.approve(id)
+  other.approve(other.capture(events).skillVersionId)
+  stale.capture(events)
+  fields[0].slot=5
+  assert.throws(()=>teach.inspect(id),/Fresh teaching review/)
+  fields[0].slot=0
+  assert.throws(()=>stale.approve(id),/Fresh teaching review/)
+  db.close()
+  db=new DatabaseSync(file)
+  const reopened=open()
+  assert.equal(reopened.status().skillVersionId,null)
+  assert.throws(()=>reopened.restore(id),/Fresh teaching review/)
+  assert.throws(()=>reopened.inspect(id),/Fresh teaching review/)
+  assert.equal(open('other').inspect(id).skillVersionId,id)
+  reopened.approve(reopened.capture(events).skillVersionId)
+  reopened.disable()
+  reopened.restore(id)
+  assert.equal(reopened.inspect(id).skillVersionId,id)
+  reopened.disable()
+  fields[0].role='button'
+  assert.throws(()=>reopened.restore(id),/Fresh teaching review/)
+  fields[0].role='textbox'
+  assert.throws(()=>open().restore(id),/Fresh teaching review/)
+})
 test('PJ06 PJ08 typed canvas round trip, exact pinned review and explicit rollback',t=>{
   const {open,events}=setup(t)
   const teach=open()

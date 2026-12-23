@@ -45,14 +45,19 @@ export class DecisionInbox {
       .run(workspace,principal,data.id,revision,JSON.stringify(ticket),now)
     return ticket
   }
-  #atomic<T>(work:(now:number)=>T){
-    const db=this.#db
+  #advance(){
     const time=this.#config.now()
     if(!Number.isSafeInteger(time)||time<0)deny()
+    const now=Number(this.#db.prepare('UPDATE watermark SET high=max(high,?) WHERE id=1 RETURNING high').get(time)?.high)
+    if(!Number.isSafeInteger(now))deny()
+    return now
+  }
+  #atomic<T>(work:(now:number)=>T,authorize?:()=>void){
+    const db=this.#db
     db.exec('BEGIN IMMEDIATE')
     try{
-      const now=Number(db.prepare('UPDATE watermark SET high=max(high,?) WHERE id=1 RETURNING high').get(time)?.high)
-      if(!Number.isSafeInteger(now))deny()
+      authorize?.()
+      const now=this.#advance()
       for(const row of this.#heads()){
         if(live(row.ticket.state)&&row.ticket.expires<=now)
           this.#append(row.principal,row.ticket,row.ticket.revision+1,'expired',now)
@@ -93,9 +98,8 @@ export class DecisionInbox {
       return a.principal
     }
     const principal=actor()
-    const run=<T>(task:(now:number)=>T)=>this.#atomic(now=>{
+    const run=<T>(task:(now:number)=>T)=>this.#atomic(task,()=>{
       if(actor()!==principal)deny()
-      return task(now)
     })
     const current=(key:string)=>this.#heads().find(row=>row.principal===principal&&row.ticket.id===key)?.ticket
     const match=(ticket:Ticket)=>{
@@ -132,16 +136,21 @@ export class DecisionInbox {
         if(next.id!==t.id||next.expires<=now||(!live(t.state)&&t.state!=='consumed'))deny()
         return this.#append(principal,next,t.revision+1,t.state==='consumed'?'held':t.state==='paused'?'paused':'pending',now)
       }),
-      consume:(ticket:Ticket)=>run(now=>{
-        const t=match(ticket)
-        if(t.state!=='approved')deny()
-        // C15 receipt first. An interrupted handback cannot mint a second permit.
-        const key='decision-'+digest([workspace,principal,t.id])
-        const result=owner.submit({principal,originalId:key,commandId:key,channel:'private-inbox',
-          content:t.digest,run:key})
-        if(!result.ok||result.duplicate)deny()
-        return transition(t,'consumed',now)
-      })
+      consume:(ticket:Ticket)=>{
+        const result=run(()=>{
+          const t=match(ticket)
+          if(t.state!=='approved')deny()
+          // C15 receipt first. An interrupted handback cannot mint a second permit.
+          const key='decision-'+digest([workspace,principal,t.id])
+          const result=owner.submit({principal,originalId:key,commandId:key,channel:'private-inbox',
+            content:t.digest,run:key})
+          if(!result.ok||result.duplicate)deny()
+          const now=this.#advance()
+          return transition(t,t.expires<=now?'expired':'consumed',now)
+        })
+        if(result.state!=='consumed')deny()
+        return result
+      }
     })
   }
 }

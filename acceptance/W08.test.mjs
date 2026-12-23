@@ -97,3 +97,30 @@ test('W08 correcting a paused ticket cannot implicitly resume it',t=>{
   assert.throws(()=>b.decide(corrected,'approve'))
   assert.equal(a.decide(corrected,'resume').state,'pending')
 })
+
+test('W08 expiry during private authorization or receipt persists across clock rollback',t=>{
+  const {a,options,b,owner}=setup(t)
+  const first=a.decide(a.propose(proposal),'approve')
+  let time=1000,delay=false
+  const db=new DecisionInbox({...options,now:()=>time,authorize:c=>{
+    if(delay)time=proposal.expires
+    return options.authorize(c)
+  }})
+  try{
+    const view=db.view('b')
+    delay=true
+    assert.throws(()=>view.consume(first))
+    assert.equal(b.history(first.id).at(-1).state,'expired')
+    const second=a.decide(a.propose({...proposal,id:'second',expires:8000}),'approve')
+    delay=false
+    const submit=owner.submit.bind(owner)
+    t.mock.method(owner,'submit',command=>{
+      const receipt=submit(command)
+      time=8000
+      return receipt
+    })
+    assert.throws(()=>view.consume(second))
+    assert.equal(b.history(second.id).at(-1).state,'expired')
+    assert.throws(()=>a.consume(second))
+  }finally{db.close()}
+})

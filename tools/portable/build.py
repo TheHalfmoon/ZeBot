@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -92,19 +93,31 @@ def sources(app, revision, preview):
 
 @contextmanager
 def smoke_directory():
-    directory = tempfile.TemporaryDirectory(prefix='ze-portable-smoke-')
+    parent = Path(tempfile.gettempdir()).resolve(strict=True)
+    directory = Path(tempfile.mkdtemp(prefix='ze-portable-smoke-', dir=parent))
+    created = directory.lstat()
     try:
-        yield directory.name
+        yield str(directory)
     finally:
-        # Windows can retain Electron file handles briefly after process exit.
-        # Only retry cleanup of this build's own disposable directory.
+        # Electron can retain Windows handles after its main process exits.
+        # Never let a busy temp file replace the actual smoke result.
         for attempt in range(40):
             try:
-                directory.cleanup()
+                current = directory.lstat()
+                if (directory.parent != parent or directory.resolve(strict=True) != directory
+                        or not os.path.samestat(created, current)
+                        or getattr(current, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                    print(f'WARNING: Smoke directory identity changed. Left untouched: {directory}', file=sys.stderr)
+                    break
+                shutil.rmtree(directory)
                 break
-            except PermissionError:
-                if attempt == 39:
-                    raise
+            except OSError as error:
+                if isinstance(error, FileNotFoundError) and not os.path.lexists(directory):
+                    break
+                if attempt == 39 or not (isinstance(error, PermissionError)
+                                         or getattr(error, 'winerror', None) in (5, 32, 33, 145)):
+                    print(f'WARNING: Retained smoke directory {directory}: {error}', file=sys.stderr)
+                    break
                 time.sleep(0.25)
 
 

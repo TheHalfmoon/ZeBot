@@ -23,6 +23,7 @@ export class Teaching {
   #consent:()=>boolean
   #catalog:()=>readonly Binding[]
   #pending:string|undefined
+  #reviewGeneration=0
   constructor(db:DatabaseSync,workspace:string,consent:()=>boolean,catalog:()=>readonly Binding[]){
     if(!/^[\w-]{1,80}$/.test(workspace)) denied()
     this.#db=db
@@ -32,7 +33,11 @@ export class Teaching {
     db.exec(`CREATE TABLE IF NOT EXISTS recipes(
       workspace TEXT,version TEXT,body TEXT NOT NULL,PRIMARY KEY(workspace,version)
     ) STRICT;
-    CREATE TABLE IF NOT EXISTS recipe_active(workspace TEXT PRIMARY KEY,version TEXT NOT NULL) STRICT`)
+    CREATE TABLE IF NOT EXISTS recipe_active(workspace TEXT PRIMARY KEY,version TEXT NOT NULL) STRICT;
+    CREATE TABLE IF NOT EXISTS recipe_reviews(
+      workspace TEXT,version TEXT,generation INTEGER NOT NULL,blocked INTEGER NOT NULL,
+      PRIMARY KEY(workspace,version)
+    ) STRICT`)
   }
   #allow(){
     if(this.#consent()!==true){this.#pending=undefined;denied()}
@@ -56,6 +61,30 @@ export class Teaching {
     }
     this.#allow()
   }
+  #review(version:string){
+    const row=this.#db.prepare('SELECT generation,blocked FROM recipe_reviews WHERE workspace=? AND version=?')
+      .get(this.#workspace,version)
+    return {generation:Number(row?.generation??0),blocked:row?.blocked===1}
+  }
+  #recheck(text:string){
+    const result=view(text)
+    try{this.#verify(result.graph)}
+    catch(error){
+      this.#pending=undefined
+      const db=this.#db,version=result.skillVersionId
+      db.exec('BEGIN IMMEDIATE')
+      try{
+        // Invalidate even pending reviews held by another teaching session.
+        db.prepare(`INSERT INTO recipe_reviews VALUES (?,?,1,1)
+          ON CONFLICT(workspace,version) DO UPDATE SET generation=generation+1,blocked=1`)
+          .run(this.#workspace,version)
+        db.prepare('DELETE FROM recipe_active WHERE workspace=? AND version=?').run(this.#workspace,version)
+        db.exec('COMMIT')
+      }catch(failure){if(db.isTransaction)db.exec('ROLLBACK');throw failure}
+      throw error
+    }
+    return result
+  }
   capture(events:readonly Event[],trigger:Condition={kind:'manual'}){
     this.#pending=undefined
     const resolve=this.#resolve()
@@ -76,29 +105,37 @@ export class Teaching {
     }
     const graph:Graph={version:1,condition,...teachDraft(safe),bindings:[...bindings.values()],reviewSubmission}
     this.#verify(graph)
-    this.#pending=JSON.stringify(graph)
-    return view(this.#pending)
+    const text=JSON.stringify(graph)
+    this.#reviewGeneration=this.#review(tag(text)).generation
+    this.#pending=text
+    return view(text)
   }
   canvas(text:string){
     const pending=this.#pending
     if(!pending)denied()
-    const {graph}=view(pending)
-    try{this.#verify(graph)}
-    catch(error){this.#pending=undefined;throw error}
+    const {graph,skillVersionId}=this.#recheck(pending)
+    if(this.#review(skillVersionId).generation!==this.#reviewGeneration){this.#pending=undefined;denied()}
     if(text!==pending)denied()
     return graph
   }
   #activate(version:string){
-    this.#db.prepare('INSERT OR REPLACE INTO recipe_active VALUES (?,?)').run(this.#workspace,version)
+    const result=this.#db.prepare(`INSERT OR REPLACE INTO recipe_active
+      SELECT ?,? WHERE NOT EXISTS (
+        SELECT 1 FROM recipe_reviews WHERE workspace=? AND version=? AND blocked=1
+      )`).run(this.#workspace,version,this.#workspace,version)
+    if(result.changes!==1)denied()
   }
   approve(skillVersionId:string){
     const text=this.#pending
     this.#pending=undefined
     if(!text||tag(text)!==skillVersionId)denied()
-    this.#verify(view(text).graph)
+    this.#recheck(text)
     const db=this.#db
     db.exec('BEGIN IMMEDIATE')
     try{
+      if(this.#review(skillVersionId).generation!==this.#reviewGeneration)denied()
+      db.prepare('UPDATE recipe_reviews SET blocked=0 WHERE workspace=? AND version=?')
+        .run(this.#workspace,skillVersionId)
       db.prepare('INSERT OR IGNORE INTO recipes VALUES (?,?,?)').run(this.#workspace,skillVersionId,text)
       this.#activate(skillVersionId)
       db.exec('COMMIT')
@@ -110,11 +147,10 @@ export class Teaching {
   }
   #read(version:string){
     this.#allow()
+    if(this.#review(version).blocked)denied()
     const row=this.#db.prepare('SELECT body FROM recipes WHERE workspace=? AND version=?').get(this.#workspace,version)
     if(!row||typeof row.body!=='string'||tag(row.body)!==version)denied()
-    const result=view(row.body)
-    this.#verify(result.graph)
-    return result
+    return this.#recheck(row.body)
   }
   restore(skillVersionId:string){
     this.#read(skillVersionId)

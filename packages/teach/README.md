@@ -4,6 +4,8 @@ Use a trusted synthetic owner with one SQLite writer per workspace. Supply the l
 
 Capture projects input into an ordered graph with a manual or present-control condition. The first submit marker ends capture without storing a submit action. The version ID pins the exact review text. canvas accepts only that unchanged serialization. A catalog mismatch during canvas review discards the pending review even if the target later returns. Approve consumes the pending review even on rejection. A fresh capture is then required. Inspect revalidates every binding. Disable removes the active pointer. Restore explicitly selects a previously approved version and rechecks its bindings. No executor, telemetry sink, credentials or personal-data support is provided.
 
+If binding revalidation fails during canvas review, approval, inspection or restore, the workspace records a block for that version in SQLite. Moving the target back or reopening the database leaves the block in place. Capture and approve the lesson again to clear it. Reviews captured before the failure cannot clear the block. Ordinary disable and restore remain available for unaffected versions.
+
 ## Sources
 
 - C01 copied byte for byte from TheHalfmoon/Zain dac15f2df131f5e6c1074fd84d999c76ee749e29 apps/server/src/zebot/TeachDraft.ts, blob fc066fc2f2631a4526a0644799b6b626a6fa6231, under AUTH-1. The inherited scripts/zebot-teach.test.mjs only changes its import. See [T3 Code license](../../labs/owner-spike/notices/T3-Code-LICENSE.txt).
