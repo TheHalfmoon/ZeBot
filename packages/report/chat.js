@@ -19,6 +19,7 @@
     return el
   }
   const paths={
+    clip:'M21 10 10.5 20.5a6 6 0 0 1-8.4-8.4L13 1.6a4 4 0 0 1 5.6 5.6L8.2 17.6a2 2 0 0 1-2.8-2.8L15 5.2',
     plus:'M12 5v14M5 12h14',edit:'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3',
     report:'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4',
     copy:'M9 9h11v12H9zM15 6V3H4v12h2',
@@ -134,6 +135,7 @@
   prompt.dir='auto'
   prompt.rows=2
   const tools=add(composer,'div','','z-row')
+  const attach=button(tools,'chatAttach',attachmentMenu,'z-icon z-mutate')
   const model=button(tools,'chatModel',()=>setup('configure'))
   const status=add(tools,'small','chatStatus')
   status.setAttribute('role','status')
@@ -179,6 +181,7 @@
     title.textContent=current.title||tr('New chat','محادثة جديدة')
     prompt.placeholder=prompt.ariaLabel=tr('Message ','راسل ')+bot.name
     if(state.current.disconnected)note.textContent=tr('Model disconnected. Open model settings to reconnect.','النموذج غير متصل. افتح إعدادات النموذج لإعادة الاتصال.')
+    label(attach,tr('Add invoice data','إضافة بيانات فاتورة'),'clip',true)
     label(model,bot.model||tr('Choose model','اختيار نموذج'),'settings')
     if(bot.model)model.title=providers[bot.provider]+' · '+bot.model
     bots.replaceChildren()
@@ -233,6 +236,38 @@
     add(head,'h2','chatDialogTitle','',name)
     button(head,'',()=>dialog.close(),'z-icon',tr('Close','إغلاق'),'close',true)
     dialog.showModal()
+  }
+  function attachmentMenu(){
+    modal(tr('Add invoice data','إضافة بيانات فاتورة'))
+    add(dialog,'p','','',tr('Only the three bundled sample files are supported. Check the imported rows in your draft before sending.','تُقبل فقط ملفات الأمثلة الثلاثة المرفقة. راجع الصفوف في المسودة قبل الإرسال.'))
+    const hint=add(dialog,'small')
+    hint.setAttribute('role','alert')
+    const original=state.current.id
+    let pending=false
+    async function insert(action){
+      if(pending)return
+      pending=true
+      try{
+        const doc=await window.localReport[action]()
+        if(!dialog.open||!hint.isConnected||doc?.dismissed||state.current.id!==original)return
+        if(!doc?.rows)throw Error('Unsupported')
+        const amount=value=>(value/10**doc.scale).toFixed(doc.scale)
+        const lines=[doc.fixture+'.json · '+doc.currency,tr('Invoice | Gross | Discount','الفاتورة | الإجمالي | الخصم'),
+          ...doc.rows.map(([invoice,gross,discount])=>[invoice,amount(gross),amount(discount)].join(' | '))]
+        const block=(prompt.value?'\n\n':'')+lines.join('\n')+'\n'
+        if(prompt.value.length+block.length>prompt.maxLength){
+          hint.textContent=tr('Shorten your draft and try again.','اختصر المسودة ثم أعد المحاولة.')
+          return
+        }
+        prompt.value+=block
+        changed()
+        dialog.close()
+        prompt.focus()
+      }catch{hint.textContent=tr('Select an unchanged sample invoice.','اختر ملف فاتورة تجريبية غير معدّل.')}
+      finally{pending=false}
+    }
+    button(dialog,'chatExample',()=>insert('example'),'z-primary',tr('Add sample invoice','إضافة فاتورة تجريبية'))
+    button(dialog,'chatBrowse',()=>insert('attach'),'',tr('Choose file','اختيار ملف'))
   }
   function field(name,tag,id,value,max){
     const group=add(dialog,'label','','',name)

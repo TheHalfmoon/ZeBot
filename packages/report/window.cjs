@@ -77,7 +77,7 @@ app.whenReady().then(async()=>{
     try{
       const {action,valid}=bridge.authenticate(event,envelope)
       let input
-      if(action==='choose'){
+      if(action==='choose'||action==='attach'){
         const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
         const choice=await dialog.showOpenDialog(window,{
           title:ar?'اختر فاتورة تجريبية واحدة':'Choose one approved test invoice',

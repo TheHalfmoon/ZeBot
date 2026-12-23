@@ -74,7 +74,7 @@
 #chatComposer{padding:15px 15px 12px;border-radius:22px;border:1px solid var(--line);box-shadow:0 4px 24px #193a3010,0 1px 4px #142f2610}
 #chatComposer:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--wash)}
 #chat #chatPrompt{resize:none;field-sizing:content;min-height:56px;max-height:23vh;margin:0 0 10px;padding:3px 5px;border:0;font-size:16px;line-height:1.55;outline:none}
-#chat #chatModel{max-width:62%;background:var(--bg);justify-content:flex-start;font-size:13px}
+#chat #chatModel{max-width:52%;background:var(--bg);justify-content:flex-start;font-size:13px}
 #chat #chatSend,#chat #chatStop{border-radius:50%;width:39px;height:39px;padding:7px}
 #chatStop svg{fill:currentColor}
 #chatStatus{margin-inline-start:auto;margin-inline-end:8px}

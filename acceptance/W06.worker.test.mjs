@@ -42,6 +42,11 @@ for(const restricted of [true,false])test(restricted?
     return
   }
   assert.deepEqual(await send('choose',input),{fixture:'report-02'})
+  const attachment=await send('attach',input)
+  assert.equal(attachment.fixture,'report-02')
+  assert.deepEqual(Object.keys(attachment).sort(),['currency','fixture','rows','scale'])
+  assert.ok(!JSON.stringify(attachment).includes(root))
+  assert.equal(await send('attach',resolve('package.json')),null)
   assert.equal(await send('save'),null)
   const original=await send('prepare')
   assert.equal(original.report.total,12005)

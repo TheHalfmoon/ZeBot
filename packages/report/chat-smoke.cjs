@@ -207,6 +207,18 @@ module.exports=async function(view,folder,phase){
       if(!await dom(()=>Array.from(document.querySelectorAll('#chatThreads button')).some(b=>b.textContent.startsWith('Smoke original '))))throw Error('Missing content match')
       record('message search after rename',{image:await capture('search')})
       await fill('chatSearch','')
+      await click('#chatNew')
+      await wait('attachment thread',s=>s.ready&&!s.count)
+      await click('#chatAttach')
+      await click('#chatExample')
+      await wait('attachment draft',s=>!s.dialog&&s.ready)
+      const invoice=await dom(()=>document.getElementById('chatPrompt').value)
+      if(!invoice.includes('70.00')||invoice.includes('expected'))throw Error('Invoice projection')
+      await language('ar')
+      await language('en')
+      if(await dom(()=>document.getElementById('chatPrompt').value)!==invoice)throw Error('Lost draft')
+      const total=await turn('invoice discussion',invoice+'What is the net total after discounts? Give the number only.')
+      record('model arithmetic',{correct:/^95(?:\.00)?$/.test(total.trim()),image:await capture('invoice')})
     }
     report.completed=true
     record('UI sequence complete')

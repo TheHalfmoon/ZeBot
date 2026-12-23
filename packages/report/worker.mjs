@@ -1,5 +1,7 @@
 // A private fork channel from the authenticated Electron main process only.
 import {createReportSession} from './durable.ts'
+import {readInvoice} from './reader.ts'
+import {identifyInvoice} from './index.ts'
 import {selectInvoice} from './select.ts'
 import {DecisionInbox} from '../../apps/inbox/index.ts'
 import {reportProposal,saveApproved} from '../../apps/inbox/report.ts'
@@ -43,6 +45,12 @@ function receive({action,input,payload}){
     return {fixture:grant.fixture}
   }
   if(!registry.lookup(connection)) throw Error('Expired')
+  if(action==='attach'||action==='example'){
+    const bytes=readInvoice(action==='example'?sample:input)
+    const {fixture}=identifyInvoice(bytes)
+    const {currency,scale,rows}=JSON.parse(bytes.toString('utf8'))
+    return {fixture,currency,scale,rows}
+  }
   if(action==='history'){
     if(payload!=='history')throw Error('Invalid history request')
     return thread.history()
