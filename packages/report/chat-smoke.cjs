@@ -191,6 +191,14 @@ module.exports=async function(view,folder,phase){
       }
       const verified=await dom(()=>document.getElementById('teamVerify').innerText)
       if(await dom(()=>document.getElementById('teamProposal').open))throw Error('Proposal obscures the verified answer')
+      if(!await dom(()=>{
+        const named=(summary,name)=>summary.getAttribute('aria-label')?.startsWith(summary.textContent+' · ')&&
+          summary.getAttribute('aria-label').includes(name)
+        const rows=Array.from(document.querySelectorAll('#teamSteps li'))
+        const labels=rows.map(row=>row.querySelector('summary').getAttribute('aria-label'))
+        return new Set(labels).size===rows.length&&rows.every(row=>named(row.querySelector('summary'),row.querySelector('bdi').textContent))&&
+          named(document.querySelector('#teamProposal summary'),rows.at(-1).querySelector('bdi').textContent)
+      }))throw Error('Response controls lack distinct participant names')
       await click('#teamProposal summary')
       if(!await dom(()=>document.getElementById('teamAnswer').getClientRects().length))throw Error('Proposal unavailable')
       await click('#teamProposal summary')

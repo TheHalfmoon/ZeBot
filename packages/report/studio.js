@@ -454,7 +454,7 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
     add(final,'h3','','',tr('Combined answer','الإجابة الموحّدة'))
     const verification=add(final,'aside','teamVerify','ze-check')
     const proposal=add(final,'details','teamProposal')
-    add(proposal,'summary','','',tr('Model proposal · Unverified','اقتراح النموذج · غير متحقق منه'))
+    const proposalLabel=add(proposal,'summary','','',tr('Model proposal · Unverified','اقتراح النموذج · غير متحقق منه'))
     const answer=add(proposal,'div','teamAnswer','studio-content')
     answer.dir='auto'
     const figures=add(final,'details','teamFigures')
@@ -584,12 +584,17 @@ window.installStudio=function({chat,sidebar,dialog,modal,button,add,field,tr,api
         const budget=item.budget?tr(' · Reserved units ',' · الوحدات المحجوزة ')+item.budget:''
         model.textContent=role+' · '+route(item)+budget+(item.elapsedMs!=null?' · '+item.elapsedMs+' ms':'')+(item.assignment?' · '+item.assignment:'')
         details.hidden=!item.text
+        // Keep native disclosure state and distinguish repeated controls in screen reader lists.
+        const summary=details.firstChild
+        summary.setAttribute('aria-label',[summary.textContent,index+1,role,participant(item)].join(' · '))
         if(details.lastChild.textContent!==item.text)details.lastChild.textContent=item.text||''
       })
       final.firstChild.textContent=result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
       const scoped=result.context?.length||!window.proposeTeam.taskOnly(list)
       const checked=result.answer&&window.zeVerify.render(verification,scoped?'':result.task,result.answer,list.filter(s=>s.corrected).map(s=>s.assignment),tr)
       proposal.open=!checked
+      proposalLabel.setAttribute('aria-label',result.answer&&list.length?
+        proposalLabel.textContent+' · '+participant(list.at(-1)):proposalLabel.textContent)
       if(checked)final.firstChild.textContent=tr('Checked result','النتيجة المحسوبة')
       figures.replaceChildren()
       figures.open=false
