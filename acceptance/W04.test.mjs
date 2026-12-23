@@ -245,6 +245,7 @@ test('PB23 hides quoted secrets, authorization headers, tokens and URL credentia
     ['my password is hunter2hunter2', 'hunter2hunter2'],
     ['see https://user:swordfish@example.test/path', 'swordfish'],
     ['{"password": "abc\\"defghijk"}', 'defghijk'],
+    ['ghp_abcdefghAuthorization Basic opaque', 'opaque'],
     ['Authorization: Token abcdef123456', 'abcdef123456'],
     ['my password is correct horse battery', 'battery'],
     ['see https://:swordfish@example.test/', 'swordfish'],

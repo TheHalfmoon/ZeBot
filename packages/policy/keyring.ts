@@ -118,11 +118,17 @@ function hideAssignments(line: string, structured: boolean): string {
 
 function hideWords(line: string): string {
   const pieces = line.split(/(\s+)/)
-  const words = pieces.map((piece, position) => ({piece, position})).filter(({piece}) => piece.length > 0 && !/^\s+$/.test(piece))
+  // Capturing the whitespace separator keeps every word at an even index.
+  // After a prose secret, every later word is hidden unconditionally.
+  const first = pieces[0] ? 0 : 2
+  const end = pieces.length - (pieces.at(-1) ? 0 : 1)
   const hidden = new Set<number>()
-  let suffixFrom = words.length
-  for (let i = 0; i < words.length; i++) {
-    const {piece, position} = words[i]!
+  let suffixFrom = end
+  let lastRaw: string | undefined
+  for (let position = first; position < suffixFrom; position += 2) {
+    const piece = pieces[position]!
+    const previous = lastRaw
+    lastRaw = piece
     let from = 0
     let to = piece.length
     while (from < to && '"\'('.includes(piece[from]!)) from++
@@ -133,23 +139,22 @@ function hideWords(line: string): string {
       continue
     }
     let lower = bare.toLowerCase()
-    const next = words[i + 1]
-    const previous = words[i - 1]
+    const next = pieces[position + 2]
     const attached = /^(.*authorization["']?\s*[:=]\s*["']?)(basic|bearer|token)$/i.exec(bare)
     if (attached) lower = attached[2]!.toLowerCase()
     const authorization = lower === 'bearer' || attached !== null ||
-      (previous !== undefined && /authorization["']?\s*[:=]?$/i.test(previous.piece))
-    if (AUTH_SCHEMES.has(lower) && authorization && next && next.piece !== HIDDEN) hidden.add(next.position)
-    if (PROSE_NAMES.has(lower) && next && ['is', 'was'].includes(next.piece.toLowerCase()) && words[i + 2]) {
-      suffixFrom = Math.min(suffixFrom, i + 2)
+      (previous !== undefined && /authorization["']?\s*[:=]?$/i.test(previous))
+    if (AUTH_SCHEMES.has(lower) && authorization && next && next !== HIDDEN) hidden.add(position + 2)
+    if (PROSE_NAMES.has(lower) && next && ['is', 'was'].includes(next.toLowerCase()) && pieces[position + 4]) {
+      suffixFrom = Math.min(suffixFrom, position + 4)
     }
-    if (lower === 'api' && next && next.piece.toLowerCase() === 'key' && words[i + 2] &&
-      ['is', 'was'].includes(words[i + 2]!.piece.toLowerCase()) && words[i + 3]) {
-      suffixFrom = Math.min(suffixFrom, i + 3)
+    if (lower === 'api' && next && next.toLowerCase() === 'key' && pieces[position + 4] &&
+      ['is', 'was'].includes(pieces[position + 4]!.toLowerCase()) && pieces[position + 6]) {
+      suffixFrom = Math.min(suffixFrom, position + 6)
     }
   }
-  for (let j = suffixFrom; j < words.length; j++) hidden.add(words[j]!.position)
-  for (const position of hidden) {
+  for (let position = first; position < end; position += 2) {
+    if (position < suffixFrom && !hidden.has(position)) continue
     const piece = pieces[position]!
     const quoted = (piece.startsWith('"') && piece.endsWith('"')) || (piece.startsWith("'") && piece.endsWith("'"))
     pieces[position] = quoted && piece.length >= 2 ? piece[0] + HIDDEN + piece[0] : HIDDEN
