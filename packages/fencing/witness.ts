@@ -6,10 +6,10 @@ import {DatabaseSync} from 'node:sqlite'
 
 type Checkpoint=Readonly<{
   workspace:string, incarnation:string, owner:string, epoch:number, sequence:number,
-  digest:string, floor:number, phase:'active'|'pending'|'frozen'|'released', target:string|null
+  digest:string, floor:number, pendingEffect?:string, phase:'active'|'pending'|'frozen'|'released', target:string|null
 }>
 type Command={op:'freeze',target:string}|{op:'release'|'accept'}|
-  {op:'consume',receipt:number}|{op:'checkpoint'|'settle',digest:string}
+  {op:'consume',receipt:number,effect?:string}|{op:'checkpoint'|'settle',digest:string}
 
 export function statement(state:Checkpoint,command:Command) {
   return JSON.stringify(['ZeBot.continuity.v1',state,command])
@@ -33,12 +33,16 @@ function transition(current:Checkpoint,command:Command):Checkpoint {
   const next={...current,sequence:raised(current.sequence)}
   switch(command.op) {
     case 'consume':
+      if(command.effect!==undefined&&(typeof command.effect!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(command.effect)))
+        throw Error('invalid effect')
       if(current.phase==='active' && command.receipt===raised(current.floor))
-        return {...next,phase:'pending',floor:command.receipt}
+        return {...next,phase:'pending',floor:command.receipt,...(command.effect?{pendingEffect:command.effect}:{})}
       break
     case 'settle':
-      if(current.phase==='pending' && command.digest!==current.digest)
-        return {...next,phase:'active',digest:digest(command.digest)}
+      if(current.phase==='pending' && command.digest!==current.digest){
+        const {pendingEffect,...settled}=next
+        return {...settled,phase:'active',digest:digest(command.digest)}
+      }
       break
     case 'checkpoint':
       if((current.phase==='active'||current.phase==='frozen') && command.digest!==current.digest)
@@ -64,6 +68,7 @@ export class Continuity {
   #db:DatabaseSync
   #secret:Buffer
   #anchor:Anchor|undefined
+  get anchored(){return !!this.#anchor}
   constructor(path:string,secret:Uint8Array,anchor?:Anchor) {
     this.#anchor=anchor
     if(secret.byteLength!==32) throw Error('witness key required')

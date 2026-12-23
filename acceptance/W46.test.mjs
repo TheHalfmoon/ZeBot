@@ -223,3 +223,92 @@ test('W46 anchor loss, refusal and lost acknowledgement never silently re-provis
   assert.throws(advance,/response lost/)
   assert.throws(advance,/anchor mismatch/)
 })
+
+import {readFileSync} from 'node:fs'
+import {dispatchSnapshot} from '../packages/fencing/snapshot.ts'
+
+function dispatchFixture(t,expire=false){
+  const f=JSON.parse(readFileSync('fixtures/W05.json','utf8'))
+  const root=mkdtempSync(join(tmpdir(),'ze-live-fence-'))
+  const folder=join(root,'profile')
+  const backup=join(root,'backup')
+  mkdirSync(join(folder,'data'),{recursive:true})
+  let late=false
+  const options={database:join(folder,'data','owner.sqlite'),witnessDirectory:join(folder,'proof'),
+    workspace:f.workspace,ownerKey:f.ownerKey,profile:f.profile,wallClock:()=>late?(expire==='rollback'?f.clock.wall-1:f.grant.expires):f.clock.wall}
+  mkdirSync(options.witnessDirectory,{recursive:true})
+  const owner=openOwner(options)
+  try{
+    assert.ok(owner.addGrant(f.grant).ok)
+    assert.ok(owner.addBudget({id:f.budget.id,cap:f.budget.cap}).ok)
+    assert.ok(owner.submit({principal:f.principal,channel:f.channel,originalId:f.command.originalId,
+      commandId:f.command.id,content:f.command.text,run:f.command.run}).ok)
+    assert.ok(owner.reserveEffect({...f.effect,budget:f.budget.id}).ok)
+  }finally{owner.close()}
+  cpSync(folder,backup,{recursive:true})
+  const pair=generateKeyPairSync('ed25519')
+  const key=pair.publicKey.export({format:'der',type:'spki'}).toString('base64')
+  const anchor=localAnchor(join(root,'head.sqlite'))
+  const secret=randomBytes(32)
+  const database=join(root,'witness.sqlite')
+  let authority=new Continuity(database,secret,anchor)
+  t.after(()=>{authority.close();anchor.close();rmSync(root,{recursive:true,force:true,maxRetries:5})})
+  const initial=authority.create(f.workspace,key,ownerSnapshot(options,f.workspace))
+  const current=anchor.current
+  let reads=0
+  anchor.current=workspace=>{
+    if(expire&&++reads===2)late=true
+    return current(workspace)
+  }
+  const action={op:'consume',receipt:1,effect:f.effect.id}
+  const signature=sign(null,Buffer.from(statement(initial,action)),pair.privateKey)
+  const sends=[]
+  const dispatch=(request=action,proof=signature)=>dispatchSnapshot(authority,options,initial,request,proof,effect=>{sends.push(effect.id)})
+  const approve=request=>sign(null,Buffer.from(statement(initial,request)),pair.privateKey)
+  return {dispatch,sends,action,initial,authority,approve,restore(){
+    authority.close()
+    authority=new Continuity(database,secret,anchor)
+    rmSync(folder,{recursive:true,force:true})
+    cpSync(backup,folder,{recursive:true})
+    return authority.read(f.workspace)
+  }}
+}
+
+test('W46 anchored W05 dispatch holds an uncertain send across complete local restoration',t=>{
+  const {dispatch,sends,action,restore}=dispatchFixture(t)
+  assert.throws(()=>dispatch({...action,receipt:2}),/proof/)
+  const {pending,result,invoked}=dispatch()
+  assert.equal(invoked,true)
+  assert.equal(pending.pendingEffect,action.effect)
+  assert.equal(pending.phase,'pending')
+  assert.equal(result.outcome,'unknown')
+  assert.deepEqual(sends,[action.effect])
+  assert.deepEqual(restore(),pending)
+  assert.throws(()=>dispatch(),/stale/)
+  assert.deepEqual(sends,[action.effect])
+})
+
+test('W46 an approved but missing reservation cannot consume a receipt',t=>{
+  const {dispatch,action,approve,authority,initial,sends}=dispatchFixture(t)
+  const absent={...action,effect:'missing'}
+  assert.throws(()=>dispatch(absent,approve(absent)),/ineligible/)
+  assert.deepEqual(authority.read(initial.workspace),initial)
+  assert.deepEqual(sends,[])
+})
+
+test('W46 late external head check cannot extend the W05 executor permit',t=>{
+  const {dispatch,sends,action}=dispatchFixture(t,true)
+  const {pending,result,invoked}=dispatch()
+  assert.equal(pending.pendingEffect,action.effect)
+  assert.equal(result.outcome,'unknown')
+  assert.equal(invoked,false)
+  assert.deepEqual(sends,[])
+})
+
+test('W46 clock rollback during final authority read refuses executor entry',t=>{
+  const {dispatch,sends}=dispatchFixture(t,'rollback')
+  const {pending,invoked}=dispatch()
+  assert.equal(pending.phase,'pending')
+  assert.equal(invoked,false)
+  assert.deepEqual(sends,[])
+})

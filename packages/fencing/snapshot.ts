@@ -3,6 +3,7 @@
 import {hash} from 'node:crypto'
 import {DatabaseSync} from 'node:sqlite'
 import {Witness} from '../../apps/owner/store.ts'
+import {openOwner,type Owner,type OwnerOptions} from '../../apps/owner/index.ts'
 import {Reader} from '../../apps/owner/reader.ts'
 import type {Continuity} from './witness.ts'
 
@@ -47,4 +48,45 @@ export function advanceSnapshot(authority:Continuity,image:Image,expected:Checkp
   if(!['freeze','release','accept','consume'].includes(action.op)) throw Error('unsupported handoff')
   if(ownerSnapshot(image,snapshot.workspace)!==snapshot.digest) throw Error('snapshot mismatch')
   return authority.advance(snapshot,action,signature)
+}
+
+// Trusted coordinator, exclusively held synthetic profile and local executor.
+// A successful claim deliberately remains pending until independent settlement.
+// Never accept profile paths, credentials, or an executor from renderer input.
+export function dispatchSnapshot(authority:Continuity,options:OwnerOptions,expected:Checkpoint,
+  command:{op:'consume',receipt:number,effect:string},signature:Uint8Array,
+  execute:Parameters<Owner['dispatch']>[1]){
+  const config={...options}, snapshot=structuredClone(expected), action=structuredClone(command)
+  if(!authority.anchored||config.workspace!==snapshot.workspace||config.profile!=='profile-synthetic'||
+     config.personalData||action.op!=='consume'||typeof action.effect!=='string'||!action.effect||
+     typeof execute!=='function')throw Error('invalid dispatch')
+  if(ownerSnapshot(config,config.workspace)!==snapshot.digest)throw Error('snapshot mismatch')
+  const clock=config.wallClock??Date.now
+  let latest=0, clockValid=true
+  config.wallClock=()=>{
+    const now=clock()
+    if(!Number.isSafeInteger(now)||now<latest)clockValid=false
+    latest=now
+    return now
+  }
+  const owner=openOwner(config)
+  try{
+    const reserved=owner.effect(action.effect)
+    if(!owner.continuity().dispatchAllowed||reserved?.state!=='reserved'||reserved.kind!=='action')
+      throw Error('ineligible reservation')
+    const pending=advanceSnapshot(authority,config,snapshot,action,signature)
+    if(pending.phase!=='pending'||pending.floor!==action.receipt||pending.pendingEffect!==action.effect)throw Error('missing hold')
+    let invoked=false
+    const result=owner.dispatch(action.effect,effect=>{
+      // A failure between the independent hold and W05's durable send is
+      // uncertain. Losing the receipt must never release a successor.
+      if(effect.id!==action.effect||JSON.stringify(authority.read(config.workspace))!==JSON.stringify(pending))
+        throw Error('lost hold')
+      const now=config.wallClock!()
+      if(!clockValid||now>=effect.permitUntil)throw Error('permit expired')
+      invoked=true
+      return execute(effect)
+    })
+    return {pending,result,invoked}
+  }finally{owner.close()}
 }

@@ -24,3 +24,9 @@ The trusted coordinator starts with an independently reconciled, closed W05 prof
 Use `advanceSnapshot(authority, image, expected, command, signature)` for freeze, release, accept and consume. It independently reads the local copy before the signed transition. A pending local hold or a mismatched image blocks the transition. A recovering peer cannot publish a replacement digest through this adapter. Keep raw Continuity operations and credentials exclusively with the trusted coordinator. It must validate initial provisioning, corrections and settlement independently.
 
 This check does not activate a copied W05 database, migrate its path binding, dispatch an effect or issue a remote receipt. It assumes the W46 authority survives separately and that both hosts use this adapter. The synthetic key and authority file remain copyable. W04-R10 and W05-R12 remain open.
+
+## Synthetic dispatch under an independent hold
+
+The trusted coordinator can instead call dispatchSnapshot on the exclusively held original profile. It reuses W05 openOwner, reservation lookup and dispatch, plus the snapshot check above. The owner signs the exact effect identifier and next receipt against the active checkpoint. The coordinator commits a pending hold to the separately anchored witness before W05 dispatch, then verifies that hold and the clock again before entering its synchronous local executor. W05 sent records the durable attempt. The returned invoked flag records executor entry only. Neither proves an external result.
+
+Retain the hold across crashes, refusals after consumption and lost acknowledgments. Never automatically retry. Settlement still requires independent reconciliation by the trusted coordinator and a new signed digest. Raw W05 calls do not enforce this adapter. The synthetic SQLite anchor cannot detect rollback of all trust stores together. No renderer, personal profile or remote executor is connected. Existing release restrictions remain.
