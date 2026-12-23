@@ -14,7 +14,11 @@ type Handoff=Extract<Parameters<Continuity['advance']>[1],{op:'freeze'|'release'
 // Provision only from an independently validated original W05 profile.
 // Node 26 serialize() includes the committed WAL pages. Never hash just the
 // main database file. Exact physical copies are required for this fixture.
-export function ownerSnapshot({database,witnessDirectory}:Image,workspace:string){
+export function ownerSnapshot(image:Image,workspace:string){
+  return inspectSnapshot(image,workspace).digest
+}
+
+function inspectSnapshot({database,witnessDirectory}:Image,workspace:string,effect?:string){
   const local=new Witness(witnessDirectory)
   const db=new DatabaseSync(database,{readOnly:true,allowExtension:false})
   try {
@@ -36,7 +40,10 @@ export function ownerSnapshot({database,witnessDirectory}:Image,workspace:string
     } finally {reader.close()}
     // Project declarations target Node 24. serialize() requires the pinned Node 26.
     const bytes=(db as DatabaseSync & {serialize():Uint8Array}).serialize()
-    return hash('sha256',JSON.stringify(['ZeBot.W05.image.v1',r,hash('sha256',bytes)]))
+    const digest=hash('sha256',JSON.stringify(['ZeBot.W05.image.v1',r,hash('sha256',bytes)]))
+    if(effect&&!db.prepare("SELECT 1 FROM effect WHERE id=? AND state='reserved' AND kind='action'").get(effect))
+      throw Error('ineligible reservation')
+    return {digest,highestTime:r.highestTime}
   } finally {local.close();db.close()}
 }
 
@@ -60,22 +67,25 @@ export function dispatchSnapshot(authority:Continuity,options:OwnerOptions,expec
   if(!authority.anchored||config.workspace!==snapshot.workspace||config.profile!=='profile-synthetic'||
      config.personalData||action.op!=='consume'||typeof action.effect!=='string'||!action.effect||
      typeof execute!=='function')throw Error('invalid dispatch')
-  if(ownerSnapshot(config,config.workspace)!==snapshot.digest)throw Error('snapshot mismatch')
+  const image=inspectSnapshot(config,config.workspace,action.effect)
+  if(image.digest!==snapshot.digest)throw Error('snapshot mismatch')
   const clock=config.wallClock??Date.now
-  let latest=0, clockValid=true
+  let latest=image.highestTime, clockValid=true
   config.wallClock=()=>{
     const now=clock()
     if(!Number.isSafeInteger(now)||now<latest)clockValid=false
     latest=now
     return now
   }
+  config.wallClock()
+  if(!clockValid)throw Error('invalid dispatch clock')
+  // Opening W05 performs recovery and may advance the clock in both files.
+  // Finish binding the quiescent image before that first possible mutation.
+  const pending=advanceSnapshot(authority,config,snapshot,action,signature)
+  if(pending.phase!=='pending'||pending.floor!==action.receipt||pending.pendingEffect!==action.effect)throw Error('missing hold')
   const owner=openOwner(config)
   try{
-    const reserved=owner.effect(action.effect)
-    if(!owner.continuity().dispatchAllowed||reserved?.state!=='reserved'||reserved.kind!=='action')
-      throw Error('ineligible reservation')
-    const pending=advanceSnapshot(authority,config,snapshot,action,signature)
-    if(pending.phase!=='pending'||pending.floor!==action.receipt||pending.pendingEffect!==action.effect)throw Error('missing hold')
+    if(!owner.continuity().dispatchAllowed)throw Error('owner unavailable')
     let invoked=false
     const result=owner.dispatch(action.effect,effect=>{
       // A failure between the independent hold and W05's durable send is

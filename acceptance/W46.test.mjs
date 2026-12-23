@@ -233,9 +233,9 @@ function dispatchFixture(t,expire=false){
   const folder=join(root,'profile')
   const backup=join(root,'backup')
   mkdirSync(join(folder,'data'),{recursive:true})
-  let late=false
+  let late=false, offset=0
   const options={database:join(folder,'data','owner.sqlite'),witnessDirectory:join(folder,'proof'),
-    workspace:f.workspace,ownerKey:f.ownerKey,profile:f.profile,wallClock:()=>late?(expire==='rollback'?f.clock.wall-1:f.grant.expires):f.clock.wall}
+    workspace:f.workspace,ownerKey:f.ownerKey,profile:f.profile,wallClock:()=>late?(expire==='rollback'?f.clock.wall-1:f.grant.expires):f.clock.wall+offset}
   mkdirSync(options.witnessDirectory,{recursive:true})
   const owner=openOwner(options)
   try{
@@ -265,7 +265,7 @@ function dispatchFixture(t,expire=false){
   const sends=[]
   const dispatch=(request=action,proof=signature)=>dispatchSnapshot(authority,options,initial,request,proof,effect=>{sends.push(effect.id)})
   const approve=request=>sign(null,Buffer.from(statement(initial,request)),pair.privateKey)
-  return {dispatch,sends,action,initial,authority,approve,restore(){
+  return {dispatch,sends,action,initial,authority,approve,elapse(ms){offset=ms},restore(){
     authority.close()
     authority=new Continuity(database,secret,anchor)
     rmSync(folder,{recursive:true,force:true})
@@ -311,4 +311,15 @@ test('W46 clock rollback during final authority read refuses executor entry',t=>
   assert.equal(pending.phase,'pending')
   assert.equal(invoked,false)
   assert.deepEqual(sends,[])
+})
+
+test('W46 signed image survives normal elapsed time but refuses pre-entry clock rollback',t=>{
+  const {dispatch,elapse,authority,initial,action,sends}=dispatchFixture(t)
+  elapse(-1)
+  assert.throws(()=>dispatch(),/clock/)
+  assert.deepEqual(authority.read(initial.workspace),initial)
+  elapse(1)
+  assert.throws(()=>dispatch({...action,receipt:2}),/proof/)
+  assert.equal(dispatch().invoked,true)
+  assert.deepEqual(sends,[action.effect])
 })
