@@ -1,0 +1,55 @@
+✔ W13 pinned SDK stdio (1266.9239ms)
+✔ W13 pinned SDK http (247.7127ms)
+✔ W13 replacement requires fresh authority and never retries in-flight operations (73.4343ms)
+✔ W13 changed tool schema closes the session before dispatch (27.9878ms)
+✔ W13 session-bound stdio reports compute verified totals without granting file paths (643.5014ms)
+✔ W13 expired catalog stops before invocation (30.2439ms)
+✔ W13 repeated catalog stops before invocation (27.4976ms)
+✔ W13 renamed catalog stops before invocation (30.8874ms)
+✖ W13 lost local reply retires the channel without resubmission (35.3937ms)
+✖ W13 malformed local reply retires the channel without resubmission (34.2681ms)
+✔ W13 incompatible local protocol version fails initialization once (6.7871ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2656.7083
+
+✖ failing tests:
+
+test at acceptance\W13.test.mjs:147:40
+✖ W13 lost local reply retires the channel without resubmission (35.3937ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+
+  'ready'
+      at TestContext.<anonymous> (acceptance/W13.test.mjs:160:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ready',
+    expected: 'ready',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance\W13.test.mjs:147:40
+✖ W13 malformed local reply retires the channel without resubmission (34.2681ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+
+  'ready'
+      at TestContext.<anonymous> (acceptance/W13.test.mjs:160:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ready',
+    expected: 'ready',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

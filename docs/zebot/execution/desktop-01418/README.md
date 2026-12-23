@@ -1,0 +1,5 @@
+# Windows 0.14.18-dev
+
+Application eeb9ea68b42cce9a072d39564538f1262c604ecc. [Portable verification](../../../../tools/portable/README.md) checked 2,424 files and passed [first](chat-first.json) and [reopen](chat-reopen.json). The [group page test](chat-reopen-group-page.png) saved 51 posts and retained explicit selections from the earliest and most recent pages. W11 uses W30 keyset ordering, excludes other roster revisions and checks that each selected post permits all recipients before dispatch. [Five tests](messages.txt) with node --test acceptance/W11.messages.test.mjs cover interleaved histories, order and audience checks.
+
+The [connections launch failed](chat-connections.json). The test expected the first post to be on the latest page after restart. The recorded latest page correctly contained sections 1–50. The first post now requires navigating to the earlier page. No subsequent phases ran for this revision. The corrected smoke check requires a fresh selection state, navigation to page two and recovery of that post before using its private audience.

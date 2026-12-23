@@ -1,3 +1,7 @@
+# Windows checkpoint · 0.14.20-dev
+
+Branch codex/zebot-engineering, PR 1. [Application a9014639e77323be8d0eeee9a1be7678a6220bff](desktop-01420/README.md) passed five launches. [Owner service 8fdca0d7145e8509eb3f04752a8fc1ca4887464b](../../../packages/mcp/README.md) passed 43 SDK checks. Preserve [0.14.18 restart failure](desktop-01418/README.md), [0.14.19 transport failure evidence](desktop-01419/README.md) and the [0.14.17 signed simulation](desktop-01417/README.md). Reproduce using the portable verifier and pinned offline SDK stage. Keep all [active orders and gates](status.json). Continue W11 provider ownership, W12 and W46 recovery cuts, W13 scoped operation qualification, W19 device consent and W30 interaction checks. Desktop testing remains synthetic and does not qualify mobile, hardware, hosted accounts or release.
+
 # Windows checkpoint · 0.14.16-dev
 
 On codex/zebot-engineering, PR 1, [0.14.16](desktop-01416/README.md) passed a packaged memory and connection check. Application aff5a64d6201b7079ecedea8b7e80f92ee148b64 and test revision 75026cd0ea942dd8083fe71056b6ba7870c3cae2 have 19 focused checks. [0.14.15](desktop-01415/README.md) passed all five launches and detached 361 + 12 test partitions. Continue W19 single-use simulated consent, W11 group history and W04 provider integration with all [active gates](status.json) intact. No real hardware, personal data or hosted credentials were used.

@@ -1,0 +1,43 @@
+✔ W13 owner scope rejects unsupported operations, paths and changed arguments (10.9689ms)
+✔ W13 W04 rejects invalid authority before MCP connection or policy call (5.1214ms)
+✔ W13 approved report access is scoped to one fixture and rechecked on every use (843.2202ms)
+✔ W13 isolates local tools, resources and prompts and refuses swapped names (1170.3291ms)
+✔ W13 revocation after dispatch blocks release and reconnect without a new grant (903.0529ms)
+✔ W13 explicit revoke interrupts in-flight consent and invalidates sibling handles (731.3462ms)
+✔ W13 locked, stale, expired and non-boolean policy results cannot release data (2787.0754ms)
+✔ W13 reconnect never revives a previously expired operation after clock rollback (0.5628ms)
+✔ W13 invoice resources require exact identifiers and verified local bytes (3.0701ms)
+✔ W13 owner resource access cannot switch invoices, use a tool or survive revocation (1274.6345ms)
+✔ W13 grant for a review prompt cannot select a different language or release a tool (436.6211ms)
+✔ W13 desktop requires explicit consent and refuses caller endpoints (2.0617ms)
+✔ W13 desktop lists one fixed read-only tool and releases only verified minor units (724.8094ms)
+✔ W13 desktop cancellation retains invocation consent and revoke fences old replies through reconnect (828.8419ms)
+✔ W13 missing isolated stage reports unavailable without trying another transport (0.9194ms)
+✔ W13 desktop source review reads one fixed resource and rejects supplied URIs (424.0336ms)
+✔ W13 checked prompt rejects additional messages and substituted rows (1.8786ms)
+✔ W13 local preview is bilingual, fixture-bound and stops on revoke (422.1112ms)
+✔ W13 pinned SDK stdio (1161.8732ms)
+✔ W13 pinned SDK http (220.5929ms)
+✔ W13 replacement requires fresh authority and never retries in-flight operations (66.4605ms)
+✔ W13 changed tool schema closes the session before dispatch (32.3313ms)
+✔ W13 session-bound stdio reports compute verified totals without granting file paths (475.8722ms)
+✔ W13 expired catalog stops before invocation (21.0944ms)
+✔ W13 repeated catalog stops before invocation (19.4886ms)
+✔ W13 renamed catalog stops before invocation (20.198ms)
+✔ W13 lost tools/call reply retires the channel without resubmission (26.5753ms)
+✔ W13 malformed tools/call reply retires the channel without resubmission (23.512ms)
+✔ W13 lost resources/read reply retires the channel without resubmission (22.2771ms)
+✔ W13 malformed resources/read reply retires the channel without resubmission (25.5053ms)
+✔ W13 lost prompts/get reply retires the channel without resubmission (38.7955ms)
+✔ W13 malformed prompts/get reply retires the channel without resubmission (21.7587ms)
+✔ W13 incompatible local protocol version fails initialization once (5.3138ms)
+✔ W13 response budget before SDK parsing, chunked true (30.1402ms)
+✔ W13 response budget before SDK parsing, chunked false (24.4403ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13316.2458
