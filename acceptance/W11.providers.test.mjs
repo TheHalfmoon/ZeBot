@@ -219,3 +219,56 @@ test('W11 loopback provider ignores proxy settings and the global dispatcher',as
   assert.equal(seen.length,1)
   assert.equal(proxied,0)
 })
+
+test('W11 explicit disconnect survives registry loss and invalidates stale writes and dispatch',async t=>{
+  const {access,db,run,seen,profiles}=await setup(t)
+  const service=()=>authenticatedPreferences(db,'office',{...access,
+    canDisconnect:(principal,workspace,bot)=>principal==='alice'&&workspace==='office'&&bot==='peer'})
+  const editor=service()
+  assert.throws(()=>access.preferences.disconnect('peer',1),/Denied/)
+  assert.throws(()=>editor.disconnect('ze',1),/Denied/)
+  assert.throws(()=>editor.disconnect('peer',0))
+  assert.deepEqual(editor.binding('peer'),{revision:1,configured:true})
+  profiles[1].selection.enabled=false
+  assert.throws(()=>editor.read('peer'))
+  assert.deepEqual(editor.disconnect('peer',1),{revision:2,configured:false})
+  assert.deepEqual(service().binding('peer'),{revision:2,configured:false})
+  assert.equal(service().read('peer'),undefined)
+  await run('ze','stillActive')
+  await run('ze','rebuilt',{...access})
+  await assert.rejects(run('peer','removed',{...access}),/denied/i)
+  assert.deepEqual(seen.map(s=>s.id),['ze','ze'])
+  seen.length=0
+  profiles[1].selection.enabled=true
+  await assert.rejects(run('peer'),/Denied/)
+  assert.throws(()=>editor.disconnect('peer',2))
+  for(const rev of [0,1])assert.throws(()=>editor.choose('peer',rev,profiles[1].selection),/Stale/)
+  assert.equal(editor.choose('peer',2,profiles[1].selection).revision,3)
+  await assert.rejects(run('peer'),/Denied/)
+  assert.equal(seen.length,0)
+  await run('ze')
+  assert.deepEqual(seen.map(s=>s.id),['ze'])
+})
+test('W11 a caller revoked during disconnect authorization cannot change the binding',async t=>{
+  const {access,db}=await setup(t)
+  const editor=authenticatedPreferences(db,'office',{...access,canDisconnect:()=>{
+    access.connections.close(access.connection)
+    return true
+  }})
+  assert.throws(()=>editor.disconnect('peer',1),/Denied/)
+  assert.equal(db.prepare('SELECT revision FROM bot_choices WHERE bot=?').get('peer').revision,1)
+})
+
+test('W11 ancestor disconnect during leaf key lookup blocks transmission',async t=>{
+  const {access,db,seen,run,released}=await setup(t)
+  const editor=authenticatedPreferences(db,'office',{...access,canDisconnect:()=>true})
+  const key=access.key
+  access.key=(...args)=>{
+    editor.disconnect('ze',1)
+    return key(...args)
+  }
+  await assert.rejects(run('peer'),/held/)
+  assert.deepEqual(seen,[])
+  assert.deepEqual(released,[])
+  assert.equal(editor.binding('ze').configured,false)
+})

@@ -34,9 +34,24 @@ export function preferences(db:DatabaseSync,workspace:string,authority:Authority
     return r
   }
   return {
+    // Keep a revision after disconnect so an old create/update cannot
+    // silently reconnect. No registry lookup or vault key is needed to clear.
+    binding(bot:string){
+      if(typeof bot!=='string'||!slug.test(bot))throw Error('Invalid bot')
+      const row=db.prepare('SELECT revision,digest FROM bot_choices WHERE workspace=? AND bot=?').get(workspace,bot)
+      return {revision:row?Number(row.revision):0,configured:!!row&&row.digest!==''}
+    },
+    disconnect(bot:string,expected:number){
+      if(typeof bot!=='string'||!slug.test(bot)||!Number.isSafeInteger(expected)||expected<1||
+        !Number.isSafeInteger(expected+1))throw Error('Invalid disconnect')
+      const result=db.prepare(`UPDATE bot_choices SET digest='',revision=revision+1
+        WHERE workspace=? AND bot=? AND revision=? AND digest<>''`).run(workspace,bot,expected)
+      if(result.changes!==1)throw Error('Stale selection')
+      return {revision:expected+1,configured:false}
+    },
     read(bot:string){
       const row=db.prepare('SELECT digest,revision FROM bot_choices WHERE workspace=? AND bot=?').get(workspace,bot)
-      if(!row)return undefined
+      if(!row||row.digest==='')return undefined
       return {revision:Number(row.revision),selection:route(bot,r=>fingerprint(r)===row.digest)}
     },
     choose(bot:string,expected:number,choice:Selection){

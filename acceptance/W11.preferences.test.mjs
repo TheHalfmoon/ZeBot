@@ -33,3 +33,24 @@ test('Bot preferences survive reopening and reject implicit account or price cha
   allowed=false
   assert.throws(()=>store.choose('peer',1,routes[0]),/Unavailable/)
 })
+
+test('W11 a disconnected route stays unselected after a full SQLite reopen',t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-unbind-')),file=join(root,'prefs.sqlite')
+  let db=new DatabaseSync(file)
+  t.after(()=>{if(db.isOpen)db.close();rmSync(root,{recursive:true,force:true})})
+  const route={provider:'openai',instanceId:'loopback',model:'a',credential:'oskey:ref',
+    account:'acct',version:'v1',enabled:true,context:512,microUnitsPerToken:2,endpoint:'http://127.0.0.1:9123/v1'}
+  const policy={available:()=>[route],allowed:()=>true}
+  const home=preferences(db,'home',policy)
+  home.choose('ze',0,route)
+  preferences(db,'work',policy).choose('ze',0,route)
+  home.disconnect('ze',1)
+  db.close()
+  db=new DatabaseSync(file)
+  const saved=preferences(db,'home',policy)
+  assert.deepEqual(saved.binding('ze'),{revision:2,configured:false})
+  assert.equal(saved.read('ze'),undefined)
+  assert.throws(()=>saved.choose('ze',0,route),/Stale/)
+  assert.equal(preferences(db,'work',policy).read('ze').revision,1)
+  assert.equal(saved.choose('ze',2,route).revision,3)
+})

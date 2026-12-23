@@ -15,6 +15,8 @@ type Access = {
   sessions: SessionTable, connections: ConnectionRegistry, connection: VerifiedConnection,
   identity: IdentityRequest, currentEpoch:(workspace:string)=>string|undefined, ring: Keyring,
   available:()=>readonly Route[],
+  // Explicit owner authorization even if the model or key has disappeared.
+  canDisconnect?:(principal:string,workspace:string,bot:string)=>boolean,
   configure:(principal:string,bot:string,route:Route)=>boolean,
   preferences?:Pick<ReturnType<typeof import('./preferences.ts').preferences>,'read'>,
   permit:(principal:string,q:Request,chain:Bot[])=>boolean,
@@ -105,7 +107,12 @@ function bind(workspace:string,access:Access){
 
 export function authenticatedPreferences(db:DatabaseSync,workspace:string,access:Access){
   const caller=bind(workspace,access)
-  const {configure,ring,available}=access
+  const {configure,ring,available,canDisconnect}=access
+  function manage(bot:string){
+    const actor=caller()
+    if(!actor||typeof bot!=='string'||!/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(bot)||
+       canDisconnect?.(actor.principal,workspace,bot)!==true||caller()?.scope!==actor.scope)throw Error('Denied')
+  }
   const store=preferences(db,workspace,{available,allowed:(_,bot,route)=>{
     const actor=caller()
     return !!actor && (actor.bot!==bot || actor.account===route.account) &&
@@ -113,6 +120,14 @@ export function authenticatedPreferences(db:DatabaseSync,workspace:string,access
       !!caller() && ring.lookup(route.credential,actor.principal).ok
   }})
   return {
+    binding(bot:string){
+      manage(bot)
+      return store.binding(bot)
+    },
+    disconnect(bot:string,revision:number){
+      manage(bot)
+      return store.disconnect(bot,revision)
+    },
     read(bot:string){
       if(!caller())throw Error('Denied')
       return store.read(bot)
@@ -129,12 +144,27 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
   const initial=caller()
   const choices=access.preferences && authenticatedPreferences(db,workspace,access)
   const revisions=new Map<string,number>()
-  if(choices && initial) profiles=profiles.map(bot=>{
-    const saved=choices.read(bot.id)
-    if(!saved)throw Error('Missing provider selection')
-    revisions.set(bot.id,saved.revision)
-    return {...bot,selection:saved.selection}
-  })
+  if(choices && initial){
+    const missing=new Set<string>()
+    profiles=profiles.flatMap(bot=>{
+      const saved=choices.read(bot.id)
+      if(!saved){
+        if(bot.role==='main')throw Error('Missing provider selection')
+        missing.add(bot.id)
+        return []
+      }
+      revisions.set(bot.id,saved.revision)
+      return [{...bot,selection:saved.selection}]
+    }).map(bot=>({...bot,delegates:bot.delegates.filter(id=>!missing.has(id))}))
+  }
+  const active=new Map<string,readonly string[]>()
+  function bound(path:readonly string[]|undefined){
+    if(!choices)return true
+    if(!path?.length||path.some(id=>choices.read(id)?.revision!==revisions.get(id)))return false
+    // Recheck all revisions together after policy callbacks have returned.
+    const lookup=db.prepare("SELECT revision FROM bot_choices WHERE workspace=? AND bot=? AND digest<>''")
+    return path.every(id=>revisions.has(id)&&lookup.get(workspace,id)?.revision===revisions.get(id))
+  }
   const current=(bot:Bot)=>{
     if(!choices)return true
     const saved=choices.read(bot.id)
@@ -167,7 +197,7 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
       if (!key || !/^[!-~]+$/.test(key) || !caller() ||
           !access.ring.lookup(route.credential,actor.principal).ok ||
           !access.available().some(r=>isDeepStrictEqual(r,route)) ||
-          (choices && revisions.get(input.bot)!==choices.read(input.bot)?.revision)) throw Error('Denied')
+          !bound(active.get(input.request))) throw Error('Denied')
       const headers:Record<string,string>={'content-type':'application/json'}
       if (anthropic) {
         headers['x-api-key']=key
@@ -198,16 +228,15 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
     },
     publish(q,h){return h==='response' && pending.has(q.request)}
   },initial?.scope)
-  const active=new Set<string>()
   return {stop:team.stop,singleAssistant:team.singleAssistant,async run(input:Request){
     const q=structuredClone(input)
     if (active.has(q.request)) throw Error('Busy')
-    active.add(q.request)
+    active.set(q.request,q.path)
     try {
       const result=await team.run(q)
       const answer=pending.get(q.request)
       if (!answer || !caller() || !result.artifacts.includes('response') ||
-          (choices && q.path.some(id=>choices.read(id)?.revision!==revisions.get(id)))) throw Error('Denied')
+          !bound(q.path)) throw Error('Denied')
       return {...result,artifacts:[access.release(q,answer)]}
     } finally {
       pending.delete(q.request)
