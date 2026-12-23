@@ -5,7 +5,7 @@ import {randomUUID} from 'node:crypto'
 import {isDeepStrictEqual} from 'node:util'
 import {isId,type ConnectionRegistry,type IdentityRequest,type SessionTable,type VerifiedConnection} from '../policy/session.ts'
 import type {Keyring} from '../policy/keyring.ts'
-import type {CapabilityCeiling,GrantBook} from '../policy/grants.ts'
+import type {CapabilityCeiling,Grant,GrantBook} from '../policy/grants.ts'
 import type {openOwner} from '../../apps/owner/index.ts'
 import type {LeaseWindow} from '../fencing/index.ts'
 import {SimulatedDevices} from './simulator.ts'
@@ -42,27 +42,63 @@ export function authorizedDevices(access:Access){
   }
   const initial=structuredClone(resolve().session)
   function member(){
-    const current=resolve()
-    if(!isDeepStrictEqual(initial,current.session))denied()
-    return current
+    try{
+      const current=resolve()
+      if(!isDeepStrictEqual(initial,current.session))denied()
+      return current
+    }catch{
+      // A membership failure observed by inventory must also invalidate
+      // challenges already prepared for any device in this owner session.
+      for(const [id,{permissions}] of devices){
+        for(const operation of permissions.keys())simulation.consent(id,operation,false)
+        permissions.clear()
+      }
+      denied()
+    }
   }
   // Device numbers repeat after restart. A fresh grant scope per installation
   // prevents a grant from following a reused number, nickname or session.
-  const devices=new Map<string,{scope:string,permissions:Map<string,string>}>()
+  const devices=new Map<string,{scope:string,permissions:Map<string,Grant>}>()
   function lookup(id:string){return devices.get(id)??denied()}
   function check(id:string,operation:string,grantId:string|undefined){
     const {session,time}=member()
     const result=grants.check({grantId,capability:'simulation',operation,
       scope:lookup(id).scope,subject:session.subject},session,time,session.epoch,ceiling)
-    if(!result.ok||result.grant.version!=='1'||result.grant.state!=='active')denied()
-    return true
+    if(!result.ok)denied()
+    const grant=result.grant
+    // Explicit direct consent covers one exact grant. Never silently inherit
+    // a replacement grant, delegated authority or unaccounted paid usage.
+    if(grant.id!==grantId||grant.version!=='1'||grant.state!=='active'||
+      grant.source!==undefined||grant.parent!==undefined||grant.delegatedTo!==undefined||
+      grant.budget!==undefined)denied()
+    return grant
   }
   // DeviceOwner calls this at challenge creation, before reservation and
   // again after consuming the request, immediately before synchronous send.
-  const simulation=new SimulatedDevices((id,operation)=>check(id,operation,lookup(id).permissions.get(operation)))
+  function permitted(id:string,operation:string):boolean{
+    const {permissions}=lookup(id)
+    const pinned=permissions.get(operation)
+    if(!pinned)return false
+    try{
+      if(isDeepStrictEqual(pinned,check(id,operation,pinned.id)))return true
+    }catch{ /* Any loss of authority withdraws this consent. */ }
+    permissions.delete(operation)
+    simulation.consent(id,operation,false)
+    return false
+  }
+  const simulation=new SimulatedDevices(permitted)
+  function refresh(id:string){
+    for(const operation of lookup(id).permissions.keys())permitted(id,operation)
+    member()
+  }
   function prepare(id:string,operation:string){
     member()
-    return simulation.prepare(id,operation)
+    refresh(id)
+    const send=simulation.prepare(id,operation)
+    return ()=>{
+      refresh(id)
+      return send()
+    }
   }
   return Object.freeze({
     register(name:string){
@@ -72,16 +108,19 @@ export function authorizedDevices(access:Access){
       devices.set(item.id,{scope,permissions:new Map()})
       return Object.freeze({...item,scope})
     },
-    list(){member();return simulation.list()},
+    list(){
+      member()
+      for(const id of devices.keys())refresh(id)
+      return simulation.list()
+    },
     consent(id:string,operation:string,allow:boolean,grantId?:string){
       member()
+      refresh(id)
       const {permissions}=lookup(id)
-      if(allow){
-        if(!isId(grantId))denied()
-        check(id,operation,grantId)
-      }
+      if(allow&&!isId(grantId))denied()
+      const pinned=allow?structuredClone(check(id,operation,grantId)):undefined
       const item=simulation.consent(id,operation,allow)
-      if(allow)permissions.set(operation,grantId!)
+      if(pinned)permissions.set(operation,pinned)
       else permissions.delete(operation)
       return item
     },

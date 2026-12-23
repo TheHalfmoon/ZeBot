@@ -64,3 +64,44 @@ test('W19 restart cannot inherit a prior device grant or session generation',t=>
   next.close()
   assert.equal(service.list().length,1)
 })
+
+test('W19 changed grant contents withdraw active consent and invalidate pending probes',t=>{
+  for(const patch of [{state:'revoked'},{id:'second'},{version:'2'},{expiresAt:new Date(4900).toISOString()},
+    {delegatedTo:'alice'},{budget:'1'}]){
+    const {service,id,access}=setup(t)
+    service.consent(id,'bell',true,'g1')
+    const send=service.prepare(id,'bell')
+    const prior=structuredClone(access.grants.get('g1'))
+    Object.assign(access.grants.get('g1'),patch)
+    assert.throws(send)
+    assert.deepEqual(service.list()[0].permissions,[])
+    access.grants.importState({...access.grants.exportState(),grants:[prior]})
+    assert.throws(()=>service.probe(id,'bell'))
+    assert.equal(service.list()[0].bells,0)
+    service.consent(id,'bell',true,'g1')
+    assert.equal(service.probe(id,'bell').bells,1)
+  }
+})
+test('W19 inventory drops expired grants and refuses indirect initial approval',t=>{
+  const {service,id,access,clock}=setup(t)
+  access.grants.get('g1').delegatedTo='alice'
+  assert.throws(()=>service.consent(id,'bell',true,'g1'))
+  delete access.grants.get('g1').delegatedTo
+  service.consent(id,'bell',true,'g1')
+  clock.now=4000
+  assert.deepEqual(service.list()[0].permissions,[])
+  assert.throws(()=>service.probe(id,'bell'))
+})
+
+test('W19 transient owner loss during inventory withdraws all pending approvals',t=>{
+  const {service,id,clock}=setup(t)
+  service.consent(id,'bell',true,'g1')
+  const send=service.prepare(id,'bell')
+  clock.allowed=false
+  assert.throws(()=>service.list())
+  clock.allowed=true
+  assert.deepEqual(service.list()[0].permissions,[])
+  service.consent(id,'bell',true,'g1')
+  assert.throws(send)
+  assert.equal(service.probe(id,'bell').bells,1)
+})
