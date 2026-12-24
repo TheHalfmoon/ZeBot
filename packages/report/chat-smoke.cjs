@@ -39,6 +39,7 @@ module.exports=async function(view,folder,phase){
       stream:get('chatStream')?.textContent??null,error:get('chatError').textContent,
       count:get('chatMessages').childElementCount,threads:get('chatThreads').querySelectorAll('button').length,
       info:get('chatModelInfo')?.textContent,scanned:get('chatRefresh')?.disabled===false,
+      localLimit:get('botDailyLimit')?.disabled===false?get('botDailyLimit').value:null,
       apply:get('chatApply')?.disabled===false,dialog:get('chatDialog').open,
       teamFailure:get('teamStatus')?.dataset.failure,team:get('teamStatus')?.dataset.running,teamRev:get('teamStatus')?.dataset.revision,recover:get('teamRecovery')?.hidden===false,answer:get('teamAnswer')?.textContent,
       recent:get('teamRecent')?.querySelectorAll('button').length,
@@ -907,6 +908,15 @@ module.exports=async function(view,folder,phase){
     }
     if(phase==='first'){
       await configure(false)
+      await click('#chatModel')
+      await wait('initial local allowance',s=>s.localLimit==='2000000')
+      await click('#botAllowance summary')
+      await fill('botDailyLimit','1900000')
+      await click('#botSaveLimit')
+      await wait('saved local allowance',s=>s.localLimit==='1900000')
+      if(!await dom(()=>document.getElementById('botLimitStatus').textContent==='Limit saved.'))throw Error('Limit not acknowledged')
+      record('changed local daily cap',{image:await capture('daily-limit')})
+      await click('#chatModelClose')
       const [country,capital]=[['Japan','Tokyo'],['France','Paris'],['Italy','Rome'],['Spain','Madrid'],['Germany','Berlin']][randomInt(5)]
       const nonce=randomInt(100000,1000000)
       const answer=await turn('knowledge','What is the capital of '+country+'? Reply with the city followed by the code '+nonce+'. One line only.')
@@ -941,6 +951,8 @@ module.exports=async function(view,folder,phase){
       if(report.originalDigest!==first.originalDigest)throw Error('Recovered transcript mismatch')
       record('recovered matching original',{image:await capture('reopened')})
       await click('#chatModel')
+      await wait('local allowance survived restart',s=>s.localLimit==='1900000')
+      record('daily cap retained on original bot')
       await click('#chatConnection')
       await wait('disconnect',s=>!s.dialog&&s.ready)
       const disconnected=await dom(()=>document.getElementById('chatNote').textContent.includes('Model disconnected')&&document.getElementById('chatSend').disabled)

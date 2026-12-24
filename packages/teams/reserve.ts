@@ -59,7 +59,7 @@ export class ModelRouteBudgetTracker {
     return end
   }
 
-  reserve(request:string, limits:Limit[], tokens:number, cost:number) {
+  reserve(request:string, limits:Limit[], tokens:number, cost:number, currentCap?:(id:string)=>number) {
     const db=this.#db, workspace=this.#workspace
     if (!amount(tokens)) throw Error('Invalid token ceiling')
     amount(cost)
@@ -72,7 +72,10 @@ export class ModelRouteBudgetTracker {
           (status='held' OR scope IS NULL OR scope='' OR scope=? OR ?='')`)
       for (const limit of limits) {
         const row=usage.get(workspace,limit.id,this.#scope,this.#scope)!
-        if (tokens > amount(limit.maxTokensPerSession)-Number(row.tokensUsed) ||
+        // Read the mutable desktop cap under the same writer as the holds.
+        const ceiling=amount(limit.maxTokensPerSession)
+        const effective=currentCap?Math.min(ceiling,amount(currentCap(limit.id))):ceiling
+        if (tokens > effective-Number(row.tokensUsed) ||
             cost > amount(limit.maxCost)-Number(row.costUsed)) throw Error('Route budget exhausted')
         db.prepare('INSERT INTO team_scopes VALUES(?,?,?)').run(workspace,limit.id,request)
       }

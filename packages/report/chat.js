@@ -579,7 +579,7 @@
     tr('Up to ','حتى ')+(n??255)+tr(' previous exchanges',' من الرسائل والردود السابقة')
   function setup(mode,bot=state.current.bot){
     const custom=mode!=='configure'
-    modal(mode==='new'?tr('Create bot','إنشاء مساعد'):custom?tr('Edit bot','تعديل المساعد'):tr('Local model','النموذج المحلي'))
+    modal(mode==='new'?tr('Create bot','إنشاء مساعد'):custom?tr('Edit bot','تعديل المساعد'):tr('Local model','النموذج المحلي'),'chatModelClose')
     let name,instructions,template
     if(custom){
       // C02 role suggestions seed editable instructions only. Never inherit
@@ -625,11 +625,49 @@
     if(custom)label(apply,tr('Save bot','حفظ المساعد'))
     if(mode!=='new'&&bot.model){
       const balance=add(dialog,'small','botBalance')
-      api.run({op:'team',command:{op:'usage',id:bot.id},revision:state.revision}).then(result=>{
-        if(!balance.isConnected)return
-        balance.textContent=tr('Daily local units left · ','الوحدات المحلية المتبقية اليوم · ')+result.remaining+' / '+result.limit+
-          tr(' · Unresolved holds · ',' · حجوزات معلّقة · ')+result.held
-      }).catch(()=>{balance.textContent=tr('Usage unavailable','بيانات الاستخدام غير متاحة')})
+      const limits=add(dialog,'details','botAllowance')
+      add(limits,'summary','','',tr('Daily local limit','الحد المحلي اليومي'))
+      add(limits,'p','','',tr(
+        'Applies to this bot across models, existing chats and teams. Each request reserves input bytes plus 2,048 output units. Settled use resets at midnight UTC. Unresolved reservations remain. Zero stops new model requests.',
+        'ينطبق على هذا المساعد في جميع النماذج والمحادثات والفرق. يحجز كل طلب بايتات الإدخال و٢٠٤٨ وحدة للإخراج. يتجدد الرصيد عند منتصف الليل بتوقيت UTC وتبقى الحجوزات المعلّقة. الصفر يمنع الطلبات الجديدة للنموذج.'))
+      const caption=add(limits,'label','','',tr('Local units per day','الوحدات المحلية يوميًا'))
+      const units=add(caption,'input','botDailyLimit')
+      units.type='number'
+      units.min='0'
+      units.step='1'
+      units.disabled=true
+      const update=button(limits,'botSaveLimit',()=>changeLimit(true),'',tr('Save limit','حفظ الحد'))
+      const notice=add(limits,'small','botLimitStatus')
+      notice.setAttribute('role','status')
+      let policy
+      function validateLimit(){
+        update.disabled=units.disabled||!units.value||!units.validity.valid||units.valueAsNumber===policy?.limit
+      }
+      units.oninput=validateLimit
+      async function changeLimit(write){
+        const source=state
+        units.disabled=update.disabled=true
+        notice.textContent=''
+        try{
+          await flush()
+          if(source!==state||!limits.isConnected||!dialog.open)return
+          const run=command=>api.run({op:'team',command:{...command,id:bot.id},revision:source.revision})
+          policy=await run(write?{op:'setAllowance',limit:units.valueAsNumber,revision:policy.revision}:{op:'allowance'})
+          const result=await run({op:'usage'})
+          if(!limits.isConnected||source!==state||!dialog.open)return
+          balance.textContent=tr('Daily local units left · ','الوحدات المحلية المتبقية اليوم · ')+result.remaining+' / '+result.limit+
+            tr(' · Unresolved holds · ',' · حجوزات معلّقة · ')+result.held
+          units.max=String(policy.maximum)
+          units.value=String(policy.limit)
+          units.disabled=false
+          validateLimit()
+          if(write)notice.textContent=tr('Limit saved.','حُفظ الحد.')
+        }catch{
+          balance.textContent=tr('Usage unavailable','بيانات الاستخدام غير متاحة')
+          notice.textContent=tr('Close and reopen settings to check the limit.','أغلق الإعدادات ثم أعد فتحها للتحقق من الحد.')
+        }
+      }
+      void changeLimit(false)
     }
     if(mode==='edit'){
       button(dialog,'chatVersions',()=>versions(bot),'',tr('Compare versions','مقارنة الإصدارات'))

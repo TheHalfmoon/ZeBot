@@ -45,6 +45,35 @@ function windowFor(db){
   return 'day-'+day
 }
 
+// A user cap belongs to the desktop bot, including older conversations,
+// rather than a particular model or team. The trusted ceiling always wins.
+function allowance(db,bot){
+  db.exec('CREATE TABLE IF NOT EXISTS local_limits(bot TEXT PRIMARY KEY,units INTEGER NOT NULL,revision INTEGER NOT NULL) STRICT')
+  const row=db.prepare('SELECT units,revision FROM local_limits WHERE bot=?').get(bot.id)
+  const maximum=amount(bot.maxTokensPerSession??2000000)
+  const revision=amount(row?.revision??0)
+  const limit=Math.min(maximum,amount(row?.units??maximum))
+  return {limit,revision,maximum}
+}
+function configureAllowance(root,bot,command){
+  validate(bot)
+  const db=database(root,'local-budgets.sqlite')
+  try{
+    db.exec('BEGIN IMMEDIATE')
+    const current=allowance(db,bot)
+    const {limit,revision}=command
+    if(command.op==='allowance'){db.exec('COMMIT');return current}
+    if(current.revision!==revision)reject('STALE')
+    if(!Number.isSafeInteger(limit)||limit<0||limit>current.maximum)reject()
+    const next=amount(revision+1)
+    db.prepare('INSERT OR REPLACE INTO local_limits VALUES(?,?,?)').run(bot.id,limit,next)
+    db.exec('COMMIT')
+    return {limit,revision:next,maximum:current.maximum}
+  }finally{
+    if(db.isTransaction)db.exec('ROLLBACK')
+    db.close()
+  }
+}
 export function localUsage(root,bot){
   validate(bot)
   const db=database(root,'local-budgets.sqlite')
@@ -58,7 +87,7 @@ export function localUsage(root,bot){
       LEFT JOIN team_requests USING(workspace,request)
       WHERE workspace=? AND bot=? AND (status='held' OR scope IS NULL OR scope='' OR scope=?)`)
       .get(workspace,bot.id,scope)
-    const limit=amount(bot.maxTokensPerSession??2000000)
+    const {limit}=allowance(db,bot)
     return {scope,limit,used,held,remaining:Math.max(0,limit-used)}
   }finally{db.close()}
 }
@@ -75,7 +104,7 @@ export function reserveLocal(root,bot,messages){
     // UTC day for settled calls. C11 still includes unresolved holds across days.
     const tracker=new ModelRouteBudgetTracker(db,workspace,windowFor(db))
     tracker.reserve(request,[{id:bot.id,maxTokensPerSession:bot.maxTokensPerSession??2000000,
-      maxCost:bot.maxCost??0}],units,0)
+      maxCost:bot.maxCost??0}],units,0,()=>allowance(db,bot).limit)
   }catch(error){
     if(error.message==='Route budget exhausted')reject('BUDGET')
     throw error
@@ -351,6 +380,7 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
         return {...(job.roster?{roster:job.roster}:{}),strategy:job.strategy,mode:job.mode,task:job.task,lead:job.steps.at(-1).botId,
           ids:members.map(s=>s.botId),assignments:Object.fromEntries(members.filter(s=>s.assignment).map(s=>[s.botId,s.assignment]))}
       }
+      if(op==='allowance'||op==='setAllowance')return configureAllowance(root,bots.find(b=>b.id===command.id),command)
       if(op==='usage')return localUsage(root,bots.find(b=>b.id===command.id))
       if(op==='status')return status(command.id)
       if(op==='history')return db.prepare('SELECT payload FROM jobs ORDER BY rowid DESC LIMIT 20')
