@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
 import {randomUUID} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
-import {mkdtempSync,rmSync} from 'node:fs'
+import {mkdtempSync,rmSync,readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {localPhone, balance, reviewChannel} from '../apps/mobile/index.ts'
+import {localPhone, balance, reviewChannel,frameReview} from '../apps/mobile/index.ts'
+import {verifyReport} from '../packages/report/index.ts'
 
 // Exercise the same statements as Expo SQLite. All files and identities are synthetic.
 function fixture(t){
@@ -30,6 +31,72 @@ function fixture(t){
   }
   return Object.assign(open,{path,key})
 }
+
+for(const language of ['en','ar'])test('R20-Standalone pasted W06 invoices reopen under only the chosen role '+language,t=>{
+  const open=fixture(t)
+  for(const n of [1,2,3]){
+    const text=readFileSync('fixtures/report-0'+n+'.json','utf8').replace(/\r?\n/g,language==='ar'?'\n':'\r\n')
+    const a=open('user'+n)
+    a.apply({kind:'role',role:'personal'})
+    a.apply({kind:'draft',text})
+    a.apply({kind:'attach',language,date:'2028-02-29'})
+    const job=a.state().personal.invoice
+    assert.equal(job.state,'waiting')
+    assert.equal(job.text,text)
+    a.apply({kind:'calculate',id:job.id})
+    a.close()
+    const b=open('user'+n)
+    const result=b.state().personal.invoice
+    assert.equal(result.state,'verified')
+    assert.ok(verifyReport(Buffer.from(text),result.report,{language,date:'2028-02-29'}))
+    assert.equal(b.state().ze.invoice,undefined)
+    assert.equal(open('other').state().personal.invoice,undefined)
+    b.apply({kind:'erase'})
+    assert.equal(open('user'+n).state().personal.invoice,undefined)
+  }
+})
+test('R01 stop survives reopening and fences a stale worker. Forged totals and altered sources fail closed',t=>{
+  const open=fixture(t),a=open()
+  const text=readFileSync('fixtures/report-01.json','utf8')
+  const attach={kind:'attach',language:'en',date:'2028-02-29'}
+  a.apply({kind:'draft',text:text.replace('500,','501,').replace('7000','7999')})
+  assert.throws(()=>a.apply(attach))
+  a.apply({kind:'draft',text})
+  a.apply(attach)
+  const id=a.state().ze.invoice.id
+  const stale=open()
+  a.apply({kind:'stop',id})
+  assert.throws(()=>stale.apply({kind:'calculate',id}))
+  const b=open()
+  assert.equal(b.state().ze.invoice.state,'stopped')
+  assert.throws(()=>b.apply({kind:'calculate',id}))
+  b.apply({kind:'draft',text})
+  b.apply(attach)
+  b.apply({kind:'calculate',id:b.state().ze.invoice.id})
+  const forged=b.state()
+  forged.ze.invoice.report.total++
+  b.db.prepare('UPDATE phone SET body=? WHERE profile=?').run(JSON.stringify(forged),'offline')
+  assert.throws(()=>open())
+})
+test('AV3-19 selected timestamp and permitted crop only, membership change consumes review',()=>{
+  let epoch=1
+  const frame={ms:1250,pixels:[['#ffffff','#000000'],['#ff0000','#ffaa00']]}
+  const reviewer=frameReview(()=>({recipient:'ze',epoch,allowed:epoch!==3}))
+  const crop={x:0,y:1,width:1,height:1}
+  assert.throws(()=>reviewer.select(frame,{...crop,y:0,width:2,height:2}))
+  const old=reviewer.select(frame,crop)
+  assert.deepEqual(old.pixels,[['#ff0000']])
+  epoch++
+  assert.equal(reviewer.confirm(old),null)
+  const fresh=reviewer.select(frame,crop)
+  const receipt=reviewer.confirm(fresh)
+  assert.equal(receipt.ms,1250)
+  assert.equal(receipt.recipient,'ze')
+  assert.equal(JSON.stringify(receipt).includes('#ffffff'),false)
+  assert.equal(reviewer.confirm(fresh),null)
+  epoch++
+  assert.throws(()=>reviewer.select(frame,crop))
+})
 
 test('AW35 explicit Work intent returns a local receipt only after committed pin or unpin',t=>{
   const open=fixture(t),a=open()

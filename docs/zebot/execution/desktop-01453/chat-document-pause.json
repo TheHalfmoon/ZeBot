@@ -1,0 +1,26 @@
+{
+  "phase": "document-pause",
+  "started": "2026-12-24T12:54:21.635Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T12:54:26.363Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T12:54:26.410Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "one original draft and one pending selection",
+      "at": "2026-12-24T12:54:28.701Z",
+      "sequence": 12,
+      "progress": 50,
+      "image": "chat-document-pause-cursor.png"
+    }
+  ],
+  "completed": true
+}

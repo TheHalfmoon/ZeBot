@@ -81,30 +81,52 @@ export function openWallet(input:Config){
   }
   function offer(actor:Actor,input:Quote){
     const q=structuredClone(input)
-    return atomic((s,time,observeTime)=>{
-      const t=find(s,q.intent)
-      const denied={reserved:false,state:'denied'}
-      if(!t||!sameActor(t,q)||!timestamp(q.validUntil)||
-        !permitted(s,t,actor,observeTime,Math.min(t.expiry,q.validUntil)))return denied
-      if(t.state!=='watching')return {reserved:false,state:t.state}
-      if(time<t.start||
-        q.card!==t.card||q.alias!==t.alias||q.merchant!==t.merchant||q.event!==t.event||
-        q.date!==t.date||q.zone!==t.zone||q.quantity!==1||q.currency!=='SAR'||q.extras!==false||
-        q.recurring!==false||q.available!==true||q.primarySale!==true||typeof q.challenge!=='boolean'||
-        !valid(q.price)||!(q.fees===0||valid(q.fees))||!valid(q.allIn)||add(q.price,q.fees)!==q.allIn)return denied
-      const c=card(t.card)
-      const sameCard=s.tickets.filter(r=>r.card===t.card)
-      // C11 route budget check adapted to shared card, bot and parent totals.
-      const bot=policy.bots.find(b=>b.bot===t.bot)!
-      const available=Math.min(t.cap,t.taskCap,policy.transactionCap,
-        subtract(policy.totalCap,sum(s.tickets,used)),
-        subtract(bot.cap,sum(s.tickets.filter(r=>r.bot===bot.bot),used)),
-        subtract(Math.min(c.balance,c.cap),sum(sameCard,used)))
-      if(q.allIn>available||sameCard.some(unresolved))return denied
-      t.total=t.held=q.allIn
-      t.until=Math.min(t.expiry,q.validUntil)
-      t.state=q.challenge?'challenge':'reserved'
-      return {reserved:true,state:t.state}
+    return atomic((s,time,observeTime)=>reserve(s,time,observeTime,actor,q))
+  }
+  function reserve(s:State,time:number,observeTime:()=>number,actor:Actor,q:Quote){
+    const t=find(s,q.intent)
+    const denied={reserved:false,state:'denied'}
+    if(!t||!sameActor(t,q)||!timestamp(q.validUntil)||
+      !permitted(s,t,actor,observeTime,Math.min(t.expiry,q.validUntil)))return denied
+    if(t.state!=='watching')return {reserved:false,state:t.state}
+    if(time<t.start||
+      q.card!==t.card||q.alias!==t.alias||q.merchant!==t.merchant||q.event!==t.event||
+      q.date!==t.date||q.zone!==t.zone||q.quantity!==1||q.currency!=='SAR'||q.extras!==false||
+      q.recurring!==false||q.available!==true||q.primarySale!==true||typeof q.challenge!=='boolean'||
+      !valid(q.price)||!(q.fees===0||valid(q.fees))||!valid(q.allIn)||add(q.price,q.fees)!==q.allIn)return denied
+    const c=card(t.card)
+    const sameCard=s.tickets.filter(r=>r.card===t.card)
+    // C11 route budget check adapted to shared card, bot and parent totals.
+    const bot=policy.bots.find(b=>b.bot===t.bot)!
+    const available=Math.min(t.cap,t.taskCap,policy.transactionCap,
+      subtract(policy.totalCap,sum(s.tickets,used)),
+      subtract(bot.cap,sum(s.tickets.filter(r=>r.bot===bot.bot),used)),
+      subtract(Math.min(c.balance,c.cap),sum(sameCard,used)))
+    if(q.allIn>available||sameCard.some(unresolved))return denied
+    t.total=t.held=q.allIn
+    t.until=Math.min(t.expiry,q.validUntil)
+    t.state=q.challenge?'challenge':'reserved'
+    return {reserved:true,state:t.state}
+  }
+  // A trusted owner supplies separately authenticated actors for queued
+  // requests. Never derive an actor from a caller's quote.
+  function offerBatch(requests:readonly {actor:Actor,quote:Quote}[]){
+    check(Array.isArray(requests)&&requests.length>0&&requests.length<=25)
+    const queue=structuredClone(requests)
+    return atomic((s,_time,observeTime)=>{
+      const held:Ticket[]=[]
+      const outcomes=[]
+      for(const {actor,quote} of queue){
+        const outcome=reserve(s,observeTime(),observeTime,actor,quote)
+        if(outcome.reserved)held.push(find(s,quote.intent)!)
+        outcomes.push(outcome)
+      }
+      // Later lookups can outlast an earlier reservation. Abort the entire
+      // staged batch on lost consent or expiry, retaining the journal clock.
+      for(const t of held)check(permitted(s,t,t,observeTime,t.until))
+      const end=observeTime()
+      check(held.every(t=>end<t.until))
+      return outcomes
     })
   }
   function submit(actor:Actor,intent:string){
@@ -182,7 +204,7 @@ export function openWallet(input:Config){
     })
   }
   return Object.freeze({
-    arm,offer,submit,observe,close,
+    arm,offer,offerBatch,submit,observe,close,
     requestRefund(intent:string,reference:string,n:number){
       atomic(s=>{
         const t=find(s,intent)

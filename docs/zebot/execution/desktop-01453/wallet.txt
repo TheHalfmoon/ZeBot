@@ -1,0 +1,35 @@
+✔ PB07 one scoped W11 finance handoff pins the quote and reserves once without submitting (89.8803ms)
+✔ PB07 template, wrong profile, sibling, unarmed mandate and withdrawn spending grant give no authority (65.827ms)
+✔ PB07 profile, generation, route, expiry and late revocation invalidate the handoff (84.0114ms)
+✔ PB07 the W11 handoff can expire during a wallet authority lookup while the quote remains fresh (46.5842ms)
+✔ W25 unbatched baseline of 100 queued offers across four synthetic owners (677.0603ms)
+ℹ {"batchSize":1,"p95Ms":196.129,"budgetMs":150,"withinBudget":false,"samples":[11.9816,15.0878,24.0328,26.69,28.4202,30.4127,33.5703,35.8438,37.8372,41.1132,44.0701,46.3594,48.0117,49.5995,51.0362,53.3185,55.0749,57.0612,58.4989,59.6841,61.5816,64.3346,65.7315,67.3616,68.6547,71.8701,73.8742,75.2266,88.4582,90.3579,95.371,98.9137,100.5641,104.1587,113.1302,114.0059,114.7492,115.4339,116.0987,116.6942,119.2106,119.8551,120.2582,120.6244,120.9725,121.3518,121.7156,122.0731,122.4095,122.7337,123.1318,123.4884,123.862,136.8136,138.4031,139.7457,140.3242,140.7744,141.1773,141.6041,142.0067,142.36,143.55,144.066,144.4625,144.7811,145.0825,145.4063,145.7664,146.1134,146.4945,146.8227,148.2932,148.9088,149.3916,186.7225,187.8185,188.3475,189.0848,189.5665,190.1462,190.6311,191.031,191.4417,191.8813,192.2807,192.6475,193.5841,194.0092,194.3719,194.7188,195.049,195.3668,195.794,196.129,196.4465,196.809,197.5202,197.9457,198.8447]}
+✔ P8 local burst of 100 queued offers across four synthetic owners (421.4015ms)
+ℹ {"batchSize":25,"p95Ms":51.7935,"budgetMs":150,"withinBudget":true,"samples":[6.6375,6.66,6.6623,6.6633,6.664,6.6648,6.6655,6.6661,6.6717,6.6876,6.7008,6.7026,6.7031,6.7038,6.7043,6.7046,6.705,6.7052,6.7056,6.706,6.7062,6.7065,6.7067,6.707,6.7072,21.6957,21.7132,21.715,21.7159,21.7166,21.7172,21.7179,21.7185,21.7225,21.7357,21.7467,21.7485,21.7491,21.7495,21.75,21.7503,21.7506,21.751,21.7513,21.7517,21.752,21.7524,21.7527,21.753,21.7533,35.4965,35.5116,35.5133,35.5141,35.5149,35.5154,35.516,35.5167,35.5193,35.5299,35.5404,35.5419,35.5424,35.5427,35.543,35.5433,35.5436,35.5438,35.5441,35.5445,35.5448,35.5451,35.5453,35.5456,35.5459,51.7429,51.7614,51.763,51.7638,51.7645,51.7651,51.7658,51.7664,51.7689,51.7799,51.7894,51.7909,51.7915,51.7918,51.7921,51.7924,51.7927,51.793,51.7932,51.7935,51.7937,51.794,51.7942,51.7945,51.7947]}
+✔ W25 bounded queue checks actors, duplicate intents and caps against staged holds (24.9324ms)
+✔ W25 queued expiry retains clock without partial reservation (23.4935ms)
+✔ W25 queued revoke retains clock without partial reservation (26.2466ms)
+✔ W25 queued error retains clock without partial reservation (24.1475ms)
+✔ W25 frozen C06 simulator preserves the original inclusive single-ticket baseline (2.1504ms)
+✔ PL01 PL02 PL05–13 fee-inclusive ceilings, alias, merchant, quantity and exclusive time (191.2321ms)
+✔ AW25 separate SQLite connections race one business intent (202.6575ms)
+✔ AW25 separate SQLite connections race two offers under one shared card cap (206.5864ms)
+✔ PB07 a permitted caller cannot reserve another actor’s quote (21.6303ms)
+✔ PB07 profile and task authority, challenge interruption, freeze and expiry (33.6436ms)
+✔ W25 late authority at arm retains expiry across restart (33.3942ms)
+✔ W25 late authority at offer retains expiry across restart (24.8917ms)
+✔ W25 late authority at submit retains expiry across restart (25.9689ms)
+✔ W25 late authority at denied retains expiry across restart (26.6463ms)
+✔ W25 late authority at exception retains expiry across restart (31.4096ms)
+✔ AW25 unknown charge survives freeze, expiry and reopen. Missing ticket requires dispute and confirmed refund (53.0879ms)
+✔ W25 final absence alone can release submitted funds. Overcapture posts the full discrepancy (44.9688ms)
+✔ W25 issuer reference replay, seller mismatch and cumulative capture across an interrupted challenge (35.8138ms)
+✔ W25 per-instrument revocation persists and cannot move the mandate to a different card (28.4436ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2640.6801

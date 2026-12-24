@@ -1,0 +1,25 @@
+✔ W35 generated source permission review rejects additions, undoing removals and backup changes (537.1983ms)
+✔ W35 isolated mobile graph rejects changed pins, root participation and alternate Expo configuration (401.9353ms)
+✔ W35 offline JS diagnostics never authorize native verification or restoration (1316.9782ms)
+✔ R20-Standalone pasted W06 invoices reopen under only the chosen role en (131.3625ms)
+✔ R20-Standalone pasted W06 invoices reopen under only the chosen role ar (93.1334ms)
+✔ R01 stop survives reopening and fences a stale worker. Forged totals and altered sources fail closed (46.4222ms)
+✔ AV3-19 selected timestamp and permitted crop only, membership change consumes review (1.2247ms)
+✔ AW35 explicit Work intent returns a local receipt only after committed pin or unpin (38.304ms)
+✔ AW35 lost key, stale notification, suspended screen and role switch leave no queued pin (310.4945ms)
+✔ PHONE an abrupt exit after a draft correction retains only the owning profile (377.0965ms)
+✔ R01 local SAR entries survive process loss, accept Arabic digits and preserve discount signs (31.4443ms)
+✔ PHONE scoped draft, pinned exception, role isolation and stale writer after erasure (59.9391ms)
+✔ W35 failed save leaves the draft intact and invalid storage is never silently overwritten (32.6533ms)
+✔ PHONE AW35 changed plan survives restart without carrying confirmation or notification authority (50.5941ms)
+✔ Q17 concurrent correction, role switch and erasure invalidate the displayed local review (53.8318ms)
+✔ PHONE changed SAR total is validated and a failed local write consumes only the review (44.6582ms)
+✔ AW35 Q17 notification cannot approve, lost key and offline decisions are never queued (0.4464ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2677.584

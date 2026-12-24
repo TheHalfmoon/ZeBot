@@ -46,7 +46,8 @@ if(!isMainThread){
   parentPort.postMessage('ready')
   assert.notEqual(Atomics.wait(signal,0,0,10000),'timed-out')
   try{
-    const results=offers.map(q=>{
+    const results=workerData.batch?w.offerBatch(offers.map(q=>({actor:q,quote:q})))
+      .map(outcome=>({...outcome,end:process.hrtime.bigint()})):offers.map(q=>{
       const outcome=w.offer(q,q)
       return workerData.measure?{...outcome,end:process.hrtime.bigint()}:outcome
     })
@@ -56,14 +57,15 @@ if(!isMainThread){
 
 // Same W25 barrier and SQLite owner as the two-worker correctness test.
 // All 100 offers are queued before release. Include queue time in latency.
-test('P8 local burst of 100 queued offers across four synthetic owners',async t=>{
+for(const batch of [false,true])test((batch?'P8 local burst':'W25 unbatched baseline')+
+  ' of 100 queued offers across four synthetic owners',async t=>{
   const {wallet,config}=setup(t)
   const requests=Array.from({length:100},(_,i)=>({...quote,task:'t'+i,intent:'i'+i,event:'e'+i,
     price:999,fees:1,allIn:1000,alias:i%2?'concert':'ticket',bot:i%2?'assistant':'finance'}))
   for(const q of requests)wallet.arm(q)
   const gate=new SharedArrayBuffer(4)
   const workers=Array.from({length:4},(_,i)=>new Worker(new URL(import.meta.url),{
-    workerData:{gate,config,offers:requests.slice(i*25,(i+1)*25),measure:true}}))
+    workerData:{gate,config,offers:requests.slice(i*25,(i+1)*25),measure:true,batch}}))
   t.after(()=>Promise.all(workers.map(worker=>worker.terminate())))
   const ready=await Promise.all(workers.map(w=>once(w,'message')))
   assert.ok(ready.every(([msg])=>msg==='ready'))
@@ -77,7 +79,49 @@ test('P8 local burst of 100 queued offers across four synthetic owners',async t=
   assert.equal(rows.filter(r=>r.reserved).length,35)
   assert.deepEqual(wallet.balance(card),{available:15000,held:35000,spent:0})
   assert.equal(wallet.balance(travel).available,90000)
-  t.diagnostic(JSON.stringify({p95Ms:samples[94],budgetMs:150,withinBudget:samples[94]<=150,samples}))
+  t.diagnostic(JSON.stringify({batchSize:batch?25:1,p95Ms:samples[94],budgetMs:150,withinBudget:samples[94]<=150,samples}))
+})
+
+test('W25 bounded queue checks actors, duplicate intents and caps against staged holds',t=>{
+  const {wallet}=setup(t)
+  const other={...quote,task:'other',event:'other',intent:'other'}
+  wallet.arm(terms)
+  wallet.arm(other)
+  const first={actor,quote}
+  assert.throws(()=>wallet.offerBatch([]))
+  assert.throws(()=>wallet.offerBatch(Array(26).fill(first)))
+  const result=wallet.offerBatch([{actor:other,quote},first,first,{actor:other,quote:other}])
+  assert.deepEqual(result.map(row=>row.reserved),[false,true,false,false])
+  assert.equal(wallet.balance(card).held,quote.allIn)
+  assert.equal(wallet.submit(actor,terms.intent),true)
+  assert.equal(wallet.submit(actor,terms.intent),false)
+})
+
+for(const fault of ['expiry','revoke','error'])test('W25 queued '+fault+' retains clock without partial reservation',t=>{
+  const f=setup(t)
+  const other={...quote,task:'other',event:'other',intent:'other',price:9000,allIn:10000}
+  f.wallet.arm(terms)
+  f.wallet.arm(other)
+  let calls=0
+  f.clock.onPermit=()=>{
+    if(++calls===4){
+      f.clock.now=3000
+      if(fault==='revoke')f.clock.allowed=false
+      if(fault==='error')throw Error('Authority unavailable')
+    }
+  }
+  const first=fault==='expiry'?{...quote,validUntil:3000}:quote
+  assert.throws(()=>f.wallet.offerBatch([{actor,quote:first},{actor:other,quote:other}]))
+  assert.equal(calls,4)
+  delete f.clock.onPermit
+  f.clock.allowed=true
+  f.reopen()
+  f.clock.now=2999
+  assert.throws(()=>f.wallet.balance(card))
+  f.clock.now=3000
+  assert.equal(f.wallet.balance(card).held,0)
+  assert.equal(f.wallet.status(terms.intent).state,'watching')
+  assert.equal(f.wallet.status(other.intent).state,'watching')
 })
 
 test('W25 frozen C06 simulator preserves the original inclusive single-ticket baseline',()=>{

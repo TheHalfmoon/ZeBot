@@ -6,6 +6,14 @@ The W35 development client opens a local conversation without pairing, sign-in, 
 - **Work** shows pinned entries first. Choose Pin… or Unpin… on a saved entry. Review the entry and assistant in Needs you, then confirm or cancel. Work displays the local result with the entry number and revision after a successful readback. Edit reopens the original entry. Clear conversation removes its entries, pins and draft after confirmation. Each role supports 100 entries and a draft of 2,048 UTF-16 code units.
 - **Needs you** states that background warnings and approvals are unavailable. App startup does not request microphone, notification or account permission. No model, file picker, remote controller or outbound messaging route is connected.
 
+## Local invoice and frame review
+
+In Conversation, choose an assistant. Load sample fills a blank draft with report-02. You can also explicitly paste the full contents of fixtures/report-01.json, report-02.json or report-03.json, including the final newline. Choose Attach draft to store the selected invoice under that local role. Work shows the rows, gross amounts and discounts before calculation. Stop retires the pending task and remains in effect after reopening. Calculate and save here writes the report and checks a separate database read before displaying the verified result. Open Work after restart to see the recalculated check and source digest. Remove the result to attach a new invoice. Clearing a conversation removes its invoice too.
+
+The app uses explicit text input. It never opens a file picker or reads the clipboard automatically. No OCR, account linking or model is involved. The draft and result use ordinary local app storage. Use only the reviewed samples. The saved date uses UTC. Changing the display language changes labels and amounts without rewriting the saved report.
+
+Work also offers a synthetic 1.250-second frame. Select crop previews the permitted central region for the selected local role. Mark for local review checks the recipient and revision again and marks the crop only on that screen. Switching roles, leaving the tab or suspending the app discards the selection. This fixture has no native video decoder, screen capture or sharing surface.
+
 ## Local state and validation
 
 The Expo entry is `main.tsx`. `App.tsx` opens the local SQLite database. A synchronous conditional update checks the last serialized state for the profile before publishing an edit. Failed writes preserve the prior committed view. The revision survives erasure to reject stale writers. Receipts returned by `localPhone.apply` describe a committed local save only. The database is ordinary application storage. Do not infer encryption, anti-rollback protection, secure erasure across backups or authenticated account switching.
@@ -17,6 +25,8 @@ The separate `reviewChannel` contract rechecks device, epoch, request, summary a
 Run `node --test acceptance/W35.test.mjs` from the repository root with Node 26.12.1. The adapter executes the same SQL in Node SQLite, including a child exit without a database close. In the isolated mobile workspace run `node node_modules/typescript/bin/tsc --noEmit`. Synthetic checks do not replace native permission checks, screen-reader traces, physical-device runs, SDK and lock review or a production security review.
 
 ## AUTH-1 source record
+
+The invoice port adapts W06 [calculateReport and verifyReport](../../packages/report/index.ts), including the Zain integer calculation. Retain the [T3 Code notice](../../labs/owner-spike/notices/T3-Code-LICENSE.txt). The mobile bundle contains the three reviewed synthetic input strings and their W06 SHA-256 pins. Exact string comparison identifies either the LF or CRLF serialization. The application calculates each row separately and independently checks aggregate gross minus discounts and all citation fields when reading persisted data. The Node acceptance observer uses W06 directly against the original fixture bytes. No new dependency or native permission is needed.
 
 [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai/tree/d09af07c93bd8af8fba44236ccb39ba0e63be79e) at `d09af07c93bd8af8fba44236ccb39ba0e63be79e`. Verified the three Git blobs against the final plan SOURCE-LOCK.csv before adaptation.
 

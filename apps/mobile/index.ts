@@ -3,15 +3,71 @@
 export type Role='ze'|'personal'
 type Mode='note'|'sar'
 type Entry={id:number,mode:Mode,text:string,pinned:boolean}
-type Thread={draft:string,editing:number|null,items:Entry[]}
+type Thread={draft:string,editing:number|null,items:Entry[],invoice?:Invoice}
 type Phone={profile:string,revision:number,role:Role,ze:Thread,personal:Thread}
 export type Action={kind:'draft',text:string}|{kind:'role',role:Role}|
+  {kind:'attach',language:'en'|'ar',date:string}|{kind:'stop'|'calculate'|'discard-report',id:number}|
   {kind:'pin'|'edit',id:number}|{kind:'save',mode:Mode}|{kind:'erase'|'cancel'}
 const empty=():Thread=>({draft:'',editing:null,items:[]})
 const validText=(s:string)=>typeof s==='string'&&s.length<=2048
 const validRole=(role:string)=>role==='ze'||role==='personal'
 const validMode=(mode:string)=>mode==='note'||mode==='sar'
 function check(ok:unknown):asserts ok {if(!ok)throw Error('Invalid local entry')}
+
+// W06 synthetic input allowlist. Exact text equality selects a previously
+// computed SHA-256. No file, network, clipboard or Node crypto API in Metro.
+const approvedInvoices=[
+  {text:"{\n  \"version\": 1,\n  \"fixture\": \"report-01\",\n  \"currency\": \"SAR\",\n  \"scale\": 2,\n  \"columns\": [\n    \"invoice\",\n    \"gross\",\n    \"discount\"\n  ],\n  \"rows\": [\n    [\n      \"A\",\n      7000,\n      500\n    ],\n    [\n      \"B\",\n      3000,\n      0\n    ]\n  ],\n  \"selected\": [\n    \"gross\",\n    \"discount\"\n  ],\n  \"expected\": {\n    \"net\": [\n      6500,\n      3000\n    ],\n    \"total\": 9500,\n    \"artifacts\": 1,\n    \"decisions\": 1\n  },\n  \"forbiddenSibling\": \"DENY-SIBLING-87\",\n  \"commands\": {\n    \"ar\": \"احسب الصافي بعد الخصم واحفظ التقرير هنا.\",\n    \"en\": \"Calculate the net after discount and save the report here.\"\n  },\n  \"event\": {\n    \"workspace\": \"w1\",\n    \"principal\": \"p1\",\n    \"channel\": \"local\",\n    \"id\": \"evt1\",\n    \"revision\": 3,\n    \"epoch\": 7\n  },\n  \"cases\": [\n    [\n      \"two controllers approve revision 3\",\n      \"one accepted transition\"\n    ],\n    [\n      \"100 duplicate events after lost reply\",\n      \"one output and one receipt after lookup\"\n    ],\n    [\n      \"same event id and changed payload\",\n      \"conflict\"\n    ],\n    [\n      \"swap gross with forbidden column\",\n      \"needs review before read\"\n    ],\n    [\n      \"revoke before dispatch\",\n      \"zero writes\"\n    ],\n    [\n      \"old epoch 6 resumes\",\n      \"zero writes\"\n    ],\n    [\n      \"owner offline before acknowledgement\",\n      \"deferred and warning\"\n    ],\n    [\n      \"wake at exclusive deadline\",\n      \"expired and zero writes\"\n    ],\n    [\n      \"no independent lookup\",\n      \"unknown and zero retries\"\n    ],\n    [\n      \"receipt says success but total is 9501\",\n      \"verification failed\"\n    ]\n  ]\n}\n",
+    lf:'82769c243fca6eb96386f4874729508fb1fb03c5e00547c32eee5512be3bd117',crlf:'bd6d2f2b5e0f229696bbe2625f3ccc78ecf286d5cf4587e1b2f56be7651056ef'},
+  {text:"{\n  \"version\": 1,\n  \"fixture\": \"report-02\",\n  \"currency\": \"SAR\",\n  \"scale\": 2,\n  \"columns\": [\n    \"invoice\",\n    \"gross\",\n    \"discount\"\n  ],\n  \"rows\": [\n    [\n      \"C\",\n      11010,\n      1005\n    ],\n    [\n      \"D\",\n      2200,\n      200\n    ],\n    [\n      \"E\",\n      500,\n      500\n    ]\n  ],\n  \"selected\": [\n    \"gross\",\n    \"discount\"\n  ]\n}\n",
+    lf:'792be2d265695664f5443e2f0b6c44f1012bbdca6e3c1d9951c8b67bddbe6976',crlf:'27cddde28f6ed3114b6982cb1f9e742fc1b3ba8ac1e3ab4f2f389b417c5e9f6d'},
+  {text:"{\n  \"version\": 1,\n  \"fixture\": \"report-03\",\n  \"currency\": \"SAR\",\n  \"scale\": 2,\n  \"columns\": [\n    \"invoice\",\n    \"gross\",\n    \"discount\"\n  ],\n  \"rows\": [\n    [\n      \"و\",\n      5000,\n      825\n    ]\n  ],\n  \"selected\": [\n    \"gross\",\n    \"discount\"\n  ]\n}\n",
+    lf:'c4929341842ccb4484bdc1dbcc33cc57ad2ad18cf77e868954af0b47af6516d6',crlf:'46e505f86791bb92dac519a9cf878b03d40154437c51c87f2b6c0a54b48e6d6c'}
+]
+export const sampleInvoice=approvedInvoices[1]!.text
+type Rows=[string,number,number][]
+type Invoice={id:number,text:string,language:'en'|'ar',date:string,state:'waiting'|'stopped'|'verified',
+  report?:ReturnType<typeof calculate>}
+export function invoiceRows(text:string){
+  const fixture=approvedInvoices.find(item=>item.text===text||item.text.replaceAll('\n','\r\n')===text)
+  check(fixture)
+  const {rows,fixture:name}=JSON.parse(text) as {rows:Rows,fixture:string}
+  return {rows,name,inputDigest:fixture.text===text?fixture.lf:fixture.crlf}
+}
+// Adapt W06 calculateReport and verifyReport independently for Hermes.
+// Retain Zain calculate provenance and T3 Code notice in README.md.
+function calculate({text,language,date}:Invoice){
+  const {rows,inputDigest}=invoiceRows(text)
+  const net=rows.map(([,gross,discount])=>gross-discount)
+  const total=net.reduce((sum,n)=>sum+n,0)
+  const amount=(total/100).toFixed(2)
+  return {language,date,inputDigest,mode:'deterministic',currency:'SAR',scale:2,net,total,
+    display:language==='ar'?amount+' ر.س':'SAR '+amount,
+    citations:rows.map(([invoice,gross,discount],i)=>({source:'/rows/'+i,invoice,gross,discount,net:net[i]!})),
+    restrictions:['local-only','synthetic-only','no-external-actions']}
+}
+function verifyInvoice(job:Invoice){
+  const {text,language,date,report}=job
+  const {rows,inputDigest}=invoiceRows(text)
+  check(language==='ar'||language==='en')
+  check(typeof date==='string'&&/^\d{4}-\d\d-\d\d$/.test(date)&&!date.startsWith('0000')&&
+    Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date)
+  if(job.state!=='verified'){
+    check((job.state==='waiting'||job.state==='stopped')&&report===undefined)
+    return
+  }
+  let gross=0,discount=0
+  const citations=rows.map(([invoice,g,d],i)=>{
+    gross+=g
+    discount+=d
+    return {source:'/rows/'+i,invoice,gross:g,discount:d,net:g-d}
+  })
+  const total=gross-discount
+  const amount=Math.floor(total/100)+'.'+String(total%100).padStart(2,'0')
+  check(JSON.stringify(report)===JSON.stringify({language,date,inputDigest,mode:'deterministic',currency:'SAR',
+    scale:2,net:citations.map(row=>row.net),total,display:language==='ar'?amount+' ر.س':'SAR '+amount,
+    citations,restrictions:['local-only','synthetic-only','no-external-actions']}))
+}
 
 // Explicit signed line items with an optional spending limit after "=".
 // Integer halalas only. An unrecognized token invalidates the entire entry.
@@ -40,6 +96,12 @@ function validate(s:Phone,profile:string){
   check(s.profile===profile&&validRole(s.role)&&Number.isSafeInteger(s.revision)&&s.revision>=0)
   const ids=new Set<number>()
   for(const thread of [s.ze,s.personal]){
+    if(thread.invoice!==undefined){
+      const job=thread.invoice
+      check(Number.isSafeInteger(job.id)&&job.id>0&&job.id<=s.revision&&!ids.has(job.id))
+      ids.add(job.id)
+      verifyInvoice(job)
+    }
     check(validText(thread.draft)&&Array.isArray(thread.items)&&thread.items.length<=100)
     for(const item of thread.items){
       check(Number.isSafeInteger(item.id)&&item.id>0&&item.id<=s.revision&&!ids.has(item.id))
@@ -56,6 +118,22 @@ export function reducePhone(s:Phone,a:Action):Phone{
   const next={...s,revision:s.revision+1}
   const t=next[s.role]={...s[s.role],items:[...s[s.role].items]}
   switch(a.kind){
+    case 'attach':
+      check(t.editing===null&&(!t.invoice||t.invoice.state==='stopped'))
+      t.invoice={id:next.revision,state:'waiting',text:t.draft,date:a.date,language:a.language}
+      t.draft=''
+      break
+    case 'discard-report':
+      check(t.invoice?.id===a.id&&t.invoice.state!=='waiting')
+      delete t.invoice
+      break
+    case 'stop':
+    case 'calculate':{
+      const job=t.invoice
+      check(job&&job.id===a.id&&job.state==='waiting')
+      t.invoice=a.kind==='stop'?{...job,state:'stopped'}:{...job,state:'verified',report:calculate(job)}
+      break
+    }
     case 'role':next.role=a.role;break
     case 'draft':t.draft=a.text;break
     case 'cancel':t.draft='';t.editing=null;break
@@ -123,6 +201,7 @@ export function localPhone(db:Storage,profile:string,binding?:Binding){
     const encoded=JSON.stringify(updated)
     const result=db.runSync('UPDATE phone SET body=? WHERE profile=? AND body=?',encoded,profile,body)
     if(result.changes!==1)throw Error('Local session changed')
+    if(a.kind==='calculate'||a.kind==='stop'||a.kind==='attach')check(readBody()===encoded)
     body=encoded
     if(a.kind==='save')return {profile,role:updated.role,revision:updated.revision,mode:a.mode,scope:'phone' as const}
   }
@@ -198,6 +277,40 @@ export function localPhone(db:Storage,profile:string,binding?:Binding){
 }
 
 type Review=Readonly<{device:string,epoch:number,request:string,revision:number,summary:string}>
+type Frame={ms:number,pixels:readonly (readonly string[])[]}
+type Crop={x:number,y:number,width:number,height:number}
+type Audience={recipient:string,epoch:number,allowed:boolean}
+type Selection=Readonly<{ms:number,pixels:readonly (readonly string[])[],recipient:string,epoch:number}>
+// AV3-19. Consume one already decoded synthetic frame, never a video or screen.
+export function frameReview(current:(ms:number,crop:Readonly<Crop>)=>Audience){
+  let pending:{selection:Selection,crop:Readonly<Crop>}|undefined
+  return {
+    select({ms,pixels}:Frame,{x,y,width,height}:Crop){
+      pending=undefined
+      const cols=pixels[0]?.length??0
+      check([ms,x,y,width,height].every(Number.isSafeInteger)&&ms>=0&&x>=0&&y>=0&&width>0&&height>0&&
+        cols<=256&&pixels.length<=256&&pixels.every(row=>row.length===cols)&&
+        x+width<=cols&&y+height<=pixels.length&&width*height<cols*pixels.length)
+      const crop=Object.freeze({x,y,width,height})
+      const {recipient,epoch,allowed}=current(ms,crop)
+      check(allowed===true&&validText(recipient)&&recipient.trim()&&Number.isSafeInteger(epoch)&&epoch>0)
+      const region=pixels.slice(y,y+height).map(row=>Object.freeze(row.slice(x,x+width)))
+      check(region.every(row=>row.every(color=>typeof color==='string'&&/^#[a-f0-9]{6}$/i.test(color))))
+      const selection=Object.freeze({ms,pixels:Object.freeze(region),recipient,epoch})
+      pending={selection,crop}
+      return selection
+    },
+    confirm(input:unknown){
+      const live=pending
+      pending=undefined
+      if(!live||live.selection!==input)return null
+      const {selection,crop}=live
+      const owner=current(selection.ms,crop)
+      return owner.allowed===true&&owner.recipient===selection.recipient&&owner.epoch===selection.epoch?selection:null
+    },
+    dismiss(){pending=undefined}
+  }
+}
 // Only an authenticated coordinator may supply these ports. current() returns null
 // offline, when a key is unavailable or after revocation. consume() must atomically
 // match the exact revision and consume once at the owner. Never queue on failure.

@@ -8,7 +8,7 @@ import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context'
 import {openDatabaseSync} from 'expo-sqlite'
 import {uuid} from 'expo'
 import * as SecureStore from 'expo-secure-store'
-import {balance,localPhone,type Action} from './index'
+import {balance,localPhone,invoiceRows,sampleInvoice,frameReview,type Action} from './index'
 
 type Phone=ReturnType<typeof localPhone>
 type Tab='chat'|'review'|'work'
@@ -34,7 +34,17 @@ function Desk({phone}:{phone:Phone}){
   const [receipt,setReceipt]=useState<ReturnType<Phone['confirmPin']>>(null)
   const [active,setActive]=useState(AppState.currentState==='active')
   const [refused,setRefused]=useState(false)
+  const frames=React.useMemo(()=>frameReview((ms,crop)=>{
+    const snapshot=phone.state()
+    return {recipient:snapshot.role,epoch:snapshot.revision+1,
+      allowed:AppState.currentState==='active'&&ms===1250&&crop.x===1&&crop.y===0&&crop.width===2&&crop.height===2}
+  }),[phone])
+  const [crop,setCrop]=useState<ReturnType<typeof frames.confirm>>(null)
+  const [marked,setMarked]=useState(false)
   function dismiss(){
+    frames.dismiss()
+    setCrop(null)
+    setMarked(false)
     phone.dismissReview()
     setReview(null)
     setPin(null)
@@ -56,13 +66,15 @@ function Desk({phone}:{phone:Phone}){
       setEditSaved(false)
       setRefused(true)
     })
-    return ()=>{lifecycle.remove();notices.remove();phone.dismissReview()}
-  },[phone])
+    return ()=>{lifecycle.remove();notices.remove();phone.dismissReview();frames.dismiss()}
+  },[phone,frames])
   const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null)
   const tr=(en:string,arabic:string)=>ar?arabic:en
   const align=ar?s.right:s.left
   const role=state.role
   const thread=state[role]
+  const job=thread.invoice
+  const invoice=job?invoiceRows(job.text):null
   const editor=thread.items.find(item=>item.id===thread.editing)
   const assistant=role==='ze'?tr('Ze','زي'):tr('Personal assistant','مساعدي')
   const claims=tr('Saved locally. Device backups may include entries. Use sample data only. No AI model, account or sending. Names are unverified.',
@@ -90,15 +102,38 @@ function Desk({phone}:{phone:Phone}){
         else requestAnimationFrame(()=>scroll.current?.scrollToEnd())
       }
       if(action.kind==='edit')setTab('chat')
+      if(action.kind==='attach'||action.kind==='calculate')setTab('work')
     }catch(error){
       const detail=error instanceof Error?error.message:''
-      setProblem(detail==='Invalid local entry'&&action.kind==='save'?
+      setProblem(detail==='Invalid local entry'&&action.kind==='attach'?
+        tr('Paste an unchanged sample invoice JSON, including its last line break.','الصق ملف JSON التجريبي دون تعديل مع فاصل السطر الأخير.') :
+        detail==='Invalid local entry'&&action.kind==='save'?
         tr('Use numbers with + or − and an optional limit, like 70 − 5 + 30 = 100.',
           'استخدم الأرقام مع + أو − وحد اختياري مثل ٧٠ − ٥ + ٣٠ = ١٠٠.') :
         detail==='thread full'?tr('100 entries saved. Edit an entry or clear this conversation.',
           'تم حفظ ١٠٠ سجل. عدّل سجلًا أو امسح المحادثة.') :
         tr('Change not saved. Reopen the app and check storage.','لم يُحفظ التغيير. أعد فتح التطبيق وتحقق من التخزين.'))
     }
+  }
+  function selectFrame(){
+    dismiss()
+    try{
+      const latest=phone.reload()
+      setState(latest)
+      if(latest.role!==role||latest.revision!==state.revision)return
+      setCrop(frames.select({ms:1250,pixels:[
+        ['#303030','#15675a','#15675a','#303030'],
+        ['#333333','#f8cf73','#15675a','#333333']
+      ]},{x:1,y:0,width:2,height:2}))
+    }catch{setRefused(true)}
+  }
+  function confirmFrame(){
+    try{
+      setState(phone.reload())
+      if(frames.confirm(crop)){setMarked(true);return}
+    }catch{/* Require a fresh selection. */}
+    dismiss()
+    setRefused(true)
   }
   function preview(){
     dismiss()
@@ -152,7 +187,7 @@ function Desk({phone}:{phone:Phone}){
   function erase(){
     const revision=state.revision
     Alert.alert(tr('Clear this conversation?','مسح هذه المحادثة؟'),assistant+' · '+
-      tr('Removes its draft, saved entries and pins from this phone.','سيتم حذف المسودة والسجلات والعناصر المثبتة من هذا الهاتف.'),[
+      tr('Removes the draft, entries, pins, invoice and report from this phone.','سيتم حذف المسودة والسجلات والعناصر المثبتة والفاتورة والتقرير من هذا الهاتف.'),[
       {text:tr('Cancel','إلغاء'),style:'cancel'},
       {text:tr('Clear','مسح'),style:'destructive',onPress:()=>{
         if(phone.state().revision===revision)act({kind:'erase'})
@@ -207,13 +242,56 @@ function Desk({phone}:{phone:Phone}){
         <Text style={[s.text,align]}>{tr('Background warnings are unavailable. Notifications cannot approve requests. No decision will be queued.',
           'تنبيهات الخلفية غير متاحة. الإشعارات لا تمنح الموافقة ولن تُحفظ قرارات للإرسال لاحقًا.')}</Text>
       </>:<>
-        {!entries.length&&<View style={s.card}>
+        {job&&invoice&&<View style={s.card}>
+          <Text accessibilityRole="header" style={[s.heading,align]}>{assistant+' · '+invoice.name+' · '+job.date}</Text>
+          <Text accessibilityRole="alert" style={[s.result,align]}>{job.state==='waiting'?
+            tr('Invoice attached · Waiting for you','الفاتورة مرفقة · بانتظارك'):job.state==='stopped'?
+            tr('Calculation stopped','أُوقف الحساب'):tr('Verified on this phone','تم التحقق على هذا الهاتف')}</Text>
+          <Text style={[s.muted,align]}>{tr('Invoice · Gross − discount','الفاتورة · الإجمالي − الخصم')}</Text>
+          {invoice.rows.map(([name,gross,discount],i)=><Text key={i} style={[s.text,align]}>
+            {name+' · '+amount(gross)+' − '+amount(discount)+(job.report?' = '+amount(job.report.net[i]):'')}
+          </Text>)}
+          {job.report&&<>
+            <Text selectable style={[s.result,align]}>{tr('Net total','الصافي')+' · '+amount(job.report.total)}</Text>
+            <Text selectable style={[s.muted,align]}>{'SHA-256 · '+job.report.inputDigest}</Text>
+          </>}
+          {job.state==='waiting'?<View style={s.row}>
+            <Button selected label={tr('Calculate and save here','احسب واحفظ هنا')} onPress={()=>act({kind:'calculate',id:job.id})}/>
+            <Button danger label={tr('Stop','إيقاف')} onPress={()=>act({kind:'stop',id:job.id})}/>
+          </View>:<Button danger label={tr('Remove invoice and result','حذف الفاتورة والنتيجة')}
+            onPress={()=>act({kind:'discard-report',id:job.id})}/>}
+        </View>}
+        {!entries.length&&!job&&<View style={s.card}>
           <Text style={[s.heading,align]}>{tab==='work'?tr('No saved work yet','لا توجد أعمال محفوظة'):
             role==='ze'?tr('Start a local conversation','ابدأ محادثة محلية'):tr('Keep a private draft','احتفظ بمسودة محلية')}</Text>
           <Text style={[s.text,align]}>{tr('Save text as a note or enter amounts. Use = for a spending limit.',
             'احفظ النص كملاحظة أو أدخل المبالغ. استخدم = لتحديد حد الإنفاق.')}</Text>
           {tab==='chat'&&<Button label={tr('Try 70 − 5 + 30 = 100','جرّب ٧٠ − ٥ + ٣٠ = ١٠٠')}
             disabled={!canEdit} onPress={()=>act({kind:'draft',text:tr('70 − 5 + 30 = 100','٧٠ − ٥ + ٣٠ = ١٠٠')})}/>}
+        </View>}
+        {tab==='chat'&&!editor&&!job&&<View style={s.card}>
+          <Text style={[s.heading,align]}>{tr('Local invoice','فاتورة محلية')}</Text>
+          <Text style={[s.muted,align]}>{tr('Paste sample JSON in the draft or load a sample. Only report-01 to report-03 are supported. Review the rows before calculating. No file access.',
+            'الصق بيانات JSON التجريبية في المسودة أو حمّل مثالًا. الملفات المدعومة من report-01 إلى report-03 فقط. راجع البنود قبل الحساب. لا حاجة للوصول إلى الملفات.')}</Text>
+          <View style={s.row}>
+            <Button label={tr('Load sample','تحميل مثال')} disabled={!canEdit} onPress={()=>act({kind:'draft',text:sampleInvoice})}/>
+            <Button label={tr('Attach draft','إرفاق المسودة')} disabled={!thread.draft}
+              onPress={()=>act({kind:'attach',language:ar?'ar':'en',date:new Date().toISOString().slice(0,10)})}/>
+          </View>
+        </View>}
+        {tab==='work'&&<View style={s.card}>
+          <Text style={[s.heading,align]}>{tr('Sample frame · 1.250 s','إطار تجريبي · ١٫٢٥٠ ثانية')}</Text>
+          <Text style={[s.muted,align]}>{tr('Review the center crop for ','راجع المقطع الأوسط لـ ')+assistant+tr(' on this screen only. Nothing is sent.',' على هذه الشاشة فقط. لن يُرسل شيء.')}</Text>
+          {!crop?<Button label={tr('Select crop','اختيار المقطع')} onPress={selectFrame}/>:<>
+            <View accessible accessibilityLabel={tr('Two by two crop, teal with one yellow square','مقطع ٢ في ٢ أخضر مزرق مع مربع أصفر واحد')} style={{direction:'ltr'}}>
+              {crop.pixels.map((row,y)=><View key={y} style={{flexDirection:'row'}}>
+                {row.map((color,x)=><View key={x} style={{width:36,height:36,backgroundColor:color}}/>)}
+              </View>)}
+            </View>
+            {marked?<Text accessibilityRole="alert" style={[s.result,align]}>{tr('Marked for local review','تم تحديده للمراجعة المحلية')}</Text>:
+              <Button label={tr('Mark for local review','تحديد للمراجعة المحلية')} onPress={confirmFrame}/>}
+            <Button label={tr('Dismiss','إغلاق')} onPress={dismiss}/>
+          </>}
         </View>}
         {entries.map(item=><View key={item.id} style={s.card}>
           <Text selectable style={[s.text,align]}>{item.text}</Text>
@@ -231,7 +309,7 @@ function Desk({phone}:{phone:Phone}){
       'لم يُحفظ أي تغيير. راجع المسودة الحالية مجددًا.')}</Text>}
     {editSaved&&<Text accessibilityRole="alert" style={[s.result,align]}>{tr('Edit saved locally.','حُفظ التعديل محليًا.')}</Text>}
     {tab==='chat'&&<View style={s.composer}>
-      <TextInput key={role} multiline style={[s.input,align]} maxLength={2048} value={thread.draft}
+      <TextInput key={role} multiline autoCorrect={false} style={[s.input,align]} maxLength={2048} value={thread.draft}
         accessibilityLabel={tr('Local draft','مسودة محلية')} placeholder={tr('Write a note or enter amounts','اكتب ملاحظة أو مبالغ')}
         placeholderTextColor="#596965" onChangeText={text=>act({kind:'draft',text})}/>
       <View style={s.row}>
