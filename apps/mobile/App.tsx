@@ -8,7 +8,7 @@ import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context'
 import {openDatabaseSync} from 'expo-sqlite'
 import {uuid} from 'expo'
 import * as SecureStore from 'expo-secure-store'
-import {balance,localPhone,invoiceRows,sampleInvoice,frameReview,type Action} from './index'
+import {balance,localPhone,invoiceRows,invoiceSamples,invoiceDay,frameReview,type Action} from './index'
 
 type Phone=ReturnType<typeof localPhone>
 type Tab='chat'|'review'|'work'
@@ -274,9 +274,10 @@ function Desk({phone}:{phone:Phone}){
           <Text style={[s.muted,align]}>{tr('Paste sample JSON in the draft or load a sample. Only report-01 to report-03 are supported. Review the rows before calculating. No file access.',
             'الصق بيانات JSON التجريبية في المسودة أو حمّل مثالًا. الملفات المدعومة من report-01 إلى report-03 فقط. راجع البنود قبل الحساب. لا حاجة للوصول إلى الملفات.')}</Text>
           <View style={s.row}>
-            <Button label={tr('Load sample','تحميل مثال')} disabled={!canEdit} onPress={()=>act({kind:'draft',text:sampleInvoice})}/>
+            {invoiceSamples.map(({name,text})=><Button key={name} label={tr('Load ','تحميل ')+name}
+              disabled={!canEdit} onPress={()=>act({kind:'draft',text})}/>)}
             <Button label={tr('Attach draft','إرفاق المسودة')} disabled={!thread.draft}
-              onPress={()=>act({kind:'attach',language:ar?'ar':'en',date:new Date().toISOString().slice(0,10)})}/>
+              onPress={()=>act({kind:'attach',language:ar?'ar':'en',date:invoiceDay()})}/>
           </View>
         </View>}
         {tab==='work'&&<View style={s.card}>

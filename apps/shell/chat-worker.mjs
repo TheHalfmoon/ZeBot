@@ -198,6 +198,15 @@ async function execute({id,command,memoryFile}){
       process.send?.({id,error:'STALE'})
       return
     }
+    if(command.op==='workflowPreview'){
+      const allowed=async()=>await authorize()&&revision===before
+      const deny=()=>process.send?.({id,error:revision===before?'DENIED':'STALE'})
+      if(!await allowed())return deny()
+      const result=await chat.run(command)
+      if(!await allowed())return deny()
+      process.send?.({id,value:{...result,revision}})
+      return
+    }
     if(team&&command.op==='pauseBot'&&command.paused&&team.run({op:'status'}).running)throw Object.assign(Error('Stop team first'),{code:'TEAM_ACTIVE'})
     if(team&&command.op==='disconnect')team.disconnect((await chat.run({op:'state'})).current.bot)
     const state=await chat.run(command)

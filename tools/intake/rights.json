@@ -1624,6 +1624,114 @@
       "tests": [
         "W42.test.mjs"
       ]
+    },
+    {
+      "unit": "C14",
+      "key": "ZB",
+      "order": "W40",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "blob": "c20a76125e06431a708ad635eb47947e5add8069",
+      "symbols": [
+        "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES"
+      ],
+      "destination": "tools/installer/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse process-loss handling through the existing owner in disposable migration.",
+      "notice": "tools/installer/README.md",
+      "tests": [
+        "W40.test.mjs"
+      ]
+    },
+    {
+      "unit": "C01",
+      "key": "ZB",
+      "order": "W39",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/TeachDraft.ts",
+      "blob": "fc066fc2f2631a4526a0644799b6b626a6fa6231",
+      "symbols": [
+        "teachDraft"
+      ],
+      "destination": "packages/workflows/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W07, W09 and W22 with a signed local workflow and explicit repair review.",
+      "notice": "packages/workflows/README.md",
+      "tests": [
+        "W39.test.mjs"
+      ]
+    },
+    {
+      "unit": "C76",
+      "key": "ZB",
+      "order": "W39",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
+      "symbols": [
+        "nextScheduledRunAt|isMissedFixedTimeRun"
+      ],
+      "destination": "packages/workflows/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W07, W09 and W22 with a signed local workflow and explicit repair review.",
+      "notice": "packages/workflows/README.md",
+      "tests": [
+        "W39.test.mjs"
+      ]
+    },
+    {
+      "unit": "C44",
+      "key": "R036",
+      "order": "W39",
+      "commit": "0b0d7173e653419cb79e87c6c4887b467b7fe587",
+      "path": "ui/src/lib/skill-studio.ts",
+      "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
+      "symbols": [
+        "TERMINAL_RUN_STATUSES"
+      ],
+      "destination": "packages/workflows/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W07, W09 and W22 with a signed local workflow and explicit repair review.",
+      "notice": "packages/workflows/README.md",
+      "tests": [
+        "W39.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W34",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "tools/packs/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt W15 manifest and catalog checks to account-scoped matrix and W33 installation.",
+      "notice": "tools/packs/README.md",
+      "tests": [
+        "W34.test.mjs"
+      ]
+    },
+    {
+      "unit": "C61",
+      "key": "R022",
+      "order": "W34",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+      "symbols": [
+        "catalogItem"
+      ],
+      "destination": "tools/packs/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt W15 manifest and catalog checks to account-scoped matrix and W33 installation.",
+      "notice": "tools/packs/README.md",
+      "tests": [
+        "W34.test.mjs"
+      ]
     }
   ],
   "dependencyNotices": [

@@ -5,9 +5,10 @@
 // New glue snapshots W11 route selection and instructions per conversation.
 import {followUpBrief} from '../../packages/briefing/delta.ts'
 import {previewTarget} from '../../packages/speech/preview.ts'
+import {workflows} from '../../packages/workflows/index.ts'
 import {openResearch} from '../../packages/research/index.ts'
 import {DatabaseSync} from 'node:sqlite'
-import {createHash,randomUUID} from 'node:crypto'
+import {createHash,generateKeyPairSync,randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {calculateReport,verifyReport,identifyInvoice} from '../../packages/report/index.ts'
 import {sensitiveText as unsafe} from '../../packages/memory/indexer.ts'
@@ -95,6 +96,37 @@ function route(provider,model){
 }
 const binding=bot=>JSON.stringify([bot.id,bot.provider,bot.model])
 const key=id=>'zebot:composer-draft:v1:'+id
+
+// W39 disposable sample. Only ordinal field choices cross the channel.
+// No owner key, approved version, schedule, imported nodes or chat data.
+function workflowPreview(command){
+  const {steps,submit,present}=command
+  if(!Object.keys(command).every(k=>['op','id','revision','steps','submit','present'].includes(k))||
+    typeof submit!=='boolean'||typeof present!=='boolean'||!Array.isArray(steps)||
+    (steps.length!==1&&steps.length!==2)||Object.keys(steps).length!==steps.length||
+    ![1,2].includes(steps[0])||(steps.length===2&&(![1,2].includes(steps[1])||steps[1]===steps[0])))
+    throw Error('Invalid sample steps')
+  const trigger={kind:'manual'},condition={kind:'present',target:'control-1'}
+  const controls=['textbox','textbox','submit'].map((role,slot)=>({target:'control-'+(slot+1),slot,role,revision:1}))
+  const nodes=steps.map(n=>({kind:'fill',target:controls[n-1].target}))
+  if(submit)nodes.push({kind:'submit',target:'control-3'})
+  const db=new DatabaseSync(':memory:',{allowExtension:false})
+  try{
+    const {privateKey:reviewer,publicKey:publisher}=generateKeyPairSync('ed25519')
+    const compiler=workflows({db,workspace:'desktop',profile:'sample',reviewer,publisher,
+      catalog:()=>controls,consent:()=>true,present:target=>target==='control-1'&&present,
+      ceiling:{triggers:[trigger],conditions:[condition],nodes}})
+    const review=compiler.visual({trigger,condition,nodes})
+    if(review.state!=='review')throw Error('Sample unavailable')
+    const result=compiler.simulate(review)
+    const fields=result.steps.map(step=>{
+      if(step.kind!=='fill'||!['control-1','control-2'].includes(step.target))throw Error('Invalid sample role')
+      return step.target==='control-1'?1:2
+    })
+    if(result.state==='submit-review')fields.push(3)
+    return {state:result.state,version:review.version,steps:fields}
+  }finally{db.close()}
+}
 
 export function openChat(root){
   if(!lstatSync(root).isDirectory())throw Error('Invalid local profile')
@@ -358,6 +390,12 @@ export function openChat(root){
   function run(command={}){
     const {op='state'}=command
     if(op==='state')return state()
+    if(op==='workflowPreview'){
+      const {current,running}=state()
+      if(running||current.disabled||current.disconnected||current.archived||command.id!==current.id)
+        throw Error('Changed conversation')
+      return workflowPreview(command)
+    }
     if(op==='followUps'||op==='followHistory')return transaction(()=>followPage(command))
     if(op==='voicePreview'){
       const {id,running}=db.prepare('SELECT id,running FROM focus').get()

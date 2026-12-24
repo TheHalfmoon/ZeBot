@@ -24,7 +24,13 @@ const approvedInvoices=[
   {text:"{\n  \"version\": 1,\n  \"fixture\": \"report-03\",\n  \"currency\": \"SAR\",\n  \"scale\": 2,\n  \"columns\": [\n    \"invoice\",\n    \"gross\",\n    \"discount\"\n  ],\n  \"rows\": [\n    [\n      \"و\",\n      5000,\n      825\n    ]\n  ],\n  \"selected\": [\n    \"gross\",\n    \"discount\"\n  ]\n}\n",
     lf:'c4929341842ccb4484bdc1dbcc33cc57ad2ad18cf77e868954af0b47af6516d6',crlf:'46e505f86791bb92dac519a9cf878b03d40154437c51c87f2b6c0a54b48e6d6c'}
 ]
-export const sampleInvoice=approvedInvoices[1]!.text
+export const invoiceSamples=Object.freeze(approvedInvoices.map(({text})=>
+  Object.freeze({text,name:invoiceRows(text).name})))
+export function invoiceDay(now=new Date()){
+  check(Number.isFinite(now.getTime())&&now.getFullYear()>0&&now.getFullYear()<=9999)
+  return [String(now.getFullYear()).padStart(4,'0'),String(now.getMonth()+1).padStart(2,'0'),
+    String(now.getDate()).padStart(2,'0')].join('-')
+}
 type Rows=[string,number,number][]
 type Invoice={id:number,text:string,language:'en'|'ar',date:string,state:'waiting'|'stopped'|'verified',
   report?:ReturnType<typeof calculate>}

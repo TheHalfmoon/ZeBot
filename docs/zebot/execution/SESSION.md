@@ -1,3 +1,7 @@
+# Windows 0.14.54-dev · workflow preview
+
+[Checks and reproduction](desktop-01454/README.md). Verify packaged Follow-ups, finish the a37cd77f regression and check W23, W25 and W42 against its results. Keep W34, W39 and W40 in progress pending qualification. Native W35 remains open.
+
 # Windows document recovery and standalone mobile reports
 
 [Packaged run and offline checks](desktop-01453/README.md). Run node --test acceptance/W25*.test.mjs acceptance/W35*.test.mjs then repeat clean Windows qualification for W23, W25 and W42. W34, W39 and W40 are in progress. W35 native dependencies remain open.

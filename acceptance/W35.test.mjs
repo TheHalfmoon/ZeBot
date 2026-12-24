@@ -328,3 +328,15 @@ test('AW35 Q17 notification cannot approve, lost key and offline decisions are n
   assert.equal(channel.confirm(valid),false)
   assert.deepEqual(approvals,[valid])
 })
+
+test('Offline invoice picker retains original bytes and uses the local calendar across UTC midnight',async()=>{
+  const {invoiceSamples,invoiceDay}=await import('../apps/mobile/index.ts')
+  assert.equal(invoiceDay(new Date(2028,1,29,0,1)),'2028-02-29')
+  assert.equal(invoiceDay(new Date(2027,11,31,23,59)),'2027-12-31')
+  assert.throws(()=>invoiceDay(new Date(NaN)))
+  assert.deepEqual(invoiceSamples.map(x=>x.name),['report-01','report-02','report-03'])
+  for(const {name,text} of invoiceSamples){
+    assert.equal(text,readFileSync('fixtures/'+name+'.json','utf8').replaceAll('\r\n','\n'))
+    assert.ok(text.length<=2048)
+  }
+})

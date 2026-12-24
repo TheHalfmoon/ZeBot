@@ -410,6 +410,63 @@
         meta.prepend(tr('Overdue · ','متأخرة · '))
       }
     }
+    function workflow(){
+      const note=panel(tr('Try a workflow','جرّب سير عمل'))
+      add(dialog,'p','','',tr('Practice filling a sample form. Nothing is sent or saved.',
+        'جرّب تعبئة نموذج تجريبي. لن يتم إرسال أي شيء أو حفظه.'))
+      const labels=[tr('Name','الاسم'),tr('City','المدينة'),tr('Review submission','مراجعة الإرسال')]
+      let steps=[1,2],present=true,submit=false
+      const fields=add(dialog,'div','','follow-bar')
+      const options=add(dialog,'div','','follow-bar')
+      const buttons=[]
+      function toggle(parent,key,title,selected,change){
+        const b=button(parent,key,()=>{change();refresh()},'',title)
+        buttons.push(()=>b.setAttribute('aria-pressed',String(selected())))
+        return b
+      }
+      for(const n of [1,2])toggle(fields,'flow'+n,labels[n-1],()=>steps.includes(n),()=>{
+        steps=steps.includes(n)?steps.filter(i=>i!==n):[...steps,n]
+      })
+      const swap=button(fields,'flowSwap',()=>{steps.reverse();refresh()},'',tr('Swap order','تبديل الترتيب'))
+      toggle(options,'flowPresent',tr('Form present','النموذج موجود'),()=>present,()=>{present=!present})
+      toggle(options,'flowSubmit',labels[2],()=>submit,()=>{submit=!submit})
+      const path=add(dialog,'p','flowPath')
+      const run=button(dialog,'flowRun',async()=>{
+        const current=++ticket
+        run.disabled=true
+        note.textContent=tr('Checking…','جارٍ التحقق…')
+        result.replaceChildren()
+        try{
+          await flush()
+          if(current!==ticket||!note.isConnected||!dialog.open||id!==state.current.id)return
+          const revision=state.revision
+          const reply=await api.run({op:'workflowPreview',revision,id,steps,submit,present})
+          if(current!==ticket||!note.isConnected||!dialog.open)return
+          if(id!==state.current.id||revision!==state.revision||!Array.isArray(reply.steps))throw Error('Changed')
+          note.textContent=reply.state==='condition-false'?tr('Form missing. No steps ran.','النموذج غير موجود. لم تنفذ أي خطوة.'):
+            reply.state==='submit-review'?tr('Stopped for review before sending.','توقف للمراجعة قبل الإرسال.'):
+              tr('Preview ready','المعاينة جاهزة')
+          for(const step of reply.steps)add(result,'li','','',labels[step-1])
+          result.dataset.state=reply.state
+        }catch{
+          note.textContent=tr('Preview unavailable. Reopen to retry.','المعاينة غير متاحة. أعد الفتح للمحاولة.')
+        }finally{if(current===ticket)run.disabled=false}
+      },'',tr('Simulate','محاكاة'))
+      const result=add(dialog,'ol','flowResult')
+      function refresh(){
+        ticket++
+        result.replaceChildren()
+        delete result.dataset.state
+        note.textContent=''
+        for(const update of buttons)update()
+        swap.disabled=steps.length<2
+        run.disabled=!steps.length
+        path.textContent=steps.length?[...steps,...(submit?[3]:[])].map(n=>labels[n-1]).join(tr(' → ',' ← ')):
+          tr('Select a field to preview.','اختر حقلاً للمعاينة.')
+      }
+      refresh()
+      back()
+    }
     async function list(){
       const note=panel(tr('Follow-ups','المتابعات'))
       const bar=add(dialog,'div','','follow-bar')
@@ -417,6 +474,7 @@
         const tab=button(bar,'follow-'+key,()=>{filter=key;page=0;list()},'',title)
         tab.setAttribute('aria-pressed',String(key===filter))
       }
+      button(bar,'followWorkflow',workflow,'',tr('Try a workflow','جرّب سير عمل'))
       $('follow-'+filter).focus()
       const result=await query(note,{op:'followUps',filter,page})
       if(!result)return

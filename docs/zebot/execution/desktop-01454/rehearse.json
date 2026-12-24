@@ -1,0 +1,122 @@
+[
+  {
+    "cut": "pause",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "drain",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "checkpoint",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "stage",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "alter",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "log",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "shadow",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "switch",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 1,
+    "active": 1,
+    "paused": 1,
+    "floor": 1,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "commit",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 2,
+    "active": 2,
+    "paused": 1,
+    "floor": 2,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  },
+  {
+    "cut": "release",
+    "epoch": 8,
+    "deletion": 19,
+    "schema": 2,
+    "active": 2,
+    "paused": 0,
+    "floor": 2,
+    "held": 1,
+    "dispatched": 0,
+    "repaired": 2
+  }
+]
