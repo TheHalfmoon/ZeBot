@@ -90,3 +90,29 @@ test('W30 local follow-ups reject missing wall minutes and retain a saved repeat
     else process.env.TZ=before
   }
 })
+
+test('W41 a delayed close from the previous dialog cannot retire a new voice list or consume its cancellation listener',async()=>{
+  const listeners=new Set(),controls={},pending=Promise.withResolvers(),requests=[]
+  const dialog={open:true,addEventListener(name,fn,opts){
+    const wrap=()=>{if(opts?.once)listeners.delete(wrap);fn()}
+    listeners.add(opts?.once?wrap:fn)
+  },removeEventListener(name,fn){listeners.delete(fn)}}
+  function control(id){
+    return controls[id]={options:[],dataset:{},value:'',isConnected:true,setAttribute(){},add(o){this.options.push(o)}}
+  }
+  const ctx={state:{current:{id:'one'}},busy:false,dialog,root:{lang:'ar'},modal(){},tr:(en,ar)=>ar,
+    add:(_,tag,id)=>control(id),field:(_,tag,id)=>control(id),button:(_,id,click)=>Object.assign(control(id),{click}),
+    Option:class{constructor(_,value){this.value=value}},
+    api:{run({mode}){requests.push(mode);return mode==='list'?pending.promise:Promise.resolve(null)}}}
+  runInNewContext(source.slice(source.indexOf('  function voiceMenu(){'),source.indexOf('  function connectionMenu(){'))+';voiceMenu()',ctx)
+  for(const fire of [...listeners])fire()
+  pending.resolve({cultures:['en-US']})
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.equal(controls.voiceStatus.dataset.checked,'true')
+  assert.equal(controls.voiceWords.disabled,false)
+  controls.voiceRecord.click()
+  dialog.open=false
+  for(const fire of [...listeners])fire()
+  assert.deepEqual(requests,['list','listen','cancel'])
+  assert.equal(listeners.size,0)
+})

@@ -607,7 +607,14 @@
       insert.disabled=!words.value.trim()
     }
     words.oninput=()=>{if(!words.disabled){token++;resetPreview();insert.disabled=!words.value.trim()}}
-    dialog.addEventListener('close',stop,{once:true})
+    // The shared dialog can reopen before its previous close event arrives.
+    // Keep listening until this panel closes or has been replaced.
+    function voiceClosed(){
+      if(dialog.open&&notice.isConnected)return
+      dialog.removeEventListener('close',voiceClosed)
+      stop()
+    }
+    dialog.addEventListener('close',voiceClosed)
     async function run(mode){
       if(mode==='listen'&&words.value.trim()&&!window.confirm(tr('Replace this transcript with a new recording?','استبدال هذا النص بتسجيل جديد؟')))return
       const sequence=++token

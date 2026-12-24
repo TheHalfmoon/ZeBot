@@ -1,3 +1,7 @@
+# Windows 0.14.51-dev · voice dialog recovery
+
+[675 clean Windows tests](desktop-01449/qualified.txt) and [CI](https://github.com/TheHalfmoon/ZeBot/actions/runs/51585152291) passed at 50cdf920. Later 1cbf3244 failed the packaged Arabic voice list twice. A [delayed close](desktop-01451/red.txt) from the previous panel consumed the cancellation listener. [21 checks](desktop-01451/green.txt) passed after retaining the listener through unrelated close events. Rebuild and rerun tools/portable/chat.py PACKAGE --actions before claiming packaged recovery.
+
 # Windows 0.14.50-dev · mixed-language previews
 
 [45 focused checks](desktop-01450/voice.txt) passed. Exercise typed previews with python -I tools/portable/build.py then python -I tools/portable/chat.py PACKAGE --actions. No microphone required. W10, W16, W17, W22 and W25 remain open after independent review raised authority, timing and context issues.

@@ -1,0 +1,29 @@
+✔ W20 installed dictation cultures require no recording and cannot imply consent (2.8576ms)
+✔ W20 denied or cancelled capture never publishes a late result (1.137ms)
+✔ W20 rejects substituted languages, directional controls and excess length (0.7148ms)
+✔ W20 immediate focus interruption invalidates results before periodic checks (0.496ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · en (7.0574ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · ar (1.6934ms)
+✔ W30 PN05 shortcut scope and modifiers en (2.8318ms)
+✔ W30 PN05 shortcut scope and modifiers ar (1.3908ms)
+✔ W30 local follow-ups reject missing wall minutes and retain a saved repeated hour (2.7437ms)
+✔ W41 a delayed close from the previous dialog cannot retire a new voice list or consume its cancellation listener (11.533ms)
+✔ AW41 PH02 local asset tail, denied permission, echo and both wake gates block capture (6.5613ms)
+✔ AW41 PH01–04 mixed correction interrupts playback and supersedes incomplete targets (2.8453ms)
+✔ W41 typed phrases have no Stop or inferred negation and cannot target an unlisted seat (0.4761ms)
+✔ AW41 PH09–16 consent, equipment and mute retire live frames and preserve exact captions (5.952ms)
+✔ T03 final desktop correction stops both seats with no automatic handback (4.3604ms)
+✔ AV3-11 PH14 local voice selection is independent of captions and response language (1.3313ms)
+✔ PD19 target readback and independent W19 status receipt stop on focus change or takeover (16.2193ms)
+✔ T18 only the approved calendar specialist can supply a private Arabic work event (76.384ms)
+✔ W41 explicit final correction and interruption · laptops (1.1135ms)
+✔ W41 explicit final correction and interruption · phones (0.8139ms)
+✔ W41 explicit final correction and interruption · desktop (0.625ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.8772
