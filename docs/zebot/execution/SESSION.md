@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.34-dev
+
+[2b6860a7](desktop-01434/README.md) passed all five launches and per-bot local budget tests. Rebuild with python -I tools/portable/build.py then run python -I tools/portable/chat.py <package-directory>. Next verify scoped conversation search and offline decision corrections.
+
 # Windows desktop · 0.14.33-dev
 
 [ccb3ae67](desktop-01433/README.md) passed all five packaged launches including correction, strict parity across all six orders and CI. Use python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory>. Next verify per-bot local limits and retain the separate protected-storage and controller gates.
