@@ -536,6 +536,19 @@ module.exports=async function(view,folder,phase,observation){
       const expected=['','chatSearch','','chatName','chatRefresh','teamClose','memoryClose','connectionClose','deviceClose','chatRename']
       for(const lang of ['en','ar']){
         await language(lang)
+        await click('#chatVoice')
+        for(let attempt=0;attempt<140;attempt++){
+          if(await dom(()=>document.getElementById('voiceStatus')?.dataset.checked==='true'))break
+          await pause(100)
+        }
+        const voice=await dom(()=>{
+          const language=document.getElementById('voiceLanguage')
+          if(document.getElementById('voiceStatus').dataset.checked!=='true'||!document.getElementById('voiceInsert').disabled||
+            !!language.options.length===document.getElementById('voiceRecord').disabled)throw Error('Invalid dictation status')
+          return Array.from(language.options).map(x=>x.value)
+        })
+        record('installed speech languages',{lang,voice,image:await capture('voice-'+lang)})
+        await click('#voiceClose')
         for(const digit of [1,2,3,4,5,6,7,8,9,0]){
           const count=(await state()).threads
           await dom(()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyP',ctrlKey:true,shiftKey:true})))
@@ -970,6 +983,7 @@ module.exports=async function(view,folder,phase,observation){
         throw Error('MCP status timeout '+code)
       }
       await expect('disconnected')
+      await fill('connectionFiles','single')
       await click('#connectionConnect')
       await expect('connected')
       await click('#connectionClose')
@@ -983,8 +997,12 @@ module.exports=async function(view,folder,phase,observation){
         ['allowPreview','allowCalculate','connectionPreview','connectionInvoke'].every(id=>document.getElementById(id).disabled)&&
         !document.getElementById('connectionTools').textContent.includes('report_net')))throw Error('Unexpected invoice permissions')
       record('rows only after reopening',{image:await capture('scoped')})
-      await click('#connectionRevoke')
+      if(!await dom(()=>document.getElementById('connectionFiles').value==='single'&&
+        !document.getElementById('connectionScope').textContent.includes('report-02')))throw Error('File scope changed')
+      await fill('connectionFixture','report-02')
       await expect('revoked')
+      record('switching files revoked access',{image:await capture('file-revoked')})
+      await fill('connectionFiles','all')
       await click('#allowPreview')
       await click('#allowCalculate')
       await click('#connectionConnect')

@@ -1,3 +1,7 @@
+# Windows 0.14.46-dev · desktop verification
+
+At b9a291e7, [585 Windows tests](desktop-01446/windows.txt) passed with no skips. [43 focused checks](desktop-01446/delta.txt) cover subsequent scheduling, desktop file scope, voice and mobile preflight changes. Rebuild with python -I tools/portable/build.py and run tools/portable/chat.py PACKAGE --actions and --connections. Microphone use requires a native decision. Smoke tests list installed languages only. Verify a detached clean checkout before any new synthetic gate.
+
 # Five active orders · [36 checks and two mobile exports](windows-045-orders/README.md)
 
 Start with the linked commands and W14 desktop integration. W09, W14, W20, W32 and W35 remain in progress. Run the clean Windows regression and independent review before promoting gates. No production or native-device qualification.

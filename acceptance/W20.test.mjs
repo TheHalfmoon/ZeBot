@@ -75,3 +75,17 @@ test('W20 timer expiry or clock rollback cannot reactivate a prior capture',()=>
     assert.equal(a.preview(),null)
   }
 })
+
+test('W20 every final releases input and synchronous takeover wins',()=>{
+  const a=setup().seats.open('desk')
+  for(const phrase of ['Ze check phones','unrecognized']){
+    const turn=a.press()
+    turn.final(phrase,1)
+    assert.equal(turn.signal.aborted,true)
+  }
+  const turn=a.press()
+  turn.signal.addEventListener('abort',()=>a.hardwareStop())
+  assert.throws(()=>turn.final('Ze check phones',1))
+  assert.equal(a.preview(),null)
+  assert.throws(()=>a.press())
+})

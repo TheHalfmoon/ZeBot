@@ -1,0 +1,53 @@
+✔ AW09 first fold, skipped gap and weekly civil recurrence (24.3152ms)
+✔ Q02 PE01 PE02 PE03 lost preparation, independent warning, selected device, no hosted fallback (375.5351ms)
+✔ Q03 R20-Overnight PE10 PE11 PE12 signed commit, lost reply, lookup, stale owner and restart (368.5418ms)
+ℹ local consume ms 4.29
+✔ AW09 PE14 PE18 overnight sleep misses purchase permanently, pause preserves slot keys (356.8131ms)
+✔ PA09 AV3-27 revision history and locked occurrence retain reason (402.8493ms)
+✔ AW09 rejected commit fences expired purchase across restart (320.0596ms)
+✔ AW09 rejected late preflight fences expired purchase across restart (373.8347ms)
+✔ AV3-27 lost or expired locked preparation can be refreshed without changing the exception (341.4928ms)
+✔ AW09 failed expiry publication fences the local copy across restart (334.6276ms)
+✔ PE11 stale preparation requires fresh proof and preflight cannot extend a window (375.9771ms)
+✔ W14 a single invoice grant survives cancellation and blocks other files until fresh consent (1552.6969ms)
+✔ W13 desktop requires explicit consent and refuses caller endpoints (1.0037ms)
+✔ W13 immutable source, preview and calculation consent is enforced independently and reset on replacement (2217.5058ms)
+✔ W13 desktop lists one fixed read-only tool and releases only verified minor units (541.6914ms)
+✔ W13 desktop cancellation retains invocation consent and revoke fences old replies through reconnect (1256.5067ms)
+✔ W13 missing isolated stage reports unavailable without trying another transport (1.2114ms)
+✔ W13 desktop source review reads one fixed resource and rejects supplied URIs (574.1326ms)
+✔ W13 desktop releases checked source rows and tool totals as one cancellable draft input (604.943ms)
+✔ W13 checked prompt rejects additional messages and substituted rows (2.534ms)
+✔ W13 local preview is bilingual, fixture-bound and stops on revoke (607.5216ms)
+✔ W13 English and Arabic checked rows reach W30 exact net verification (565.5674ms)
+✔ W13 connection consent stays with the focused chat, rejects stale commands and does not follow a bot switch (2482.3521ms)
+✔ AW14 PF17–PF27 Q09 same labels, revoke in flight, inspect changed scopes and reprobe (719.1313ms)
+✔ W14 inspect requires the owned account and revocation outside the center invalidates consent (17.1317ms)
+✔ W14 restoring authority after denied approval requires a fresh inspection (26.0706ms)
+✔ W20 installed dictation cultures require no recording and cannot imply consent (2.7636ms)
+✔ W20 denied or cancelled capture never publishes a late result (1.9857ms)
+✔ W20 rejects substituted languages, directional controls and excess length (0.6328ms)
+✔ AW20 PH05–08 interrupt playback, correct in Arabic, preview only the final target (4.1128ms)
+✔ AW20 echo, microphone replacement, cancellation and permission loss discard callbacks (0.7522ms)
+✔ PD25 partial Stop and hardware interruption inhibit first, isolate siblings and require handback (5.1622ms)
+✔ W20 timer expiry or clock rollback cannot reactivate a prior capture (0.4293ms)
+✔ W20 every final releases input and synchronous takeover wins (0.4374ms)
+✔ AW32 T13 PI18 X11 AV3-12 sealed offline recovery, reauthorization, missing history and rollback (649.4483ms)
+ℹ local repair ms 13.50
+✔ Q12 restart after tombstone before replica cleanup denies stale projections and paired rollback (467.4299ms)
+✔ W35 generated source permission review rejects additions, undoing removals and backup changes (390.1536ms)
+✔ W35 isolated mobile graph rejects changed pins, root participation and alternate Expo configuration (254.8491ms)
+✔ W35 offline JS diagnostics never authorize native verification or restoration (860.8699ms)
+✔ PHONE an abrupt exit after a draft correction retains only the owning profile (180.2953ms)
+✔ R01 local SAR entries survive process loss, accept Arabic digits and preserve discount signs (33.5311ms)
+✔ PHONE scoped draft, pinned exception, role isolation and stale writer after erasure (49.6736ms)
+✔ W35 failed save leaves the draft intact and invalid storage is never silently overwritten (21.6574ms)
+✔ AW35 Q17 notification cannot approve, lost key and offline decisions are never queued (0.7544ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18881.4332

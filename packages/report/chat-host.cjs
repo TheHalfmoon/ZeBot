@@ -1,11 +1,13 @@
 // W06 process boundary, same top-level frame checks and synthetic profile.
 const {fork}=require('node:child_process')
 const {join}=require('node:path')
-exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,accountSmoke=false,observe}){
+exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoice,watchBlur,accountSmoke=false,observe}){
+  const voice=require('../voice/dictation.cjs').dictation(confirmVoice,()=>!view.isDestroyed()&&view.isFocused(),undefined,watchBlur)
   let selecting=false
   let child,serial=0,valid,watch
   const pending=new Map()
   function clear(){
+    voice.cancel()
     clearInterval(watch)
     valid=null
     for(const settle of pending.values())settle({error:'OFFLINE'})
@@ -40,9 +42,12 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,accountSmo
   ipcMain.handle('chat',async(event,envelope)=>{
     try{
       const auth=bridge.authenticate(event,envelope,true)
-      if(!auth.valid()||pending.size>=8)return {error:'DENIED'}
+      if(!auth.valid())return {error:'DENIED'}
+      if(envelope.payload?.op==='dictation'&&envelope.payload.mode==='cancel')return {value:voice.cancel()}
+      if(pending.size>=8)return {error:'DENIED'}
       const {op}=envelope.payload
       if(typeof op!=='string'||op==='privateMemoryFile')return {error:'DENIED'}
+      if(op==='dictation')return {value:await voice.run(envelope.payload,auth.valid)}
       const memory=op==='saveMemoryFile'||op==='openMemoryFile'
       const save=op==='saveChatFile'||op==='saveMemoryFile'
       const files=require('./transfer.cjs')

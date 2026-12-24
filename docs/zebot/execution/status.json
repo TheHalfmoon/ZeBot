@@ -1378,7 +1378,7 @@
         "C51"
       ],
       "state": "in-progress",
-      "testedCommit": null,
+      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1387,15 +1387,19 @@
         "node tools/intake/parity.ts --order W20 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Bilingual preview and inhibition from supplied events. Final signal release required a follow-up correction. Windows detached 585 passed, zero skipped.",
       "failures": [],
       "skipped": [
-        "not run"
+        "Verify desktop dictation discovery without recording. Live speech, lost remote acknowledgements and physical takeover remain open."
       ],
-      "receipts": [],
+      "receipts": [
+        "windows-045-orders/orders.txt",
+        "desktop-01446/windows.txt",
+        "evidence/W20/strict.json"
+      ],
       "rollback": "Stop capture locally, release held input and fall back to text.",
       "blockers": [],
-      "next": "Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation.",
+      "next": "Verify desktop dictation discovery without recording. Live speech, lost remote acknowledgements and physical takeover remain open.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -1409,8 +1413,8 @@
         "accept": "Run Arabic correction, microphone hot-swap, echo and human takeover. No action on partial speech. Require explicit handback after three quiet seconds.",
         "negative": "partial transcript during hardware stop",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation.",
+        "implemented": "Bilingual preview and inhibition from supplied events. Final signal release required a follow-up correction.",
+        "missingImplementation": "Verify desktop dictation discovery without recording. Live speech, lost remote acknowledgements and physical takeover remain open.",
         "missingIntegration": "Capture, local inhibit, partial transcript and remote stop have distinct states. No partial audio as consent.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W20/",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no later keystroke.",
@@ -1485,7 +1489,7 @@
         "C23"
       ],
       "state": "in-progress",
-      "testedCommit": null,
+      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1494,15 +1498,19 @@
         "node tools/intake/parity.ts --order W32 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Local backup sealing, key rotation and anchored recovery with stale offline data. Windows detached 585 passed, zero skipped.",
       "failures": [],
       "skipped": [
-        "not run"
+        "Verify full P2, independent backup destinations, controller UI and physical interruption."
       ],
-      "receipts": [],
+      "receipts": [
+        "windows-045-orders/orders.txt",
+        "desktop-01446/windows.txt",
+        "evidence/W32/strict.json"
+      ],
       "rollback": "Keep quarantined copy sealed and return to witnessed store.",
       "blockers": [],
-      "next": "Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore.",
+      "next": "Verify full P2, independent backup destinations, controller UI and physical interruption.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -1516,8 +1524,8 @@
         "accept": "Erase one fact after backup then restore offline. Viewer, search and export deny it until current deletion proof and thereafter.",
         "negative": "backup predates erasure",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore.",
+        "implemented": "Local backup sealing, key rotation and anchored recovery with stale offline data.",
+        "missingImplementation": "Verify full P2, independent backup destinations, controller UI and physical interruption.",
         "missingIntegration": "Encrypted consistent export. No restored authorization. Check all watermark and deletion floors before use.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W32/",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no stale search.",
@@ -1586,7 +1594,7 @@
         "C76"
       ],
       "state": "in-progress",
-      "testedCommit": null,
+      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1595,15 +1603,19 @@
         "node tools/intake/parity.ts --order W09 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Anchored local recurrence, warning preparation and activation. Review reproduced revival of expired work after rewind and blocked exception editing. Windows detached 585 passed, zero skipped.",
       "failures": [],
       "skipped": [
-        "not run"
+        "Verify the follow-up clock and locked slot fixes on a clean checkout. Complete the desktop warning path and cross-controller trials."
       ],
-      "receipts": [],
+      "receipts": [
+        "windows-045-orders/orders.txt",
+        "desktop-01446/windows.txt",
+        "evidence/W09/strict.json"
+      ],
       "rollback": "Pause schedules and preserve occurrence keys through downgrade.",
       "blockers": [],
-      "next": "Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.",
+      "next": "Verify the follow-up clock and locked slot fixes on a clean checkout. Complete the desktop warning path and cross-controller trials.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -1617,8 +1629,8 @@
         "accept": "Simulate network loss, overnight sleep, timezone fold and clock rollback. No duplicate fire or silent hosted transfer. Expired purchase is never replayed.",
         "negative": "host asleep across window close",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.",
+        "implemented": "Anchored local recurrence, warning preparation and activation. Review reproduced revival of expired work after rewind and blocked exception editing.",
+        "missingImplementation": "Verify the follow-up clock and locked slot fixes on a clean checkout. Complete the desktop warning path and cross-controller trials.",
         "missingIntegration": "Preserve two-phase arming, acknowledgement lookup, independent warnings, coverage intervals and deferral. One schedule authority.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W09/",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no expired catch-up.",
@@ -2051,7 +2063,7 @@
         "C63"
       ],
       "state": "in-progress",
-      "testedCommit": null,
+      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -2060,15 +2072,19 @@
         "node tools/intake/parity.ts --order W14 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Owner discovery and read-only loopback accounts with explicit broker and per-subject isolation. Revoking and regranting cannot revive a failed ticket. Windows detached 585 passed, zero skipped.",
       "failures": [],
       "skipped": [
-        "not run"
+        "Package single-file MCP scope and test revocation on switch. Connect the expanded account service to the trusted desktop profile. Hosted OAuth still requires qualification."
       ],
-      "receipts": [],
+      "receipts": [
+        "windows-045-orders/orders.txt",
+        "desktop-01446/windows.txt",
+        "evidence/W14/strict.json"
+      ],
       "rollback": "Revoke newly issued tokens and evict only affected caches.",
       "blockers": [],
-      "next": "Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations.",
+      "next": "Package single-file MCP scope and test revocation on switch. Connect the expanded account service to the trusted desktop profile. Hosted OAuth still requires qualification.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2082,8 +2098,8 @@
         "accept": "Connect two identities with the same label, revoke one during read and verify the other survives. Changed scopes force review.",
         "negative": "two identical aliases and one revoked token",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations.",
+        "implemented": "Owner discovery and read-only loopback accounts with explicit broker and per-subject isolation. Revoking and regranting cannot revive a failed ticket.",
+        "missingImplementation": "Package single-file MCP scope and test revocation on switch. Connect the expanded account service to the trusted desktop profile. Hosted OAuth still requires qualification.",
         "missingIntegration": "Explicit account and broker selection. Revoke and re-probe. Inspect new destinations before reads and writes.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W14/",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no account substitution.",
@@ -2464,7 +2480,7 @@
         "C63"
       ],
       "state": "in-progress",
-      "testedCommit": null,
+      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -2480,15 +2496,20 @@
         "node tools/intake/parity.ts --order W35 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Independent local role conversations, durable drafts, entry editing and SAR arithmetic. Offline Hermes exports succeeded on both platforms. Android source permissions checked. Windows detached 585 passed, zero skipped.",
       "failures": [],
       "skipped": [
-        "not run"
+        "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open."
       ],
-      "receipts": [],
+      "receipts": [
+        "windows-045-orders/orders.txt",
+        "desktop-01446/windows.txt",
+        "evidence/W35/strict.json",
+        "evidence/W35/metro.json"
+      ],
       "rollback": "Revoke device key and drop mobile cache.",
       "blockers": [],
-      "next": "Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace.",
+      "next": "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2509,8 +2530,8 @@
         "accept": "Lost phone key and stale notification cannot approve. A supported explicit app intent yields a scoped return receipt.",
         "negative": "notification on revoked device",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace.",
+        "implemented": "Independent local role conversations, durable drafts, entry editing and SAR arithmetic. Offline Hermes exports succeeded on both platforms. Android source permissions checked.",
+        "missingImplementation": "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open.",
         "missingIntegration": "Independent conversation and result first. Conditional PocketPal extraction on isolated mobile pins. Pairing, revocation and offline recovery remain mandatory.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W35/",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no approval.",

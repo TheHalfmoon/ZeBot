@@ -69,6 +69,20 @@ app.whenReady().then(async()=>{
   const bridge=reportBridge(view,page)
   let observed
   const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',observe:data=>{observed=data},
+    watchBlur(stop){
+      window.on('blur',stop)
+      return ()=>window.off('blur',stop)
+    },
+    async confirmVoice(culture){
+      if(chatSmoke||smoke||!window.isFocused())return false
+      const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
+      const result=await dialog.showMessageBox(window,{
+        type:'question',buttons:ar?['إلغاء','تسجيل']:['Cancel','Record'],defaultId:0,cancelId:0,
+        message:ar?'هل تريد تسجيل عبارة واحدة باستخدام الميكروفون؟':'Record one phrase with the microphone?',
+        detail:(ar?'سيعالج ويندوز الكلام محليًا لمدة تصل إلى ٢٠ ثانية. ':'Windows will recognize speech locally for up to 20 seconds. ')+culture
+      })
+      return result.response===1
+    },
     async selectTransfer(save,memory=false){
       if(chatSmoke)return join(testFolder,memory?(save?'memory-saved.json':'memory-repair.json'):'chat-transfer.json')
       const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")

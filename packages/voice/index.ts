@@ -106,7 +106,12 @@ export function voiceSeats(owner:Owner){
             const target=phrase(text)
             if(echo===false&&target==='stop')return {kind:'stopped' as const,tickets:stop(new Map(seats))}
             clearTimeout(timer)
+            // Retire the microphone even on clarification. Keep the slot busy
+            // through abort callbacks. A reentrant Stop supersedes this result.
+            controller.abort()
+            if(slot.capture!==capture)denied()
             delete slot.capture
+            if(allowed()!==mic)denied()
             if(echo!==false||!target||!Number.isFinite(confidence)||confidence<0.8||confidence>1)
               return {kind:'clarify' as const}
             slot.mic=mic

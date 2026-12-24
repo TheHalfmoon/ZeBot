@@ -18,7 +18,8 @@ export function desktopConnection(){
   function status(){
     if(state!=='connected')return result(state)
     if(current?.session?.health().state!=='ready')return result('unavailable')
-    return {state,tools:current.allow.includes('calculate')?[tool]:[],allow:[...current.allow]}
+    return {state,tools:current.allow.includes('calculate')?[tool]:[],allow:[...current.allow],
+      ...(current.file?{scope:'single',authorizedFixture:current.file}:{})}
   }
   async function retire(reason){
     const previous=current
@@ -31,18 +32,19 @@ export function desktopConnection(){
     await slot.close().catch(()=>{})
     return result(reason)
   }
-  async function connect(allow){
+  async function connect(allow,file){
     if(current){
       current.ended='cancelled'
       current.job?.controller.abort()
     }
-    const grant={allow}
+    const grant={allow,file}
     current=grant
     state='disconnected'
     try{
       const permit=(method,name,args)=>{
         if(current!==grant || closed)return false
         const job=grant.job
+        if(file&&job&&job.op!=='probe'&&job.fixture!==file)return false
         if(method==='prompts/get')return allow.includes('preview')&&job?.op==='preview'&&!job.controller.signal.aborted&&
           name===review&&args?.fixture===job.fixture&&args.language===job.language&&Object.keys(args).length===2
         if(method==='resources/read')return allow.includes('source')&&
@@ -74,11 +76,13 @@ export function desktopConnection(){
     }
     if(!command || typeof command!=='object'||Array.isArray(command)||
        Object.keys(command).some(key=>!['op','fixture','language'].includes(key)&&
-         !(key==='allow'&&command.op==='connect')))return invalid()
+         !(['allow','scope'].includes(key)&&command.op==='connect')))return invalid()
     const {op,fixture,language}=command
     if(op==='status')return status()
     if(op==='connect'){
       const {allow}=command
+      const scope=Object.hasOwn(command,'scope')?command.scope:'all'
+      if(!['all','single'].includes(scope)||(scope==='single'&&!fixtures.includes(fixture)))return invalid()
       if(!Object.hasOwn(command,'allow')||!Array.isArray(allow)||!allow.length||
         allow.length>permissions.length)return invalid()
       // Take an immutable copy before discovery. A response or the original
@@ -86,7 +90,7 @@ export function desktopConnection(){
       const approved=Object.freeze([...allow])
       if(!approved.includes('source')||new Set(approved).size!==approved.length||
         approved.some(item=>!permissions.includes(item)))return invalid()
-      return connect(approved)
+      return connect(approved,scope==='single'?fixture:undefined)
     }
     if(op==='revoke')return retire('revoked')
     const grant=current
@@ -101,7 +105,7 @@ export function desktopConnection(){
     if(grant.job || !['invoke','source','preview','probe','evidence'].includes(op) ||
        (op==='preview'&&!grant.allow.includes('preview'))||
        ((op==='invoke'||op==='evidence')&&!grant.allow.includes('calculate'))||
-       (op!=='probe' && (!fixtures.includes(fixture)||!['en','ar'].includes(language))))return result('unavailable')
+       (op!=='probe' && ((grant.file&&grant.file!==fixture)||!fixtures.includes(fixture)||!['en','ar'].includes(language))))return result('unavailable')
     const job={op,fixture,language,controller:new AbortController()}
     grant.job=job
     const {signal}=job.controller

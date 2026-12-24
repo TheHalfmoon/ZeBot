@@ -19,6 +19,7 @@
     return el
   }
   const paths={
+    mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8',
     link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
     clip:'M21 10 10.5 20.5a6 6 0 0 1-8.4-8.4L13 1.6a4 4 0 0 1 5.6 5.6L8.2 17.6a2 2 0 0 1-2.8-2.8L15 5.2',
     plus:'M12 5v14M5 12h14',edit:'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3',
@@ -145,6 +146,7 @@
   prompt.rows=2
   const tools=add(composer,'div','','z-row')
   const attach=button(tools,'chatAttach',attachmentMenu,'z-icon z-mutate')
+  const microphone=button(tools,'chatVoice',voiceMenu,'z-icon z-mutate')
   const model=button(tools,'chatModel',()=>setup('configure'))
   const status=add(tools,'small','chatStatus')
   status.setAttribute('role','status')
@@ -196,6 +198,7 @@
     prompt.placeholder=prompt.ariaLabel=tr('Message ','راسل ')+bot.name
     if(state.current.disabled)note.textContent=tr('Assistant paused. Resume in Edit assistant.','المساعد متوقف. استأنفه من تعديل المساعد.')
     else if(state.current.disconnected)note.textContent=tr('Model disconnected. Open model settings to reconnect.','النموذج غير متصل. افتح إعدادات النموذج لإعادة الاتصال.')
+    label(microphone,tr('Voice input','إدخال صوتي'),'mic',true)
     label(attach,tr('Add invoice data','إضافة بيانات فاتورة'),'clip',true)
     label(model,bot.model||tr('Choose model','اختيار نموذج'),'settings')
     if(bot.model)model.title=model.ariaLabel=providers[bot.provider]+' · '+bot.model
@@ -507,6 +510,67 @@
     }
     list()
   }
+  // C10 one-turn acquisition. A final transcript is an editable draft only.
+  function voiceMenu(){
+    if(!state?.current||busy||state.running)return
+    const id=state.current.id
+    modal(tr('Voice input','إدخال صوتي'),'voiceClose')
+    add(dialog,'p','','',tr('Use Windows speech recognition for one phrase. Review the words before adding them to your draft. Nothing is sent automatically.',
+      'استخدم التعرّف على الكلام في ويندوز لعبارة واحدة. راجع النص قبل إضافته إلى المسودة. لا يُرسل شيء تلقائيًا.'))
+    const language=field(tr('Installed speech language','لغة الكلام المثبتة'),'select','voiceLanguage','')
+    const notice=add(dialog,'p','voiceStatus')
+    notice.setAttribute('role','status')
+    const start=button(dialog,'voiceRecord',()=>run('listen'),'z-primary',tr('Record one phrase','تسجيل عبارة واحدة'))
+    const cancel=button(dialog,'voiceCancel',()=>{stop();ready();notice.textContent=tr('Cancelled','أُلغي التسجيل')},
+      'z-danger',tr('Cancel recording','إلغاء التسجيل'))
+    const words=field(tr('Transcript','النص'),'textarea','voiceWords','',2048)
+    const insert=button(dialog,'voiceInsert',()=>{
+      if(current()&&words.value.trim())appendDraft(words.value.trim(),notice)
+    },'z-primary',tr('Add to draft','إضافة للمسودة'))
+    const current=()=>dialog.open&&notice.isConnected&&state.current.id===id
+    let token=0,recording=false
+    const stop=()=>{
+      token++
+      if(recording)void api.run({op:'dictation',mode:'cancel'}).catch(()=>{})
+      recording=false
+    }
+    function ready(){
+      recording=false
+      cancel.hidden=true
+      language.disabled=start.disabled=!language.options.length
+      words.disabled=!words.value
+      insert.disabled=!words.value.trim()
+    }
+    words.oninput=()=>{insert.disabled=!words.value.trim()}
+    dialog.addEventListener('close',stop,{once:true})
+    async function run(mode){
+      const sequence=++token
+      recording=mode==='listen'
+      language.disabled=start.disabled=insert.disabled=words.disabled=true
+      words.value=''
+      cancel.hidden=!recording
+      notice.textContent=recording?tr('Confirm microphone access, then speak. Recording stops after one phrase or 20 seconds.',
+        'أكّد استخدام الميكروفون ثم تحدّث. ينتهي التسجيل بعد عبارة واحدة أو ٢٠ ثانية.'):tr('Checking installed languages…','جارٍ فحص اللغات المثبتة…')
+      const reply=await api.run({op:'dictation',mode,culture:language.value}).catch(()=>null)
+      if(!current()||sequence!==token)return
+      const ar=root.lang==='ar'
+      if(mode==='list'){
+        for(const culture of reply?.cultures??[])language.add(new Option(culture,culture))
+        const local=Array.from(language.options).find(o=>o.value.startsWith(ar?'ar-':'en-'))
+        if(local)language.value=local.value
+        notice.textContent=local?tr('Ready. You can keep typing instead.','جاهز. يمكنك متابعة الكتابة.'):
+          tr('No matching Windows speech language. Install a speech pack or keep typing.',
+             'لا تتوفر لغة كلام مطابقة في ويندوز. ثبّت حزمة الكلام أو تابع الكتابة.')
+        notice.dataset.checked='true'
+      }else if(reply?.state==='review'){
+        words.value=reply.text
+        notice.textContent=tr('Check the transcript.','راجع النص.')
+      }else notice.textContent=reply?.state==='cancelled'?tr('Cancelled','أُلغي التسجيل'):
+        tr('No clear speech received. Check the microphone or try again.','لم يصل كلام واضح. تحقّق من الميكروفون أو حاول مجددًا.')
+      ready()
+    }
+    void run('list')
+  }
   function connectionMenu(){
     if(!state?.current)return
     const thread=state.current.id
@@ -517,9 +581,23 @@
     const refresh=button(header,'connectionRefresh',()=>request('status'),'z-icon',tr('Refresh status','تحديث الحالة'),'retry',true)
     const status=add(pane,'div','connectionStatus')
     status.setAttribute('role','status')
-    const scope=add(pane,'p','connectionScope','',tr(
-      'Allow read-only access to the three bundled invoice samples. Review source rows, preview a prompt or calculate the net total. Personal files, remote servers and writes are unsupported.',
-      'اسمح بقراءة عينات الفواتير الثلاث المرفقة فقط لمراجعة البنود أو معاينة طلب أو حساب الإجمالي الصافي. لا تدعم الأداة الملفات الشخصية أو الخوادم البعيدة أو الكتابة.'))
+    const samples=['report-01','report-02','report-03']
+    const label=add(pane,'label','','',tr('Invoice sample','عينة الفاتورة'))
+    const fixture=add(label,'select','connectionFixture')
+    fixture.dir='ltr'
+    for(const id of samples)fixture.add(new Option(id+'.json',id))
+    const limit=add(pane,'label','','',tr('Read access','صلاحية القراءة'))
+    const files=add(limit,'select','connectionFiles')
+    files.add(new Option(tr('All three samples','العينات الثلاث كلها'),'all'))
+    files.add(new Option(tr('Selected sample only','العينة المحددة فقط'),'single'))
+    const scope=add(pane,'p','connectionScope')
+    function describeFiles(){
+      const single=files.value==='single'
+      scope.replaceChildren(connected?tr('Read-only access · ','للقراءة فقط · '):tr('Request read-only access · ','طلب إذن بالقراءة فقط · '))
+      add(scope,'bdi','','',(single?[fixture.value]:samples).map(id=>id+'.json').join(', ')).dir='ltr'
+      if(single)scope.append(tr(' Switching samples revokes access.',' يؤدي تغيير العينة إلى سحب الإذن.'))
+      else if(connected)scope.append(tr(' Revoke to change access.',' اسحب الإذن لتغيير الصلاحيات.'))
+    }
     const audience=add(pane,'small','connectionAudience')
     audience.append(tr('Only this chat · ','هذه المحادثة فقط · '))
     add(audience,'bdi','','',state.current.bot.name)
@@ -541,17 +619,20 @@
     const probe=button(row,'connectionProbe',()=>request('probe'),'',tr('Check tools','فحص الأدوات'),'retry')
     const revoke=button(row,'connectionRevoke',()=>request('revoke'),'z-danger',tr('Revoke access','سحب الإذن'))
     const tools=add(pane,'small','connectionTools')
-    const label=add(pane,'label','','',tr('Invoice sample','عينة الفاتورة'))
-    const fixture=add(label,'select','connectionFixture')
-    fixture.dir='ltr'
-    for(const id of ['report-01','report-02','report-03'])fixture.add(new Option(id+'.json',id))
     const source=button(pane,'connectionSource',()=>request('source'),'',tr('Review source rows','مراجعة بنود المصدر'))
     const preview=button(pane,'connectionPreview',()=>request('preview'),'',tr('Preview invoice prompt','معاينة طلب المراجعة'))
     const invoke=button(pane,'connectionInvoke',()=>request('evidence'),'z-primary',tr('Calculate and check rows','حساب البنود والتحقق منها'))
     const cancel=button(pane,'connectionCancel',()=>request('cancel'),'',tr('Cancel request','إلغاء الطلب'),'close')
     const result=add(pane,'div','connectionResult')
     result.setAttribute('role','status')
-    fixture.onchange=()=>result.replaceChildren()
+    files.onchange=describeFiles
+    fixture.onchange=()=>{
+      result.replaceChildren()
+      if(connected&&files.value==='single'){
+        scope.replaceChildren()
+        void request('revoke')
+      }else describeFiles()
+    }
     const messages={
       disconnected:tr('Disconnected','غير متصل'),connected:tr('Connected','متصل'),
       revoked:tr('Access revoked','تم سحب الإذن'),cancelled:tr('Request cancelled','أُلغي الطلب'),
@@ -567,7 +648,8 @@
       probe.hidden=!connected
       probe.disabled=active||!connected
       revoke.disabled=active&&!cancellable
-      fixture.disabled=active||!connected
+      fixture.disabled=active
+      files.disabled=active||connected
       prompts.disabled=totals.disabled=active||connected
       source.disabled=active||!readable
       preview.disabled=source.disabled||!prompts.checked
@@ -585,7 +667,10 @@
         await flush()
         if(token!==sequence||!pane.isConnected||!dialog.open||state.current.id!==thread)return
         const command={op,fixture:sample,language:root.lang}
-        if(op==='connect')command.allow=['source',...(prompts.checked?['preview']:[]),...(totals.checked?['calculate']:[])]
+        if(op==='connect'){
+          command.scope=files.value
+          command.allow=['source',...(prompts.checked?['preview']:[]),...(totals.checked?['calculate']:[])]
+        }
         reply=await api.connection(command,state.revision)
         if(op==='cancel'&&token===sequence&&reply?.state==='cancelled')
           reply=await api.connection({op:'status'},state.revision)
@@ -598,6 +683,11 @@
       const code=op==='cancel'&&['connected','disconnected'].includes(reply?.state)?
         'cancelled':Object.hasOwn(messages,reply?.state)?reply.state:'unavailable'
       connected=reply?.state==='connected'
+      if(connected){
+        files.value=reply.scope==='single'?'single':'all'
+        if(files.value==='single')fixture.value=reply.authorizedFixture
+      }
+      describeFiles()
       // A cancelled calculation can leave the underlying session connected.
       mayRevoke=connected||code==='cancelled'||code==='unavailable'
       readable=connected&&Array.isArray(reply.allow)&&reply.allow.includes('source')

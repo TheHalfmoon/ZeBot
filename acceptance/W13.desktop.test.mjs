@@ -8,6 +8,32 @@ const denied=state=>({state,tools:[]})
 const invoke={op:'invoke',fixture:'report-01',language:'en'}
 const stage={skip:!process.env.ZEBOT_MCP_STAGE}
 
+test('W14 a single invoice grant survives cancellation and blocks other files until fresh consent',stage,async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  const fixture='report-02'
+  const command={op:'connect',allow,scope:'single',fixture}
+  const expected={...connected,scope:'single',authorizedFixture:fixture}
+  const pending=run(command)
+  command.fixture='report-03'
+  assert.deepEqual(await pending,expected)
+  for(const op of ['source','preview','invoke','evidence'])
+    assert.deepEqual(await run({...invoke,op}),denied('unavailable'))
+  assert.deepEqual(await run({op:'probe'}),expected)
+  const reading=run({...invoke,op:'evidence',fixture})
+  await run({op:'cancel'})
+  assert.deepEqual(await reading,denied('cancelled'))
+  assert.deepEqual(await run({op:'status'}),expected)
+  assert.equal((await run({...invoke,fixture})).total,12005)
+  assert.deepEqual(await run({op:'revoke'}),denied('revoked'))
+  assert.deepEqual(await run(invoke),denied('revoked'))
+  assert.deepEqual(await run({op:'connect',allow,scope:'all'}),connected)
+  assert.equal((await run(invoke)).total,9500)
+  for(const invalid of [{scope:'single',fixture:'../report-01'},{scope:'single'},{scope:'unknown'}])
+    assert.deepEqual(await run({op:'connect',allow,...invalid}),denied('unavailable'))
+  assert.deepEqual(await run({op:'status'}),denied('revoked'))
+})
+
 test('W13 desktop requires explicit consent and refuses caller endpoints',async t=>{
   const {run,close}=desktopConnection()
   t.after(close)
