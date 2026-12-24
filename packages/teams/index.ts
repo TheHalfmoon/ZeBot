@@ -2,7 +2,7 @@
 import type { DatabaseSync } from 'node:sqlite'
 import {isDeepStrictEqual as entryEqual} from 'node:util'
 import {isKeyReference} from '../policy/keyring.ts'
-import {createPlanner, type Profile, type Selection} from './roles.ts'
+import {createPlanner, teamRoles, type Profile, type Selection} from './roles.ts'
 import {amount, costByCategory, type Price, ModelRouteBudgetTracker} from './reserve.ts'
 export {teamRoles} from './roles.ts'
 
@@ -19,6 +19,8 @@ export type Request = {
   request:string, path:string[], intent:string, evidence:string[], expires:number, tokens:number,
   dataClass:'synthetic'
 }
+export type IntentRoute = {intent:string,path:string[],role:Bot['role']}
+export type Assignment = Omit<Request,'path'> & {path?:string[]}
 export type Dispatch = {
   request:string, bot:string, route:Route, memoryScope:readonly [string,string],
   intent:string, evidence:string[], tokens:number, maxCost:number,
@@ -29,6 +31,7 @@ export type Adapter = (input:Dispatch, signal:AbortSignal, recheck:(bound:()=>bo
   tokens:number, cost:number, artifacts:string[]
 }>
 export interface Owner {
+  intentRoutes?:readonly IntentRoute[]
   available:()=>readonly Route[]
   authorize:(request:Request, chain:Bot[])=>boolean
   publish:(request:Request, handle:string)=>boolean
@@ -70,12 +73,38 @@ export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], ow
   }
   let state=compile(profiles)
 
+  // C02 validates explicit chains. Pin the owner's chosen chain and final
+  // role per intent, so a request cannot pick a sibling or widen its reach.
+  const routes=new Map<string,IntentRoute>()
+  if(owner.intentRoutes!==undefined){
+    if(!Array.isArray(owner.intentRoutes))throw Error('Invalid intent policy')
+    for(const rule of structuredClone(owner.intentRoutes)){
+      if(!id(rule.intent)||routes.has(rule.intent)||!teamRoles.includes(rule.role)||
+         !Array.isArray(rule.path)||!rule.path.every(id))throw Error('Invalid intent policy')
+      const chain=state.planner.plan(rule.path)
+      if(chain[0]?.role!=='main'||chain.at(-1)?.role!==rule.role)throw Error('Invalid intent target')
+      routes.set(rule.intent,rule)
+    }
+  }
+  const scoped=owner.intentRoutes!==undefined
+  function assignment(input:Assignment):Request{
+    const q=structuredClone(input)
+    if(!scoped){
+      if(!q.path)throw Error('Invalid handoff')
+      return {...q,path:q.path}
+    }
+    const rule=routes.get(q.intent)
+    if(!rule||(q.path!==undefined&&!entryEqual(q.path,rule.path)))throw Error('Intent denied')
+    return {...q,path:[...rule.path]}
+  }
+
   function resolve(q:Request) {
     if (!id(q.request) || !Array.isArray(q.path) || !q.path.every(id) ||
         q.dataClass!=='synthetic' || !id(q.intent) || !Array.isArray(q.evidence) ||
         q.evidence.length>16 || !q.evidence.every(id) || !Number.isSafeInteger(q.expires) ||
         q.expires<=Date.now() || q.expires-Date.now()>900000) throw Error('Invalid handoff')
     const steps=state.planner.plan(q.path)
+    if(scoped&&steps.at(-1)?.role!==routes.get(q.intent)?.role)throw Error('Intent denied')
     if (steps[0]?.role!=='main' || (single && steps.length!==1)) throw Error('Delegation denied')
     const chain=steps.map(step=>state.byId.get(step.bot)!)
     if (owner.authorize(structuredClone(q),structuredClone(chain))!==true) throw Error('Denied')
@@ -90,6 +119,7 @@ export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], ow
   }
 
   return {
+    route:assignment,
     edit(next:Bot) {
       const old=state.byId.get(next.id)
       if (!old || next.revision!==old.revision+1) throw Error('Stale profile')
@@ -101,8 +131,8 @@ export function createTeam(db:DatabaseSync, workspace:string, profiles:Bot[], ow
       single=true
       for (const task of active.values()) if (task.path.length>1) task.controller.abort()
     },
-    async run(input:Request) {
-      const q=structuredClone(input)
+    async run(input:Assignment) {
+      const q=assignment(input)
       const {chain,bot,memoryScope}=resolve(q)
       if (active.size>=4 || active.has(q.request)) throw Error('Busy')
       const route=bot.selection

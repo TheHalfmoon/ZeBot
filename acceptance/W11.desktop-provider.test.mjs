@@ -76,8 +76,25 @@ async function setup(t,{parentCap=500,childCap=500}={}) {
   const team=create()
   const run=(path,request,owner=team)=>owner.run({path,request,dataClass:'synthetic',intent:'preview',
     evidence:[],tokens:120,expires:Date.now()+20000})
-  return {id,other,seen,released,settings,run,edit:editors[1],chat,db,root,keys,routes,create}
+  return {id,other,seen,released,settings,run,edit:editors[1],chat,db,root,keys,routes,create,access}
 }
+
+test('PN19 desktop UUID intent bindings survive same-role siblings without permitting path substitution',async t=>{
+  const {id,other,seen,access,create}=await setup(t)
+  access.intentRoutes=[
+    {intent:'answer',role:'main',path:['ze']},
+    {intent:'research',role:'researcher',path:['ze',id]},
+    {intent:'verify',role:'researcher',path:['ze',other]}
+  ]
+  const team=create()
+  const run=(intent,path)=>team.run({intent,path,request:intent,dataClass:'synthetic',
+    evidence:[],tokens:120,expires:Date.now()+20000})
+  await assert.rejects(run('research',['ze',other]),/Intent denied/)
+  await assert.rejects(run('missing'),/Intent denied/)
+  assert.equal(seen.length,0)
+  await Promise.all([run('answer'),run('research'),run('verify')])
+  assert.deepEqual(seen.map(s=>s.id).sort(),['other','peer','ze'])
+})
 
 test('W11 saved desktop identities route Ze and a custom agent independently through W04',async t=>{
   const {id,seen,released,run,db}=await setup(t)
@@ -193,4 +210,18 @@ test('W11 W12 private notes follow the selected desktop subject to its receiver 
     assert.equal(body.messages.at(-1).content,'Private note for '+id)
     for(const label of keys.values())if(label!==id)assert.equal(JSON.stringify(body).includes('Private note for '+label),false)
   }
+})
+
+test('W11 desktop queued work can be stopped before the provider sees it',async t=>{
+  const {create,run,seen,db}=await setup(t)
+  const owner=create()
+  const first=Array.from({length:4},(_,i)=>run(['ze'],'early'+i,owner))
+  const pending=run(['ze'],'queued',owner)
+  owner.stop('queued')
+  await assert.rejects(pending,/Stopped before dispatch/)
+  await Promise.all(first)
+  assert.equal(seen.length,4)
+  assert.equal(db.prepare("SELECT count(*) n FROM team_holds WHERE request='queued'").get().n,0)
+  owner.close()
+  await assert.rejects(run(['ze'],'later',owner),/Queue closed/)
 })

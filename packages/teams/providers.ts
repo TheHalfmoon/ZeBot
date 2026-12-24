@@ -1,5 +1,6 @@
 // Owner-only bridge. Profiles, endpoint registry and credential bindings are trusted
 // control-plane inputs. Never deserialize an Access object from a client.
+import {teamQueue} from './queue.ts'
 import {readInvoice} from '../report/reader.ts'
 import {dpapi} from '../memory/windows.ts'
 import {join,relative} from 'node:path'
@@ -12,12 +13,13 @@ import {isDeepStrictEqual} from 'node:util'
 import type {DatabaseSync} from 'node:sqlite'
 import type {SessionTable, ConnectionRegistry, IdentityRequest, VerifiedConnection} from '../policy/session.ts'
 import {hideSecrets,type Keyring} from '../policy/keyring.ts'
-import {createTeam,type Bot,type Request,type Route,type Dispatch} from './index.ts'
+import {createTeam,type Bot,type Request,type Route,type Dispatch,type IntentRoute,type Assignment} from './index.ts'
 import {amount,costByCategory} from './reserve.ts'
 import {preferences} from './preferences.ts'
 import {isId} from '../policy/session.ts'
 
 type Access = {
+  intentRoutes?:readonly IntentRoute[],
   sessions: SessionTable, connections: ConnectionRegistry, connection: VerifiedConnection,
   identity: IdentityRequest, currentEpoch:(workspace:string)=>string|undefined, ring: Keyring,
   available:()=>readonly Route[],
@@ -199,6 +201,7 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
   }
   const pending=new Map<string,string>()
   const team=createTeam(db,workspace,profiles,{
+    intentRoutes:access.intentRoutes,
     available:access.available,
     authorize(q,chain){
       const actor=caller(), root=chain[0]!
@@ -260,8 +263,8 @@ export function authenticatedTeam(db:DatabaseSync,workspace:string,profiles:Bot[
     },
     publish(q,h){return h==='response' && pending.has(q.request)}
   },initial?.scope)
-  return {stop:team.stop,singleAssistant:team.singleAssistant,async run(input:Request){
-    const q=structuredClone(input)
+  return {stop:team.stop,singleAssistant:team.singleAssistant,async run(input:Assignment){
+    const q=team.route(input)
     if (active.has(q.request)) throw Error('Busy')
     active.set(q.request,q.path)
     try {
@@ -491,9 +494,12 @@ export function desktopProviderTeam(db:DatabaseSync,workspace:string,access:Acce
   })
   // authenticatedTeam pins revisions and repeats W04, vault, route, budget
   // and permission checks through final publication. Keep its stop controls.
-  const team=authenticatedTeam(db,workspace,selected,{...scoped,preferences:choices})
-  return {stop:team.stop,singleAssistant:team.singleAssistant,async run(input:Request){
+  if(scoped.intentRoutes!==undefined&&!Array.isArray(scoped.intentRoutes))throw Error('Invalid intent policy')
+  const intentRoutes=scoped.intentRoutes?.map(rule=>({...rule,path:rule.path.map(resolve)}))
+  const team=authenticatedTeam(db,workspace,selected,{...scoped,preferences:choices,intentRoutes})
+  const queue=teamQueue(team)
+  return {stop:queue.stop,close:queue.close,singleAssistant:team.singleAssistant,async run(input:Assignment){
     const q=structuredClone(input)
-    return team.run({...q,path:q.path.map(resolve)})
+    return queue.run(q.path===undefined?q:{...q,path:q.path.map(resolve)})
   }}
 }

@@ -939,7 +939,8 @@ module.exports=async function(view,folder,phase){
           const key=key=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}))
           if(document.activeElement!==query)return false
           key('ArrowDown')
-          if(document.activeElement.textContent!=='Device simulator')return false
+          if(document.activeElement.firstChild?.textContent!=='Device simulator'||
+             document.activeElement.getAttribute('aria-keyshortcuts')!=='Control+8')return false
           key('ArrowUp')
           if(document.activeElement!==query)return false
           key('Enter')

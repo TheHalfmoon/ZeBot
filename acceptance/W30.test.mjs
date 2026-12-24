@@ -59,6 +59,29 @@ test('AW30 PA01-05 one thread retains handles through locale change and reconnec
   assert.throws(()=>c.read())
 })
 
+test('PA01-05 a second view preserves ar-SA, directional turns and exact context through locale changes',t=>{
+  const {open}=setup(t)
+  const first=open(),second=open()
+  const selected=[
+    {kind:'file',handle:'english-invoice',digest:'a'.repeat(64),total:10,received:10},
+    {kind:'image',handle:'selected-crop',digest:'b'.repeat(64),total:15,received:15}
+  ]
+  first.draft(0,'زيبوت، راجع الملف','ar','ar-SA')
+  first.attach(1,selected[0])
+  first.attach(2,selected[1])
+  second.send(3)
+  first.close()
+  assert.throws(()=>second.draft(4,'Continue','en','ar-SA'))
+  second.draft(4,'Continue','en','en-US')
+  second.send(5)
+  const {events}=open().read()
+  const turns=events.filter(e=>e.kind==='user')
+  assert.deepEqual(turns.map(e=>[e.locale,e.direction]),[['ar-SA','rtl'],['en-US','ltr']])
+  assert.deepEqual(turns[0].attachments,selected)
+  assert.deepEqual(turns[1].attachments,[])
+  assert.ok(events.filter(e=>e.kind!=='user').every(e=>!e.text&&!e.attachments.length))
+})
+
 test('PA06-07 PN09 stale approvals stay invalid after reconnect and correction',t=>{
   const {open,view}=setup(t)
   let online=true
@@ -77,6 +100,68 @@ test('PA06-07 PN09 stale approvals stay invalid after reconnect and correction',
   for(const [i,phase] of ['running','checking','stopped'].entries())
     b.progress(2+i,{task:'task',revision:2,phase,text:phase})
   assert.deepEqual(open().read().events.map(e=>e.phase),['waiting','waiting','running','checking','stopped'])
+})
+
+test('PA06 PA07 PN03 PN04 PN09 two views follow revision four and resume only the selected artifact',t=>{
+  const {open,view,owner}=setup(t)
+  const desktop=open()
+  let online=true
+  const controller=open({authorized:()=>online})
+  const invoice={kind:'file',handle:'invoice',digest:'a'.repeat(64),received:20,total:20}
+  const crop={...invoice,handle:'crop',kind:'image',digest:'b'.repeat(64)}
+  desktop.draft(0,'زيبوت، راجع الفاتورة','ar')
+  desktop.attach(1,invoice)
+  desktop.attach(2,crop)
+  const turn=desktop.send(3).seq
+  const artifact={turn,handle:invoice.handle,digest:invoice.digest}
+  const proposal={id:'schedule',agent:'Ze',effect:'Preview',destination:'desk',account:'one',inputs:invoice.digest,expires:5000}
+  const first=view.propose(proposal)
+  const second=view.correct(first,{...proposal,destination:'desk2'})
+  const old=view.correct(second,{...proposal,destination:'desk3'})
+  const task=old.id
+  const previous={task,revision:3,phase:'waiting',text:'Check invoice',dueAt:900,artifact}
+  for(const patch of [{turn:1},{handle:crop.handle},{digest:crop.digest}]){
+    assert.throws(()=>desktop.progress(4,{...previous,artifact:{...artifact,...patch}}))
+  }
+  desktop.progress(4,previous)
+  assert.deepEqual(controller.overdue(900),[])
+  assert.deepEqual(controller.resumeTask(task,5,invoice.digest).artifact,artifact)
+  assert.throws(()=>controller.resumeTask(task,5,crop.digest))
+  online=false
+  const next=view.correct(old,{...proposal,destination:'desk4'})
+  assert.equal(next.revision,4)
+  const current={...previous,revision:4,dueAt:950,text:'Updated schedule'}
+  desktop.progress(5,current)
+  assert.throws(()=>controller.overdue(1000))
+  assert.throws(()=>controller.timeline(task,6))
+  assert.throws(()=>controller.resumeTask(task,6,invoice.digest))
+  online=true
+  assert.throws(()=>controller.decision(view,old,'approve'))
+  assert.throws(()=>controller.resumeTask(task,5,invoice.digest))
+  assert.throws(()=>controller.timeline(task,5))
+  assert.throws(()=>controller.progress(6,{...current,phase:'running',dueAt:800}))
+  assert.throws(()=>controller.progress(6,{...current,phase:'running',artifact:{turn,handle:crop.handle,digest:crop.digest}}))
+  controller.progress(6,{task:'later',revision:1,phase:'waiting',text:'Future',dueAt:1200})
+  controller.progress(7,{task:'done',revision:1,phase:'stopped',text:'Closed',dueAt:100})
+  const [selected,...others]=controller.overdue(1000)
+  assert.deepEqual(others,[])
+  assert.equal(selected.revision,4)
+  assert.deepEqual(controller.timeline(selected.task,selected.seq).map(e=>e.revision),[3,4])
+  assert.equal(controller.decision(view,next,'approve').state,'approved')
+  for(const [i,phase] of ['running','checking','stopped'].entries())
+    desktop.progress(8+i,{task,revision:4,phase,text:phase})
+  controller.close()
+  const resumed=open()
+  const history=resumed.timeline(task,11)
+  assert.deepEqual(history.map(e=>e.phase),['waiting','waiting','running','checking','stopped'])
+  assert.deepEqual(history.map(e=>e.dueAt),[900,950,950,950,950])
+  assert.ok(history.every(e=>e.artifact.digest===invoice.digest))
+  assert.ok(!JSON.stringify(history).includes(crop.digest))
+  assert.deepEqual(resumed.overdue(1000),[])
+  assert.throws(()=>resumed.resumeTask(task,11,invoice.digest))
+  assert.throws(()=>open({account:'other'}).timeline(task,11))
+  owner.revokeSession('alice')
+  assert.throws(()=>resumed.timeline(task,11))
 })
 
 test('A delayed waiting phase cannot re-enable an approval after checking',t=>{

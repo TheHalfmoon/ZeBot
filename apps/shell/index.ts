@@ -7,10 +7,12 @@ import type {DecisionInbox,Ticket} from '../inbox/index.ts'
 type Settings={file:string,workspace:string,principal:string,account:string,thread:string,owner:Owner,authorized:()=>boolean}
 type Language='en'|'ar'
 type Attachment={kind:'file'|'screen'|'image'|'voice',handle:string,digest:string,total:number,received:number}
-type Draft={text:string,language:Language,attachments:Attachment[]}
-type Progress={task:string,revision:number,phase:'waiting'|'running'|'checking'|'stopped',text:string}
+type Draft={text:string,language:Language,locale?:string,attachments:Attachment[]}
+type Artifact={turn:number,handle:string,digest:string}
+type Context={dueAt?:number,artifact?:Artifact}
+type Progress=Context & {task:string,revision:number,phase:'waiting'|'running'|'checking'|'stopped',text:string}
 const phases:Progress['phase'][]=['waiting','running','checking','stopped']
-type Event={seq:number,kind:'draft'|'attachment'|'user'|'progress',text:string,language:Language,
+type Event=Context & {seq:number,kind:'draft'|'attachment'|'user'|'progress',text:string,language:Language,locale?:string,
   direction:'rtl'|'ltr',attachments:Attachment[],task?:string,revision?:number,phase?:Progress['phase']}
 type View=ReturnType<DecisionInbox['view']>
 const valid=(s:string)=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,96}$/.test(s)
@@ -33,7 +35,9 @@ export function openConversation(settings:Settings){
   db.exec(`PRAGMA busy_timeout=250;PRAGMA synchronous=FULL;
     CREATE TABLE IF NOT EXISTS turns(scope TEXT,seq INTEGER,payload TEXT,PRIMARY KEY(scope,seq)) STRICT;
     CREATE TABLE IF NOT EXISTS drafts(scope TEXT PRIMARY KEY,seq INTEGER,payload TEXT) STRICT;
-    CREATE TABLE IF NOT EXISTS progress(scope TEXT,task TEXT,revision INTEGER,phase TEXT,PRIMARY KEY(scope,task)) STRICT`)
+    CREATE TABLE IF NOT EXISTS progress(scope TEXT,task TEXT,revision INTEGER,phase TEXT,PRIMARY KEY(scope,task)) STRICT;
+    CREATE INDEX IF NOT EXISTS task_turns ON turns(scope,json_extract(payload,'$.task'),seq)
+      WHERE json_extract(payload,'$.kind')='progress'`)
   function transaction<T>(write:boolean,fn:()=>T){
     check()
     db.exec(write?'BEGIN IMMEDIATE':'BEGIN')
@@ -60,13 +64,36 @@ export function openConversation(settings:Settings){
     })
   }
   const latest=(task:string)=>db.prepare('SELECT revision,phase FROM progress WHERE scope=? AND task=?').get(scope,task)
+  // Adapt OpenWorker O05 ordered observations and Nod E02 scoped streams.
+  const byTask=`SELECT seq,payload FROM turns WHERE scope=? AND json_extract(payload,'$.kind')='progress'
+    AND json_extract(payload,'$.task')=?`
+  function current(task:string){
+    const row=db.prepare(byTask+' ORDER BY seq DESC LIMIT 1').get(scope,task)
+    const state=latest(task)
+    if(!state||!row)deny()
+    const event=JSON.parse(String(row.payload)) as Event & Progress
+    if(event.seq!==row.seq||event.phase!==state.phase||event.revision!==state.revision)deny()
+    return event
+  }
+  // Zain C09 selection pinning. Resolve exactly one completed handle from
+  // its original user turn. No file bytes, sibling handles or live grants.
+  function pin({turn,handle,digest}:Artifact):Artifact{
+    if(!Number.isSafeInteger(turn)||turn<1||!valid(handle)||typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest))deny()
+    const row=db.prepare('SELECT payload FROM turns WHERE scope=? AND seq=?').get(scope,turn)
+    if(!row)deny()
+    const event=JSON.parse(String(row.payload)) as Event
+    if(event.kind!=='user'||event.seq!==turn||!event.attachments.some(a=>
+      a.handle===handle&&a.digest===digest&&a.received===a.total))deny()
+    return {turn,handle,digest}
+  }
   function append(expected:number,kind:Event['kind'],change:(draft:Draft)=>void,progress?:Progress){
     return transaction(true,()=>{
       const {seq,draft}=head()
       if(expected!==seq||!Number.isSafeInteger(seq+1))deny()
       change(draft)
       const text=progress?.text??(kind==='user'?draft.text:'')
-      const event:Event={seq:seq+1,kind,text,language:draft.language,direction:direction(text,draft.language),
+      const event:Event={seq:seq+1,kind,text,language:draft.language,...(draft.locale?{locale:draft.locale}:{}),
+        direction:direction(kind==='draft'?draft.text:text,draft.language),
         attachments:kind==='user'?draft.attachments:[],...progress}
       if(kind==='user'){draft.text='';draft.attachments=[]}
       db.prepare('INSERT INTO turns VALUES(?,?,?)').run(scope,event.seq,JSON.stringify(event))
@@ -89,9 +116,13 @@ export function openConversation(settings:Settings){
         return {...state,events:rows.reverse()}
       })
     },
-    draft(expected:number,text:string,language:Language){
+    draft(expected:number,text:string,language:Language,locale?:string){
       return append(expected,'draft',draft=>{
         if(!textOK(text)||!['en','ar'].includes(language))deny()
+        if(locale!==undefined){
+          if(typeof locale!=='string'||!/^(en|ar)(-[A-Za-z]{2})?$/.test(locale)||locale.split('-')[0]!==language)deny()
+          draft.locale=Intl.getCanonicalLocales(locale)[0]
+        }else if(language!==draft.language)delete draft.locale
         draft.text=text
         draft.language=language
       })
@@ -124,7 +155,8 @@ export function openConversation(settings:Settings){
         if((!task&&!draft.attachments.length)||draft.attachments.some(a=>a.received!==a.total))deny()
       })
     },
-    progress(expected:number,{task,revision,phase,text}:Progress){
+    progress(expected:number,{task,revision,phase,text,dueAt,artifact}:Progress){
+      const update:Progress={task,revision,phase,text}
       return append(expected,'progress',()=>{
         if(!valid(task)||!Number.isSafeInteger(revision)||revision<1||!textOK(text)||
           !phases.includes(phase))deny()
@@ -132,9 +164,50 @@ export function openConversation(settings:Settings){
         if(prior){
           const from=phases.indexOf(prior.phase as Progress['phase'])
           if(from<0||revision<Number(prior.revision)||(revision===prior.revision&&phases.indexOf(phase)<=from))deny()
+          if(revision===prior.revision){
+            const last=current(task)
+            if(dueAt!==undefined&&dueAt!==last.dueAt)deny()
+            if(artifact!==undefined&&JSON.stringify(pin(artifact))!==JSON.stringify(last.artifact))deny()
+            dueAt=last.dueAt
+            artifact=last.artifact
+          }
         }
+        if(dueAt!==undefined){
+          if(!Number.isSafeInteger(dueAt)||dueAt<0)deny()
+          update.dueAt=dueAt
+        }
+        if(artifact!==undefined)update.artifact=pin(artifact)
         db.prepare('INSERT OR REPLACE INTO progress VALUES(?,?,?,?)').run(scope,task,revision,phase)
-      },{task,revision,phase,text})
+      },update)
+    },
+    overdue(now:number){
+      return transaction(false,()=>{
+        if(!Number.isSafeInteger(now)||now<0)deny()
+        return db.prepare("SELECT task FROM progress WHERE scope=? AND phase!='stopped'").all(scope)
+          .map(row=>current(String(row.task))).filter(e=>e.dueAt!==undefined&&e.dueAt<now)
+          .sort((a,b)=>a.dueAt!-b.dueAt!||a.seq-b.seq)
+      })
+    },
+    timeline(task:string,expectedSeq:number){
+      return transaction(false,()=>{
+        if(!valid(task)||current(task).seq!==expectedSeq)deny()
+        return db.prepare(byTask+' ORDER BY seq').all(scope,task).map(row=>{
+          const event=JSON.parse(String(row.payload)) as Event & Progress
+          if(event.seq!==row.seq)deny()
+          return event
+        })
+      })
+    },
+    // A second trusted client supplies the observed digest. This is a
+    // read-only resume, never an approval, dispatch or attachment grant.
+    resumeTask(task:string,expectedSeq:number,observedDigest:string){
+      return transaction(false,()=>{
+        if(!valid(task))deny()
+        const event=current(task)
+        if(event.seq!==expectedSeq||event.phase==='stopped'||!event.artifact||
+          event.artifact.digest!==observedDigest)deny()
+        return {...event,artifact:pin(event.artifact)}
+      })
     },
     decision(view:View,ticket:Ticket,action:Parameters<View['decide']>[1]){
       // Lock order is projection then inbox. Keep competing progress writers
