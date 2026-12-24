@@ -1,0 +1,8 @@
+{
+  "name": "@zebot/build-bridge",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

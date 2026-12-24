@@ -61,3 +61,12 @@ $env:ZEBOT_FILES_R191='D:\ZeBot-Astra\scan\nanocoai_nanoclaw-HEAD\files'
 $env:ZEBOT_REQUIRE_SOURCE='1'
 node tools/intake/parity.ts --order W02 --offline
 ```
+
+
+## W18 manifest reference
+
+For strict parity including W18 synthetic adaptations, add the pinned Ascout evidence-manifest root.
+
+```powershell
+$env:ZEBOT_FILES_R035='D:/ZeBot-Astra/scan/TheHalfMoon_Ascout-f9b539c644/files'
+```

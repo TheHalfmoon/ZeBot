@@ -199,7 +199,7 @@
       "blob": "8cfafb501ad09b253671ce7f3218f6d5acd9606d",
       "symbol": "useComposerSend",
       "strategy": "interface",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C10": {
       "key": "ZB",
@@ -262,7 +262,7 @@
       "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
       "symbol": "reconcileOrphanedRunReceipts",
       "strategy": "extract",
-      "disposition": "reviewed for W02 synthetic host only"
+      "disposition": "W02 synthetic host and W18 synthetic reconciliation only"
     },
     "C17": {
       "key": "ZB",
@@ -496,7 +496,7 @@
       "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
       "symbol": "DsseEnvelopeV1",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C43": {
       "key": "R041",
@@ -1011,6 +1011,78 @@
       "notice": "docs/zebot/execution/SESSION.md",
       "tests": [
         "W11.test.mjs"
+      ]
+    },
+    {
+      "unit": "C08",
+      "key": "ZB",
+      "order": "W18",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/zeBot.ts",
+      "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
+      "symbols": [
+        "routeZeBot"
+      ],
+      "destination": "packages/build-bridge/intent.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bilingual prefix and explicit plan, explain, review and edit routing.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C09",
+      "key": "ZB",
+      "order": "W18",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/useComposerSend.ts",
+      "blob": "8cfafb501ad09b253671ce7f3218f6d5acd9606d",
+      "symbols": [
+        "useComposerSend"
+      ],
+      "destination": "packages/build-bridge/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Text-only composer guard. Reject changed selections and attachments.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C16",
+      "key": "ZB",
+      "order": "W18",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
+      "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
+      "symbols": [
+        "reconcileOrphanedRunReceipts"
+      ],
+      "destination": "packages/build-bridge/turn.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Persist an isolated child ID before submission and reconcile by ID only.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W18",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "packages/build-bridge/verify.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse the observed manifest_sha256 field. Local unsigned replay only. No signature, CAS or assurance module.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
       ]
     }
   ],
