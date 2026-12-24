@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -377,6 +377,55 @@ module.exports=async function(view,folder,phase){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='history'){
+      delete report.model
+      async function page(last){
+        for(let attempt=0;attempt<100;attempt++){
+          if(await dom(last=>{
+            const rows=[...document.querySelectorAll('#chatMessages article')]
+            return rows.length===50&&rows.every((row,i)=>row.textContent.includes('Sample turn '+(last-49+i)+' /'))
+          },last))return
+          await pause(50)
+        }
+        throw Error('Wrong history page '+last)
+      }
+      await page(100000)
+      const frames=await dom(async()=>{
+        const list=document.getElementById('chatScroll')
+        const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+        const max=list.scrollHeight-list.clientHeight
+        if(max<200)throw Error('Insufficient scroll range')
+        list.scrollTop=0
+        await tick()
+        let start=await tick()
+        const samples=[]
+        for(let i=1;i<=100;i++){
+          const previous=list.scrollTop
+          list.scrollTop=max*i/100
+          const end=await tick()
+          if(previous===list.scrollTop)throw Error('Scroll stalled')
+          samples.push(Math.round((end-start)*100)/100)
+          start=end
+        }
+        return samples
+      })
+      const sorted=[...frames].sort((a,b)=>a-b)
+      record('100 scroll frames',{frames,min:sorted[0],median:sorted[49],p95:sorted[94],peak:sorted[99]})
+      for(const last of [99950,99900,99850]){
+        await click('#chatOlder')
+        await page(last)
+      }
+      await click('#chatNewer')
+      await page(99900)
+      record('bounded 50 messages',{image:await capture('bounded')})
+      await click('#chatLatest')
+      await page(100000)
+      if(!await dom(()=>document.activeElement.id==='chatPrompt'))throw Error('Composer focus lost')
+      record('back to latest')
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='document-pause'||phase==='document-resume'){
       delete report.model
       const marker='المسودة الأصلية'
@@ -739,7 +788,7 @@ module.exports=async function(view,folder,phase){
       await click('#connectionConnect')
       await expect('connected')
       await click('#connectionClose')
-      await click('#chatMenu')
+      if((await state()).sideHidden)await click('#chatMenu')
       await click('#chatConnections')
       await expect('connected')
       await click('#connectionSource')
@@ -797,6 +846,9 @@ module.exports=async function(view,folder,phase){
         document.getElementById('connectionCancel').click()
       })
       await expect('cancelled')
+      if(!await dom(()=>document.getElementById('connectionConnect').hidden&&
+        ['allowPreview','allowCalculate'].every(id=>document.getElementById(id).checked&&document.getElementById(id).disabled)))
+        throw Error('Cancelled request lost the current permission display')
       await click('#connectionRevoke')
       await expect('revoked')
       await click('#allowPreview')

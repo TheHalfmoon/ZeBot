@@ -413,6 +413,8 @@
         const command={op,fixture:sample,language:root.lang}
         if(op==='connect')command.allow=['source',...(prompts.checked?['preview']:[]),...(totals.checked?['calculate']:[])]
         reply=await api.connection(command,state.revision)
+        if(op==='cancel'&&token===sequence&&reply?.state==='cancelled')
+          reply=await api.connection({op:'status'},state.revision)
       }
       catch{reply=null}
       // A late reply cannot undo cancellation or replace a newer result.
@@ -421,7 +423,7 @@
       // In both cases the pending preview has been withdrawn.
       const code=op==='cancel'&&['connected','disconnected'].includes(reply?.state)?
         'cancelled':Object.hasOwn(messages,reply?.state)?reply.state:'unavailable'
-      connected=code==='connected'
+      connected=reply?.state==='connected'
       // A cancelled calculation can leave the underlying session connected.
       mayRevoke=connected||code==='cancelled'||code==='unavailable'
       readable=connected&&Array.isArray(reply.allow)&&reply.allow.includes('source')
@@ -429,7 +431,7 @@
       totals.checked=readable&&reply.allow.includes('calculate')
       available=totals.checked&&Array.isArray(reply.tools)&&reply.tools.length===1&&reply.tools[0]==='report_net'
       status.dataset.state=code
-      status.textContent=messages[code]
+      status.textContent=messages[code]+(connected&&code==='cancelled'?' · '+messages.connected:'')
       tools.replaceChildren()
       if(available){
         tools.append(tr('Read-only tool · ','أداة للقراءة فقط · '))
@@ -999,13 +1001,16 @@
           if(source!==state||busy)return
           const page=await api.run({op:'older',before:source.offset,id:source.current.id,revision:source.revision})
           if(source!==state||busy||!older.isConnected||dialog.open)return
-          const bottom=scroll.scrollHeight-scroll.scrollTop
-          source.messages=source.lastSeq?page.messages:page.messages.concat(source.messages)
+          // Use the same bounded window as a search jump. Keep the newest
+          // cursor so paging never grows the DOM or loses the return path.
+          source.lastSeq??=source.offset+source.messages.length
+          source.messages=page.messages
           source.offset=page.offset
           transcript()
           controls()
-          scroll.scrollTop=source.lastSeq?scroll.scrollHeight:scroll.scrollHeight-bottom
-          messages.querySelector('#chatOlder')?.focus({preventScroll:true})
+          scroll.scrollTop=scroll.scrollHeight
+          const last=messages.querySelector('article:last-of-type')
+          if(last){last.tabIndex=-1;last.focus({preventScroll:true})}
         }catch(e){if(source===state)error(e)}
         finally{older.disabled=false}
       },'z-mutate',tr('Load earlier messages','تحميل الرسائل السابقة'))

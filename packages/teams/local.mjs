@@ -105,7 +105,7 @@ export async function models(provider,authorize){
   return [...(await discover(provider,undefined,authorize)).keys()]
 }
 
-export async function generate({provider,model,messages,signal,onToken,beforeDispatch,authorize}={}){
+export async function generate({provider,model,messages,signal,onToken,beforeDispatch,authorize,onValidating}={}){
   if(!Array.isArray(messages) || !messages.length || messages.length>512 ||
      typeof onToken!=='function' || (signal!==undefined && !(signal instanceof AbortSignal))) fail('INVALID_REQUEST')
   const conversation=Array.from(messages,item=>{
@@ -118,12 +118,14 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
   const selected=await discover(provider,signal,authorize)
   if(!selected.has(model))fail('MODEL_UNAVAILABLE')
   const lm=provider==='lmstudio'
-  if(!lm){
+  async function checkLocalMetadata(){
+    if(lm)return
     await allowed(authorize,signal)
     const info=await request(provider,'/api/show',{model},signal)
     if(remote(info) || info.error || !info.model_info ||
        (Array.isArray(info.capabilities) && !info.capabilities.includes('completion'))) fail('MODEL_UNAVAILABLE')
   }
+  await checkLocalMetadata()
   let text='',stopped=false
   const body={model,messages:conversation,stream:true,...(lm?{max_tokens:2048}:{options:{num_predict:2048}})}
   if(signal?.aborted)fail('ABORTED')
@@ -148,6 +150,9 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
     const delta=lm?choice?.delta:parsed.message
     if(!delta || (delta.role && delta.role!=='assistant') || delta.tool_calls || delta.function_call ||
        (delta.content!=null && typeof delta.content!=='string')) fail()
+    // Mark the end before emitting any final text. An explicit Stop during
+    // release checks must not turn an unverified answer into saved history.
+    if(lm?choice.finish_reason!=null:parsed.done===true)onValidating?.()
     if(delta.content){
       text+=delta.content
       onToken(delta.content)
@@ -171,6 +176,8 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
   // This is a metadata read only. Never resubmit an uncertain generation.
   const current=await discover(provider,signal,authorize)
   if(!current.has(model)||current.get(model)!==selected.get(model))fail('MODEL_UNAVAILABLE')
+  // Some Ollama aliases expose their remote origin only through /api/show.
+  await checkLocalMetadata()
   await allowed(authorize,signal)
   return text
 }

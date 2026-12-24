@@ -4,6 +4,7 @@ import http from 'node:http'
 import {once} from 'node:events'
 import {models,generate} from '../packages/teams/local.mjs'
 import {openTeam} from '../packages/teams/desktop.mjs'
+import {controller} from '../apps/shell/controller.mjs'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -21,6 +22,10 @@ async function fixture(t,mode={}){
     seen.push({path:req.url,headers:req.headers,body})
     if(mode.redirect) return res.writeHead(307,{location:'/unexpected'}).end()
     if(mode.stall) return
+    if(req.url==='/api/show'&&mode.delayRelease&&seen.filter(r=>r.path===req.url).length===2){
+      mode.delayRelease.resolve()
+      return
+    }
     const json=value=>res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(value))
     if(req.url==='/api/tags') return json({models:[...(mode.entries??[{name:model,model}]),{name:'gpt:cloud'},
       {name:'gpt:20b-cloud'},{name:'alias',remote_host:'remote'},{name:'other',remote_model:'hidden'}]})
@@ -69,11 +74,12 @@ for(const [provider,port] of [['ollama',11434],['ollama-local',11435],['lmstudio
     assert.equal(answer,'مرحبا!')
     assert.deepEqual([...new Set(ports)],[port])
     assert.deepEqual(seen.map(r=>r.path),provider==='lmstudio'?
-      ['/v1/models','/v1/models','/v1/chat/completions','/v1/models']:['/api/tags','/api/tags','/api/show','/api/chat','/api/tags'])
+      ['/v1/models','/v1/models','/v1/chat/completions','/v1/models']:['/api/tags','/api/tags','/api/show','/api/chat','/api/tags','/api/show'])
     for(const call of seen) assert.equal(call.headers.authorization,undefined)
-    assert.deepEqual(seen.at(-2).body.messages,[messages[0],{role:'user',content:'Hello'}])
-    assert.equal(seen.at(-2).body.stream,true)
-    assert.equal(seen.at(-1).body,undefined)
+    const sent=seen.filter(r=>r.body?.messages)
+    assert.equal(sent.length,1)
+    assert.deepEqual(sent[0].body.messages,[messages[0],{role:'user',content:'Hello'}])
+    assert.equal(sent[0].body.stream,true)
   })
 }
 test('W11 blocks remote aliases, redirects, unknown routes and unsolicited models before prompt delivery',async t=>{
@@ -91,10 +97,11 @@ test('W11 blocks remote aliases, redirects, unknown routes and unsolicited model
 
 // Adapt W11.desktop.test.mjs persisted jobs with the real desktop adapter
 // and a local receiver. Only the test port is redirected.
-for(const [provider,change] of [['ollama','removed'],['ollama-local','replaced'],['lmstudio','remote']]){
+for(const [provider,change] of [['ollama','removed'],['ollama-local','replaced'],['lmstudio','remote'],['ollama','show-only remote']]){
   test('W11 desktop withholds a completed stream after the model is '+change,async t=>{
     const pinned={name:model,id:model,digest:'a'.repeat(64)}
     const mode={entries:[pinned],dispatched(){
+      if(change==='show-only remote'){mode.remote=true;return}
       mode.entries=change==='removed'?[]:change==='replaced'?
         [{...pinned,digest:'b'.repeat(64)}]:[{...pinned,remote_host:'remote'}]
     }}
@@ -116,9 +123,31 @@ for(const [provider,change] of [['ollama','removed'],['ollama-local','replaced']
     assert.deepEqual(team.run({op:'status'}),result)
     assert.equal(team.run({op:'usage',id:'one'},bots).held,result.steps[0].budget)
     assert.equal(seen.filter(r=>r.body?.messages).length,1)
-    assert.equal(seen.at(-1).path,provider==='lmstudio'?'/v1/models':'/api/tags')
+    assert.equal(seen.at(-1).path,provider==='lmstudio'?'/v1/models':change==='show-only remote'?'/api/show':'/api/tags')
   })
 }
+
+test('W11 direct Stop during final model validation cannot save an unchecked stream',{timeout:10000},async t=>{
+  const delayRelease=Promise.withResolvers()
+  const {seen}=await fixture(t,{delayRelease})
+  const root=mkdtempSync(join(tmpdir(),'ze-model-stop-'))
+  const events=[]
+  let chat=controller(root,e=>events.push(e))
+  t.after(()=>{chat.close();rmSync(root,{recursive:true,force:true,maxRetries:4})})
+  await chat.run({op:'configure',model,provider:'ollama'})
+  await chat.run({op:'start',text:'Say hello'})
+  await delayRelease.promise
+  assert.equal(events.map(e=>e.delta).join(''),'مرحبا!')
+  const stopped=await chat.run({op:'stop'})
+  assert.equal(stopped.running,false)
+  assert.equal(stopped.messages.length,1)
+  assert.equal(stopped.messages[0].role,'user')
+  assert.equal(stopped.messages[0].interrupted,true)
+  chat.close()
+  chat=controller(root,()=>{})
+  assert.deepEqual((await chat.run({op:'state'})).messages,stopped.messages)
+  assert.equal(seen.filter(r=>r.body?.messages).length,1)
+})
 
 test('W11 stop interrupts a live response and a cancelled prompt never starts',async t=>{
   const {seen}=await fixture(t,{hold:true})
@@ -150,7 +179,7 @@ test('W11 rejects unfinished or malformed responses and bounds stalled discovery
 
 test('W11 private authority checks cover discovery, metadata, dispatch and publication',async t=>{
   const {seen}=await fixture(t)
-  for(const denied of [1,2,3,4,5]){
+  for(const denied of [1,2,3,4,5,6]){
     seen.length=0
     let calls=0,holds=0
     await assert.rejects(generate({...input,authorize:async()=>++calls!==denied,

@@ -33,6 +33,28 @@ for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
 phases = ('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')
+if '--history' in sys.argv:
+    phases = ('history',)
+    # Reuse W30's recursive fixture with the desktop owner's real turn schema.
+    fixture = """
+import {openChat} from './apps/shell/chat.mjs'
+import {mkdirSync} from 'node:fs'
+import {DatabaseSync} from 'node:sqlite'
+import {join} from 'node:path'
+const root=join(process.env.APPDATA,'profile')
+mkdirSync(root)
+const chat=openChat(root)
+chat.run({op:'state'})
+chat.close()
+const db=new DatabaseSync(join(root,'conversations.sqlite'))
+db.exec(`WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<100000)
+  INSERT INTO turns SELECT focus.id,i,json_object('role',CASE i%2 WHEN 1 THEN 'user' ELSE 'assistant' END,
+  'content','Sample turn '||i||' / history') FROM n CROSS JOIN focus`)
+db.close()
+"""
+    subprocess.run([folder / 'resources/node/node.exe', '--input-type=module'], input=fixture.encode(),
+                   cwd=folder / 'resources/app', env=env, check=True, timeout=120,
+                   creationflags=subprocess.CREATE_NO_WINDOW)
 if '--document-recovery' in sys.argv:
     phases = ('document-pause', 'document-resume')
 if '--partial-memory' in sys.argv or '--missing-memory' in sys.argv:

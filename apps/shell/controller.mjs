@@ -14,7 +14,7 @@ export function controller(root,emit,adapter=local,authorize){
     if(!job)return store.run()
     active=undefined
     job.abort.abort()
-    return store.run({op:'abort',text:discard?'':job.text.slice(0,1048576)})
+    return store.run({op:'abort',text:discard||job.validating?'':job.text.slice(0,1048576)})
   }
   async function stream(state,job){
     const {model,provider,instructions}=state.current.bot
@@ -38,7 +38,8 @@ export function controller(root,emit,adapter=local,authorize){
       let settle
       const beforeDispatch=()=>{settle=reserveLocal(root,state.current.bot,messages)}
       if(adapter!==local)beforeDispatch()
-      const text=await adapter.generate({model,provider,messages,authorize,beforeDispatch:adapter===local?beforeDispatch:undefined,signal:job.abort.signal,onToken:delta=>{
+      const text=await adapter.generate({model,provider,messages,authorize,beforeDispatch:adapter===local?beforeDispatch:undefined,signal:job.abort.signal,
+        onValidating:()=>{job.validating=true},onToken:delta=>{
         if(active!==job)return
         if(typeof delta!=='string'||delta.includes('\0'))throw Error('Malformed output')
         job.text+=delta
