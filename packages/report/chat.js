@@ -1848,7 +1848,7 @@
       }
       documents.refresh()
       controls()
-      return command.action==='compare'?next.comparison:next.review
+      return command.action==='compare'?next.comparison:command.action==='research'?next.research:next.review
     })
     checkpoint=task.catch(()=>{})
     return task

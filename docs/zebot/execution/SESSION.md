@@ -1,3 +1,7 @@
+# Windows 0.14.58-dev · local source research
+
+[Focused tests and reproduction](desktop-01458/README.md). Verify document recovery on the package. The [previous role run](desktop-01457/chat-role-draft.json) passed. Check the clean f38d1c29 suite before updating W38, W43 and W45. W35 Android dependencies are being resolved outside the repository. Native locks remain unreviewed.
+
 # Desktop portable role preview · 0.14.57-dev
 
 [Tests and reproduction](desktop-01457/README.md). Verify the committed role preview and clean suite. W35 SDK discovery now accepts the official 37.0 directory. Check native resolution separately. Keep W38, W43 and W45 in progress pending qualification.

@@ -350,14 +350,57 @@ test('W23 compare only complete reviewed bytes, preserve draft and retire remove
   assert.doesNotMatch(exported.value.data,/Only first|workspace|handle/)
   assert.equal(exported.value.revision,state.revision)
   assert.equal(state.draft,undefined)
+  const research={...request,question:'sar'}
+  await advance('research',research)
+  assert.deepEqual(state.research.rows.map(x=>x.quote),['SAR 10.20','SAR 10.21'])
+  assert.deepEqual(state.research.rows.map(x=>x.citation),page.evidence.rows.map(x=>x.citation))
+  assert.equal(state.research.truncated,false)
+  assert.equal(state.draft,undefined)
+  await advance('research',{...research,question:'first'})
+  assert.deepEqual(state.research.missing,['b.txt'])
+  assert.equal(state.research.rows[0].line,2)
+  assert.ok((await issue('research',{...research,entries:entries.slice().reverse()})).error)
+  await advance('research',{...research,question:'absent'})
+  assert.deepEqual(state.research.rows,[])
+  assert.deepEqual(state.research.missing,['a.txt','b.txt'])
   await advance('compare',{...request,line:2})
   assert.equal(state.comparison.rows[1].quote,null)
   assert.equal(state.comparison.rows[1].citation,null)
   await advance('remove',{index:1})
+  assert.ok((await issue('research',research)).error)
   assert.ok((await save()).error)
   assert.ok((await issue('compare',request)).error)
   await advance('compare',{...request,keep:[0]})
   assert.equal(state.comparison.rows.length,1)
   await advance('discard')
   assert.equal((await send('state')).value.draft,'')
+})
+
+test('W23 phrase results retain Arabic line evidence from each source under the cap',async t=>{
+  const {launch,send}=fixture(t)
+  await launch()
+  let state=(await send('state')).value
+  const id=state.current.id
+  const entries=[{name:'many.txt',text:'السعر ١٠\n'.repeat(32)},{name:'other.txt',text:'عنوان\nالسعر ١١'},
+    {name:'empty.txt',text:'لا يوجد'}]
+  const data=Buffer.from(JSON.stringify(entries))
+  const digest=createHash('sha256').update(data).digest('hex')
+  async function advance(action,fields){
+    const result=await send('review',state.revision,{id,seq:state.review.seq,
+      language:'ar',handle:state.review.pending?.handle,action,...fields})
+    assert.equal(result.error,undefined)
+    state=result.value
+  }
+  await advance('begin',{total:data.length,digest,count:3})
+  for(let offset=0;offset<data.length;offset+=512)
+    await advance('chunk',{offset,bytes:[...data.subarray(offset,offset+512)]})
+  await advance('research',{question:'السعر',entries,keep:[0,1,2]})
+  const {rows,truncated,missing}=state.research
+  assert.equal(truncated,true)
+  assert.equal(rows.length,24)
+  assert.equal(rows[1].line,2)
+  assert.equal(rows[1].quote,'السعر ١١')
+  assert.equal(new Set(rows.map(r=>r.citation)).size,24)
+  assert.deepEqual(missing,['empty.txt'])
+  assert.equal(state.draft,undefined)
 })

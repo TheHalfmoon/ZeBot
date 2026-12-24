@@ -780,6 +780,17 @@ module.exports=async function(view,folder,phase,observation){
         writeFileSync(path,text)
         await click('#documentChoose')
         await wait('resume remaining blocks',s=>s.documentReady&&s.reviewSeq==='22')
+        await fill('documentQuestion','NOTEBOOK')
+        await click('#documentResearchRun')
+        for(let i=0;i<200;i++){
+          if(await dom(()=>document.querySelector('#documentResearchRows blockquote')?.textContent==='Synthetic notebook'&&
+            document.querySelector('#documentResearchRows small')?.textContent.includes('cite-')))break
+          if(i===199)throw Error('Missing phrase evidence')
+          await pause(50)
+        }
+        record('Reviewed phrase citation',{image:await capture('phrase')})
+        await fill('documentQuestion','no-such-phrase')
+        if(await dom(()=>!!document.querySelector('#documentResearchRows blockquote')))throw Error('Stale phrase evidence')
         await click('#documentCompare')
         await wait('checked selection',s=>s.documentReady)
         if(!await dom(()=>document.querySelector('#documentEvidence blockquote')?.textContent==='Synthetic notebook'&&

@@ -1,0 +1,37 @@
+✔ PK04 PK05 independently recompute the fixed score, retained quotes and human review decision (73.2657ms)
+✔ PK04 refuse duplicate identities, extra sources and a changed question before evaluating (13.0373ms)
+✔ W23 local measurement · reconstruct exact claim scores and inspect winner (399.6136ms)
+ℹ {"order":"W23","cost":0,"p50":1.1131,"p95":13.0201,"ms":[15.7791,1.0513,10.0621,1.5094,6.0698,1.4936,6.4016,7.8307,10.4852,0.9174,11.3243,6.1749,4.2586,0.9182,8.9567,13.2418,1.1131,10.0462,10.286,13.2607,1.0225,7.013,0.8923,7.9992,1.7822,0.7338,0.6358,5.3006,0.8432,5.5026,0.8145,4.5966,0.9839,5.5723,0.8218,0.6986,7.4124,0.8286,4.9926,0.7812,7.5015,0.7986,13.0837,0.8078,5.1109,0.6815,4.8105,1.4002,0.7374,10.8167,0.6914,4.9544,16.2137,0.7395,0.7751,7.021,0.8821,0.6115,8.4902,0.9725,5.0843,0.5982,2.0945,0.5362,7.9731,0.5993,0.4927,6.7695,0.6742,0.5924,13.0201,0.6252,0.5056,7.4723,0.6151,0.6886,6.8543,1.1935,0.6372,0.5129,9.056,7.5525,0.709,0.5287,0.4893,4.9294,0.5202,0.8353,0.6261,4.9604,0.5873,0.5183,0.4795,4.7198,0.5584,0.7624,4.9626,0.4852,0.4656,2.8537]}
+✔ PK04 PK05 a competing quote cannot be dropped to earn credit for a disputed claim (7.9579ms)
+✔ PB04 W11 pins one Researcher handoff and the W12 reader cannot inherit sibling access (2963.9295ms)
+✔ PI09 corrected W12 span disappears across warm index, backup restore and old cache reconnect (4858.3889ms)
+✔ PB04 generation changes during handoff and owner grant revocation fence release (3248.0727ms)
+✔ PI09 erasure during local dispatch prevents a stale receipt within the same generation (2827.7592ms)
+✔ AW23 locator hashes the complete UTF-8 page and signed zero survives JSON handoff (27.4889ms)
+✔ PI09 a later lookup cannot release earlier erased, revised or overwritten evidence (14.4012ms)
+✔ PI09 erasure during the last verification pass blocks every release path (5.8003ms)
+✔ PI09 stale handoff stays invalid after restoring identical bytes and revision (5.8181ms)
+✔ T06 AW23 preserves contradictory prices, dated units and missing references (2.9972ms)
+✔ T06 expired, undated and invalid dates cannot substantiate a current comparison (1.7157ms)
+✔ T16 AW23 independent workbook and slide reopen links exact cents, flagged digit and safe edits (536.1838ms)
+✔ PB04 PI09 current authority rejects a stale handoff and erased backup, preserves annotations on correction (10.0938ms)
+✔ PK04 PK05 frozen score rejects metric drift and reproduces an improvement without publishing (5.5533ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (4544.4942ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (1806.2986ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (4887.2256ms)
+✔ W19 reviewed counter targets only its original installation and exact active grant (2978.5559ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (7113.1957ms)
+✔ W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy (7739.5454ms)
+✔ W12 memory file authority stays outside renderer commands and expires before owner access (6615.7126ms)
+✔ W30 a correction survives loss of the controller without sending or overwriting either original draft (3906.4715ms)
+✔ W23 compare only complete reviewed bytes, preserve draft and retire removed sources (1165.8435ms)
+✔ document selections preserve literal text and withhold paths, reject unsafe batches atomically (150.4506ms)
+✔ compare complete number groups against matching quoted lines, never a substring (18.449ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60960.2051

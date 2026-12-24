@@ -1,0 +1,24 @@
+{
+  "phase": "role-draft",
+  "started": "2026-12-24T13:48:08.927Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T13:48:10.753Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T13:48:10.806Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Two inactive roles without model or prompts",
+      "at": "2026-12-24T13:48:13.078Z",
+      "image": "chat-role-draft-roles.png"
+    }
+  ],
+  "completed": true
+}

@@ -297,7 +297,7 @@ export function openChat(root){
           bytes.some(b=>!Number.isInteger(b)||b<0||b>255))throw Error('Block')
         next.blocks.push(sha(Buffer.from(bytes)))
         next.received+=bytes.length
-      }else if(action==='insert'||action==='compare'){
+      }else if(action==='insert'||action==='compare'||action==='research'){
         const {entries,keep}=command
         if(!Array.isArray(entries)||entries.length!==pending.count||JSON.stringify(keep)!==JSON.stringify(pending.keep)||
           !Array.isArray(keep)||!keep.length||keep.length>entries.length||
@@ -310,12 +310,49 @@ export function openChat(root){
           const doc=entries[i]
           return {name:text(doc.name,180),lines:text(doc.text,8192).split(/\r\n?|\n/).map((line,n)=>[n+1,line])}
         })
-        if(action==='compare'){
+        if(action==='compare'||action==='research'){
           // Reuse the insert integrity checks, without consuming the review or writing a draft.
           const {line}=command
           const pages=new Map(keep.map(i=>['file-'+i,{revision:seq,pages:[entries[i].text]}]))
           const research=openResearch({workspace:id,profile:pending.handle,generation:()=>cursor(id).seq,
             authorize:()=>cursor(id).seq===seq,source:k=>pages.get(k)})
+          if(action==='research'){
+            // Search the current reviewed bytes only. Interleave sources so a
+            // long first attachment cannot hide evidence in the next one.
+            const question=text(command.question,512).trim()
+            if(!question||/[\u0000-\u001f]/u.test(question))throw Error('Phrase required')
+            const needle=question.normalize('NFC').toLowerCase()
+            const missing=[],names=new Map()
+            let truncated=false
+            const groups=sources.map(({name,lines},i)=>{
+              const source='file-'+keep[i]
+              names.set(source,name)
+              const hits=[]
+              let found=false
+              for(const [line,value] of lines){
+                if(!value.normalize('NFC').toLowerCase().includes(needle))continue
+                found=true
+                if(value.length>2048){truncated=true;continue}
+                hits.push({claim:'phrase',source,page:1,line})
+              }
+              if(!found)missing.push(name)
+              return hits
+            })
+            const targets=[]
+            for(let i=0;targets.length<24&&groups.some(group=>i<group.length);i++){
+              for(const group of groups)if(group[i]&&targets.length<24)targets.push(group[i])
+            }
+            if(groups.reduce((n,g)=>n+g.length,0)>targets.length)truncated=true
+            let rows=[]
+            if(targets.length){
+              const plan={question,targets}
+              const bundle=research.build(plan)
+              research.reopen(plan,bundle)
+              truncated||=bundle.omissions.length>0
+              rows=bundle.spans.map(({source,line,quote,citation})=>({name:names.get(source),line,quote,citation}))
+            }
+            return {review:cursor(id),research:{question,rows,missing,truncated}}
+          }
           const result=research.build({question:'Compare the selected source line',
             targets:keep.map(i=>({claim:'line',source:'file-'+i,page:1,line}))})
           const rows=keep.map((i,index)=>{

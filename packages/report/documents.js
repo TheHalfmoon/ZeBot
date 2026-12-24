@@ -79,6 +79,89 @@ window.installDocuments=function({chat,api,review,prepare,button,add,tr,getState
     },'z-primary',tr('Add to draft','إضافة للمسودة'))
     const comparePanel=add(panel,'section','documentResearch')
     files.before(comparePanel)
+    // Use the same reviewed bytes and owner checks as line comparison.
+    const searchPanel=add(panel,'section','documentPhraseSearch')
+    comparePanel.before(searchPanel)
+    const questionLabel=add(searchPanel,'label')
+    const questionName=add(questionLabel,'strong')
+    const question=add(questionLabel,'input','documentQuestion')
+    question.type='search'
+    question.dir='auto'
+    question.autocomplete='off'
+    question.spellcheck=false
+    question.maxLength=512
+    question.enterKeyHint='search'
+    const hint=add(searchPanel,'small','documentResearchHint')
+    question.setAttribute('aria-describedby',hint.id)
+    const researchRun=button(add(searchPanel,'div','','studio-actions'),'documentResearchRun',research)
+    researchRun.setAttribute('aria-controls','documentResearchRows')
+    const findings=add(searchPanel,'div','documentResearchRows')
+    findings.setAttribute('role','status')
+    findings.setAttribute('aria-atomic','true')
+    let queryRevision=0
+    function clearResearch(){
+      queryRevision++
+      findings.replaceChildren()
+      researchRun.disabled=select.disabled||!question.value.trim()
+    }
+    question.oninput=clearResearch
+    question.onkeydown=event=>{
+      if(event.key!=='Enter'||event.isComposing)return
+      event.preventDefault()
+      event.stopPropagation()
+      if(!event.repeat&&!researchRun.disabled)void research()
+    }
+    async function research(){
+      const phrase=question.value.trim()
+      if(!active()||select.disabled||!docs.length||!phrase||!source.review.pending)return
+      const keep=docs.map(doc=>originalDocs.indexOf(doc))
+      const {seq,pending}=source.review
+      const locale=tr('en','ar')
+      const focus=document.activeElement===question?question:researchRun
+      problem=false
+      select.disabled=language.disabled=true
+      draw()
+      const revision=queryRevision
+      status.textContent=tr('Searching selected files…','جارٍ البحث في الملفات المحددة…')
+      let evidence
+      try{
+        evidence=await commit({action:'research',question:phrase,entries:originalDocs,keep})
+      }catch{
+        problem=tr('Could not check this phrase. Review your selection and try again.',
+          'تعذّر التحقق من هذه العبارة. راجع الملفات المحددة وحاول مجددًا.')
+      }
+      if(!active())return
+      const current=revision===queryRevision&&question.value.trim()===phrase&&locale===tr('en','ar')&&
+        source.review.seq===seq&&source.review.pending?.handle===pending.handle&&
+        JSON.stringify(source.review.pending?.keep)===JSON.stringify(keep)
+      select.disabled=language.disabled=false
+      draw()
+      if(!current)return
+      if(document.activeElement===document.body||document.activeElement===dialog)focus.focus({preventScroll:true})
+      if(!evidence||evidence.question!==phrase)return
+      const {rows,missing,truncated}=evidence
+      add(findings,'p','','studio-status',rows.length?
+        tr('Cited lines · ','السطور الموثّقة · ')+rows.length:
+        tr('No matching line with a citation.','لم يُعثر على سطر مطابق مع استشهاد.'))
+      if(truncated)add(findings,'p','documentResearchTruncated','studio-status',
+        tr('Only part of the results is shown. Try a more specific phrase.',
+          'تظهر بعض النتائج فقط. جرّب عبارة أكثر تحديدًا.'))
+      if(missing.length){
+        const note=add(findings,'div','documentResearchMissing')
+        add(note,'strong','','',tr('No cited match in','لا توجد مطابقة موثّقة في'))
+        const list=add(note,'ul')
+        for(const name of missing)add(add(list,'li'),'bdi','','',name)
+      }
+      for(const row of rows){
+        const block=add(findings,'article')
+        block.dataset.line=String(row.line)
+        add(block,'bdi','','',row.name)
+        add(block,'span','','',tr(' · Line ',' · السطر ')+row.line)
+        add(block,'blockquote','','studio-content',row.quote).dir='auto'
+        add(block,'small','','',row.citation).dir='ltr'
+      }
+      findings.firstElementChild.scrollIntoView({block:'nearest'})
+    }
     const lineLabel=add(comparePanel,'label')
     const lineName=add(lineLabel,'span')
     const line=add(lineLabel,'input','documentLine')
@@ -159,6 +242,11 @@ window.installDocuments=function({chat,api,review,prepare,button,add,tr,getState
       name(close,tr('Close','إغلاق'))
       name(discard,tr('Discard review','تجاهل المراجعة'))
       name(select,tr('Choose files','اختيار الملفات'))
+      questionName.textContent=tr('Research selected files','البحث في الملفات المحددة')
+      question.placeholder=tr('Enter an exact phrase','أدخل عبارة مطابقة')
+      hint.textContent=tr('Offline search for an exact phrase. Each match cites a file and line.',
+        'بحث دون اتصال عن عبارة مطابقة. تذكر كل نتيجة اسم الملف ورقم السطر.')
+      name(researchRun,tr('Find cited lines','البحث عن سطور موثّقة'))
       lineName.textContent=tr('Line number','رقم السطر')
       name(compare,tr('Compare source lines','مقارنة سطور المصادر'))
       name(insert,tr('Add to draft','إضافة للمسودة'))
@@ -166,6 +254,9 @@ window.installDocuments=function({chat,api,review,prepare,button,add,tr,getState
     localize()
     function draw(){
       files.replaceChildren()
+      searchPanel.hidden=!docs.length
+      question.disabled=select.disabled
+      clearResearch()
       comparePanel.hidden=!docs.length
       compare.disabled=line.disabled=select.disabled
       result.replaceChildren()
