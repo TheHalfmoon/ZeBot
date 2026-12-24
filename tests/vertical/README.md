@@ -11,7 +11,7 @@ At each boundary the worker writes a redacted trace to stdout and exits with cod
 | Last committed boundary | Expected observation |
 | --- | --- |
 | Pending decision | No approval or artifact. A fresh approval is required. |
-| Reserved outbox | One write only while the original decision and grant remain current. Revoke and expiry cases keep zero writes. |
+| Reserved outbox | Pin the W07 version and review generation to the original effect. Recheck current controls before reading on resume and before dispatch. Drift, replacement, reapproval after a block, revocation and expiry keep zero writes. A failed teaching check revokes the unsent grant and requests repair. |
 | Sent before executor write | No artifact. Retain the unresolved hold without a second dispatch. |
 | Flushed artifact before acknowledgement | One artifact and one recovered receipt after lookup. Without evidence the outcome stays unknown. |
 | Receipt before verification | One artifact. A mismatched digest leaves the receipt unverified and blocks retry. |

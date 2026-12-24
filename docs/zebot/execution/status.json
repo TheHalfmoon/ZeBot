@@ -1983,15 +1983,19 @@
         "node tools/intake/parity.ts --order W42 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Simulated foreground checks, input veto, signed device readback and independent report verification.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W42/strict.json"
+      ],
       "rollback": "Revoke executor capability and fall back to Guide.",
       "blockers": [],
-      "next": "Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix.",
+      "next": "Recheck dependent step denial, physical input and P5. No native execution.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2008,7 +2012,7 @@
         "accept": "Change focus after preview and move pointer during execution. Block stale target and halt further input locally.",
         "negative": "focus changes before input",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Simulated foreground checks, input veto, signed device readback and independent report verification.",
         "missingImplementation": "Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix.",
         "missingIntegration": "Official actions first, supported input on a consenting isolated seat only. Inhibit before resumption and recheck foreground identity.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W42/",
@@ -2077,15 +2081,19 @@
         "node tools/intake/parity.ts --order W10 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Six forced exits and repeated delivery. Recovery now requires the original teaching review and current bindings.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W10/strict.json"
+      ],
       "rollback": "Disable scheduled replay and return to manual report only.",
       "blockers": [],
-      "next": "Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer.",
+      "next": "Independently verify observer isolation and unsent recovery.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2099,7 +2107,7 @@
         "accept": "T01, T04, L05 and T12 pass on clean profile. Apply cut-specific counts, no duplicate report. Retain fault traces and visible receipt or hold.",
         "negative": "forged receipt total 9501",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Six forced exits and repeated delivery. Recovery now requires the original teaching review and current bindings.",
         "missingImplementation": "Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer.",
         "missingIntegration": "Keep report-01 unchanged. Two local controllers, one decision, one reopened result. Verify all original cuts, 100 deliveries and refusal controls.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W10/",
@@ -2426,15 +2434,20 @@
         "node tools/intake/parity.ts --order W22 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Scoped reviewed skills, schedule preview, rollback and atomic owner epochs.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W22/strict.json",
+        "evidence/W22/additional.json"
+      ],
       "rollback": "Disable installed skill and restore prior verified bundle.",
       "blockers": [],
-      "next": "Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability.",
+      "next": "Independently recheck stale handles, drift and P6.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2448,7 +2461,7 @@
         "accept": "Reordered page, changed submit button and malicious skill request must halt. Restore prior reviewed version without reusing a stale grant.",
         "negative": "skill adds network on upgrade",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at skills gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Scoped reviewed skills, schedule preview, rollback and atomic owner epochs.",
         "missingImplementation": "Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability.",
         "missingIntegration": "Extract reader and reviewed version lifecycle. Imported content cannot activate grants. Separate inspection from execution.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W22/",
@@ -2774,18 +2787,20 @@
         "node tools/intake/parity.ts --order W15 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Offline materialization reconciles 22446 rows, 22468 translations and 119 n8n edges. Fixed replay after revoke and filter scope drift. Zero live verification.",
+      "results": "Scope-specific source catalog refuses stale scans and retired bindings. Tested 250k signed fixture rows.",
       "failures": [],
       "skipped": [
         "not run"
       ],
       "receipts": [
         "desktop-01448/reviewed.txt",
-        "evidence/W15/strict.json"
+        "evidence/W15/strict.json",
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt"
       ],
       "rollback": "Restore previous catalog and quarantine mismatched revisions.",
       "blockers": [],
-      "next": "Review persistent freshness across process restarts and reconcile remaining family evidence.",
+      "next": "Verify unknown and live denominators separately.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2799,7 +2814,7 @@
         "accept": "Reconcile the full baseline, 119 n8n scope edges and all proposed translations. Report per-family verified numerator with unknown denominator where appropriate.",
         "negative": "duplicate alias and vanished API",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Offline materialization reconciles 22446 rows, 22468 translations and 119 n8n edges. Fixed replay after revoke and filter scope drift. Zero live verification.",
+        "implemented": "Scope-specific source catalog refuses stale scans and retired bindings. Tested 250k signed fixture rows.",
         "missingImplementation": "Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.",
         "missingIntegration": "Keep historical candidate and eligibility units separate. Verify through final cursor, mutations and negative controls by binding.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W15/",
@@ -2876,15 +2891,20 @@
         "node tools/intake/parity.ts --order W16 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Bilingual local briefs and signed consented changes. Release rechecks expiry, quiet hours and deadlines.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W16/strict.json",
+        "evidence/W16/additional.json"
+      ],
       "rollback": "Pause triggers and keep their cursors for recovery.",
       "blockers": [],
-      "next": "Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner.",
+      "next": "Verify persistence under failures and formal P6.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2898,7 +2918,7 @@
         "accept": "Replay unchanged inventory, answered email and conflicting reminders over DST. Exactly one relevant update arrives after quiet hours.",
         "negative": "unchanged stock and answered mail",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Bilingual local briefs and signed consented changes. Release rechecks expiry, quiet hours and deadlines.",
         "missingImplementation": "Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner.",
         "missingIntegration": "Show latest observed interval, missed windows and rescue deadline. Later quiet checks cannot hide an outage.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W16/",
@@ -2967,15 +2987,19 @@
         "node tools/intake/parity.ts --order W17 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Synthetic scoped Discord watch with replay protection and final price and lease checks.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W17/strict.json"
+      ],
       "rollback": "Disconnect channel and invalidate pending replies.",
       "blockers": [],
-      "next": "Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation.",
+      "next": "Verify late lookups and P6. No live channel.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2989,7 +3013,7 @@
         "accept": "Reject copied webhook, stale price and false author. A restart replay cannot produce a second candidate or order. Recheck private recipient at delivery.",
         "negative": "hostile channel content requests payment",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Synthetic scoped Discord watch with replay protection and final price and lease checks.",
         "missingImplementation": "Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation.",
         "missingIntegration": "Verify original author, channel, source revision, edits and forwards. Replies cannot broaden audience.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W17/",
@@ -3068,18 +3092,21 @@
         "node tools/intake/parity.ts --order W23 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Owner compares selected reviewed text by line, preserves conflicts and refuses unsupported citations. Synthetic research exports reopen independently. Fixed UTF-8 hashes, negative zero and erasure during lookup.",
+      "results": "Owner generation and UTF-8 span checks reject erased or changed evidence during final export.",
       "failures": [],
       "skipped": [
         "not run"
       ],
       "receipts": [
         "desktop-01448/reviewed.txt",
-        "evidence/W23/strict.json"
+        "evidence/W23/strict.json",
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W23/additional.json"
       ],
       "rollback": "Withdraw derived artifact links and rebuild from immutable permitted input.",
       "blockers": [],
-      "next": "Verify packaged comparison after recovery. Qualify owner-scoped research, independent evaluation, accessible exports and P7.",
+      "next": "Verify protected-memory handoff, reproducible scoring and P7.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3093,7 +3120,7 @@
         "accept": "Reopen outputs independently. Check totals, reading order and unknown cells. Missing sources must stay missing.",
         "negative": "malformed document and missing page",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at research gate.",
-        "implemented": "Owner compares selected reviewed text by line, preserves conflicts and refuses unsupported citations. Synthetic research exports reopen independently. Fixed UTF-8 hashes, negative zero and erasure during lookup.",
+        "implemented": "Owner generation and UTF-8 span checks reject erased or changed evidence during final export.",
         "missingImplementation": "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
         "missingIntegration": "Admit citation locators, broken references and evidence bundles. Preserve conflicting sources and user edits.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W23/",
@@ -3163,15 +3190,20 @@
         "node tools/intake/parity.ts --order W25 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Private frozen C06 and local ledger. Two SQLite workers compete for synthetic mandates. Actor and quote scopes must agree.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W25/strict.json",
+        "evidence/W25/additional.json"
+      ],
       "rollback": "Freeze all mandates, preserve reservations under uncertainty and audit recovery.",
       "blockers": [],
-      "next": "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
+      "next": "Verify unknown charge handling, races, ledger reconciliation and P8. No real payments.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3185,7 +3217,7 @@
         "accept": "Replay offers from two workers and remove ticket after a confirmed charge. Keep travel balance unchanged, block repeats and wait for reconciliation.",
         "negative": "double offer while charge unknown",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Private frozen C06 and local ledger. Two SQLite workers compete for synthetic mandates. Actor and quote scopes must agree.",
         "missingImplementation": "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
         "missingIntegration": "Synthetic multi-card reservations only. Aggregate authority across card aliases, inclusive prices and concurrent bots.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W25/",
@@ -3254,18 +3286,20 @@
         "node tools/intake/parity.ts --order W33 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Offline signed resource fixtures enforce quota, scope, quarantine and deletion. Fixed isolation of version withdrawals and removal during quarantine.",
+      "results": "Version and digest withdrawal with two account tests. Rejected publisher changes.",
       "failures": [],
       "skipped": [
         "not run"
       ],
       "receipts": [
         "desktop-01448/reviewed.txt",
-        "evidence/W33/strict.json"
+        "evidence/W33/strict.json",
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt"
       ],
       "rollback": "Withdraw index entry and refuse its digest.",
       "blockers": [],
-      "next": "Verify registry rollback and version qualification independently. Public installation remains held.",
+      "next": "Recheck synthetic release, deletion and permission scope. No public installation.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3279,7 +3313,7 @@
         "accept": "Quarantine missing digest, publisher switch and deleted package. A reviewed custom peer installs and removes offline.",
         "negative": "registry publisher changes",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Offline signed resource fixtures enforce quota, scope, quarantine and deletion. Fixed isolation of version withdrawals and removal during quarantine.",
+        "implemented": "Version and digest withdrawal with two account tests. Rejected publisher changes.",
         "missingImplementation": "Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases.",
         "missingIntegration": "Inspect versioned packages and permission deltas. Keep search and installation contextual. Defer public store expansion.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W33/",
@@ -3388,15 +3422,20 @@
         "node tools/intake/parity.ts --order W41 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Typed correction previews passed two packaged runs. Simulated mute, focus, selection and interruption tested.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01451/README.md",
+        "desktop-01451/final.txt",
+        "evidence/W41/strict.json",
+        "evidence/W41/additional.json"
+      ],
       "rollback": "Unload speech workers and keep text controls.",
       "blockers": [],
-      "next": "Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load.",
+      "next": "Verify device capture, accessibility, native language support and P5.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3410,7 +3449,7 @@
         "accept": "Mute mid-stream yields zero further frames. Correct mixed-language target before effect and show revised preview.",
         "negative": "wake word disabled and echo present",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Typed correction previews passed two packaged runs. Simulated mute, focus, selection and interruption tested.",
         "missingImplementation": "Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load.",
         "missingIntegration": "Evaluate Arabic, English, dialect and mixed corrections. Wake remains opt-in, conditional on platform approval.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W41/",

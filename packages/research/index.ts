@@ -6,7 +6,8 @@ import {isDeepStrictEqual} from 'node:util'
 type Target={claim:string,source:string,page:number,line:number}
 export type ResearchPlan={question:string,year?:number,targets:Target[],edits?:{claim:string,text:string}[]}
 type Document={revision:number,pages:readonly (string|null)[]}
-type Access={workspace:string,profile:string,authorize:()=>boolean,source:(id:string)=>Document|null|undefined}
+type Access={workspace:string,profile:string,authorize:()=>boolean,generation:()=>number,
+  source:(id:string)=>Document|null|undefined}
 type Omission=Target&{reason:string}
 const digest=(input:unknown)=>hash('sha256',JSON.stringify(input))
 const valid=(s:string,n=128)=>typeof s==='string'&&s.length<=n&&!!s.trim()&&!/[\u0000-\u001f\ud800-\udfff\ufffe\uffff]/u.test(s)
@@ -43,9 +44,17 @@ type Span=ReturnType<typeof resolve>
 
 // G02 scoped assembly. Each bounded job reads exactly one selected page
 // line. Snapshot once per source, then recheck the cited pages before release.
-export function openResearch({workspace,profile,authorize,source}:Access){
-  check(valid(workspace)&&valid(profile))
+export function openResearch({workspace,profile,authorize,generation,source}:Access){
+  check(valid(workspace)&&valid(profile)&&typeof generation==='function')
+  // A resolver can invalidate an earlier page even on the last recheck.
+  // Bind the whole operation to one trusted owner snapshot, including
+  // permission changes, erasure and restores of byte-identical backups.
+  function release(version:number){
+    check(authorize()===true&&generation()===version)
+  }
   function build(plan:ResearchPlan){
+    const version=generation()
+    check(Number.isSafeInteger(version)&&version>=0)
     check(authorize()===true&&valid(plan.question,512)&&Array.isArray(plan.targets)&&
       plan.targets.length>0&&plan.targets.length<=64)
     const year=plan.year
@@ -98,7 +107,7 @@ export function openResearch({workspace,profile,authorize,source}:Access){
     const exchange=new Set(spans.flatMap(s=>s.unit?[s.unit]:[])).size>1?'unresolved':'single-unit'
     const verification=exchange==='unresolved'||omissions.length||contradictions.length||
       spans.some(s=>s.minor===null)?'needs_review':'verified'
-    const body={workspace,profile,role:'Researcher',question:plan.question,year:year??null,spans,omissions,contradictions,
+    const body={workspace,profile,generation:version,role:'Researcher',question:plan.question,year:year??null,spans,omissions,contradictions,
       edits:[...notes].map(([claim,text])=>({claim,text})),exchange,verification,
       subtotals:[...totals].map(([unit,minor])=>({unit,minor}))}
     // A later lookup can observe an erasure or correction affecting an
@@ -109,20 +118,22 @@ export function openResearch({workspace,profile,authorize,source}:Access){
       check(live&&snapshot&&live.revision===snapshot.revision&&Array.isArray(live.pages)&&
         live.pages.length<=256&&spans.every(s=>s.source!==id||live.pages[s.page-1]===snapshot.pages[s.page-1]))
     }
-    check(authorize()===true)
-    return {...body,digest:digest(body)}
+    const bundle={...body,digest:digest(body)}
+    release(version)
+    return bundle
   }
   // C42 envelope check adapted to a local, independently reconstructed
   // payload. No caller-supplied digest alone grants trust.
   function reopen(plan:ResearchPlan,prior:unknown){
     const current=build(plan)
     check(isDeepStrictEqual(current,prior))
+    release(current.generation)
     return current
   }
   return {build,reopen,export(plan:ResearchPlan){
     const bundle=build(plan)
     const result=render(bundle)
-    check(authorize()===true)
+    release(bundle.generation)
     return {bundle,...result}
   }}
 }

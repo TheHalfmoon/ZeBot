@@ -3,6 +3,7 @@
 // Synthetic local frame sequence numbers only. No audio or execution port.
 import {createHash} from 'node:crypto'
 import {voiceSeats} from '../voice/index.ts'
+import type {SimulatedDevices} from '../devices/simulator.ts'
 import {previewTarget} from './preview.ts'
 
 function deny():never{throw Error('Speech unavailable')}
@@ -149,6 +150,38 @@ export function localSpeech(seat:Seat,{device,asset,pin,frame}:Host){
   }
 }
 
+type Visible={
+  id:string,fingerprint:string,category:'phones'|'laptops',generation:number
+}
+
+// PD19. The owner supplies an explicitly selected W19 peer and a live
+// focus observer. Only status is supported. No UI content is requested.
+export function reviewStatus(speech:ReturnType<typeof localSpeech>,devices:Pick<SimulatedDevices,'prepare'>,
+  approved:Pick<Visible,'id'|'fingerprint'|'category'>,visible:()=>Visible|null){
+  const {id,fingerprint,category}=approved
+  const read=speech.readback()
+  const initial=visible()
+  if(!initial||!Number.isSafeInteger(initial.generation)||initial.generation<1||
+    !['phones','laptops'].includes(category))deny()
+  const generation=initial.generation
+  function check(current:Visible|null){
+    if(!current||current.generation!==generation||current.id!==id||
+      current.fingerprint!==fingerprint||current.category!==category||read().target!==category)deny()
+  }
+  check(initial)
+  const status=devices.prepare(id,'status')
+  let spent=false
+  return ()=>{
+    if(spent)deny()
+    spent=true
+    check(visible())
+    const receipt=status()
+    check(visible())
+    if(receipt.id!==id||receipt.fingerprint!==fingerprint)deny()
+    return {id,fingerprint,category,operation:'status' as const}
+  }
+}
+
 // The host supplies reviewed local voice IDs only. No speech model is loaded.
 export function voicePreferences(available:readonly string[]){
   const choices=new Set(available)
@@ -158,6 +191,10 @@ export function voicePreferences(available:readonly string[]){
       if(typeof bot!=='string'||!/^[\w-]{1,64}$/.test(bot)||!choices.has(voice))deny()
       selected.set(bot,voice)
     },
-    read(bot:string){return selected.get(bot)??null}
+    read(bot:string){return selected.get(bot)??null},
+    // Isolate the display copy from the owner's routing and memory settings.
+    project<T extends {id:string}>(bot:T){
+      return {...structuredClone(bot),voice:selected.get(bot.id)??null}
+    }
   }
 }

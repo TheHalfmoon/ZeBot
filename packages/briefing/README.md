@@ -8,6 +8,8 @@ Call `followUpBrief(items, now, language, zone?)` from delta.ts with a W09 follo
 
 ## Trusted owner
 
+The watch samples its clock again after the final authorization check. It rejects observations that reach the 15-second freshness limit or the rescue deadline during authorization. Composition and delivery use the later time to exclude expired entries and calendar events already due. If quiet hours begin during authorization, the watch withholds the brief and keeps eligible changes available for later review. A restart cannot reset the highest observed time in the journal.
+
 Use one `openBriefing` instance and private SQLite file per workspace, owner, account, source author and positive consent epoch. Supply a pinned Ed25519 public key, clock, IANA zone, integer local quiet hours and an authenticated `authorize(scope)` check. Only the owner supplies these inputs. The authorization check must include current membership, source permissions and the matching consent epoch. It runs before state access and immediately before committing. Observed denial clears the active record and permanently closes that binding. Use a fresh epoch and file for new consent.
 
 1. The authorized synthetic adapter signs `statement(event)` with Node Ed25519. The event binds the entire scope, increasing cursor, observed interval `[from,to]`, `sent` timestamp, exclusive `rescue` deadline and up to 100 rows. Pass the event and detached signature to `accept`. The observation must be under fifteen seconds old. The latest exact replay returns false. Reject older or conflicting cursors. Preserve the same field order for signed JSON.

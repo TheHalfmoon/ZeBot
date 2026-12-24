@@ -72,26 +72,36 @@ export function openBriefing(input:Options){
   }catch(error){close();throw error}
 
   let busy=false
-  function transaction<T>(op:(state:State,time:number)=>T){
+  type Operation<T>=(state:State,time:number)=>T
+  function transaction<T>(op:Operation<T>):T
+  function transaction<T,R>(op:Operation<T>,release:(result:T,time:number)=>R):R
+  function transaction<T,R>(op:Operation<T>,release?:(result:T,time:number)=>R){
     check(!busy)
     busy=true
-    try{return update(op)}finally{busy=false}
+    try{return update(op,release)}finally{busy=false}
   }
-  function update<T>(op:(state:State,time:number)=>T){
+  function update<T,R>(op:Operation<T>,release?:(result:T,time:number)=>R){
     check(db.isOpen)
     authorized()
     const state:State=JSON.parse(String(db.prepare('SELECT body FROM brief WHERE id=1').get()!.body))
     const time=now()
     check(millis(time)&&time>=state.high)
     state.high=time
-    let result:T
-    try{result=op(state,time)}
+    let result:T|R
+    try{
+      const staged=op(state,time)
+      authorized()
+      // Permission checks may take us across a due time or a quiet boundary.
+      const current=now()
+      check(millis(current)&&current>=time)
+      state.high=current
+      result=release?release(staged,current):staged
+    }
     catch(error){
       // Keep the high-water mark even when a late observation was refused.
-      db.prepare("UPDATE brief SET body=json_set(body,'$.high',?) WHERE id=1").run(BigInt(time))
+      if(db.isOpen)db.prepare("UPDATE brief SET body=json_set(body,'$.high',?) WHERE id=1").run(BigInt(state.high))
       throw error
     }
-    authorized()
     db.prepare('UPDATE brief SET body=? WHERE id=1').run(JSON.stringify(state))
     return result
   }
@@ -136,6 +146,9 @@ export function openBriefing(input:Options){
       s.cursor=event.cursor
       ticket=undefined
       return true
+    },(accepted,current)=>{
+      if(accepted)check(current-event.to<15000&&current<event.rescue)
+      return accepted
     })
   }
 
@@ -152,7 +165,7 @@ export function openBriefing(input:Options){
     compose(recipient:string){
       check(recipient===owner)
       ticket=undefined
-      return transaction((s,time)=>{
+      return transaction(s=>s,(s,time)=>{
         if(!pending(s,time).length)return null
         return ticket=Object.freeze({})
       })
@@ -162,7 +175,7 @@ export function openBriefing(input:Options){
       if(proof===null&&!ticket)return null
       check(ticket&&proof===ticket)
       ticket=undefined
-      return transaction((s,time)=>{
+      return transaction(s=>s,(s,time)=>{
         const entries=pending(s,time)
         if(!entries.length)return null
         const ar=language==='ar'

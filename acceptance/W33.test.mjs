@@ -192,6 +192,6 @@ test('PF31 P4 250k synthetic operation versions return the first 20 permitted ma
   allowed=false
   assert.deepEqual(find('invoice/21'),[])
   const warm=samples.toSorted((a,b)=>a-b)[94]
-  t.diagnostic(JSON.stringify({rows:rows.length,coldMs:cold,warmP95ms:warm,live:0}))
+  t.diagnostic(JSON.stringify({rows:rows.length,coldMs:cold,warmP95ms:warm,warmQueriesMs:samples,live:0}))
   assert.ok(cold<=750&&warm<=150)
 })

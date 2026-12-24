@@ -55,6 +55,7 @@ async function trial(root:string,input:string,sibling:string,mode:string,languag
   emit({guard:'local-io'})
   const session=createReportSession(root,(key,execute)=>{
     const owner=session.authority()
+    assert.ok(reviewCurrent(),'Repair teaching before dispatch')
     cut('reserved')
     if(mode==='revoked')assert.ok(owner.revokeGrant('grant-'+id).ok)
     const sent=owner.dispatch(key,permit=>{
@@ -68,10 +69,26 @@ async function trial(root:string,input:string,sibling:string,mode:string,languag
   const desktop=registry.issue(principal,'desktop'),inboxHandle=registry.issue(principal,'inbox')
   const thread=reportThread(root,session,()=>!!registry.lookup(desktop))
   const recovery=['recover','hold','resume','pending','forged','resume-revoked','resume-expired'].includes(mode)
+  const fields=(['file','combobox','button','submit'] as const).map((role,i)=>({
+    target:'control-'+(i+1),role,slot:i,revision:1}))
+  const teachingFile=join(root,'teach.sqlite')
+  // A later approval of identical text must not revive a previously blocked review.
+  function generation(db:DatabaseSync,version:string){
+    return db.prepare('SELECT generation FROM recipe_reviews WHERE workspace=? AND version=?')
+      .get(workspace,version)?.generation??0
+  }
+  function reviewCurrent(){
+    const db=new DatabaseSync(teachingFile)
+    try{
+      const pin=db.prepare('SELECT version,generation FROM report_reviews WHERE effect=?').get(effect)
+      if(typeof pin?.version!=='string'||pin.generation!==generation(db,pin.version))return false
+      const teach=new Teaching(db,workspace,()=>!!registry.lookup(desktop),()=>fields)
+      return teach.inspect(pin.version).graph.reviewSubmission===true
+    }catch{return false}
+    finally{db.close()}
+  }
   if(!recovery){
-    const db=new DatabaseSync(join(root,'teach.sqlite'))
-    const fields=(['file','combobox','button','submit'] as const).map((role,i)=>({
-      target:'control-'+(i+1),role,slot:i,revision:1}))
+    const db=new DatabaseSync(teachingFile)
     const teach=new Teaching(db,workspace,()=>!!registry.lookup(desktop),()=>fields)
     const events=(['upload','select','click','submit'] as const).map((kind,at)=>({
       kind,target:fields[at]!.target,at,value:'DENY-SIBLING-87'}))
@@ -86,6 +103,8 @@ async function trial(root:string,input:string,sibling:string,mode:string,languag
       return finish('repair')
     }
     assert.equal(teach.inspect(skill.skillVersionId).graph.reviewSubmission,true)
+    db.exec('CREATE TABLE report_reviews(effect TEXT PRIMARY KEY,version TEXT NOT NULL,generation INTEGER NOT NULL) STRICT')
+    db.prepare('INSERT INTO report_reviews VALUES(?,?,?)').run(effect,skill.skillVersionId,generation(db,skill.skillVersionId))
     db.close()
     const fixture=JSON.parse(fs.readFileSync(input,'utf8'))
     assert.deepEqual(fixture.event,{workspace:'w1',principal:'p1',channel:'local',id,revision:3,epoch:7})
@@ -134,6 +153,10 @@ async function trial(root:string,input:string,sibling:string,mode:string,languag
       }
       if(mode==='resume'){
         assert.equal(owner.effect(effect)?.state,'reserved')
+        if(!reviewCurrent()){
+          assert.ok(owner.revokeGrant('grant-'+id).ok)
+          return finish('repair')
+        }
         assert.ok(owner.grantUsable('grant-'+id)&&Date.now()<last.expires)
       }
       const result=session.run(mode==='resume'?'save':'recover',{...request,approvalExpires:last.expires})

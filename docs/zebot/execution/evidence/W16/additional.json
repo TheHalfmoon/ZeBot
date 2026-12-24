@@ -1,0 +1,18 @@
+{
+  "order": "W16",
+  "records": [
+    {
+      "id": "O04",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "surfaces/gui/src/components/ScheduledView.tsx",
+      "symbol": "ScheduledView",
+      "decision": "ADAPT",
+      "role": "primary",
+      "expected": "ff6d7161db1b7e84b51f091ab9dd9a73a682cb27",
+      "actual": "ff6d7161db1b7e84b51f091ab9dd9a73a682cb27"
+    }
+  ],
+  "unavailable": [],
+  "scope": "Pin comparison only. See order README for use and exclusions."
+}

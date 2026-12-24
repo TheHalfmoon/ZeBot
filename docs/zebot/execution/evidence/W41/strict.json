@@ -1,0 +1,40 @@
+{
+  "order": "W41",
+  "sourcePins": [
+    "C05",
+    "C10",
+    "C43"
+  ],
+  "localBlobMatches": [
+    "C05",
+    "C10",
+    "C43",
+    "AD",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "AD",
+    "AD",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "R035",
+    "ZB",
+    "ZB",
+    "ZB",
+    "R022",
+    "R022",
+    "R022",
+    "R022",
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "unavailable": [],
+  "imports": 7
+}

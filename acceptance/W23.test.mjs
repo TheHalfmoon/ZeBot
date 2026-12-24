@@ -16,7 +16,7 @@ function fixture(){
     ['bad',{revision:1,pages:[{}]}]
   ])
   let allowed=true
-  const owner=openResearch({workspace:'demo',profile:'alice',authorize:()=>allowed,source:id=>docs.get(id)??null})
+  const owner=openResearch({workspace:'demo',profile:'alice',generation:()=>1,authorize:()=>allowed,source:id=>docs.get(id)??null})
   return {owner,docs,revoke(){allowed=false}}
 }
 const target=(claim,source,page=1,line=1)=>({claim,source,page,line})
@@ -40,12 +40,47 @@ test('PI09 a later lookup cannot release earlier erased, revised or overwritten 
   for(const mutate of [docs=>docs.delete('north'),docs=>docs.get('north').revision++,
     docs=>docs.get('north').pages[0]='2026-02-03 SAR 900']){
     const {docs}=fixture()
-    const owner=openResearch({workspace:'demo',profile:'alice',authorize:()=>true,source:id=>{
+    const owner=openResearch({workspace:'demo',profile:'alice',generation:()=>1,authorize:()=>true,source:id=>{
       if(id==='south')mutate(docs)
       return docs.get(id)
     }})
     assert.throws(()=>owner.export(quote),/Research unavailable/)
   }
+})
+test('PI09 erasure during the last verification pass blocks every release path',()=>{
+  for(const operation of ['build','reopen','export']){
+    const {docs}=fixture()
+    let version=1,reads=0
+    const owner=openResearch({workspace:'demo',profile:'alice',generation:()=>version,authorize:()=>true,
+      source:id=>{
+        if(id==='south'&&++reads===2){docs.delete('north');version++}
+        return docs.get(id)
+      }})
+    const plan={question:'Total',targets:[target('n','north'),target('s','south')]}
+    const prior=fixture().owner.build(plan)
+    assert.throws(()=>owner[operation](plan,prior),/Research unavailable/)
+    assert.equal(reads,2)
+    const rebuilt=owner.build(plan)
+    assert.deepEqual(rebuilt.spans.map(s=>s.source),['south'])
+    assert.deepEqual(rebuilt.subtotals,[{unit:'SAR',minor:4175}])
+  }
+})
+test('PI09 stale handoff stays invalid after restoring identical bytes and revision',()=>{
+  const {docs}=fixture()
+  let version=1
+  const access={workspace:'demo',profile:'alice',source:id=>docs.get(id),authorize:()=>true}
+  for(const generation of [undefined,()=>-1,()=>NaN,()=>Number.MAX_SAFE_INTEGER+1])
+    assert.throws(()=>openResearch({...access,generation}).build(scan),/Research unavailable/)
+  const owner=openResearch({...access,generation:()=>version})
+  const prior=owner.build(scan)
+  const backup=docs.get('scan')
+  docs.delete('scan')
+  version++
+  assert.equal(owner.build(scan).spans.length,0)
+  docs.set('scan',backup)
+  version++
+  assert.throws(()=>owner.reopen(scan,prior),/Research unavailable/)
+  assert.notEqual(owner.build(scan).digest,prior.digest)
 })
 test('T06 AW23 preserves contradictory prices, dated units and missing references',()=>{
   const {owner}=fixture()
@@ -122,7 +157,7 @@ test('PB04 PI09 current authority rejects a stale handoff and erased backup, pre
   docs.get('scan').pages[0]='SAR 0.30\nSAR 0.20'
   assert.throws(()=>owner.reopen(plan,old))
   docs.get('scan').pages[0]='SAR 0.10\nSAR 0.20'
-  const other=openResearch({workspace:'demo',profile:'bob',authorize:()=>true,source:id=>docs.get(id)})
+  const other=openResearch({workspace:'demo',profile:'bob',generation:()=>1,authorize:()=>true,source:id=>docs.get(id)})
   assert.throws(()=>other.reopen(plan,old))
   docs.set('scan',{revision:2,pages:['SAR 0.15\nSAR 0.20','SAR 2?.50']})
   assert.throws(()=>owner.reopen(plan,old))

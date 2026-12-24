@@ -127,7 +127,7 @@
       "blob": "fc066fc2f2631a4526a0644799b6b626a6fa6231",
       "symbol": "teachDraft",
       "strategy": "copy",
-      "disposition": "reviewed for W07 synthetic teaching only"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C02": {
       "key": "ZB",
@@ -145,7 +145,7 @@
       "blob": "cdf87bd86a0e823af50bd0641771f3d207ef2c45",
       "symbol": "DevicePlanner",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C04": {
       "key": "ZB",
@@ -154,7 +154,7 @@
       "blob": "ee348d80693388905fa212402e22c0c09e868690",
       "symbol": "createWatch",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C05": {
       "key": "ZB",
@@ -172,7 +172,7 @@
       "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
       "symbol": "labWallet",
       "strategy": "copy",
-      "disposition": "not admitted"
+      "disposition": "frozen synthetic lab only, see adaptations"
     },
     "C07": {
       "key": "ZB",
@@ -181,7 +181,7 @@
       "blob": "b7c4a342e992b2d3fb22af8530b41f7328b5d718",
       "symbol": "experiment",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C08": {
       "key": "ZB",
@@ -244,7 +244,7 @@
       "blob": "c20a76125e06431a708ad635eb47947e5add8069",
       "symbol": "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES",
       "strategy": "extract",
-      "disposition": "reviewed for W02 synthetic host only"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C15": {
       "key": "ZB",
@@ -262,7 +262,7 @@
       "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
       "symbol": "reconcileOrphanedRunReceipts",
       "strategy": "extract",
-      "disposition": "W02 synthetic host and W18 synthetic reconciliation only"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C17": {
       "key": "ZB",
@@ -505,7 +505,7 @@
       "blob": "5ee7d4210eacd0273c9f3f0532e939c0fbefee7b",
       "symbol": "sha256_file_hex",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C44": {
       "key": "R036",
@@ -514,7 +514,7 @@
       "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
       "symbol": "TERMINAL_RUN_STATUSES",
       "strategy": "adapt",
-      "disposition": "reviewed for W07 synthetic teaching only"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C45": {
       "key": "R001",
@@ -1263,6 +1263,366 @@
       "notice": "apps/mobile/README.md",
       "tests": [
         "W35.test.mjs"
+      ]
+    },
+    {
+      "unit": "C14",
+      "key": "ZB",
+      "order": "W10",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "blob": "c20a76125e06431a708ad635eb47947e5add8069",
+      "symbols": [
+        "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES"
+      ],
+      "destination": "tests/vertical/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Rehearse recovery with independent receipt checks.",
+      "notice": "tests/vertical/README.md",
+      "tests": [
+        "W10.test.mjs"
+      ]
+    },
+    {
+      "unit": "C16",
+      "key": "ZB",
+      "order": "W10",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
+      "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
+      "symbols": [
+        "reconcileOrphanedRunReceipts"
+      ],
+      "destination": "tests/vertical/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Rehearse recovery with independent receipt checks.",
+      "notice": "tests/vertical/README.md",
+      "tests": [
+        "W10.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W10",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "tests/vertical/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Rehearse recovery with independent receipt checks.",
+      "notice": "tests/vertical/README.md",
+      "tests": [
+        "W10.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W15",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "packages/catalog/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reconcile rows and permission scopes without enabling a binding.",
+      "notice": "packages/catalog/README.md",
+      "tests": [
+        "W15.test.mjs"
+      ]
+    },
+    {
+      "unit": "C61",
+      "key": "R022",
+      "order": "W15",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+      "symbols": [
+        "catalogItem"
+      ],
+      "destination": "packages/catalog/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reconcile rows and permission scopes without enabling a binding.",
+      "notice": "packages/catalog/README.md",
+      "tests": [
+        "W15.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W16",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "packages/briefing/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind owned delta feeds and calendar intervals.",
+      "notice": "packages/briefing/README.md",
+      "tests": [
+        "W16.test.mjs"
+      ]
+    },
+    {
+      "unit": "C76",
+      "key": "ZB",
+      "order": "W16",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
+      "symbols": [
+        "nextScheduledRunAt|isMissedFixedTimeRun"
+      ],
+      "destination": "packages/briefing/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind owned delta feeds and calendar intervals.",
+      "notice": "packages/briefing/README.md",
+      "tests": [
+        "W16.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W17",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "packages/channels/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt the source watch to a signed synthetic channel.",
+      "notice": "packages/channels/README.md",
+      "tests": [
+        "W17.test.mjs"
+      ]
+    },
+    {
+      "unit": "C01",
+      "key": "ZB",
+      "order": "W22",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/TeachDraft.ts",
+      "blob": "fc066fc2f2631a4526a0644799b6b626a6fa6231",
+      "symbols": [
+        "teachDraft"
+      ],
+      "destination": "apps/skills/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Check reviewed skill versions, capability scope and preview.",
+      "notice": "apps/skills/README.md",
+      "tests": [
+        "W22.test.mjs"
+      ]
+    },
+    {
+      "unit": "C44",
+      "key": "R036",
+      "order": "W22",
+      "commit": "0b0d7173e653419cb79e87c6c4887b467b7fe587",
+      "path": "ui/src/lib/skill-studio.ts",
+      "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
+      "symbols": [
+        "TERMINAL_RUN_STATUSES"
+      ],
+      "destination": "apps/skills/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Check reviewed skill versions, capability scope and preview.",
+      "notice": "apps/skills/README.md",
+      "tests": [
+        "W22.test.mjs"
+      ]
+    },
+    {
+      "unit": "C07",
+      "key": "ZB",
+      "order": "W23",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-research.mjs",
+      "blob": "b7c4a342e992b2d3fb22af8530b41f7328b5d718",
+      "symbols": [
+        "experiment"
+      ],
+      "destination": "packages/research/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound experiments and reconstruct the evidence for comparison.",
+      "notice": "packages/research/README.md",
+      "tests": [
+        "W23.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W23",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "packages/research/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound experiments and reconstruct the evidence for comparison.",
+      "notice": "packages/research/README.md",
+      "tests": [
+        "W23.test.mjs"
+      ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W25",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "labs/wallet/zebot-zecard-lab.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Retain frozen local lab and adapt aggregate reservation limits.",
+      "notice": "labs/wallet/README.md",
+      "tests": [
+        "W25.test.mjs"
+      ]
+    },
+    {
+      "unit": "C11",
+      "key": "ZB",
+      "order": "W25",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+      "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+      "symbols": [
+        "ModelRouteBudgetTracker"
+      ],
+      "destination": "labs/wallet/ledger.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Retain frozen local lab and adapt aggregate reservation limits.",
+      "notice": "labs/wallet/README.md",
+      "tests": [
+        "W25.test.mjs"
+      ]
+    },
+    {
+      "unit": "C44",
+      "key": "R036",
+      "order": "W33",
+      "commit": "0b0d7173e653419cb79e87c6c4887b467b7fe587",
+      "path": "ui/src/lib/skill-studio.ts",
+      "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
+      "symbols": [
+        "TERMINAL_RUN_STATUSES"
+      ],
+      "destination": "packages/connector-kit/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Admit reviewed fixture manifests and reject withdrawn digests.",
+      "notice": "packages/connector-kit/README.md",
+      "tests": [
+        "W33.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W33",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "packages/connector-kit/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Admit reviewed fixture manifests and reject withdrawn digests.",
+      "notice": "packages/connector-kit/README.md",
+      "tests": [
+        "W33.test.mjs"
+      ]
+    },
+    {
+      "unit": "C05",
+      "key": "ZB",
+      "order": "W41",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/VoiceFleet.ts",
+      "blob": "3998535a5290d53fba86724e202be1989d6cc4d4",
+      "symbols": [
+        "phrases"
+      ],
+      "destination": "packages/speech/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W20 and verify pinned local speech assets.",
+      "notice": "packages/speech/README.md",
+      "tests": [
+        "W41.test.mjs"
+      ]
+    },
+    {
+      "unit": "C10",
+      "key": "ZB",
+      "order": "W41",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/client-runtime/src/voice-input/controller.ts",
+      "blob": "968ae7b215e5358f3c59f0b5a456430333d85d4e",
+      "symbols": [
+        "VoiceInputController"
+      ],
+      "destination": "packages/speech/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W20 and verify pinned local speech assets.",
+      "notice": "packages/speech/README.md",
+      "tests": [
+        "W41.test.mjs"
+      ]
+    },
+    {
+      "unit": "C43",
+      "key": "R041",
+      "order": "W41",
+      "commit": "3945fed6b713da23c0ec954b3a95234ff41dd8df",
+      "path": "crates/wispral-speech/src/lib.rs",
+      "blob": "5ee7d4210eacd0273c9f3f0532e939c0fbefee7b",
+      "symbols": [
+        "sha256_file_hex"
+      ],
+      "destination": "packages/speech/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W20 and verify pinned local speech assets.",
+      "notice": "packages/speech/README.md",
+      "tests": [
+        "W41.test.mjs"
+      ]
+    },
+    {
+      "unit": "C03",
+      "key": "ZB",
+      "order": "W42",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DevicePlanner.ts",
+      "blob": "cdf87bd86a0e823af50bd0641771f3d207ef2c45",
+      "symbols": [
+        "DevicePlanner"
+      ],
+      "destination": "apps/executor/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind a synthetic seat to a verified plan and veto stale input.",
+      "notice": "apps/executor/README.md",
+      "tests": [
+        "W42.test.mjs"
       ]
     }
   ],

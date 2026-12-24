@@ -1,0 +1,170 @@
+✔ T01 L05 V01 V03 two controllers and one independently reopened report en (1318.1777ms)
+ℹ {"mode":"normal","state":"verified","connections":0,"reads":11,"writes":1,"deliveries":0}
+✔ T01 L05 V01 V03 two controllers and one independently reopened report ar (1258.0608ms)
+ℹ {"mode":"normal","state":"verified","connections":0,"reads":11,"writes":1,"deliveries":0}
+✔ AW10 T12 V02 cut before-decision (1812.8101ms)
+ℹ {"mode":"before-decision","state":"before-decision","connections":0,"reads":2,"writes":0,"deliveries":0}
+ℹ {"mode":"pending","state":"pending","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut reserved (2862.7426ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"verified","connections":0,"reads":102,"writes":1,"deliveries":100}
+✔ AW10 T12 V02 cut consumed (1502.6553ms)
+ℹ {"mode":"consumed","state":"consumed","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"hold","state":"unknown","connections":0,"reads":1,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut written (2218.4585ms)
+ℹ {"mode":"written","state":"written","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut receipt (2278.3249ms)
+ℹ {"mode":"receipt","state":"receipt","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut verified (2565.8338ms)
+ℹ {"mode":"verified","state":"verified","connections":0,"reads":7,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal drift (298.1668ms)
+ℹ {"mode":"drift","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal revoked (900.3705ms)
+ℹ {"mode":"revoked","state":"refused","connections":0,"reads":6,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal old (915.9492ms)
+ℹ {"mode":"old","state":"refused","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal offline (767.5162ms)
+ℹ {"mode":"offline","state":"deferred","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal expired (784.6086ms)
+ℹ {"mode":"expired","state":"expired","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal stop (884.984ms)
+ℹ {"mode":"stop","state":"stopped","connections":0,"reads":5,"writes":0,"deliveries":0}
+✔ PA11 unsent claim remains stopped after resume-revoked (1994.2867ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume-revoked","state":"refused","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ PA11 unsent claim remains stopped after resume-expired (2224.8625ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume-expired","state":"refused","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ T04 PA11 reserved teaching drift blocks unsent recovery (1325.8423ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ T04 PA11 reserved teaching replacement blocks unsent recovery (1307.8066ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ T04 PA11 reserved teaching reapproval blocks unsent recovery (1323.9093ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ V09 missing independent lookup keeps the original target held without retry (1394.8366ms)
+ℹ {"mode":"written","state":"written","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"hold","state":"unknown","connections":0,"reads":1,"writes":0,"deliveries":100}
+✔ V10 PN10 successful receipt cannot prove a forged 9501 total (1478.3204ms)
+ℹ {"mode":"receipt","state":"receipt","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"forged","state":"failed","connections":0,"reads":2,"writes":0,"deliveries":100}
+✔ AW15 frozen identities, scopes, translations and family units (545.6537ms)
+✔ Q18, Q20 interrupted raw enumeration, loop, resume and signed terminal (12.5828ms)
+✔ Q19 region exclusions and vanished API retain source identities (3.8521ms)
+✔ Q19 signed deletion survives replay and revoked bindings cannot restart (3.0901ms)
+✔ Q18 a complete but differently filtered export cannot replace history or manufacture vanished rows (5.4009ms)
+✔ PF35–38 distinct operation versions with independent evidence levels (1.1806ms)
+✔ PF34 signed catalog, scoped selection, drift and revocation (2938.8183ms)
+ℹ {"rows":250000,"coldQueryMs":13.969099999999798,"warmQueriesMs":[20.91449999999986,10.613599999999678,11.281499999999596,13.51449999999977,12.903499999999894,18.289100000000417,14.996999999999844,11.803600000000188,8.507700000000114,9.048499999999876,10.085099999999784,7.52330000000029,8.717800000000352,8.941200000000208,8.457899999999881,9.341899999999896,9.543500000000222,9.87519999999995,10.222800000000007,9.51929999999993,10.87310000000025,9.731600000000071,10.581499999999778,12.675600000000031,8.814800000000105,7.549099999999726,12.188599999999951,11.579999999999927,12.561400000000049,7.719299999999748,7.79740000000038,9.871900000000096,10.156099999999697,10.42679999999973,9.665700000000015,9.161200000000008,9.710300000000188,13.046100000000024,11.215500000000247,8.57549999999992,12.350199999999859,8.968799999999646,10.113100000000031,9.061699999999746,8.756800000000112,9.9378999999999,11.599300000000312,9.929999999999836,11.927100000000337,12.876600000000053,9.821900000000369,9.667599999999766,13.570400000000063,11.94459999999981,10.9695999999999,8.475300000000061,9.324599999999919,15.447299999999814,16.02529999999979,8.7192,13.267899999999827,13.769600000000082,10.97970000000032,11.302700000000186,12.95779999999968,12.736599999999726,10.390900000000329,10.423099999999977,9.910600000000159,11.541000000000167,10.103100000000268,8.384600000000319,11.117999999999938,9.9679000000001,9.619400000000041,8.68119999999999,7.96080000000029,9.233999999999924,9.407300000000305,9.240099999999984,13.518299999999726,9.976400000000012,9.269600000000082,8.551500000000033,9.628000000000156,8.817000000000007,10.137699999999768,9.556600000000344,8.01509999999962,9.685299999999643,9.628000000000156,8.467200000000048,10.318900000000212,8.86220000000003,9.440299999999752,10.992799999999988,11.818299999999908,11.380400000000009,10.939699999999903,14.25189999999975],"live":0}
+ℹ First query 14.0 ms, warm p95 14.3 ms
+✔ T02 AW16 unchanged stock, answered mail and repeated calendar reminders yield one update after the DST fold (70.486ms)
+✔ PE06 PE07 PM11–13 only fresh signed and scoped changes reach one recipient (24.9912ms)
+✔ PN01 PN02 five updates and three local preparation drafts once, zero sends (21.6158ms)
+✔ Q07 revoke before display invalidates content across reconnect and rejects a different account (26.1121ms)
+✔ W16 pause keeps the cursor, a later quiet check preserves missed intervals and rescue deadline (45.85ms)
+✔ W16 corrected changes replace held previews and expired observations never reach the brief (24.1614ms)
+✔ W16 a fresh envelope cannot refresh an old observation and rewinding the clock cannot reopen it (13.7071ms)
+✔ PE06 PE07 final authorization cannot extend observation freshness or rewind it on restart (22.9956ms)
+✔ AW16 final authorization crosses calendar boundary (25.4779ms)
+✔ AW16 final authorization crosses rescue boundary (22.3764ms)
+✔ AW16 final authorization crosses quiet boundary (32.6526ms)
+✔ W16 desktop follow-up brief stays local, chronological and bilingual (4.0781ms)
+✔ T11 replay after restart produces one simulation and edits invalidate it (43.4137ms)
+✔ AW17 PX04 signed author, channel, audience, freshness, forwarded and hostile input (58.5605ms)
+✔ PM01 two profiles, changed source, delivery ACL, deletion, restart and disconnect (71.1997ms)
+✔ T11 pre-create edits, stale quote on reopen, clock rewind and expired lease (49.3265ms)
+✔ AW17 late enqueue is retired and its clock survives restart (31.8691ms)
+✔ AW17 late message is retired and its clock survives restart (31.2871ms)
+✔ AW17 late price is retired and its clock survives restart (30.7641ms)
+✔ AW17 late lease is retired and its clock survives restart (31.9011ms)
+✔ AW17 late permit is retired and its clock survives restart (32.8858ms)
+✔ AW17 late lookup error is retired and its clock survives restart (37.4837ms)
+✔ T11 timely private delivery reports elapsed feed lookup time (26.9925ms)
+✔ P6 local alert enqueue for four bots and two accounts (593.2638ms)
+ℹ {"events":100,"enqueueP95ms":8.752700000000004,"orders":0}
+✔ PJ07 PJ09 scoped typed lesson round trip and first submit boundary (94.2974ms)
+✔ AW22 PN15 malicious update halts, signed restore requires fresh review (119.1952ms)
+✔ PJ10 PJ11 PJ17 import drift, changed submit, unsupported node and manual repair (131.034ms)
+✔ PN15 reopen retains signed history without a grant and rollback rechecks bindings (105.2483ms)
+✔ AV3-20 W09 weekly fixture offers, paused cleanup retains version and asks for review (142.6725ms)
+✔ AV3-20 replaced weekly activation requires explicit rebind even after confirmation (132.0065ms)
+✔ W22 changed submit control retires list review and linked schedule before polling (92.4269ms)
+✔ W22 cleanup independently checks live bindings, signature and grant epoch (282.3831ms)
+✔ W22 reopening fences all stale mutators and preserves the current schedule and grant (168.5523ms)
+✔ W22 a second SQLite owner taking over during review blocks the old approval (80.1682ms)
+✔ AW23 locator hashes the complete UTF-8 page and signed zero survives JSON handoff (7.4418ms)
+✔ PI09 a later lookup cannot release earlier erased, revised or overwritten evidence (4.5733ms)
+✔ PI09 erasure during the last verification pass blocks every release path (1.3993ms)
+✔ PI09 stale handoff stays invalid after restoring identical bytes and revision (1.8624ms)
+✔ T06 AW23 preserves contradictory prices, dated units and missing references (1.4336ms)
+✔ T06 expired, undated and invalid dates cannot substantiate a current comparison (0.6297ms)
+✔ T16 AW23 independent workbook and slide reopen links exact cents, flagged digit and safe edits (105.4521ms)
+✔ PB04 PI09 current authority rejects a stale handoff and erased backup, preserves annotations on correction (2.0169ms)
+✔ PK04 PK05 frozen score rejects metric drift and reproduces an improvement without publishing (1.5138ms)
+✔ W25 frozen C06 simulator preserves the original inclusive single-ticket baseline (3.8382ms)
+✔ PL01 PL02 PL05–13 fee-inclusive ceilings, alias, merchant, quantity and exclusive time (186.8249ms)
+✔ AW25 separate SQLite connections race one business intent (184.3823ms)
+✔ AW25 separate SQLite connections race two offers under one shared card cap (173.6519ms)
+✔ PB07 a permitted caller cannot reserve another actor’s quote (19.5771ms)
+✔ PB07 profile and task authority, challenge interruption, freeze and expiry (33.5866ms)
+✔ AW25 unknown charge survives freeze, expiry and reopen. Missing ticket requires dispute and confirmed refund (55.2039ms)
+✔ W25 final absence alone can release submitted funds. Overcapture posts the full discrepancy (43.0086ms)
+✔ W25 issuer reference replay, seller mismatch and cumulative capture across an interrupted challenge (43.1225ms)
+✔ W25 per-instrument revocation persists and cannot move the mandate to a different card (19.7606ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (742.7913ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (365.7853ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (650.3089ms)
+✔ W19 reviewed counter targets only its original installation and exact active grant (355.6298ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5320.4602ms)
+✔ W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy (1302.4194ms)
+✔ W12 memory file authority stays outside renderer commands and expires before owner access (5325.2903ms)
+✔ W30 a correction survives loss of the controller without sending or overwriting either original draft (1076.2286ms)
+✔ W23 compare only complete reviewed bytes, preserve draft and retire removed sources (376.1183ms)
+✔ AW33 PF07 offline custom resource, independent W13 readback, access loss and removal (50.8428ms)
+✔ AW33 PF29 publisher switch, missing digest, mutation and deleted registry rows fence old reviews (26.7324ms)
+✔ AW33 unrelated tombstones preserve installed releases and quarantine permits removal (82.1061ms)
+✔ PF07 scoped source census, separate same-label profiles and persistent revocation (66.3971ms)
+ℹ {"census":[{"unit":"C44","source":"R036","pin":"matched","live":"unavailable offline"},{"unit":"C58","source":"R074","pin":"matched","live":"unavailable offline"},{"unit":"C59","source":"R074","pin":"matched","live":"unavailable offline"},{"unit":"C60","source":"R022","pin":"matched","live":"unavailable offline"},{"unit":"C69","source":"R192","pin":"matched","live":"unavailable offline"}],"fixturePasses":1,"live":0}
+✔ PF28 version-bound review, permission delta, no downgrade and explicit digest withdrawal (31.4568ms)
+✔ PF32 isolated data-only adapter rejects signed executable fields, oversized payloads, quota bypass and clock rewind (39.4698ms)
+✔ PF31 P4 250k synthetic operation versions return the first 20 permitted matches without exposing blocked entries (198.8471ms)
+ℹ {"rows":250000,"coldMs":97.31150000000002,"warmP95ms":0.022600000000011278,"warmQueriesMs":[0.03049999999996089,0.011300000000005639,0.010400000000004184,0.012500000000045475,0.011399999999980537,0.012500000000045475,0.011099999999942156,0.011499999999955435,0.011500000000069122,0.011899999999968713,0.011700000000018917,0.01169999999990523,0.044199999999932515,0.010400000000004184,0.009699999999952524,0.026900000000068758,0.011499999999955435,0.00940000000002783,0.009300000000052933,0.00909999999998945,0.008900000000039654,0.00760000000002492,0.008299999999962893,0.009599999999977626,0.022600000000011278,0.008600000000001273,0.009399999999914144,0.008500000000026375,0.008900000000039654,0.026399999999966894,0.007500000000050022,0.00659999999993488,0.006700000000023465,0.006499999999959982,0.006500000000073669,0.006700000000023465,0.00659999999993488,0.006799999999998363,0.008299999999962893,0.006600000000048567,0.006300000000010186,0.006700000000023465,0.006700000000023465,0.009300000000052933,0.005499999999983629,0.00580000000002201,0.0049999999999954525,0.0050999999999703505,0.005100000000084037,0.004699999999957072,0.00479999999993197,0.005899999999996908,0.006500000000073669,0.005899999999996908,0.006900000000086948,0.005599999999958527,0.005999999999971806,0.006899999999973261,0.006300000000010186,0.006300000000010186,0.006699999999909778,0.0061000000000603904,0.0061000000000603904,0.006500000000073669,0.007500000000050022,0.006200000000035288,0.006499999999959982,0.005700000000047112,0.005400000000008731,0.005599999999958527,0.005799999999908323,0.006200000000035288,0.006499999999959982,0.005999999999971806,0.00580000000002201,0.006900000000086948,0.0061999999999216016,0.005700000000047112,0.006700000000023465,0.006200000000035288,0.005899999999996908,0.0061000000000603904,0.006399999999985084,0.00580000000002201,0.0059000000001105946,0.00580000000002201,0.006500000000073669,0.006300000000010186,0.005999999999971806,0.006399999999985084,0.00659999999993488,0.006300000000010186,0.00659999999993488,0.006699999999909778,0.0061000000000603904,0.006499999999959982,0.006200000000035288,0.005999999999971806,0.024900000000002365,0.005700000000047112],"live":0}
+✔ AW41 PH02 local asset tail, denied permission, echo and both wake gates block capture (5.5768ms)
+✔ AW41 PH01–04 mixed correction interrupts playback and supersedes incomplete targets (3.3388ms)
+✔ W41 typed phrases have no Stop or inferred negation and cannot target an unlisted seat (0.32ms)
+✔ AW41 PH09–16 consent, equipment and mute retire live frames and preserve exact captions (5.3959ms)
+✔ T03 final desktop correction stops both seats with no automatic handback (3.9397ms)
+✔ AV3-11 PH14 only the edited voice changes in a bilingual team (1.6989ms)
+✔ PD19 target readback and independent W19 status receipt stop on focus change or takeover (21.8576ms)
+✔ PD19 a changed focus or substituted peer during a probe suppresses the receipt (6.8408ms)
+✔ T18 only the approved calendar specialist can supply a private Arabic work event (29.5065ms)
+✔ W41 explicit final correction and interruption · laptops (0.9813ms)
+✔ W41 explicit final correction and interruption · phones (0.514ms)
+✔ W41 explicit final correction and interruption · desktop (0.4923ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix windows (28.5685ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix macos (9.5847ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix wayland (7.0578ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix x11 (9.3312ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix browser (12.7752ms)
+✔ AW42 exact foreground and origin rechecked at use, protected fields never requested (61.6653ms)
+✔ PD16 PD17 PD18 Guide on stale files, unavailable portals and unsupported fallback (4.3693ms)
+✔ AW42 pointer motion inside grant recheck inhibits outstanding dispatch before the counter changes (8.7664ms)
+ℹ synthetic veto ms 0.035
+✔ PA13 PD23 PD24 pointer veto, lost response and independent handback without stale input (20.692ms)
+✔ AW42 expired preview, key loss, epoch change, revocation and copied proof fail closed (20.2756ms)
+✔ PA13 takeover cancels pending report and stale approval cannot recreate it (9.7476ms)
+✔ PD23 PD24 lost acknowledgement holds report dependency through reconnect and independent background verification (19.0291ms)
+✔ PD24 background report refuses lost consent, target replacement and stale grant (43.3284ms)
+ℹ tests 122
+ℹ suites 0
+ℹ pass 122
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57074.4016

@@ -8,6 +8,7 @@ import {mkdtempSync,mkdirSync,rmSync,readFileSync,writeFileSync,readdirSync} fro
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {Reader} from '../apps/owner/reader.ts'
+import {Teaching} from '../packages/teach/index.ts'
 
 const bytes=readFileSync('fixtures/report-01.json'),vector=JSON.parse(bytes)
 assert.deepEqual(bytes,readFileSync('docs/zebot/implementation-v1/trial-vectors.json'))
@@ -62,7 +63,7 @@ function setup(t){
       }
     }finally{reader.close()}
   }
-  return {run,file,reports,observe,decisions}
+  return {run,file,reports,observe,decisions,teaching:join(root,'teach.sqlite')}
 }
 for(const language of ['en','ar'])test('T01 L05 V01 V03 two controllers and one independently reopened report '+language,t=>{
   const f=setup(t)
@@ -111,6 +112,34 @@ for(const mode of ['resume-revoked','resume-expired'])test('PA11 unsent claim re
   const result=f.run(mode)
   assert.equal(result.state,'refused')
   assert.equal(result.deliveries,100)
+  f.observe(0,0)
+})
+for(const fault of ['drift','replacement','reapproval'])test('T04 PA11 reserved teaching '+fault+' blocks unsent recovery',t=>{
+  const f=setup(t)
+  f.run('reserved',86)
+  const db=new DatabaseSync(f.teaching)
+  try{
+    const fields=['file','combobox','button','submit'].map((role,slot)=>({
+      role,slot,target:'control-'+(slot+1),revision:1}))
+    const teach=new Teaching(db,'report-workspace',()=>true,()=>fields)
+    const version=teach.status().skillVersionId
+    if(fault!=='replacement'){
+      fields[1].slot=5
+      assert.throws(()=>teach.inspect(version),/review/)
+      fields[1].slot=1
+    }
+    if(fault!=='drift'){
+      const actions=fault==='replacement'?['upload','select']:['upload','select','click']
+      const lesson=teach.capture([...actions.map((kind,at)=>({kind,at,target:fields[at].target})),
+        {kind:'submit',at:3,target:'control-4'}])
+      teach.approve(lesson.skillVersionId)
+      assert.equal(lesson.skillVersionId===version,fault==='reapproval')
+    }
+  }finally{db.close()}
+  const result=f.run('resume')
+  assert.equal(result.state,'repair')
+  assert.equal(result.reads,0)
+  assert.equal(result.writes,0)
   f.observe(0,0)
 })
 test('V09 missing independent lookup keeps the original target held without retry',t=>{

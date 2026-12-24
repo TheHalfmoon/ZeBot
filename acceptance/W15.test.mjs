@@ -128,14 +128,15 @@ test('PF34 signed catalog, scoped selection, drift and revocation', t=>{
   reviewed.set('id0','2')
   const search=()=>c.search('calendar list',context.binding,'large',reviewed)
   const timings=[]
-  for(let i=0;i<21;i++){
+  for(let i=0;i<101;i++){
     const start=performance.now()
     const found=search()
     timings.push(performance.now()-start)
     assert.equal(found.length,20)
     assert.equal(found[0].id,'id249970')
   }
-  const cold=timings.shift(), warm=timings.sort((a,b)=>a-b)[18]
+  const cold=timings.shift(), warm=timings.toSorted((a,b)=>a-b)[94]
+  t.diagnostic(JSON.stringify({rows:250000,coldQueryMs:cold,warmQueriesMs:timings,live:0}))
   t.diagnostic('First query '+cold.toFixed(1)+' ms, warm p95 '+warm.toFixed(1)+' ms')
   assert.ok(cold<=750 && warm<=150)
   assert.deepEqual(c.search('calendar','wrong','large',reviewed),[])

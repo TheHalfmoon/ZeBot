@@ -1,0 +1,207 @@
+{
+  "phase": "actions",
+  "started": "2026-12-24T12:38:24.155Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T12:38:24.668Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T12:38:24.670Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "installed speech languages",
+      "at": "2026-12-24T12:38:26.972Z",
+      "lang": "en",
+      "voice": [
+        "en-US"
+      ],
+      "image": "chat-actions-voice-en.png"
+    },
+    {
+      "step": "typed correction, preview only",
+      "at": "2026-12-24T12:38:27.330Z",
+      "lang": "en",
+      "image": "chat-actions-corrected-en.png"
+    },
+    {
+      "step": "keyboard shortcuts",
+      "at": "2026-12-24T12:38:27.669Z",
+      "lang": "en",
+      "image": "chat-actions-shortcuts-en.png"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.673Z",
+      "lang": "en",
+      "digit": 1,
+      "target": "chatSearch"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.742Z",
+      "lang": "en",
+      "digit": 2,
+      "target": "new chat"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.764Z",
+      "lang": "en",
+      "digit": 3,
+      "target": "chatName"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.780Z",
+      "lang": "en",
+      "digit": 4,
+      "target": "chatRefresh"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.797Z",
+      "lang": "en",
+      "digit": 5,
+      "target": "teamClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.820Z",
+      "lang": "en",
+      "digit": 6,
+      "target": "memoryClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.836Z",
+      "lang": "en",
+      "digit": 7,
+      "target": "connectionClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.854Z",
+      "lang": "en",
+      "digit": 8,
+      "target": "deviceClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.868Z",
+      "lang": "en",
+      "digit": 9,
+      "target": "chatRename"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:27.913Z",
+      "lang": "en",
+      "digit": 0,
+      "target": "language"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T12:38:27.915Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "installed speech languages",
+      "at": "2026-12-24T12:38:30.016Z",
+      "lang": "ar",
+      "voice": [
+        "en-US"
+      ],
+      "image": "chat-actions-voice-ar.png"
+    },
+    {
+      "step": "typed correction, preview only",
+      "at": "2026-12-24T12:38:32.378Z",
+      "lang": "ar",
+      "image": "chat-actions-corrected-ar.png"
+    },
+    {
+      "step": "keyboard shortcuts",
+      "at": "2026-12-24T12:38:33.706Z",
+      "lang": "ar",
+      "image": "chat-actions-shortcuts-ar.png"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.710Z",
+      "lang": "ar",
+      "digit": 1,
+      "target": "chatSearch"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.775Z",
+      "lang": "ar",
+      "digit": 2,
+      "target": "new chat"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.809Z",
+      "lang": "ar",
+      "digit": 3,
+      "target": "chatName"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.825Z",
+      "lang": "ar",
+      "digit": 4,
+      "target": "chatRefresh"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.841Z",
+      "lang": "ar",
+      "digit": 5,
+      "target": "teamClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.869Z",
+      "lang": "ar",
+      "digit": 6,
+      "target": "memoryClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.886Z",
+      "lang": "ar",
+      "digit": 7,
+      "target": "connectionClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.907Z",
+      "lang": "ar",
+      "digit": 8,
+      "target": "deviceClose"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.924Z",
+      "lang": "ar",
+      "digit": 9,
+      "target": "chatRename"
+    },
+    {
+      "step": "two chords",
+      "at": "2026-12-24T12:38:33.934Z",
+      "lang": "ar",
+      "digit": 0,
+      "target": "language"
+    }
+  ],
+  "completed": true
+}

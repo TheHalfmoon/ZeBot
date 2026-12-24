@@ -1,3 +1,7 @@
+# Integrated local recovery and owner controls
+
+[Packaged correction and 122 checks](desktop-01451/README.md) passed. Run the detached Windows suite from desktop-01444/README.md at this revision and recheck synthetic gates. W23 protected source and scoring integration plus W35 scoped intent remain in progress. Use status.json for current dependencies. No native or production qualification.
+
 # Windows 0.14.51-dev · voice dialog recovery
 
 [675 clean Windows tests](desktop-01449/qualified.txt) and [CI](https://github.com/TheHalfmoon/ZeBot/actions/runs/51585152291) passed at 50cdf920. Later 1cbf3244 failed the packaged Arabic voice list twice. A [delayed close](desktop-01451/red.txt) from the previous panel consumed the cancellation listener. [21 checks](desktop-01451/green.txt) passed after retaining the listener through unrelated close events. Rebuild and rerun tools/portable/chat.py PACKAGE --actions before claiming packaged recovery.

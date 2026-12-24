@@ -281,7 +281,7 @@ export function openChat(root){
           // Reuse the insert integrity checks, without consuming the review or writing a draft.
           const {line}=command
           const pages=new Map(keep.map(i=>['file-'+i,{revision:seq,pages:[entries[i].text]}]))
-          const research=openResearch({workspace:id,profile:pending.handle,
+          const research=openResearch({workspace:id,profile:pending.handle,generation:()=>cursor(id).seq,
             authorize:()=>cursor(id).seq===seq,source:k=>pages.get(k)})
           const result=research.build({question:'Compare the selected source line',
             targets:keep.map(i=>({claim:'line',source:'file-'+i,page:1,line}))})

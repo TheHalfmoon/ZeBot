@@ -73,14 +73,23 @@ export function createWatch(rule:Rule,{path,publicKey,now,permit,price}:Owner) {
       return result
     }catch(error){if(db.isTransaction)db.exec('ROLLBACK');throw error}
   }
-  function eligible(symbol:string,time:number) {
+  function eligible(symbol:string,time:number,sentMs:number) {
+    let a:Quote|undefined,b:Quote|undefined,allowed=false
     try{
-      if(permit(scope)!==true)return false
-      const a=price('primary',symbol),b=price('secondary',symbol)
-      return !!a&&!!b&&a.feed==='primary'&&b.feed==='secondary'&&a.cents===b.cents&&
-        [a,b].every(q=>q.symbol===symbol&&q.venue==='XNAS'&&q.currency==='USD'&&q.session==='regular'&&
-          Number.isSafeInteger(q.cents)&&q.cents>0&&fresh(q.asOf,time))&&permit(scope)===true
-    }catch{return false}
+      if(permit(scope)===true){
+        a=structuredClone(price('primary',symbol))
+        b=structuredClone(price('secondary',symbol))
+        allowed=permit(scope)===true
+      }
+    }catch{ /* A failed lookup still consumes elapsed time. */ }
+    // Retain the latest observation even when the event must be retired.
+    const current=now()
+    if(!Number.isSafeInteger(current)||current<time)return
+    db.prepare('UPDATE watch SET last=? WHERE pk=1').run(current)
+    if(allowed&&current<leaseMs&&fresh(sentMs,current)&&a&&b&&
+      a.feed==='primary'&&b.feed==='secondary'&&a.cents===b.cents&&
+      [a,b].every(q=>q.symbol===symbol&&q.venue==='XNAS'&&q.currency==='USD'&&q.session==='regular'&&
+        Number.isSafeInteger(q.cents)&&q.cents>0&&fresh(q.asOf,current)))return current
   }
   return Object.freeze({
     ingest(input:Envelope){
@@ -106,7 +115,7 @@ export function createWatch(rule:Rule,{path,publicKey,now,permit,price}:Owner) {
         if(text.length>64)return 'ignored'
         const match=/^(?:BUY|\u0627\u0634\u062A\u0631|\u0634\u0631\u0627\u0621) +\$?([A-Z]{1,5})$/u.exec(text)
         const symbol=match?.[1]
-        if(!symbol||!symbols.has(symbol)||!eligible(symbol,time))return 'ignored'
+        if(!symbol||!symbols.has(symbol)||eligible(symbol,time,sentMs)===undefined)return 'ignored'
         db.prepare("UPDATE messages SET state='queued',symbol=? WHERE id=?").run(symbol,id)
         return 'queued'
       })
@@ -117,14 +126,15 @@ export function createWatch(rule:Rule,{path,publicKey,now,permit,price}:Owner) {
         const row=db.prepare("SELECT * FROM messages WHERE id=? AND state='queued'").get(id)
         if(!row)return
         const sentMs=Number(row.sent),symbol=String(row.symbol)
-        if(!connected||!fresh(sentMs,time)||!eligible(symbol,time)){
+        const current=connected&&fresh(sentMs,time)?eligible(symbol,time,sentMs):undefined
+        if(current===undefined){
           db.prepare("UPDATE messages SET state='invalidated' WHERE id=?").run(id)
           return
         }
         db.prepare("UPDATE messages SET state='delivered',delivered=1 WHERE id=?").run(id)
         return {type:'simulation-only' as const,symbol,recipient,
           source:{guild,channel,author,message:id,revision:Number(row.revision)},
-          ageMs:time-sentMs,expiresMs:sentMs+15000}
+          ageMs:current-sentMs,expiresMs:sentMs+15000}
       })
     },
     disconnect(){

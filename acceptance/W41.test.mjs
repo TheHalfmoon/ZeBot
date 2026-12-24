@@ -4,7 +4,7 @@ import {hash,generateKeyPairSync,sign} from 'node:crypto'
 import {openBriefing,statement} from '../packages/briefing/index.ts'
 import {SimulatedDevices} from '../packages/devices/simulator.ts'
 import {voiceSeats} from '../packages/voice/index.ts'
-import {localSpeech,voicePreferences} from '../packages/speech/index.ts'
+import {localSpeech,reviewStatus,voicePreferences} from '../packages/speech/index.ts'
 import {previewTarget} from '../packages/speech/preview.ts'
 
 function fixture(t){
@@ -111,16 +111,31 @@ test('T03 final desktop correction stops both seats with no automatic handback',
   assert.deepEqual(events.slice(-2),['stop one','stop two'])
   assert.throws(()=>speech.start('press'))
 })
-test('AV3-11 PH14 local voice selection is independent of captions and response language',t=>{
+test('AV3-11 PH14 only the edited voice changes in a bilingual team',t=>{
   const {speech}=fixture(t)
   const prefs=voicePreferences(['one','two'])
+  const team=[
+    {id:'main',language:'ar',route:{model:'local-a',account:'personal'},memory:{scope:'me',revision:3}},
+    {id:'calendar',language:'en',route:{model:'local-b',account:'work'},memory:{scope:'work',revision:7}}
+  ]
+  const original=structuredClone(team)
   prefs.choose('main','one')
   prefs.choose('calendar','one')
+  const initial=team.map(prefs.project)
+  assert.deepEqual(initial,original.map(bot=>({...bot,voice:'one'})))
   speech.start('press').finish('وش عندي بكرة في تقويم العمل',1)
   const before=speech.state()
   prefs.choose('main','two')
   assert.equal(prefs.read('main'),'two')
   assert.equal(prefs.read('calendar'),'one')
+  const updated=team.map(prefs.project)
+  assert.deepEqual(updated,[{...initial[0],voice:'two'},initial[1]])
+  assert.equal(updated[0].language,'ar')
+  assert.equal(updated[1].language,'en')
+  updated[0].route.account='changed'
+  updated[1].memory.revision++
+  assert.deepEqual(team,original)
+  assert.deepEqual(team.map(prefs.project),[{...original[0],voice:'two'},{...original[1],voice:'one'}])
   assert.deepEqual(speech.state(),before)
   assert.throws(()=>prefs.choose('main','unapproved'))
 })
@@ -130,27 +145,63 @@ test('PD19 target readback and independent W19 status receipt stop on focus chan
   t.after(()=>devices.close())
   const approved=devices.register('Lab'),other=devices.register('Lab')
   devices.consent(approved.id,'status',true)
-  let visible=approved
-  const receipts=[]
+  const target={...approved,category:'laptops'}
+  let visible={...target,generation:1}
+  const probes=[]
+  const observer={prepare(id,operation){
+    const probe=devices.prepare(id,operation)
+    return ()=>{probes.push({id,operation});return probe()}
+  }}
   function review(){
     speech.start('press').finish('Ze check phones أقصد اللابتوبات',.95)
-    const read=speech.readback()
-    const status=devices.prepare(approved.id,'status')
-    return ()=>{
-      assert.equal(read().target,'laptops')
-      if(visible.fingerprint!==approved.fingerprint)throw Error('Focus changed')
-      receipts.push(status().fingerprint)
-    }
+    return reviewStatus(speech,observer,target,()=>visible)
   }
-  review()()
+  const first=review()
+  assert.deepEqual(first(),{id:approved.id,fingerprint:approved.fingerprint,category:'laptops',operation:'status'})
+  assert.throws(first)
   const stale=review()
-  visible=other
-  assert.throws(stale,/Focus changed/)
-  visible=approved
+  visible={...other,category:'laptops',generation:1}
+  assert.throws(stale)
+  visible={...target,generation:2}
+  assert.throws(stale)
+  const refocused=review()
+  visible.generation+=2
+  assert.throws(refocused)
+  const corrected=review()
+  speech.start('press').finish('Ze check phones',1)
+  assert.throws(corrected)
+  assert.throws(()=>reviewStatus(speech,observer,target,()=>visible))
+  const hidden=review()
+  visible=null
+  assert.throws(hidden)
+  visible={...target,generation:6}
   const held=review()
   seat.hardwareStop()
   assert.throws(held,/Speech unavailable|Voice unavailable/)
-  assert.deepEqual(receipts,[approved.fingerprint])
+  assert.deepEqual(probes,[{id:approved.id,operation:'status'}])
+})
+test('PD19 a changed focus or substituted peer during a probe suppresses the receipt',t=>{
+  const {speech}=fixture(t)
+  const devices=new SimulatedDevices()
+  t.after(()=>devices.close())
+  const phone=devices.register('Lab'),other=devices.register('Lab')
+  devices.consent(phone.id,'status',true)
+  const approved={...phone,category:'phones'}
+  const focus={...approved,generation:1}
+  speech.start('press').finish('Ze check phones',1)
+  for(const changed of ['focus','peer']){
+    const observer={prepare(id,operation){
+      const probe=devices.prepare(id,operation)
+      return ()=>{
+        const result=probe()
+        if(changed==='focus')focus.generation++
+        return changed==='peer'?other:result
+      }
+    }}
+    const release=reviewStatus(speech,observer,approved,()=>focus)
+    assert.throws(release,/Speech unavailable/)
+    assert.throws(release)
+  }
 })
 test('T18 only the approved calendar specialist can supply a private Arabic work event',t=>{
   const {speech}=fixture(t)

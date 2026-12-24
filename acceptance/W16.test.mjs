@@ -151,6 +151,49 @@ test('W16 a fresh envelope cannot refresh an old observation and rewinding the c
   assert.equal(f.show(),null)
 })
 
+test('PE06 PE07 final authorization cannot extend observation freshness or rewind it on restart',t=>{
+  const f=setup(t)
+  const event=f.window(1,[request])
+  let checks=0
+  f.config.authorize=()=>{
+    if(++checks===3)f.clock.now+=15000 // reopen, initial access, final authorization
+    return true
+  }
+  f.reopen()
+  assert.throws(()=>f.submit(event))
+  f.reopen()
+  f.clock.now=event.to
+  assert.throws(()=>f.submit(event))
+  f.clock.now+=15000
+  assert.equal(f.watch.status().cursor,0)
+  assert.equal(f.show(),null)
+})
+for(const boundary of ['calendar','rescue','quiet'])test('AW16 final authorization crosses '+boundary+' boundary',t=>{
+  const f=setup(t,boundary==='quiet')
+  if(boundary==='quiet')f.clock.now=Date.parse('2026-11-02T02:59:59.999Z') // 21:59 in New York
+  const initial=f.clock.now
+  const row=boundary==='calendar'?{...calendar,due:initial+1,prepare:true}:request
+  f.submit(f.window(1,[row],boundary==='rescue'?{rescue:initial+1}:{}))
+  let checks=0
+  f.config.authorize=()=>{
+    if(++checks===5)f.clock.now++ // last permission check during delivery
+    return true
+  }
+  f.reopen()
+  const ticket=f.watch.compose('alice')
+  assert.ok(ticket)
+  assert.equal(f.watch.deliver(ticket,'alice','en'),null)
+  f.reopen()
+  f.clock.now=initial
+  assert.throws(()=>f.show())
+  f.clock.now=initial+1
+  assert.equal(f.show(),null)
+  if(boundary==='quiet'){
+    f.clock.now+=5*hour
+    assert.deepEqual(f.show().lines,['Awaiting reply · Invite'])
+    assert.equal(f.show(),null)
+  }
+})
 test('W16 desktop follow-up brief stays local, chronological and bilingual',()=>{
   const rows=[{title:'Later',phase:'checking',dueAt:2000},{title:'Finished',phase:'done',dueAt:1},
     {title:'First',phase:'waiting',dueAt:1}]

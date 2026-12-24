@@ -1,0 +1,18 @@
+{
+  "order": "W25",
+  "records": [
+    {
+      "id": "M01",
+      "repo": "dinerojs/dinero.js",
+      "commit": "76b969e519dc44675d4af898d25629995d0b16f2",
+      "path": "packages/dinero.js/src/api/add.ts",
+      "symbol": "add and sibling subtract.ts",
+      "decision": "EXTRACT",
+      "role": "conditional",
+      "expected": "8fbdd806eb1ab95ddfb4b48c3d2dc2f506f5cfb7",
+      "actual": "8fbdd806eb1ab95ddfb4b48c3d2dc2f506f5cfb7"
+    }
+  ],
+  "unavailable": [],
+  "scope": "Pin comparison only. See order README for use and exclusions."
+}

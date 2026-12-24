@@ -32,6 +32,7 @@ export function parity(order:string){
       compared.push(src.unit)
     } else if(process.env.ZEBOT_REQUIRE_SOURCE==='1' && (order!=='W01'||['ZB','AD'].includes(pin.key)))throw Error('missing donor '+pin.key)
   }
+  if(order==='W25')assert.equal(blob(readOrdinary(process.cwd(),'labs/wallet/zebot-zecard-lab.mjs')),rights.units.C06.blob,'frozen lab drift')
   if(order==='W07')assert.equal(blob(readOrdinary(process.cwd(),'packages/teach/draft.ts')),rights.units.C01.blob,'inherited TeachDraft drift')
   const p=json('package.json')
   assert.equal(p.packageManager,rights.toolPins.packageManager)

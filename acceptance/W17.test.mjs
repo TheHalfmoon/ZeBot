@@ -113,6 +113,52 @@ test('T11 pre-create edits, stale quote on reopen, clock rewind and expired leas
   control.time=f.rule.leaseMs
   assert.equal(next.ingest(event({id:id+3,sentMs:control.time})),'rejected')
 })
+for(const boundary of ['enqueue','message','price','lease','permit','lookup error'])
+  test('AW17 late '+boundary+' is retired and its clock survives restart',t=>{
+    const f=setup(t)
+    const {control,options,rule}=f
+    if(boundary==='lease')control.time=rule.leaseMs-1
+    const sentMs=control.time
+    const event=f.event({sentMs})
+    if(boundary!=='enqueue')assert.equal(f.watch.ingest(event),'queued')
+    const price=options.price
+    let checks=0
+    options.permit=()=>{
+      if(++checks===2&&boundary==='permit')control.time+=15000
+      return true
+    }
+    options.price=feed=>{
+      const quote=price(feed)
+      if(boundary==='price')quote.asOf=sentMs-14999
+      if(feed==='secondary'&&boundary!=='permit'){
+        control.time+=['price','lease'].includes(boundary)?1:15000
+        if(boundary==='lookup error')throw Error('Unavailable')
+      }
+      return quote
+    }
+    const watch=f.reopen()
+    if(boundary==='enqueue')assert.equal(watch.ingest(event),'ignored')
+    else assert.equal(watch.deliver(id,recipient),undefined)
+    const late=control.time
+    assert.ok(late>sentMs)
+    const next=f.reopen()
+    control.time=sentMs
+    assert.throws(()=>next.deliver(id,recipient),/clock/)
+    control.time=late
+    assert.equal(next.deliver(id,recipient),undefined)
+    const db=new DatabaseSync(f.path,{readOnly:true})
+    try{
+      assert.equal(db.prepare('SELECT state FROM messages WHERE id=?').get(id).state,
+        boundary==='enqueue'?'ignored':'invalidated')
+    }finally{db.close()}
+  })
+test('T11 timely private delivery reports elapsed feed lookup time',t=>{
+  const f=setup(t)
+  assert.equal(f.watch.ingest(f.event()),'queued')
+  const price=f.options.price
+  f.options.price=feed=>{f.control.time+=5;return price(feed)}
+  assert.equal(f.reopen().deliver(id,recipient).ageMs,10)
+})
 test('P6 local alert enqueue for four bots and two accounts',t=>{
   const peers=Array.from({length:4},(_,i)=>setup(t,'bot'+i,i%2?'east':'west'))
   const times=[]
