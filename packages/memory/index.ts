@@ -11,6 +11,7 @@ import type {Owner} from '../../apps/owner/index.ts'
 
 type Actor = {workspace:string, subject:string}
 type Settings = {
+  recoveryOwner?:Actor
   anchor?:{scope:string,store:import('../fencing/anchor.ts').Anchor}
   codec?:ReturnType<typeof factCodec>
   profile:'synthetic', file:string, ledger:string, now:()=>number,
@@ -165,13 +166,17 @@ export class Memory {
     })
   }
   erase(actor:Actor,id:string,rev:number) {
-    this.eraseMany(actor,[{id,rev}])
+    this.#erase(actor,[{id,rev}],false)
   }
   // Use the same W12 tombstone and operation savepoint for every revision.
   // A stale record or revoked member must roll back the entire selection.
   eraseMany(actor:Actor,versions:readonly Version[]) {
+    this.#erase(actor,versions,true)
+  }
+  #erase(actor:Actor,versions:readonly Version[],bulk:boolean) {
     this.#transaction(()=>{
       if(!Array.isArray(versions)||!versions.length)deny()
+      if(bulk&&this.#settings.recoveryOwner&&this.#incomplete())deny()
       const forget=this.#db.prepare('UPDATE guard.head SET digest=NULL WHERE id=?')
       const remove=this.#db.prepare('DELETE FROM facts WHERE id=?')
       for(const {id,rev} of versions){
@@ -185,13 +190,29 @@ export class Memory {
     return this.#transaction(()=>this.#current(actor,id).readers.filter(subject=>
       this.#member({workspace:actor.workspace,subject})))
   }
+  // reconcile removes stale payloads but keeps a live head for a missing
+  // correction. Only a single-owner store may project this health signal.
+  #incomplete(){
+    return !!this.#db.prepare(`SELECT 1 FROM guard.head h WHERE h.digest IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM facts f WHERE f.id=h.id AND f.rev=h.rev) LIMIT 1`).get()
+  }
+  #records(actor:Actor){
+    return this.#db.prepare('SELECT id,rev,payload FROM facts ORDER BY rowid').all().flatMap(row=>{
+      const {readers,workspace,subject,...record}=this.#decode(row)
+      return workspace===actor.workspace && readers.includes(actor.subject)?[record]:[]
+    })
+  }
+  ownerView(actor:Actor){
+    return this.#transaction(()=>{
+      const owner=this.#settings.recoveryOwner
+      if(!owner||owner.workspace!==actor.workspace||owner.subject!==actor.subject||!this.#member(actor))deny()
+      return {records:this.#records(actor),incomplete:this.#incomplete()}
+    })
+  }
   export(actor:Actor) {
     return this.#transaction(()=>{
       if(!this.#member(actor)) return []
-      return this.#db.prepare('SELECT id,rev,payload FROM facts ORDER BY rowid').all().flatMap(row=>{
-        const {readers,workspace,subject,...record}=this.#decode(row)
-        return workspace===actor.workspace && readers.includes(actor.subject)?[record]:[]
-      })
+      return this.#records(actor)
     })
   }
   search(actor:Actor,query:string) {
@@ -204,14 +225,14 @@ export class Memory {
 }
 
 // Owner-only. The caller resolves the authenticated member and holds the data key.
-export function openOwnerMemory(owner:Owner,config:Pick<Settings,'file'|'ledger'|'now'|'source'|'anchor'> & {
+export function openOwnerMemory(owner:Owner,config:Pick<Settings,'file'|'ledger'|'now'|'source'|'anchor'|'recoveryOwner'> & {
   key:Buffer,workspace:string,grantFor:(member:Actor)=>string
 }){
   const {workspace,file,ledger,now,source,grantFor}=config
   if(!identifier(workspace)||!owner.continuity().dispatchAllowed) deny()
   const codec=factCodec(config.key,workspace)
   try{
-    return new Memory({profile:'synthetic',file,ledger,now,source,codec,anchor:config.anchor,
+    return new Memory({profile:'synthetic',file,ledger,now,source,codec,anchor:config.anchor,recoveryOwner:config.recoveryOwner,
       active:member=>member.workspace===workspace &&
         owner.memoryAllowed(workspace,member.subject,grantFor({...member}))})
   } catch(error){codec.close();throw error}

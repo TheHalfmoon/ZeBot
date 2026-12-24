@@ -70,7 +70,7 @@ export function openWindowsMemory(owner:Owner,config:Settings){
       writeFileSync(envelope,wrapped,{flag:'wx',mode:0o600,flush:true})
     }
     if(!authorized())denied()
-    return openOwnerMemory(owner,{anchor:config.anchor,workspace,file,ledger,key,now,source,
+    return openOwnerMemory(owner,{anchor:config.anchor,recoveryOwner:actor,workspace,file,ledger,key,now,source,
       grantFor:member=>member.workspace===workspace&&member.subject===subject?grantFor(member):''})
   }finally{key.fill(0)}
 }

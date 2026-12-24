@@ -26,6 +26,7 @@ function setup(t) {
 const note = {source:'report',page:1,text:report[0],expires:50,consent:true,kind:'project'}
 test('W12 a rejected batch restores every earlier fact and tombstone',t=>{
   const {store}=setup(t)
+  assert.throws(()=>store.ownerView(owner))
   const first=store.save(owner,note)
   const second=store.save(owner,{...note,page:2,text:report[1]})
   const before=store.export(owner)

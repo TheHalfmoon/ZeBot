@@ -721,6 +721,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       'Synthetic data only. Memories expire after 30 days by default. Add a memory to your draft to use it in chat.',
       'بيانات تجريبية فقط. تنتهي صلاحية الذكريات بعد ٣٠ يومًا افتراضيًا. أدرج الذكرى في المسودة لاستخدامها في المحادثة.'))
     const continuity=add(panel,'small','memoryContinuity')
+    continuity.setAttribute('role','status')
     const scope=input(panel,tr('Visible to','متاح لـ'),'select','memoryScope')
     const names={bot:tr('Only ','فقط ')+current.bot.name,shared:tr('All bots','كل المساعدين')}
     for(const value of ['bot','shared'])scope.add(new Option(names[value],value))
@@ -748,7 +749,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     search.type='search'
     const clearRow=add(panel,'div','memoryClearActions','studio-actions')
     const list=add(panel,'div','memoryItems')
-    let items=[],loading=false,editing=null,confirming=null,expiryTimer
+    let items=[],loading=false,editing=null,confirming=null,expiryTimer,incomplete=false
     // Refresh the visible projection after suspension or a clock jump.
     // The owner still decides expiry and checks revisions on every operation.
     function prune(){
@@ -816,7 +817,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       // Adapt single-note confirmation. Never clear a filtered set or
       // silently extend a preview to cover new or corrected memories.
       clearRow.replaceChildren()
-      if(!term&&!editing){
+      if(!incomplete&&!term&&!editing){
         for(const audience of ['bot','shared']){
           const versions=items.filter(m=>m.scope===audience).map(({id,revision})=>({id,revision}))
           if(!versions.length)continue
@@ -863,7 +864,9 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
             'memory-delete z-danger',tr('Delete','حذف'),'trash')
         }
       }
-      if(!list.childElementCount)add(list,'small','','',term?tr('No matches','لا توجد نتائج'):tr('No saved memories yet.','لا توجد ذكريات محفوظة بعد.'))
+      if(!list.childElementCount)add(list,'small','','',incomplete?
+        tr('No available memories in this view.','لا توجد ذكريات متاحة في هذا العرض.'):
+        term?tr('No matches','لا توجد نتائج'):tr('No saved memories yet.','لا توجد ذكريات محفوظة بعد.'))
       controls()
     }
     async function request(command,insert){
@@ -874,10 +877,14 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       try{
         const result=await api.memory(command)
         if(!dialog.open||!panel.isConnected||getState()?.current.id!==current.id)return
+        incomplete=result.incomplete===true
         items=result.items
         prune()
-        continuity.dataset.state=result.continuity
-        continuity.textContent=result.continuity==='separate'?
+        continuity.dataset.state=incomplete?'incomplete':result.continuity
+        continuity.textContent=incomplete?
+          tr('Memory recovery is incomplete. Some saved data is unavailable. Keep the latest copy and the deletion record. Delete all is disabled.',
+            'استعادة الذاكرة غير مكتملة. بعض البيانات المحفوظة غير متاحة. احتفظ بأحدث نسخة وسجل الحذف. خيار حذف الكل معطّل.'):
+          result.continuity==='separate'?
           tr('Checked against a separate record on this computer.','تمت المطابقة مع سجل منفصل على هذا الجهاز.'):
           tr('Earlier profile · No separate recovery check.','ملف سابق · لا يوجد تحقق منفصل للاستعادة.')
         if(insert){

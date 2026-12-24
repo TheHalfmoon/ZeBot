@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['first','reopen','connections','deleted','resume'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['first','reopen','connections','deleted','resume','partial-memory'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -363,6 +363,28 @@ module.exports=async function(view,folder,phase){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='partial-memory'){
+      delete report.model
+      for(const lang of ['en','ar']){
+        await language(lang)
+        await click('#chatMemory')
+        await wait('remaining current note',s=>s.editable&&s.memory?.includes('Current reminder'))
+        const warning=await dom(()=>{
+          const status=document.getElementById('memoryContinuity')
+          const panel=document.getElementById('memoryItems')
+          return {state:status.dataset.state,message:status.textContent,
+            clear:!!document.querySelector('#memoryClearActions button'),notes:panel.textContent}
+        })
+        if(warning.state!=='incomplete'||warning.clear||/Deleted reminder|Old reminder|Updated reminder/.test(warning.notes)||
+          !(lang==='en'?warning.message.includes('incomplete'):/[\u0600-\u06ff]/.test(warning.message)))
+          throw Error('Partial restore warning or deletion isolation failed')
+        record('incomplete memory after data-only restore',{lang,image:await capture('partial-'+lang)})
+        await click('#memoryClose')
+      }
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='resume'){
       delete report.model
       await click('#chatTeams')

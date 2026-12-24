@@ -32,7 +32,37 @@ env = dict(os.environ, ZEBOT_CHAT_TEST=token, TEMP=str(temp), TMP=str(temp),
 for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE'):
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
-for phase in (('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')):
+phases = ('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')
+if '--partial-memory' in sys.argv:
+    # Adapt W12.desktop's data-only restore in a new disposable profile.
+    # Run the exact packaged owner before Electron acquires the profile.
+    phases = ('partial-memory',)
+    fixture = """
+import {openDesktopMemories} from './packages/memory/desktop.mjs'
+import {mkdirSync,readFileSync,copyFileSync} from 'node:fs'
+import {join} from 'node:path'
+const base=process.env.APPDATA,root=join(base,'profile')
+mkdirSync(root)
+let store=openDesktopMemories(root)
+const run=cmd=>store.run(cmd,'ze')
+const add=text=>run({op:'add',scope:'bot',text}).items.at(-1)
+const a=add('Old reminder'),b=add('Deleted reminder')
+add('Current reminder')
+store.close()
+const name=readFileSync(join(root,'memory.active'),'utf8')
+if(!/^memory-v2-[a-f0-9-]{36}$/.test(name))throw Error('Invalid disposable fixture')
+const facts=join(root,name,'facts.sqlite'),prior=join(base,'prior.sqlite')
+copyFileSync(facts,prior)
+store=openDesktopMemories(root)
+run({op:'edit',id:a.id,revision:1,text:'Updated reminder'})
+run({op:'delete',id:b.id,revision:1})
+store.close()
+copyFileSync(prior,facts)
+"""
+    subprocess.run([folder / 'resources/node/node.exe', '--input-type=module'], input=fixture.encode(),
+                   cwd=folder / 'resources/app', env=env, check=True, timeout=120,
+                   creationflags=subprocess.CREATE_NO_WINDOW)
+for phase in phases:
     args = [folder / 'ZeBot.exe', '--chat-smoke']
     if phase != 'first':
         args.append('--' + phase)

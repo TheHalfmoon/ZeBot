@@ -152,13 +152,14 @@ function openProfile(home,create,anchor){
   function list(local){
     if(!owner.memoryAllowed(actor.workspace,actor.subject,grant))deny()
     const items=[]
-    for(const fact of memory.export(actor)){
+    const {records,incomplete}=memory.ownerView(actor)
+    for(const fact of records){
       const shared=fact.source==='manual-shared'&&fact.kind==='team'
       if(!shared && !(fact.source===local&&fact.kind==='bot'))continue
       items.push({id:fact.id,text:fact.text,scope:shared?'shared':'bot',
         revision:fact.rev,source:'manual',expires:fact.expires})
     }
-    return {items,continuity:anchor?'separate':'legacy'}
+    return {items,continuity:anchor?'separate':'legacy',...(incomplete?{incomplete:true}:{})}
   }
   function run(command,botId){
     if(closed||!command||typeof command!=='object'||Array.isArray(command))deny()
@@ -169,7 +170,9 @@ function openProfile(home,create,anchor){
       const {versions}=command
       if(!['bot','shared'].includes(scope)||!Array.isArray(versions)||!versions.length||
          Object.keys(command).some(k=>!['op','scope','versions'].includes(k)))deny()
-      const selected=list(local).items.filter(item=>item.scope===scope)
+      const view=list(local)
+      if(view.incomplete)deny()
+      const selected=view.items.filter(item=>item.scope===scope)
       if(selected.length!==versions.length||selected.some((item,i)=>
         item.id!==versions[i]?.id||item.revision!==versions[i]?.revision))deny()
       memory.eraseMany(actor,selected.map(({id,revision})=>({id,rev:revision})))
