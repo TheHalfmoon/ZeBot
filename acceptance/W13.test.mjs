@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {once} from 'node:events'
-import {randomUUID} from 'node:crypto'
+import {randomUUID,hash} from 'node:crypto'
 import {connectPeer,connectionSlot} from '../packages/mcp/session.mjs'
 import {fixture} from '../packages/mcp/peer.mjs'
 
@@ -121,6 +121,56 @@ test('W13 session-bound stdio reports compute verified totals without granting f
 })
 
 const staged={skip:!process.env.ZEBOT_MCP_STAGE}
+
+// Q13/Q14. Reuse the authenticated loopback peer but serve the pinned
+// modern wire profile. A legacy initialize handshake cannot exercise the
+// SDK Client._callToolSteps mismatch recovery path. Count the simulated
+// commit before returning a fault, including any automatic resubmission.
+async function retryPeer(t,mode){
+  assert.ok(['HEADER_MISMATCH','input_required'].includes(mode))
+  const counts={calls:0,refreshes:0},committed=[]
+  const profile='2026-07-28'
+  const meta={'io.modelcontextprotocol/serverInfo':{name:'retry-test',version:'1.0.0'}}
+  const envelope={resultType:'complete',cacheScope:'private',ttlMs:0,_meta:meta}
+  const tool={name:'echo',inputSchema:{type:'object',properties:{}}}
+  const methods=[]
+  const peer=await httpPeer(t,undefined,(frame,res)=>{
+    const {method,id}=frame
+    methods.push(method)
+    const send=payload=>{
+      res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({jsonrpc:'2.0',id,...payload}))
+      return true
+    }
+    if(method==='server/discover')return send({result:{...envelope,supportedVersions:[profile],capabilities:{tools:{}}}})
+    if(method==='tools/list'){
+      if(!counts.calls)return send({result:{...envelope,tools:[tool]}})
+      counts.refreshes++
+      return send({error:{code:-32603,message:'Discovery unavailable'}})
+    }
+    if(method!=='tools/call')return send({error:{code:-32601,message:'Unexpected method'}})
+    committed.push([frame.params.name,frame.params.arguments])
+    counts.calls++
+    if(counts.calls>1)return send({result:{resultType:'complete',_meta:meta,content:[]}})
+    if(mode==='HEADER_MISMATCH')return send({error:{code:-32020,message:'HEADER_MISMATCH'}})
+    return send({result:{resultType:'input_required',_meta:meta,requestState:'held',
+      inputRequests:{ask:{method:'roots/list',params:{}}}}})
+  })
+  return {peer:{...peer,profile},counts,methods,committed}
+}
+
+for(const mode of ['HEADER_MISMATCH','input_required'])test('W13 one wire commit on modern '+mode,staged,async t=>{
+  const {peer,counts,methods}=await retryPeer(t,mode)
+  const session=await connectPeer(peer,()=>true)
+  t.after(()=>session.close())
+  assert.equal(methods[0],'server/discover')
+  assert.ok(!methods.includes('initialize'))
+  await assert.rejects(session.invoke('tools/call','echo',{},new AbortController().signal),/Unconfirmed operation/)
+  assert.deepEqual(counts,{calls:1,refreshes:mode==='HEADER_MISMATCH'?1:0})
+  assert.notEqual(session.health().state,'ready')
+  assert.throws(()=>session.discover())
+  await assert.rejects(session.invoke('tools/call','echo'),/Denied/)
+  assert.equal(counts.calls,1)
+})
 for(const mode of ['expired','repeated','renamed'])test('W13 '+mode+' catalog stops before invocation',staged,async t=>{
   let changed=false,calls=0,pages=0
   const tool=name=>({name,inputSchema:{type:'object',properties:{}}})
@@ -196,4 +246,62 @@ for(const chunked of [true,false])test('W13 response budget before SDK parsing, 
   await assert.rejects(session.invoke('tools/call','echo'),/Unconfirmed operation/)
   assert.equal(calls,1)
   assert.throws(()=>session.discover())
+})
+
+import {prepareToolEffect} from '../packages/mcp/session.mjs'
+import {ConnectionRegistry,SessionTable} from '../packages/policy/session.ts'
+import {Keyring} from '../packages/policy/keyring.ts'
+import {openOwner} from '../apps/owner/index.ts'
+import {mkdtempSync,mkdirSync,readFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+
+// Reuse W13.authority's W04 session and W46's on-disk W05 grant.
+for(const mode of ['HEADER_MISMATCH','input_required'])test('W13 durable effect held through '+mode+' and restart',staged,async t=>{
+  const {peer,counts,committed}=await retryPeer(t,mode)
+  const f=JSON.parse(readFileSync(new URL('../fixtures/W05.json',import.meta.url),'utf8'))
+  const root=mkdtempSync(join(tmpdir(),'ze-mcp-hold-'))
+  const database=join(root,'data','owner.sqlite'),witnessDirectory=join(root,'proof')
+  mkdirSync(join(root,'data'))
+  mkdirSync(witnessDirectory)
+  const {principal,channel,workspace,ownerKey,profile}=f
+  const open=()=>openOwner({database,witnessDirectory,workspace,ownerKey,profile})
+  let owner=open()
+  t.after(()=>{owner.close();rmSync(root,{recursive:true,force:true,maxRetries:4})})
+  const identity={principal,workspace,channel,account:'local',subject:'operator',bot:'ze',botRevision:'2',epoch:'7',
+    handle:'session',generation:'1',applicationKeyRef:'oskey:app',osAccount:'alice',profileUnlocked:true,displayName:'Alice'}
+  const connections=new ConnectionRegistry(Date.now)
+  const access={identity,connections,connection:connections.issue(principal,channel),currentEpoch:()=>'7',
+    sessions:new SessionTable([identity]),ring:new Keyring([{ref:'oskey:app',owner:principal,locked:false}]),
+    permit:(_,q)=>q.operation!=='tools/call'||q.arguments.name==='echo'}
+  const operation=await prepareToolEffect(peer,access,undefined,'echo',{},'order-1')
+  t.after(operation.close)
+  assert.ok(owner.addGrant({...f.grant,expires:Date.now()+60000}).ok)
+  assert.ok(owner.addBudget({id:f.budget.id,cap:f.budget.cap}).ok)
+  assert.ok(owner.submit({principal,channel,originalId:f.command.originalId,commandId:f.command.id,
+    content:f.command.text,run:f.command.run}).ok)
+  const effect={...f.effect,budget:f.budget.id,businessKey:operation.businessKey,id:operation.id,actionHash:operation.actionHash}
+  assert.ok(owner.reserveEffect(effect).ok)
+  await assert.rejects(operation.send(owner),e=>e.code===mode.toUpperCase())
+  assert.equal(counts.calls,1)
+  assert.equal(owner.effect(effect.id).state,'held')
+  owner.close()
+  owner=open()
+  assert.equal(owner.effect(effect.id).state,'held')
+  await assert.rejects(operation.send(owner),/Consumed/)
+  owner.reconcile(effect.id,()=>({result:'unknown'}))
+  assert.equal(owner.effect(effect.id).state,'held')
+  const next=await retryPeer(t,mode)
+  const replacement=await prepareToolEffect(next.peer,access,undefined,'echo',{},'order-1')
+  assert.equal(replacement.businessKey,operation.businessKey)
+  assert.notEqual(replacement.id,operation.id)
+  assert.equal(owner.reserveEffect({...effect,id:replacement.id,step:'another'}).ok,false)
+  await assert.rejects(replacement.send(owner),/Missing reservation/)
+  assert.equal(next.counts.calls,0)
+  owner.reconcile(effect.id,()=>({result:'present',digest:'0'.repeat(64)}))
+  assert.equal(owner.effect(effect.id).state,'held')
+  assert.deepEqual(committed,[['echo',{}]])
+  assert.equal(owner.reconcile(effect.id,()=>({result:'present',
+    digest:hash('sha256',JSON.stringify(committed[0]))})).outcome,'verified')
+  assert.equal(counts.calls,1)
 })

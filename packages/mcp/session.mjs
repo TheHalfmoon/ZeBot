@@ -1,5 +1,6 @@
 // Adapted from Nod remote.ts by n8n GmbH, Apache-2.0. See README.md.
-import {randomUUID} from 'node:crypto'
+import {AsyncLocalStorage} from 'node:async_hooks'
+import {randomUUID,hash} from 'node:crypto'
 import {isDeepStrictEqual} from 'node:util'
 import {join,isAbsolute} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -12,9 +13,40 @@ export function sdk(unit,entry='index'){
 
 // Trusted owner API. Never bind peer configuration to model input.
 export async function connectPeer(peer,permit,signal){
+  peer=structuredClone(peer)
   signal?.throwIfAborted()
   const {Client,StreamableHTTPClientTransport}=await sdk('client')
-  const client=new Client({name:'zebot',version:'0.1.0'})
+  if(peer.profile!==undefined&&(peer.kind!=='http'||peer.profile!=='2026-07-28'))throw Error('Unsupported profile')
+  const client=new Client({name:'zebot',version:'0.1.0'},{
+    inputRequired:{autoFulfill:false},
+    ...(peer.profile?{versionNegotiation:{mode:{pin:peer.profile}}}:{})
+  })
+  // C58 _callToolSteps may retry a mismatch. Guard both SDK sends and
+  // HTTP re-posts. A separate context per call avoids shared retry state.
+  const calls=new AsyncLocalStorage()
+  function immutable(value){
+    if(value&&typeof value==='object'){
+      for(const child of Object.values(value))immutable(child)
+      Object.freeze(value)
+    }
+    return value
+  }
+  function guard(message,layer){
+    if(Array.isArray(message))throw Error('Batch unavailable')
+    if(message?.method!=='tools/call')return
+    const call=calls.getStore()
+    if(!call||call[layer]||message.params?.name!==call.name||
+       !isDeepStrictEqual(message.params.arguments??{},call.params))throw Error('Unapproved send')
+    call[layer]=true
+    call.signal.throwIfAborted()
+    check('tools/call',call.name,call.params)
+    if(layer==='wire'&&call.consume){
+      const expires=call.consume()
+      check('tools/call',call.name,call.params)
+      call.signal.throwIfAborted()
+      if(!Number.isSafeInteger(expires)||Date.now()>=expires)throw Error('Expired effect')
+    }
+  }
   let transport
   if(peer.kind==='http'){
     const url=new URL(peer.endpoint)
@@ -23,6 +55,10 @@ export async function connectPeer(peer,permit,signal){
     const headers={authorization:'Bearer '+peer.token}
     const request=async(input,init)=>{
       if(new URL(input instanceof Request?input.url:input).href!==url.href) throw Error('Endpoint changed')
+      if(init?.body!=null){
+        if(typeof init.body!=='string')throw Error('Unsupported body')
+        guard(JSON.parse(init.body),'wire')
+      }else if(input instanceof Request&&input.body)throw Error('Unsupported body')
       const response=await fetch(input,{...init,redirect:'error'})
       if(!response.body)return response
       // Adapt W11 readReply's decoded byte budget before SDK parsing.
@@ -61,6 +97,12 @@ export async function connectPeer(peer,permit,signal){
     if(!['connecting','ready'].includes(state) || permit(method,name,structuredClone(params))!==true) throw Error('Denied')
   }
   try{
+    const send=transport.send.bind(transport)
+    transport.send=async(message,options)=>{
+      guard(message,'sdk')
+      if(peer.kind==='stdio')guard(message,'wire')
+      return send(message,options)
+    }
     check('connect')
     await client.connect(transport,{timeout:60000,signal})
     const caps=client.getServerCapabilities()
@@ -126,7 +168,7 @@ export async function connectPeer(peer,permit,signal){
     },discover(){
       check('discover')
       return structuredClone(Object.fromEntries(catalog))
-    },async invoke(method,name,args={},abort){
+    },async invoke(method,name,args={},abort,consume){
       const params=structuredClone(args)
       const kind=method.split('/')[0]
       const options={timeout:15000,signal:AbortSignal.any([signal,abort].filter(Boolean))}
@@ -138,16 +180,27 @@ export async function connectPeer(peer,permit,signal){
       if(!['tools/call','resources/read','prompts/get'].includes(method))throw Error('Unsupported method')
       let result
       try{
-        if(method==='tools/call')result=await client.callTool({name,arguments:params},options)
+        if(method==='tools/call'){
+          const toolDefinition=immutable(structuredClone(catalog.get('tools/'+name)))
+          const call={name,params:structuredClone(params),signal:options.signal,consume}
+          result=await calls.run(call,()=>client.callTool({name,arguments:params},{...options,toolDefinition,allowInputRequired:true}))
+          if(result?.resultType==='input_required')throw Object.assign(Error('Manual review'),{review:true})
+          if(!call.wire)throw Error('Missing dispatch')
+        }
         else if(method==='resources/read')result=await client.readResource({uri:name},options)
         else result=await client.getPrompt({name,arguments:params},options)
       }catch(error){
         // Reuse refresh's retirement boundary. A rejected transport cannot
         // establish whether the peer applied the request. Never replay it.
         if(options.signal.aborted)throw error
+        // C58 HEADER_MISMATCH. Permit only an independent discovery
+        // refresh, never re-authorize or repeat the attempted operation.
+        if(method==='tools/call'&&error?.code===-32020)
+          await scan(['tools'],options.signal).catch(()=>{})
         retire('unavailable')
         await close().catch(()=>{})
-        throw Error('Unconfirmed operation')
+        const code=error?.review?'INPUT_REQUIRED':error?.code===-32020?'HEADER_MISMATCH':'UNKNOWN'
+        throw Object.assign(Error('Unconfirmed operation'),{code})
       }
       options.signal.throwIfAborted()
       check(method,name,params)
@@ -209,7 +262,7 @@ export async function connectAuthorized(peer,access,signal){
     const result=sessions.resolve(identity,connections.lookup(connection),currentEpoch,
       ref=>ring.isUnlocked(ref))
     if(!result.ok||!ring.lookup(result.session.applicationKeyRef,result.identity.principal).ok)return
-    return result.identity
+    return {...result.identity,generation:result.session.generation,channel:result.session.channel}
   }
   const original=resolve()
   if(!original)throw Error('Denied')
@@ -218,6 +271,57 @@ export async function connectAuthorized(peer,access,signal){
     if(!isDeepStrictEqual(original,actor))return false
     const envelope={version:1,request_id:randomUUID(),client_session_id:identity.handle,
       workspace_id:actor.workspace,capability:'mcp',operation,target,arguments:{name,input}}
-    return permit(actor,envelope)===true && isDeepStrictEqual(original,resolve())
+    const {generation,channel,...principal}=actor
+    return permit(principal,envelope)===true && isDeepStrictEqual(original,resolve())
   },signal)
+}
+
+// W05 trusted synthetic coordinator only. Return a closed-over approval
+// tied to one W04 session, actor, definition and exact argument snapshot.
+// No renderer receives a transport, an owner or a generic invocation API.
+export async function prepareToolEffect(peer,access,signal,name,args,operationId){
+  if(typeof operationId!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(operationId))throw Error('Missing operation')
+  const target=structuredClone(peer),params=structuredClone(args)
+  if(typeof name!=='string'||!name||!params||Array.isArray(params)||typeof params!=='object'||
+     !isDeepStrictEqual(params,JSON.parse(JSON.stringify(params))))throw Error('Invalid tool input')
+  const identity=structuredClone(access.identity)
+  const signed=access.sessions.resolve(identity,access.connections.lookup(access.connection),access.currentEpoch,
+    ref=>access.ring.isUnlocked(ref))
+  if(!signed.ok)throw Error('Denied')
+  const channel=await connectAuthorized(target,{...access,identity},signal)
+  try{
+    const definition=channel.discover()['tools/'+name]
+    if(!definition)throw Error('Undiscovered operation')
+    // Keep the owner-supplied logical operation stable across reconnects.
+    // A new approval cannot sidestep an unresolved business key.
+    const businessKey='mcp-'+hash('sha256',operationId)
+    const {workspace,principal,account,bot,epoch,generation,subject,botRevision,handle,channel:origin}=signed.session
+    const id='approval-'+hash('sha256',JSON.stringify(['ZeBot.W13.v1',businessKey,
+      workspace,principal,account,bot,epoch,generation,subject,botRevision,handle,origin,target.kind,
+      target.endpoint??target.application,target.profile,definition,params]))
+    const actionHash=hash('sha256',JSON.stringify([name,params]))
+    let used=false
+    return {businessKey,id,actionHash,close:channel.close,async send(owner){
+      const effect=id
+      if(used)throw Error('Consumed approval')
+      used=true
+      try{
+        const reserved=owner.effect(effect)
+        if(reserved?.kind!=='action'||reserved.state!=='reserved'||reserved.businessKey!==businessKey)
+          throw Error('Missing reservation')
+        // Deliberately return no W05 acknowledgment. Only offline readback
+        // may settle an attempted write, even after a positive SDK reply.
+        await channel.invoke('tools/call',name,params,signal,()=>{
+          let permit
+          const result=owner.dispatch(effect,entry=>{
+            if(entry.businessKey===businessKey&&entry.id===effect)permit=entry.permitUntil
+          })
+          if(!result.sent||result.outcome!=='unknown'||owner.effect(effect)?.state!=='held')
+            throw Error('Missing hold')
+          return permit
+        })
+        return {state:'held'}
+      }finally{await channel.close().catch(()=>{})}
+    }}
+  }catch(error){await channel.close().catch(()=>{});throw error}
 }
