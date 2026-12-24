@@ -4,6 +4,7 @@
 // Nod E01 retry targeting. See README.md for pins, notices and upstream paths.
 // New glue snapshots W11 route selection and instructions per conversation.
 import {followUpBrief} from '../../packages/briefing/delta.ts'
+import {previewTarget} from '../../packages/speech/preview.ts'
 import {openResearch} from '../../packages/research/index.ts'
 import {DatabaseSync} from 'node:sqlite'
 import {createHash,randomUUID} from 'node:crypto'
@@ -358,6 +359,11 @@ export function openChat(root){
     const {op='state'}=command
     if(op==='state')return state()
     if(op==='followUps'||op==='followHistory')return transaction(()=>followPage(command))
+    if(op==='voicePreview'){
+      const {id,running}=db.prepare('SELECT id,running FROM focus').get()
+      if(running||command.id!==id)throw Error('Changed conversation')
+      return {target:previewTarget(command.text)}
+    }
     if(op==='versions'){
       const id=botById(text(command.id,64)).id
       const before=command.before??Number.MAX_SAFE_INTEGER

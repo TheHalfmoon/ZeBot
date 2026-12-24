@@ -567,6 +567,27 @@
     const cancel=button(dialog,'voiceCancel',()=>{stop();ready();notice.textContent=tr('Cancelled','أُلغي التسجيل')},
       'z-danger',tr('Cancel recording','إلغاء التسجيل'))
     const words=field(tr('Transcript','النص'),'textarea','voiceWords','',2048)
+    const preview=add(dialog,'p','voicePreview')
+    preview.setAttribute('role','status')
+    const check=button(dialog,'voiceCheck',async()=>{
+      if(!current()||recording||words.disabled||!words.value.trim())return
+      const turn=++token,text=words.value,revision=state.revision
+      check.disabled=true
+      const reply=await api.run({op:'voicePreview',id,text,revision}).catch(()=>null)
+      if(!current()||turn!==token||text!==words.value)return
+      check.disabled=false
+      const target=reply?.revision===revision&&state.revision===revision?reply.target:null
+      const name=target==='phones'?tr('Phones','الجوالات'):target==='laptops'?tr('Laptops','اللابتوبات'):
+        target==='all'?tr('All devices','كل الأجهزة'):null
+      preview.textContent=name?tr('Preview only · ','معاينة فقط · ')+name:
+        tr('No device selected. Try “Ze check phones”.','لم يُحدّد جهاز. جرّب «زي افحص الجوالات».')
+      preview.dataset.target=name?target:'none'
+    },'',tr('Preview device request','معاينة طلب الأجهزة'))
+    function resetPreview(){
+      preview.textContent=''
+      delete preview.dataset.target
+      check.disabled=!words.value.trim()
+    }
     const insert=button(dialog,'voiceInsert',()=>{
       if(current()&&words.value.trim())appendDraft(words.value.trim(),notice)
     },'z-primary',tr('Add to draft','إضافة للمسودة'))
@@ -581,16 +602,19 @@
       recording=false
       cancel.hidden=true
       language.disabled=start.disabled=!language.options.length
-      words.disabled=!words.value
+      words.disabled=false
+      resetPreview()
       insert.disabled=!words.value.trim()
     }
-    words.oninput=()=>{insert.disabled=!words.value.trim()}
+    words.oninput=()=>{if(!words.disabled){token++;resetPreview();insert.disabled=!words.value.trim()}}
     dialog.addEventListener('close',stop,{once:true})
     async function run(mode){
+      if(mode==='listen'&&words.value.trim()&&!window.confirm(tr('Replace this transcript with a new recording?','استبدال هذا النص بتسجيل جديد؟')))return
       const sequence=++token
       recording=mode==='listen'
       language.disabled=start.disabled=insert.disabled=words.disabled=true
-      words.value=''
+      resetPreview()
+      check.disabled=true
       cancel.hidden=!recording
       notice.textContent=recording?tr('Confirm microphone access, then speak. Recording stops after one phrase or 20 seconds.',
         'أكّد استخدام الميكروفون ثم تحدّث. ينتهي التسجيل بعد عبارة واحدة أو ٢٠ ثانية.'):tr('Checking installed languages…','جارٍ فحص اللغات المثبتة…')

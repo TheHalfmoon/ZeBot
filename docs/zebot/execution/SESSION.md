@@ -1,3 +1,7 @@
+# Windows 0.14.50-dev · mixed-language previews
+
+[45 focused checks](desktop-01450/voice.txt) passed. Exercise typed previews with python -I tools/portable/build.py then python -I tools/portable/chat.py PACKAGE --actions. No microphone required. W10, W16, W17, W22 and W25 remain open after independent review raised authority, timing and context issues.
+
 # Windows 0.14.49-dev · task and local integration results
 
 [Packaged follow-ups and 31 integration tests](desktop-01449/README.md) passed. Run the linked commands, then detached Windows suite and independent review for W10, W16 and W17. W04-R10 and W05-R12 remain open. Continue W22, W25, W41 and W42 from status.json.

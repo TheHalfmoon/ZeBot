@@ -364,3 +364,13 @@ test('W16 task brief reads the current page without moving task content into cha
   assert.equal(run('followUps',request).brief.lines.length,0)
   assert.ok(!JSON.stringify(context()).includes(task.title))
 })
+
+test('W41 previewing a corrected target stays scoped and changes no draft or route',t=>{
+  const {run}=setup(t),initial=run('state'),id=initial.current.id
+  assert.deepEqual(run('voicePreview',{id,text:'Ze check phones'}),{target:'phones'})
+  assert.deepEqual(run('voicePreview',{id,text:'Ze check phones أقصد اللابتوبات'}),{target:'laptops'})
+  assert.deepEqual(run('voicePreview',{id,text:'Ze stop all'}),{target:null})
+  assert.deepEqual(run('state'),initial)
+  run('new')
+  assert.throws(()=>run('voicePreview',{id,text:'Ze check phones'}))
+})

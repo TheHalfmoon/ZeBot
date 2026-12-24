@@ -560,7 +560,23 @@ module.exports=async function(view,folder,phase,observation){
           return Array.from(language.options).map(x=>x.value)
         })
         record('installed speech languages',{lang,voice,image:await capture('voice-'+lang)})
+        const draft=await dom(()=>document.querySelector('#chatPrompt').value)
+        async function verifyTarget(text,target){
+          await fill('voiceWords',text)
+          if(await dom(()=>!!document.getElementById('voicePreview').textContent))throw Error('Stale preview')
+          await click('#voiceCheck')
+          for(let i=0;i<120;i++){
+            if(await dom(t=>document.getElementById('voicePreview').dataset.target===t,target))return
+            await pause(50)
+          }
+          throw Error('Missing voice preview')
+        }
+        await verifyTarget('Ze check phones','phones')
+        await verifyTarget(lang==='en'?'Ze check phones أقصد اللابتوبات':'زي افحص الجوالات I mean laptops','laptops')
+        record('typed correction, preview only',{lang,image:await capture('corrected-'+lang)})
+        await verifyTarget('Ze stop all','none')
         await click('#voiceClose')
+        if(await dom(()=>document.querySelector('#chatPrompt').value)!==draft)throw Error('Preview changed draft')
         for(const digit of [1,2,3,4,5,6,7,8,9,0]){
           const count=(await state()).threads
           await dom(()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyP',ctrlKey:true,shiftKey:true})))
