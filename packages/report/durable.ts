@@ -28,9 +28,9 @@ function observe(path:string,bytes:Buffer,digest:string,request:ReportOptions) {
 }
 
 // A single worker owns the database for its lifetime. CLI invocations still close after each action.
-type Profile={database?:string,owner?:Owner}
-export function createReportSession(root:string){
-  const profile:Profile={}
+type Profile={database?:string,owner?:Owner,dispatch?:Owner['dispatch']}
+export function createReportSession(root:string,dispatch?:Owner['dispatch']){
+  const profile:Profile={dispatch}
   let closed=false
   return {
     resume(){
@@ -120,7 +120,8 @@ function perform(action:Action,request:Request,profile?:Profile) {
       if(signal?.aborted){owner.stop(run,'user');signal.throwIfAborted()}
       // Never adopt an existing artifact after a failed exclusive create.
       if(lstatSync(path,{throwIfNoEntry:false})) throw Error('OCCUPIED')
-      const sent=owner.dispatch(effect,({permitUntil})=>{
+      const send=profile?.dispatch??owner.dispatch.bind(owner)
+      const sent=send(effect,({permitUntil})=>{
         if(Date.now()>=Math.min(permitUntil,deadline)) throw Error('EXPIRED')
         writeFileSync(path,encoded,{flag:'wx',mode:0o600,flush:true})
         return {acknowledged:true,receipt:{source,receiptRef:ref,digest,disposition:'received'}}

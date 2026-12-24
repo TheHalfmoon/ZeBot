@@ -423,3 +423,88 @@ test('W46 admitted report session reuses its W05 locks and requires signed recov
   assert.throws(()=>openReportFence(authority,root,active),/snapshot mismatch/)
   assert.deepEqual(sends,[ref])
 })
+
+import {openApprovedReport} from '../packages/fencing/snapshot.ts'
+import {ConnectionRegistry} from '../packages/policy/session.ts'
+import {existsSync} from 'node:fs'
+
+for(const scenario of ['approved','revoke','cancel','abort','bad signature']){
+  test('W46 private inbox through the admitted report owner · '+scenario,t=>{
+    const dir=realpathSync.native(mkdtempSync(join(tmpdir(),'ze-inbox-fence-')))
+    const root=join(dir,'profile'),workspace='report-workspace'
+    const image={database:join(root,'data','owner.sqlite'),witnessDirectory:join(root,'witness')}
+    const anchor=localAnchor(join(dir,'anchor.sqlite'))
+    const authority=new Continuity(join(dir,'coord.sqlite'),randomBytes(32),anchor)
+    let live
+    t.after(()=>{live?.close();authority.close();anchor.close();rmSync(dir,{recursive:true,force:true,maxRetries:5})})
+    const pair=generateKeyPairSync('ed25519')
+    const key=pair.publicKey.export({type:'spki',format:'der'}).toString('base64')
+    const approve=(state,action)=>sign(null,Buffer.from(statement(state,action)),pair.privateKey)
+    const id='desk-en-approved-1',ref='report-'+id
+    const request={root,id,language:'en',date:'2026-12-23',input:join(process.cwd(),'fixtures','report-01.json')}
+    mkdirSync(root)
+    const prepare=createReportSession(root)
+    try{assert.equal(prepare.run('prepare',request).state,'prepared')}finally{prepare.close()}
+    const abort=new AbortController()
+    request.signal=abort.signal
+    const backup=join(dir,'backup')
+    cpSync(root,backup,{recursive:true})
+    const path=join(root,'reports',ref+'.json')
+    const initial=authority.create(workspace,key,ownerSnapshot(image,workspace))
+    const registry=new ConnectionRegistry(()=>performance.now())
+    const reviewer=registry.issue('report-operator','report-inbox'),desktop=registry.issue('report-operator','report-desktop')
+    const signs=[]
+    const access={registry,desktop,reviewer,authorize(state,action){
+      signs.push(action.op)
+      if(action.op==='consume'&&scenario==='abort')abort.abort()
+      if(action.op==='consume'&&scenario==='revoke')registry.close(desktop)
+      if(scenario==='bad signature')return Buffer.alloc(64)
+      return approve(state,action)
+    }}
+    const expires=Date.now()+60000
+    assert.throws(()=>openApprovedReport(authority,initial,{...access,desktop:reviewer},request,expires),/Expired/)
+    assert.throws(()=>openApprovedReport(authority,initial,access,{...request,signal:AbortSignal.abort()},expires),{name:'AbortError'})
+    live=openApprovedReport(authority,initial,access,request,expires)
+    const {ticket}=live
+    assert.throws(()=>live.approveAndSave({...ticket,revision:ticket.revision+1}),/Invalid approval/)
+    assert.deepEqual(signs,[])
+    if(scenario==='cancel'){
+      assert.equal(live.cancel().state,'cancelled')
+      assert.throws(()=>live.approveAndSave(ticket))
+      assert.deepEqual(signs,['checkpoint'])
+      assert.equal(existsSync(path),false)
+      live.close()
+      const successor=authority.read(workspace)
+      rmSync(root,{recursive:true,force:true})
+      cpSync(backup,root,{recursive:true})
+      assert.throws(()=>openApprovedReport(authority,initial,access,request,expires),/stale admission/)
+      assert.throws(()=>openApprovedReport(authority,successor,access,request,expires),/snapshot mismatch/)
+      return
+    }
+    if(scenario==='approved'){
+      const saved=live.approveAndSave(ticket)
+      assert.equal(saved.state,'verified')
+      assert.equal(hash('sha256',readFileSync(path)),saved.receipt.digest)
+    }else{
+      assert.throws(()=>live.approveAndSave(ticket))
+      assert.equal(existsSync(path),false)
+    }
+    assert.throws(()=>live.approveAndSave(ticket),/Invalid approval/)
+    live.close()
+    const pending=authority.read(workspace)
+    if(scenario==='bad signature'){
+      assert.deepEqual(pending,initial)
+      assert.deepEqual(signs,['checkpoint'])
+      return
+    }
+    assert.deepEqual(signs,['checkpoint','consume'])
+    assert.equal(pending.phase,'pending')
+    assert.equal(pending.pendingEffect,'effect-'+id)
+    assert.throws(()=>openReportFence(authority,root,initial),/stale admission/)
+    if(scenario==='approved'){
+      const observation={businessKey:ref,attempt:1,digest:hash('sha256',readFileSync(path))}
+      const settle={op:'settle',digest:ownerSnapshot(image,workspace)}
+      assert.equal(settleSnapshot(authority,image,pending,observation,approve(pending,settle)).floor,1)
+    }else assert.deepEqual(authority.read(workspace),pending)
+  })
+}

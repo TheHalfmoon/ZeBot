@@ -1,5 +1,9 @@
 // W46 offline synthetic handoff. Adapt apps/owner/index.ts witnessSnapshot
 // and reuse W05 Witness + Reader directly. Both input files must be quiescent.
+import {isDeepStrictEqual} from 'node:util'
+import {DecisionInbox,type Ticket} from '../../apps/inbox/index.ts'
+import {reportProposal,saveApproved} from '../../apps/inbox/report.ts'
+import type {ConnectionRegistry} from '../policy/session.ts'
 import {hash} from 'node:crypto'
 import {join,resolve} from 'node:path'
 import {lstatSync,realpathSync} from 'node:fs'
@@ -140,7 +144,7 @@ function dispatchBound(authority:Continuity,options:OwnerOptions,expected:Checkp
 // take an arbitrary Owner plus paths: the W05 handle exposes no file identity.
 // Create and retain the sole W06 session here, exposing neither raw dispatch
 // nor the unguarded save path. No authority or signing keys are generated.
-export function openReportFence(authority:Continuity,root:string,expected:Checkpoint){
+function admitReport(authority:Continuity,root:string,expected:Checkpoint,dispatch?:Owner['dispatch']){
   const initial=structuredClone(expected)
   const workspace='report-workspace'
   if(!authority.anchored||initial.workspace!==workspace||initial.phase!=='active'||
@@ -158,13 +162,19 @@ export function openReportFence(authority:Continuity,root:string,expected:Checkp
   }
   const before=inspectSnapshot(options,workspace)
   if(before.digest!==initial.digest||Date.now()<before.highestTime)throw Error('snapshot mismatch')
-  const session=createReportSession(root)
+  const session=createReportSession(root,dispatch)
   try{
     if(!session.resume())throw Error('missing report profile')
     const owner=session.authority()
     if(!owner.continuity().dispatchAllowed||JSON.stringify(authority.read(workspace))!==JSON.stringify(initial))
       throw Error('stale admission')
     const opened=ownerSnapshot(options,workspace)
+    return {initial,session,owner,options,opened}
+  }catch(error){session.close();throw error}
+}
+
+export function openReportFence(authority:Continuity,root:string,expected:Checkpoint){
+    const {initial,session,owner,options,opened}=admitReport(authority,root,expected)
     const sequence=initial.sequence+Number(opened!==initial.digest)
     return {
       close:()=>session.close(),
@@ -179,7 +189,86 @@ export function openReportFence(authority:Continuity,root:string,expected:Checkp
         return dispatchBound(authority,options,current,command,signature,execute,owner)
       },
     }
-  }catch(error){session.close();throw error}
+}
+
+// Single owner-side W08 handback. Never pass access, a signer, or the
+// session across IPC. Both handles and the approved input are supplied by
+// the trusted coordinator. A consumed attempt cannot fall back to W06.
+type Admission=ReturnType<typeof admitReport>
+type BoundReport=Parameters<Admission['session']['run']>[1]
+type ReportAccess={
+  registry:ConnectionRegistry
+  desktop:unknown
+  reviewer:unknown
+  authorize:(state:Checkpoint,action:Claim|{op:'checkpoint',digest:string})=>Uint8Array
+}
+export function openApprovedReport(authority:Continuity,expected:Checkpoint,access:ReportAccess,
+  input:BoundReport,expires:number){
+  const {registry,desktop,reviewer,authorize}=access
+  const {root,id,date,language,input:source,inputDigest,signal}=input
+  const request={root,id,date,language,input:source,inputDigest,signal}
+  const admission=structuredClone(expected)
+  const workspace='report-workspace'
+  const check=()=>{
+    signal?.throwIfAborted()
+    const caller=registry.lookup(desktop),approver=registry.lookup(reviewer)
+    if(caller?.principal!=='report-operator'||caller.channel!=='report-desktop'||
+      approver?.principal!==caller.principal||approver.channel!=='report-inbox')throw Error('Expired connection')
+  }
+  check()
+  const proposal=reportProposal(request,expires)
+  let started=false,claimed=false
+  function checkpoint():Checkpoint{
+    check()
+    if(Date.now()>=expires||JSON.stringify(authority.read(workspace))!==JSON.stringify(admission))
+      throw Error('stale admission')
+    const update={op:'checkpoint' as const,digest:ownerSnapshot(options,workspace)}
+    const proof=authorize(structuredClone(admission),structuredClone(update))
+    check()
+    if(ownerSnapshot(options,workspace)!==update.digest)throw Error('snapshot mismatch')
+    return authority.advance(admission,update,proof)
+  }
+  const {session,options,owner}=admitReport(authority,root,admission,(effect,execute)=>{
+    if(!started||claimed||effect!=='effect-'+id)throw Error('Invalid report claim')
+    claimed=true
+    const current=checkpoint()
+    const claim:Claim={op:'consume',effect,receipt:current.floor+1}
+    const signature=authorize(structuredClone(current),structuredClone(claim))
+    return dispatchBound(authority,options,current,claim,signature,entry=>{
+      check()
+      return execute(entry)
+    },owner).result
+  })
+  let inbox:DecisionInbox|undefined
+  const close=()=>{try{inbox?.close()}finally{session.close()}}
+  try{
+    inbox=new DecisionInbox({file:join(root,'decisions.sqlite'),workspace,owner,now:Date.now,
+      authorize:handle=>{
+        check()
+        if(handle===desktop||handle===reviewer)return {principal:'report-operator',private:true}
+      }})
+    const primary=inbox.view(desktop),review=inbox.view(reviewer)
+    if(session.run('prepare',request).state!=='prepared')throw Error('Report unavailable')
+    const ticket=primary.propose(proposal)
+    if(ticket.state!=='pending')throw Error('Decision unavailable')
+    return {ticket,close,
+      cancel(){
+        check()
+        if(started)throw Error('Decision unavailable')
+        started=true
+        const cancelled=review.decide(ticket,'cancel')
+        if(session.run('cancel',request).state!=='cancelled')throw Error('Cancel unavailable')
+        checkpoint()
+        return cancelled
+      },
+      approveAndSave(presented:Ticket){
+        if(started||!isDeepStrictEqual(presented,ticket))throw Error('Invalid approval')
+        check()
+        if(JSON.stringify(authority.read(workspace))!==JSON.stringify(admission))throw Error('stale admission')
+        started=true
+        return saveApproved(session,primary,review.decide(ticket,'approve'),request)
+      }}
+  }catch(error){close();throw error}
 }
 
 // Only the coordinator may supply the independent observation and signed
