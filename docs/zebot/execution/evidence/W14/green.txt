@@ -1,0 +1,11 @@
+✔ AW14 PF17–PF27 Q09 same labels, revoke in flight, inspect changed scopes and reprobe (586.869ms)
+✔ W14 inspect requires the owned account and revocation outside the center invalidates consent (17.4312ms)
+✔ W14 restoring authority after denied approval requires a fresh inspection (31.3504ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 901.0154

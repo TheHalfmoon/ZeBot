@@ -1,3 +1,7 @@
+# Windows 0.14.46-dev · Connection Center and restore
+
+At 7c6d69c2f4053d37fd4bea94d55fbc6d024c1517 the [clean suite](desktop-01446/qualified.txt) passed 602 tests. [W14](evidence/W14/README.md) and [W32](evidence/W32/README.md) passed independent local synthetic review. Active work includes W20, W09, W35, W15, W23, W33. Start with status.json and the locked inputs. Reproduce with the commands in desktop-01444/README.md. Preserve W04-R10 and W05-R12. No production, live account or native qualification.
+
 # Windows 0.14.46-dev · desktop verification
 
 At b9a291e7, [585 Windows tests](desktop-01446/windows.txt) passed with no skips. [43 focused checks](desktop-01446/delta.txt) cover subsequent scheduling, desktop file scope, voice and mobile preflight changes. Rebuild with python -I tools/portable/build.py and run tools/portable/chat.py PACKAGE --actions and --connections. Microphone use requires a native decision. Smoke tests list installed languages only. Verify a detached clean checkout before any new synthetic gate.

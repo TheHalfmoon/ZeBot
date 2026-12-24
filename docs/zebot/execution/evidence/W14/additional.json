@@ -1,0 +1,38 @@
+{
+  "order": "W14",
+  "baselineMatched": [
+    "C58",
+    "C59",
+    "C60",
+    "C61",
+    "C63"
+  ],
+  "records": [
+    {
+      "id": "N02",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/discovered/remote.ts",
+      "symbol": "createDiscoveredTransport",
+      "expected": "fe76e355dd57c3829c589ab36b4099d879dc3bd0",
+      "actual": "fe76e355dd57c3829c589ab36b4099d879dc3bd0"
+    },
+    {
+      "id": "E07",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/web/components/manual-mcp-dialog.tsx",
+      "symbol": "ManualMcpDialog",
+      "expected": "820e0852c2768d5853c5cc77301b6f666143bab1",
+      "actual": "820e0852c2768d5853c5cc77301b6f666143bab1"
+    },
+    {
+      "id": "E08",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "tests/integrations.test.ts",
+      "symbol": "connection-tests",
+      "expected": "85d33c3caad92100af7058e0c45f761d8b8774ad",
+      "actual": "85d33c3caad92100af7058e0c45f761d8b8774ad"
+    }
+  ],
+  "unavailable": [],
+  "live": 0
+}

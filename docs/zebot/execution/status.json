@@ -1488,8 +1488,8 @@
         "C14",
         "C23"
       ],
-      "state": "in-progress",
-      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
+      "state": "verified-synthetic",
+      "testedCommit": "7c6d69c2f4053d37fd4bea94d55fbc6d024c1517",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1498,19 +1498,28 @@
         "node tools/intake/parity.ts --order W32 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Local backup sealing, key rotation and anchored recovery with stale offline data. Windows detached 585 passed, zero skipped.",
-      "failures": [],
+      "results": "Local backup sealing, key rotation and anchored recovery with stale offline data. Windows detached 585 passed, zero skipped. AW32 rejects stale backups without live authorization and deletion proof. Rollback keeps the witnessed store. Local P2 p95 was 18.953 ms across 100 orderly reopens and idempotent repair of one fact. Windows 602 clean tests.",
+      "failures": [
+        "The restore module was absent at 4251a22. Both tests passed after integration."
+      ],
       "skipped": [
-        "Verify full P2, independent backup destinations, controller UI and physical interruption."
+        "Qualify large stores, physical failures, formal P2 and X11 human recovery."
       ],
       "receipts": [
         "windows-045-orders/orders.txt",
         "desktop-01446/windows.txt",
-        "evidence/W32/strict.json"
+        "evidence/W32/strict.json",
+        "desktop-01446/README.md",
+        "desktop-01446/qualified.txt",
+        "desktop-01446/budget.txt",
+        "evidence/W32/green.txt",
+        "evidence/W32/red.txt",
+        "evidence/W32/sources.json",
+        "evidence/W32/README.md"
       ],
       "rollback": "Keep quarantined copy sealed and return to witnessed store.",
       "blockers": [],
-      "next": "Verify full P2, independent backup destinations, controller UI and physical interruption.",
+      "next": "Qualify large stores, physical failures, formal P2 and X11 human recovery.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -1524,17 +1533,13 @@
         "accept": "Erase one fact after backup then restore offline. Viewer, search and export deny it until current deletion proof and thereafter.",
         "negative": "backup predates erasure",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
-        "implemented": "Local backup sealing, key rotation and anchored recovery with stale offline data.",
-        "missingImplementation": "Verify full P2, independent backup destinations, controller UI and physical interruption.",
-        "missingIntegration": "Encrypted consistent export. No restored authorization. Check all watermark and deletion floors before use.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W32/",
+        "implemented": "AW32 rejects stale backups without live authorization and deletion proof. Rollback keeps the witnessed store. Local P2 p95 was 18.953 ms across 100 orderly reopens and idempotent repair of one fact.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Qualify large stores, physical failures, formal P2 and X11 human recovery.",
+        "missingVerification": "Qualify large stores, physical failures, formal P2 and X11 human recovery.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no stale search.",
         "actions": [
-          "Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore.",
-          "Encrypted consistent export. No restored authorization. Check all watermark and deletion floors before use.",
-          "Erase one fact after backup then restore offline. Viewer, search and export deny it until current deletion proof and thereafter.",
-          "backup predates erasure",
-          "Keep quarantined copy sealed and return to witnessed store."
+          "Qualify large stores, physical failures, formal P2 and X11 human recovery."
         ],
         "downstream": [
           {
@@ -2062,8 +2067,8 @@
         "C61",
         "C63"
       ],
-      "state": "in-progress",
-      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
+      "state": "verified-synthetic",
+      "testedCommit": "7c6d69c2f4053d37fd4bea94d55fbc6d024c1517",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -2072,19 +2077,30 @@
         "node tools/intake/parity.ts --order W14 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Owner discovery and read-only loopback accounts with explicit broker and per-subject isolation. Revoking and regranting cannot revive a failed ticket. Windows detached 585 passed, zero skipped.",
-      "failures": [],
+      "results": "Owner discovery and read-only loopback accounts with explicit broker and per-subject isolation. Revoking and regranting cannot revive a failed ticket. Windows detached 585 passed, zero skipped. AW14 covers same-label account isolation, revoke in flight, inspection and scope change. A denied approval consumes the old review. Reinstating authority requires fresh inspection. Windows packaged chat verified narrow file access, revoke on switching files and fresh conversation consent. N02, E07 and E08 matched the [additional Nod pins](additional.json). Local P4 p95 was 13.8 ms across 100 installs and re-probes using two listening loopback peers. Windows 602 clean tests.",
+      "failures": [
+        "One of three tests failed on restoring authority after denial. All three passed after correction."
+      ],
       "skipped": [
-        "Package single-file MCP scope and test revocation on switch. Connect the expanded account service to the trusted desktop profile. Hosted OAuth still requires qualification."
+        "Qualify hosted OAuth, complete catalog bindings, end-user trials and P4 under representative latency."
       ],
       "receipts": [
         "windows-045-orders/orders.txt",
         "desktop-01446/windows.txt",
-        "evidence/W14/strict.json"
+        "evidence/W14/strict.json",
+        "desktop-01446/README.md",
+        "desktop-01446/qualified.txt",
+        "desktop-01446/budget.txt",
+        "desktop-01446/chat-connections.json",
+        "evidence/W14/additional.json",
+        "evidence/W14/green.txt",
+        "evidence/W14/red.txt",
+        "evidence/W14/sources.json",
+        "evidence/W14/README.md"
       ],
       "rollback": "Revoke newly issued tokens and evict only affected caches.",
       "blockers": [],
-      "next": "Package single-file MCP scope and test revocation on switch. Connect the expanded account service to the trusted desktop profile. Hosted OAuth still requires qualification.",
+      "next": "Qualify hosted OAuth, complete catalog bindings, end-user trials and P4 under representative latency.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2098,17 +2114,13 @@
         "accept": "Connect two identities with the same label, revoke one during read and verify the other survives. Changed scopes force review.",
         "negative": "two identical aliases and one revoked token",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Owner discovery and read-only loopback accounts with explicit broker and per-subject isolation. Revoking and regranting cannot revive a failed ticket.",
-        "missingImplementation": "Package single-file MCP scope and test revocation on switch. Connect the expanded account service to the trusted desktop profile. Hosted OAuth still requires qualification.",
-        "missingIntegration": "Explicit account and broker selection. Revoke and re-probe. Inspect new destinations before reads and writes.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W14/",
+        "implemented": "AW14 covers same-label account isolation, revoke in flight, inspection and scope change. A denied approval consumes the old review. Reinstating authority requires fresh inspection. Windows packaged chat verified narrow file access, revoke on switching files and fresh conversation consent. N02, E07 and E08 matched the [additional Nod pins](additional.json). Local P4 p95 was 13.8 ms across 100 installs and re-probes using two listening loopback peers.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Qualify hosted OAuth, complete catalog bindings, end-user trials and P4 under representative latency.",
+        "missingVerification": "Qualify hosted OAuth, complete catalog bindings, end-user trials and P4 under representative latency.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no account substitution.",
         "actions": [
-          "Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations.",
-          "Explicit account and broker selection. Revoke and re-probe. Inspect new destinations before reads and writes.",
-          "Connect two identities with the same label, revoke one during read and verify the other survives. Changed scopes force review.",
-          "two identical aliases and one revoked token",
-          "Revoke newly issued tokens and evict only affected caches."
+          "Qualify hosted OAuth, complete catalog bindings, end-user trials and P4 under representative latency."
         ],
         "downstream": [
           {
@@ -2600,7 +2612,7 @@
         "C67",
         "C69"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2617,10 +2629,58 @@
       ],
       "receipts": [],
       "rollback": "Restore previous catalog and quarantine mismatched revisions.",
-      "blockers": [
-        "W14"
+      "blockers": [],
+      "next": "Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W15.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W15 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W14"
+      "closure": {
+        "accept": "Reconcile the full baseline, 119 n8n scope edges and all proposed translations. Report per-family verified numerator with unknown denominator where appropriate.",
+        "negative": "duplicate alias and vanished API",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.",
+        "missingIntegration": "Keep historical candidate and eligibility units separate. Verify through final cursor, mutations and negative controls by binding.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W15/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no inflated denominator or silent drop.",
+        "actions": [
+          "Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.",
+          "Keep historical candidate and eligibility units separate. Verify through final cursor, mutations and negative controls by binding.",
+          "Reconcile the full baseline, 119 n8n scope edges and all proposed translations. Report per-family verified numerator with unknown denominator where appropriate.",
+          "duplicate alias and vanished API",
+          "Restore previous catalog and quarantine mismatched revisions."
+        ],
+        "downstream": [
+          {
+            "order": "W34",
+            "otherPrerequisites": [
+              "W33"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W16",
+              "W17",
+              "W18",
+              "W20",
+              "W22",
+              "W26",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W16": {
       "order": "W16",
@@ -2669,10 +2729,9 @@
       "receipts": [],
       "rollback": "Pause triggers and keep their cursors for recovery.",
       "blockers": [
-        "W09",
-        "W14"
+        "W09"
       ],
-      "next": "Verify W09, W14"
+      "next": "Verify W09"
     },
     "W17": {
       "order": "W17",
@@ -2712,10 +2771,9 @@
       "receipts": [],
       "rollback": "Disconnect channel and invalidate pending replies.",
       "blockers": [
-        "W09",
-        "W14"
+        "W09"
       ],
-      "next": "Verify W09, W14"
+      "next": "Verify W09"
     },
     "W23": {
       "order": "W23",
@@ -2741,7 +2799,7 @@
         "C48",
         "C49"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2758,10 +2816,50 @@
       ],
       "receipts": [],
       "rollback": "Withdraw derived artifact links and rebuild from immutable permitted input.",
-      "blockers": [
-        "W14"
+      "blockers": [],
+      "next": "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W23.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W23 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W14"
+      "closure": {
+        "accept": "Reopen outputs independently. Check totals, reading order and unknown cells. Missing sources must stay missing.",
+        "negative": "malformed document and missing page",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at research gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
+        "missingIntegration": "Admit citation locators, broken references and evidence bundles. Preserve conflicting sources and user edits.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W23/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no invented citation.",
+        "actions": [
+          "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
+          "Admit citation locators, broken references and evidence bundles. Preserve conflicting sources and user edits.",
+          "Reopen outputs independently. Check totals, reading order and unknown cells. Missing sources must stay missing.",
+          "malformed document and missing page",
+          "Withdraw derived artifact links and rebuild from immutable permitted input."
+        ],
+        "downstream": [
+          {
+            "order": "W24",
+            "otherPrerequisites": [
+              "W18"
+            ]
+          },
+          {
+            "order": "W26",
+            "otherPrerequisites": [
+              "W08",
+              "W12",
+              "W30"
+            ]
+          }
+        ]
+      }
     },
     "W25": {
       "order": "W25",
@@ -2811,10 +2909,9 @@
       "receipts": [],
       "rollback": "Freeze all mandates, preserve reservations under uncertainty and audit recovery.",
       "blockers": [
-        "W09",
-        "W14"
+        "W09"
       ],
-      "next": "Verify W09, W14"
+      "next": "Verify W09"
     },
     "W33": {
       "order": "W33",
@@ -2838,7 +2935,7 @@
         "C60",
         "C69"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2855,10 +2952,49 @@
       ],
       "receipts": [],
       "rollback": "Withdraw index entry and refuse its digest.",
-      "blockers": [
-        "W14"
+      "blockers": [],
+      "next": "Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W33.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W33 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W14"
+      "closure": {
+        "accept": "Quarantine missing digest, publisher switch and deleted package. A reviewed custom peer installs and removes offline.",
+        "negative": "registry publisher changes",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases.",
+        "missingIntegration": "Inspect versioned packages and permission deltas. Keep search and installation contextual. Defer public store expansion.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W33/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no silent upgrade.",
+        "actions": [
+          "Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases.",
+          "Inspect versioned packages and permission deltas. Keep search and installation contextual. Defer public store expansion.",
+          "Quarantine missing digest, publisher switch and deleted package. A reviewed custom peer installs and removes offline.",
+          "registry publisher changes",
+          "Withdraw index entry and refuse its digest."
+        ],
+        "downstream": [
+          {
+            "order": "W34",
+            "otherPrerequisites": [
+              "W15"
+            ]
+          },
+          {
+            "order": "W39",
+            "otherPrerequisites": [
+              "W09",
+              "W22"
+            ]
+          }
+        ]
+      }
     },
     "W40": {
       "order": "W40",
@@ -2894,10 +3030,9 @@
       "receipts": [],
       "rollback": "Boot the compatible previous slot or read-only recovery.",
       "blockers": [
-        "W10",
-        "W32"
+        "W10"
       ],
-      "next": "Verify W10, W32"
+      "next": "Verify W10"
     },
     "W41": {
       "order": "W41",
@@ -3559,10 +3694,9 @@
         "W26",
         "W40",
         "W44",
-        "W34",
-        "W32"
+        "W34"
       ],
-      "next": "Verify W10, W15, W16, W17, W20, W22, W26, W40, W44, W34, W32"
+      "next": "Verify W10, W15, W16, W17, W20, W22, W26, W40, W44, W34"
     },
     "W28": {
       "order": "W28",
@@ -3671,10 +3805,11 @@
     ],
     "inProgress": [
       "W20",
-      "W32",
       "W09",
-      "W14",
-      "W35"
+      "W35",
+      "W15",
+      "W23",
+      "W33"
     ],
     "releaseQualified": false
   }
