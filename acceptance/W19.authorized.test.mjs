@@ -171,3 +171,42 @@ test('PD27 interrupted handoff isolates the other seat and requires proof and fr
   assert.equal(next.list()[0].bells,1)
   assert.equal(b.service.list()[0].bells,2)
 })
+
+test('W19 P5 local simulated seats observe action and inhibit on consent withdrawal',t=>{
+  const single=setup(t),pair=[setup(t),setup(t)]
+  const sample={single:[],paired:[],inhibition:[]}
+  const elapsed=start=>Number((performance.now()-start).toFixed(4))
+  let seed=712
+  function observe({service,id},label){
+    service.consent(id,'bell',true,'g1')
+    const before=service.list()[0].bells
+    let start=performance.now()
+    service.probe(id,'bell')
+    const after=service.list()[0].bells
+    const ms=elapsed(start)
+    assert.equal(after,before+1)
+    const pending=service.prepare(id,'bell')
+    start=performance.now()
+    service.consent(id,'bell',false)
+    assert.throws(pending)
+    const stop=elapsed(start)
+    assert.equal(service.list()[0].bells,after)
+    if(label){
+      sample[label].push(ms)
+      sample.inhibition.push(stop)
+    }
+  }
+  for(let i=0;i<10;i++)for(const seat of [single,...pair])observe(seat)
+  for(let i=0;i<100;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0
+    const both=()=>{for(const seat of pair)observe(seat,'paired')}
+    if(seed>>>31)both()
+    observe(single,'single')
+    if(!(seed>>>31))both()
+  }
+  for(const [label,times] of Object.entries(sample)){
+    const p95=times.toSorted((a,b)=>a-b)[Math.ceil(times.length*.95)-1]
+    t.diagnostic(JSON.stringify({label,p95,ms:times}))
+    assert.ok(Math.max(...times)<=(label==='inhibition'?150:250))
+  }
+})

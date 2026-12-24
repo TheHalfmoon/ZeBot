@@ -586,7 +586,31 @@ test('W05 quarantines restoration from an old backup', () => {
   gate.close()
 })
 
-for (const id of ['PE08', 'PE16', 'PE17']) {
+import {generateKeyPairSync,randomBytes,sign} from 'node:crypto'
+import {Continuity,statement} from '../packages/fencing/witness.ts'
+import {advanceSnapshot,ownerSnapshot} from '../packages/fencing/snapshot.ts'
+// W46 AW46 signed offline transfer over the recovered, closed W05
+// schedule. The schedule's epoch and handoff generation are independent.
+function transferSchedule(place){
+  const image={database:place.database,witnessDirectory:place.witness}
+  const authority=new Continuity(join(place.root,'handoff.sqlite'),randomBytes(32))
+  const old=generateKeyPairSync('ed25519'),next=generateKeyPairSync('ed25519')
+  const key=p=>p.publicKey.export({type:'spki',format:'der'}).toString('base64')
+  const step=(state,command,peer=old)=>advanceSnapshot(authority,image,state,command,
+    sign(null,Buffer.from(statement(state,command)),peer.privateKey))
+  try{
+    const current=authority.create(fixture.workspace,key(old),ownerSnapshot(image,fixture.workspace))
+    const frozen=step(current,{op:'freeze',target:key(next)})
+    const released=step(frozen,{op:'release'})
+    assert.throws(()=>step(frozen,{op:'release'}),/stale/)
+    const active=step(released,{op:'accept'},next)
+    assert.equal(active.digest,current.digest)
+    assert.throws(()=>step(active,{op:'consume',receipt:1}),/proof/)
+    assert.throws(()=>step(current,{op:'consume',receipt:1}),/stale/)
+    assert.equal(authority.read(fixture.workspace).floor,0)
+  }finally{authority.close()}
+}
+for (const id of ['PE08', 'PE09', 'PE15', 'PE16', 'PE17']) {
   test(`${id} records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind`, () => {
     const place = workspace()
     let gate = open(place, {wall: fixture.schedule.dueAt})
@@ -615,6 +639,15 @@ for (const id of ['PE08', 'PE16', 'PE17']) {
     assert.equal(priorRecorded.ok, false)
     assert.equal(gate.occurrence(missed.schedule, missed.slot).state, 'missed')
     gate.close()
+    if(id==='PE15'){
+      transferSchedule(place)
+      const recovered=open(place,{wall:fixture.schedule.dueAt})
+      try{
+        assert.equal(recovered.occurrence(fixture.schedule.schedule,fixture.schedule.slot).state,'recorded')
+        assert.equal(recovered.occurrence(missed.schedule,missed.slot).state,'missed')
+        assert.equal(recovered.runOccurrence(missed.schedule,missed.slot,{epoch:6,ownerKey:'owner-key-prior'}).ok,false)
+      }finally{recovered.close()}
+    }
   })
 }
 

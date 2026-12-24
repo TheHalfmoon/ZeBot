@@ -202,6 +202,29 @@ type ReportAccess={
   reviewer:unknown
   authorize:(state:Checkpoint,action:Claim|{op:'checkpoint',digest:string})=>Uint8Array
 }
+// PN23. The private inbox and desktop may inspect a hold after a restart
+// without acquiring another writer or accepting a restored image as current.
+// This projection never grants dispatch or exposes an effect or account ID.
+export function reportHold(authority:Continuity,access:Pick<ReportAccess,'registry'|'desktop'|'reviewer'>,language:'en'|'ar'){
+  const {registry,desktop,reviewer}=access
+  const caller=registry.lookup(desktop),approver=registry.lookup(reviewer)
+  if(caller?.principal!=='report-operator'||caller.channel!=='report-desktop'||
+    approver?.principal!==caller.principal||approver.channel!=='report-inbox')throw Error('Expired connection')
+  const ar=language==='ar'
+  try{
+    if(authority.anchored){
+      const state=authority.read('report-workspace')
+      if(state.phase==='active')return null
+      if(state.phase==='pending')return {state:'held',message:ar?
+        'لم نتأكد من نتيجة الحفظ. تحقّق من التقرير قبل إعادة المحاولة.':
+        'Save result unconfirmed. Verify the report before trying again.'}
+      return {state:'held',message:ar?'الحفظ متوقف حتى يكتمل نقل الملكية.':'Saving is paused until the handoff finishes.'}
+    }
+  }catch{/* An unreadable witness is a hold, never permission. */}
+  return {state:'held',message:ar?'تعذّر التحقق من صلاحية الحفظ. يبقى الحفظ متوقفًا.':
+    'Save permission could not be verified. Saving remains paused.'}
+}
+
 export function openApprovedReport(authority:Continuity,expected:Checkpoint,access:ReportAccess,
   input:BoundReport,expires:number){
   const {registry,desktop,reviewer,authorize}=access

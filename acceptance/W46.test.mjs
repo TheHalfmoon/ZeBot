@@ -113,7 +113,7 @@ test('Shared witness serializes competing snapshots and isolates workspaces',t=>
 
 import {cpSync,mkdirSync} from 'node:fs'
 import {openOwner} from '../apps/owner/index.ts'
-import {advanceMemory,advanceSnapshot,ownerSnapshot} from '../packages/fencing/snapshot.ts'
+import {reportHold,advanceMemory,advanceSnapshot,ownerSnapshot} from '../packages/fencing/snapshot.ts'
 
 test('AW46 whole W05 rollback cannot sign over a newer image at any transfer cut',t=>{
   const f=setup(t)
@@ -525,11 +525,17 @@ for(const scenario of ['approved','revoke','cancel','abort','bad signature']){
     assert.deepEqual(signs,['checkpoint','consume'])
     assert.equal(pending.phase,'pending')
     assert.equal(pending.pendingEffect,'effect-'+id)
+    assert.throws(()=>reportHold(authority,{...access,desktop:reviewer},'en'),/Expired/)
+    if(scenario==='approved'){
+      assert.deepEqual(reportHold(authority,access,'en'),{state:'held',message:'Save result unconfirmed. Verify the report before trying again.'})
+      assert.match(reportHold(authority,access,'ar').message,/الحفظ/)
+    }
     assert.throws(()=>openReportFence(authority,root,initial),/stale admission/)
     if(scenario==='approved'){
       const observation={businessKey:ref,attempt:1,digest:hash('sha256',readFileSync(path))}
       const settle={op:'settle',digest:ownerSnapshot(image,workspace)}
       assert.equal(settleSnapshot(authority,image,pending,observation,approve(pending,settle)).floor,1)
+      assert.equal(reportHold(authority,access,'en'),null)
     }else assert.deepEqual(authority.read(workspace),pending)
   })
 }
