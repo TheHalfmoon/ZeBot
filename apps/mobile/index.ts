@@ -7,7 +7,7 @@ type Thread={draft:string,editing:number|null,items:Entry[],invoice?:Invoice}
 type Phone={language?:'ar'|'en',profile:string,revision:number,role:Role,ze:Thread,personal:Thread}
 export type Action={kind:'language',language:'ar'|'en'}|{kind:'draft',text:string}|{kind:'role',role:Role}|
   {kind:'attach',language:'en'|'ar',date:string}|{kind:'stop'|'calculate'|'discard-report',id:number}|
-  {kind:'pin'|'edit',id:number}|{kind:'save',mode:Mode}|{kind:'erase'|'cancel'}
+  {kind:'remove',role:Role,revision:number,id:number}|{kind:'pin'|'edit',id:number}|{kind:'save',mode:Mode}|{kind:'erase'|'cancel'}
 const empty=():Thread=>({draft:'',editing:null,items:[]})
 const validText=(s:string)=>typeof s==='string'&&s.length<=2048
 const validRole=(role:string)=>role==='ze'||role==='personal'
@@ -101,11 +101,11 @@ export function balance(text:string){
 // Modified Nod excerpt N04, Copyright 2026 n8n GmbH. See NOD-LICENSE.txt and NOD-NOTICE.txt.
 const fold = (value: string) =>
   value.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').toLowerCase()
-export function workEntries(s:Phone,query:string){
+export function workEntries(s:Phone,query:string,pinnedOnly=false){
   const normalize=(text:string)=>fold(text).replace(/[\u0640\u064b-\u065f\u0670]/g,'').trim()
   const term=normalize(query)
   if(query.trim()&&!term)return []
-  return s[s.role].items.filter(item=>!term||normalize(item.text).includes(term))
+  return s[s.role].items.filter(item=>(!pinnedOnly||item.pinned)&&(!term||normalize(item.text).includes(term)))
     .reverse().sort((a,b)=>Number(b.pinned)-Number(a.pinned))
 }
 
@@ -157,6 +157,13 @@ export function reducePhone(s:Phone,a:Action):Phone{
     case 'draft':t.draft=a.text;break
     case 'cancel':t.draft='';t.editing=null;break
     case 'erase':next[s.role]=empty();break
+    case 'remove':{
+      check(a.role===s.role&&a.revision===s.revision&&a.id!==t.editing)
+      const index=t.items.findIndex(item=>item.id===a.id)
+      check(index>=0)
+      t.items.splice(index,1)
+      break
+    }
     case 'pin':
     case 'edit':{
       const i=t.items.findIndex(item=>item.id===a.id)

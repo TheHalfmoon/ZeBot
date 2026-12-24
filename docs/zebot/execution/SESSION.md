@@ -1,3 +1,7 @@
+# W35 mobile saved work
+
+[Tests, exports, permission inventory and commands](desktop-01460/README.md). The installed mobile product remains unqualified. Resolve the debug overlay and inspect actual merged variants before device trials.
+
 # Android offline replay and desktop results
 
 [Recovery commands](desktop-01460/README.md). W35 remains active. W21, W44, W27, W28 and W29 remain blocked. W11 packaged model smoke pending.

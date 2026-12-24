@@ -1,5 +1,9 @@
 # ZeBot on this phone
 
+## Managing saved work
+
+In Work, select Pinned only to narrow the current search. Select Delete on one entry, then Keep or Delete entry. This adapts the PocketPal P02 delete flow to the existing role-scoped SQLite revision check. Deletion also removes the pin. Other entries, drafts and invoice results stay in place. Finish or cancel an edit before deleting its entry. Leaving the tab, typing in search or backgrounding the app dismisses confirmation. This removes the live entry from this profile. Copies in backups may remain.
+
 ## Finding saved work
 
 Work searches saved notes and amount entries in the selected local role. Queries remain in memory and clear on background, role change or erasure. The language choice persists per profile. Existing profiles start in English until changed. Adapted N04 fold from [W12](../../packages/memory/PROVENANCE.md), Nod memory-tree.ts blob 9c931c187a01771808096b44796dd5133262f2b8, copyright 2026 n8n GmbH. Added Arabic mark handling. Preserve [license](NOD-LICENSE.txt) and [notice](NOD-NOTICE.txt).

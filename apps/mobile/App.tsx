@@ -27,8 +27,11 @@ function Desk({phone}:{phone:Phone}){
   const [state,setState]=useState(phone.state)
   const [tab,setTab]=useState<Tab>('chat')
   const ar=state.language==='ar'
+  const [pinnedOnly,setPinnedOnly]=useState(false)
   const [search,setSearch]=useState('')
   const [problem,setProblem]=useState('')
+  const clearRequest=useRef<object|null>(null)
+  const [removal,setRemoval]=useState<Extract<Action,{kind:'remove'}>|null>(null)
   const [editSaved,setEditSaved]=useState(false)
   const [review,setReview]=useState<ReturnType<Phone['openReview']>>(null)
   const [pin,setPin]=useState<ReturnType<Phone['openPin']>>(null)
@@ -43,6 +46,8 @@ function Desk({phone}:{phone:Phone}){
   const [crop,setCrop]=useState<ReturnType<typeof frames.confirm>>(null)
   const [marked,setMarked]=useState(false)
   function dismiss(){
+    clearRequest.current=null
+    setRemoval(null)
     frames.dismiss()
     setCrop(null)
     setMarked(false)
@@ -59,7 +64,7 @@ function Desk({phone}:{phone:Phone}){
   useEffect(()=>{
     const lifecycle=AppState.addEventListener('change',next=>{
       if(next==='active')reload()
-      else{dismiss();setSearch('');setActive(false);setEditSaved(false)}
+      else{dismiss();setSearch('');setPinnedOnly(false);setActive(false);setEditSaved(false)}
     })
     // Never use notification data to select an entry or accept an edit.
     const notices=addNotificationResponseReceivedListener(()=>{
@@ -96,7 +101,7 @@ function Desk({phone}:{phone:Phone}){
     setEditSaved(false)
     try{
       phone.apply(action)
-      if(['role','erase','edit'].includes(action.kind))setSearch('')
+      if(['role','erase','edit'].includes(action.kind)){setSearch('');setPinnedOnly(false)}
       setState(phone.state())
       setProblem('')
       if(action.kind==='save'){
@@ -112,8 +117,8 @@ function Desk({phone}:{phone:Phone}){
         detail==='Invalid local entry'&&action.kind==='save'?
         tr('Use numbers with + or − and an optional limit, like 70 − 5 + 30 = 100.',
           'استخدم الأرقام مع + أو − وحد اختياري مثل ٧٠ − ٥ + ٣٠ = ١٠٠.') :
-        detail==='thread full'?tr('100 entries saved. Edit an entry or clear this conversation.',
-          'تم حفظ ١٠٠ سجل. عدّل سجلًا أو امسح المحادثة.') :
+        detail==='thread full'?tr('100 entries saved. Edit or delete an entry in Work.',
+          'تم حفظ ١٠٠ سجل. عدّل سجلًا أو احذفه من تبويب الأعمال.') :
         tr('Change not saved. Reopen the app and check storage.','لم يُحفظ التغيير. أعد فتح التطبيق وتحقق من التخزين.'))
     }
   }
@@ -187,17 +192,20 @@ function Desk({phone}:{phone:Phone}){
       'تعذّر التحقق من التغيير. راجع أعمالي قبل المحاولة مجددًا.'))
   }
   function erase(){
+    dismiss()
+    const request={}
+    clearRequest.current=request
     const revision=state.revision
     Alert.alert(tr('Clear this conversation?','مسح هذه المحادثة؟'),assistant+' · '+
       tr('Removes the draft, entries, pins, invoice and report from this phone.','سيتم حذف المسودة والسجلات والعناصر المثبتة والفاتورة والتقرير من هذا الهاتف.'),[
       {text:tr('Cancel','إلغاء'),style:'cancel'},
       {text:tr('Clear','مسح'),style:'destructive',onPress:()=>{
-        if(phone.state().revision===revision)act({kind:'erase'})
+        if(clearRequest.current===request&&AppState.currentState==='active'&&phone.state().revision===revision)act({kind:'erase'})
       }}
     ])
   }
   const tabs:[Tab,string][]=[['chat',tr('Conversation','المحادثة')],['review',tr('Needs you','بانتظارك')],['work',tr('Work','أعمالي')]]
-  const entries=tab==='work'?workEntries(state,search):thread.items
+  const entries=tab==='work'?workEntries(state,search,pinnedOnly):thread.items
   const canEdit=thread.editing===null&&!thread.draft
   if(!active)return <View style={s.page}>
     <Text style={[s.text,align]}>{tr('Open the local copy to continue.','افتح النسخة المحلية للمتابعة.')}</Text>
@@ -266,8 +274,9 @@ function Desk({phone}:{phone:Phone}){
         {tab==='work'&&thread.items.length>0&&<>
           <TextInput accessibilityLabel={tr('Search saved entries','بحث في السجلات المحفوظة')}
             placeholder={tr('Search saved entries','بحث في السجلات المحفوظة')} placeholderTextColor="#596965"
-            autoCorrect={false} maxLength={128} value={search} style={[s.input,align]} onChangeText={setSearch}/>
-          {!!search&&<Button label={tr('Clear search','مسح البحث')} onPress={()=>setSearch('')}/>}
+            autoCorrect={false} maxLength={128} value={search} style={[s.input,align]} onChangeText={value=>{setRemoval(null);setSearch(value)}}/>
+          <Button label={tr('Pinned only','المثبّتة فقط')} selected={pinnedOnly} onPress={()=>{dismiss();setPinnedOnly(!pinnedOnly)}}/>
+          {!!search&&<Button label={tr('Clear search','مسح البحث')} onPress={()=>{setRemoval(null);setSearch('')}}/>}
           {!entries.length&&<Text accessibilityLiveRegion="polite" style={[s.muted,align]}>{tr('No matching entries','لا توجد نتائج')}</Text>}
         </>}
         {!thread.items.length&&!job&&<View style={s.card}>
@@ -309,7 +318,17 @@ function Desk({phone}:{phone:Phone}){
           <View style={s.row}>
             <Button label={tr('Edit','تعديل')} disabled={!canEdit} onPress={()=>act({kind:'edit',id:item.id})}/>
             <Button label={item.pinned?tr('Unpin…','إلغاء التثبيت…'):tr('Pin…','تثبيت…')} selected={item.pinned} onPress={()=>reviewPin(item.id)}/>
+            {tab==='work'&&<Button danger disabled={thread.editing===item.id} label={tr('Delete…','حذف…')}
+              onPress={()=>{dismiss();setRemoval({kind:'remove',role,id:item.id,revision:state.revision})}}/>}
           </View>
+          {removal?.id===item.id&&removal.role===role&&removal.revision===state.revision&&<>
+            <Text accessibilityRole="alert" style={[s.text,align]}>{tr('Delete this entry and its pin from this phone? This cannot be undone.',
+              'هل تريد حذف هذا السجل وتثبيته من هذا الهاتف؟ لا يمكن التراجع عن الحذف.')}</Text>
+            <View style={s.row}>
+              <Button label={tr('Keep','احتفاظ')} onPress={dismiss}/>
+              <Button danger label={tr('Delete entry','حذف السجل')} onPress={()=>{if(AppState.currentState==='active')act(removal)}}/>
+            </View>
+          </>}
         </View>)}
         {tab==='work'&&<Button danger label={tr('Clear conversation','مسح المحادثة')} onPress={erase}/>}
       </>}

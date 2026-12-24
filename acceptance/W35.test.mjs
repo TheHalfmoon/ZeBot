@@ -361,6 +361,9 @@ test('Work search is role-local, handles Arabic marks and keeps the chosen langu
   assert.equal(workEntries(saved,'')[0].text,'Other')
   const first=saved.ze.items[0]
   first.pinned=true
+  assert.deepEqual(workEntries(saved,'',true),[first])
+  assert.deepEqual(workEntries(saved,'Other',true),[])
+  assert.deepEqual(workEntries(saved,'الرياض',true),[first])
   assert.equal(workEntries(saved,'')[0].id,first.id)
   phone.apply({kind:'role',role:'personal'})
   assert.deepEqual(workEntries(phone.state(),'الرياض'),[])
@@ -368,4 +371,29 @@ test('Work search is role-local, handles Arabic marks and keeps the chosen langu
   assert.throws(()=>phone.apply({kind:'language',language:'fr'}))
   phone.apply({kind:'erase'})
   assert.equal(open().state().language,'ar')
+})
+
+test('W35 removal preserves other work, refuses stale confirmation and never removes the active edit',t=>{
+  const open=fixture(t),phone=open()
+  for(const text of ['first','ثاني']){
+    phone.apply({kind:'draft',text})
+    phone.apply({kind:'save',mode:'note'})
+  }
+  const [first,second]=phone.state().ze.items
+  assert.ok(phone.confirmPin(phone.openPin(first.id,phone.state().revision)))
+  const stale=open()
+  const remove=()=>({kind:'remove',role:'ze',revision:phone.state().revision,id:first.id})
+  const previous=remove()
+  phone.apply({kind:'draft',text:'unfinished'})
+  assert.throws(()=>phone.apply(previous))
+  assert.throws(()=>stale.apply(previous))
+  assert.throws(()=>phone.apply({...remove(),role:'personal'}))
+  phone.apply(remove())
+  const thread=open().state().ze
+  assert.deepEqual(thread.items,[second])
+  assert.equal(thread.draft,'unfinished')
+  phone.apply({kind:'cancel'})
+  phone.apply({kind:'edit',id:second.id})
+  assert.throws(()=>phone.apply({...remove(),id:second.id}))
+  assert.equal(open().state().ze.editing,second.id)
 })
