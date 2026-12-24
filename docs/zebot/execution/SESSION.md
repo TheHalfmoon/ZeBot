@@ -1,3 +1,11 @@
+# Android offline replay and desktop results
+
+[Recovery commands](desktop-01460/README.md). W35 remains active. W21, W44, W27, W28 and W29 remain blocked. W11 packaged model smoke pending.
+
+# Windows synthetic qualification · 888 passes
+
+f38d1c297f8505a6c8688903d6ddac095ac8832b · [Windows evidence](desktop-01457/README.md) covers W38, W43 and W45 locally. Native device pairing remains pending. Active orders include W35. Reproduce with desktop-01444/README.md and status.json. Keep physical P1, W04-R10, W05-R12 and production holds.
+
 # Windows 0.14.58-dev · local source research
 
 [Focused tests and reproduction](desktop-01458/README.md). Verify document recovery on the package. The [previous role run](desktop-01457/chat-role-draft.json) passed. Check the clean f38d1c29 suite before updating W38, W43 and W45. W35 Android dependencies are being resolved outside the repository. Native locks remain unreviewed.

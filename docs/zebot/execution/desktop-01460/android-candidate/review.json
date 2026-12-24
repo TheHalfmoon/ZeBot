@@ -1,0 +1,16 @@
+{
+  "reviewed": false,
+  "nativeAppBuilt": false,
+  "files": {
+    "app/gradle.lockfile": "140c56e3e4b8dfcc121b93e4b4cc21d93d2d574ebfc052a879b4460015597bfb",
+    "gradle/verification-metadata.xml": "201771da2883aedb3292282db7c1601f6138a8fb022ab815eabb5aa98cd09621"
+  },
+  "locked": 380,
+  "missing": [],
+  "artifacts": 1558,
+  "sha256": 1558,
+  "gitLfSha256": {
+    "app/gradle.lockfile": "eff9764cad8872e4d53ac94307111b19fd4ff459aa4d23bceff8fc623ab44a02",
+    "gradle/verification-metadata.xml": "b65dc7983a0a124cee036c60bece8e49a4999d2c75677231d02046b03fcd0272"
+  }
+}

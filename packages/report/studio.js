@@ -762,6 +762,11 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
           add(citations,'strong','','',tr('Exact source matches','اقتباسات مطابقة للمصادر'))
           add(citations,'p','','',tr('Check meaning separately. A match verifies wording only.',
             'تحقق من المعنى بشكل منفصل. المطابقة تتحقق من النص فقط.'))
+          const originals=add(citations,'details','teamOriginals')
+          add(originals,'summary','','',tr('Review all original sources','مراجعة جميع المصادر الأصلية'))
+          result.sources.forEach((text,i)=>{
+            add(originals,'blockquote','','studio-content','['+(i+1)+'] '+text).dir='auto'
+          })
           for(const number of references){
             const line=add(citations,'blockquote','','studio-content','['+number+'] '+result.sources[number-1])
             line.dir='auto'
@@ -808,7 +813,12 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       final.firstChild.textContent=result.strategy==='research'?tr('Cited findings','النتائج الموثّقة'):
         result.strategy==='autopilot'?tr('Draft for review','مسودة للمراجعة'):result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
       const scoped=result.context?.length||!window.proposeTeam.taskOnly(list)
-      const checked=result.answer&&window.zeVerify.render(verification,scoped?'':result.task,result.answer,list.filter(s=>s.corrected).map(s=>s.assignment),tr)
+      const localBrief=result.strategy==='research'||result.strategy==='autopilot'
+      if(localBrief){
+        verification.replaceChildren()
+        verification.hidden=true
+      }
+      const checked=!localBrief&&result.answer&&window.zeVerify.render(verification,scoped?'':result.task,result.answer,list.filter(s=>s.corrected).map(s=>s.assignment),tr)
       const calculation=window.zeVerify.invoiceAnswer(checked,tr)
       reviewed=calculation?{text:calculation,result}:null
       useTotal.hidden=!reviewed
@@ -818,7 +828,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       if(checked)final.firstChild.textContent=tr('Checked result','النتيجة المحسوبة')
       figures.replaceChildren()
       figures.open=false
-      const comparison=result.answer&&list.length>1&&window.proposeTeam.figures(result.task,list)
+      const comparison=!localBrief&&result.answer&&list.length>1&&window.proposeTeam.figures(result.task,list)
       figures.hidden=!comparison
       if(comparison){
         const format=values=>values.length?values.slice(0,16).join(' · ')+(values.length>16?' …':''):'—'

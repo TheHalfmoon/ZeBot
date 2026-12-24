@@ -1,0 +1,174 @@
+{
+  "order": "W45",
+  "base": "f38d1c297f8505a6c8688903d6ddac095ac8832b",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W36",
+      "commit": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "desktop-01456/README.md",
+          "sha256": "c71cf6ce09559cabc040f75cef5bda4d5508b496668584c030b6d994a914d018"
+        },
+        {
+          "path": "desktop-01456/qualified.txt",
+          "sha256": "335341a7bedc1210739b093da566a9620b151299024b2043ec92ff0602587f04"
+        },
+        {
+          "path": "desktop-01455/post.txt",
+          "sha256": "d6f55d730264e30a1849e89634d8d28de7be7ecf823da43a22522df15c087629"
+        },
+        {
+          "path": "evidence/W36/additional.json",
+          "sha256": "791128700302b73a4990ac77ec6f6eefd3bf4599581b5fc27287c9cb62438e45"
+        },
+        {
+          "path": "evidence/W36/green.txt",
+          "sha256": "4b18e68b45091c4e439e0ec22042573722f4ec2fe9a833f72bd22c80275f4aae"
+        },
+        {
+          "path": "evidence/W36/red.txt",
+          "sha256": "74ceae8f3331013ac3dfd7e3a4bfde427dc7dab89dced9beba7261dde36b592e"
+        },
+        {
+          "path": "evidence/W36/sources.json",
+          "sha256": "46dd601b9f5c88292d9852e20798f42caba56fc3fd760fbe704961d871acdff8"
+        },
+        {
+          "path": "evidence/W36/strict.json",
+          "sha256": "b71c0b0eb6a34ed623aa23b35ebcda4f46c5c6fcb9ad9a61f75fb3f0ac3c105f"
+        },
+        {
+          "path": "evidence/W36/README.md",
+          "sha256": "d986565fcd4e9cf8779f49f6b5ddc1a95582949018aca57227a012b99319ff9c"
+        }
+      ]
+    },
+    {
+      "id": "W37",
+      "commit": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "desktop-01456/README.md",
+          "sha256": "c71cf6ce09559cabc040f75cef5bda4d5508b496668584c030b6d994a914d018"
+        },
+        {
+          "path": "desktop-01456/qualified.txt",
+          "sha256": "335341a7bedc1210739b093da566a9620b151299024b2043ec92ff0602587f04"
+        },
+        {
+          "path": "desktop-01455/post.txt",
+          "sha256": "d6f55d730264e30a1849e89634d8d28de7be7ecf823da43a22522df15c087629"
+        },
+        {
+          "path": "evidence/W37/green.txt",
+          "sha256": "f0c07fe24aadcd8ba4bde74e7f7d898440d1e41f2d8c0ffb787713a2304553a3"
+        },
+        {
+          "path": "evidence/W37/red.txt",
+          "sha256": "40bb7c5887dc35624d5487a90945bb8123f23c4c514af0eb7eeb78777cba4da6"
+        },
+        {
+          "path": "evidence/W37/sources.json",
+          "sha256": "2d6f75001fc5c74191308f968487ca067bcc8fb10f72f64603f6e1b8d5e6ce8a"
+        },
+        {
+          "path": "evidence/W37/strict.json",
+          "sha256": "efdf13c25fa3dfbc66396130b3d72de3863416f774656b83686bbaab2a5218f5"
+        },
+        {
+          "path": "evidence/W37/README.md",
+          "sha256": "3fc64d78758435d9224af186801ef12f30ac52ee723b556bedf15b903ad6af71"
+        }
+      ]
+    },
+    {
+      "id": "W34",
+      "commit": "c5183fa8a513a55e3143c4ffa37321f29ad04df7",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "desktop-01455/README.md",
+          "sha256": "4ca47de411315447fd05bc2a3a39ab1fdcadb1fe4dca681225dbbdee16f70816"
+        },
+        {
+          "path": "desktop-01455/qualified.txt",
+          "sha256": "fe7186bd8cc2031ada8e5c24f88de527ae42be2198735e1e6c570c720fae5baa"
+        },
+        {
+          "path": "desktop-01455/measure.txt",
+          "sha256": "21d1adfef3673fcb76068ad6ca588b49db16d7cd95663c223dc4058862bc3626"
+        },
+        {
+          "path": "evidence/W34/green.txt",
+          "sha256": "a20d342af891ff75a2feb8f11e9d855f033e64fb23ca9a63ca9e113c338933ff"
+        },
+        {
+          "path": "evidence/W34/red.txt",
+          "sha256": "430e1b5318f9f9cb477ff66fadbd2e4f0d72884203f3ea1381a54fadb286b408"
+        },
+        {
+          "path": "evidence/W34/sources.json",
+          "sha256": "d4f8537fc1d982a495059373d09e5b234725255bc52c3fc84340782cb4a6b1c2"
+        },
+        {
+          "path": "evidence/W34/strict.json",
+          "sha256": "f49ddab222c0ba0580836df4aab3cb300ee7ef65d1127343836787cf90850995"
+        },
+        {
+          "path": "evidence/W34/README.md",
+          "sha256": "6af50d217f5307e4052006b0935d50f7ebe6ffcce746623bd467ead21b28fca3"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C06",
+      "decision": "COPY",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "symbol": "labWallet",
+      "gitBlob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086"
+    },
+    {
+      "key": "C42",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "TheHalfMoon/Ascout",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "symbol": "DsseEnvelopeV1",
+      "gitBlob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01457/qualified.txt",
+      "sha256": "31e641c19024884bbcfe24780b67cd74b2b8cc3954cf9de81cff2cf0c118ce1d"
+    },
+    {
+      "path": "desktop-01457/delta.txt",
+      "sha256": "eb28f7a2c0ed4419db55c1d4918e4a2fb88f01e5390a913eae467722e602caee"
+    },
+    {
+      "path": "evidence/W45/red.txt",
+      "sha256": "5a19fe0b5cbac6d23248013e92e8ac7e6c57a46d46d3d7e9a2c96579a4216560"
+    },
+    {
+      "path": "evidence/W45/green.txt",
+      "sha256": "f78dace37f2585f6d56c02daffa61d9f99572cf1b4ae41ec6c89521b622c4ca7"
+    },
+    {
+      "path": "evidence/W45/strict.json",
+      "sha256": "60c389bd5ca80d21b6e19fe8b40e85b79d116118c3746f6ae10dcc91a2ee0df2"
+    }
+  ]
+}

@@ -2685,7 +2685,7 @@
         "node tools/intake/parity.ts --order W35 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Bilingual local edit review and invalidation passed 11 tests. Both Hermes bundles exported offline.",
+      "results": "Bilingual local edit review and invalidation passed 11 tests. Both Hermes bundles exported offline. Android x86_64 debug runtime graph resolved and replayed offline under strict verification. Generated metadata remains unreviewed.",
       "failures": [],
       "skipped": [
         "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open."
@@ -2696,11 +2696,13 @@
         "evidence/W35/strict.json",
         "evidence/W35/metro.json",
         "desktop-01447/metro.json",
-        "desktop-01447/mobile.txt"
+        "desktop-01447/mobile.txt",
+        "desktop-01460/README.md",
+        "desktop-01460/android-candidate/review.json"
       ],
       "rollback": "Revoke device key and drop mobile cache.",
       "blockers": [],
-      "next": "Verify native locks, toolchains, merged permissions, lifecycle and physical devices.",
+      "next": "Independently review Android pins, obtain reviewed CocoaPods locks on macOS, inspect merged permissions and qualify pairing, key storage, lifecycle and physical devices.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -4330,8 +4332,8 @@
         "C02",
         "C25"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "f38d1c297f8505a6c8688903d6ddac095ac8832b",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -4340,15 +4342,27 @@
         "node tools/intake/parity.ts --order W38 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "Disabled role projections, scoped facts and audience checks, bounded child budgets, revocation and four process-exit recovery cases passed. The Arabic desktop round trip preserved inactive role drafts. Windows 888 clean tests.",
+      "failures": [
+        "Review exposed expiry rollback across interrupted room operations. A pending operation now requires explicit owner recovery."
       ],
-      "receipts": [],
+      "skipped": [
+        "Qualify remote peers, real private sharing, trusted time and physical recovery separately."
+      ],
+      "receipts": [
+        "desktop-01457/README.md",
+        "desktop-01457/qualified.txt",
+        "desktop-01457/delta.txt",
+        "evidence/W38/additional.json",
+        "evidence/W38/green.txt",
+        "evidence/W38/red.txt",
+        "evidence/W38/sources.json",
+        "evidence/W38/strict.json",
+        "evidence/W38/README.md"
+      ],
       "rollback": "Retire shared revision, invalidate links and retain local draft.",
       "blockers": [],
-      "next": "Export a sanitized role graph and import into another household. Scope every shared revision to intended subjects.",
+      "next": "Qualify remote peers, real private sharing, trusted time and physical recovery separately.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -4362,17 +4376,13 @@
         "accept": "Export contains no secrets. Revoke a viewer while a conflicting edit is open and deny any later delivery.",
         "negative": "profile contains key and private memory",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Export a sanitized role graph and import into another household. Scope every shared revision to intended subjects.",
-        "missingIntegration": "Portable drafts and reviewed roles. Strip grants, attachments without rights, keys and active schedules.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W38/",
+        "implemented": "Disabled role projections, scoped facts and audience checks, bounded child budgets, revocation and four process-exit recovery cases passed. The Arabic desktop round trip preserved inactive role drafts.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Qualify remote peers, real private sharing, trusted time and physical recovery separately.",
+        "missingVerification": "Qualify remote peers, real private sharing, trusted time and physical recovery separately.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no export of either.",
         "actions": [
-          "Export a sanitized role graph and import into another household. Scope every shared revision to intended subjects.",
-          "Portable drafts and reviewed roles. Strip grants, attachments without rights, keys and active schedules.",
-          "Export contains no secrets. Revoke a viewer while a conflicting edit is open and deny any later delivery.",
-          "profile contains key and private memory",
-          "Retire shared revision, invalidate links and retain local draft."
+          "Qualify remote peers, real private sharing, trusted time and physical recovery separately."
         ],
         "downstream": [
           {
@@ -4421,8 +4431,8 @@
         "C04",
         "C67"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "f38d1c297f8505a6c8688903d6ddac095ac8832b",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -4431,15 +4441,26 @@
         "node tools/intake/parity.ts --order W43 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "Ten local channel fixtures covered signed edits, replay, quiet intervals, recovery and private delivery. The clean log includes 100 local feed enqueues. Windows 888 clean tests.",
+      "failures": [
+        "Delayed cancellation and permission races could retain stale delivery. Cancellation persists and both permission reads require the same generation."
       ],
-      "receipts": [],
+      "skipped": [
+        "Qualify live provider consent, callbacks, push delivery, real device timing and permissions separately."
+      ],
+      "receipts": [
+        "desktop-01457/README.md",
+        "desktop-01457/qualified.txt",
+        "desktop-01457/delta.txt",
+        "evidence/W43/green.txt",
+        "evidence/W43/red.txt",
+        "evidence/W43/sources.json",
+        "evidence/W43/strict.json",
+        "evidence/W43/README.md"
+      ],
       "rollback": "Unsubscribe, revoke key and retain cursors.",
       "blockers": [],
-      "next": "Map supported bot identities, mail, calendars and feeds into deduplicated deltas. Keep sends separately scoped.",
+      "next": "Qualify live provider consent, callbacks, push delivery, real device timing and permissions separately.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -4453,17 +4474,13 @@
         "accept": "Duplicate and edited signed events produce one current alert. Forged author never opens a decision.",
         "negative": "replayed inbox webhook",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Map supported bot identities, mail, calendars and feeds into deduplicated deltas. Keep sends separately scoped.",
-        "missingIntegration": "Test delivery independently. Correlate changed watches and delayed notices. No private lock-screen payloads.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W43/",
+        "implemented": "Ten local channel fixtures covered signed edits, replay, quiet intervals, recovery and private delivery. The clean log includes 100 local feed enqueues.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Qualify live provider consent, callbacks, push delivery, real device timing and permissions separately.",
+        "missingVerification": "Qualify live provider consent, callbacks, push delivery, real device timing and permissions separately.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no second notification.",
         "actions": [
-          "Map supported bot identities, mail, calendars and feeds into deduplicated deltas. Keep sends separately scoped.",
-          "Test delivery independently. Correlate changed watches and delayed notices. No private lock-screen payloads.",
-          "Duplicate and edited signed events produce one current alert. Forged author never opens a decision.",
-          "replayed inbox webhook",
-          "Unsubscribe, revoke key and retain cursors."
+          "Qualify live provider consent, callbacks, push delivery, real device timing and permissions separately."
         ],
         "downstream": [
           {
@@ -4500,8 +4517,8 @@
         "C06",
         "C42"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "f38d1c297f8505a6c8688903d6ddac095ac8832b",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -4510,15 +4527,26 @@
         "node tools/intake/parity.ts --order W45 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "Local evidence checks isolate provider and jurisdiction, enforce expiry and preserve revocation after restart. Live activation stays disabled. Windows 888 clean tests.",
+      "failures": [
+        "Clock rollback could interfere with revocation. A durable independent revocation flag now survives the tested rollback."
       ],
-      "receipts": [],
+      "skipped": [
+        "Whole snapshot rollback, real issuer evidence and independent external approvals remain unqualified. No financial action is authorized."
+      ],
+      "receipts": [
+        "desktop-01457/README.md",
+        "desktop-01457/qualified.txt",
+        "desktop-01457/delta.txt",
+        "evidence/W45/green.txt",
+        "evidence/W45/red.txt",
+        "evidence/W45/sources.json",
+        "evidence/W45/strict.json",
+        "evidence/W45/README.md"
+      ],
       "rollback": "Revoke rail and preserve reconciliation-only reader.",
       "blockers": [],
-      "next": "Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI.",
+      "next": "Whole snapshot rollback, real issuer evidence and independent external approvals remain unqualified. No financial action is authorized.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -4532,17 +4560,13 @@
         "accept": "Each missing or expired approval disables only its matching rail. All other functionality continues offline.",
         "negative": "expired issuer authorization",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI.",
-        "missingIntegration": "Evidence by issuer, merchant and broker remains separate. No live execution, release or personal credentials.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W45/",
+        "implemented": "Local evidence checks isolate provider and jurisdiction, enforce expiry and preserve revocation after restart. Live activation stays disabled.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Whole snapshot rollback, real issuer evidence and independent external approvals remain unqualified. No financial action is authorized.",
+        "missingVerification": "Whole snapshot rollback, real issuer evidence and independent external approvals remain unqualified. No financial action is authorized.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no live checkout.",
         "actions": [
-          "Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI.",
-          "Evidence by issuer, merchant and broker remains separate. No live execution, release or personal credentials.",
-          "Each missing or expired approval disables only its matching rail. All other functionality continues offline.",
-          "expired issuer authorization",
-          "Revoke rail and preserve reconciliation-only reader."
+          "Whole snapshot rollback, real issuer evidence and independent external approvals remain unqualified. No financial action is authorized."
         ],
         "downstream": [
           {
@@ -4598,12 +4622,10 @@
       "receipts": [],
       "rollback": "Return failing surface to prior accessible layout.",
       "blockers": [
-        "W38",
-        "W43",
         "W35",
         "W21"
       ],
-      "next": "Verify W38, W43, W35, W21"
+      "next": "Verify W35, W21"
     },
     "W27": {
       "order": "W27",
@@ -4690,10 +4712,9 @@
       "rollback": "Withdraw comparisons if data or grading changes and repeat affected cells.",
       "blockers": [
         "W21",
-        "W27",
-        "W45"
+        "W27"
       ],
-      "next": "Verify W21, W27, W45"
+      "next": "Verify W21, W27"
     },
     "W29": {
       "order": "W29",
@@ -4757,10 +4778,7 @@
       "S04"
     ],
     "inProgress": [
-      "W35",
-      "W38",
-      "W43",
-      "W45"
+      "W35"
     ],
     "releaseQualified": false
   }

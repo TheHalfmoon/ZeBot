@@ -404,6 +404,8 @@ module.exports=async function(view,folder,phase,observation){
         save()
         if(teamFailure||steps.length!==(strategy==='research'?3:4))throw Error('Incomplete '+strategy)
         if(strategy==='research'){
+          const originals=await dom(()=>Array.from(document.querySelectorAll('#teamOriginals blockquote'),q=>q.textContent))
+          if(originals.join('|')!=='[1] Price: SAR 21|[2] Price: SAR 25')throw Error('Missing original excerpts')
           if(!summary.includes('Unresolved conflict')||(!answer&&!summary.includes('Missing sources'))||
             answer&&answer.split('\n').some(x=>!['[1] Price: SAR 21','[2] Price: SAR 25'].includes(x)))throw Error('Unverified quote')
         }else if(!answer||steps.some(x=>!x.response))throw Error('Missing draft')
