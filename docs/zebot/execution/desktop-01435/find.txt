@@ -1,0 +1,55 @@
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · en (5.1301ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · ar (2.5142ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (1718.0412ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (316.6223ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (717.9292ms)
+✔ W19 reviewed counter targets only its original installation and exact active grant (317.4647ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5320.7375ms)
+✔ W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy (1905.5182ms)
+✔ W12 memory file authority stays outside renderer commands and expires before owner access (5524.0093ms)
+✔ W30 a correction survives loss of the controller without sending or overwriting either original draft (1284.4225ms)
+✔ Standalone Ollama remains a distinct pinned local route across restart and abort (65.7986ms)
+✔ W30 one writer, per-thread draft, Arabic turns, title, pins, archiving and deletion survive restart (106.0316ms)
+✔ W30 changing a bot or provider never hands off history or drafts to the new route (69.203ms)
+✔ W30 stopped or interrupted generations never replay and retries branch at a user turn (67.73ms)
+✔ Model disconnection follows a pinned bot route across restart without affecting other bots (49.1402ms)
+✔ Scoped text search includes persisted replies, excludes unsent drafts and deleted threads (64.3747ms)
+✔ W30 locally checked sample is scoped to unchanged rows, never an assistant claim (69.2423ms)
+✔ W30 persistent transcript metadata cannot forge a verified invoice (62.3166ms)
+✔ W30 bounded chat pages and absolute retry across page boundaries (389.6105ms)
+✔ chat transfer copies text into a fresh thread only, denies role and metadata injection atomically (64.0441ms)
+✔ source warning survives an assistant at the start of a page (187.3307ms)
+✔ version restore remains scoped, keeps old chats and cannot resume a disabled assistant (53.5592ms)
+✔ W30 finds earlier messages by exact thread and bounds excerpts with exclusive pagination (46.0254ms)
+✔ W30 only the local adapter can publish an answer, stopped streams cannot cross threads (121.9494ms)
+✔ Cancelled prompts and malformed streams never enter later context (110.4094ms)
+✔ An unfinished prompt cannot enter a new request after owner restart (97.5855ms)
+✔ Verified sample net replaces a wrong proposal on retry without sending either turn (287.4611ms)
+✔ Direct chat remembers the selected history ceiling per conversation and never changes past settings (211.2179ms)
+✔ W30 failed streams discard partial output before persistence even on transport loss (78.3854ms)
+✔ W30 exact document identifiers retain leading zeros and never enter model history (110.593ms)
+✔ document selections preserve literal text and withhold paths, reject unsafe batches atomically (97.5255ms)
+✔ compare complete number groups against matching quoted lines, never a substring (4.6456ms)
+✔ W30 bounded selected file round trip, no overwrite, link or stream (60.8585ms)
+✔ W30 native chat preview runs the importer validation without mutating history (36.6647ms)
+✔ W30 failed verification or persistence never publishes a partial destination (3.5833ms)
+✔ W30 exact line preview distinguishes stated amounts from calculated subtotals (5.9011ms)
+✔ W30 refuses partial, oversized, ambiguous and mixed invoice inputs (2.1719ms)
+✔ AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12 (617.0211ms)
+✔ PA06-07 PN09 stale approvals stay invalid after reconnect and correction (381.0075ms)
+✔ A delayed waiting phase cannot re-enable an approval after checking (306.3521ms)
+✔ The waiting check holds the conversation writer through W08 authorization (752.6184ms)
+✔ W30 indexed last 50 of 100k turns, exclusive pagination and stale scope (846.2076ms)
+ℹ 100 page reads in ms [2.92,2.262,2.545,1.879,1.834,1.617,1.916,2.711,2.075,2.37,2.646,2.169,3.025,2.732,1.774,1.647,1.55,1.45,2.11,2.272,1.954,1.739,1.727,2.038,1.603,1.199,1.838,1.43,1.38,1.343,1.536,2.174,3.262,5.114,4.05,1.408,1.113,1.035,1.001,1.804,1.667,1.603,1.692,1.417,2.038,1.396,1.401,1.497,1.242,2.563,1.467,1.452,1.765,1.474,1.812,1.407,1.032,1.225,1.262,1.157,1.296,1.774,1.731,1.038,0.958,1.792,1.167,0.946,0.859,0.86,0.893,0.839,0.838,0.815,0.851,1.978,1.838,1.217,0.941,0.873,1.07,0.961,0.928,0.81,0.881,1.313,0.914,0.838,0.776,0.956,0.936,1.32,1.672,1.435,1.368,1.275,1.706,1.182,1.173,1.233]
+ℹ nearest rank p95 ms 2.732300000000123
+✔ W30 real report activity survives restart without exposing file paths or decision tokens (1439.9723ms)
+✔ A failed W30 projection cannot change or replay a verified W06 save (1044.4976ms)
+✔ W30 offline desktop refuses pre-correction approval and CLI reopening needs no projection (2307.1358ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29928.9472

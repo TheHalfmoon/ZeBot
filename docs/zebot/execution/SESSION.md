@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.35-dev
+
+[569d9503](desktop-01435/README.md) passed the five launches, focused W30 tests and CI. Rebuild with python -I tools/portable/build.py then run python -I tools/portable/chat.py <package-directory>. Next exercise scoped invoice operations through the desktop SDK.
+
 # Windows desktop · 0.14.34-dev
 
 [2b6860a7](desktop-01434/README.md) passed all five launches and per-bot local budget tests. Rebuild with python -I tools/portable/build.py then run python -I tools/portable/chat.py <package-directory>. Next verify scoped conversation search and offline decision corrections.
