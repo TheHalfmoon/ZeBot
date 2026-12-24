@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.31-dev
+
+[f94fd846](desktop-01431/README.md) passed targeted Windows and packaged memory repair. Run python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --partial-memory. The previous full sequence is preserved below. Next qualify the bilingual document cursor across packaged relaunch. No order promoted.
+
 # Windows desktop · 0.14.30-dev
 
 [95f5b832](desktop-01430/README.md) passed all five launches, Quick Actions and CI. Build with python -I tools/portable/build.py and reproduce with python -I tools/portable/chat.py <package-directory>. Next verify protected memory repair with the additional --partial-memory run in a disposable profile. Keep all six orders active.

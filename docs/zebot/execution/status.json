@@ -724,7 +724,8 @@
         "desktop-01424/README.md",
         "desktop-01427/README.md",
         "desktop-01428/README.md",
-        "desktop-01429/README.md"
+        "desktop-01429/README.md",
+        "desktop-01431/README.md"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
@@ -741,15 +742,15 @@
         "accept": "Restore a pre-delete backup and reconnect an offline replica. No deleted value in search, export, summary or notification.",
         "negative": "deleted fact in stale index",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
-        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner. Withdraw memory cards on hide. Recheck the owner before resuming. Failed verification blocks writes and misleading empty results.",
-        "missingImplementation": "Protected storage and offline replica erasure across every projection",
-        "missingIntegration": "Connect the protected storage path to the desktop memory owner",
-        "missingVerification": "Restore pre-delete state and reconnect a stale replica. Check search, export, summaries and notifications, then rehearse interruption and restore",
+        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner. Withdraw memory cards on hide. Recheck the owner before resuming. Failed verification blocks writes and misleading empty results. Encrypted Windows repair file restores only current missing rows under the existing owner and head. Sealed disconnected data and deletion filtering passed across all five owner projections.",
+        "missingImplementation": "Cross-installation replica erasure and independently protected continuity storage.",
+        "missingIntegration": "Bind the protected desktop store to production identity and supported offline replica transport.",
+        "missingVerification": "Independently qualify protected storage, physical replicas, native file UI and rollback with interrupted writes.",
         "external": "Platform protected storage qualification and independent privacy review before personal data.",
         "actions": [
           "Exercise interrupted commits and qualify the protected independent anchor with the approved OS credential store.",
-          "Connect the protected storage path to the desktop memory owner",
-          "Restore pre-delete state and reconnect a stale replica. Check search, export, summaries and notifications, then rehearse interruption and restore",
+          "Bind the protected desktop store to production identity and supported offline replica transport.",
+          "Independently qualify protected storage, physical replicas, native file UI and rollback with interrupted writes.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate."
         ],
         "downstream": [
