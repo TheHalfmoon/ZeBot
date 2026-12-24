@@ -12,11 +12,81 @@ function setup(t){
   t.after(()=>{chat.close();rmSync(root,{recursive:true,force:true})})
   return {
     run:(op,args={})=>chat.run({op,...args}),
+    context:()=>chat.context(),
     restart(){chat.close();chat=openChat(root);return chat.run({op:'state'})},
     root
   }
 }
 const route={provider:'ollama',model:'local:small'}
+test('W30 PN03 PN09 follow-ups persist across archives without entering inference, transfer or branches',t=>{
+  const {run,restart,context}=setup(t)
+  const id=run('configure',route).current.id
+  const task={id,expected:0,title:'موعد المراجعة',phase:'waiting',dueAt:1000}
+  const view=(id,filter='current')=>run('followUps',{id,filter,page:0})
+  const history=version=>run('followHistory',{id,task:id,version})
+  assert.equal(run('followUp',task).current.id,id)
+  assert.throws(()=>run('followUp',task))
+  const row={id,title:task.title,phase:'waiting',dueAt:1000,version:1}
+  assert.deepEqual(view(id,'overdue'),{items:[row],more:false})
+  run('start',{text:'Hello'})
+  assert.throws(()=>run('followUp',{...task,expected:1}))
+  assert.throws(()=>view(id))
+  run('finish',{text:'Welcome'})
+  assert.ok(!JSON.stringify(context()).includes(task.title))
+  assert.ok(!run('export',{id}).data.includes(task.title))
+  const branch=run('branchDraft',{id,index:0,expected:'Hello',text:'Revision'}).current.id
+  assert.deepEqual(view(branch).items,[])
+  assert.throws(()=>view(id))
+  assert.throws(()=>run('followUp',{...task,expected:1}))
+  run('select',{id})
+  run('archive')
+  const other=run('new').current.id
+  restart()
+  assert.deepEqual(view(other,'open').items,[row])
+  assert.ok(run('select',{id}).current.archived)
+  run('followUp',{...task,expected:1,phase:'running',dueAt:Date.now()+86400000})
+  assert.throws(()=>history(1))
+  assert.deepEqual(view(id,'overdue').items,[])
+  run('followUp',{...task,expected:2,phase:'checking'})
+  run('followUp',{...task,expected:3,phase:'done'})
+  assert.deepEqual(view(id,'open').items,[])
+  assert.deepEqual(view(id,'overdue').items,[])
+  assert.deepEqual(view(id,'done').items,[{...row,phase:'done',version:4}])
+  assert.deepEqual(history(4).items.map(r=>r.phase),['done','checking','running','waiting'])
+  run('delete')
+  const focus=restart().current.id
+  assert.deepEqual(view(focus,'done').items,[])
+  assert.throws(()=>run('followHistory',{id:focus,task:id,version:4}))
+})
+
+test('W30 dashboard and history paginate separately and reject invalid revisions, fields and cursors',t=>{
+  const {run}=setup(t)
+  const id=run('state').current.id
+  const task={id,expected:0,title:'Review',phase:'waiting',dueAt:1}
+  for(const patch of [{expected:1},{expected:-1},{expected:'0'},{dueAt:-1},{dueAt:0.5},{dueAt:9e15},
+    {phase:'scheduled'},{title:' '},{title:'a\nb'},{title:'x'.repeat(121)}])
+    assert.throws(()=>run('followUp',{...task,...patch}))
+  for(let i=0;i<21;i++)run('followUp',{...task,expected:i,title:'Revision '+(i+1)})
+  const ids=[id]
+  for(let i=0;i<20;i++){
+    const next=run('new').current.id
+    ids.push(next)
+    run('followUp',{...task,id:next,dueAt:i+2})
+  }
+  const focused=ids.at(-1)
+  const list=page=>run('followUps',{id:focused,filter:'open',page})
+  const history=before=>run('followHistory',{id:focused,task:id,version:21,before})
+  assert.ok(list(0).more)
+  assert.equal(list(1).more,false)
+  assert.deepEqual([...list(0).items,...list(1).items].map(t=>t.id),ids)
+  assert.ok(history().more)
+  assert.deepEqual(history().items.map(t=>t.version),Array.from({length:20},(_,i)=>21-i))
+  assert.equal(history(2).more,false)
+  assert.deepEqual(history(2).items.map(t=>t.version),[1])
+  for(const before of [0,23,2.5,null])assert.throws(()=>history(before))
+  for(const page of [-1,1.5,Number.MAX_SAFE_INTEGER])assert.throws(()=>list(page))
+  assert.throws(()=>run('followUps',{id:focused,filter:'all',page:0}))
+})
 test('Standalone Ollama remains a distinct pinned local route across restart and abort',t=>{
   const {run,restart}=setup(t)
   const local={provider:'ollama-local',model:'qwen3:0.6b'}

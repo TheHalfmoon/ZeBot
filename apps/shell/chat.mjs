@@ -148,6 +148,8 @@ export function openChat(root){
       CREATE TABLE IF NOT EXISTS bot_versions(id TEXT,seq INTEGER,created INTEGER,payload TEXT,PRIMARY KEY(id,seq)) STRICT;
       CREATE TABLE IF NOT EXISTS bot_paused(id TEXT PRIMARY KEY) STRICT;
       CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,title TEXT,bot TEXT,pinned INTEGER,archived INTEGER) STRICT;
+      CREATE TABLE IF NOT EXISTS follow_ups(id TEXT NOT NULL,version INTEGER NOT NULL,title TEXT NOT NULL,
+        dueAt INTEGER NOT NULL,phase TEXT NOT NULL,PRIMARY KEY(id,version)) STRICT;
       CREATE TABLE IF NOT EXISTS focus(id TEXT,running INTEGER) STRICT;
       CREATE TABLE IF NOT EXISTS turns(scope TEXT,seq INTEGER,payload TEXT,PRIMARY KEY(scope,seq)) STRICT;
       CREATE TABLE IF NOT EXISTS document_review(scope TEXT PRIMARY KEY,seq INTEGER,payload TEXT) STRICT;
@@ -305,9 +307,37 @@ export function openChat(root){
   function append(id,seq,message){
     db.prepare('INSERT INTO turns VALUES(?,?,?)').run(id,seq,JSON.stringify(message))
   }
+  // Reuse W30 scoped progress and W11 bot_versions snapshots. Keep this
+  // manual dashboard separate from conversation turns and inference context.
+  const followVersion=id=>db.prepare('SELECT coalesce(max(version),0) AS n FROM follow_ups WHERE id=?').get(id).n
+  function followPage(command){
+    const {id,running}=db.prepare('SELECT id,running FROM focus').get()
+    if(command.id!==id||running)throw Error('Changed conversation')
+    const result=rows=>({items:rows.slice(0,20).map(row=>({...row})),more:rows.length>20})
+    if(command.op==='followHistory'){
+      const {task,version,before=version+1}=command
+      if(!Number.isSafeInteger(version)||version<1||!Number.isSafeInteger(before)||before<1||
+        before>version+1||followVersion(text(task,64))!==version)throw Error('Changed follow-up')
+      return result(db.prepare(`SELECT id,title,dueAt,phase,version FROM follow_ups
+        WHERE id=? AND version<? ORDER BY version DESC LIMIT 21`).all(task,before))
+    }
+    const {page,filter}=command
+    if(!Number.isSafeInteger(page)||page<0||!Number.isSafeInteger(page*20)||
+       !['open','done','overdue','current'].includes(filter))throw Error('Invalid follow-up view')
+    // Resolve the latest revision before filtering. An earlier overdue
+    // revision must disappear when its due date changes or the task closes.
+    return result(db.prepare(`SELECT f.id,f.title,f.dueAt,f.phase,f.version
+      FROM threads t JOIN follow_ups f ON f.id=t.id
+      AND f.version=(SELECT max(version) FROM follow_ups WHERE id=t.id)
+      WHERE CASE ? WHEN 'current' THEN t.id=? WHEN 'done' THEN f.phase='done'
+        WHEN 'overdue' THEN f.phase!='done' AND f.dueAt<? ELSE f.phase!='done' END
+      ORDER BY CASE WHEN ?='done' THEN -f.dueAt ELSE f.dueAt END,f.id LIMIT 21 OFFSET ?`)
+      .all(filter,id,Date.now(),filter,page*20))
+  }
   function run(command={}){
     const {op='state'}=command
     if(op==='state')return state()
+    if(op==='followUps'||op==='followHistory')return transaction(()=>followPage(command))
     if(op==='versions'){
       const id=botById(text(command.id,64)).id
       const before=command.before??Number.MAX_SAFE_INTEGER
@@ -376,6 +406,17 @@ export function openChat(root){
       const {id,bot}=current
       if(running!==(op==='finish'||op==='abort'))throw Error('Generation state changed')
       switch(op){
+        case 'followUp':{
+          const {expected,phase,dueAt}=command
+          const title=text(command.title,120).trim()
+          if(command.id!==id||!Number.isSafeInteger(expected)||expected<0||expected!==followVersion(id)||
+             !Number.isSafeInteger(expected+1)||!['waiting','running','checking','done'].includes(phase)||
+             !Number.isSafeInteger(dueAt)||dueAt<0||dueAt>8640000000000000||
+             /[\u0000-\u001f\u007f\u2028\u2029]/u.test(command.title)||unsafe(title))throw Error('Invalid follow-up')
+          db.prepare('INSERT INTO follow_ups(id,version,title,dueAt,phase) VALUES(?,?,?,?,?)')
+            .run(id,expected+1,title,dueAt,phase)
+          break
+        }
         case 'import':{
           if(!bot.model||current.disconnected||command.id!==id||typeof command.data!=='string'||Buffer.byteLength(command.data)>transferLimit)
             throw Error('Invalid transfer')
@@ -401,6 +442,7 @@ export function openChat(root){
         case 'pin': db.prepare('UPDATE threads SET pinned=1-pinned WHERE id=?').run(id);break
         case 'archive': db.prepare('UPDATE threads SET archived=1-archived WHERE id=?').run(id);break
         case 'delete':{
+          db.prepare('DELETE FROM follow_ups WHERE id=?').run(id)
           db.prepare('DELETE FROM document_review WHERE scope=?').run(id)
           db.prepare('DELETE FROM turns WHERE scope=?').run(id)
           db.prepare('DELETE FROM drafts WHERE scope=?').run(key(id))

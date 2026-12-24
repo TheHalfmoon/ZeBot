@@ -105,6 +105,8 @@
     },180)
   }
   const threads=add(sidebar,'div','chatThreads')
+  const followUps=button(sidebar,'chatFollowUps',followUpMenu)
+  followUps.setAttribute('aria-haspopup','dialog')
   const connections=button(sidebar,'chatConnections',connectionMenu)
   connections.setAttribute('aria-haspopup','dialog')
   const reportsButton=button(sidebar,'chatReports',()=>{
@@ -175,6 +177,7 @@
     menu.setAttribute('aria-expanded',String(!sidebar.hidden))
     label(start,tr('New chat','محادثة جديدة'),'plus')
     label(botNew,tr('Create bot','إنشاء مساعد'),'plus',true)
+    label(followUps,tr('Follow-ups','المتابعات'),'report')
     label(connections,tr('Connections','الاتصالات'),'link')
     label(reportsButton,tr('Invoice reports','تقارير الفواتير'),'report')
     label(back,tr('Chat','المحادثة'),'back')
@@ -266,6 +269,7 @@
       [$('chatDevices'),'Device simulator','محاكي الأجهزة'],
       [$('chatDocuments'),state.review?.pending?'Resume document review':'Add text documents',
         state.review?.pending?'متابعة مراجعة المستندات':'إضافة مستندات نصية'],
+      [$('chatFollowUps'),'Follow-ups','المتابعات','tasks'],
       [reportsButton,'Invoice reports','تقارير الفواتير'],
       [more,'Chat options','خيارات المحادثة'],
       [themeButton,themeButton.title,themeButton.title],
@@ -345,6 +349,125 @@
     dialog.close()
     if(main.inert)toggleSide(false)
     prompt.focus()
+  }
+  // Use the existing scoped conversation cursor and revision guard. Dates
+  // are local wall time in the editor and instants in the owner journal.
+  function followUpMenu(){
+    if(!state?.current||busy||state.running||dialog.open)return
+    const id=state.current.id
+    const phases={waiting:tr('Waiting','بانتظار المتابعة'),running:tr('In progress','قيد التنفيذ'),
+      checking:tr('In review','قيد المراجعة'),done:tr('Done','مكتملة')}
+    const date=new Intl.DateTimeFormat(root.lang,{dateStyle:'medium',timeStyle:'short'})
+    let ticket=0,filter='open',page=0
+    function panel(title){
+      modal(title,'followClose')
+      const note=add(dialog,'p','followNotice','',tr('Loading…','جارٍ التحميل…'))
+      note.setAttribute('role','status')
+      return note
+    }
+    async function query(note,command){
+      const current=++ticket
+      try{
+        await flush()
+        if(current!==ticket||!note.isConnected||!dialog.open||id!==state.current.id)return
+        const reply=await api.run({...command,id,revision:state.revision})
+        if(current!==ticket||!note.isConnected||!dialog.open||id!==state.current.id)return
+        if(!Array.isArray(reply.items))throw Error('Changed')
+        note.textContent=''
+        return reply
+      }catch{
+        note.textContent=tr('Could not load tasks. Reopen to refresh.','تعذّر تحميل المهام. أعد الفتح للتحديث.')
+      }
+    }
+    function back(){
+      return button(dialog,'followBack',()=>list(),'',tr('Back to tasks','العودة إلى المهام'))
+    }
+    function describe(parent,item){
+      const overdue=item.phase!=='done'&&item.dueAt<Date.now()
+      const meta=add(parent,'small','','',phases[item.phase]+' · '+date.format(item.dueAt))
+      if(overdue){
+        meta.dataset.overdue='true'
+        meta.prepend(tr('Overdue · ','متأخرة · '))
+      }
+    }
+    async function list(){
+      const note=panel(tr('Follow-ups','المتابعات'))
+      const bar=add(dialog,'div','','follow-bar')
+      for(const [key,title] of [['open',tr('Open','مفتوحة')],['overdue',tr('Overdue','متأخرة')],['done',phases.done]]){
+        const tab=button(bar,'follow-'+key,()=>{filter=key;page=0;list()},'',title)
+        tab.setAttribute('aria-pressed',String(key===filter))
+      }
+      const result=await query(note,{op:'followUps',filter,page})
+      if(!result)return
+      const rows=add(dialog,'div','followRows')
+      for(const item of result.items){
+        const row=button(rows,'',()=>history(item),'follow-row',item.title)
+        row.querySelector('span').dir='auto'
+        describe(row,item)
+        row.removeAttribute('aria-label')
+      }
+      if(!result.items.length)note.textContent=tr('No tasks here.','لا توجد مهام هنا.')
+      const pages=add(dialog,'div','','follow-bar')
+      if(page)button(pages,'followPrev',()=>{page--;list()},'',tr('Previous','السابق'))
+      if(result.more)button(pages,'followNext',()=>{page++;list()},'',tr('Next','التالي'))
+      button(dialog,'followEdit',edit,'z-primary',tr('Manage this chat’s task','إدارة مهمة هذه المحادثة'))
+    }
+    async function history(item,before){
+      const note=panel(tr('Task history','سجل المهمة'))
+      const result=await query(note,{op:'followHistory',task:item.id,version:item.version,before})
+      if(!result)return
+      const rows=add(dialog,'ol','followTimeline')
+      for(const event of result.items){
+        const row=add(rows,'li')
+        add(row,'bdi','','',event.title)
+        describe(row,event)
+      }
+      if(result.more)button(dialog,'followEarlier',()=>history(item,result.items.at(-1).version),'',tr('Earlier changes','التغييرات السابقة'))
+      button(dialog,'followOpen',async()=>{
+        dialog.close()
+        if(item.id!==id&&!await act({op:'select',id:item.id}))return
+        if(narrow.matches)toggleSide(false)
+        prompt.focus()
+      },'',tr('Open conversation','فتح المحادثة'))
+      if(item.id===id)button(dialog,'followChange',edit,'z-primary',tr('Edit task','تعديل المهمة'))
+      back()
+    }
+    async function edit(){
+      const note=panel(tr('Task for this chat','مهمة هذه المحادثة'))
+      const result=await query(note,{op:'followUps',filter:'current',page:0})
+      if(!result)return
+      const item=result.items[0]
+      const title=field(tr('Task','المهمة'),'input','followTitle',item?.title??'',120)
+      const time=field(tr('Due · local time','الموعد بالتوقيت المحلي'),'input','followDue','')
+      time.type='datetime-local'
+      time.min='1970-01-02T00:00'
+      time.max='9999-12-31T23:59'
+      const when=new Date(item?.dueAt??Date.now()+3600000)
+      time.value=new Date(+when-when.getTimezoneOffset()*60000).toISOString().slice(0,16)
+      const phase=field(tr('Status','الحالة'),'select','followPhase','')
+      for(const [value,label] of Object.entries(phases))phase.add(new Option(label,value))
+      phase.value=item?.phase??'waiting'
+      note.textContent=tr('Local to this chat. Deleting the chat removes its task and history. No notifications.',
+        'تخص هذه المحادثة فقط. حذف المحادثة يزيل المهمة وسجلّها. لا توجد إشعارات.')
+      const save=button(dialog,'followSave',async()=>{
+        const dueAt=Date.parse(time.value)
+        if(!title.value.trim()||!time.validity.valid||!Number.isSafeInteger(dueAt)||dueAt<0){
+          note.textContent=tr('Enter a task and a valid date.','أدخل مهمة وتاريخًا صالحًا.')
+          return
+        }
+        save.disabled=true
+        const status=phase.value
+        const ok=await act({op:'followUp',id,expected:item?.version??0,title:title.value.trim(),dueAt,phase:status})
+        if(!dialog.open||!save.isConnected)return
+        if(!ok){note.textContent=tr('Could not save. Reopen to refresh.','تعذّر الحفظ. أعد الفتح للتحديث.');return}
+        filter=status==='done'?'done':'open'
+        page=0
+        list()
+      },'z-primary',tr('Save task','حفظ المهمة'))
+      back()
+      title.focus()
+    }
+    list()
   }
   function connectionMenu(){
     if(!state?.current)return
@@ -911,7 +1034,7 @@
     button(dialog,'chatDelete',()=>{
       dialog.close()
       modal(tr('Delete chat?','حذف المحادثة؟'))
-      add(dialog,'p','','',tr('All messages and the draft will be removed permanently.','ستُحذف كل الرسائل والمسودة نهائيًا.'))
+      add(dialog,'p','','',tr('All messages, the draft and any task history will be removed permanently.','ستُحذف كل الرسائل والمسودة وسجل المهمة نهائيًا.'))
       button(dialog,'chatDeleteConfirm',()=>perform({op:'delete'}),'z-danger',tr('Delete permanently','حذف نهائي'),'trash')
     },'z-danger',tr('Delete chat','حذف المحادثة'),'trash')
     input.select()
@@ -1117,6 +1240,7 @@
     const locked=busy||!state||state.running
     for(const b of [start,botNew,more,model,...chat.querySelectorAll('#chatSetup,#chatBots button,#chatThreads button,.z-mutate,.z-choices button')])b.disabled=locked
     if(state?.review?.pending)for(const b of messages.querySelectorAll('.z-edit,.z-retry'))b.disabled=true
+    followUps.disabled=busy||!state?.current||!!state?.running
     connections.disabled=!state?.current
     prompt.disabled=locked
     send.hidden=!!state?.running

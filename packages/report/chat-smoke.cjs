@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -377,6 +377,73 @@ module.exports=async function(view,folder,phase){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='task-save'||phase==='task-resume'){
+      delete report.model
+      const title='Review sample invoice'
+      async function expectElement(selector){
+        for(let i=0;i<250;i++){
+          if(await dom(sel=>!!document.querySelector(sel)?.getClientRects().length,selector))return
+          await pause(40)
+        }
+        throw Error('Missing task control '+selector)
+      }
+      async function update(status){
+        await expectElement('#followSave')
+        await fill('followTitle',title)
+        await fill('followDue','2020-02-29T13:15')
+        await fill('followPhase',status)
+        await click('#followSave')
+        await expectElement('#followRows button')
+      }
+      if(phase==='task-save'){
+        await fill('chatPrompt','Original draft')
+        await click('#chatFollowUps')
+        for(const status of ['waiting','running','checking','running','checking']){
+          await expectElement('#followEdit')
+          await click('#followEdit')
+          await update(status)
+        }
+        record('five revisions',{image:await capture('open')})
+        await click('#followClose')
+        await click('#chatNew')
+        await wait('second conversation',s=>s.threads===2)
+      }else{
+        await language('ar')
+        await click('#chatFollowUps')
+        await click('#follow-overdue')
+        await expectElement('#followRows [data-overdue]')
+        if(!await dom(title=>document.querySelector('#followRows button span').textContent===title,title))throw Error('Wrong overdue task')
+        record('overdue in two selections',{image:await capture('overdue')})
+        await click('#followRows button')
+        await expectElement('#followOpen')
+        if(!await dom(()=>document.querySelectorAll('#followTimeline li').length===5&&!document.getElementById('followChange')))throw Error('Wrong history scope')
+        record('five changes after restart',{image:await capture('timeline')})
+        await click('#followOpen')
+        await wait('return to draft',s=>!s.dialog)
+        await expectElement('#chatFollowUps:enabled')
+        if(!await dom(()=>document.getElementById('chatPrompt').value==='Original draft'))throw Error('Lost task chat')
+        await click('#chatFollowUps')
+        await expectElement('#followEdit')
+        await click('#followEdit')
+        await update('done')
+        await click('#follow-overdue')
+        await expectElement('#followEdit')
+        if(await dom(()=>!!document.querySelector('#followRows button')))throw Error('Completed task remains overdue')
+        await click('#followClose')
+        await click('#chatMore')
+        await click('#chatDelete')
+        await click('#chatDeleteConfirm')
+        await wait('task chat erased',s=>s.threads===1)
+        await click('#chatFollowUps')
+        await click('#follow-done')
+        await expectElement('#followEdit')
+        if(await dom(()=>!!document.querySelector('#followRows button')))throw Error('Task remained after deletion')
+        record('completed then deleted')
+      }
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='actions'){
       delete report.model
       const expected=['','chatSearch','','chatName','chatRefresh','teamClose','memoryClose','connectionClose','deviceClose','chatRename']
