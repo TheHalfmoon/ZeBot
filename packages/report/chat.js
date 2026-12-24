@@ -327,7 +327,10 @@
       catch{reply=null}
       // A late reply cannot undo cancellation or replace a newer result.
       if(token!==sequence||!pane.isConnected||!dialog.open)return
-      const code=Object.hasOwn(messages,reply?.state)?reply.state:'unavailable'
+      // Cancel can win before dispatch or while the owner holds a result.
+      // In both cases the pending preview has been withdrawn.
+      const code=op==='cancel'&&['connected','disconnected'].includes(reply?.state)?
+        'cancelled':Object.hasOwn(messages,reply?.state)?reply.state:'unavailable'
       connected=code==='connected'
       // A cancelled calculation can leave the underlying session connected.
       mayRevoke=connected||code==='cancelled'||code==='unavailable'

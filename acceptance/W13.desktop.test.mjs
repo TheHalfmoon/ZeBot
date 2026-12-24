@@ -186,9 +186,12 @@ test('W13 connection consent stays with the focused chat, rejects stale commands
     rmSync(root,{recursive:true,force:true,maxRetries:5})
   })
   const pending=new Map()
-  let serial=0
+  let serial=0,hold=0,release
   worker.on('message',message=>{
-    if(message.authorityCheck)return worker.send({authorityReply:message.authorityCheck})
+    if(message.authorityCheck){
+      if(hold&&--hold===0)return release(message.authorityCheck)
+      return worker.send({authorityReply:message.authorityCheck})
+    }
     pending.get(message.id)?.(message)
     pending.delete(message.id)
   })
@@ -206,6 +209,19 @@ test('W13 connection consent stays with the focused chat, rejects stale commands
   const second=(await send({op:'new',revision:saved.revision})).value
   assert.equal((await call('connect',saved.revision)).error,'STALE')
   assert.equal((await call('status',second.revision)).value.state,'disconnected')
+  assert.equal((await call('connect',second.revision)).value.state,'connected')
+  for(const op of ['cancel','revoke']){
+    const challenge=new Promise(resolve=>{release=resolve;hold=2})
+    const result=send({op:'connection',revision:second.revision,
+      command:{op:'evidence',fixture:'report-01',language:'en'}})
+    const proof=await challenge
+    const retired=await call(op,second.revision)
+    worker.send({authorityReply:proof})
+    const late=await result
+    assert.equal(late.value,undefined)
+    assert.equal(late.error,'STALE')
+    if(op==='revoke')assert.equal(retired.value.state,'revoked')
+  }
   assert.equal((await call('connect',second.revision)).value.state,'connected')
   const next=(await send({op:'bot',name:'Other',provider:'ollama',model:'small',revision:second.revision})).value
   assert.equal((await call('status',next.revision)).value.state,'disconnected')

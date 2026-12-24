@@ -26,7 +26,7 @@ function authorize(){
 }
 // Like W19 device revisions, bind consent to owner state. A new chat,
 // bot route or disconnection cannot inherit the previous SDK session.
-let connection,connectionScope
+let connection,connectionScope,consentVersion=0
 function bindConnection(current){
   if(!current)return
   const scope=JSON.stringify([current.id,current.botId,current.provider,current.model,
@@ -52,11 +52,18 @@ async function execute({id,command}){
   try{
     if(command?.op==='connection'){
       const active=connection
-      if(!active||command.revision!==revision||!await authorize()||active!==connection||command.revision!==revision)
-        return process.send?.({id,error:'STALE'})
+      const stale=()=>process.send?.({id,error:'STALE'})
+      if(!active||command.revision!==revision)return stale()
+      const op=command.command?.op
+      // Invalidate any outstanding permission or release challenge even if
+      // the SDK has finished and its current job has already been cleared.
+      if(['connect','cancel','revoke'].includes(op))consentVersion++
+      const expected=consentVersion
+      const valid=()=>active===connection&&command.revision===revision&&expected===consentVersion
+      if(!await authorize()||active!==connection||command.revision!==revision)return stale()
+      if(!valid()&&op!=='revoke')return stale()
       const value=await active.run(command.command)
-      if(active!==connection||!await authorize()||active!==connection||command.revision!==revision)
-        return process.send?.({id,error:'STALE'})
+      if(!valid()||!await authorize()||!valid())return stale()
       process.send?.({id,value})
       return
     }
