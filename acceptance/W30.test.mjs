@@ -1,3 +1,4 @@
+import vector from '../fixtures/W30.json' with {type:'json'}
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {mkdtempSync,mkdirSync,rmSync,writeFileSync,readFileSync} from 'node:fs'
@@ -59,9 +60,8 @@ test('PA06 PA07 PN09 two online controllers correct a scheduled draft without du
     b.progress(2+i,{task,revision:4,phase,text:phase})
   a.close();b.close()
   const resumed=open()
-  assert.deepEqual(resumed.timeline(task,5).map(e=>[e.revision,e.phase,e.dueAt]),[
-    [3,'waiting',slot.dueAt],[4,'waiting',slot.dueAt],[4,'running',slot.dueAt],
-    [4,'checking',slot.dueAt],[4,'stopped',slot.dueAt]])
+  assert.deepEqual(resumed.timeline(task,5).map(e=>[e.revision,e.phase,e.dueAt]),
+    vector.timeline.map(([revision,phase])=>[revision,phase,slot.dueAt]))
   assert.deepEqual(owner.armOccurrence(slot),{ok:true,duplicate:true,state:'armed'})
   assert.equal(owner.occurrence(task,slot.slot).state,'armed')
 })
@@ -70,11 +70,11 @@ test('PN04 a second synthetic application hashes the artifact independently befo
   const {root,open,owner}=setup(t)
   const first=open()
   const path=join(root,'invoice.csv')
-  const original='invoice,amount\nA,42\n'
+  const original=vector.invoice
   writeFileSync(path,original)
   const bytes=readFileSync(path)
   const digest=createHash('sha256').update(bytes).digest('hex')
-  assert.equal(digest,'ee5e62c28f3370f09ff6b978871e727a167f1d658fefb9c42dd92dbac6483b7a')
+  assert.equal(digest,vector.sha256)
   first.attach(0,{kind:'file',handle:'invoice',digest,total:bytes.length,received:bytes.length})
   const turn=first.send(1).seq
   const artifact={turn,handle:'invoice',digest}
