@@ -1,0 +1,83 @@
+✔ PJ07 PJ09 scoped typed lesson round trip and first submit boundary (134.3159ms)
+✔ AW22 PN15 malicious update halts, signed restore requires fresh review (156.977ms)
+✔ PJ10 PJ11 PJ17 import drift, changed submit, unsupported node and manual repair (244.7081ms)
+✔ PN15 reopen retains signed history without a grant and rollback rechecks bindings (191.9149ms)
+✔ AV3-20 W09 weekly fixture offers, paused cleanup retains version and asks for review (172.1398ms)
+✖ AV3-20 replaced weekly activation requires explicit rebind even after confirmation (97.3234ms)
+✖ W22 changed submit control retires list review and linked schedule before polling (108.0595ms)
+✖ W22 cleanup independently checks live bindings, signature and grant epoch (88.1377ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1804.2555
+
+✖ failing tests:
+
+test at acceptance\W22.test.mjs:149:1
+✖ AV3-20 replaced weekly activation requires explicit rebind even after confirmation (97.3234ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W22.test.mjs:152:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance\W22.test.mjs:166:1
+✖ W22 changed submit control retires list review and linked schedule before polling (108.0595ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'reviewed'
+  - 'inactive'
+
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W22.test.mjs:169:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'reviewed',
+    expected: 'inactive',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance\W22.test.mjs:175:1
+✖ W22 cleanup independently checks live bindings, signature and grant epoch (88.1377ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W22.test.mjs:181:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

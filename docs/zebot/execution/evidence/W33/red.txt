@@ -1,0 +1,31 @@
+✖ PF34 discard the entire selection when a policy lookup invalidates the snapshot (13.9752ms)
+✖ PF28 restored permissions are additions after deletion, removal or withdrawal (77.3591ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 438.0334
+
+✖ failing tests:
+
+test at acceptance\W15.test.mjs:101:1
+✖ PF34 discard the entire selection when a policy lookup invalidates the snapshot (13.9752ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   {
+  +     binding: 'acme/a',
+  +     id: 'id0',
+  +     name: 'op0',
+  +     snapshot: 'one',
+  +     version: 'v1'
+  +   },
+  +   {
+  +     binding: 'acme/a',
+  +     id: 'id1',
+  +     name: 'op1',
+  +     snapshot: 'one',

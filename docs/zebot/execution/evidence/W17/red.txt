@@ -1,0 +1,218 @@
+✖ AW17 late enqueue is retired and its clock survives restart (36.2024ms)
+✖ AW17 late message is retired and its clock survives restart (27.7857ms)
+✖ AW17 late price is retired and its clock survives restart (32.2545ms)
+✖ AW17 late lease is retired and its clock survives restart (26.1065ms)
+✖ AW17 late permit is retired and its clock survives restart (56.2334ms)
+✖ AW17 late lookup error is retired and its clock survives restart (44.6001ms)
+✖ T11 timely private delivery reports elapsed feed lookup time (22.7452ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.3598
+
+✖ failing tests:
+
+test at [eval1]:117:3
+✖ AW17 late enqueue is retired and its clock survives restart (36.2024ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'queued'
+  - 'ignored'
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:140:36)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'queued',
+    expected: 'ignored',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at [eval1]:117:3
+✖ AW17 late message is retired and its clock survives restart (27.7857ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   ageMs: 0,
+  +   expiresMs: 115000,
+  +   recipient: 'private-east',
+  +   source: {
+  +     author: '32345678901234567',
+  +     channel: '22345678901234567',
+  +     guild: '12345678901234567',
+  +     message: '42345678901234567',
+  +     revision: 1
+  +   },
+  +   symbol: 'DEMO',
+  +   type: 'simulation-only'
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:141:17)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at [eval1]:117:3
+✖ AW17 late price is retired and its clock survives restart (32.2545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   ageMs: 0,
+  +   expiresMs: 115000,
+  +   recipient: 'private-east',
+  +   source: {
+  +     author: '32345678901234567',
+  +     channel: '22345678901234567',
+  +     guild: '12345678901234567',
+  +     message: '42345678901234567',
+  +     revision: 1
+  +   },
+  +   symbol: 'DEMO',
+  +   type: 'simulation-only'
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:141:17)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at [eval1]:117:3
+✖ AW17 late lease is retired and its clock survives restart (26.1065ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   ageMs: 0,
+  +   expiresMs: 174999,
+  +   recipient: 'private-east',
+  +   source: {
+  +     author: '32345678901234567',
+  +     channel: '22345678901234567',
+  +     guild: '12345678901234567',
+  +     message: '42345678901234567',
+  +     revision: 1
+  +   },
+  +   symbol: 'DEMO',
+  +   type: 'simulation-only'
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:141:17)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at [eval1]:117:3
+✖ AW17 late permit is retired and its clock survives restart (56.2334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   ageMs: 0,
+  +   expiresMs: 115000,
+  +   recipient: 'private-east',
+  +   source: {
+  +     author: '32345678901234567',
+  +     channel: '22345678901234567',
+  +     guild: '12345678901234567',
+  +     message: '42345678901234567',
+  +     revision: 1
+  +   },
+  +   symbol: 'DEMO',
+  +   type: 'simulation-only'
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:141:17)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at [eval1]:117:3
+✖ AW17 late lookup error is retired and its clock survives restart (44.6001ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:146:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /clock/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at [eval1]:155:1
+✖ T11 timely private delivery reports elapsed feed lookup time (22.7452ms)
+  TypeError: Cannot read properties of undefined (reading 'ageMs')
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:160:48)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

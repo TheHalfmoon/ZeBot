@@ -1,3 +1,9 @@
+# Seven local synthetic gates · Windows 0.14.52-dev
+
+At ed5e58ad58a62c20f023c6ef5bca4d9d4e29bf37 the [detached Windows suite](desktop-01452/qualified.txt) passed 754 tests. W10, W15, W16, W17, W22, W33 and W41 cleared bounded local review. W25 measured 212.77 ms under load, above 150 ms, despite earlier isolated passes. No timing waiver. W23, W25 and W42 need verification of later fixes. W35 still requires native qualification.
+
+Active orders include W42, W35, W23, W25, W40, W34, W39. Use status.json for donors and acceptance. Reproduce the clean run per desktop-01444/README.md. Keep W04-R10 and W05-R12 open. No production authorization.
+
 # Windows 0.14.53-dev · selected lines and supervised actions
 
 [104 affected checks](desktop-01453/delta.txt) and [local measurement series](desktop-01453/measure.txt) passed. Test the new exclusive JSON save with python -I tools/portable/build.py then python -I tools/portable/chat.py PACKAGE --document-recovery. Preserve 0.14.51 voice regression and verify the ed5e58ad clean run separately. W23, W25 and W42 have additional code beyond ed5e58ad.

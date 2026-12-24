@@ -1,0 +1,141 @@
+✖ PE06 PE07 final authorization cannot extend observation freshness or rewind it on restart (50.7397ms)
+✖ AW16 final authorization crosses calendar boundary (20.2695ms)
+✖ AW16 final authorization crosses rescue boundary (18.6115ms)
+✖ AW16 final authorization crosses quiet boundary (22.1846ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.5892
+
+✖ failing tests:
+
+test at [eval1]:154:1
+✖ PE06 PE07 final authorization cannot extend observation freshness or rewind it on restart (50.7397ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:163:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at [eval1]:171:53
+✖ AW16 final authorization crosses calendar boundary (20.2695ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   drafts: [
+  +     'Local draft · Prepare for Planning · Nov 1, 2026, 12:30 AM'
+  +   ],
+  +   lines: [
+  +     'Planning · Nov 1, 2026, 12:30 AM'
+  +   ],
+  +   missed: [],
+  +   observed: [
+  +     1793503800000,
+  +     1793507400000
+  +   ],
+  +   owner: 'alice',
+  +   rescue: 1793536200000
+  + }
+  - null
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:185:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at [eval1]:171:53
+✖ AW16 final authorization crosses rescue boundary (18.6115ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   drafts: [],
+  +   lines: [
+  +     'Awaiting reply · Invite'
+  +   ],
+  +   missed: [],
+  +   observed: [
+  +     1793503800000,
+  +     1793507400000
+  +   ],
+  +   owner: 'alice',
+  +   rescue: 1793507400001
+  + }
+  - null
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:185:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at [eval1]:171:53
+✖ AW16 final authorization crosses quiet boundary (22.1846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   drafts: [],
+  +   lines: [
+  +     'Awaiting reply · Invite'
+  +   ],
+  +   missed: [],
+  +   observed: [
+  +     1793584799999,
+  +     1793588399999
+  +   ],
+  +   owner: 'alice',
+  +   rescue: 1793617199999
+  + }
+  - null
+
+      at TestContext.<anonymous> (file:///<checkout>/[eval1]:185:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
