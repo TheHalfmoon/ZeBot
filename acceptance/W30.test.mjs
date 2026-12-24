@@ -234,3 +234,20 @@ test('W30 indexed last 50 of 100k turns, exclusive pagination and stale scope',a
   owner.revokeSession('alice')
   assert.throws(()=>thread.recent())
 })
+
+test('W30 overdue and history bound tied deadlines and revisions to exclusive pages',t=>{
+  const {open}=setup(t)
+  const client=open()
+  const update={revision:1,phase:'waiting',text:'Review',dueAt:20}
+  for(let i=0;i<52;i++)client.progress(i,{...update,task:'task'+i})
+  const first=client.overdue(21)
+  assert.equal(first.length,50)
+  assert.deepEqual(client.overdue(21,first.at(-1)).map(x=>x.seq),[51,52])
+  assert.throws(()=>client.overdue(21,{dueAt:20,seq:-1}))
+  for(let i=0;i<51;i++)client.progress(52+i,{...update,task:'task0',revision:i+2})
+  const changes=client.timeline('task0',103)
+  assert.equal(changes.length,50)
+  assert.deepEqual(client.timeline('task0',103,changes.at(-1).seq).map(x=>x.revision),[51,52])
+  assert.throws(()=>client.timeline('task0',103,104))
+  assert.equal(client.overdue(21)[0].task,'task1')
+})

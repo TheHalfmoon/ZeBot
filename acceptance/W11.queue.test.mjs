@@ -44,6 +44,9 @@ test('W11 P6 four active bots and 100 waiting jobs preserve stop priority and FI
     }
   }))
   t.after(()=>{queue.close();gate.resolve();db.close()})
+  const hidden=request('a','hidden')
+  Object.defineProperty(hidden,'request',{enumerable:false})
+  await assert.rejects(queue.run(hidden),/Invalid request/)
   const running=children.map(bot=>queue.run(request(bot,'active'+bot)))
   const stopped=assert.rejects(running[0],/held/)
   assert.equal(signals.size,4)

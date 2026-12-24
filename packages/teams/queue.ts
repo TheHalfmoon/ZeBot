@@ -12,8 +12,7 @@ export function teamQueue(team:Team){
   let closed=false,scheduled=false
   function pump(){
     while(!closed&&active.size<4&&waiting.size){
-      const job=waiting.values().next().value!
-      const id=job.input.request
+      const [id,job]=waiting.entries().next().value!
       waiting.delete(id)
       active.add(id)
       void dispatch(job,id)
@@ -42,10 +41,11 @@ export function teamQueue(team:Team){
     run(input:Assignment):Promise<Reply>{
       return new Promise((resolve,reject)=>{
         if(closed)throw Error('Queue closed')
-        const id=input.request
+        const snapshot=structuredClone(input)
+        const id=snapshot.request
         if(typeof id!=='string'||!/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(id))throw Error('Invalid request')
         if(waiting.size>=100||active.has(id)||waiting.has(id))throw Error('Busy')
-        waiting.set(id,{input:structuredClone(input),resolve,reject})
+        waiting.set(id,{input:snapshot,resolve,reject})
         if(!scheduled)pump()
       })
     },

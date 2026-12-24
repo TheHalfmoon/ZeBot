@@ -180,18 +180,35 @@ export function openConversation(settings:Settings){
         db.prepare('INSERT OR REPLACE INTO progress VALUES(?,?,?,?)').run(scope,task,revision,phase)
       },update)
     },
-    overdue(now:number){
+    overdue(now:number,after={dueAt:-1,seq:0}){
       return transaction(false,()=>{
-        if(!Number.isSafeInteger(now)||now<0)deny()
-        return db.prepare("SELECT task FROM progress WHERE scope=? AND phase!='stopped'").all(scope)
-          .map(row=>current(String(row.task))).filter(e=>e.dueAt!==undefined&&e.dueAt<now)
-          .sort((a,b)=>a.dueAt!-b.dueAt!||a.seq-b.seq)
+        if(!Number.isSafeInteger(now)||now<0||!Number.isSafeInteger(after.dueAt)||after.dueAt< -1||
+          !Number.isSafeInteger(after.seq)||after.seq<0)deny()
+        // Index the latest task event once per candidate inside SQLite.
+        // Send at most one page of payloads across the owner boundary.
+        const rows=db.prepare(`SELECT p.task,p.revision,p.phase,t.seq,t.payload,
+          json_extract(t.payload,'$.dueAt') AS deadline
+          FROM progress p LEFT JOIN turns t ON t.scope=p.scope AND t.seq=(
+            SELECT seq FROM turns WHERE scope=p.scope AND json_extract(payload,'$.kind')='progress'
+            AND json_extract(payload,'$.task')=p.task ORDER BY seq DESC LIMIT 1)
+          WHERE p.scope=? AND p.phase!='stopped' AND
+          (t.seq IS NULL OR json_extract(t.payload,'$.revision') IS NOT p.revision
+           OR json_extract(t.payload,'$.phase') IS NOT p.phase
+           OR (deadline<? AND (deadline,t.seq)>(?,?)))
+          ORDER BY deadline,t.seq LIMIT 50`).all(scope,now,after.dueAt,after.seq)
+        return rows.map(row=>{
+          if(!row.payload)deny()
+          const event=JSON.parse(String(row.payload)) as Event & Progress
+          if(event.seq!==row.seq||event.task!==row.task||event.phase!==row.phase||
+            event.revision!==row.revision||!Number.isSafeInteger(event.dueAt))deny()
+          return event
+        })
       })
     },
-    timeline(task:string,expectedSeq:number){
+    timeline(task:string,expectedSeq:number,after=0){
       return transaction(false,()=>{
-        if(!valid(task)||current(task).seq!==expectedSeq)deny()
-        return db.prepare(byTask+' ORDER BY seq').all(scope,task).map(row=>{
+        if(!valid(task)||current(task).seq!==expectedSeq||!Number.isSafeInteger(after)||after<0||after>expectedSeq)deny()
+        return db.prepare(byTask+' AND seq>? ORDER BY seq LIMIT 50').all(scope,task,after).map(row=>{
           const event=JSON.parse(String(row.payload)) as Event & Progress
           if(event.seq!==row.seq)deny()
           return event

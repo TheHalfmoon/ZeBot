@@ -10,7 +10,8 @@ function mount(ar){
   const elements=new Map()
   let focused,clicked
   function add(parent,tag,id,cls,text){
-    const element={children:[],value:'',textContent:text,isConnected:true,
+    const element={dataset:{},children:[],value:'',textContent:text,isConnected:true,
+      querySelector(selector){return this.children.find(x=>selector==='[data-digit="'+x.dataset.digit+'"]')},
       setAttribute(){},focus(){focused=this},click(){clicked=id},
       get childElementCount(){return this.children.length},
       get firstElementChild(){return this.children[0]},
@@ -28,7 +29,7 @@ function mount(ar){
   context.themeButton.title='Theme'
   runInNewContext(palette+'\nopenActions()',context)
   const input=context.$('chatActionQuery'),list=context.$('chatActionList')
-  const enter=(key='Enter',extra={})=>input.onkeydown({key,target:input,preventDefault(){},...extra})
+  const enter=(key='Enter',extra={})=>input.onkeydown({key,target:input,preventDefault(){},stopPropagation(){},...extra})
   const filter=value=>{input.value=value;input.oninput()}
   return {context,input,list,filter,enter,clicked:()=>clicked,focus:()=>focused}
 }
@@ -57,4 +58,17 @@ for(const ar of [false,true])test('W30 quick actions respect keyboard, IME, scop
   ui.enter()
   assert.equal(ui.clicked(),'connections')
   assert.equal(ui.context.dialog.open,false)
+})
+
+for(const ar of [false,true])test('W30 PN05 shortcut scope and modifiers '+(ar?'ar':'en'),()=>{
+  const ui=mount(ar)
+  const chord=extra=>ui.enter('7',{ctrlKey:true,code:'Digit7',...extra})
+  for(const flags of [{isComposing:true},{altKey:true},{repeat:true},{shiftKey:true}])chord(flags)
+  assert.equal(ui.clicked(),undefined)
+  ui.filter('devices')
+  chord()
+  assert.equal(ui.clicked(),undefined)
+  ui.filter('mcp')
+  chord()
+  assert.equal(ui.clicked(),'connections')
 })
