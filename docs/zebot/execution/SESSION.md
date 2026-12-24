@@ -1,3 +1,7 @@
+# Desktop 0.14.49-dev · local follow-up brief
+
+[Document recovery passed](desktop-01448/README.md). [18 focused tests](desktop-01449/tasks.txt) passed for the current-page brief and conversation. Run python -I tools/portable/build.py and python -I tools/portable/chat.py PACKAGE --follow-ups. W16 remains open for consented feeds and qualification.
+
 # Windows 0.14.48-dev · source comparison
 
 [30 focused passes](desktop-01448/reviewed.txt) after independent review. Build python -I tools/portable/build.py and run python -I tools/portable/chat.py PACKAGE --document-recovery. Recheck offline totals with node tools/conformance/index.ts. The seven newly eligible orders are W10, W16, W17, W22, W25, W41 and W42. Keep native and production holds.

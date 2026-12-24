@@ -504,6 +504,13 @@ module.exports=async function(view,folder,phase,observation){
         await expectElement('#followRows [data-overdue]')
         if(!await dom(title=>document.querySelector('#followRows button span').textContent===title,title))throw Error('Wrong overdue task')
         record('overdue in two selections',{image:await capture('overdue')})
+        await click('#followBrief')
+        await expectElement('#followBriefLines li')
+        if(!await dom(title=>document.querySelector('#followBriefLines li').textContent.startsWith('متأخرة')&&
+          document.querySelector('#followBriefLines li').textContent.endsWith(title),title))throw Error('Wrong follow-up brief')
+        record('Arabic overdue brief',{image:await capture('brief')})
+        await click('#followBack')
+        await expectElement('#followRows button')
         await click('#followRows button')
         await expectElement('#followOpen')
         if(!await dom(()=>document.querySelectorAll('#followTimeline li').length===5&&!document.getElementById('followChange')))throw Error('Wrong history scope')

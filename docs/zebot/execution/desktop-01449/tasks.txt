@@ -1,0 +1,26 @@
+✔ W09 follow-up shortcuts edit the displayed civil date and commit only on Save · en (43.6993ms)
+✔ W09 follow-up shortcuts edit the displayed civil date and commit only on Save · ar (5.5728ms)
+✔ W30 PN03 PN09 follow-ups persist across archives without entering inference, transfer or branches (95.7003ms)
+✔ W30 dashboard and history paginate separately and reject invalid revisions, fields and cursors (212.9421ms)
+✔ Standalone Ollama remains a distinct pinned local route across restart and abort (41.5489ms)
+✔ W30 one writer, per-thread draft, Arabic turns, title, pins, archiving and deletion survive restart (75.4971ms)
+✔ W30 changing a bot or provider never hands off history or drafts to the new route (51.5655ms)
+✔ W30 stopped or interrupted generations never replay and retries branch at a user turn (50.3689ms)
+✔ Model disconnection follows a pinned bot route across restart without affecting other bots (41.6131ms)
+✔ Scoped text search includes persisted replies, excludes unsent drafts and deleted threads (46.4498ms)
+✔ W30 locally checked sample is scoped to unchanged rows, never an assistant claim (47.0975ms)
+✔ W30 persistent transcript metadata cannot forge a verified invoice (36.3847ms)
+✔ W30 bounded chat pages and absolute retry across page boundaries (315.5508ms)
+✔ chat transfer copies text into a fresh thread only, denies role and metadata injection atomically (52.8872ms)
+✔ source warning survives an assistant at the start of a page (183.1414ms)
+✔ version restore remains scoped, keeps old chats and cannot resume a disabled assistant (55.0717ms)
+✔ W30 finds earlier messages by exact thread and bounds excerpts with exclusive pagination (46.385ms)
+✔ W16 task brief reads the current page without moving task content into chat (57.0497ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1731.3123

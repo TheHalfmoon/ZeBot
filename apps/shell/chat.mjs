@@ -3,6 +3,7 @@
 // O10 draftKey and O06 user/assistant projection, Zain C09 send-time draft clearing,
 // Nod E01 retry targeting. See README.md for pins, notices and upstream paths.
 // New glue snapshots W11 route selection and instructions per conversation.
+import {followUpBrief} from '../../packages/briefing/delta.ts'
 import {openResearch} from '../../packages/research/index.ts'
 import {DatabaseSync} from 'node:sqlite'
 import {createHash,randomUUID} from 'node:crypto'
@@ -341,13 +342,17 @@ export function openChat(root){
        !['open','done','overdue','current'].includes(filter))throw Error('Invalid follow-up view')
     // Resolve the latest revision before filtering. An earlier overdue
     // revision must disappear when its due date changes or the task closes.
-    return result(db.prepare(`SELECT f.id,f.title,f.dueAt,f.phase,f.version
+    const now=Date.now()
+    const visible=result(db.prepare(`SELECT f.id,f.title,f.dueAt,f.phase,f.version
       FROM threads t JOIN follow_ups f ON f.id=t.id
       AND f.version=(SELECT max(version) FROM follow_ups WHERE id=t.id)
       WHERE CASE ? WHEN 'current' THEN t.id=? WHEN 'done' THEN f.phase='done'
         WHEN 'overdue' THEN f.phase!='done' AND f.dueAt<? ELSE f.phase!='done' END
       ORDER BY CASE WHEN ?='done' THEN -f.dueAt ELSE f.dueAt END,f.id LIMIT 21 OFFSET ?`)
-      .all(filter,id,Date.now(),filter,page*20))
+      .all(filter,id,now,filter,page*20))
+    if(command.brief===undefined)return visible
+    if(filter!=='open'&&filter!=='overdue')throw Error('Invalid brief')
+    return {...visible,brief:followUpBrief(visible.items,now,command.brief)}
   }
   function run(command={}){
     const {op='state'}=command

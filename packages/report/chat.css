@@ -160,3 +160,6 @@
 #followNotice:empty,.follow-bar:empty{display:none}
 
 #chat #followRows .follow-row>span{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+
+#followBriefLines { margin: 0; padding-inline-start: 1.6rem; line-height: 1.6; overflow-wrap: anywhere }
+#followBriefLines li + li { margin-block-start: .7rem }

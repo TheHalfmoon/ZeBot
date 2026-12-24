@@ -444,6 +444,18 @@
       const pages=add(dialog,'div','','follow-bar')
       if(page)button(pages,'followPrev',()=>{page--;list()},'',tr('Previous','السابق'))
       if(result.more)button(pages,'followNext',()=>{page++;list()},'',tr('Next','التالي'))
+      if(result.items.length&&filter!=='done')button(dialog,'followBrief',async()=>{
+        const heading=tr('Follow-up brief','ملخّص المتابعات')
+        const notice=panel(heading)
+        const fresh=await query(notice,{op:'followUps',filter,page,brief:tr('en','ar')})
+        if(!fresh)return
+        notice.textContent=fresh.brief.notice
+        const lines=add(dialog,'ol','followBriefLines')
+        for(const text of fresh.brief.lines)add(lines,'li','','',text).dir=root.lang==='ar'?'rtl':'ltr'
+        if(!fresh.brief.lines.length)notice.textContent=tr('No tasks here.','لا توجد مهام هنا.')
+        if(fresh.more)add(dialog,'small','','',tr('More tasks on the next page.','هناك مهام أخرى في الصفحة التالية.'))
+        back()
+      },'',tr('Brief this page','تلخيص هذه الصفحة'))
       button(dialog,'followEdit',edit,'z-primary',tr('Manage this chat’s task','إدارة مهمة هذه المحادثة'))
     }
     async function history(item,before){

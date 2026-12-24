@@ -349,3 +349,18 @@ test('W30 finds earlier messages by exact thread and bounds excerpts with exclus
   assert.equal(restart().draft,'private draft')
   assert.equal(find('ملاحظة').items.length,10)
 })
+
+test('W16 task brief reads the current page without moving task content into chat',t=>{
+  const {run,context}=setup(t)
+  const id=run('configure',route).current.id
+  const request={id,filter:'open',page:0,brief:'ar'}
+  const task={id,expected:0,title:'Check revised plan',phase:'checking',dueAt:1000}
+  run('followUp',task)
+  assert.match(run('followUps',request).brief.lines[0],/^متأخرة .*Check revised plan$/u)
+  assert.match(run('followUps',{...request,brief:'en'}).brief.lines[0],/^Overdue .*Check revised plan$/)
+  assert.throws(()=>run('followUps',{...request,brief:'bad'}))
+  assert.equal(run('followUps',{...request,page:1}).brief.lines.length,0)
+  run('followUp',{...task,expected:1,phase:'done'})
+  assert.equal(run('followUps',request).brief.lines.length,0)
+  assert.ok(!JSON.stringify(context()).includes(task.title))
+})
