@@ -411,7 +411,7 @@ export function openChat(root){
           const title=text(command.title,120).trim()
           if(command.id!==id||!Number.isSafeInteger(expected)||expected<0||expected!==followVersion(id)||
              !Number.isSafeInteger(expected+1)||!['waiting','running','checking','done'].includes(phase)||
-             !Number.isSafeInteger(dueAt)||dueAt<0||dueAt>8640000000000000||
+             !Number.isSafeInteger(dueAt)||dueAt<0||dueAt>Date.UTC(9999,11,31)-1||
              /[\u0000-\u001f\u007f\u2028\u2029]/u.test(command.title)||unsafe(title))throw Error('Invalid follow-up')
           db.prepare('INSERT INTO follow_ups(id,version,title,dueAt,phase) VALUES(?,?,?,?,?)')
             .run(id,expected+1,title,dueAt,phase)

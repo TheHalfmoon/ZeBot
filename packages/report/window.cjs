@@ -67,7 +67,8 @@ app.whenReady().then(async()=>{
     view.startPainting()
   }
   const bridge=reportBridge(view,page)
-  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',
+  let observed
+  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',observe:data=>{observed=data},
     async selectTransfer(save,memory=false){
       if(chatSmoke)return join(testFolder,memory?(save?'memory-saved.json':'memory-repair.json'):'chat-transfer.json')
       const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
@@ -126,7 +127,7 @@ app.whenReady().then(async()=>{
   await window.loadURL(page)
   if(chatSmoke){
     await Promise.all([painted,ownerReady.promise])
-    await require('./chat-smoke.cjs')(view,testFolder,phase)
+    await require('./chat-smoke.cjs')(view,testFolder,phase,()=>observed)
     closeChat()
     if(child.connected)child.disconnect()
     app.exit(0)

@@ -1,7 +1,7 @@
 // W06 process boundary, same top-level frame checks and synthetic profile.
 const {fork}=require('node:child_process')
 const {join}=require('node:path')
-exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,accountSmoke=false}){
+exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,accountSmoke=false,observe}){
   let selecting=false
   let child,serial=0,valid,watch
   const pending=new Map()
@@ -68,6 +68,7 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,accountSmo
         })
         child.send({id,command,memoryFile:memory},err=>{if(err&&pending.has(id))clear()})
       })
+      if(accountSmoke&&result.observation){observe(result.observation);delete result.observation}
       if(result.repairData!==undefined){
         if(!memory||!save||!auth.valid()||result.error||typeof result.repairData!=='string')throw Error()
         return {value:files.save(path,result.repairData)}

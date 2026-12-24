@@ -63,7 +63,7 @@ test('W30 dashboard and history paginate separately and reject invalid revisions
   const {run}=setup(t)
   const id=run('state').current.id
   const task={id,expected:0,title:'Review',phase:'waiting',dueAt:1}
-  for(const patch of [{expected:1},{expected:-1},{expected:'0'},{dueAt:-1},{dueAt:0.5},{dueAt:9e15},
+  for(const patch of [{expected:1},{expected:-1},{expected:'0'},{dueAt:-1},{dueAt:0.5},{dueAt:9e15},{dueAt:Date.UTC(9999,11,31)},
     {phase:'scheduled'},{title:' '},{title:'a\nb'},{title:'x'.repeat(121)}])
     assert.throws(()=>run('followUp',{...task,...patch}))
   for(let i=0;i<21;i++)run('followUp',{...task,expected:i,title:'Revision '+(i+1)})

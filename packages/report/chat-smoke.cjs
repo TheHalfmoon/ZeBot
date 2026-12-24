@@ -5,7 +5,7 @@ const {join,isAbsolute}=require('node:path')
 const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
-module.exports=async function(view,folder,phase){
+module.exports=async function(view,folder,phase,observation){
   if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['accounts','task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
@@ -423,6 +423,27 @@ module.exports=async function(view,folder,phase){
       await open()
       await choose('East')
       await choose('West')
+      await click('#accountCheck')
+      await ready('error')
+      await click('#accountRefresh')
+      await ready('view')
+      if(!await dom(()=>{
+        const list=document.getElementById('accountChoice')
+        if(list.value||list.options.length!==2||!list.options[1].textContent.startsWith('East · '))return false
+        list.selectedIndex=1
+        list.dispatchEvent(new Event('change'))
+        return true
+      }))throw Error('Removed model was substituted')
+      record('removed route held',{image:await capture('removed')})
+      await click('#accountSave')
+      await ready('select')
+      await click('#accountCheck')
+      await ready('error')
+      await click('#accountRefresh')
+      await ready('view')
+      if(observation().east!==1||observation().held!==30)throw Error('Exhausted child dispatched')
+      record('child budget refused before receiver')
+
       await click('#accountClear')
       await ready('clear')
       if(!await dom(()=>!document.getElementById('accountChoice').value&&document.getElementById('accountCheck').disabled))
@@ -433,7 +454,10 @@ module.exports=async function(view,folder,phase){
       await open()
       await click('#accountCheck')
       await ready('check')
-      record('lead selection survives sibling disconnect')
+      const counts=observation()
+      for(const [key,count] of Object.entries({north:2,east:1,west:2,held:30,settled:32}))
+        if(counts[key]!==count)throw Error('Wrong account observation '+key)
+      record('lead selection survives sibling disconnect',{counts})
       report.completed=true
       save()
       return

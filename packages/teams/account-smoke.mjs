@@ -14,8 +14,9 @@ const prompt='Synthetic connection check'
 const path='/v1/chat/completions'
 const workspace='office',principal='alice'
 
-function receiver(expected){
+function receiver(expected,observe,accepted){
   return createServer(async(req,res)=>{
+    if(req.method==='POST')observe()
     const deny=()=>res.writeHead(403).end()
     if(req.method!=='POST'||req.url!==path||req.headers['content-type']!=='application/json')return deny()
     try{
@@ -32,6 +33,7 @@ function receiver(expected){
         !isDeepStrictEqual(body,{model:body.model,max_completion_tokens:20,messages:[
           {role:'system',content:'Fixture\nCheck connection\nen'},{role:'user',content:prompt}
         ]}))return deny()
+      accepted(body.model)
       res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({model:body.model,
         choices:[{finish_reason:'stop',message:{role:'assistant',content:'Verified'}}],
         usage:{prompt_tokens:6,completion_tokens:2,total_tokens:8}}))
@@ -39,7 +41,7 @@ function receiver(expected){
   })
 }
 
-export async function provision(root,store){
+export async function provision(root,store,{faults=false}={}){
   if(resolve(root)!==root||realpathSync.native(root)!==root||basename(root)!=='profile'||
      !/^ze-chat-[a-f0-9]{32}$/.test(basename(dirname(root))))throw Error('Isolated chat fixture required')
   const state=store.run()
@@ -52,7 +54,8 @@ export async function provision(root,store){
   }
   const profiles=['ze',id].map((bot,i)=>({id:bot,name:i?'Research':'Ze',role:i?'researcher':'main',
     persona:'Fixture',instructions:'Check connection',language:'en',voice:'default',tools:[],
-    permissions:[],connections:[],revision:1,delegates:i?[]:[id],maxTokensPerSession:500,maxCost:500,fallback:'off'}))
+    permissions:[],connections:[],revision:1,delegates:i?[]:[id],
+    maxTokensPerSession:faults&&i?46:500,maxCost:500,fallback:'off'}))
   const connections=new ConnectionRegistry(Date.now)
   const connection=connections.issue(principal,'desktop')
   const identity={handle:'session',principal,channel:'desktop',workspace,bot:'ze',botRevision:'1',
@@ -60,6 +63,19 @@ export async function provision(root,store){
     profileUnlocked:true,displayName:'Alice'}
   const db=new DatabaseSync(':memory:')
   const servers=[],bindings=new Map(),secrets=new Map()
+  const counts={north:0,east:0,west:0}
+  let acceptedWest=0
+  function audit(){
+    if(!faults)throw Error('Fault fixture required')
+    const tokens={held:0,settled:0}
+    if(db.prepare("SELECT 1 FROM sqlite_schema WHERE name='team_holds'").get()){
+      for(const row of db.prepare('SELECT status,sum(tokens) total FROM team_holds WHERE workspace=? GROUP BY status').all(workspace)){
+        if(!Object.hasOwn(tokens,row.status))throw Error('Unexpected reservation')
+        tokens[row.status]=row.total
+      }
+    }
+    return {...counts,...tokens}
+  }
   function close(){
     connections.close(connection)
     for(const server of servers.splice(0)){server.close();server.closeAllConnections()}
@@ -67,15 +83,19 @@ export async function provision(root,store){
     if(db.isOpen)db.close()
   }
   try{
-    for(const profile of profiles){
-      const bot=store.providerIdentity(profile.id)
+    // Fault runs dedicate a port to each account so even malformed or
+    // unauthorized POSTs are counted before parsing the request body.
+    for(const accounts of faults?[['north'],['east'],['west']]:[['north'],['east','west']]){
+      const bot=store.providerIdentity(accounts[0]==='north'?'ze':id)
       const expected=new Map()
-      const server=receiver(expected)
+      const server=receiver(expected,()=>{if(faults)counts[accounts[0]]++},model=>{
+        if(faults&&model==='fixture-west'&&++acceptedWest===2)bindings.delete('oskey:west')
+      })
       servers.push(server)
       server.listen(0,'127.0.0.1')
       await once(server,'listening')
       const endpoint='http://127.0.0.1:'+server.address().port+path
-      for(const account of bot==='ze'?['north']:['east','west']){
+      for(const account of accounts){
         const credential='oskey:'+(bot==='ze'?'ze':account)
         const model='fixture-'+account
         const key='synthetic-'+randomUUID()
@@ -99,6 +119,6 @@ export async function provision(root,store){
       prompt:()=>({text:prompt,reservedInput:10}),
       release:(_,text)=>{if(text!=='Verified')throw Error('Unexpected fixture reply');return text}}
     const label=account=>new Map([['north','North'],['east','East'],['west','West']]).get(account)
-    return {db,workspace,access,store,profiles,label,close}
+    return {db,workspace,access,store,profiles,label,close,...(faults?{audit}:{})}
   }catch(error){close();throw error}
 }

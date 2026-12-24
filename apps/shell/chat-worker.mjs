@@ -45,7 +45,7 @@ let accounts,fixture
 const ready=process.argv[3]==='--account-smoke'?(async()=>{
   const {provision}=await import('../../packages/teams/account-smoke.mjs')
   const {desktopAccounts}=await import('../../packages/teams/accounts.mjs')
-  fixture=await provision(process.argv[2],store)
+  fixture=await provision(process.argv[2],store,{faults:true})
   accounts=desktopAccounts(fixture)
 })().then(()=>true,()=>false):true
 let team,memories,devices,deviceRevision,pendingCounter
@@ -69,7 +69,7 @@ async function execute({id,command,memoryFile}){
       if(running||current.disabled||current.disconnected||command.id!==current.id)return denied()
       const value=await accounts.run(current.botId,command.command)
       if(!await authorize()||command.revision!==revision)return denied()
-      process.send?.({id,value})
+      process.send?.({id,value,observation:fixture.audit()})
       return
     }
     if(command?.op==='connection'){

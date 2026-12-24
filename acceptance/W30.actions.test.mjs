@@ -72,3 +72,21 @@ for(const ar of [false,true])test('W30 PN05 shortcut scope and modifiers '+(ar?'
   chord()
   assert.equal(ui.clicked(),'connections')
 })
+
+test('W30 local follow-ups reject missing wall minutes and retain a saved repeated hour',()=>{
+  const helpers=source.slice(source.indexOf('  function wallMinute('),source.indexOf('  function followUpMenu('))
+  const before=process.env.TZ
+  try{
+    process.env.TZ='America/New_York'
+    const {deadline,wallMinute}=runInNewContext(helpers+';({deadline,wallMinute})',{Date})
+    assert.ok(Number.isNaN(deadline('2026-03-08T02:15')))
+    const saved=Date.parse('2026-11-01T01:15:17-05:00')
+    assert.equal(wallMinute(saved),'2026-11-01T01:15')
+    assert.equal(deadline('2026-11-01T01:15',saved),saved)
+    assert.equal(deadline('2026-11-01T03:00',saved),Date.parse('2026-11-01T03:00-05:00'))
+    assert.equal(wallMinute(8640000000000000),'')
+  }finally{
+    if(before===undefined)delete process.env.TZ
+    else process.env.TZ=before
+  }
+})

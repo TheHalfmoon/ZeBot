@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtempSync,mkdirSync,rmSync} from 'node:fs'
+import {mkdtempSync,mkdirSync,rmSync,writeFileSync,readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {openOwner} from '../apps/owner/index.ts'
@@ -14,7 +17,7 @@ function setup(t){
   const owner=openOwner({database:join(root,'data','owner.sqlite'),witnessDirectory:join(root,'witness'),
     workspace,ownerKey:'demo-key',profile:'profile-synthetic',wallClock:()=>1000})
   const inbox=new DecisionInbox({file:join(root,'inbox.sqlite'),owner,workspace,now:()=>1000,
-    authorize:c=>c==='desktop'?{principal,private:true}:undefined})
+    authorize:c=>['desktop','controller'].includes(c)?{principal,private:true}:undefined})
   const all=[]
   const open=(override={})=>{
     const store=openConversation({file:join(root,'thread.sqlite'),owner,workspace,principal,account:'one',
@@ -23,8 +26,79 @@ function setup(t){
     return store
   }
   t.after(()=>{all.forEach(s=>s.close());inbox.close();owner.close();rmSync(root,{recursive:true,force:true})})
-  return {root,owner,open,view:inbox.view('desktop')}
+  return {root,owner,open,view:inbox.view('desktop'),controller:inbox.view('controller')}
 }
+test('PA06 PA07 PN09 two online controllers correct a scheduled draft without duplicating its slot',t=>{
+  const {owner,open,view,controller}=setup(t)
+  const a=open(),b=open()
+  const slot={...JSON.parse(readFileSync(new URL('../fixtures/W05.json',import.meta.url),'utf8')).schedule,ownerKey:'demo-key'}
+  const task=slot.schedule
+  const proposal={id:task,agent:'Ze',account:'one',effect:'Schedule local draft',destination:'first',expires:5000,
+    inputs:createHash('sha256').update(JSON.stringify(slot)).digest('hex')}
+  const first=view.propose(proposal)
+  const second=view.correct(first,{...proposal,destination:'second'})
+  const third=view.correct(second,{...proposal,destination:'third'})
+  a.progress(0,{task,revision:3,phase:'waiting',text:third.destination,dueAt:slot.dueAt})
+  assert.deepEqual(controller.list(),[third])
+  assert.deepEqual(b.read().events,a.read().events)
+  const [observed]=controller.list()
+  const fourth=controller.correct(observed,{...proposal,destination:'fourth'})
+  // Even before the new progress event reaches A, W08 must refuse its old ticket.
+  assert.throws(()=>a.decision(view,third,'approve'))
+  b.progress(1,{task,revision:4,phase:'waiting',text:fourth.destination,dueAt:slot.dueAt})
+  assert.deepEqual(view.list(),[fourth])
+  assert.deepEqual(view.history(task).slice(-2),[third,fourth])
+  assert.deepEqual(a.read(1).events.map(e=>[e.revision,e.text]),[[4,'fourth']])
+  assert.throws(()=>a.decision(view,third,'approve'))
+  assert.equal(owner.occurrence(task,slot.slot),undefined)
+  const approved=a.decision(view,fourth,'approve')
+  assert.equal(controller.consume(approved).state,'consumed')
+  assert.throws(()=>view.consume(approved))
+  assert.deepEqual(owner.armOccurrence(slot),{ok:true,duplicate:false,state:'armed'})
+  for(const [i,phase] of ['running','checking','stopped'].entries())
+    b.progress(2+i,{task,revision:4,phase,text:phase})
+  a.close();b.close()
+  const resumed=open()
+  assert.deepEqual(resumed.timeline(task,5).map(e=>[e.revision,e.phase,e.dueAt]),[
+    [3,'waiting',slot.dueAt],[4,'waiting',slot.dueAt],[4,'running',slot.dueAt],
+    [4,'checking',slot.dueAt],[4,'stopped',slot.dueAt]])
+  assert.deepEqual(owner.armOccurrence(slot),{ok:true,duplicate:true,state:'armed'})
+  assert.equal(owner.occurrence(task,slot.slot).state,'armed')
+})
+
+test('PN04 a second synthetic application hashes the artifact independently before resuming',t=>{
+  const {root,open,owner}=setup(t)
+  const first=open()
+  const path=join(root,'invoice.csv')
+  const original='invoice,amount\nA,42\n'
+  writeFileSync(path,original)
+  const bytes=readFileSync(path)
+  const digest=createHash('sha256').update(bytes).digest('hex')
+  assert.equal(digest,'ee5e62c28f3370f09ff6b978871e727a167f1d658fefb9c42dd92dbac6483b7a')
+  first.attach(0,{kind:'file',handle:'invoice',digest,total:bytes.length,received:bytes.length})
+  const turn=first.send(1).seq
+  const artifact={turn,handle:'invoice',digest}
+  first.progress(2,{task:'invoice',revision:1,phase:'checking',text:'Verify invoice',artifact})
+  first.close()
+  // Only one process may own W05. Transfer no grant, handle, or expected hash.
+  owner.close()
+  const run=()=>{
+    const result=spawnSync(process.execPath,[fileURLToPath(new URL('../fixtures/W30.resume.mjs',import.meta.url)),root],
+      {encoding:'utf8',windowsHide:true,timeout:15000})
+    assert.equal(result.status,0,result.stderr)
+    return JSON.parse(result.stdout)
+  }
+  const expected={artifact,task:'invoice',revision:1,phase:'checking'}
+  assert.deepEqual(run(),expected)
+  writeFileSync(path,original.replace('42','43'))
+  assert.deepEqual(run(),{refused:true})
+  writeFileSync(path,original)
+  assert.deepEqual(run(),expected)
+  const revoked=openOwner({database:join(root,'data','owner.sqlite'),witnessDirectory:join(root,'witness'),
+    workspace:'demo',ownerKey:'demo-key',profile:'profile-synthetic',wallClock:()=>1000})
+  try{revoked.revokeSession('alice')}finally{revoked.close()}
+  assert.deepEqual(run(),{refused:true})
+})
 test('AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12',t=>{
   const {open,owner}=setup(t)
   const a=open(),b=open()

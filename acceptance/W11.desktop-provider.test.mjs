@@ -33,6 +33,7 @@ async function setup(t,{parentCap=500,childCap=500}={}) {
       seen.push({id,url:req.url,headers:req.headers,body:JSON.parse(body)})
       if(settings.redirect) return res.writeHead(307,{location:profiles[0].selection.endpoint}).end()
       settings.onReceive?.()
+      if(settings.holdResponse)await settings.holdResponse
       if(settings.revoke) connections.close(connection)
       res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(peer?
         {model:id,stop_reason:'end_turn',content:[{type:'text',text:'Research'}],usage:{input_tokens:5,output_tokens:3}}:
@@ -94,6 +95,49 @@ test('PN19 desktop UUID intent bindings survive same-role siblings without permi
   assert.equal(seen.length,0)
   await Promise.all([run('answer'),run('research'),run('verify')])
   assert.deepEqual(seen.map(s=>s.id).sort(),['other','peer','ze'])
+})
+
+test('W11 single-assistant rollback fences active and queued W04 delegates while direct Ze survives',{timeout:15000},async t=>{
+  const {id,other,seen,released,settings,run,db,create}=await setup(t)
+  const team=create()
+  const received=Promise.withResolvers(),respond=Promise.withResolvers()
+  settings.onReceive=()=>{if(seen.length===4)received.resolve()}
+  settings.holdResponse=respond.promise
+  t.after(()=>{respond.resolve();team.close()})
+  const requests=[
+    run(['ze',id],'first',team),
+    run(['ze',other],'second',team),
+    run(['ze',id],'third',team),
+    run(['ze'],'direct',team),
+    run(['ze',other],'queued',team)
+  ]
+  const results=Promise.allSettled(requests)
+  await received.promise
+  const holds=()=>db.prepare('SELECT request,status,tokens,cost FROM team_holds ORDER BY request').all().map(r=>({...r}))
+  assert.deepEqual(holds().map(r=>r.request),['direct','first','second','third'])
+  assert.ok(holds().every(r=>r.status==='held'&&r.tokens===120&&r.cost===120))
+  team.singleAssistant()
+  respond.resolve()
+  const finished=await results
+  for(const delegate of finished.slice(0,3)){
+    assert.equal(delegate.status,'rejected')
+    assert.match(delegate.reason.message,/budget held/)
+  }
+  assert.equal(finished[3].status,'fulfilled')
+  assert.equal(finished[3].value.bot,'ze')
+  assert.equal(finished[4].status,'rejected')
+  assert.match(finished[4].reason.message,/Delegation denied/)
+  await assert.rejects(run(['ze',id],'late',team),/Delegation denied/)
+  assert.deepEqual(seen.map(s=>s.id).sort(),['other','peer','peer','ze'])
+  assert.deepEqual(released,['Hello'])
+  assert.equal((await run(['ze'],'after',team)).bot,'ze')
+  assert.equal(seen.length,5)
+  assert.deepEqual(released,['Hello','Hello'])
+  assert.deepEqual(holds(),[
+    ...['after','direct'].map(request=>({request,status:'settled',tokens:8,cost:8})),
+    ...['first','second','third'].map(request=>({request,status:'held',tokens:120,cost:120}))
+  ])
+  assert.equal(db.prepare("SELECT count(*) n FROM team_scopes WHERE request IN ('queued','late')").get().n,0)
 })
 
 test('W11 saved desktop identities route Ze and a custom agent independently through W04',async t=>{

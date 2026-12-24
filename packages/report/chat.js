@@ -352,6 +352,18 @@
   }
   // Use the existing scoped conversation cursor and revision guard. Dates
   // are local wall time in the editor and instants in the owner journal.
+  function wallMinute(ms){
+    const date=new Date(ms)
+    if(!Number.isFinite(+date)||date.getFullYear()>9999||date.getFullYear()<1)return ''
+    return new Date(ms-date.getTimezoneOffset()*60000).toISOString().slice(0,16)
+  }
+  function deadline(value,original){
+    if(!value)return NaN
+    // Preserve seconds and the chosen side of a repeated local hour.
+    if(original!=null&&value===wallMinute(original))return original
+    const parsed=Date.parse(value)
+    return wallMinute(parsed)===value?parsed:NaN
+  }
   function followUpMenu(){
     if(!state?.current||busy||state.running||dialog.open)return
     const id=state.current.id
@@ -461,18 +473,17 @@
       const title=field(tr('Task','المهمة'),'input','followTitle',item?.title??'',120)
       const time=field(tr('Due · local time','الموعد بالتوقيت المحلي'),'input','followDue','')
       time.type='datetime-local'
-      time.min='1970-01-02T00:00'
+      time.min='1969-12-31T00:00'
       time.max='9999-12-31T23:59'
-      const when=new Date(item?.dueAt??Date.now()+3600000)
-      time.value=new Date(+when-when.getTimezoneOffset()*60000).toISOString().slice(0,16)
+      time.value=wallMinute(item?.dueAt??Date.now()+3600000)
       const phase=field(tr('Status','الحالة'),'select','followPhase','')
       for(const [value,label] of Object.entries(phases))phase.add(new Option(label,value))
       phase.value=item?.phase??'waiting'
       note.textContent=tr('Local to this chat. Deleting the chat removes its task and history. No notifications.',
         'تخص هذه المحادثة فقط. حذف المحادثة يزيل المهمة وسجلّها. لا توجد إشعارات.')
       const save=button(dialog,'followSave',async()=>{
-        const dueAt=Date.parse(time.value)
-        if(!title.value.trim()||!time.validity.valid||!Number.isSafeInteger(dueAt)||dueAt<0){
+        const dueAt=deadline(time.value,item?.dueAt)
+        if(!title.value.trim()||!time.validity.valid||!Number.isSafeInteger(dueAt)||dueAt<0||dueAt>Date.UTC(9999,11,31)-1){
           note.textContent=tr('Enter a task and a valid date.','أدخل مهمة وتاريخًا صالحًا.')
           return
         }
