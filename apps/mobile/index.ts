@@ -1,0 +1,149 @@
+// AUTH-1. PocketPal P02 draft/delete and P06 active role adaptation. See README.md.
+// Local state has no transport, approval token, model or account credentials.
+export type Role='ze'|'personal'
+type Mode='note'|'sar'
+type Entry={id:number,mode:Mode,text:string,pinned:boolean}
+type Thread={draft:string,editing:number|null,items:Entry[]}
+type Phone={profile:string,revision:number,role:Role,ze:Thread,personal:Thread}
+export type Action={kind:'draft',text:string}|{kind:'role',role:Role}|
+  {kind:'pin'|'edit',id:number}|{kind:'save',mode:Mode}|{kind:'erase'|'cancel'}
+const empty=():Thread=>({draft:'',editing:null,items:[]})
+const validText=(s:string)=>typeof s==='string'&&s.length<=2048
+const validRole=(role:string)=>role==='ze'||role==='personal'
+const validMode=(mode:string)=>mode==='note'||mode==='sar'
+function check(ok:unknown):asserts ok {if(!ok)throw Error('Invalid local entry')}
+
+// Explicit signed line items with an optional spending limit after "=".
+// Integer halalas only. An unrecognized token invalidates the entire entry.
+export function balance(text:string){
+  check(validText(text))
+  const normalized=text.replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16))
+    .replace(/٫/g,'.').replace(/−/g,'-').trim()
+  const [sum,limit,...extra]=normalized.split('=')
+  check(sum&&extra.length===0)
+  function amount(token:string){
+    check(/^\d{1,9}(?:\.\d{1,2})?$/.test(token))
+    const [whole,part='']=token.split('.')
+    return Number(whole)*100+Number(part.padEnd(2,'0'))
+  }
+  const items=sum.trim().split(/(?=[+-])/)
+  check(items.length<=100)
+  let total=0
+  for(const item of items){
+    const sign=item.startsWith('-')?-1:1
+    total+=sign*amount(item.replace(/^[+-]/,'').trim())
+  }
+  return {total,left:limit===undefined?null:amount(limit.trim())-total}
+}
+
+function validate(s:Phone,profile:string){
+  check(s.profile===profile&&validRole(s.role)&&Number.isSafeInteger(s.revision)&&s.revision>=0)
+  const ids=new Set<number>()
+  for(const thread of [s.ze,s.personal]){
+    check(validText(thread.draft)&&Array.isArray(thread.items)&&thread.items.length<=100)
+    for(const item of thread.items){
+      check(Number.isSafeInteger(item.id)&&item.id>0&&item.id<=s.revision&&!ids.has(item.id))
+      check(validText(item.text)&&item.text.trim()&&validMode(item.mode)&&typeof item.pinned==='boolean')
+      if(item.mode==='sar')balance(item.text)
+      ids.add(item.id)
+    }
+    check(thread.editing===null||thread.items.some(i=>i.id===thread.editing))
+  }
+  return s
+}
+
+export function reducePhone(s:Phone,a:Action):Phone{
+  const next={...s,revision:s.revision+1}
+  const t=next[s.role]={...s[s.role],items:[...s[s.role].items]}
+  switch(a.kind){
+    case 'role':next.role=a.role;break
+    case 'draft':t.draft=a.text;break
+    case 'cancel':t.draft='';t.editing=null;break
+    case 'erase':next[s.role]=empty();break
+    case 'pin':
+    case 'edit':{
+      const i=t.items.findIndex(item=>item.id===a.id)
+      const item=t.items[i]
+      check(item)
+      if(a.kind==='pin')t.items[i]={...item,pinned:!item.pinned}
+      else{
+        check(!t.draft&&t.editing===null)
+        t.editing=item.id
+        t.draft=item.text
+      }
+      break
+    }
+    case 'save':{
+      const text=t.draft.trim()
+      if(!text)throw Error('empty draft')
+      if(t.editing!==null){
+        const i=t.items.findIndex(item=>item.id===t.editing)
+        const old=t.items[i]
+        check(old&&old.mode===a.mode)
+        t.items[i]={...old,text}
+      }else{
+        if(t.items.length>=100)throw Error('thread full')
+        t.items.push({id:next.revision,mode:a.mode,text,pinned:false})
+      }
+      t.draft='';t.editing=null
+      break
+    }
+    default:throw Error('Unsupported local action')
+  }
+  return validate(next,s.profile)
+}
+
+// SQLite API subset shared by Expo SQLite and the test adapter.
+interface Storage {
+  execSync(sql:string):void
+  runSync(sql:string,...values:string[]):{changes:number}
+  getFirstSync(sql:string,...values:string[]):unknown
+}
+export function localPhone(db:Storage,profile:string){
+  check(typeof profile==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(profile))
+  db.execSync('PRAGMA synchronous=FULL; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS phone(profile TEXT PRIMARY KEY, body TEXT NOT NULL)')
+  const initial:Phone={profile,revision:0,role:'ze',ze:empty(),personal:empty()}
+  db.runSync('INSERT OR IGNORE INTO phone VALUES (?,?)',profile,JSON.stringify(initial))
+  const row=db.getFirstSync('SELECT body FROM phone WHERE profile=?',profile) as {body:string}
+  let body=row.body
+  validate(JSON.parse(body),profile)
+  const state=():Phone=>JSON.parse(body)
+  return {state,apply(a:Action){
+    const updated=reducePhone(state(),a)
+    const encoded=JSON.stringify(updated)
+    const result=db.runSync('UPDATE phone SET body=? WHERE profile=? AND body=?',encoded,profile,body)
+    if(result.changes!==1)throw Error('Local session changed')
+    body=encoded
+    if(a.kind==='save')return {profile,role:updated.role,revision:updated.revision,mode:a.mode,scope:'phone' as const}
+  }}
+}
+
+type Review=Readonly<{device:string,epoch:number,request:string,revision:number,summary:string}>
+// Only an authenticated coordinator may supply these ports. current() returns null
+// offline, when a key is unavailable or after revocation. consume() must atomically
+// match the exact revision and consume once at the owner. Never queue on failure.
+export function reviewChannel(current:()=>Review|null,consume:(review:Review)=>boolean){
+  let active:Review|null=null
+  function read(){
+    const r=current()
+    if(!r||!r.device||!r.request||!Number.isSafeInteger(r.epoch)||r.epoch<1||
+       !Number.isSafeInteger(r.revision)||r.revision<1||!validText(r.summary)||!r.summary.trim())return null
+    return Object.freeze({device:r.device,epoch:r.epoch,request:r.request,revision:r.revision,summary:r.summary})
+  }
+  return {
+    open(){
+      active=null
+      active=read()
+      return active
+    },
+    confirm(input:unknown){
+      const review=active
+      active=null
+      if(!review||input!==review)return false
+      const latest=read()
+      return !!latest&&latest.device===review.device&&latest.epoch===review.epoch&&
+        latest.request===review.request&&latest.revision===review.revision&&
+        latest.summary===review.summary&&consume(review)===true
+    }
+  }
+}

@@ -163,7 +163,7 @@
       "blob": "3998535a5290d53fba86724e202be1989d6cc4d4",
       "symbol": "phrases",
       "strategy": "adapt",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C06": {
       "key": "ZB",
@@ -208,7 +208,7 @@
       "blob": "968ae7b215e5358f3c59f0b5a456430333d85d4e",
       "symbol": "VoiceInputController",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C11": {
       "key": "ZB",
@@ -658,7 +658,7 @@
       "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
       "symbol": "loadAppCatalog",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C61": {
       "key": "R022",
@@ -667,7 +667,7 @@
       "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
       "symbol": "catalogItem",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C62": {
       "key": "R023",
@@ -802,7 +802,7 @@
       "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
       "symbol": "nextScheduledRunAt|isMissedFixedTimeRun",
       "strategy": "extract",
-      "disposition": "reviewed for W02 synthetic host only"
+      "disposition": "synthetic adaptation only, see adaptations"
     }
   },
   "adaptations": [
@@ -1083,6 +1083,186 @@
       "notice": "packages/build-bridge/README.md",
       "tests": [
         "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C05",
+      "key": "ZB",
+      "order": "W20",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/VoiceFleet.ts",
+      "blob": "3998535a5290d53fba86724e202be1989d6cc4d4",
+      "symbols": [
+        "phrases"
+      ],
+      "destination": "packages/voice/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bilingual preview vocabulary with local stop priority.",
+      "notice": "packages/voice/README.md",
+      "tests": [
+        "W20.test.mjs"
+      ]
+    },
+    {
+      "unit": "C10",
+      "key": "ZB",
+      "order": "W20",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/client-runtime/src/voice-input/controller.ts",
+      "blob": "968ae7b215e5358f3c59f0b5a456430333d85d4e",
+      "symbols": [
+        "VoiceInputController"
+      ],
+      "destination": "packages/voice/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Exclusive microphone turns and timeout.",
+      "notice": "packages/voice/README.md",
+      "tests": [
+        "W20.test.mjs"
+      ]
+    },
+    {
+      "unit": "C76",
+      "key": "ZB",
+      "order": "W09",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
+      "symbols": [
+        "nextScheduledRunAt|isMissedFixedTimeRun"
+      ],
+      "destination": "packages/schedules/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W02 civil schedule calculation with explicit time zones.",
+      "notice": "packages/schedules/README.md",
+      "tests": [
+        "W09.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "apps/connections/index.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Extract name and version validation for the reviewed catalog.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "C61",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+      "symbols": [
+        "catalogItem"
+      ],
+      "destination": "apps/connections/index.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind account to the authenticated owner.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "E07",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/web/components/manual-mcp-dialog.tsx",
+      "blob": "820e0852c2768d5853c5cc77301b6f666143bab1",
+      "symbols": [
+        "ManualMcpDialog"
+      ],
+      "destination": "apps/connections/index.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Abort and serialize inspection.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "E08",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "tests/integrations.test.ts",
+      "blob": "85d33c3caad92100af7058e0c45f761d8b8774ad",
+      "symbols": [
+        "connection-tests"
+      ],
+      "destination": "acceptance/W14.test.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Test revoked subjects and surviving scopes.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "P01",
+      "key": "PP",
+      "order": "W35",
+      "commit": "d09af07c93bd8af8fba44236ccb39ba0e63be79e",
+      "path": "src/screens/ChatScreen/ChatScreen.tsx",
+      "blob": "a0ea6006b079cda0c4a76a6b464cf2b1af531fee",
+      "symbols": [
+        "ChatScreen, useChatSession, useVoiceMode"
+      ],
+      "destination": "apps/mobile/App.tsx",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Independent local role and composer.",
+      "notice": "apps/mobile/README.md",
+      "tests": [
+        "W35.test.mjs"
+      ]
+    },
+    {
+      "unit": "P02",
+      "key": "PP",
+      "order": "W35",
+      "commit": "d09af07c93bd8af8fba44236ccb39ba0e63be79e",
+      "path": "src/store/ChatSessionStore.ts",
+      "blob": "9a27b83c70c859a7fbf4ffe1788801648e1dae54",
+      "symbols": [
+        "ChatSessionStore, deleteSession, sessionDrafts"
+      ],
+      "destination": "apps/mobile/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt draft saving, restart and deletion.",
+      "notice": "apps/mobile/README.md",
+      "tests": [
+        "W35.test.mjs"
+      ]
+    },
+    {
+      "unit": "P06",
+      "key": "PP",
+      "order": "W35",
+      "commit": "d09af07c93bd8af8fba44236ccb39ba0e63be79e",
+      "path": "src/store/PalStore.ts",
+      "blob": "2e11b639eadb829632858a5b455b0e98f77f0d68",
+      "symbols": [
+        "PalStore.updatePal"
+      ],
+      "destination": "apps/mobile/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt role selection to local state.",
+      "notice": "apps/mobile/README.md",
+      "tests": [
+        "W35.test.mjs"
       ]
     }
   ],

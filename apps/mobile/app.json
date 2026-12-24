@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "ZeBot",
+    "slug": "zebot",
+    "version": "0.1.0",
+    "updates": {"enabled": false},
+    "ios": {"bundleIdentifier": "local.zebot.mobile", "supportsTablet": true},
+    "android": {
+      "package": "local.zebot.mobile",
+      "allowBackup": false,
+      "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW", "android.permission.INTERNET", "android.permission.VIBRATE"]
+    },
+    "plugins": ["expo-sqlite", "expo-secure-store", "expo-notifications"]
+  }
+}

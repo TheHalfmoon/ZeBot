@@ -70,3 +70,7 @@ For strict parity including W18 synthetic adaptations, add the pinned Ascout evi
 ```powershell
 $env:ZEBOT_FILES_R035='D:/ZeBot-Astra/scan/TheHalfMoon_Ascout-f9b539c644/files'
 ```
+
+## Additional synthetic pins
+
+W14 adds R022 at n8n-io/nod 0e04b9c609823b5c6092ea695623b1bbf8008700. W20 checks R031 pipecat-ai/pipecat 177ba24cdb8056d91558d48c444df2ed92c68111 as a reference. R034 uses stablyai/orca 722a7adc9dba4f39e99c08256b2c108075e22e20 and R191 uses nanocoai/nanoclaw e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168. Set ZEBOT_FILES_PP to the separate raw-file tree of a-ghorbani/pocketpal-ai d09af07c93bd8af8fba44236ccb39ba0e63be79e containing P01, P02 and P06 at the exact paths in tools/intake/rights.json. Set ZEBOT_FILES_R022, ZEBOT_FILES_R031, ZEBOT_FILES_R034 and ZEBOT_FILES_R191 the same way. Retain the previous R035 and owner Git roots. Strict mode compares every adapted source on every order.

@@ -1,3 +1,7 @@
+# Five active orders · [36 checks and two mobile exports](windows-045-orders/README.md)
+
+Start with the linked commands and W14 desktop integration. W09, W14, W20, W32 and W35 remain in progress. Run the clean Windows regression and independent review before promoting gates. No production or native-device qualification.
+
 # Windows 0.14.45-dev · synthetic gates
 
 At 6f3b17f3a16a5ea7479af217dd7fc80848b673d4 the [detached suite](desktop-01445/gate.txt) passed 565 tests. Independent synthetic gates passed for [memory](evidence/W12/README.md), [MCP](evidence/W13/README.md), [devices](evidence/W19/README.md) and [continuity](evidence/W46/README.md). Begin W20, W32, W09, W14, W35. Consult status.json for exact donor, rollback and verification obligations. Preserve earlier platform failures, W04-R10 and W05-R12. No release qualification or production access.

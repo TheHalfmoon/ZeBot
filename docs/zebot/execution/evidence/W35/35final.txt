@@ -1,0 +1,15 @@
+Starting Metro Bundler
+
+iOS Bundled 5629ms main.tsx (635 modules)
+Android Bundled 10549ms main.tsx (633 modules)
+
+› ios bundles (1):
+_expo/static/js/ios/main-83f888156903c534d1875676ea6be820.hbc (1.6MB)
+
+› android bundles (1):
+_expo/static/js/android/main-f471abf108001420b55b596424634a54.hbc (1.6MB)
+
+› Files (1):
+metadata.json (242B)
+
+Exported: verify-export2

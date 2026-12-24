@@ -33,7 +33,7 @@ export function rejectHooks(root:string){
   }
 }
 export function verifyRights(raw:string){
-  if(sha(raw)!=='55433d8ab26f76eb247e5fc4909e80cf1fad5792ed3c2df53f4b7066c55978cd')throw Error('rights digest')
+  if(sha(raw)!=='573e072930e371c8232f16d4838ca080858ce096334eb4b041d645b495609707')throw Error('rights digest')
   const rights=JSON.parse(raw)
   assert.equal(rights.scope,'synthetic')
   assert.equal(rights.publicImports.length,7)
@@ -50,6 +50,7 @@ export function check(root:string) {
   if (projects.some(p=>p.manifest.name===manifest.name)) throw Error('duplicate root name')
   assertLock(text('pnpm-lock.yaml'),manifest)
   verifyManifests(root,['pnpm-lock.yaml','package.json','pnpm-workspace.yaml',
+    'apps/mobile/pnpm-lock.yaml','apps/mobile/pnpm-workspace.yaml',
     ...projects.map(p=>p.path+'/package.json')])
   const rights=verifyRights(text('tools/intake/rights.json'))
   for(const record of [...rights.publicImports,...rights.testImports,...rights.dependencyNotices]){
