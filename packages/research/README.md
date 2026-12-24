@@ -35,3 +35,9 @@ Reference-only units verified from the pinned scan. No code, runtime, or depende
 | C46 langchain-ai/open_deep_research | 1b7d2e80db9faa586165c60e09096dbbfd483a64 · src/open_deep_research/deep_researcher.py | 279dbffd9e49e07962fb4e1cfeff79e45adc43e9 |
 | C48 microsoft/markitdown | 3ad018d01cdd2227f8e0942c18b199df547503b5 · packages/markitdown/src/markitdown/converters/_docx_converter.py | e22fda1e610b68b181ee14277da6be94dfa8f299 |
 | C49 docling-project/docling | c45fb81d1e6d2ae927c90759a9bc6e6c31b37ce0 · docling/models/stages/table_structure/table_structure_model.py | 9566e8f2314eb51db185aa757fd275b5caefed43 |
+
+## Scoped handoff and reproducible review
+
+Use protectedResearch in protected.ts with a single owner, current W11 main and Researcher profiles, explicit document page IDs, live W12 grants and a monotonic scope generation. Both subjects must be able to read each fact. One local handoff stores a digest under a process-bound ticket. Reopening resolves the facts again. Erasure blocks stale backups through the surviving ledger. Detached exports remain outside the index.
+
+Use compareClaims in comparison.ts with a trusted reference plan and inert proposals. The metric counts exact matches between claim IDs and original span locators. Supply the prior result to reconstruct scores, quotes and decisions from the current sources before reuse. No candidate code runs and every promotion requires human review. W24 owns isolated code experiments. Run node --test "acceptance/W23*.test.mjs".

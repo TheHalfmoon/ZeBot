@@ -24,7 +24,10 @@ function setup(t,changes={}){
       {card:travel,aliases:['travel'],balance:90000,cap:90000}],
     bots:[{bot:'finance',cap:35000},{bot:'assistant',cap:35000}],...changes}
   const clock={now:1000,allowed:true}
-  const open=()=>openWallet({...config,now:()=>clock.now,permit:a=>clock.allowed&&a.profile==='alice'})
+  const open=()=>openWallet({...config,now:()=>clock.now,permit:a=>{
+    clock.onPermit?.()
+    return clock.allowed&&a.profile==='alice'
+  }})
   let wallet=open()
   t.after(()=>{wallet.close();rmSync(dir,{recursive:true,force:true,maxRetries:5})})
   let counter=0
@@ -43,10 +46,40 @@ if(!isMainThread){
   parentPort.postMessage('ready')
   assert.notEqual(Atomics.wait(signal,0,0,10000),'timed-out')
   try{
-    const results=offers.map(q=>w.offer(q,q))
+    const results=offers.map(q=>{
+      const outcome=w.offer(q,q)
+      return workerData.measure?{...outcome,end:process.hrtime.bigint()}:outcome
+    })
     parentPort.postMessage(results)
   }finally{w.close()}
 }else{
+
+// Same W25 barrier and SQLite owner as the two-worker correctness test.
+// All 100 offers are queued before release. Include queue time in latency.
+test('P8 local burst of 100 queued offers across four synthetic owners',async t=>{
+  const {wallet,config}=setup(t)
+  const requests=Array.from({length:100},(_,i)=>({...quote,task:'t'+i,intent:'i'+i,event:'e'+i,
+    price:999,fees:1,allIn:1000,alias:i%2?'concert':'ticket',bot:i%2?'assistant':'finance'}))
+  for(const q of requests)wallet.arm(q)
+  const gate=new SharedArrayBuffer(4)
+  const workers=Array.from({length:4},(_,i)=>new Worker(new URL(import.meta.url),{
+    workerData:{gate,config,offers:requests.slice(i*25,(i+1)*25),measure:true}}))
+  t.after(()=>Promise.all(workers.map(worker=>worker.terminate())))
+  const ready=await Promise.all(workers.map(w=>once(w,'message')))
+  assert.ok(ready.every(([msg])=>msg==='ready'))
+  const responses=Promise.all(workers.map(w=>once(w,'message')))
+  const start=process.hrtime.bigint()
+  Atomics.store(new Int32Array(gate),0,1)
+  Atomics.notify(new Int32Array(gate),0)
+  const rows=(await responses).flat(2)
+  const samples=rows.map(r=>Number(r.end-start)/1e6).sort((a,b)=>a-b)
+  assert.equal(rows.length,100)
+  assert.equal(rows.filter(r=>r.reserved).length,35)
+  assert.deepEqual(wallet.balance(card),{available:15000,held:35000,spent:0})
+  assert.equal(wallet.balance(travel).available,90000)
+  t.diagnostic(JSON.stringify({p95Ms:samples[94],budgetMs:150,withinBudget:samples[94]<=150,samples}))
+})
+
 test('W25 frozen C06 simulator preserves the original inclusive single-ticket baseline',()=>{
   const w=labWallet(':memory:',()=>1000)
   try{
@@ -146,6 +179,34 @@ test('PB07 profile and task authority, challenge interruption, freeze and expiry
   f.wallet.freeze()
   assert.equal(f.wallet.submit(actor,'booking'),false)
 })
+
+for(const phase of ['arm','offer','submit','denied','exception']){
+  test('W25 late authority at '+phase+' retains expiry across restart',t=>{
+    const f=setup(t)
+    const until=phase==='arm'?terms.expiry:quote.validUntil
+    if(phase!=='arm')f.wallet.arm(terms)
+    if(!['arm','offer'].includes(phase))assert.equal(f.wallet.offer(actor,quote).reserved,true)
+    f.clock.onPermit=()=>{
+      f.clock.now=until
+      if(phase==='denied')f.clock.allowed=false
+      if(phase==='exception')throw Error('Lost authority')
+    }
+    if(phase==='arm')assert.throws(()=>f.wallet.arm(terms))
+    else if(phase==='offer')assert.equal(f.wallet.offer(actor,quote).reserved,false)
+    else if(phase==='exception')assert.throws(()=>f.wallet.submit(actor,terms.intent),/Lost authority/)
+    else assert.equal(f.wallet.submit(actor,terms.intent),false)
+    delete f.clock.onPermit
+    f.clock.allowed=true
+    f.reopen()
+    f.clock.now=until-1
+    assert.throws(()=>f.wallet.status(terms.intent))
+    f.clock.now=until
+    const expected=phase==='arm'?undefined:phase==='offer'?'watching':'reserved'
+    assert.equal(f.wallet.status(terms.intent)?.state,expected)
+    assert.equal(f.wallet.balance(card).held,expected==='reserved'?quote.allIn:0)
+    assert.equal(f.wallet.submit(actor,terms.intent),false)
+  })
+}
 
 test('AW25 unknown charge survives freeze, expiry and reopen. Missing ticket requires dispute and confirmed refund',t=>{
   const f=setup(t)

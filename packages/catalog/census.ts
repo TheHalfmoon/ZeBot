@@ -44,12 +44,17 @@ export class SignedCensus {
     this.#active=false
   }
   search(query:string,binding:string,snapshot:string,reviewed:ReadonlyMap<string,string>){
-    if(!this.#active || binding!==this.#binding || snapshot!==this.#good?.snapshot)return []
+    const selected=this.#good
+    if(!this.#active || !selected || binding!==this.#binding || snapshot!==selected.snapshot)return []
     const tokens=words(query)
     const candidates=tokens.map(t=>this.#index.get(t)??[]).sort((a,b)=>a.length-b.length)[0]??[]
     const matches=[]
     for(const row of candidates){
-      if(row.excluded || reviewed.get(row.id)!==row.version)continue
+      if(row.excluded)continue
+      const version=reviewed.get(row.id)
+      // Policy lookup may synchronously revoke, suspend or replace this census.
+      if(!this.#active || this.#good!==selected)return []
+      if(version!==row.version)continue
       if(tokens.length>1){
         const terms=this.#terms(row)
         if(!tokens.every(t=>terms.has(t)))continue

@@ -6,6 +6,8 @@ import {Alert,AppState,KeyboardAvoidingView,Platform,Pressable,ScrollView,Status
 import {addNotificationResponseReceivedListener} from 'expo-notifications/build/NotificationsEmitter'
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context'
 import {openDatabaseSync} from 'expo-sqlite'
+import {uuid} from 'expo'
+import * as SecureStore from 'expo-secure-store'
 import {balance,localPhone,type Action} from './index'
 
 type Phone=ReturnType<typeof localPhone>
@@ -28,11 +30,15 @@ function Desk({phone}:{phone:Phone}){
   const [problem,setProblem]=useState('')
   const [editSaved,setEditSaved]=useState(false)
   const [review,setReview]=useState<ReturnType<Phone['openReview']>>(null)
+  const [pin,setPin]=useState<ReturnType<Phone['openPin']>>(null)
+  const [receipt,setReceipt]=useState<ReturnType<Phone['confirmPin']>>(null)
   const [active,setActive]=useState(AppState.currentState==='active')
   const [refused,setRefused]=useState(false)
   function dismiss(){
     phone.dismissReview()
     setReview(null)
+    setPin(null)
+    setReceipt(null)
   }
   function reload(){
     dismiss()
@@ -122,6 +128,27 @@ function Desk({phone}:{phone:Phone}){
     setRefused(true)
     reload()
   }
+  function reviewPin(id:number){
+    dismiss()
+    setEditSaved(false)
+    setRefused(false)
+    setProblem('')
+    const intent=phone.openPin(id,state.revision)
+    if(!intent){
+      setProblem(tr('Pin review unavailable. You can still save notes.','مراجعة التثبيت غير متاحة. ما زال بإمكانك حفظ الملاحظات.'))
+      return
+    }
+    setPin(intent)
+    setTab('review')
+  }
+  function finishPin(){
+    const result=phone.confirmPin(pin)
+    reload()
+    setTab('work')
+    if(result)setReceipt(result)
+    else setProblem(tr('Could not verify the change. Check Work before trying again.',
+      'تعذّر التحقق من التغيير. راجع أعمالي قبل المحاولة مجددًا.'))
+  }
   function erase(){
     const revision=state.revision
     Alert.alert(tr('Clear this conversation?','مسح هذه المحادثة؟'),assistant+' · '+
@@ -150,10 +177,19 @@ function Desk({phone}:{phone:Phone}){
     </View>
     <ScrollView key={tab+role} ref={scroll} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
       <Text style={[s.muted,align]}>{claims}</Text>
+      {tab==='work'&&receipt&&receipt.role===role&&receipt.revision===state.revision&&
+        <Text accessibilityRole="alert" style={[s.result,align]}>
+          {receipt.pinned?tr('Pinned on this phone','تم التثبيت على هذا الهاتف'):tr('Unpinned on this phone','تم إلغاء التثبيت على هذا الهاتف')}
+          {' · '+assistant+' · '+tr('Entry ','السجل ')+receipt.id+' · '+tr('Revision ','الإصدار ')+receipt.revision}
+        </Text>}
       {tab==='review'?<>
         <View style={s.card}>
           <Text style={[s.heading,align]}>{tr('Local changes','التغييرات المحلية')} · {assistant}</Text>
-          {editor&&thread.draft.trim()!==editor.text?<>
+          {pin?<><Text style={[s.muted,align]}>{tr('Work on this phone · Entry ','أعمالي على هذا الهاتف · السجل ')+pin.id}</Text>
+            <Text selectable style={[s.text,align]}>{pin.text}</Text>
+            <Button selected label={pin.pinned?tr('Pin to Work','تثبيت في أعمالي'):tr('Unpin from Work','إلغاء التثبيت في أعمالي')} onPress={finishPin}/>
+            <Button label={tr('Cancel','إلغاء')} onPress={()=>{dismiss();setTab('work')}}/>
+          </>:editor&&thread.draft.trim()!==editor.text?<>
             <Text style={[s.muted,align]}>{tr('Saved version','النسخة المحفوظة')}</Text>
             <Text selectable style={[s.text,align]}>{editor.text}</Text>
             {editor.mode==='sar'&&<Text style={[s.result,align]}>{summary(editor.text)}</Text>}
@@ -184,7 +220,7 @@ function Desk({phone}:{phone:Phone}){
           <Text selectable style={[s.result,align]}>{assistant} · {item.mode==='sar'?summary(item.text):tr('Saved here','محفوظ هنا')}</Text>
           <View style={s.row}>
             <Button label={tr('Edit','تعديل')} disabled={!canEdit} onPress={()=>act({kind:'edit',id:item.id})}/>
-            <Button label={item.pinned?tr('Unpin','إلغاء التثبيت'):tr('Pin','تثبيت')} selected={item.pinned} onPress={()=>act({kind:'pin',id:item.id})}/>
+            <Button label={item.pinned?tr('Unpin…','إلغاء التثبيت…'):tr('Pin…','تثبيت…')} selected={item.pinned} onPress={()=>reviewPin(item.id)}/>
           </View>
         </View>)}
         {tab==='work'&&<Button danger label={tr('Clear conversation','مسح المحادثة')} onPress={erase}/>}
@@ -217,7 +253,16 @@ export default function App(){
   const [failed,setFailed]=useState(false)
   useEffect(()=>{
     let db:ReturnType<typeof openDatabaseSync>|undefined
-    try{db=openDatabaseSync('ze-local-v1.db');setPhone(localPhone(db,'local'))}
+    try{
+      db=openDatabaseSync('ze-local-v1.db')
+      const key='ze.work.intent.v1'
+      setPhone(localPhone(db,'local',{
+        active:()=>AppState.currentState==='active',
+        nonce:()=>uuid.v4(),
+        store:value=>SecureStore.setItem(key,value,{keychainAccessible:SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY}),
+        read:()=>SecureStore.getItem(key)
+      }))
+    }
     catch{setFailed(true)}
     return ()=>db?.closeSync()
   },[])

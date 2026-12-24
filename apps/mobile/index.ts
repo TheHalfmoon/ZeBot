@@ -99,7 +99,9 @@ interface Storage {
   runSync(sql:string,...values:string[]):{changes:number}
   getFirstSync(sql:string,...values:string[]):unknown
 }
-export function localPhone(db:Storage,profile:string){
+type Binding={active:()=>boolean,nonce:()=>string,store:(handle:string)=>void,read:()=>string|null}
+type Pin=Readonly<{profile:string,role:Role,id:number,revision:number,pinned:boolean,text:string}>
+export function localPhone(db:Storage,profile:string,binding?:Binding){
   check(typeof profile==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(profile))
   db.execSync('PRAGMA synchronous=FULL; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS phone(profile TEXT PRIMARY KEY, body TEXT NOT NULL)')
   const initial:Phone={profile,revision:0,role:'ze',ze:empty(),personal:empty()}
@@ -112,6 +114,10 @@ export function localPhone(db:Storage,profile:string){
   let body=readBody()
   const state=():Phone=>JSON.parse(body)
   function apply(a:Action){
+    check(a.kind!=='pin')
+    return commit(a)
+  }
+  function commit(a:Action){
     dismissReview()
     const updated=reducePhone(state(),a)
     const encoded=JSON.stringify(updated)
@@ -124,7 +130,38 @@ export function localPhone(db:Storage,profile:string){
   // capability exists only in memory and can only replace that local entry.
   let channel:ReturnType<typeof reviewChannel>|undefined
   let receipt:ReturnType<typeof apply>
-  function dismissReview(){channel=undefined}
+  let pending:{intent:Pin,handle:string}|undefined
+  function dismissReview(){channel=undefined;pending=undefined}
+  // A new explicit preview issues an ephemeral handle. No cold-start restore,
+  // notification payload, or missing key can reconstruct the live intent.
+  function openPin(id:number,revision:number){
+    dismissReview()
+    try{
+      const s=state(),item=s[s.role].items.find(i=>i.id===id)
+      if(!item||!binding?.active()||s.revision!==revision||readBody()!==body)return null
+      const intent=Object.freeze({profile,role:s.role,id,revision,pinned:!item.pinned,text:item.text})
+      const handle=binding.nonce()
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(handle))return null
+      binding.store(handle)
+      if(binding.read()!==handle||!binding.active())return null
+      pending={intent,handle}
+      return intent
+    }catch{return null}
+  }
+  function confirmPin(input:unknown){
+    const live=pending
+    dismissReview()
+    if(!live||input!==live.intent||!binding)return null
+    const {role,id,revision,pinned}=live.intent
+    try{
+      if(binding.read()!==live.handle||!binding.active())return null
+      const s=state()
+      if(s.role!==role||s.revision!==revision||readBody()!==body)return null
+      commit({kind:'pin',id})
+      if(readBody()!==body||state()[role].items.find(i=>i.id===id)?.pinned!==pinned)return null
+      return Object.freeze({scope:'phone' as const,profile,role,id,pinned,revision:revision+1})
+    }catch{return null}
+  }
   function current(){
     if(readBody()!==body)return null
     const s=state(),thread=s[s.role]
@@ -157,7 +194,7 @@ export function localPhone(db:Storage,profile:string){
     body=readBody()
     return state()
   }
-  return {state,apply,reload,openReview,dismissReview,confirmEdit}
+  return {state,apply,reload,openReview,dismissReview,confirmEdit,openPin,confirmPin}
 }
 
 type Review=Readonly<{device:string,epoch:number,request:string,revision:number,summary:string}>

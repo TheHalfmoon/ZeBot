@@ -98,6 +98,23 @@ test('Q18 a complete but differently filtered export cannot replace history or m
   assert.equal(c.resume(pages('two',2,3).slice(1)).complete,false)
   assert.deepEqual(c.resume(fresh.slice(1)).exclusions,[])
 })
+test('PF34 discard the entire selection when a policy lookup invalidates the snapshot',()=>{
+  for(const invalidate of [c=>c.revoke(),c=>c.scan([]),c=>c.scan(pages('two',2))]){
+    const c=new SignedCensus(publicKey,context.binding)
+    const source=pages('one',2)
+    for(const p of source)p.rows[0].capability='shared'
+    source.at(-1).signature=sign(null,statement(source),privateKey).toString('base64')
+    assert.ok(c.scan(source).complete)
+    const policy=new Map([['id0','v1'],['id1','v1']])
+    const select=()=>c.search('shared',context.binding,'one',policy)
+    assert.equal(select().length,2)
+    policy.get=id=>{
+      if(id==='id1')invalidate(c)
+      return Map.prototype.get.call(policy,id)
+    }
+    assert.deepEqual(select(),[])
+  }
+})
 test('PF35–38 distinct operation versions with independent evidence levels',()=>{
   const action={service:'calendar',operation:'create',version:'1',binding:'a',levels:['fixture']}
   assert.deepEqual(summarize([{...action,id:'a'},{...action,id:'b'}]),{

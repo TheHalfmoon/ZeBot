@@ -1,3 +1,7 @@
+# Mobile pinning and protected research
+
+[Windows delta, offline mobile builds and measured wallet bursts](desktop-01452/README.md) passed after the recorded timing miss. Run the clean suite and independent gate verification at this revision. Preserve all native, financial and production holds.
+
 # Integrated local recovery and owner controls
 
 [Packaged correction and 122 checks](desktop-01451/README.md) passed. Run the detached Windows suite from desktop-01444/README.md at this revision and recheck synthetic gates. W23 protected source and scoring integration plus W35 scoped intent remain in progress. Use status.json for current dependencies. No native or production qualification.

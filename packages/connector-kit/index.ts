@@ -108,7 +108,8 @@ export function connectorKit({path,name,profile,account,publisher,reviewer,now,p
         const manifest=decode(release)
         const candidate={release,manifest}
         allowed(candidate)
-        const old=active?.manifest.resources.map(r=>r.uri)??[]
+        // A retained audit record confers no permissions after the release is disabled.
+        const old=state==='installed'&&active?active.manifest.resources.map(r=>r.uri):[]
         const next=manifest.resources.map(r=>r.uri)
         const ticket=Object.freeze({profile,account,name,issuer,version:manifest.version,digest:release.digest,
           added:Object.freeze(next.filter(id=>!old.includes(id))),removed:Object.freeze(old.filter(id=>!next.includes(id))),

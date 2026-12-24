@@ -53,8 +53,14 @@ export function openWallet(input:Config){
   }
   const {atomic,close}=journal<State>(file,JSON.stringify(policy),{tickets:[],events:[],retired:[],frozen:false},now)
   const find=(s:State,intent:string)=>s.tickets.find(r=>r.intent===intent)
-  const permitted=(s:State,t:Terms,a:Actor)=>!s.frozen&&!s.retired.includes(t.card)&&
-    sameActor(t,a)&&permit(actorOf(t))===true
+  function permitted(s:State,t:Terms,a:Actor,observeTime:()=>number,until:number){
+    if(s.frozen||s.retired.includes(t.card)||!sameActor(t,a))return false
+    // Even a failed authority lookup can carry the clock past a deadline.
+    let allowed:boolean,current:number
+    try{allowed=permit(actorOf(t))===true}
+    finally{current=observeTime()}
+    return allowed&&current<until
+  }
   function arm(input:Terms){
     const {workspace,profile,bot,task,intent,event,date,zone,merchant,alias,card:instrument,
       quantity,currency,start,expiry,cap,taskCap}=input
@@ -65,8 +71,8 @@ export function openWallet(input:Config){
     check(typeof date==='string'&&/^\d{4}-\d\d-\d\d$/.test(date)&&new Date(date).toISOString().slice(0,10)===date)
     check(quantity===1&&currency==='SAR'&&timestamp(start)&&timestamp(expiry)&&start<expiry)
     amount(cap);amount(taskCap)
-    atomic((s,time)=>{
-      check(time<expiry&&permitted(s,terms,terms))
+    atomic((s,time,observeTime)=>{
+      check(time<expiry&&permitted(s,terms,terms,observeTime,expiry))
       // One original business intent across aliases, workers and workspaces.
       check(!s.tickets.some(t=>t.intent===intent||(t.event===event&&t.date===date)||
         (t.workspace===workspace&&t.task===task)))
@@ -75,12 +81,13 @@ export function openWallet(input:Config){
   }
   function offer(actor:Actor,input:Quote){
     const q=structuredClone(input)
-    return atomic((s,time)=>{
+    return atomic((s,time,observeTime)=>{
       const t=find(s,q.intent)
       const denied={reserved:false,state:'denied'}
-      if(!t||!sameActor(t,q)||!permitted(s,t,actor))return denied
+      if(!t||!sameActor(t,q)||!timestamp(q.validUntil)||
+        !permitted(s,t,actor,observeTime,Math.min(t.expiry,q.validUntil)))return denied
       if(t.state!=='watching')return {reserved:false,state:t.state}
-      if(time<t.start||time>=t.expiry||!timestamp(q.validUntil)||q.validUntil<=time||
+      if(time<t.start||
         q.card!==t.card||q.alias!==t.alias||q.merchant!==t.merchant||q.event!==t.event||
         q.date!==t.date||q.zone!==t.zone||q.quantity!==1||q.currency!=='SAR'||q.extras!==false||
         q.recurring!==false||q.available!==true||q.primarySale!==true||typeof q.challenge!=='boolean'||
@@ -101,9 +108,9 @@ export function openWallet(input:Config){
     })
   }
   function submit(actor:Actor,intent:string){
-    return atomic((s,time)=>{
+    return atomic((s,time,observeTime)=>{
       const t=find(s,intent)
-      if(!t||t.state!=='reserved'||time<t.start||time>=t.until||!permitted(s,t,actor)||
+      if(!t||t.state!=='reserved'||time<t.start||time>=t.until||!permitted(s,t,actor,observeTime,t.until)||
         s.tickets.some(r=>r.card===t.card&&unresolved(r)))return false
       // Commit the uncertainty hold before returning the sole simulated permit.
       t.state='unknown'

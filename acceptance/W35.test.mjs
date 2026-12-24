@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
+import {randomUUID} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -16,6 +17,7 @@ function fixture(t){
     for(const db of connections)if(db.isOpen)db.close()
     rmSync(root,{recursive:true,force:true,maxRetries:4})
   })
+  const key={value:null,active:true}
   function open(profile='offline'){
     const db=new DatabaseSync(path)
     connections.push(db)
@@ -23,11 +25,56 @@ function fixture(t){
       execSync:sql=>db.exec(sql),
       getFirstSync:(sql,...args)=>db.prepare(sql).get(...args)??null,
       runSync:(sql,...args)=>db.prepare(sql).run(...args)
-    },profile)
+    },profile,{active:()=>key.active,nonce:randomUUID,store:value=>{key.value=value},read:()=>key.value})
     return {...phone,close:()=>db.close(),db}
   }
-  return Object.assign(open,{path})
+  return Object.assign(open,{path,key})
 }
+
+test('AW35 explicit Work intent returns a local receipt only after committed pin or unpin',t=>{
+  const open=fixture(t),a=open()
+  a.apply({kind:'draft',text:'Invoice'})
+  a.apply({kind:'save',mode:'note'})
+  assert.throws(()=>a.apply({kind:'pin',id:2}))
+  assert.equal(a.openPin(2,1),null)
+  for(const [revision,pinned] of [[2,true],[3,false]]){
+    const intent=a.openPin(2,revision)
+    assert.equal(intent.text,'Invoice')
+    assert.equal(intent.pinned,pinned)
+    assert.equal(open().state().ze.items[0].pinned,!pinned)
+    const receipt=a.confirmPin(intent)
+    assert.deepEqual(receipt,{profile:'offline',role:'ze',id:2,pinned,scope:'phone',revision:revision+1})
+    assert.equal(open().state().ze.items[0].pinned,pinned)
+    assert.equal(a.confirmPin(intent),null)
+    assert.ok(!JSON.stringify({receipt,intent}).includes(open.key.value))
+  }
+})
+
+test('AW35 lost key, stale notification, suspended screen and role switch leave no queued pin',t=>{
+  for(const fault of ['loss','replace','notice','background','resume','role','stale','copy','restart']){
+    const open=fixture(t),a=open()
+    a.apply({kind:'draft',text:'Invoice'})
+    a.apply({kind:'save',mode:'note'})
+    const intent=a.openPin(2,2)
+    assert.ok(intent)
+    if(fault==='loss')open.key.value=null
+    if(fault==='replace')open.key.value=randomUUID()
+    if(fault==='notice')a.dismissReview()
+    if(fault==='background')open.key.active=false
+    if(fault==='resume'){a.dismissReview();a.reload()}
+    if(fault==='role')a.apply({kind:'role',role:'personal'})
+    if(fault==='stale')open().apply({kind:'draft',text:'Newer draft'})
+    if(fault==='copy')assert.equal(a.confirmPin(structuredClone(intent)),null)
+    if(fault==='restart'){a.close();assert.equal(open().confirmPin(intent),null)}
+    else assert.equal(a.confirmPin(intent),null,fault)
+    open.key.active=true
+    const b=open()
+    assert.equal(b.state().ze.items[0].pinned,false)
+    b.apply({kind:'draft',text:'Still usable'})
+    b.apply({kind:'save',mode:'note'})
+    assert.equal(open().state()[b.state().role].items.at(-1).text,'Still usable')
+  }
+})
 
 test('PHONE an abrupt exit after a draft correction retains only the owning profile',t=>{
   const open=fixture(t)
@@ -80,7 +127,7 @@ test('PHONE scoped draft, pinned exception, role isolation and stale writer afte
   a.apply({kind:'draft',text:'Friday except May 1'})
   a.apply({kind:'save',mode:'note'})
   const [entry]=a.state().ze.items
-  a.apply({kind:'pin',id:entry.id})
+  assert.ok(a.confirmPin(a.openPin(entry.id,a.state().revision)))
   a.apply({kind:'edit',id:entry.id})
   a.apply({kind:'draft',text:'Friday except May 8'})
   a.apply({kind:'role',role:'personal'})
@@ -123,7 +170,7 @@ test('PHONE AW35 changed plan survives restart without carrying confirmation or 
   a.apply({kind:'draft',text:'Meet Thursday'})
   a.apply({kind:'save',mode:'note'})
   const id=a.state().ze.items[0].id
-  a.apply({kind:'pin',id})
+  assert.ok(a.confirmPin(a.openPin(id,a.state().revision)))
   a.apply({kind:'edit',id})
   a.apply({kind:'draft',text:'Meet Friday'})
   const before=a.openReview()

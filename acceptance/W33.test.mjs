@@ -154,6 +154,29 @@ test('PF28 version-bound review, permission delta, no downgrade and explicit dig
   assert.throws(()=>f.reopen().inspect(v2))
 })
 
+test('PF28 restored permissions are additions after deletion, removal or withdrawal',t=>{
+  for(const status of ['deleted','removed','withdrawn']){
+    const f=setup(t)
+    f.install()
+    const next=f.release('2.0.0')
+    const prior=f.kit.inspect(next)
+    assert.deepEqual(prior.added,[])
+    if(status==='deleted')f.kit.importDeletion({profile,account,name,version:'1.0.0',status})
+    else if(status==='removed')f.kit.remove()
+    else f.kit.withdraw(f.first.digest)
+    assert.throws(()=>f.kit.install(prior))
+    const reopened=f.reopen()
+    assert.equal(reopened.status(),status)
+    const ticket=reopened.inspect(next)
+    assert.deepEqual(ticket.added,[uri])
+    assert.deepEqual(ticket.removed,[])
+    assert.throws(()=>reopened.read(next.digest,uri))
+    reopened.install(ticket)
+    assert.equal(verifySource(uri,reopened.read(next.digest,uri)).fixture,'report-01')
+    assert.throws(()=>reopened.read(f.first.digest,uri))
+  }
+})
+
 test('PF32 isolated data-only adapter rejects signed executable fields, oversized payloads, quota bypass and clock rewind',t=>{
   const f=setup(t),{kit,first}=f
   const body=JSON.stringify({...JSON.parse(first.body),command:'not-permitted'})

@@ -1,0 +1,73 @@
+✔ AW15 frozen identities, scopes, translations and family units (608.7182ms)
+✔ Q18, Q20 interrupted raw enumeration, loop, resume and signed terminal (12.6209ms)
+✔ Q19 region exclusions and vanished API retain source identities (3.3362ms)
+✔ Q19 signed deletion survives replay and revoked bindings cannot restart (2.5298ms)
+✔ Q18 a complete but differently filtered export cannot replace history or manufacture vanished rows (3.0442ms)
+✔ PF34 discard the entire selection when a policy lookup invalidates the snapshot (4.5958ms)
+✔ PF35–38 distinct operation versions with independent evidence levels (1.1212ms)
+✔ PF34 signed catalog, scoped selection, drift and revocation (3897.7896ms)
+ℹ {"rows":250000,"coldQueryMs":11.074200000000019,"warmQueriesMs":[10.749699999999848,18.56269999999995,10.965500000000247,9.413900000000012,10.635099999999966,8.55679999999984,8.185099999999693,11.096399999999903,10.982299999999668,9.657000000000153,12.022800000000188,10.377799999999752,10.432800000000043,14.009499999999662,15.491299999999683,12.505599999999959,12.78269999999975,21.63020000000006,9.320299999999861,10.605699999999615,16.052700000000186,13.098199999999906,14.56269999999995,14.588600000000042,11.699399999999969,12.058700000000044,17.432800000000043,19.16190000000006,15.169300000000021,18.273299999999836,13.707000000000335,16.311099999999897,22.01220000000012,27.828700000000026,32.623899999999594,21.189899999999852,13.927599999999984,16.18010000000004,20.516000000000076,16.70789999999988,11.265899999999874,12.382400000000416,24.057400000000143,15.620699999999943,17.642499999999927,16.94750000000022,16.965499999999793,16.940399999999954,26.071699999999964,13.006999999999607,11.65440000000035,17.821100000000115,15.40079999999989,12.309200000000146,13.961899999999787,14.135600000000068,11.627799999999752,25.682600000000093,16.691200000000208,32.78699999999981,29.033300000000054,14.647199999999884,14.644800000000032,10.9683,15.470299999999952,10.99290000000019,9.891599999999926,14.612500000000182,14.40079999999989,30.238099999999577,25.894199999999728,11.613799999999628,24.647300000000087,43.86189999999988,19.346500000000106,24.757500000000164,38.0944999999997,20.785399999999754,19.22519999999986,27.001600000000508,63.01589999999942,63.26330000000053,15.891599999999926,17.80329999999958,14.642899999999827,11.59439999999995,11.701500000000124,25.004000000000815,19.729999999999563,40.67660000000069,21.311099999999897,28.103900000000067,18.216599999999744,24.702699999999822,15.35990000000038,10.351400000000467,19.996099999999387,21.962800000000243,14.928799999999683,14.210500000000138],"live":0}
+ℹ First query 11.1 ms, warm p95 32.8 ms
+✔ PK04 PK05 independently recompute the fixed score, retained quotes and human review decision (18.4431ms)
+✔ PK04 refuse duplicate identities, extra sources and a changed question before evaluating (4.0442ms)
+✔ PB04 W11 pins one Researcher handoff and the W12 reader cannot inherit sibling access (694.1359ms)
+✔ PI09 corrected W12 span disappears across warm index, backup restore and old cache reconnect (1022.019ms)
+✔ PB04 generation changes during handoff and owner grant revocation fence release (609.8524ms)
+✔ PI09 erasure during local dispatch prevents a stale receipt within the same generation (648.0817ms)
+✔ AW23 locator hashes the complete UTF-8 page and signed zero survives JSON handoff (6.0971ms)
+✔ PI09 a later lookup cannot release earlier erased, revised or overwritten evidence (3.8556ms)
+✔ PI09 erasure during the last verification pass blocks every release path (2.1849ms)
+✔ PI09 stale handoff stays invalid after restoring identical bytes and revision (1.1192ms)
+✔ T06 AW23 preserves contradictory prices, dated units and missing references (0.6098ms)
+✔ T06 expired, undated and invalid dates cannot substantiate a current comparison (0.5149ms)
+✔ T16 AW23 independent workbook and slide reopen links exact cents, flagged digit and safe edits (108.1606ms)
+✔ PB04 PI09 current authority rejects a stale handoff and erased backup, preserves annotations on correction (2.7512ms)
+✔ PK04 PK05 frozen score rejects metric drift and reproduces an improvement without publishing (1.2479ms)
+✔ P8 local burst of 100 queued offers across four synthetic owners (433.8215ms)
+ℹ {"p95Ms":126.81,"budgetMs":150,"withinBudget":true,"samples":[3.8738,5.6684,7.7999,9.6562,12.1241,14.5114,16.8861,19.5104,21.2112,22.7627,24.4558,25.7586,27.344,28.4652,29.6257,30.6851,31.7439,32.8644,34.5515,36.2233,37.7234,39.2197,40.9715,42.3967,43.6078,49.6546,51.8984,53.1926,54.4164,55.6188,56.861,58.0819,59.1656,60.3888,61.642,62.1711,62.5848,63.461,63.9945,64.5119,64.9682,65.3574,65.7493,66.1831,66.5641,66.9369,67.3718,67.8517,68.2765,68.7292,86.9984,87.6682,88.1361,88.64,89.1005,89.5294,90.0092,90.5032,91.0658,91.5958,92.0587,92.6074,93.6504,94.1834,94.6293,95.2084,95.763,96.2465,96.6781,97.133,97.5671,98.0051,98.4874,98.9576,99.7486,119.3724,120.4002,121.3055,121.9474,122.2951,122.6122,122.9999,123.2795,123.563,123.8904,124.1797,124.4518,125.1173,125.4843,125.7594,125.9688,126.1714,126.3657,126.5667,126.81,127.022,127.2249,127.4805,127.84,128.2277]}
+✔ W25 frozen C06 simulator preserves the original inclusive single-ticket baseline (1.726ms)
+✔ PL01 PL02 PL05–13 fee-inclusive ceilings, alias, merchant, quantity and exclusive time (123.8482ms)
+✔ AW25 separate SQLite connections race one business intent (171.1468ms)
+✔ AW25 separate SQLite connections race two offers under one shared card cap (116.9378ms)
+✔ PB07 a permitted caller cannot reserve another actor’s quote (22.245ms)
+✔ PB07 profile and task authority, challenge interruption, freeze and expiry (38.8906ms)
+✔ W25 late authority at arm retains expiry across restart (23.5181ms)
+✔ W25 late authority at offer retains expiry across restart (19.2118ms)
+✔ W25 late authority at submit retains expiry across restart (22.369ms)
+✔ W25 late authority at denied retains expiry across restart (20.4745ms)
+✔ W25 late authority at exception retains expiry across restart (20.5108ms)
+✔ AW25 unknown charge survives freeze, expiry and reopen. Missing ticket requires dispute and confirmed refund (39.2897ms)
+✔ W25 final absence alone can release submitted funds. Overcapture posts the full discrepancy (35.1497ms)
+✔ W25 issuer reference replay, seller mismatch and cumulative capture across an interrupted challenge (27.9181ms)
+✔ W25 per-instrument revocation persists and cannot move the mandate to a different card (18.6429ms)
+✔ AW33 PF07 offline custom resource, independent W13 readback, access loss and removal (47.7469ms)
+✔ AW33 PF29 publisher switch, missing digest, mutation and deleted registry rows fence old reviews (28.5468ms)
+✔ AW33 unrelated tombstones preserve installed releases and quarantine permits removal (31.876ms)
+✔ PF07 scoped source census, separate same-label profiles and persistent revocation (47.6746ms)
+ℹ {"census":[{"unit":"C44","source":"R036","pin":"matched","live":"unavailable offline"},{"unit":"C58","source":"R074","pin":"matched","live":"unavailable offline"},{"unit":"C59","source":"R074","pin":"matched","live":"unavailable offline"},{"unit":"C60","source":"R022","pin":"matched","live":"unavailable offline"},{"unit":"C69","source":"R192","pin":"matched","live":"unavailable offline"}],"fixturePasses":1,"live":0}
+✔ PF28 version-bound review, permission delta, no downgrade and explicit digest withdrawal (28.7949ms)
+✔ PF28 restored permissions are additions after deletion, removal or withdrawal (103.5957ms)
+✔ PF32 isolated data-only adapter rejects signed executable fields, oversized payloads, quota bypass and clock rewind (44.2468ms)
+✔ PF31 P4 250k synthetic operation versions return the first 20 permitted matches without exposing blocked entries (176.9371ms)
+ℹ {"rows":250000,"coldMs":99.50459999999998,"warmP95ms":0.010200000000054388,"warmQueriesMs":[0.01859999999999218,0.007599999999911233,0.007100000000036744,0.008199999999987995,0.007100000000036744,0.006899999999973261,0.006899999999973261,0.006899999999973261,0.00680000000011205,0.007499999999936335,0.007099999999923057,0.006900000000086948,0.03380000000004202,0.009500000000002728,0.008200000000101682,0.00909999999998945,0.009599999999977626,0.00909999999998945,0.010200000000054388,0.00980000000004111,0.009299999999939246,0.010099999999965803,0.00940000000002783,0.009999999999990905,0.01920000000006894,0.009200000000078035,0.011499999999955435,0.00909999999998945,0.009599999999977626,0.009700000000066211,0.009599999999977626,0.008999999999900865,0.0364999999999327,0.00659999999993488,0.004299999999943793,0.004000000000019099,0.0039000000000442014,0.004000000000019099,0.0049999999999954525,0.004000000000019099,0.0037999999999556167,0.0038000000000693035,0.0036999999999807187,0.0036999999999807187,0.0037999999999556167,0.0038000000000693035,0.0036999999999807187,0.0037999999999556167,0.0038000000000693035,0.0036999999999807187,0.0037999999999556167,0.0036000000000058208,0.0038000000000693035,0.0037999999999556167,0.0036999999999807187,0.004199999999968895,0.0036999999999807187,0.0037999999999556167,0.0036999999999807187,0.0038000000000693035,0.0038000000000693035,0.0039000000000442014,0.006200000000035288,0.005600000000072214,0.006099999999946704,0.005300000000033833,0.006300000000010186,0.006799999999998363,0.006400000000098771,0.0061999999999216016,0.00580000000002201,0.006700000000023465,0.006300000000010186,0.0072000000000116415,0.005699999999933425,0.006700000000023465,0.006099999999946704,0.006300000000010186,0.006700000000023465,0.007100000000036744,0.006700000000023465,0.00760000000002492,0.006700000000023465,0.006699999999909778,0.006300000000010186,0.0060000000000854925,0.006300000000010186,0.006300000000010186,0.006499999999959982,0.006600000000048567,0.006399999999985084,0.0072999999999865395,0.006499999999959982,0.006600000000048567,0.006799999999998363,0.006899999999973261,0.006600000000048567,0.006700000000023465,0.006799999999998363,0.006799999999998363],"live":0}
+✔ W35 generated source permission review rejects additions, undoing removals and backup changes (378.7123ms)
+✔ W35 isolated mobile graph rejects changed pins, root participation and alternate Expo configuration (221.2193ms)
+✔ W35 offline JS diagnostics never authorize native verification or restoration (881.2247ms)
+✔ AW35 explicit Work intent returns a local receipt only after committed pin or unpin (67.3067ms)
+✔ AW35 lost key, stale notification, suspended screen and role switch leave no queued pin (400.9977ms)
+✔ PHONE an abrupt exit after a draft correction retains only the owning profile (204.0056ms)
+✔ R01 local SAR entries survive process loss, accept Arabic digits and preserve discount signs (44.8999ms)
+✔ PHONE scoped draft, pinned exception, role isolation and stale writer after erasure (92.2187ms)
+✔ W35 failed save leaves the draft intact and invalid storage is never silently overwritten (46.4371ms)
+✔ PHONE AW35 changed plan survives restart without carrying confirmation or notification authority (80.4451ms)
+✔ Q17 concurrent correction, role switch and erasure invalidate the displayed local review (87.671ms)
+✔ PHONE changed SAR total is validated and a failed local write consumes only the review (95.6141ms)
+✔ AW35 Q17 notification cannot approve, lost key and offline decisions are never queued (0.376ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13817.2252

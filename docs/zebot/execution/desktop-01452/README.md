@@ -1,0 +1,7 @@
+# Mobile intent, evidence and local wallet
+
+[60 tests](delta.txt) ran on Windows using node --test --test-concurrency=1 with acceptance/W15.test.mjs, W23*.test.mjs, W25.test.mjs, W33.test.mjs and W35*.test.mjs. Catalog revocation during lookup discards the whole selection. Reinstall after withdrawal shows the complete requested resource set. Protected Researcher handoff tests use W11 and W12. The comparison checks exact claim citations and refuses edited scores. The owner must still supply a trusted current snapshot.
+
+[Mobile bundle hashes](metro.json) follow the [offline export commands](../desktop-01447/README.md). Pin and Unpin require local review, a fresh handle and SQLite readback. App lifecycle and storage bindings were simulated in tests. The generated Android manifest passed its source check. Native SecureStore, mobile pairing, OS delivery and both physical platforms remain open.
+
+Run node --test --test-name-pattern="P8 local burst" acceptance/W25.test.mjs. Four workers queued 100 simulated offers at one barrier. The [original rollback journal](initial.txt) missed 150 ms with a 271.12 ms p95. SQLite WAL, full synchronization and omitting unchanged clock writes gave [122.86](wal1.txt), [147.80](wal2.txt) and [125.77](wal3.txt) ms. The combined run measured 126.81 ms. All held exactly 35 reservations with no real charges. A synthetic clock and local burst cannot qualify an issuer or a production workload.
