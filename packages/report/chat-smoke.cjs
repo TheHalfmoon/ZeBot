@@ -564,6 +564,11 @@ module.exports=async function(view,folder,phase,observation){
         await click('#sheetVersions button:nth-child(2)')
         await expectElement('#sheetVersions button:nth-child(2)[aria-pressed=true]')
         if(!await dom(()=>document.getElementById('sheetPrice0').value==='32.50'))throw Error('Wrong revision')
+        await click('#sheetExport')
+        await expectElement('#followNotice[data-saved=true]')
+        const xml=readFileSync(join(folder,'worksheet.xml'),'utf8')
+        if(!xml.includes('>3250</Data>')||!xml.includes('>-250</Data>')||xml.includes('>4000</Data>')||
+          !xml.includes('العملة')||xml.includes('Original draft'))throw Error('Wrong saved workbook')
         record('Arabic prior worksheet version',{image:await capture('sheet')})
         await click('#followBack')
         await expectElement('#followEdit')

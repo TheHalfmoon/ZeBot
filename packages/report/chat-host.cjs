@@ -50,16 +50,18 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       if(op==='dictation')return {value:await voice.run(envelope.payload,auth.valid)}
       const memory=op==='saveMemoryFile'||op==='openMemoryFile'
       const comparison=op==='saveComparisonFile'
-      const save=comparison||op==='saveChatFile'||op==='saveMemoryFile'
+      const workbook=op==='saveSheetFile'
+      const save=workbook||comparison||op==='saveChatFile'||op==='saveMemoryFile'
       const files=require('./transfer.cjs')
       let path,command=envelope.payload
       if(memory||save||op==='openChatFile'){
         if(selecting)return {error:'BUSY'}
         selecting=true
-        try{path=await selectTransfer(save,memory,comparison)}finally{selecting=false}
+        try{path=await selectTransfer(save,memory,comparison,workbook)}finally{selecting=false}
         if(!auth.valid())throw Error()
         if(!path)return {value:{cancelled:true}}
-        command=comparison?{...envelope.payload,op:'compareExport'}:memory?{op:'privateMemoryFile',save,revision:envelope.payload.revision}:{op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
+        const {preview,...fields}=envelope.payload
+        command=workbook?{...fields,op:'sheet',action:'export'}:comparison?{...envelope.payload,op:'compareExport'}:memory?{op:'privateMemoryFile',save,revision:envelope.payload.revision}:{op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
         if(!save)command.data=files.load(path)
       }
       if(child&&!valid?.()){clear();return {error:'DENIED'}}
@@ -81,8 +83,8 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       }
       if(save&&!result.error){
         if(memory||!auth.valid()||!result.value?.data||envelope.payload.preview!==result.value.data||
-          (comparison&&result.value.revision!==envelope.payload.revision))throw Error()
-        return {value:files.save(path,result.value.data)}
+          ((workbook||comparison)&&result.value.revision!==envelope.payload.revision))throw Error()
+        return {value:workbook?files.saveWorkbook(path,result.value.data):files.save(path,result.value.data)}
       }
       if(memory&&!result.error){
         if(!Number.isSafeInteger(result.value?.restored))throw Error()

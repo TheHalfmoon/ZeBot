@@ -130,3 +130,30 @@ test('W26 fork checks authority twice and retains focus revision across sheet sa
     }
   }
 })
+
+test('W26 exclusive workbook export binds an exact saved version and escapes labels',async t=>{
+  const root=profile(t),chat=openChat(root)
+  const {default:files}=await import('../packages/report/transfer.cjs')
+  const {readFileSync}=await import('node:fs')
+  try{
+    const id=chat.run().current.id
+    const request=save(id,0)
+    request.draft.rows=[{...row,label:'=SUM(3) <tag> & <Cell>'}]
+    const {sheet}=chat.run(request)
+    const command={op:'sheet',id,action:'export',version:1,digest:sheet.digest,language:'ar'}
+    chat.run(save(id,1,'later revision'))
+    const {data}=chat.run(command)
+    assert.match(data,/urn:schemas-microsoft-com:office:spreadsheet/)
+    assert.match(data,/&lt;tag&gt; &amp; &lt;Cell&gt;/)
+    assert.doesNotMatch(data,/later revision|ss:Formula|<tag>/)
+    for(const patch of [{language:'xx'},{version:2},{digest:'wrong'},{version:undefined},{data:'replacement'}])
+      assert.throws(()=>chat.run({...command,...patch}))
+    const target=join(root,'report.xml')
+    assert.throws(()=>files.save(target,data))
+    assert.throws(()=>files.saveWorkbook(join(root,'report.json'),data))
+    assert.equal(files.saveWorkbook(target,data).saved,true)
+    assert.equal(readFileSync(target,'utf8'),data)
+    assert.throws(()=>files.saveWorkbook(target,data))
+    assert.throws(()=>files.load(target))
+  }finally{chat.close()}
+})

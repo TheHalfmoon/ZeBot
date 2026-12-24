@@ -501,8 +501,26 @@
         const b=button(versions,'',()=>sheet(r.revision),'',(r.conflict?tr('Conflict ','تعارض '):tr('Version ','نسخة '))+r.revision)
         b.setAttribute('aria-pressed',String(r.revision===item?.revision))
       }
+      const exportButton=item&&button(dialog,'sheetExport',async()=>{
+        const selected={id,revision:state.revision,version:item.revision,digest:item.digest,language:tr('en','ar')}
+        const token=++ticket
+        exportButton.disabled=true
+        try{
+          const {data:preview}=await api.run({...selected,op:'sheet',action:'export'})
+          if(!info.isConnected||!dialog.open||token!==ticket||leave.disabled||state.revision!==selected.revision)return
+          const result=await api.run({...selected,op:'saveSheetFile',preview})
+          if(result.cancelled)return
+          if(!result.saved)throw Error('Save failed')
+          info.dataset.saved='true'
+          info.textContent=tr('Saved and checked version ','تم حفظ النسخة والتحقق منها ')+item.revision
+        }catch{
+          info.textContent=tr('Could not verify export. Choose a new XML filename.','تعذّر التحقق من التصدير. اختر اسم ملف XML جديدًا.')
+        }finally{exportButton.disabled=leave.disabled}
+      },'',tr('Export version '+item.revision+' · XML in halalas','تصدير النسخة '+item.revision+' · XML بالهللات'))
       const leave=back()
       function dirty(){
+        if(exportButton)exportButton.disabled=true
+        delete info.dataset.saved
         leave.disabled=true
         for(const b of versions.children)b.disabled=true
         info.textContent=tr('Unsaved changes. Closing discards them.','تغييرات غير محفوظة. سيؤدي الإغلاق إلى تجاهلها.')

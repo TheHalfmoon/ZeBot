@@ -83,12 +83,12 @@ app.whenReady().then(async()=>{
       })
       return result.response===1
     },
-    async selectTransfer(save,memory=false,comparison=false){
-      if(chatSmoke)return join(testFolder,comparison?'comparison.json':memory?(save?'memory-saved.json':'memory-repair.json'):'chat-transfer.json')
+    async selectTransfer(save,memory=false,comparison=false,workbook=false){
+      if(chatSmoke)return join(testFolder,workbook?'worksheet.xml':comparison?'comparison.json':memory?(save?'memory-saved.json':'memory-repair.json'):'chat-transfer.json')
       const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
-      const filters=[{name:'ZeBot JSON',extensions:['json']}]
-      const choice=save?await dialog.showSaveDialog(window,{filters,defaultPath:comparison?'ZeBot-comparison.json':memory?'ZeBot-memory-repair.json':'ZeBot-chat.json',
-        title:comparison?(ar?'حفظ الأسطر المعروضة في ملف جديد':'Save displayed lines to a new file'):memory?(ar?'حفظ ملف إصلاح مشفّر لكل المساعدين':'Save encrypted repair file for all bots'):ar?'حفظ نسخة تجريبية في ملف جديد':'Save test chat to a new file',properties:['dontAddToRecent']}):
+      const filters=workbook?[{name:'SpreadsheetML',extensions:['xml']}]:[{name:'ZeBot JSON',extensions:['json']}]
+      const choice=save?await dialog.showSaveDialog(window,{filters,defaultPath:workbook?'ZeBot-worksheet.xml':comparison?'ZeBot-comparison.json':memory?'ZeBot-memory-repair.json':'ZeBot-chat.json',
+        title:workbook?(ar?'حفظ نسخة جدول جديدة':'Save worksheet to a new file'):comparison?(ar?'حفظ الأسطر المعروضة في ملف جديد':'Save displayed lines to a new file'):memory?(ar?'حفظ ملف إصلاح مشفّر لكل المساعدين':'Save encrypted repair file for all bots'):ar?'حفظ نسخة تجريبية في ملف جديد':'Save test chat to a new file',properties:['dontAddToRecent']}):
         await dialog.showOpenDialog(window,{filters,title:memory?(ar?'اختر ملف إصلاح الذاكرة لهذا الجهاز':'Choose a memory repair file from this installation'):ar?'اختر محادثة تجريبية':'Choose a test chat',
           properties:['openFile','dontAddToRecent']})
       if(!choice.canceled)return save?choice.filePath:choice.filePaths[0]

@@ -1,3 +1,7 @@
+# Desktop worksheet export · 0.14.56-dev
+
+[Checks and packaged reproduction](desktop-01456/README.md). Verify the committed package and finish 3afa82ae qualification separately. W38 and W43 in progress. Preserve W35 native holds.
+
 # Windows synthetic qualification · 835 passes
 
 c5183fa8a513a55e3143c4ffa37321f29ad04df7 · [Packaged worksheets and clean tests](desktop-01455/README.md). W24, W26, W34 and W39 passed bounded review. W36, W37 and W40 need the subsequent fixes and checks. Active orders include W35, W40, W36, W37, W38, W43. Reproduce with desktop-01444/README.md and status.json. Keep physical P1, W04-R10, W05-R12 and production holds.

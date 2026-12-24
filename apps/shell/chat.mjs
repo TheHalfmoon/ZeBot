@@ -391,9 +391,9 @@ export function openChat(root){
   // Private W26 sheet. The exclusive chat owner selects both identifiers.
   // Never give the renderer an artifact owner, viewer URL or source resolver.
   function sheet(command,id){
-    const saving=command.action==='save'
-    const keys=['op','id','action','revision',...(saving?['base','draft']:['version'])]
-    if((!saving&&command.action!=='read')||!Object.keys(command).every(k=>keys.includes(k)))
+    const saving=command.action==='save',exporting=command.action==='export'
+    const keys=['op','id','action','revision',...(saving?['base','draft']:exporting?['version','digest','language']:['version'])]
+    if((!saving&&!exporting&&command.action!=='read')||!Object.keys(command).every(k=>keys.includes(k)))
       throw Error('Invalid sheet operation')
     if(saving){
       const rows=command.draft?.rows
@@ -404,6 +404,11 @@ export function openChat(root){
     const store=openArtifacts({db,workspace:id,account:'desktop',owner:'local',generation:()=>0,
       authorize:(subject,action)=>subject==='local'&&action==='edit'&&
         !!db.prepare('SELECT 1 FROM focus WHERE id=? AND running=0').get(id)})
+    if(exporting){
+      if(!['ar','en'].includes(command.language)||store.read(id,command.version).digest!==command.digest)
+        throw Error('Changed worksheet')
+      return {data:store.export(id,command.version,command.language).workbook}
+    }
     const version=saving?store.save(id,command.base,command.draft).revision:command.version
     const history=store.history(id)
     const selected=version===undefined?history.find(h=>!h.conflict)?.revision:version
