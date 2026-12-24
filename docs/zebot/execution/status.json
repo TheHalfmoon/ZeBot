@@ -470,8 +470,8 @@
         "C47",
         "C54"
       ],
-      "state": "in-progress",
-      "testedCommit": "8b2fe009ee1c8871da14619c6f4ac9164502bca1",
+      "state": "verified-synthetic",
+      "testedCommit": "e420f1d1b57984b39d03e0f4e6117c0d7a21c06c",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -479,14 +479,17 @@
         "node --test \"acceptance/W11*.test.mjs\"",
         "python -I tools/portable/build.py",
         "python -I tools/portable/chat.py <build-folder>",
-        "node tools/intake/parity.ts --order W11 --offline"
+        "node tools/intake/parity.ts --order W11 --offline",
+        "node --test --test-concurrency=1 \"acceptance/*.test.mjs\"",
+        "python -I tools/portable/chat.py <build-folder> --accounts"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged. Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Owner tests with local protocol receivers denied model removal before dispatch and held an interrupted attempt without release or fallback. Independent sibling allowances, a shared-cap race and parent and child memory separation passed. Per-bot daily cap survived packaged restart. 130 Windows checks passed. Final local publication checks the original tag, advertised digest and Ollama show metadata again. Stopping during final checks leaves only the interrupted user request. Streaming deltas are provisional. Owner dispatch now enforces scoped intent paths and bounded queueing. Four-role timing, queued Stop, shared cap and isolated redacted release passed.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged. Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Owner tests with local protocol receivers denied model removal before dispatch and held an interrupted attempt without release or fallback. Independent sibling allowances, a shared-cap race and parent and child memory separation passed. Per-bot daily cap survived packaged restart. 130 Windows checks passed. Final local publication checks the original tag, advertised digest and Ollama show metadata again. Stopping during final checks leaves only the interrupted user request. Streaming deltas are provisional. Owner dispatch now enforces scoped intent paths and bounded queueing. Four-role timing, queued Stop, shared cap and isolated redacted release passed. Scoped role and intent routing, per-bot W04 loopback accounts, three-of-four shared holds, revocation and active plus queued single-assistant rollback passed. Clean detached Windows 498/498 and strict source verification.",
       "failures": [
-        "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
+        "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct.",
+        "735ec37a lacked owner intent routing. Queue clone handling corrected in 8b2fe009."
       ],
       "skipped": [
-        "Hosted accounts, OS credential vault, scheduler load and independent identity approval"
+        "Provision actual accounts and protected credentials, verify hosted billing and formal P6 in the deployment gates."
       ],
       "receipts": [
         "SESSION.md",
@@ -560,11 +563,19 @@
         "desktop-01434/README.md",
         "desktop-01436/README.md",
         "desktop-01437/README.md",
-        "desktop-01440/README.md"
+        "desktop-01440/README.md",
+        "desktop-01442/README.md",
+        "desktop-01443/README.md",
+        "desktop-01443/windows.txt",
+        "evidence/W11/README.md",
+        "evidence/W11/sources.json",
+        "evidence/W11/strict.json",
+        "evidence/W11/red.txt",
+        "evidence/W11/green.txt"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
-      "next": "Connect the verified owner path to a provisioned W04 desktop session. Qualify authenticated account lifecycle and local-only rollback.",
+      "next": "Provision actual accounts and protected credentials, verify hosted billing and formal P6 in the deployment gates.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -577,16 +588,13 @@
         "accept": "Remove pinned model mid-run and exhaust a child budget. No silent provider switch or outbound charge. Parent cannot read child-private memory.",
         "negative": "two children oversubscribe a shared cap",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate.",
-        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Bilingual model discovery now distinguishes timeout, denial, malformed responses and unavailable servers without silent fallback. Saved desktop per-agent choices now feed authenticated owner team dispatch on local test services. Owner tests with local protocol receivers denied model removal before dispatch and held an interrupted attempt without release or fallback. Independent sibling allowances, a shared-cap race and parent and child memory separation passed. Per-bot daily unit limits share existing C11 reservations across model changes, direct and delegated tasks. Final local publication checks the original tag, advertised digest and Ollama show metadata again. Stopping during final checks leaves only the interrupted user request. Streaming deltas are provisional. Owner dispatch now enforces scoped intent paths and bounded queueing. Four-role timing, queued Stop, shared cap and isolated redacted release passed.",
-        "missingImplementation": "Account lifecycle and authenticated, per-agent billing boundaries",
-        "missingIntegration": "Connect W04 authenticated provider references to the desktop picker and dispatch",
-        "missingVerification": "Repeat scoped route removal and budget checks through the packaged authenticated UI, then exercise hosted billing with authorized test accounts.",
+        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Bilingual model discovery now distinguishes timeout, denial, malformed responses and unavailable servers without silent fallback. Saved desktop per-agent choices now feed authenticated owner team dispatch on local test services. Owner tests with local protocol receivers denied model removal before dispatch and held an interrupted attempt without release or fallback. Independent sibling allowances, a shared-cap race and parent and child memory separation passed. Per-bot daily unit limits share existing C11 reservations across model changes, direct and delegated tasks. Final local publication checks the original tag, advertised digest and Ollama show metadata again. Stopping during final checks leaves only the interrupted user request. Streaming deltas are provisional. Owner dispatch now enforces scoped intent paths and bounded queueing. Four-role timing, queued Stop, shared cap and isolated redacted release passed. Scoped role and intent routing, per-bot W04 loopback accounts, three-of-four shared holds, revocation and active plus queued single-assistant rollback passed.",
+        "missingImplementation": "No remaining synthetic order gap from independent review.",
+        "missingIntegration": "Production account provisioning and actual hosted requests are outside this synthetic receipt.",
+        "missingVerification": "Provision actual accounts and protected credentials, verify hosted billing and formal P6 in the deployment gates.",
         "external": "Hosted account evidence needs authorized test access. Use local protocol peers first.",
         "actions": [
-          "Connect the verified owner path to a provisioned W04 desktop session. Qualify authenticated account lifecycle and local-only rollback.",
-          "Connect W04 authenticated provider references to the desktop picker and dispatch",
-          "Repeat scoped route removal and budget checks through the packaged authenticated UI, then exercise hosted billing with authorized test accounts.",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate."
+          "Provision actual accounts and protected credentials, verify hosted billing and formal P6 in the deployment gates."
         ],
         "downstream": [
           {
@@ -645,6 +653,15 @@
             ]
           }
         ]
+      },
+      "independentReview": {
+        "reviewer": "identity42",
+        "scope": "synthetic only",
+        "reviewedCommit": "e420f1d1b57984b39d03e0f4e6117c0d7a21c06c",
+        "finalDecision": "pass",
+        "conditions": "Full clean verification and retention of evidence",
+        "evidenceCommit": "46c4df868a1afa855117ba1cd4a4e1c1a6e5f85d",
+        "unresolvedCriticalFindings": []
       }
     },
     "W12": {
@@ -1334,10 +1351,9 @@
       "receipts": [],
       "rollback": "Stop capture locally, release held input and fall back to text.",
       "blockers": [
-        "W11",
         "W19"
       ],
-      "next": "Verify W11, W19"
+      "next": "Verify W19"
     },
     "W32": {
       "order": "W32",
@@ -1457,8 +1473,8 @@
         "C08",
         "C09"
       ],
-      "state": "in-progress",
-      "testedCommit": "4de010757db6983cfc6cc2b4f3d983edbdf5d0f5",
+      "state": "verified-synthetic",
+      "testedCommit": "e420f1d1b57984b39d03e0f4e6117c0d7a21c06c",
       "commands": [
         "node --test acceptance/W30.test.mjs",
         "node tools/intake/parity.ts --order W30 --offline",
@@ -1466,16 +1482,19 @@
         "node --test acceptance/W30.worker.test.mjs",
         "python -I tools/portable/build.py",
         "python -I tools/portable/chat.py <build-folder>",
-        "node --test \"acceptance/W30*.test.mjs\""
+        "node --test \"acceptance/W30*.test.mjs\"",
+        "node --test --test-concurrency=1 \"acceptance/*.test.mjs\"",
+        "python -I tools/portable/chat.py <build-folder> --follow-ups"
       ],
-      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches. Distinct accessible names passed in packaged team controls. Explicit prompt append preserved existing draft. Narrow sidebar releases composer focus after explicit draft insertion. Transport failure discards partial response. Explicit stop keeps it marked interrupted. Renderer commands cannot answer worker challenges. Recovered an older private group message after restart with no inherited selection. Switch review language without reselecting documents, preserving the original thread guard. Windows 0.14.23 corrected exact quoted identifier extraction after an observed five-digit model answer to a six-digit question. Bilingual palette and packaged document review switched language halfway and reopened at sequence 12 in the original conversation. Changed bytes refused and the one retained document inserted once. The offline worker correction test and five-launch package including Save as draft passed. Conversation search opens older messages in place. The disconnected report worker accepted only the corrected decision after restart. CLI recovery passed after discarding the projection. Earlier and newer navigation use one 50-message window, with a return path to the newest turn. Hidden animation callbacks measured 1016.6 ms p95. Offscreen at 60 Hz measured 16.7 ms p95 across 100 frames. Ten keyboard actions in two chords passed in English and Arabic. Two synthetic views verified overdue history, invoice and image handles, digest matching, five changes and scheduled correction from revision 3 to 4. Packaged local Follow-ups reached overdue work in two selections and restored five changes across restart in Arabic before completing and deleting the task.",
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches. Distinct accessible names passed in packaged team controls. Explicit prompt append preserved existing draft. Narrow sidebar releases composer focus after explicit draft insertion. Transport failure discards partial response. Explicit stop keeps it marked interrupted. Renderer commands cannot answer worker challenges. Recovered an older private group message after restart with no inherited selection. Switch review language without reselecting documents, preserving the original thread guard. Windows 0.14.23 corrected exact quoted identifier extraction after an observed five-digit model answer to a six-digit question. Bilingual palette and packaged document review switched language halfway and reopened at sequence 12 in the original conversation. Changed bytes refused and the one retained document inserted once. The offline worker correction test and five-launch package including Save as draft passed. Conversation search opens older messages in place. The disconnected report worker accepted only the corrected decision after restart. CLI recovery passed after discarding the projection. Earlier and newer navigation use one 50-message window, with a return path to the newest turn. Hidden animation callbacks measured 1016.6 ms p95. Offscreen at 60 Hz measured 16.7 ms p95 across 100 frames. Ten keyboard actions in two chords passed in English and Arabic. Two synthetic views verified overdue history, invoice and image handles, digest matching, five changes and scheduled correction from revision 3 to 4. Packaged local Follow-ups reached overdue work in two selections and restored five changes across restart in Arabic before completing and deleting the task. The synthetic two-view correction, independent file reader, five-change history, keyboard destinations and projection rollback passed. Clean detached Windows 498/498 and strict source verification.",
       "failures": [
         "Stale phase and competing writer regression corrected",
         "Package exceeded report target in first run. Repeat passed. Performance qualification open.",
-        "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
+        "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct.",
+        "735ec37a lacked follow-ups. Keyboard test DOM fixed in 8b2fe009. Hidden-window p95 failure retained. Clock gap and repeated-hour correction in b26f77b0."
       ],
       "skipped": [
-        "Mobile, physical platforms, personal data, binary attachments, human file chooser accessibility and P3 fleet qualification"
+        "Qualify native image and phone interfaces, foreground P3 and assistive technology on supported platforms."
       ],
       "receipts": [
         "W30.md",
@@ -1552,11 +1571,19 @@
         "desktop-01438/README.md",
         "desktop-01439/README.md",
         "desktop-01440/README.md",
-        "desktop-01441/README.md"
+        "desktop-01441/README.md",
+        "desktop-01442/README.md",
+        "desktop-01443/README.md",
+        "desktop-01443/windows.txt",
+        "evidence/W30/README.md",
+        "evidence/W30/sources.json",
+        "evidence/W30/strict.json",
+        "evidence/W30/red.txt",
+        "evidence/W30/green.txt"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],
-      "next": "Verify foreground scrolling, native selection and assistive history navigation. Integrate image handles.",
+      "next": "Qualify native image and phone interfaces, foreground P3 and assistive technology on supported platforms.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1569,16 +1596,13 @@
         "accept": "Switch from Arabic to English halfway through an upload, resume at seq 12 and retain one attachment and original thread.",
         "negative": "controller offline during correction",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
-        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard. Desktop SQLite checkpoints selection progress, language and retained indexes by thread. Re-selection requires matching serialized files. Draft insertion and cursor retirement share a transaction. Packaged review resumes without a removed invoice. Bilingual Quick Actions reuses report palette controls and preserves conversation search. Bilingual palette and packaged document review switched language halfway and reopened at sequence 12 in the original conversation. Changed bytes refused and the one retained document inserted once. Earlier messages can be edited in a new unsent draft. The original transcript and draft stay intact. Conversation search opens older messages in place. The disconnected report worker accepted only the corrected decision after restart. CLI recovery passed after discarding the projection. Earlier and newer navigation use one 50-message window, with a return path to the newest turn. Ten keyboard actions in two chords passed in English and Arabic. Two synthetic views verified overdue history, invoice and image handles, digest matching, five changes and scheduled correction from revision 3 to 4. Packaged local Follow-ups reached overdue work in two selections and restored five changes across restart in Arabic before completing and deleting the task.",
-        "missingImplementation": "Support image attachment handles.",
-        "missingIntegration": "Qualify multi-view attachment state and integrate image handling.",
-        "missingVerification": "Native picker, touch, assistive technology, P3 scroll measurements and independent experience review.",
+        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard. Desktop SQLite checkpoints selection progress, language and retained indexes by thread. Re-selection requires matching serialized files. Draft insertion and cursor retirement share a transaction. Packaged review resumes without a removed invoice. Bilingual Quick Actions reuses report palette controls and preserves conversation search. Bilingual palette and packaged document review switched language halfway and reopened at sequence 12 in the original conversation. Changed bytes refused and the one retained document inserted once. Earlier messages can be edited in a new unsent draft. The original transcript and draft stay intact. Conversation search opens older messages in place. The disconnected report worker accepted only the corrected decision after restart. CLI recovery passed after discarding the projection. Earlier and newer navigation use one 50-message window, with a return path to the newest turn. Ten keyboard actions in two chords passed in English and Arabic. Two synthetic views verified overdue history, invoice and image handles, digest matching, five changes and scheduled correction from revision 3 to 4. Packaged local Follow-ups reached overdue work in two selections and restored five changes across restart in Arabic before completing and deleting the task. The synthetic two-view correction, independent file reader, five-change history, keyboard destinations and projection rollback passed.",
+        "missingImplementation": "No remaining synthetic order gap from independent review.",
+        "missingIntegration": "Hardware picker, native external applications and mobile coverage are outside this synthetic receipt.",
+        "missingVerification": "Qualify native image and phone interfaces, foreground P3 and assistive technology on supported platforms.",
         "external": "Human assistive-technology and native picker checks, additional platform and P3 evidence.",
         "actions": [
-          "Verify foreground scrolling, native selection and assistive history navigation. Integrate image handles.",
-          "Qualify multi-view attachment state and integrate image handling.",
-          "Native picker, touch, assistive technology, P3 scroll measurements and independent experience review.",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate."
+          "Qualify native image and phone interfaces, foreground P3 and assistive technology on supported platforms."
         ],
         "downstream": [
           {
@@ -1643,6 +1667,15 @@
             ]
           }
         ]
+      },
+      "independentReview": {
+        "reviewer": "experience42",
+        "scope": "synthetic only",
+        "reviewedCommit": "e420f1d1b57984b39d03e0f4e6117c0d7a21c06c",
+        "finalDecision": "pass",
+        "conditions": "Full clean verification and retention of evidence",
+        "evidenceCommit": "46c4df868a1afa855117ba1cd4a4e1c1a6e5f85d",
+        "unresolvedCriticalFindings": []
       }
     },
     "W42": {
@@ -1754,12 +1787,9 @@
       "receipts": [],
       "rollback": "Disable scheduled replay and return to manual report only.",
       "blockers": [
-        "W07",
-        "W08",
-        "W09",
-        "W30"
+        "W09"
       ],
-      "next": "Verify W07, W08, W09, W30"
+      "next": "Verify W09"
     },
     "W14": {
       "order": "W14",
@@ -1809,11 +1839,9 @@
       "receipts": [],
       "rollback": "Revoke newly issued tokens and evict only affected caches.",
       "blockers": [
-        "W11",
-        "W13",
-        "W30"
+        "W13"
       ],
-      "next": "Verify W11, W13, W30"
+      "next": "Verify W13"
     },
     "W18": {
       "order": "W18",
@@ -1851,7 +1879,7 @@
         "C16",
         "C42"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -1868,12 +1896,67 @@
       ],
       "receipts": [],
       "rollback": "Stop bridge, leave isolated work recoverable and preserve user edits.",
-      "blockers": [
-        "W05",
-        "W11",
-        "W30"
+      "blockers": [],
+      "next": "Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence.",
+      "requiredVerification": [
+        "pnpm install --offline --frozen-lockfile --ignore-scripts",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W18.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W18 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W05, W11, W30"
+      "closure": {
+        "accept": "Explain-only never edits. Dirty workspace unchanged. Kill worker mid-turn and reconnect by child ID. No unapproved merge, push or release.",
+        "negative": "changed repo base and stale worker",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at Build gate.",
+        "implemented": "Ready for isolated synthetic tests.",
+        "missingImplementation": "Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence.",
+        "missingIntegration": "Fix checkout / Reboot after write",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W18/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no mutation of user checkout.",
+        "actions": [
+          "Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence.",
+          "Explain-only never edits. Dirty workspace unchanged. Kill worker mid-turn and reconnect by child ID. No unapproved merge, push or release.",
+          "changed repo base and stale worker",
+          "Stop bridge, leave isolated work recoverable and preserve user edits.",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at Build gate."
+        ],
+        "downstream": [
+          {
+            "order": "W21",
+            "otherPrerequisites": [
+              "W19",
+              "W20",
+              "W35",
+              "W42",
+              "W41"
+            ]
+          },
+          {
+            "order": "W24",
+            "otherPrerequisites": [
+              "W23"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W15",
+              "W16",
+              "W17",
+              "W20",
+              "W22",
+              "W26",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W22": {
       "order": "W22",
@@ -1969,7 +2052,7 @@
         "C11",
         "C12"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -1986,11 +2069,65 @@
       ],
       "receipts": [],
       "rollback": "Retire adapter version, restore pinned profile and reconcile spend.",
-      "blockers": [
-        "W11",
-        "W30"
+      "blockers": [],
+      "next": "Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing.",
+      "requiredVerification": [
+        "pnpm install --offline --frozen-lockfile --ignore-scripts",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W31.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W31 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W11, W30"
+      "closure": {
+        "accept": "Replay interleaved chunks from two equal model labels. Each trace charges the right profile once and only complete calls parse.",
+        "negative": "pinned provider removed mid-stream",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate.",
+        "implemented": "Ready for isolated synthetic tests.",
+        "missingImplementation": "Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing.",
+        "missingIntegration": "Separate two specialists / Voice to scoped specialist",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W31/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no implicit routing.",
+        "actions": [
+          "Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing.",
+          "Replay interleaved chunks from two equal model labels. Each trace charges the right profile once and only complete calls parse.",
+          "pinned provider removed mid-stream",
+          "Retire adapter version, restore pinned profile and reconcile spend.",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate."
+        ],
+        "downstream": [
+          {
+            "order": "W41",
+            "otherPrerequisites": [
+              "W20",
+              "W30"
+            ]
+          },
+          {
+            "order": "W38",
+            "otherPrerequisites": [
+              "W11",
+              "W12",
+              "W26"
+            ]
+          },
+          {
+            "order": "W44",
+            "otherPrerequisites": [
+              "W30",
+              "W38",
+              "W39",
+              "W41",
+              "W43",
+              "W35",
+              "W21",
+              "W24",
+              "W36",
+              "W40"
+            ]
+          }
+        ]
+      }
     },
     "W35": {
       "order": "W35",
@@ -2040,10 +2177,9 @@
       "rollback": "Revoke device key and drop mobile cache.",
       "blockers": [
         "W19",
-        "W30",
         "W46"
       ],
-      "next": "Verify W19, W30, W46"
+      "next": "Verify W19, W46"
     },
     "W15": {
       "order": "W15",
@@ -2189,10 +2325,9 @@
       "rollback": "Disconnect channel and invalidate pending replies.",
       "blockers": [
         "W09",
-        "W11",
         "W14"
       ],
-      "next": "Verify W09, W11, W14"
+      "next": "Verify W09, W14"
     },
     "W23": {
       "order": "W23",
@@ -2236,11 +2371,10 @@
       "receipts": [],
       "rollback": "Withdraw derived artifact links and rebuild from immutable permitted input.",
       "blockers": [
-        "W11",
         "W12",
         "W14"
       ],
-      "next": "Verify W11, W12, W14"
+      "next": "Verify W12, W14"
     },
     "W25": {
       "order": "W25",
@@ -2290,13 +2424,11 @@
       "receipts": [],
       "rollback": "Freeze all mandates, preserve reservations under uncertainty and audit recovery.",
       "blockers": [
-        "W05",
         "W09",
-        "W11",
         "W14",
         "W46"
       ],
-      "next": "Verify W05, W09, W11, W14, W46"
+      "next": "Verify W09, W14, W46"
     },
     "W33": {
       "order": "W33",
@@ -2432,10 +2564,9 @@
       "rollback": "Unload speech workers and keep text controls.",
       "blockers": [
         "W20",
-        "W30",
         "W31"
       ],
-      "next": "Verify W20, W30, W31"
+      "next": "Verify W20, W31"
     },
     "W21": {
       "order": "W21",
@@ -2591,12 +2722,10 @@
       "receipts": [],
       "rollback": "Invalidate sharing links and keep private revisions.",
       "blockers": [
-        "W08",
         "W12",
-        "W23",
-        "W30"
+        "W23"
       ],
-      "next": "Verify W08, W12, W23, W30"
+      "next": "Verify W12, W23"
     },
     "W34": {
       "order": "W34",
@@ -2851,12 +2980,11 @@
       "receipts": [],
       "rollback": "Retire shared revision, invalidate links and retain local draft.",
       "blockers": [
-        "W11",
         "W12",
         "W26",
         "W31"
       ],
-      "next": "Verify W11, W12, W26, W31"
+      "next": "Verify W12, W26, W31"
     },
     "W43": {
       "order": "W43",
@@ -2989,7 +3117,6 @@
       "receipts": [],
       "rollback": "Return failing surface to prior accessible layout.",
       "blockers": [
-        "W30",
         "W31",
         "W38",
         "W39",
@@ -3001,7 +3128,7 @@
         "W36",
         "W40"
       ],
-      "next": "Verify W30, W31, W38, W39, W41, W43, W35, W21, W24, W36, W40"
+      "next": "Verify W31, W38, W39, W41, W43, W35, W21, W24, W36, W40"
     },
     "W27": {
       "order": "W27",
@@ -3168,12 +3295,12 @@
       "S04"
     ],
     "inProgress": [
-      "W11",
       "W12",
       "W13",
       "W19",
       "W46",
-      "W30"
+      "W18",
+      "W31"
     ],
     "releaseQualified": false
   }

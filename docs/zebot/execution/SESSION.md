@@ -1,3 +1,7 @@
+# Windows 0.14.43-dev · Synthetic W11 and W30 accepted
+
+[e420f1d1](desktop-01443/README.md) passed 498 clean Windows tests. [W11](evidence/W11/README.md) and [W30](evidence/W30/README.md) passed independent synthetic review. W31 and W18 now join W12, W13, W19 and W46. Continue isolated provider and Build handoff cases. Preserve W04-R10 and W05-R12. No production qualification.
+
 # Windows desktop · 0.14.41-dev
 
 [4de01075](desktop-01441/README.md) passed both task launches, CI and 52 focused tests. Run python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --follow-ups. Next verify review corrections and W04-backed account selection with isolated local protocol receivers.
