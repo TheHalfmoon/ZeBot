@@ -390,6 +390,7 @@ module.exports=async function(view,folder,phase){
         throw Error('Wrong history page '+last)
       }
       await page(100000)
+      if(!view.isOffscreen()||!view.isPainting())throw Error('History rendering inactive')
       const frames=await dom(async()=>{
         const list=document.getElementById('chatScroll')
         const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve))
@@ -410,7 +411,7 @@ module.exports=async function(view,folder,phase){
         return samples
       })
       const sorted=[...frames].sort((a,b)=>a-b)
-      record('100 scroll frames',{frames,min:sorted[0],median:sorted[49],p95:sorted[94],peak:sorted[99]})
+      record('100 scroll frames',{offscreen:true,requestedHz:view.getFrameRate(),frames,min:sorted[0],median:sorted[49],p95:sorted[94],peak:sorted[99]})
       for(const last of [99950,99900,99850]){
         await click('#chatOlder')
         await page(last)

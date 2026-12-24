@@ -52,12 +52,19 @@ app.whenReady().then(async()=>{
   child.on('error',()=>release(null))
   window=new BrowserWindow({title:'ZeBot',show:!smoke&&!chatSmoke,width:1080,height:830,minWidth:460,minHeight:560,
     autoHideMenuBar:true,backgroundColor:'#f5f7f4',webPreferences:{
+      // A hidden native window can throttle animation frames to 1 Hz.
+      // Only the disposable history probe requests a painting surface.
+      offscreen:chatSmoke&&phase==='history',
       preload:join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,
       webSecurity:true,spellcheck:false,devTools:false,additionalArguments:smoke?['--report-verification']:[],backgroundThrottling:!smoke&&!chatSmoke
     }})
   const painted=new Promise(resolve=>window.once('ready-to-show',resolve))
   const ownerReady=Promise.withResolvers()
   const view=window.webContents
+  if(chatSmoke&&phase==='history'){
+    view.setFrameRate(60)
+    view.startPainting()
+  }
   const bridge=reportBridge(view,page)
   const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,
     async selectTransfer(save,memory=false){
