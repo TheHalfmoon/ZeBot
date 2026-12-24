@@ -1,0 +1,133 @@
+{
+  "phase": "connections",
+  "started": "2026-12-24T09:13:21.278Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T09:13:22.062Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "edited memory duration",
+      "at": "2026-12-24T09:13:27.423Z",
+      "image": "chat-connections-duration.png"
+    },
+    {
+      "step": "stale renderer cleared on focus",
+      "at": "2026-12-24T09:13:27.481Z"
+    },
+    {
+      "step": "full draft retained and memory list refreshed",
+      "at": "2026-12-24T09:13:27.626Z"
+    },
+    {
+      "step": "private memory erasure review",
+      "at": "2026-12-24T09:13:29.809Z",
+      "image": "chat-connections-clear-memory.png"
+    },
+    {
+      "step": "shared memory retained after private erasure",
+      "at": "2026-12-24T09:13:29.912Z"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-24T09:13:31.133Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T09:13:33.206Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T09:13:33.329Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T09:13:33.444Z"
+    },
+    {
+      "step": "invoice resource",
+      "at": "2026-12-24T09:13:35.325Z",
+      "rows": [
+        [
+          "C",
+          "110.10",
+          "10.05"
+        ],
+        [
+          "D",
+          "22.00",
+          "2.00"
+        ],
+        [
+          "E",
+          "5.00",
+          "5.00"
+        ]
+      ],
+      "image": "chat-connections-source.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T09:13:35.445Z"
+    },
+    {
+      "step": "verified prompt preview",
+      "at": "2026-12-24T09:13:35.756Z",
+      "image": "chat-connections-prompt.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T09:13:35.864Z"
+    },
+    {
+      "step": "report_net",
+      "at": "2026-12-24T09:13:36.163Z",
+      "total": "Checked against source rowsreport-02.json · SAR\nGross − discount = net\nC · 110.10 − 10.05 = 100.05\nD · 22.00 − 2.00 = 20.00\nE · 5.00 − 5.00 = 0.00\nNet total · 120.05 SARAdd the source rows to ask about this invoice.Add to draft",
+      "image": "chat-connections-result.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T09:13:36.277Z"
+    },
+    {
+      "step": "checked rows appended without sending",
+      "at": "2026-12-24T09:13:36.291Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T09:13:36.408Z"
+    },
+    {
+      "step": "failure",
+      "at": "2026-12-24T09:15:15.272Z",
+      "image": "chat-connections-failure.png",
+      "state": {
+        "narrow": true,
+        "sideHidden": false,
+        "botNames": "ZZe",
+        "bellReady": false,
+        "previewReady": false,
+        "ready": true,
+        "title": "New chat",
+        "model": "Choose model",
+        "lang": "en",
+        "dir": "ltr",
+        "stream": null,
+        "error": "",
+        "count": 0,
+        "threads": 1,
+        "scanned": false,
+        "apply": false,
+        "dialog": true,
+        "recover": false,
+        "canStart": false,
+        "editable": false,
+        "documentReady": false
+      }
+    }
+  ],
+  "completed": false,
+  "failure": "MCP status timeout cancelled"
+}

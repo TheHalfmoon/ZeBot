@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.27-dev
+
+On codex/zebot-engineering, PR 1, [688f46c7](desktop-01427/README.md) passed packaged connection isolation and cancellation. Preserve the [0.14.26 failure](desktop-01426/README.md) and [0.14.25 MCP retry and timing evidence](desktop-01425/README.md). Use python -I tools/portable/build.py and python -I tools/portable/chat.py <package-directory> --connections. Run the same command without the last flag for the complete five-phase sequence. [Six active orders](status.json) retain their gates. Continue the provider session binding, durable document cursor, negotiated resource capabilities, recovery, consent and privacy obligations.
+
 # Windows desktop · 0.14.25-dev
 
 Branch codex/zebot-engineering, PR 1. [Source 5d94aebc](desktop-01425/README.md) passed the packaged report and connections workflow. [0.14.24](desktop-01424/README.md) has the five-launch run and the separate partial recovery check. Reproduce with python -I tools/portable/build.py and python -I tools/portable/chat.py <package-directory> --connections. For the expanded W13 suite run node --test --test-concurrency=1 acceptance/W13*.test.mjs with the pinned SDK stage. Run node tools/portable/mcp-probe.mjs separately. Continue W13 template and subscription policy, W11 trusted session provisioning and W30 attachment continuity. See [all six checklists](status.json). W04-R10 and W05-R12 remain open. No additional order has met all prerequisites.
