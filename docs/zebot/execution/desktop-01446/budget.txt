@@ -1,0 +1,18 @@
+✔ AW14 PF17–PF27 Q09 same labels, revoke in flight, inspect changed scopes and reprobe (543.7164ms)
+✔ W14 inspect requires the owned account and revocation outside the center invalidates consent (18.999ms)
+✔ W14 restoring authority after denied approval requires a fresh inspection (22.4561ms)
+✔ W14 local account inspection through successful re-probe (920.0438ms)
+ℹ {"scope":"P4 local modern HTTP, two prestarted peers, synthetic consent","samples":[13.925,10.361,12.568,10.12,9.601,14.295,11.32,10.486,9.624,12.011,10.194,8.914,11.689,12.978,10.536,9.338,10.153,19.75,7.794,8.606,11.895,9.329,8.341,6.662,11.887,11.594,11.517,12.226,11.048,8.567,6.929,8.991,11.183,11.487,11.864,11.804,9.811,7.933,5.274,5.441,11.456,11.909,11.052,7.21,8.372,15.2,6.364,4.775,4.625,6.014,5.249,5.791,7.251,9.214,8.691,8.422,13.8,7.337,9.32,9.952,9.393,7.609,6.058,6.602,7.819,8.134,9.025,9.703,8.633,6.831,6.196,6.233,7.289,8.599,19.124,9.112,6.386,7.724,6.956,4.708,6.752,6.263,6.21,5.95,5.951,6.359,7.351,6.812,7.132,4.779,5.154,8.149,11.232,10.78,10.143,7.391,10.186,12.217,8.742,13.658],"p95":13.8}
+✔ AW32 T13 PI18 X11 AV3-12 sealed offline recovery, reauthorization, missing history and rollback (677.6594ms)
+ℹ local repair ms 13.16
+✔ Q12 restart after tombstone before replica cleanup denies stale projections and paired rollback (465.018ms)
+✔ W32 reopening a sealed repair after a lost local response stays idempotent (2012.6404ms)
+ℹ {"scope":"P2 local orderly reopen and duplicate repair, one sealed fact","samples":[18.699,13.978,15.965,16.477,17.11,13.434,16.18,13.435,16.159,15.753,17.853,14.781,16.641,15.791,14.191,14.035,16.474,13.961,14.573,16.644,14.648,14.024,13.887,16.781,14.444,18.149,11.97,17.634,14.838,19.243,15.62,16.149,20.658,14.965,15.408,14.992,14.566,14.692,15.309,16.874,16.79,16.228,15.78,16.193,15.446,14.363,13.583,14.794,13.754,13.557,17.109,14.969,14.585,18.084,16.91,18.953,19.457,14.731,16.578,16.657,15.638,15.273,17.272,16.544,16.162,16.514,19.937,15.805,13.635,14.226,16.248,16.934,15.486,16.604,17.021,16.8,14.194,15.565,15.101,15.665,14.4,16.591,16.473,15.792,16.437,15.467,15.265,16.994,16.706,19.711,15.165,17.896,13.741,13.886,17.591,14.168,16.093,18.09,14.151,13.433],"p95":18.953}
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5183.8526

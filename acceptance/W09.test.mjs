@@ -110,12 +110,92 @@ test('PA09 AV3-27 revision history and locked occurrence retain reason',t=>{
     api.status(rule.id)
   }
   assert.throws(()=>api.commit(stale,'a3'))
-  assert.throws(()=>api.prepare({...rule,revision:5,time:'02:30'}))
   const task=api.list()[0]
   assert.equal(task.rule.lockedReason,'appointment')
   assert.deepEqual(task.history.map(r=>r.revision),[1,2,3])
+  const revised=api.prepare({...task.rule,revision:5,time:'02:30'})
+  assert.equal(revised.due,due)
+  assert.equal(revised.exception.reason,'appointment')
+  api.commit(revised,'a5')
   env.now=due
-  assert.deepEqual(api.poll().map(o=>o.revision),[4])
+  assert.deepEqual(api.poll().map(o=>o.revision),[5])
+  const after=api.status(rule.id)
+  assert.equal(after.slots[0].reason,'appointment')
+  assert.equal(after.next,Date.parse('2026-11-02T07:30Z'))
+  env.now=after.next
+  assert.deepEqual(api.poll().map(o=>o.slot),['morning:2026-11-02:0'])
+  assert.equal(api.status(rule.id).slots[1].reason,undefined)
+})
+for(const late of [false,true])test('AW09 rejected '+(late?'late preflight':'commit')+' fences expired purchase across restart',t=>{
+  const f=fixture(t)
+  const proof=f.api.prepare({...rule,kind:'purchase',repeat:'once'})
+  const before=f.config.anchor.current('schedules:demo')
+  if(late)f.env.onSample=()=>{f.env.now=due+65000}
+  else f.env.now=due+65000
+  assert.throws(()=>f.api.commit(proof,'payment'))
+  f.env.onSample=undefined
+  f.env.now=due
+  assert.throws(()=>f.api.commit(proof,'payment'))
+  assert.throws(()=>f.api.poll())
+  assert.notEqual(f.config.anchor.current('schedules:demo'),before)
+  f.api.close()
+  assert.throws(()=>openSchedules(f.config))
+  f.env.now=due+65000
+  assert.throws(()=>openSchedules({...f.config,epoch:6}))
+  f.reopen()
+  assert.equal(f.api.status(rule.id).state,'prepared')
+  assert.deepEqual(f.api.poll(),[])
+})
+test('AV3-27 lost or expired locked preparation can be refreshed without changing the exception',t=>{
+  const f=fixture(t,due-300000)
+  const locked={...rule,lockedReason:'train'}
+  const lost=f.api.prepare(locked)
+  const expired=f.api.prepare(locked)
+  assert.throws(()=>f.api.commit(lost,'lost'))
+  f.env.now+=121000
+  f.reopen()
+  assert.throws(()=>f.api.commit(expired,'expired'))
+  const fresh=f.api.prepare(locked)
+  assert.equal(fresh.exception.reason,'train')
+  assert.equal(fresh.due,due)
+  f.api.commit(fresh,'active')
+  assert.deepEqual(f.api.status(rule.id).history,[])
+})
+for(const revised of [false,true])test('AV3-27 missed unarmed lock advances only on fresh '+(revised?'revision':'preparation'),t=>{
+  const f=fixture(t)
+  const locked={...rule,lockedReason:'train'}
+  const lost=f.api.prepare(locked)
+  f.env.now=due+65000
+  f.reopen()
+  assert.deepEqual(f.api.poll(),[])
+  assert.deepEqual(f.api.list()[0].slots,[])
+  const replacement=revised?{...rule,revision:2,date:'2026-11-02',time:'03:30'}:locked
+  const next=Date.parse(revised?'2026-11-02T08:30Z':'2026-11-02T06:30Z')
+  f.api.prepare(replacement)
+  f.reopen()
+  const proof=f.api.prepare(replacement)
+  assert.equal(proof.due,next)
+  assert.deepEqual(f.api.list()[0].slots,[{slot:'morning:2026-11-01:0',state:'missed',due,reason:'train'}])
+  assert.equal(f.api.list()[0].state,'prepared')
+  assert.equal(f.api.list()[0].exception,undefined)
+  assert.throws(()=>f.api.commit(lost,'lost'))
+  f.api.commit(proof,'fresh')
+  f.env.now=next
+  assert.deepEqual(f.api.poll().map(x=>x.slot),['morning:2026-11-02:0'])
+  assert.equal(f.api.status(rule.id).slots[1].reason,undefined)
+})
+test('AW09 failed expiry publication fences the local copy across restart',t=>{
+  const f=fixture(t)
+  const proof=f.api.prepare({...rule,kind:'purchase',repeat:'once'})
+  const replace=f.config.anchor.replace
+  f.config.anchor.replace=()=>false
+  f.env.now=due+65000
+  assert.throws(()=>f.api.commit(proof,'charge'))
+  f.config.anchor.replace=replace
+  f.env.now=due
+  assert.throws(()=>f.api.commit(proof,'charge'))
+  f.api.close()
+  assert.throws(()=>openSchedules(f.config))
 })
 test('PE11 stale preparation requires fresh proof and preflight cannot extend a window',t=>{
   const {api,env}=fixture(t,due-31*60000)

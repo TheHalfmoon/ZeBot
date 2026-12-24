@@ -129,3 +129,22 @@ test('W14 restoring authority after denied approval requires a fresh inspection'
   a.resume.resolve()
   assert.equal(await center.read(a.selection),'east')
 })
+
+test('W14 local account inspection through successful re-probe', {...staged,timeout:120000},async t=>{
+  const accounts=[await fixture(t,'east'),await fixture(t,'west')]
+  const center=connectionCenter('alice',accounts.map(a=>a.entry))
+  t.after(()=>center.close())
+  const samples=[]
+  let seed=712
+  for(let i=0;i<100;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0
+    const account=accounts[seed>>>31]
+    const before=performance.now()
+    await install(center,account)
+    assert.equal(await center.probe(account.selection),'ready')
+    samples.push(Number((performance.now()-before).toFixed(3)))
+  }
+  const p95=samples.toSorted((a,b)=>a-b)[94]
+  t.diagnostic(JSON.stringify({scope:'P4 local modern HTTP, two prestarted peers, synthetic consent',samples,p95}))
+  assert.ok(p95<=2000)
+})

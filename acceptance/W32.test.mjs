@@ -124,3 +124,22 @@ test('Q12 restart after tombstone before replica cleanup denies stale projection
   try{assert.equal(reader.prepare('SELECT count(*) n FROM facts WHERE id=?').get(id).n,0)}
   finally{reader.close()}
 })
+
+test('W32 reopening a sealed repair after a lost local response stays idempotent',t=>{
+  const f=fixture(t),id=f.save(4)
+  const data=snapshot(f.memory,actor,f.backupKey)
+  const samples=[]
+  let live=f.memory
+  for(let n=0;n<100;n++){
+    live.close()
+    const start=performance.now()
+    live=f.start()
+    const q=quarantine(data,actor)
+    assert.equal(q.resume(live,f.backupKey),0)
+    assert.deepEqual(q.export().map(x=>x.id),[id])
+    samples.push(Number((performance.now()-start).toFixed(3)))
+  }
+  const p95=samples.toSorted((a,b)=>a-b)[94]
+  t.diagnostic(JSON.stringify({scope:'P2 local orderly reopen and duplicate repair, one sealed fact',samples,p95}))
+  assert.ok(p95<=5000)
+})

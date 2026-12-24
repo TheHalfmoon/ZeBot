@@ -4,9 +4,11 @@ Run `node --test acceptance/W09.test.mjs` on Node 26.12.1. Use an isolated synth
 
 1. Preview `occurrence(rule)` using an ISO civil date, local hour and minute and IANA zone. A fold resolves to its first instant. A gap returns null. Recurring gaps are recorded and skipped. One-off gaps need another selection.
 2. Call `prepare(rule)` with revision 1 or the next revision. The owner stores disabled work and returns an authenticated acknowledgement. Missing reply leaves a warning. Use `warningPlan(proof)` on the controller for generic independent reminders. Show notification risk before approval.
-3. On explicit approval call `commit(proof, activationId)`. Reuse that ID for retries. Resolve a lost reply with `status(id)` before replacing the rule. The panel can read `list()` without clearing the uncertainty. A manual lock reason protects pending dates during edits.
+3. On explicit approval call `commit(proof, activationId)`. Reuse that ID for retries. Resolve a lost reply with `status(id)` before replacing the rule. The panel can read `list()` without clearing the uncertainty. Repeat an unchanged pending preparation to replace a lost or expired proof. A lock preserves one occurrence's date, instant, window and reason through series edits. Later occurrences follow the new rule.
 4. Call `poll()` every 30 seconds while awake, at the scheduled checks and on resume. The evaluator coalesces observed readiness intervals in `coverage()`. A stale or unavailable owner defers a due slot. A closed window records a miss. Each returned local offer has a durable schedule ID, civil date and ordinal. Offers are status events only. They never purchase, dispatch, transfer, wake a device or attest to delivery. Live execution still requires a separate decision and permit.
 5. For downgrade call `pause(id)` on each schedule, retain the journal, key and independent head, then close the handle. Never restore the head from the schedule backup. A partial commit, stale copy, wrong key or epoch mismatch requires forward reconciliation.
+
+Rejected operations still publish the highest observed time against the independent head. A failed publication fences the local copy across reopen. The owner must reconcile before resuming.
 
 ## Copy first and source trace
 
