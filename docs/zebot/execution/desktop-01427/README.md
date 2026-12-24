@@ -9,3 +9,5 @@ The worker now scopes session-only consent to the focused conversation, bot and 
 [The prior failure](../desktop-01426/README.md) included a cancelled preview that still displayed a connected status. The corrected package passed cancellation, explicit revocation and a new consent scope. [The worker regression](cancel-green.txt) uses a private fork to delay the release response until after cancel or revoke. Both cases now return STALE without the rows. Run node --test --test-name-pattern="connection consent" acceptance/W13.desktop.test.mjs with the approved SDK stage.
 
 The UI uses bundled read-only invoice samples. Physical profile replacement, hosted account revocation and general external operations are outside these results.
+
+Clean detached 688f46c7 with offline frozen dependencies passed TypeScript, composition, [414 workspace tests](windows.txt) and [12 historical tests](historical.txt) with zero skips.
