@@ -1,0 +1,57 @@
+{
+  "phase": "accounts",
+  "started": "2026-12-24T11:18:58.275Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T11:18:58.680Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "verified local account",
+      "at": "2026-12-24T11:19:00.984Z",
+      "name": "North",
+      "image": "chat-accounts-north.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T11:19:01.064Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "verified local account",
+      "at": "2026-12-24T11:19:03.351Z",
+      "name": "East",
+      "image": "chat-accounts-east.png"
+    },
+    {
+      "step": "verified local account",
+      "at": "2026-12-24T11:19:03.712Z",
+      "name": "West",
+      "image": "chat-accounts-west.png"
+    },
+    {
+      "step": "removed route held",
+      "at": "2026-12-24T11:19:06.038Z",
+      "image": "chat-accounts-removed.png"
+    },
+    {
+      "step": "child budget refused before receiver",
+      "at": "2026-12-24T11:19:06.225Z"
+    },
+    {
+      "step": "lead selection survives sibling disconnect",
+      "at": "2026-12-24T11:19:06.412Z",
+      "counts": {
+        "north": 2,
+        "east": 1,
+        "west": 2,
+        "held": 30,
+        "settled": 32
+      }
+    }
+  ],
+  "completed": true
+}

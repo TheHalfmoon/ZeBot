@@ -1,0 +1,21 @@
+✔ PG01–06 PB06 no authority from explanation, template, unscoped instructions or ambiguous name (48.9168ms)
+✔ AW18 T07 PG07–15 kill after isolated write, reopen by child ID twice and verify one patch (226.5911ms)
+✔ AW18 R07 stale base, expired scope, revoked access and stale worker cannot return a patch (33.358ms)
+✔ PG09 PG15 PG16 PX07 outage preserves coding draft, cancellation survives reboot (33.2761ms)
+✔ W18 rollback preserves work, missing status holds and an old approval cannot be rebound (43.0728ms)
+✔ W18 revocation during review prevents release, including replay (42.7069ms)
+✔ PG10–13 uncorrected, nonreproducing or unreviewed results remain incomplete (108.3713ms)
+✔ PB06 owner selects isolated Coding coordinator, template or caller cannot grant access (30.8216ms)
+✔ PG16 explicit negotiation transport outage returns draft, policy failures throw (24.6463ms)
+✔ W18 ready cursor and content remain immutable after failed review and reopen (63.8084ms)
+✔ PG09 disconnected cancellation remains requested until child acknowledgement (53.7806ms)
+✔ W18 ready status survives interrupted watch, even before patch fetch (58.451ms)
+✔ W18 interrupted watch preserves the latest running cursor across restart (57.5746ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1055.4039

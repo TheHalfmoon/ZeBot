@@ -1,0 +1,42 @@
+✔ PG01–06 PB06 no authority from explanation, template, unscoped instructions or ambiguous name (40.3036ms)
+✔ AW18 T07 PG07–15 kill after isolated write, reopen by child ID twice and verify one patch (149.9539ms)
+✔ AW18 R07 stale base, expired scope, revoked access and stale worker cannot return a patch (35.1232ms)
+✔ PG09 PG15 PG16 PX07 outage preserves coding draft, cancellation survives reboot (37.8503ms)
+✔ W18 rollback preserves work, missing status holds and an old approval cannot be rebound (50.7343ms)
+✔ W18 revocation during review prevents release, including replay (38.2794ms)
+✔ PG10–13 uncorrected, nonreproducing or unreviewed results remain incomplete (85.7945ms)
+✔ PB06 owner selects isolated Coding coordinator, template or caller cannot grant access (17.8343ms)
+✔ PG16 explicit negotiation transport outage returns draft, policy failures throw (16.7306ms)
+✔ W18 ready cursor and content remain immutable after failed review and reopen (49.8604ms)
+✔ PG09 disconnected cancellation remains requested until child acknowledgement (45.8407ms)
+✔ W18 ready status survives interrupted watch, even before patch fetch (49.076ms)
+✖ W18 interrupted watch preserves the latest running cursor across restart (48.8415ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 858.1526
+
+✖ failing tests:
+
+test at acceptance\W18.test.mjs:280:1
+✖ W18 interrupted watch preserves the latest running cursor across restart (48.8415ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W18.test.mjs:286:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

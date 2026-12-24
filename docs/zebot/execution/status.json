@@ -1879,8 +1879,8 @@
         "C16",
         "C42"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "a36a509a8a0788c57d4ac38d89530881fda55adf",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1889,15 +1889,26 @@
         "node tools/intake/parity.ts --order W18 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "13 tests passed. The scoped bilingual bridge binds the project, coordinator and child ID. Worker loss, changed base, dirty files, immutable patch evidence, independent retest and offline cancellation were exercised. The independent bridge31review reviewer confirmed both interrupted cursors stayed at 7, rejected 2 and accepted 8. Rollback stops the bridge and retains the draft and isolated work. Detached Windows 549/549. Strict parity and CI passed.",
+      "failures": [
+        "The interrupted running case reproduced acceptance of a stale patch before both validated cursors were persisted.",
+        "d7ea0346 failed W02 historical lock checks. Exact dependency-free importer handling restored the original digest."
       ],
-      "receipts": [],
+      "skipped": [
+        "Connect the signed Zain Build adapter and desktop composer, verify the real project boundary and retain the cross-product gate."
+      ],
+      "receipts": [
+        "desktop-01444/windows.txt",
+        "desktop-01444/parity.json",
+        "evidence/W18/README.md",
+        "evidence/W18/green.txt",
+        "evidence/W18/red.txt",
+        "evidence/W18/strict.json",
+        "evidence/W18/sources.json"
+      ],
       "rollback": "Stop bridge, leave isolated work recoverable and preserve user edits.",
       "blockers": [],
-      "next": "Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence.",
+      "next": "Connect the signed Zain Build adapter and desktop composer, verify the real project boundary and retain the cross-product gate.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1910,17 +1921,13 @@
         "accept": "Explain-only never edits. Dirty workspace unchanged. Kill worker mid-turn and reconnect by child ID. No unapproved merge, push or release.",
         "negative": "changed repo base and stale worker",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at Build gate.",
-        "implemented": "Ready for isolated synthetic tests.",
-        "missingImplementation": "Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence.",
-        "missingIntegration": "Fix checkout / Reboot after write",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W18/",
+        "implemented": "13 tests passed. The scoped bilingual bridge binds the project, coordinator and child ID. Worker loss, changed base, dirty files, immutable patch evidence, independent retest and offline cancellation were exercised. The independent bridge31review reviewer confirmed both interrupted cursors stayed at 7, rejected 2 and accepted 8. Rollback stops the bridge and retains the draft and isolated work.",
+        "missingImplementation": "No remaining blocker in the reviewed synthetic oracle.",
+        "missingIntegration": "Connect the signed Zain Build adapter and desktop composer, verify the real project boundary and retain the cross-product gate.",
+        "missingVerification": "Connect the signed Zain Build adapter and desktop composer, verify the real project boundary and retain the cross-product gate.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no mutation of user checkout.",
         "actions": [
-          "Implement plain-language intent routing and negotiated project binding. Submit isolated turns to Zain Build. Return diff, original failing case, independent retest and evidence.",
-          "Explain-only never edits. Dirty workspace unchanged. Kill worker mid-turn and reconnect by child ID. No unapproved merge, push or release.",
-          "changed repo base and stale worker",
-          "Stop bridge, leave isolated work recoverable and preserve user edits.",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at Build gate."
+          "Connect the signed Zain Build adapter and desktop composer, verify the real project boundary and retain the cross-product gate."
         ],
         "downstream": [
           {
@@ -2052,8 +2059,8 @@
         "C11",
         "C12"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "a36a509a8a0788c57d4ac38d89530881fda55adf",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -2062,15 +2069,26 @@
         "node tools/intake/parity.ts --order W31 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "38 tests passed. Ten loopback dialect probes and interleaved equal-label streams retained separate model, account and version reservations. Independent stream31review confirmed that restoring the earlier pin denied the late reply and preserved 34 settled and 40 held tokens. Another 40 was refused under a 100-token ceiling. Detached Windows 549/549. Strict parity and CI passed.",
+      "failures": [
+        "Two credential alias regressions failed before validation. The third failure was a fixture selecting a nonlocal route for restricted data. The corrected rollback test uses two local routes under the existing restriction.",
+        "d7ea0346 failed W02 historical lock checks. Exact dependency-free importer handling restored the original digest."
       ],
-      "receipts": [],
+      "skipped": [
+        "Connect approved hosted profiles to authenticated desktop and mobile settings. Reconcile uncertain spend against provider receipts, verify live dialects and retain P6 and identity qualification."
+      ],
+      "receipts": [
+        "desktop-01444/windows.txt",
+        "desktop-01444/parity.json",
+        "evidence/W31/README.md",
+        "evidence/W31/green.txt",
+        "evidence/W31/red.txt",
+        "evidence/W31/strict.json",
+        "evidence/W31/sources.json"
+      ],
       "rollback": "Retire adapter version, restore pinned profile and reconcile spend.",
       "blockers": [],
-      "next": "Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing.",
+      "next": "Connect approved hosted profiles to authenticated desktop and mobile settings. Reconcile uncertain spend against provider receipts, verify live dialects and retain P6 and identity qualification.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -2083,17 +2101,13 @@
         "accept": "Replay interleaved chunks from two equal model labels. Each trace charges the right profile once and only complete calls parse.",
         "negative": "pinned provider removed mid-stream",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate.",
-        "implemented": "Ready for isolated synthetic tests.",
-        "missingImplementation": "Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing.",
-        "missingIntegration": "Separate two specialists / Voice to scoped specialist",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W31/",
+        "implemented": "38 tests passed. Ten loopback dialect probes and interleaved equal-label streams retained separate model, account and version reservations. Independent stream31review confirmed that restoring the earlier pin denied the late reply and preserved 34 settled and 40 held tokens. Another 40 was refused under a 100-token ceiling.",
+        "missingImplementation": "No remaining blocker in the reviewed synthetic oracle.",
+        "missingIntegration": "Connect approved hosted profiles to authenticated desktop and mobile settings. Reconcile uncertain spend against provider receipts, verify live dialects and retain P6 and identity qualification.",
+        "missingVerification": "Connect approved hosted profiles to authenticated desktop and mobile settings. Reconcile uncertain spend against provider receipts, verify live dialects and retain P6 and identity qualification.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no implicit routing.",
         "actions": [
-          "Probe every named provider dialect, profile pin and local route. Reserve shared cost and normalize stream chunks before tool parsing.",
-          "Replay interleaved chunks from two equal model labels. Each trace charges the right profile once and only complete calls parse.",
-          "pinned provider removed mid-stream",
-          "Retire adapter version, restore pinned profile and reconcile spend.",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate."
+          "Connect approved hosted profiles to authenticated desktop and mobile settings. Reconcile uncertain spend against provider receipts, verify live dialects and retain P6 and identity qualification."
         ],
         "downstream": [
           {
@@ -2563,8 +2577,7 @@
       "receipts": [],
       "rollback": "Unload speech workers and keep text controls.",
       "blockers": [
-        "W20",
-        "W31"
+        "W20"
       ],
       "next": "Verify W20, W31"
     },
@@ -2623,7 +2636,6 @@
       "receipts": [],
       "rollback": "Freeze dispatch, request per-host stop and flag unreachable sessions.",
       "blockers": [
-        "W18",
         "W19",
         "W20",
         "W35",
@@ -2681,7 +2693,6 @@
       "receipts": [],
       "rollback": "Stop runner and remove only its disposable artifacts.",
       "blockers": [
-        "W18",
         "W23"
       ],
       "next": "Verify W18, W23"
@@ -2981,8 +2992,7 @@
       "rollback": "Retire shared revision, invalidate links and retain local draft.",
       "blockers": [
         "W12",
-        "W26",
-        "W31"
+        "W26"
       ],
       "next": "Verify W12, W26, W31"
     },
@@ -3117,7 +3127,6 @@
       "receipts": [],
       "rollback": "Return failing surface to prior accessible layout.",
       "blockers": [
-        "W31",
         "W38",
         "W39",
         "W41",
@@ -3178,7 +3187,6 @@
         "W15",
         "W16",
         "W17",
-        "W18",
         "W20",
         "W22",
         "W26",
@@ -3298,9 +3306,7 @@
       "W12",
       "W13",
       "W19",
-      "W46",
-      "W18",
-      "W31"
+      "W46"
     ],
     "releaseQualified": false
   }

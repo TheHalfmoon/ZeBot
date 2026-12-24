@@ -1,0 +1,46 @@
+✔ PC01 scoped openai synthetic dialect (54.8584ms)
+✔ PC02 scoped anthropic synthetic dialect (19.0762ms)
+✔ PC03 scoped gemini synthetic dialect (14.4414ms)
+✔ PC04 scoped deepseek synthetic dialect (13.4643ms)
+✔ PC05 scoped xai synthetic dialect (12.4054ms)
+✔ PC06 scoped openrouter synthetic dialect (11.4373ms)
+✔ PC07 scoped ollama synthetic dialect (11.4798ms)
+✔ PC08 scoped lmstudio synthetic dialect (11.3104ms)
+✔ PC09 scoped openai-compatible synthetic dialect (10.2346ms)
+✔ PC10 scoped llama.cpp synthetic dialect (10.1964ms)
+✔ PN21 explicit endpoint switch preserves checked structure and never retries an uncertain probe (8.0738ms)
+✔ W31 router requires the named responder, coherent usage and active release permission (7.7503ms)
+✔ W31 probe will not send credential aliases (2.0061ms)
+✔ PB13–16 changing A leaves B pinned to its own offline model, persona and reference (28.1217ms)
+✔ PC11–15 restricted routes exclude hosted and unauthorized fallbacks, removed pins stay unavailable (11.0638ms)
+✔ PN21 explicit portable selection preserves structured output and rejects stale responses (16.7507ms)
+✔ PC11–15 disconnection fences outstanding work and ambiguous labels cannot cross destinations (10.7232ms)
+✔ W31 W04 profile pins the streamed proposal and denies late release after retiring and rolling back a replacement (27.6303ms)
+✔ PB13–16 Arabic reconfiguration cannot redirect English wire, profile or settlement (10.8675ms)
+✔ AW31 equal labels remain pinned across interleaved calls and charged once (12.1684ms)
+✔ AW31 route removal before release retains one hold and forbids fallback (3.2148ms)
+✔ PC16–20 incomplete calls never parse, new turns retain explicit image and constraints (3.5127ms)
+✔ W31 refuse id without releasing a proposal (2.1634ms)
+✔ W31 refuse model without releasing a proposal (1.9333ms)
+✔ W31 refuse limit without releasing a proposal (1.9778ms)
+✔ W31 refuse extra without releasing a proposal (1.9728ms)
+✔ W31 refuse constraint without releasing a proposal (2.0719ms)
+✔ W31 refuse schema without releasing a proposal (2.353ms)
+✔ W31 refuse usage without releasing a proposal (1.8693ms)
+✔ W31 refuse cancel without releasing a proposal (1.6347ms)
+✔ W31 refuse denied without releasing a proposal (1.9323ms)
+✔ PC21–24 a 70-unit unknown outcome blocks a second worker under shared cap 100 (3.1158ms)
+✔ W31 byte-stream normalizer waits for terminal marker, rejects trailing data and bad UTF-8 (8.2074ms)
+✔ W31 incomplete and malformed wire text cannot create a tool call (2.0081ms)
+✔ W31 release rejects joined SSE payload (1.9391ms)
+✔ W31 release rejects unfinished SSE payload (1.5974ms)
+✔ W31 release rejects fraction SSE payload (1.5888ms)
+✔ W31 trace refuses reference and URL aliases before a hold (1.1713ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 415.3968
