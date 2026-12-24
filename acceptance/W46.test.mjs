@@ -224,8 +224,11 @@ test('W46 anchor loss, refusal and lost acknowledgement never silently re-provis
   assert.throws(advance,/anchor mismatch/)
 })
 
-import {readFileSync} from 'node:fs'
-import {dispatchSnapshot,settleSnapshot} from '../packages/fencing/snapshot.ts'
+import {readFileSync,realpathSync,writeFileSync} from 'node:fs'
+import {hash} from 'node:crypto'
+import {setTimeout as delay} from 'node:timers/promises'
+import {createReportSession} from '../packages/report/durable.ts'
+import {dispatchSnapshot,settleSnapshot,openReportFence} from '../packages/fencing/snapshot.ts'
 
 function dispatchFixture(t,expire=false){
   const f=JSON.parse(readFileSync('fixtures/W05.json','utf8'))
@@ -349,4 +352,74 @@ test('W46 only independently reconciled W05 state can clear the signed effect ho
   assert.equal(Object.hasOwn(active,'pendingEffect'),false)
   assert.throws(()=>settle(pending),/stale/)
   assert.deepEqual(sends,[action.effect])
+})
+
+test('W46 admitted report session reuses its W05 locks and requires signed recovery before a single write',async t=>{
+  const dir=realpathSync.native(mkdtempSync(join(tmpdir(),'ze-report-fence-')))
+  const root=join(dir,'profile'),backup=join(dir,'backup'),workspace='report-workspace'
+  const image={database:join(root,'data','owner.sqlite'),witnessDirectory:join(root,'witness')}
+  const anchor=localAnchor(join(dir,'anchor.sqlite'))
+  const authority=new Continuity(join(dir,'coord.sqlite'),randomBytes(32),anchor)
+  let live
+  t.after(()=>{live?.close();authority.close();anchor.close();rmSync(dir,{recursive:true,force:true,maxRetries:5})})
+  const pair=generateKeyPairSync('ed25519')
+  const key=pair.publicKey.export({type:'spki',format:'der'}).toString('base64')
+  const approve=(state,action)=>sign(null,Buffer.from(statement(state,action)),pair.privateKey)
+  const id='desk-en-20261223-1',ref='report-'+id,effect='effect-'+id
+  const request={root,id,language:'en',date:'2026-12-23',input:join(process.cwd(),'fixtures','report-01.json')}
+  const prepare=createReportSession(root)
+  mkdirSync(root)
+  let encoded,digest
+  try{
+    const prepared=prepare.run('prepare',request)
+    assert.equal(prepared.state,'prepared')
+    encoded=JSON.stringify(prepared.report)+'\n'
+    digest=hash('sha256',encoded)
+    const owner=prepare.authority()
+    assert.ok(owner.addGrant({id:'grant-'+id,subject:'report-operator',scopeRef:ref,version:1,
+      device:'local',expires:Date.now()+60000}).ok)
+    assert.ok(owner.reserveEffect({run:'run-'+id,id:effect,step:'write',rev:1,businessKey:ref,
+      executor:'report-writer',actionHash:digest,grantRef:'grant-'+id}).ok)
+  }finally{prepare.close()}
+  cpSync(root,backup,{recursive:true})
+  const initial=authority.create(workspace,key,ownerSnapshot(image,workspace))
+  const action={op:'consume',receipt:1,effect}
+  const sends=[]
+  const write=entry=>{
+    sends.push(entry.businessKey)
+    writeFileSync(join(root,'reports',ref+'.json'),encoded,{flag:'wx',flush:true})
+    // Simulate the loss of the write acknowledgment.
+  }
+  assert.throws(()=>openReportFence(authority,join(dir,'missing'),initial))
+  assert.throws(()=>openReportFence(authority,root,{...initial,sequence:2}),/admission/)
+  await delay(40)
+  live=openReportFence(authority,root,initial)
+  const checkExclusive=()=>{
+    const rival=createReportSession(root)
+    try{assert.throws(()=>rival.resume(),/another owner/)}finally{rival.close()}
+  }
+  checkExclusive()
+  assert.throws(()=>live.dispatch(initial,action,approve(initial,action),write),/unapproved/)
+  assert.deepEqual(authority.read(workspace),initial)
+  const update={op:'checkpoint',digest:ownerSnapshot(image,workspace)}
+  const current=authority.advance(initial,update,approve(initial,update))
+  assert.throws(()=>live.dispatch(current,action,approve(initial,action),write),/proof/)
+  const proof=approve(current,action)
+  const {pending,invoked,result}=live.dispatch(current,action,proof,write)
+  assert.equal(invoked,true)
+  assert.equal(result.outcome,'unknown')
+  assert.deepEqual(sends,[ref])
+  checkExclusive()
+  live.close()
+  assert.throws(()=>live.dispatch(current,action,proof,write),/PROFILE/)
+  const recover=createReportSession(root)
+  try{assert.equal(recover.run('recover',request).state,'verified')}finally{recover.close()}
+  const settle={op:'settle',digest:ownerSnapshot(image,workspace)}
+  const active=settleSnapshot(authority,image,pending,{businessKey:ref,attempt:1,digest},approve(pending,settle))
+  assert.equal(active.floor,1)
+  rmSync(root,{recursive:true,force:true})
+  cpSync(backup,root,{recursive:true})
+  assert.throws(()=>openReportFence(authority,root,initial),/stale admission/)
+  assert.throws(()=>openReportFence(authority,root,active),/snapshot mismatch/)
+  assert.deepEqual(sends,[ref])
 })
