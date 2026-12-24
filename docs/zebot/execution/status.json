@@ -1111,7 +1111,8 @@
         "desktop-0146/README.md",
         "desktop-01413/README.md",
         "desktop-01420/witness/README.md",
-        "desktop-01424/README.md"
+        "desktop-01424/README.md",
+        "desktop-01429-fence/README.md"
       ],
       "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
       "blockers": [],
@@ -1128,14 +1129,14 @@
         "accept": "Restore old snapshot and boot both sides across every handoff cut. At most one can consume, neither if proof is missing.",
         "negative": "old host wakes after lost handoff ack",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
-        "implemented": "Anchored synthetic W05 dispatch, uncertain outcome hold and signed positive reconciliation The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement.",
+        "implemented": "Anchored synthetic W05 dispatch, uncertain outcome hold and signed positive reconciliation The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement. Trusted synthetic inbox approval, W04 recheck at execution and signed cancellation now use the same admitted W06 session.",
         "missingImplementation": "Protected monotonic witness, identity binding and forward recovery after interrupted transfer",
-        "missingIntegration": "Provision independent admission and signed recovery through trusted W04 identity and bind the inbox to the admitted report session.",
+        "missingIntegration": "Provision protected admission and a separately managed coordinator in the desktop owner. Qualify default deployment after W04-R10 and W05-R12.",
         "missingVerification": "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
         "external": "Independent platform storage and dual-host evidence. Keep W04-R10 and W05-R12 open.",
         "actions": [
           "Bind W04 identity and protected independent storage to the coordinator. Exercise handover interruptions and recovery without affirmative evidence. Keep W04-R10 and W05-R12 open.",
-          "Provision independent admission and signed recovery through trusted W04 identity and bind the inbox to the admitted report session.",
+          "Provision protected admission and a separately managed coordinator in the desktop owner. Qualify default deployment after W04-R10 and W05-R12.",
           "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate."
         ],

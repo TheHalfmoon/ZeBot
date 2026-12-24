@@ -1,3 +1,7 @@
+# Owner recovery · 8d4c939e
+
+[Approved report path](desktop-01429-fence/README.md) passed 448 clean Windows checks. Keep the production admission closed. [Quick Actions source](https://github.com/TheHalfmoon/ZeBot/commit/95f5b8327757a0bbd51ca8dc2edd29233dc7d28a) passed bilingual VM checks. Rebuild from that commit and verify with the portable commands below.
+
 # Windows desktop · 0.14.29-dev
 
 PR 1 on codex/zebot-engineering. [d9ae3090](desktop-01429/README.md) passed report verification, all five launches, 13 focused checks and CI. Rebuild with python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory>. Use disposable inputs only. Keep the failed [0.14.28 team run](desktop-01428/README.md).
