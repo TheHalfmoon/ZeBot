@@ -198,7 +198,7 @@ async function execute({id,command,memoryFile}){
       process.send?.({id,error:'STALE'})
       return
     }
-    if(command.op==='workflowPreview'){
+    if(command.op==='workflowPreview'||command.op==='sheet'){
       const allowed=async()=>await authorize()&&revision===before
       const deny=()=>process.send?.({id,error:revision===before?'DENIED':'STALE'})
       if(!await allowed())return deny()

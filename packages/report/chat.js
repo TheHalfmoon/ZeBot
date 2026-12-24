@@ -410,6 +410,110 @@
         meta.prepend(tr('Overdue · ','متأخرة · '))
       }
     }
+    async function sheet(version,save,existingNote){
+      const note=existingNote||panel(tr('Private worksheet','جدول خاص'))
+      const current=++ticket
+      let data
+      try{
+        await flush()
+        if(!dialog.open||!note.isConnected||ticket!==current||state.current.id!==id)return
+        const revision=state.revision
+        data=await api.run({op:'sheet',id,revision,...(save?{action:'save',...save}:
+          version?{action:'read',version}:{action:'read'})})
+        if(!dialog.open||ticket!==current||!note.isConnected)return
+        if(state.revision!==revision||state.current.id!==id||!Array.isArray(data.history))throw Error('Changed')
+      }catch{
+        note.textContent=tr('Check the text and reopen version history before retrying.',
+          'تحقق من النص وافتح سجل النسخ قبل إعادة المحاولة.')
+        return
+      }
+      const {sheet:item,history}=data
+      const head=history.find(r=>!r.conflict)?.revision||0
+      const old=item&&head!==item.revision
+      const info=panel(tr('Private worksheet','جدول خاص'))
+      info.textContent=old?tr('Earlier or conflicting version. Saving creates a new current version.',
+        'نسخة سابقة أو متعارضة. سيُنشئ الحفظ نسخة حالية جديدة.'):
+        item?tr('Saved locally · version ','محفوظ محليًا · النسخة ')+item.revision:
+          tr('Saved with this chat. Amounts are in SAR.','يُحفظ مع هذه المحادثة. المبالغ بالريال السعودي.')
+      const title=field(tr('Title','العنوان'),'input','sheetTitle',item?.title||'',160)
+      const notes=field(tr('Notes','الملاحظات'),'input','sheetNotes',item?.notes||'',2048)
+      const body=add(dialog,'div','sheetRows')
+      const total=add(dialog,'output','sheetTotal')
+      total.setAttribute('aria-live','polite')
+      const plus=button(dialog,'sheetAdd',()=>row(),'',tr('Add row','إضافة صف'))
+      const submit=button(dialog,'sheetSave',commit,'z-primary',old?tr('Save as current','حفظ كنسخة حالية'):
+        tr('Save version','حفظ نسخة'))
+      const versions=add(dialog,'div','sheetVersions','follow-bar')
+      let serial=0
+      const rows=new Map()
+      function parse(value){
+        const text=value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace('٫','.')
+        if(!/^-?\d{1,11}(?:\.\d{1,2})?$/.test(text))return NaN
+        const [whole,fraction='']=text.replace('-','').split('.')
+        return (text.startsWith('-')?-1:1)*(Number(whole)*100+Number(fraction.padEnd(2,'0')))
+      }
+      function update(){
+        let sum=0,valid=!!title.value.trim()&&rows.size>0
+        for(const {name,price} of rows.values()){
+          sum+=parse(price.value)
+          valid=valid&&!!name.value.trim()
+        }
+        plus.disabled=rows.size>=12
+        submit.disabled=!valid||!Number.isSafeInteger(sum)
+        total.textContent=Number.isSafeInteger(sum)?tr('Total · ','الإجمالي · ')+
+          new Intl.NumberFormat(root.lang,{style:'currency',currency:'SAR'}).format(sum/100):
+          tr('Enter an amount with up to two decimal places.','أدخل مبلغًا بمنزلتين عشريتين كحد أقصى.')
+      }
+      function row(value){
+        const key=value?.id||crypto.randomUUID()
+        const group=add(body,'div','','sheet-row')
+        function cell(label,text,length){
+          const input=add(add(group,'label','','',label),'input')
+          input.dir='auto'
+          input.maxLength=length
+          input.value=text
+          input.oninput=update
+          return input
+        }
+        const name=cell(tr('Item','البند'),value?.label||'',160)
+        const price=cell(tr('SAR','ر.س'),value?(value.minor/100).toFixed(2):'',15)
+        price.inputMode='decimal'
+        const annotation=cell(tr('Comment','تعليق'),value?.annotation||'',1024)
+        name.id='sheetItem'+serial
+        price.id='sheetPrice'+serial++
+        rows.set(key,{name,price,annotation})
+        button(group,'',()=>{group.remove();rows.delete(key);update();plus.focus()},'z-danger',tr('Remove','إزالة'))
+        update()
+        if(!value)name.focus()
+      }
+      async function commit(){
+        const draft={title:title.value.trim(),notes:notes.value,rows:[...rows].map(([id,{name,price,annotation}])=>
+          ({id,label:name.value.trim(),minor:parse(price.value),annotation:annotation.value,unit:'SAR'}))}
+        const controls=[...dialog.querySelectorAll('input,button:enabled:not(#followClose)')]
+        for(const c of controls)c.disabled=true
+        try{await sheet(null,{base:head,draft},info)}
+        finally{for(const c of controls)c.disabled=false}
+      }
+      title.oninput=update
+      if(item)item.rows.forEach(row)
+      else{row();title.focus()}
+      for(const r of history){
+        const b=button(versions,'',()=>sheet(r.revision),'',(r.conflict?tr('Conflict ','تعارض '):tr('Version ','نسخة '))+r.revision)
+        b.setAttribute('aria-pressed',String(r.revision===item?.revision))
+      }
+      const leave=back()
+      function dirty(){
+        leave.disabled=true
+        for(const b of versions.children)b.disabled=true
+        info.textContent=tr('Unsaved changes. Closing discards them.','تغييرات غير محفوظة. سيؤدي الإغلاق إلى تجاهلها.')
+      }
+      body.addEventListener('input',dirty)
+      body.addEventListener('click',e=>{if(e.target.closest('button'))dirty()})
+      plus.addEventListener('click',dirty)
+      title.addEventListener('input',dirty)
+      notes.addEventListener('input',dirty)
+      if(item){info.tabIndex=-1;info.focus()}
+    }
     function workflow(){
       const note=panel(tr('Try a workflow','جرّب سير عمل'))
       add(dialog,'p','','',tr('Practice filling a sample form. Nothing is sent or saved.',
@@ -474,6 +578,7 @@
         const tab=button(bar,'follow-'+key,()=>{filter=key;page=0;list()},'',title)
         tab.setAttribute('aria-pressed',String(key===filter))
       }
+      button(bar,'followSheet',()=>sheet(),'',tr('Worksheet','جدول'))
       button(bar,'followWorkflow',workflow,'',tr('Try a workflow','جرّب سير عمل'))
       $('follow-'+filter).focus()
       const result=await query(note,{op:'followUps',filter,page})

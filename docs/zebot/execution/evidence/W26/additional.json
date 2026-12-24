@@ -1,0 +1,73 @@
+{
+  "order": "W26",
+  "records": [
+    {
+      "id": "G01",
+      "repo": "TheHalfmoon/Gomri",
+      "commit": "5f299a7a6174ad3a1180f827778db5f4400a4d71",
+      "path": "servers/fastapi/gomrey/citations.py",
+      "symbol": "make_locator, citation_id, resolve, BrokenCitation",
+      "decision": "EXTRACT",
+      "role": "primary",
+      "expected": "6fd79345b711cfeb620a7b3ca74ae2393741e129",
+      "actual": "6fd79345b711cfeb620a7b3ca74ae2393741e129"
+    },
+    {
+      "id": "G03",
+      "repo": "TheHalfmoon/Gomri",
+      "commit": "5f299a7a6174ad3a1180f827778db5f4400a4d71",
+      "path": "servers/fastapi/gomrey/ir_provenance.py",
+      "symbol": "assemble_ir, verify_coverage",
+      "decision": "ADAPT",
+      "role": "primary",
+      "expected": "1622069814d90141926796a4997ab26f7faff7c7",
+      "actual": "1622069814d90141926796a4997ab26f7faff7c7"
+    },
+    {
+      "id": "V01",
+      "repo": "vega/vega-lite",
+      "commit": "3b5f5d4c3f084420d8abbbfc7a8dd5bdbf7b1adc",
+      "path": "src/compile/compile.ts",
+      "symbol": "compile",
+      "decision": "ADAPT",
+      "role": "conditional",
+      "expected": "fcbd3c0864d17e3b4c0570a8a371a74a6e72e775",
+      "actual": "fcbd3c0864d17e3b4c0570a8a371a74a6e72e775"
+    },
+    {
+      "id": "D01",
+      "repo": "gristlabs/grist-core",
+      "commit": "4701f76aa5959759ba34c2b6d113716cd6baa2f8",
+      "path": "sandbox/grist/depend.py",
+      "symbol": "Node, Edge, Graph.add_edge, Graph.invalidate_deps, Relation.get_affected_rows",
+      "decision": "EXTRACT",
+      "role": "conditional",
+      "expected": "d7edcc44035370384b0d17d995f37d1930d1bb22",
+      "actual": "d7edcc44035370384b0d17d995f37d1930d1bb22"
+    },
+    {
+      "id": "D01",
+      "repo": "gristlabs/grist-core",
+      "commit": "4701f76aa5959759ba34c2b6d113716cd6baa2f8",
+      "path": "sandbox/grist/relation.py",
+      "symbol": "Node, Edge, Graph.add_edge, Graph.invalidate_deps, Relation.get_affected_rows",
+      "decision": "EXTRACT",
+      "role": "conditional",
+      "expected": "b215ca12363b64af60fff76cfc212faf7baba630",
+      "actual": "b215ca12363b64af60fff76cfc212faf7baba630"
+    },
+    {
+      "id": "D01",
+      "repo": "gristlabs/grist-core",
+      "commit": "4701f76aa5959759ba34c2b6d113716cd6baa2f8",
+      "path": "sandbox/grist/lookupset.py",
+      "symbol": "Node, Edge, Graph.add_edge, Graph.invalidate_deps, Relation.get_affected_rows",
+      "decision": "EXTRACT",
+      "role": "conditional",
+      "expected": "1cb534dd2abff0922ecc83f46bc5941795f15268",
+      "actual": "1cb534dd2abff0922ecc83f46bc5941795f15268"
+    }
+  ],
+  "unavailable": [],
+  "scope": "Blob parity only, see component notices for use."
+}

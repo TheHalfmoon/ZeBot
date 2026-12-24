@@ -6,6 +6,7 @@
 import {followUpBrief} from '../../packages/briefing/delta.ts'
 import {previewTarget} from '../../packages/speech/preview.ts'
 import {workflows} from '../../packages/workflows/index.ts'
+import {openArtifacts} from '../artifacts/index.ts'
 import {openResearch} from '../../packages/research/index.ts'
 import {DatabaseSync} from 'node:sqlite'
 import {createHash,generateKeyPairSync,randomUUID} from 'node:crypto'
@@ -387,14 +388,37 @@ export function openChat(root){
     if(filter!=='open'&&filter!=='overdue')throw Error('Invalid brief')
     return {...visible,brief:followUpBrief(visible.items,now,command.brief)}
   }
+  // Private W26 sheet. The exclusive chat owner selects both identifiers.
+  // Never give the renderer an artifact owner, viewer URL or source resolver.
+  function sheet(command,id){
+    const saving=command.action==='save'
+    const keys=['op','id','action','revision',...(saving?['base','draft']:['version'])]
+    if((!saving&&command.action!=='read')||!Object.keys(command).every(k=>keys.includes(k)))
+      throw Error('Invalid sheet operation')
+    if(saving){
+      const rows=command.draft?.rows
+      if(!Array.isArray(rows)||!rows.length||rows.length>12||
+        !rows.every(row=>row?.unit==='SAR'&&!('citation' in row)&&!('sum' in row)))
+        throw Error('Invalid sheet rows')
+    }
+    const store=openArtifacts({db,workspace:id,account:'desktop',owner:'local',generation:()=>0,
+      authorize:(subject,action)=>subject==='local'&&action==='edit'&&
+        !!db.prepare('SELECT 1 FROM focus WHERE id=? AND running=0').get(id)})
+    const version=saving?store.save(id,command.base,command.draft).revision:command.version
+    const history=store.history(id)
+    const selected=version===undefined?history.find(h=>!h.conflict)?.revision:version
+    if(selected===undefined)return {history,sheet:null}
+    const {title,notes,rows,revision,digest}=store.read(id,selected)
+    return {history,sheet:{title,notes,rows,revision,digest}}
+  }
   function run(command={}){
     const {op='state'}=command
     if(op==='state')return state()
-    if(op==='workflowPreview'){
+    if(op==='workflowPreview'||op==='sheet'){
       const {current,running}=state()
       if(running||current.disabled||current.disconnected||current.archived||command.id!==current.id)
         throw Error('Changed conversation')
-      return workflowPreview(command)
+      return op==='sheet'?sheet(command,current.id):workflowPreview(command)
     }
     if(op==='followUps'||op==='followHistory')return transaction(()=>followPage(command))
     if(op==='voicePreview'){
@@ -511,6 +535,13 @@ export function openChat(root){
         case 'pin': db.prepare('UPDATE threads SET pinned=1-pinned WHERE id=?').run(id);break
         case 'archive': db.prepare('UPDATE threads SET archived=1-archived WHERE id=?').run(id);break
         case 'delete':{
+          // W26 tables are created lazily. Purge immutable versions and
+          // any dependent records in the conversation deletion transaction.
+          if(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='artifact_revisions'").get()){
+            db.prepare('DELETE FROM artifact_links WHERE id=?').run(id)
+            db.prepare('DELETE FROM artifact_choices WHERE id=?').run(id)
+            db.prepare('DELETE FROM artifact_revisions WHERE id=?').run(id)
+          }
           db.prepare('DELETE FROM follow_ups WHERE id=?').run(id)
           db.prepare('DELETE FROM document_review WHERE scope=?').run(id)
           db.prepare('DELETE FROM turns WHERE scope=?').run(id)

@@ -1,0 +1,9 @@
+# Controlled citation comparison
+
+Run node --test acceptance/W24.test.mjs with Node 26.12.1. The caller owns a dedicated SQLite database and checks one principal's authority. No untrusted scripts, user-provided grader, git commands, live research, paid routes, model calls or promotion. Each disposable selector folder contains only an inert JSON plan. The owner retains the metric, conflicting documents, Arabic venue key and independent holdout in memory. A trial must improve exact claim coverage in three seeded corpora and on holdout. Invalid methods and Arabic misses remain in the report. Raw holdout citations never enter SQLite. A declining result leaves no winner.
+
+The synthetic cap allows up to three alternatives plus baseline and four evaluations per plan. Debit one unit per attempt and three additional units for the three-source comparison. These units count work, not joules. Process CPU microseconds and monotonic elapsed milliseconds cover selector staging through comparison. At 500,000 microseconds CPU or 2,000 ms wall time abort subsequent trials and reject the result. Synchronous comparisons use bounded inputs. The guard detects overruns on return. Native process interruption, hardware energy measurement and executable candidate worktrees remain outside this fixture.
+
+## Source record
+
+AUTH-1 C07 Zain b7c4a342e992b2d3fb22af8530b41f7328b5d718 through [W23 compareClaims](../../packages/research/comparison.ts) and C11 Zain f0607d22aab2a858cc37b9eb119a098f1358cf21 through [W11 integer budget checks](../../packages/teams/reserve.ts). Preserve [T3 Code](../../packages/teams/T3-Code-LICENSE.txt) and [research notices](../../packages/research/README.md). No external redistribution clearance. Reference only C57 2e743974c7f06b54311643b314712303fbb26e65, C71 06bea9165abd3ae94ea82dd733997aec7928f40c and C72 009464db2c45919eca9baf47c9d7c5931a3cd60b. No Python trainer, corpus downloads or prompt evaluation engines imported.

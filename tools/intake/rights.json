@@ -325,7 +325,7 @@
       "blob": "c626eea9c8d79ba25f45cb78a3b57b7d9f2c1a5d",
       "symbol": "redact_text",
       "strategy": "extract",
-      "disposition": "not admitted"
+      "disposition": "synthetic adaptation only, see adaptations"
     },
     "C24": {
       "key": "OC",
@@ -1731,6 +1731,132 @@
       "notice": "tools/packs/README.md",
       "tests": [
         "W34.test.mjs"
+      ]
+    },
+    {
+      "unit": "C07",
+      "key": "ZB",
+      "order": "W24",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-research.mjs",
+      "blob": "b7c4a342e992b2d3fb22af8530b41f7328b5d718",
+      "symbols": [
+        "experiment"
+      ],
+      "destination": "labs/experiments/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W23 frozen scoring with integer resource accounting from W11.",
+      "notice": "labs/experiments/README.md",
+      "tests": [
+        "W24.test.mjs"
+      ]
+    },
+    {
+      "unit": "C11",
+      "key": "ZB",
+      "order": "W24",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+      "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+      "symbols": [
+        "ModelRouteBudgetTracker"
+      ],
+      "destination": "labs/experiments/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W23 frozen scoring with integer resource accounting from W11.",
+      "notice": "labs/experiments/README.md",
+      "tests": [
+        "W24.test.mjs"
+      ]
+    },
+    {
+      "unit": "C23",
+      "key": "OC",
+      "order": "W26",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-redact/src/lib.rs",
+      "blob": "c626eea9c8d79ba25f45cb78a3b57b7d9f2c1a5d",
+      "symbols": [
+        "redact_text"
+      ],
+      "destination": "apps/artifacts/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse sensitive-text filtering and W23 scoped citation checks.",
+      "notice": "apps/artifacts/README.md",
+      "tests": [
+        "W26.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W26",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "apps/artifacts/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse sensitive-text filtering and W23 scoped citation checks.",
+      "notice": "apps/artifacts/README.md",
+      "tests": [
+        "W26.test.mjs"
+      ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W36",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "packages/issuer-sandbox/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reconcile issuer and merchant independently through W25.",
+      "notice": "packages/issuer-sandbox/README.md",
+      "tests": [
+        "W36.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W37",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "labs/paper/feed.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound signed watch feeds to synthetic W25 journal primitives.",
+      "notice": "labs/paper/README.md",
+      "tests": [
+        "W37.test.mjs"
+      ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W37",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "labs/paper/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound signed watch feeds to synthetic W25 journal primitives.",
+      "notice": "labs/paper/README.md",
+      "tests": [
+        "W37.test.mjs"
       ]
     }
   ],
