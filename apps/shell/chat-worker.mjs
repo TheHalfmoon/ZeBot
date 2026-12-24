@@ -186,7 +186,7 @@ async function execute({id,command,memoryFile}){
       process.send?.({id,value:terminal})
       return
     }
-    if(!reading&&!['older','export','previewTransfer','versions'].includes(command.op)){
+    if(!reading&&!['older','findTurns','export','previewTransfer','versions'].includes(command.op)){
       revision=randomUUID()
       terminal=undefined
     }

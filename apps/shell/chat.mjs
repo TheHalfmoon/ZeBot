@@ -343,6 +343,22 @@ export function openChat(root){
       if(command.id!==id||command.before===undefined)throw Error('Wrong thread')
       return page(id,command.before)
     }
+    // Reuse the W30 search predicate with an exclusive sequence cursor.
+    // Only release small excerpts from this focused thread. Never search
+    // bot configuration, other drafts, evidence or pending file contents.
+    if(op==='findTurns'){
+      const {id,running}=db.prepare('SELECT id,running FROM focus').get()
+      const before=command.before??Number.MAX_SAFE_INTEGER
+      if(command.id!==id||running||!Number.isSafeInteger(before)||before<1)throw Error('Wrong search cursor')
+      const query=text(command.query,256).trim()
+      const rows=db.prepare(`WITH candidates AS (
+        SELECT seq,json_extract(payload,'$.role') AS role,json_extract(payload,'$.content') AS body
+        FROM turns WHERE scope=? AND seq<?
+      ) SELECT seq,role,substr(body,max(1,instr(lower(body),lower(?))-64),length(?)+144) AS excerpt
+        FROM candidates WHERE instr(lower(body),lower(?))>0 ORDER BY seq DESC LIMIT 11`)
+        .all(id,before,query,query,query)
+      return {items:rows.slice(0,10),more:rows.length>10}
+    }
     if(op==='search'){
       const query=text(command.query,256).trim().toLowerCase()
       return db.prepare("SELECT DISTINCT scope FROM turns WHERE instr(lower(json_extract(payload,'$.content')),?)>0").all(query).map(r=>r.scope)

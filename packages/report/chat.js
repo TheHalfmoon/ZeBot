@@ -723,10 +723,94 @@
     }
     await read()
   }
+  function findTurns(){
+    if(busy||!state||state.running||dialog.open||chat.hidden)return
+    const source=state
+    modal(tr('Find in this chat','بحث في هذه المحادثة'),'chatFindClose')
+    const query=field(tr('Search message text','البحث في نص الرسائل'),'input','chatFindQuery','',256)
+    query.type='search'
+    const feedback=add(dialog,'small','chatFindStatus')
+    feedback.setAttribute('role','status')
+    const hits=add(dialog,'div','chatFindHits')
+    const pages=add(dialog,'div','','studio-actions')
+    const newer=button(pages,'chatFindNewer',()=>scan(-1),'',tr('Newer results','نتائج أحدث'))
+    const older=button(pages,'chatFindOlder',()=>scan(1),'',tr('Older results','نتائج أقدم'))
+    let epoch=0,timer,next
+    const cursors=[undefined]
+    function live(ticket){
+      return epoch===ticket&&source===state&&dialog.open&&query.isConnected
+    }
+    async function scan(direction){
+      const ticket=++epoch,term=query.value.trim()
+      older.disabled=newer.disabled=true
+      feedback.textContent=tr('Searching…','جارٍ البحث…')
+      hits.replaceChildren()
+      try{
+        await flush()
+        if(!live(ticket))return
+        const before=direction===1?next:direction===-1?cursors.at(-2):undefined
+        const page=await api.run({op:'findTurns',query:term,before,id:source.current.id,revision:source.revision})
+        if(!live(ticket))return
+        if(direction===1)cursors.push(before)
+        if(direction===-1)cursors.pop()
+        newer.disabled=cursors.length===1
+        older.disabled=!page.more
+        next=page.items.at(-1)?.seq
+        feedback.textContent=page.items.length?tr('Results page · ','صفحة النتائج · ')+cursors.length:
+          tr('No matching messages','لا توجد رسائل مطابقة')
+        for(const hit of page.items){
+          const item=button(hits,'',async()=>{
+            if(!live(ticket)||busy)return
+            const target=++epoch
+            try{
+              const last=source.lastSeq??(source.offset+source.messages.length)
+              const page=await api.run({op:'older',id:source.current.id,revision:source.revision,before:Math.min(last,hit.seq+24)})
+              if(!live(target))return
+              dialog.close()
+              source.lastSeq=last
+              source.offset=page.offset
+              source.messages=page.messages
+              transcript()
+              controls()
+              const row=messages.querySelectorAll('article')[hit.seq-source.offset-1]
+              row.classList.add('z-found')
+              row.tabIndex=-1
+              row.focus({preventScroll:true})
+              row.scrollIntoView({block:'center'})
+            }catch(e){if(live(target)){dialog.close();error(e)}}
+          },'',(hit.role==='user'?tr('You','أنت'):source.current.bot.name)+' · '+hit.seq)
+          add(item,'bdi','','',hit.excerpt).dir='auto'
+        }
+        hits.scrollTop=0
+        if(direction)hits.firstElementChild?.focus()
+      }catch(e){if(live(ticket)){dialog.close();error(e)}}
+    }
+    function change(){
+      epoch++
+      clearTimeout(timer)
+      cursors.length=1
+      hits.replaceChildren()
+      feedback.textContent=''
+      newer.disabled=older.disabled=true
+      if(query.value.trim())timer=setTimeout(()=>scan(0),180)
+    }
+    query.oninput=change
+    query.onkeydown=e=>{
+      if(e.isComposing||e.keyCode===229||e.repeat)return
+      if(e.key==='Enter'||e.key==='ArrowDown'){
+        e.preventDefault()
+        hits.firstElementChild?.focus()
+      }
+    }
+    dialog.addEventListener('close',()=>{if(!dialog.open||!query.isConnected){clearTimeout(timer);epoch++}},{once:true})
+    change()
+    query.focus()
+  }
   function threadOptions(){
     const t=state.current
     modal(tr('Chat options','خيارات المحادثة'))
     const input=field(tr('Conversation name','اسم المحادثة'),'input','chatRename',t.title,200)
+    button(dialog,'chatFind',()=>{dialog.close();findTurns()},'',tr('Find in this chat','بحث في هذه المحادثة'),'search')
     const perform=cmd=>{dialog.close();act(cmd)}
     const rename=button(dialog,'chatRenameSave',()=>{if(input.value.trim())perform({op:'rename',title:input.value})},'z-primary',tr('Rename','إعادة تسمية'),'edit')
     input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)rename.click()}
@@ -896,10 +980,11 @@
           const page=await api.run({op:'older',before:source.offset,id:source.current.id,revision:source.revision})
           if(source!==state||busy||!older.isConnected||dialog.open)return
           const bottom=scroll.scrollHeight-scroll.scrollTop
-          source.messages=page.messages.concat(source.messages)
+          source.messages=source.lastSeq?page.messages:page.messages.concat(source.messages)
           source.offset=page.offset
           transcript()
-          scroll.scrollTop=scroll.scrollHeight-bottom
+          controls()
+          scroll.scrollTop=source.lastSeq?scroll.scrollHeight:scroll.scrollHeight-bottom
           messages.querySelector('#chatOlder')?.focus({preventScroll:true})
         }catch(e){if(source===state)error(e)}
         finally{older.disabled=false}
@@ -946,6 +1031,34 @@
       if(lastUser>=0&&(!user||index===state.messages.length-1)){
         const target=lastUser
         button(actions,'',()=>act({op:'retry',index:state.offset+target}),'z-mutate z-retry',tr('Retry in new chat','إعادة المحاولة في محادثة جديدة'),'retry')
+      }
+    }
+    const shown=state.offset+state.messages.length
+    if(!state.running&&shown<state.lastSeq){
+      const source=state
+      const row=add(messages,'div','chatPageControls','studio-actions')
+      const newer=button(row,'chatNewer',()=>move(Math.min(source.lastSeq,shown+50)),'z-mutate',tr('Newer messages','رسائل أحدث'))
+      const latest=button(row,'chatLatest',()=>move(source.lastSeq),'z-mutate',tr('Latest messages','أحدث الرسائل'))
+      async function move(before){
+        newer.disabled=latest.disabled=true
+        try{
+          await flush()
+          if(source!==state||busy||!row.isConnected)return
+          const page=await api.run({op:'older',before,id:source.current.id,revision:source.revision})
+          if(source!==state||busy||!row.isConnected||dialog.open)return
+          source.messages=page.messages
+          source.offset=page.offset
+          transcript()
+          controls()
+          if(before===source.lastSeq)prompt.focus()
+          else{
+            const first=messages.querySelector('article')
+            first.tabIndex=-1
+            first.focus()
+            first.scrollIntoView({block:'start'})
+          }
+        }catch(e){if(source===state)error(e)}
+        finally{newer.disabled=latest.disabled=false}
       }
     }
     stream=null
@@ -1059,6 +1172,12 @@
   }
   window.addEventListener('keydown',e=>{
     if(chat.hidden||e.isComposing||e.keyCode===229)return
+    if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.code==='KeyF'){
+      e.preventDefault()
+      e.stopPropagation()
+      if(!e.repeat)findTurns()
+      return
+    }
     if((e.ctrlKey||e.metaKey)&&e.shiftKey&&!e.altKey&&e.code==='KeyP'){
       e.preventDefault()
       e.stopPropagation()

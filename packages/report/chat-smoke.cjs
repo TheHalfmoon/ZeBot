@@ -45,7 +45,7 @@ module.exports=async function(view,folder,phase){
       recent:get('teamRecent')?.querySelectorAll('button').length,
       strategy:get('teamStrategy')?.value,canStart:get('teamStart')?.disabled===false,
       memory:get('memoryItems')?.textContent,editable:get('memoryText')?.disabled===false,
-      reviewSeq:get('chatDocuments')?.dataset.reviewSeq,documentStatus:get('documentStatus')?.textContent,
+      findHits:get('chatFindHits')?.childElementCount,reviewSeq:get('chatDocuments')?.dataset.reviewSeq,documentStatus:get('documentStatus')?.textContent,
       documentReady:get('documentInsert')?.disabled===false
     }
   })
@@ -1010,6 +1010,14 @@ module.exports=async function(view,folder,phase){
       await original()
       if(!(await state()).model.includes(model))throw Error('Ze changed when creating Atlas')
       record('independent bot selection restored',{model})
+      await dom(()=>window.dispatchEvent(new KeyboardEvent('keydown',{ctrlKey:true,code:'KeyF'})))
+      await fill('chatFindQuery','capital of')
+      await wait('focused conversation search',s=>s.findHits>0)
+      record('focused conversation lookup',{image:await capture('find')})
+      await click('#chatFindHits button:last-child')
+      await wait('jumped to message',s=>!s.dialog&&s.ready)
+      if(!await dom(()=>document.querySelector('#chatMessages .z-found')?.textContent.toLowerCase().includes('capital of')))
+        throw Error('Wrong search destination')
       await fill('chatSearch','capital of')
       await wait('body search',s=>s.threads>0&&s.threads<4)
       if(!await dom(()=>Array.from(document.querySelectorAll('#chatThreads button')).some(b=>b.textContent.startsWith('Smoke original '))))throw Error('Missing content match')

@@ -140,3 +140,9 @@
 #botAllowance summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #botAllowance #botDailyLimit{font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
 #botAllowance #botSaveLimit{margin-top:10px;border-color:var(--line)}
+
+#chatFindHits{display:grid;max-height:48vh;overflow:auto;gap:5px;margin-top:12px;padding:4px}
+#chatFindHits button{display:grid;justify-content:stretch;gap:6px;text-align:start;white-space:normal;padding:12px;border:1px solid var(--line)}
+#chatFindHits bdi{display:block;overflow-wrap:anywhere;font-weight:400;line-height:1.5}
+#chatMessages article.z-found{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+#chatPageControls{justify-content:center;margin-bottom:14px}

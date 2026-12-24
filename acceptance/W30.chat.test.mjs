@@ -246,3 +246,36 @@ test('version restore remains scoped, keeps old chats and cannot resume a disabl
   assert.throws(()=>run('start',{text:'denied'}))
   assert.equal(run('pauseBot',{id,paused:false}).current.disabled,false)
 })
+
+test('W30 finds earlier messages by exact thread and bounds excerpts with exclusive pagination',t=>{
+  const {run,restart}=setup(t)
+  run('configure',route)
+  const turns=Array.from({length:64},(_,i)=>({role:i%2?'assistant':'user',
+    content:i%2?'reply':('ملاحظة '+i+' '+'abc '.repeat(110)+'<marker>')}))
+  const imported=run('import',{data:JSON.stringify({format:'ZeBot.chat.v1',title:'old',draft:'private draft',turns}),
+    id:run('state').current.id})
+  const id=imported.current.id
+  const find=(query,before)=>run('findTurns',{id,query,before})
+  assert.equal(find('private draft').items.length,0)
+  assert.throws(()=>find('  '))
+  assert.throws(()=>find('reply',-1))
+  const first=find('<MARKER>')
+  assert.equal(first.more,true)
+  assert.equal(first.items.length,10)
+  assert.ok(first.items.every(hit=>hit.excerpt.includes('<marker>')&&hit.excerpt.length<=152))
+  const seq=[]
+  let page=first
+  for(;;){
+    seq.push(...page.items.map(item=>item.seq))
+    if(!page.more)break
+    page=find('ملاحظة',page.items.at(-1).seq)
+  }
+  assert.deepEqual(seq,Array.from({length:32},(_,i)=>63-2*i))
+  assert.equal(run('older',{before:25,id}).messages[0].content,turns[0].content)
+  const other=run('new').current.id
+  assert.throws(()=>find('ملاحظة'))
+  assert.deepEqual(run('findTurns',{id:other,query:'ملاحظة'}),{items:[],more:false})
+  run('select',{id})
+  assert.equal(restart().draft,'private draft')
+  assert.equal(find('ملاحظة').items.length,10)
+})
