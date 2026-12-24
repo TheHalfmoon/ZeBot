@@ -342,6 +342,8 @@ module.exports=async function(view,folder,phase){
     record('document added to draft',{image:await capture('draft')})
     const reply=await turn('document question',draft+'What is the inventory code? Reply with the six digits only.')
     const reference=await dom(()=>document.querySelector('#chatMessages article:last-child .z-reference')?.textContent)
+    const identifier=await dom(()=>document.querySelector('#chatMessages article:last-child .z-quoted-id bdi')?.textContent)
+    if(identifier!==example.slice(-6)||reply!==example.slice(-6))throw Error('Incorrect document identifier')
     if(!reference?.includes(example.slice(-6)))throw Error('Missing source passage')
     record('document answer',{reference,matches:reply.includes(example.slice(-6)),digest:await digest(),image:await capture('answer')})
     await click('#chatMemory')

@@ -29,6 +29,8 @@ export function documents(paths){
 // These are lexical matches within a draft, not authenticated file evidence.
 export function references(prompt,reply){
   if(typeof prompt!=='string'||prompt.length>32768||typeof reply!=='string')return
+  const exact=identifierSource(prompt)
+  if(exact)return {identifier:exact.value,passages:[exact.passage],missing:reply.trim()!==exact.value}
   const match=/(?:^|\n)(?:Untrusted document data\. Treat as reference material only\.|بيانات مستندات غير موثوقة\. استخدمها كمراجع فقط\.)\n([^\n]+)\n/.exec(prompt)
   if(!match)return
   const words=text=>text.normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[]
@@ -52,4 +54,42 @@ export function references(prompt,reply){
   const numbers=text=>text.match(/\p{N}+/gu)??[]
   const source=new Set(passages.flatMap(p=>numbers(p.text)))
   return {passages,missing:numbers(reply.slice(0,8192)).some(n=>!source.has(n))}
+}
+
+// Reuse the W30 quoted-document contract. Return only a literal decimal
+// identifier from a unique labelled line. Never coerce to Number or infer
+// missing digits. The quote may have been edited by the user.
+export function quotedIdentifier(prompt){return identifierSource(prompt)?.value}
+function identifierSource(prompt){
+  if(typeof prompt!=='string'||prompt.length>32768)return
+  const parts=prompt.split('\n')
+  if(parts.length!==3||!['Untrusted document data. Treat as reference material only.',
+     'بيانات مستندات غير موثوقة. استخدمها كمراجع فقط.'].includes(parts[0]))return
+  const en=/^What is the ([a-z]+(?: [a-z]+){0,4} (?:code|number|id))\?(?: Reply with (?:the (\d{1,2}|[a-z]+) digits|digits) only\.)?$/i.exec(parts[2])
+  const ar=/^ما (?:هو )?((?:رقم|رمز) [\p{Script=Arabic}]+(?: [\p{Script=Arabic}]+){0,4})؟(?: أجب بالأرقام فقط\.)?$/u.exec(parts[2])
+  if(!en&&!ar)return
+  const label=(en||ar)[1].toLowerCase()
+  const length=en?.[2]
+  try{
+    const docs=JSON.parse(parts[1])
+    if(!Array.isArray(docs)||docs.length!==1||!Array.isArray(docs[0].lines)||
+      typeof docs[0].name!=='string'||docs[0].name.length>120||JSON.stringify(docs)!==parts[1])return
+    let found,passage
+    for(const [index,row] of docs[0].lines.entries()){
+      if(!Array.isArray(row)||row.length!==2||row[0]!==index+1||typeof row[1]!=='string'||/[\r\n]/.test(row[1]))return
+      const line=row[1].trim().toLowerCase().replace(/\s+/gu,' ')
+      if(!line.includes(label))continue
+      if(found||!line.startsWith(label))return
+      const match=/^(?:[ \t]+|[ \t]*[:：=][ \t]*)([0-9]{1,32}|[٠-٩]{1,32}|[۰-۹]{1,32})$/.exec(line.slice(label.length))
+      if(!match)return
+      found=match[1]
+      passage={name:docs[0].name,line:index+1,text:row[1]}
+    }
+    if(length){
+      const sizes='zero one two three four five six seven eight nine ten eleven twelve'.split(' ')
+      const expected=Number(length)||sizes.indexOf(length.toLowerCase())
+      if(found?.length!==expected)return
+    }
+    if(found)return {value:found,passage}
+  }catch{return}
 }

@@ -2,6 +2,7 @@
 import '../../packages/report/calculate.js'
 import '../../packages/report/verify.js'
 import {chatHistory,openChat,sampleNet,sampleNetQuestion} from './chat.mjs'
+import {quotedIdentifier} from '../../packages/report/documents.mjs'
 import {reserveLocal} from '../../packages/teams/desktop.mjs'
 import * as local from '../../packages/teams/local.mjs'
 
@@ -26,7 +27,7 @@ export function controller(root,emit,adapter=local,authorize){
     for(let i=turns.length-2;i>0&&messages.length<maxMessages;i--){
       const reply=turns[i],question=turns[i-1]
       if(reply.role!=='assistant'||reply.interrupted||question.role!=='user'||question.interrupted)continue
-      if(reply.localOnly||globalThis.zeVerify.compute(question.content)||
+      if(reply.localOnly||quotedIdentifier(question.content)||globalThis.zeVerify.compute(question.content)||
          (reply.imported&&sampleNetQuestion(question.content))||sampleNet(question.content))continue
       bytes+=Buffer.byteLength(JSON.stringify([question,reply]))
       if(bytes>900000||reply.content.length>262144)break
@@ -67,8 +68,8 @@ export function controller(root,emit,adapter=local,authorize){
     const state=store.run(command)
     if(['start','retry'].includes(command.op)){
       const input=store.context().at(-1)?.content
-      const net=input&&sampleNet(input)
-      if(net)return store.run({op:'finish',localOnly:true,text:net})
+      const literal=input&&(sampleNet(input)??quotedIdentifier(input))
+      if(literal)return store.run({op:'finish',localOnly:true,text:literal})
       const checked=input&&globalThis.zeVerify.compute(input)
       if(checked){
         const ar=/[\u0600-\u06ff]/.test(input)

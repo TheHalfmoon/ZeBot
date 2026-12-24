@@ -754,6 +754,10 @@
       if(!user&&msg.reference){
         const card=add(row,'aside','','z-reference')
         add(card,'strong','','',tr('Matching lines in your message','سطور مطابقة في رسالتك'))
+        if(msg.reference.identifier){
+          const exact=add(card,'div','','z-quoted-id',tr('Exact value in quoted text · ','القيمة الحرفية في النص المقتبس · '))
+          add(exact,'bdi','','',msg.reference.identifier).dir='ltr'
+        }
         for(const {name,line,text} of msg.reference.passages){
           add(card,'small','','',name+' · '+line).dir='auto'
           add(card,'div','','',text).dir='auto'
