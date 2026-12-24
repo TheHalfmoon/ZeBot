@@ -1,0 +1,19 @@
+✔ W13 desktop requires explicit consent and refuses caller endpoints (5.7639ms)
+✔ W13 immutable source, preview and calculation consent is enforced independently and reset on replacement (3051.3108ms)
+✔ W13 desktop lists one fixed read-only tool and releases only verified minor units (636.0323ms)
+✔ W13 desktop cancellation retains invocation consent and revoke fences old replies through reconnect (1236.7057ms)
+✔ W13 missing isolated stage reports unavailable without trying another transport (0.952ms)
+✔ W13 desktop source review reads one fixed resource and rejects supplied URIs (580.7598ms)
+✔ W13 desktop releases checked source rows and tool totals as one cancellable draft input (627.2269ms)
+✔ W13 checked prompt rejects additional messages and substituted rows (3.0062ms)
+✔ W13 local preview is bilingual, fixture-bound and stops on revoke (569.7855ms)
+✔ W13 English and Arabic checked rows reach W30 exact net verification (721.1913ms)
+✔ W13 connection consent stays with the focused chat, rejects stale commands and does not follow a bot switch (2425.5983ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10115.2539

@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.38-dev
+
+[dae5dc3e](desktop-01438/README.md) passed offscreen history and CI. [735ec37a](desktop-01437/README.md) passed scoped Connections, alias and interrupted validation checks, native binding and strict source parity. [5d93f088](desktop-01436/README.md) restored missing protected data. Use python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --history and repeat without flags for the full five launches. Keep physical and foreground gates open.
+
 # Windows desktop · 0.14.35-dev
 
 [569d9503](desktop-01435/README.md) passed the five launches, focused W30 tests and CI. Rebuild with python -I tools/portable/build.py then run python -I tools/portable/chat.py <package-directory>. Next exercise scoped invoice operations through the desktop SDK.

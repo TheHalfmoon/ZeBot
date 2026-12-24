@@ -1,0 +1,43 @@
+{
+  "phase": "connections",
+  "completed": false,
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T10:18:42.019Z"
+    },
+    {
+      "step": "edited memory duration",
+      "at": "2026-12-24T10:18:46.339Z"
+    },
+    {
+      "step": "stale renderer cleared on focus",
+      "at": "2026-12-24T10:18:46.392Z"
+    },
+    {
+      "step": "full draft retained and memory list refreshed",
+      "at": "2026-12-24T10:18:46.518Z"
+    },
+    {
+      "step": "private memory erasure review",
+      "at": "2026-12-24T10:18:48.650Z"
+    },
+    {
+      "step": "shared memory retained after private erasure",
+      "at": "2026-12-24T10:18:48.697Z"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-24T10:18:49.935Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:18:51.680Z"
+    },
+    {
+      "step": "failure",
+      "at": "2026-12-24T10:18:53.057Z"
+    }
+  ],
+  "failure": "Script failed to execute, this normally means an error was thrown. Check the renderer console for the error."
+}
