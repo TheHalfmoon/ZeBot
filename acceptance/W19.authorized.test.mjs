@@ -105,3 +105,69 @@ test('W19 transient owner loss during inventory withdraws all pending approvals'
   assert.throws(send)
   assert.equal(service.probe(id,'bell').bells,1)
 })
+
+// PD27 reuses the W04 session/grant fixture above and W46 lease revocation.
+// A trusted coordinator withholds the next grant until independent readback.
+test('PD27 interrupted handoff isolates the other seat and requires proof and fresh consent on reconnect',t=>{
+  const a=setup(t), b=setup(t)
+  assert.notEqual(a.scope,b.scope)
+  for(const seat of [a,b])seat.service.consent(seat.id,'bell',true,'g1')
+  const before=a.service.list()[0]
+  const unrelated=b.service.prepare(b.id,'bell')
+  const first=a.service.prepare(a.id,'bell'), pending=a.service.prepare(a.id,'bell')
+  // Drop the reply after the signed operation ran. Do not use it as proof.
+  assert.throws(()=>{first();throw Error('reply lost')},/reply lost/)
+  assert.throws(first,/spent/)
+  a.service.consent(a.id,'bell',false)
+  // Capture the original peer's counter independently of its dropped reply.
+  // Delivery of that observation to the coordinator is delayed until reconnect.
+  const observe=seat=>({scope:seat.scope,...seat.service.list()[0]})
+  const readback=observe(a)
+  a.service.revoke(a.id)
+  assert.deepEqual(a.service.list(),[])
+  a.access.lease.revoke()
+  assert.equal(a.access.sessions.revokeNewGenerations(),1)
+  a.access.connections.close(a.access.connection)
+  assert.equal(unrelated().bells,1)
+  assert.throws(pending)
+
+  const {identity,connections,grants}=a.access
+  const connection=connections.issue(identity.principal,'desktop')
+  const lease=new LeaseWindow()
+  lease.accept(2,1000,5000,1000,0)
+  const sessions=new SessionTable([identity,{...identity,handle:'renewed',generation:'2'}])
+  sessions.importState({revokedGenerations:a.access.sessions.exportState().revokedGenerations})
+  const access={...a.access,connection,lease,sessions}
+  assert.throws(()=>authorizedDevices(access),/denied/)
+  const next=authorizedDevices({...access,identity:{...identity,handle:'renewed'},generation:'2'})
+  t.after(()=>next.close())
+  const replacement=next.register(before.name)
+  assert.equal(replacement.id,a.id)
+  assert.notEqual(replacement.fingerprint,before.fingerprint)
+  assert.throws(()=>next.consent(replacement.id,'bell',true,'g1'),/denied/)
+  const dependent={...grants.get('g1'),id:'g2',scope:replacement.scope,state:'proposed'}
+  grants.importState({...grants.exportState(),grants:[grants.get('g1'),dependent]})
+  function reconcile(observation){
+    if(observation?.scope!==a.scope||observation.fingerprint!==before.fingerprint||
+      observation.bells!==before.bells+1)return false
+    grants.get('g2').state='active'
+    return true
+  }
+  assert.equal(reconcile(undefined),false)
+  assert.equal(reconcile({scope:a.scope,...before}),false)
+  // Same nickname, local number and count, but from the independent seat.
+  assert.equal(reconcile(observe(b)),false)
+  assert.throws(()=>next.consent(replacement.id,'bell',true,'g2'),/denied/)
+  assert.throws(()=>next.prepare(replacement.id,'bell'))
+  assert.equal(next.list()[0].bells,0)
+  assert.equal(b.service.probe(b.id,'bell').bells,2)
+  assert.equal(reconcile(readback),true)
+  assert.throws(()=>next.prepare(replacement.id,'bell'))
+  next.consent(replacement.id,'bell',true,'g2')
+  const step=next.prepare(replacement.id,'bell')
+  assert.throws(pending)
+  assert.equal(step().bells,1)
+  assert.throws(step,/spent/)
+  assert.equal(next.list()[0].bells,1)
+  assert.equal(b.service.list()[0].bells,2)
+})

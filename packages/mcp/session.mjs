@@ -244,7 +244,22 @@ export async function connectPeer(peer,permit,signal){
           if(result?.resultType==='input_required')throw Object.assign(Error('Manual review'),{review:true})
           if(!call.wire)throw Error('Missing dispatch')
         }
-        else if(method==='resources/read')result=await client.readResource({uri:name},options)
+        else if(method==='resources/read'){
+          // AV3-16. Keep C58 readResource output inert. A generic resource
+          // approval cannot release a UI document. UI reads are single-item.
+          const mime='text/html;profile=mcp-app'
+          const descriptor=catalog.get('resources/'+name)
+          const view=/^ui:/i.test(name)
+          if(view!==(descriptor.mimeType===mime))throw Error('Unexpected UI descriptor')
+          result=await client.readResource({uri:name},options)
+          if(view){
+            const [item]=result.contents
+            if(result.contents.length!==1||item.uri!==name||item.mimeType!==mime||
+               typeof item.text!=='string'||'blob' in item)throw Error('Unexpected UI content')
+          }else if(result.contents.some(item=>/^ui:/i.test(item.uri)||item.mimeType?.split(';')[0].trim().toLowerCase()==='text/html')){
+            throw Error('Unexpected UI content')
+          }
+        }
         else result=await client.getPrompt({name,arguments:params},options)
       }catch(error){
         // Reuse refresh's retirement boundary. A rejected transport cannot

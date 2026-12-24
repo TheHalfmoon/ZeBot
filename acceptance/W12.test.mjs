@@ -24,6 +24,29 @@ function setup(t) {
   return {store,config,members,file,backup:join(root,'backup'),replica:join(root,'offline')}
 }
 const note = {source:'report',page:1,text:report[0],expires:50,consent:true,kind:'project'}
+test('W12 audience index rechecks external edits, expiry, erasure and revocation',t=>{
+  let writer
+  t.after(()=>writer?.close())
+  const {store,config,members}=setup(t)
+  writer=new Memory(config)
+  const shared={...note,readers:[peer.subject]}
+  const id=writer.save(owner,shared)
+  assert.equal(store.notify(peer,id),note.text)
+  members.delete(peer.subject)
+  assert.equal(store.notify(peer,id),undefined)
+  members.add(peer.subject)
+  writer.save(owner,note,{id,rev:1})
+  assert.equal(store.notify(peer,id),undefined)
+  const additional=writer.save(owner,shared)
+  assert.equal(store.notify(peer,additional),note.text)
+  writer.erase(owner,additional,1)
+  assert.deepEqual(store.export(peer),[])
+  assert.equal(store.notify(owner,id),note.text)
+  config.time=50
+  assert.deepEqual(store.export(owner),[])
+  config.time=1
+  assert.deepEqual(store.export(owner),[])
+})
 test('W12 a rejected batch restores every earlier fact and tombstone',t=>{
   const {store}=setup(t)
   assert.throws(()=>store.ownerView(owner))
@@ -48,9 +71,9 @@ test('AW12 stale index, pre-delete data restore and offline reconnect',t=>{
   const writer = new Memory(config)
   writer.erase(owner,id,1)
   writer.close()
-  for (const stale of [backup,replica]) {
+  for (const [stale,audienceIndex] of [[backup,false],[replica,true]]) {
     copyFileSync(stale,file)
-    const restored = new Memory(config)
+    const restored = new Memory({...config,audienceIndex})
     try {
       assert.deepEqual(restored.search(owner,'31'),[])
       assert.equal(restored.notify(owner,id),undefined)

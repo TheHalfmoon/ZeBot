@@ -28,7 +28,7 @@ function database(root,name){
 function validate(bot){
   if(!bot||bot.disabled||bot.enabled===false||typeof bot.id!=='string'||!/^[\w-]{1,96}$/.test(bot.id)||
     !['ollama','ollama-local','lmstudio'].includes(bot.provider)||typeof bot.model!=='string'||
-    !/^[\w][\w.:+/@-]{0,255}$/.test(bot.model)||/cloud|ollama\.com|\.\.|:\/\//i.test(bot.model))reject()
+    !/^[\w][\w.:+/@-]{0,255}$/.test(bot.model)||/oskey:|cloud|ollama\.com|\.\.|:\/\//i.test(bot.model))reject()
 }
 
 function windowFor(db){

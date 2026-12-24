@@ -5,6 +5,7 @@
 // bounded streaming (providers.ts readReply) and explicit loopback ports here.
 // The owner must trust the local runtime. Port selection cannot verify its identity.
 import http from 'node:http'
+import {hideSecrets} from '../policy/keyring.ts'
 
 const ports=new Map([['ollama',11434],['ollama-local',11435],['lmstudio',1234]])
 function fail(code='INVALID_RESPONSE'){
@@ -64,7 +65,7 @@ async function request(provider,path,body,signal,consume){
 
 function safeName(name){
   return typeof name==='string' && name.length<=256 && /^[a-z0-9_][a-z0-9_./:@+-]*$/i.test(name) &&
-    !/(?:^|[-.:/@_])cloud(?:$|[-.:/@_])|ollama\.com|\.\./i.test(name)
+    hideSecrets(name)===name && !/oskey:|:\/\/|(?:^|[-.:/@_])cloud(?:$|[-.:/@_])|ollama\.com|\.\./i.test(name)
 }
 function remote(info){
   return !info || typeof info!=='object' || Array.isArray(info) ||

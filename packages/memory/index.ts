@@ -11,6 +11,7 @@ import type {Owner} from '../../apps/owner/index.ts'
 
 type Actor = {workspace:string, subject:string}
 type Settings = {
+  audienceIndex?:boolean
   recoveryOwner?:Actor
   anchor?:{scope:string,store:import('../fencing/anchor.ts').Anchor}
   codec?:ReturnType<typeof factCodec>
@@ -35,6 +36,8 @@ export class Memory {
   #db:DatabaseSync
   #settings:Settings
   #anchor?:Settings['anchor']
+  // Volatile candidate IDs only. Never cache plaintext or authorization.
+  #audiences?:{version:string, ids:Map<string,string[]>}
   constructor(settings:Settings) {
     if (settings.profile!=='synthetic' || !settings.file || !settings.ledger ||
         [settings.file,settings.ledger].some(path=>path.startsWith(':')||path.startsWith('file:'))) deny()
@@ -73,7 +76,7 @@ export class Memory {
     } catch(error) {db.close(); throw error}
   }
 
-  close(){if(this.#db.isOpen) this.#db.close();this.#settings.codec?.close()}
+  close(){this.#audiences=undefined;if(this.#db.isOpen) this.#db.close();this.#settings.codec?.close()}
 
   // Bind the logical deletion ledger, including the high water clock, to
   // an independent W46 store. Never advance it using restored facts.
@@ -86,9 +89,16 @@ export class Memory {
       sha.update(JSON.stringify(row))
     return sha.digest('hex')
   }
-  #transaction<T>(work:(now:number)=>T):T {
+  #transaction<T>(work:(now:number,version?:string)=>T,indexedRead=false):T {
     this.#db.exec('BEGIN IMMEDIATE')
     try {
+      // SQLite data_version detects other connections. Invalidate on every
+      // local mutation as those commits do not change our own data_version.
+      const version=indexedRead?JSON.stringify([
+        this.#db.prepare('PRAGMA main.data_version').get(),
+        this.#db.prepare('PRAGMA guard.data_version').get()
+      ]):undefined
+      if(this.#audiences?.version!==version)this.#audiences=undefined
       const anchor=this.#anchor
       if(anchor&&this.#db.prepare("SELECT 1 FROM guard.sqlite_schema WHERE name='unconfirmed'").get())deny()
       const prior=anchor?this.#head():''
@@ -108,11 +118,12 @@ export class Memory {
         }
         this.#db.exec('COMMIT')
       }
-      const now=reconcile(this.#db,this.#settings.now())
+      const {now,expired}=reconcile(this.#db,this.#settings.now(),!!this.#audiences)
+      if(expired)this.#audiences=undefined
       // A rejected request must not undo observed expiry, even if the clock then rolls back.
       this.#db.exec('SAVEPOINT operation')
       let result:T
-      try { result=work(now) }
+      try { result=work(now,version) }
       catch(error) {
         this.#db.exec('ROLLBACK TO operation')
         commit()
@@ -120,7 +131,7 @@ export class Memory {
       }
       commit()
       return result
-    } catch(error) {if(this.#db.isTransaction) this.#db.exec('ROLLBACK'); throw error}
+    } catch(error) {this.#audiences=undefined;if(this.#db.isTransaction) this.#db.exec('ROLLBACK'); throw error}
   }
   #member(actor:Actor){
     return identifier(actor.workspace) && identifier(actor.subject) && this.#settings.active(actor)===true
@@ -197,11 +208,35 @@ export class Memory {
     return !!this.#db.prepare(`SELECT 1 FROM guard.head h WHERE h.digest IS NOT NULL
       AND NOT EXISTS (SELECT 1 FROM facts f WHERE f.id=h.id AND f.rev=h.rev) LIMIT 1`).get()
   }
-  #records(actor:Actor){
-    return this.#db.prepare('SELECT id,rev,payload FROM facts ORDER BY rowid').all().flatMap(row=>{
-      const {readers,workspace,subject,...record}=this.#decode(row)
-      return workspace===actor.workspace && readers.includes(actor.subject)?[record]:[]
-    })
+  #records(actor:Actor,version?:string){
+    const result:Omit<Fact,'readers'|'workspace'|'subject'>[]=[]
+    const scope=(workspace:string,reader:string)=>JSON.stringify([workspace,reader])
+    const collect=({readers,workspace,subject,...record}:Fact)=>{
+      if(workspace===actor.workspace&&readers.includes(actor.subject))result.push(record)
+    }
+    if(version&&this.#audiences){
+      const find=this.#db.prepare(`SELECT f.id,f.rev,f.payload FROM facts f
+        JOIN guard.head h ON h.id=f.id AND h.rev=f.rev
+        WHERE f.id=? AND h.digest=checksum(f.payload)`)
+      for(const id of this.#audiences.ids.get(scope(actor.workspace,actor.subject))??[]){
+        const row=find.get(id)
+        if(row)collect(this.#decode(row))
+      }
+    }else{
+      const ids=new Map<string,string[]>()
+      for(const row of this.#db.prepare('SELECT id,rev,payload FROM facts ORDER BY rowid').iterate()){
+        const fact=this.#decode(row)
+        if(version)for(const reader of fact.readers){
+          const key=scope(fact.workspace,reader)
+          const list=ids.get(key)??[]
+          list.push(fact.id)
+          ids.set(key,list)
+        }
+        collect(fact)
+      }
+      if(version)this.#audiences={version,ids}
+    }
+    return result
   }
   ownerView(actor:Actor){
     return this.#transaction(()=>{
@@ -275,10 +310,10 @@ export class Memory {
     })
   }
   export(actor:Actor) {
-    return this.#transaction(()=>{
+    return this.#transaction((_,version)=>{
       if(!this.#member(actor)) return []
-      return this.#records(actor)
-    })
+      return this.#records(actor,version)
+    },this.#settings.audienceIndex!==false)
   }
   search(actor:Actor,query:string) {
     const key=foldQuote(query).trim()

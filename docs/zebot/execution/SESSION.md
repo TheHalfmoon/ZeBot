@@ -1,3 +1,7 @@
+# Windows 0.14.45-dev · [local checks](desktop-01445/README.md)
+
+W12 indexed recall, W13 inert UI resource validation, W19 PD27 and W46 checked transfer. Follow with detached full regression, packaged --missing-memory / --partial-memory, strict parity and review. W05 CI P2 miss retained. W04-R10 and W05-R12 remain open.
+
 # Windows 0.14.44-dev · [549 clean tests](desktop-01444/README.md)
 
 [W18](evidence/W18/README.md) and [W31](evidence/W31/README.md) passed synthetic gates at a36a509a8a0788c57d4ac38d89530881fda55adf. No additional order has all dependencies. Continue W12, W13, W19 and W46. Run node --test --test-concurrency=1 "acceptance/W12*.test.mjs" "acceptance/W13*.test.mjs" "acceptance/W19*.test.mjs" "acceptance/W46*.test.mjs" with the staged SDK. Keep W04-R10, W05-R12, live credentials and physical qualification open.

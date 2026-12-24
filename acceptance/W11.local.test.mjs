@@ -28,7 +28,7 @@ async function fixture(t,mode={}){
     }
     const json=value=>res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(value))
     if(req.url==='/api/tags') return json({models:[...(mode.entries??[{name:model,model}]),{name:'gpt:cloud'},
-      {name:'gpt:20b-cloud'},{name:'alias',remote_host:'remote'},{name:'other',remote_model:'hidden'}]})
+      {name:'oskey:demo'},{name:'http://invalid'},{name:'gpt:20b-cloud'},{name:'alias',remote_host:'remote'},{name:'other',remote_model:'hidden'}]})
     if(req.url==='/api/show') return json({model_info:{},remote_host:mode.remote?'remote':''})
     if(req.url==='/v1/models') return json({data:mode.entries??[{id:model}]})
     if(req.url==='/unexpected') return res.writeHead(403).end()
@@ -87,6 +87,7 @@ test('W11 blocks remote aliases, redirects, unknown routes and unsolicited model
   const {seen}=await fixture(t,mode)
   await assert.rejects(models('https://example.invalid'),{code:'INVALID_REQUEST'})
   await assert.rejects(generate({...input,model:'gpt:cloud'}),{code:'MODEL_UNAVAILABLE'})
+  await assert.rejects(generate({...input,model:'oskey:demo'}),{code:'MODEL_UNAVAILABLE'})
   await assert.rejects(generate({...input,model:'absent'}),{code:'MODEL_UNAVAILABLE'})
   await assert.rejects(generate(input),{code:'MODEL_UNAVAILABLE'})
   mode.redirect=true

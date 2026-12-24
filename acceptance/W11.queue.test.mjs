@@ -83,7 +83,12 @@ test('W11 P6 four active bots and 100 waiting jobs preserve stop priority and FI
   assert.ok(p95<=250)
 })
 
-test('PB18–22 four 30-unit children share 100, release one redacted reply and deny sibling facts',async t=>{
+// PB17. Reuse the W12 synthetic SQLite owner and deletion ledger.
+import {Memory} from '../packages/memory/index.ts'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+test('PB17–22 four 30-unit children share 100, release one redacted reply and deny sibling facts',async t=>{
   const db=new DatabaseSync(':memory:'),seen=[],released=[]
   t.after(()=>db.close())
   const server=createServer(async(req,res)=>{
@@ -106,6 +111,15 @@ test('PB18–22 four 30-unit children share 100, release one redacted reply and 
   const {id,revision}=rosters({op:'rosterSave',title:'Review',ids:children,lead:'a',paused:[]},local)
   const post=(text,recipients)=>messages({op:'messagePost',id,revision,text,recipients},local)
   const shared=post('Review approved sample',children),privateNote=post('sibling-only marker',['d'])
+  const root=mkdtempSync(join(tmpdir(),'zebot-pb17-'))
+  const memory=new Memory({profile:'synthetic',file:join(root,'data'),ledger:join(root,'ledger'),
+    now:()=>1,active:({subject})=>['alice',...children].includes(subject),source:()=>privateNote.text})
+  t.after(()=>{memory.close();rmSync(root,{recursive:true,force:true})})
+  memory.save({workspace:'office',subject:'alice'},{kind:'project',source:'note',page:1,text:privateNote.text,
+    consent:true,readers:['d'],expires:100})
+  const recall=subject=>memory.summary({workspace:'office',subject})
+  assert.equal(recall('d'),privateNote.text)
+  for(const subject of ['a','b','c'])assert.equal(recall(subject),'')
   const context=(bot,seq)=>messages({op:'messageContext',id,revision,recipients:[bot],seqs:[seq]},local)
   assert.throws(()=>context('a',privateNote.seq),{code:'STALE_TEAM'})
   const identity={handle:'session',principal:'alice',channel:'desktop',workspace:'office',
@@ -117,7 +131,7 @@ test('PB18–22 four 30-unit children share 100, release one redacted reply and 
     ring:new Keyring(['app',...bots.map(b=>b.id)].map(id=>({ref:'oskey:'+id,owner:'alice',locked:false}))),
     currentEpoch:()=> '1',available:()=>bots.map(b=>b.selection),configure:(_,bot,r)=>r.instanceId===bot,
     permit:(_,q)=>q.evidence.length===0,key:()=> 'synthetic-only',
-    prompt:input=>({text:context(input.bot,shared.seq)[0].text,reservedInput:10}),
+    prompt:input=>({text:context(input.bot,shared.seq)[0].text+recall(input.bot),reservedInput:10}),
     release:(_,text)=>{released.push(text);return 'approved'}
   }))
   t.after(()=>queue.close())

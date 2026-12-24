@@ -7,8 +7,9 @@ import {connectPeer} from '../packages/mcp/session.mjs'
 
 // W13.test.mjs httpPeer/retryPeer, with a finite modern SDK event stream.
 const uri='synthetic://local/report'
+const ui='ui://local/report.html',html='text/html;profile=mcp-app'
 const staged={skip:!process.env.ZEBOT_MCP_STAGE}
-async function resources(t,{subscribe=true,duplicate=false,mismatch=false}={}){
+async function resources(t,{subscribe=true,duplicate=false,mismatch=false,view=false}={}){
   const token=randomUUID(),profile='2026-07-28',methods=[]
   const opened=Promise.withResolvers()
   const web=createServer(async(req,res)=>{
@@ -24,7 +25,15 @@ async function resources(t,{subscribe=true,duplicate=false,mismatch=false}={}){
         jsonrpc:'2.0',id,result:{resultType:'complete',ttlMs:0,cacheScope:'private',
           _meta:{'io.modelcontextprotocol/serverInfo':{name:'resources',version:'1'}},...data}}))
       if(method==='server/discover')return send({supportedVersions:[profile],capabilities:{resources:{subscribe}}})
-      if(method==='resources/list')return send({resources:[{uri,name:'Report'}]})
+      if(method==='resources/list')return send({resources:[{uri,name:'Report'},
+        ...(view?[{uri:ui,name:'summary',mimeType:html}]:[])]})
+      if(view&&method==='resources/read'&&params.uri===(['variant','unsolicited'].includes(view)?uri:ui)){
+        const item={uri:ui,mimeType:html,text:'<p>Report preview</p>'}
+        if(view==='variant')Object.assign(item,{uri,mimeType:'Text/HTML; profile="mcp-app"'})
+        if(view==='swap')item.uri=uri
+        if(view==='mime')item.mimeType='text/plain'
+        return send({contents:view==='extra'?[item,{uri,text:'unrequested'}]:[item]})
+      }
       if(method==='resources/templates/list'){
         const first=!params.cursor
         const name=first||duplicate?'reports':'notes'
@@ -43,6 +52,34 @@ async function resources(t,{subscribe=true,duplicate=false,mismatch=false}={}){
   t.after(()=>{web.close();web.closeAllConnections()})
   return {peer:{kind:'http',profile,endpoint:'http://127.0.0.1:'+web.address().port+'/mcp',token},methods,opened:opened.promise}
 }
+
+test('AV3-16 UI resource discovery grants no reads, tools, prompts or events',staged,async t=>{
+  const {peer,methods}=await resources(t,{view:true,subscribe:false})
+  let allowView=false
+  const session=await connectPeer(peer,(op,name)=>op!=='resources/read'||(allowView&&name===ui))
+  t.after(()=>session.close())
+  const catalog=session.discover()
+  assert.deepEqual(Object.keys(catalog),['resources/'+uri,'resources/'+ui])
+  assert.equal(catalog['resources/'+ui].mimeType,html)
+  await assert.rejects(session.invoke('resources/read',ui),/Denied/)
+  allowView=true
+  await assert.rejects(session.invoke('resources/read',uri),/Denied/)
+  await assert.rejects(session.invoke('tools/call','summary'),/Undiscovered/)
+  await assert.rejects(session.invoke('prompts/get','summary'),/Undiscovered/)
+  await assert.rejects(session.waitForResource(ui),/Unsupported/)
+  const result=await session.invoke('resources/read',ui)
+  assert.deepEqual(result.contents,[{uri:ui,mimeType:html,text:'<p>Report preview</p>'}])
+  assert.deepEqual(methods.filter(m=>m!=='server/discover'&&m!=='resources/list'),['resources/read'])
+})
+
+for(const view of ['swap','mime','extra','unsolicited','variant'])test('AV3-16 rejects UI resource '+view,staged,async t=>{
+  const {peer,methods}=await resources(t,{view,subscribe:false})
+  const session=await connectPeer(peer,()=>true)
+  t.after(()=>session.close())
+  await assert.rejects(session.invoke('resources/read',['variant','unsolicited'].includes(view)?uri:ui),{code:'UNKNOWN'})
+  assert.equal(session.health().state,'unavailable')
+  assert.equal(methods.filter(m=>m==='resources/read').length,1)
+})
 
 test('W13 paginated template metadata does not confer access to expanded URIs',staged,async t=>{
   const {peer,methods}=await resources(t,{subscribe:false})

@@ -1,0 +1,18 @@
+✔ W12 audience index rechecks external edits, expiry, erasure and revocation (96.1173ms)
+✔ W12 a rejected batch restores every earlier fact and tombstone (76.9412ms)
+✔ AW12 stale index, pre-delete data restore and offline reconnect (99.4618ms)
+✔ PI source, consent, private scope, correction, revocation and retention (77.4506ms)
+✔ reject a bare password selected from a credential-bearing page (19.5846ms)
+✔ PN12 retrieve ten private facts (87.6225ms)
+✔ E06 Nod personal secret controls (0.5434ms)
+✔ W12 independent head refuses restoration of both pre-delete files, lost anchor and scope substitution (73.2071ms)
+✔ W12 independent head preserves observed expiry on a rejected operation (55.6882ms)
+✔ W12 failed external expiry commit fences the local profile across clock reversal and reopen (50.7027ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 650.4856

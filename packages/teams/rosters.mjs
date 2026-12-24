@@ -23,7 +23,7 @@ function bindings(ids,bots,code){
       typeof b.name!=='string'||!b.name.trim()||b.name.length>80||
       typeof b.instructions!=='string'||b.instructions.length>8192||
       !['ollama','ollama-local','lmstudio'].includes(b.provider)||typeof b.model!=='string'||
-      !/^[\w][\w.:+/@-]{0,255}$/.test(b.model)||/cloud|ollama\.com|\.\.|:\/\//i.test(b.model))reject(code)
+      !/^[\w][\w.:+/@-]{0,255}$/.test(b.model)||/oskey:|cloud|ollama\.com|\.\.|:\/\//i.test(b.model))reject(code)
     return hash('sha256',JSON.stringify([b.id,b.name,b.instructions,b.provider,b.model]))
   })
 }

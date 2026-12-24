@@ -113,7 +113,7 @@ test('Shared witness serializes competing snapshots and isolates workspaces',t=>
 
 import {cpSync,mkdirSync} from 'node:fs'
 import {openOwner} from '../apps/owner/index.ts'
-import {advanceSnapshot,ownerSnapshot} from '../packages/fencing/snapshot.ts'
+import {advanceMemory,advanceSnapshot,ownerSnapshot} from '../packages/fencing/snapshot.ts'
 
 test('AW46 whole W05 rollback cannot sign over a newer image at any transfer cut',t=>{
   const f=setup(t)
@@ -277,7 +277,32 @@ function dispatchFixture(t,expire=false){
     const command={op:'settle',digest:ownerSnapshot(options,f.workspace)}
     return settleSnapshot(authority,options,state,seen,proof??sign(null,Buffer.from(statement(state,command)),pair.privateKey))
   }
-  return {dispatch,sends,action,initial,authority,approve,observation,reconcile,settle,elapse(ms){offset=ms},restore(){
+  return {dispatch,sends,action,initial,authority,approve,observation,reconcile,settle,
+    retryCurrent(){
+      const current=authority.read(f.workspace)
+      const proof=sign(null,Buffer.from(statement(current,action)),pair.privateKey)
+      return dispatchSnapshot(authority,options,current,action,proof,effect=>sends.push(effect.id))
+    },
+    narrow(kind){
+      let command
+      if(kind==='freeze'){
+        const target=generateKeyPairSync('ed25519').publicKey.export({format:'der',type:'spki'}).toString('base64')
+        command={op:'freeze',target}
+      }else{
+        const gate=openOwner(options)
+        try{
+          if(kind==='disable')assert.ok(gate.revokeGrant(f.grant.id).ok)
+          else {
+            assert.ok(gate.stop(f.command.run,kind).ok)
+            if(kind==='correction')assert.ok(gate.submit({principal:f.principal,channel:f.channel,
+              originalId:'replacement',commandId:'corrected',content:'review only',run:'updated'}).ok)
+          }
+        }finally{gate.close()}
+        command={op:'checkpoint',digest:ownerSnapshot(options,f.workspace)}
+        assert.notEqual(command.digest,initial.digest)
+      }
+      return authority.advance(initial,command,approve(command))
+    },elapse(ms){offset=ms},restore(){
     authority.close()
     authority=new Continuity(database,secret,anchor)
     rmSync(folder,{recursive:true,force:true})
@@ -508,3 +533,53 @@ for(const scenario of ['approved','revoke','cancel','abort','bad signature']){
     }else assert.deepEqual(authority.read(workspace),pending)
   })
 }
+
+for(const kind of ['stop','correction','disable','freeze']){
+  test('Q27 W46 same-epoch rollback after '+kind+' cannot revive queued effect',t=>{
+    const x=dispatchFixture(t)
+    x.elapse(5)
+    const acknowledged=x.narrow(kind)
+    assert.equal(acknowledged.epoch,x.initial.epoch)
+    x.elapse(0)
+    assert.deepEqual(x.restore(),acknowledged)
+    assert.throws(()=>x.dispatch(),/stale|mismatch|fenced/)
+    assert.deepEqual(x.sends,[])
+    assert.deepEqual(x.restore(),acknowledged)
+    assert.throws(()=>x.dispatch(),/stale|mismatch|fenced/)
+    assert.throws(()=>x.retryCurrent(),/mismatch|fenced/)
+    assert.deepEqual(x.sends,[])
+  })
+}
+
+// Adapt W12 AW12 with the Nod E06 synthetic report and surviving
+// erasure ledger. See packages/memory/NOD-LICENSE.txt and NOD-NOTICE.txt.
+import {Memory} from '../packages/memory/index.ts'
+test('Q01 W46 erasing a fact invalidates the passive copy before release',t=>{
+  const f=setup(t)
+  const {report,owner}=JSON.parse(readFileSync('fixtures/W12.json','utf8'))
+  const store=new Memory({profile:'synthetic',file:f.path+'.facts',ledger:f.path+'.ledger',now:()=>1,
+    active:({subject})=>subject==='alice',source:(_,ref,page)=>ref==='report'?report[page-1]:undefined})
+  try{
+    const note={source:'report',page:1,text:report[0],expires:50,consent:true,kind:'project'}
+    const gone=store.save(owner,note)
+    const kept=store.save(owner,{...note,page:2,text:report[1]})
+    const capture=()=>store.export(owner)
+    const checkpoint=(state,copy)=>f.move(state,{op:'checkpoint',digest:hash('sha256',JSON.stringify(copy))})
+    const passive=capture()
+    const frozen=f.move(checkpoint(f.initial,passive),{op:'freeze',target:f.key(f.next)})
+    store.erase(owner,gone,1)
+    const updated=capture()
+    assert.deepEqual(updated.map(x=>x.id),[kept])
+    const transfer=(state,command,pair)=>advanceMemory(f.witness,state,command,
+      sign(null,Buffer.from(statement(state,{op:command.op})),pair.privateKey))
+    assert.throws(()=>transfer(frozen,{op:'release',capture},f.old),/memory snapshot mismatch/)
+    const revised=checkpoint(frozen,updated)
+    assert.throws(()=>f.move(frozen,{op:'release'}),/stale/)
+    const released=transfer(revised,{op:'release',capture},f.old)
+    assert.throws(()=>transfer(released,{op:'accept',incoming:passive},f.next),/memory snapshot mismatch/)
+    const active=transfer(released,{op:'accept',incoming:updated},f.next)
+    assert.notEqual(active.digest,hash('sha256',JSON.stringify(passive)))
+    assert.equal(active.digest,hash('sha256',JSON.stringify(updated)))
+    assert.equal(store.notify(owner,gone),undefined)
+  }finally{store.close()}
+})

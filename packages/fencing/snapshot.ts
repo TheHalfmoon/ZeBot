@@ -281,3 +281,18 @@ export function settleSnapshot(authority:Continuity,image:Image,expected:Checkpo
   const {digest}=inspectSnapshot(image,state.workspace,state.pendingEffect,structuredClone(observed))
   return authority.advance(state,{op:'settle',digest},signature)
 }
+
+// Q01. Same signed checkpoint protocol as advanceSnapshot. The trusted
+// coordinator must exclusively own the memory writer across the handoff.
+// The release side always re-reads the scoped export. Validate the actual
+// incoming copy independently before admitting the new owner.
+export function advanceMemory(authority:Continuity,expected:Checkpoint,
+  transfer:{op:'release',capture:()=>unknown[]}|{op:'accept',incoming:unknown[]},signature:Uint8Array){
+  const state=structuredClone(expected)
+  const op=transfer.op
+  if(op!=='release'&&op!=='accept')throw Error('invalid handoff')
+  const copy=structuredClone(transfer.op==='release'?transfer.capture():transfer.incoming)
+  if(!Array.isArray(copy)||hash('sha256',JSON.stringify(copy))!==state.digest)
+    throw Error('memory snapshot mismatch')
+  return authority.advance(state,{op},signature)
+}

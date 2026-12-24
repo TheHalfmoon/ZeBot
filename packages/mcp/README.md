@@ -38,6 +38,10 @@ If the SDK rejects an operation after dispatch, the connection is retired and th
 
 The local Streamable HTTP adapter applies W11's 1 MiB limit to each entire HTTP response, including chunked data, as chunks pass to the SDK parser. Earlier chunks can arrive before a later chunk exceeds the limit. Both the content length hint and the delivered bytes are checked. Long event streams may exhaust the limit and require an explicit reconnect. This limit does not cover arbitrary stdio peers. Only the pinned local stdio programs are supported.
 
+## UI resource fixture
+
+AV3-16 extends the existing modern loopback peer in acceptance/W13.resources.test.mjs and the C58 Client.readResource path in session.mjs. The fixture lists a ui:// document alongside an ordinary report without advertising tools, prompts or subscriptions. Only an independently approved read of that exact UI URI can return its single text item with the advertised text/html;profile=mcp-app type. Substitution, extra items and unsolicited UI responses retire the channel. Treat all returned markup as untrusted data. The fixture does not render HTML, execute scripts or authorize a UI bridge.
+
 ## Private invoice gateway
 
 The owner can use openInvoiceGateway with a separate inbound grant ID, its existing authenticated access and one fixed report_net selection. Both grants must be direct and active. invoiceGatewayScope binds the session, generation, channel and exact report inputs under a separate inbound scope. The native owner must approve each policy decision. Keep both access and the linked transport inside that owner's trust boundary.

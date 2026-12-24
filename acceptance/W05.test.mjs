@@ -1132,7 +1132,7 @@ test('W05 reports a compensation refused when continuity is lost and keeps its a
   gate.close()
 })
 
-test('W05 measures durable acknowledgement against the P2 budget', () => {
+test('W05 measures durable acknowledgement against the P2 budget', t => {
   const place = workspace()
   const gate = open(place)
   prepare(gate)
@@ -1144,6 +1144,7 @@ test('W05 measures durable acknowledgement against the P2 budget', () => {
   }
   samples.sort((a, b) => a - b)
   const p95 = samples[Math.ceil(0.95 * samples.length) - 1]
+  t.diagnostic('W05 P2 ordered durable acknowledgement ms '+JSON.stringify(samples.map(ms=>Number(ms.toFixed(3)))))
   assert.ok(p95 <= 100, `durable acknowledgement p95 ${p95} ms`)
   gate.close()
   const start = performance.now()
