@@ -552,7 +552,8 @@
         "desktop-01420/README.md",
         "desktop-01420/draft.txt",
         "desktop-01422/README.md",
-        "desktop-01424/README.md"
+        "desktop-01424/README.md",
+        "desktop-01427/README.md"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
@@ -718,7 +719,8 @@
         "desktop-01413/README.md",
         "desktop-01416/README.md",
         "desktop-01422/README.md",
-        "desktop-01424/README.md"
+        "desktop-01424/README.md",
+        "desktop-01427/README.md"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
@@ -1518,7 +1520,8 @@
         "desktop-01420/README.md",
         "desktop-01421/README.md",
         "desktop-01422/README.md",
-        "desktop-01423/README.md"
+        "desktop-01423/README.md",
+        "desktop-01427/README.md"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],

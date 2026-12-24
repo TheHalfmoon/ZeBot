@@ -1,6 +1,6 @@
 # Windows desktop · 0.14.27-dev
 
-On codex/zebot-engineering, PR 1, [688f46c7](desktop-01427/README.md) passed packaged connection isolation and cancellation. Preserve the [0.14.26 failure](desktop-01426/README.md) and [0.14.25 MCP retry and timing evidence](desktop-01425/README.md). Use python -I tools/portable/build.py and python -I tools/portable/chat.py <package-directory> --connections. Run the same command without the last flag for the complete five-phase sequence. [Six active orders](status.json) retain their gates. Continue the provider session binding, durable document cursor, negotiated resource capabilities, recovery, consent and privacy obligations.
+On codex/zebot-engineering, PR 1, [688f46c7](desktop-01427/README.md) passed packaged connection isolation, cancellation and the five-launch sequence on retry. Initial local model discovery failure retained with unknown cause. Preserve the [0.14.26 failure](desktop-01426/README.md) and [0.14.25 MCP retry and timing evidence](desktop-01425/README.md). Use python -I tools/portable/build.py and python -I tools/portable/chat.py <package-directory> --connections. Run the same command without the last flag for the complete five-phase sequence. [Six active orders](status.json) retain their gates. Continue the provider session binding, durable document cursor, negotiated resource capabilities, recovery, consent and privacy obligations.
 
 # Windows desktop · 0.14.25-dev
 

@@ -1,6 +1,8 @@
 # Windows 0.14.27 connection consent
 
-688f46c78518b84544c48d6257880c2058fa52d4 passed the report workflow, all 2,424 package hashes, [standalone connection launch](chat-connections.json) and [GitHub intake](https://github.com/TheHalfmoon/ZeBot/actions/runs/51553591028). Run python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --connections. [0.14.24](../desktop-01424/README.md) remains the most recent full five-phase run.
+688f46c78518b84544c48d6257880c2058fa52d4 passed the report workflow, all 2,424 package hashes, [standalone connection launch](chat-connections.json) and [GitHub intake](https://github.com/TheHalfmoon/ZeBot/actions/runs/51553591028). Run python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --connections. The [first full attempt](discovery-failure.json) stopped at local model discovery. The endpoint subsequently listed both models. The failure code was lost in the picker, so its cause is unknown. A fresh profile passed all five launches without code changes. Omit --connections to reproduce.
+
+[first](../desktop-01427-full/chat-first.json) · [reopen](../desktop-01427-full/chat-reopen.json) · [connections](../desktop-01427-full/chat-connections.json) · [deleted](../desktop-01427-full/chat-deleted.json) · [resume](../desktop-01427-full/chat-resume.json)
 
 The worker now scopes session-only consent to the focused conversation, bot and route. It reuses W19 revision checks and W11 live document challenges. A draft edit leaves the permission intact. Switching to a [new conversation](chat-connections-scope.png) ends access. The owner rechecks authorization and invalidates pending replies when consent changes, including after the SDK returns.
 
