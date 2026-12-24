@@ -1,0 +1,63 @@
+{
+  "phase": "resume",
+  "started": "2026-12-24T08:47:48.590Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T08:47:49.368Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "review before resumption",
+      "at": "2026-12-24T08:47:51.751Z",
+      "review": "Resume unfinished workCompleted replies will be reused. New local requests may consume additional units. Review the task below. Pending calls · 3 · Ze · Ollama · 11435 · qwen2.5-coder:1.5b / Atlas · Ollama · 11435 · llama3.2:3b / Ze · Ollama · 11435 · qwen2.5-coder:1.5bAtlas · Ollama · 11435 · llama3.2:3b · Shared with the lead · Move the review to Sunday.Only shared corrections and replies reach the lead · Ze · Ollama · 11435 · qwen2.5-coder:1.5bConfirm and resume",
+      "image": "chat-resume-resume.png"
+    },
+    {
+      "step": "revised task completed",
+      "at": "2026-12-24T08:48:05.524Z",
+      "steps": [
+        {
+          "name": "Ze",
+          "model": "Contributor · Ollama · 11435 · qwen2.5-coder:1.5b · Reserved units 4998 · 1321 ms · Independently check for errors, risks and unsupported assumptions.",
+          "status": "Done",
+          "response": "Remember to review the latest project updates and discuss any significant changes with the team."
+        },
+        {
+          "name": "Atlas",
+          "model": "Contributor · Ollama · 11435 · llama3.2:3b · Reserved units 2588 · 6509 ms · Move the review to Sunday.",
+          "status": "Done",
+          "response": "Move the weekly review to Sunday to maintain consistency and ensure everyone has a chance to prepare and reflect on the week's progress."
+        },
+        {
+          "name": "Ze",
+          "model": "Lead · Ollama · 11435 · qwen2.5-coder:1.5b · Reserved units 2984 · 3174 ms",
+          "status": "Done",
+          "response": "Move the weekly review to Sunday to maintain consistency and ensure everyone has a chance to prepare and reflect on the week's progress."
+        }
+      ],
+      "answer": "Move the weekly review to Sunday to maintain consistency and ensure everyone has a chance to prepare and reflect on the week's progress.",
+      "shown": "Check the answer against this change · Shared with the lead · AtlasMove the review to Sunday.",
+      "mentionsSunday": true,
+      "image": "chat-resume-revised.png"
+    },
+    {
+      "step": "local arithmetic",
+      "at": "2026-12-24T08:48:05.616Z",
+      "prompt": "17 + 25",
+      "answer": "42\nZe Verify · 17 + 25",
+      "interrupted": false,
+      "firstTextMs": 73,
+      "elapsedMs": 77,
+      "observedStreaming": false,
+      "threads": 9
+    },
+    {
+      "step": "verified chat result",
+      "at": "2026-12-24T08:48:07.862Z",
+      "image": "chat-resume-calculator.png"
+    }
+  ],
+  "completed": true
+}

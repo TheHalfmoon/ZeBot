@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.23-dev
+
+[0.14.23](desktop-01423/README.md) passed all five packaged launches and exact document extraction. [0.14.22](desktop-01422/README.md) has detached Windows evidence for 399 workspace and 12 historical checks. The two counts refer to the earlier revision. Continue W12 partial-restore qualification, W11 owner identity and W46 live report admission on codex/zebot-engineering. The [order ledger](status.json) preserves all other prerequisites.
+
 # Windows desktop · 0.14.22-dev
 
 Branch codex/zebot-engineering, PR 1. [Application 14a3b6c8](desktop-01422/README.md) passed the five packaged workflows after the [0.14.21 streaming observation failure](desktop-01421/README.md). The document answer omitted one digit despite the correct source warning. Require an exact answer in the next build. Test revision b3694d47 adds W13 bilingual verification. Reproduce via python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory>. [Six order checklists](status.json) include the original conditions, missing evidence and downstream dependencies. None of the other blocked orders has all prerequisites. Preserve existing gates.
