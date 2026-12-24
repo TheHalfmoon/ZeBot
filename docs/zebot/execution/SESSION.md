@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.30-dev
+
+[95f5b832](desktop-01430/README.md) passed all five launches, Quick Actions and CI. Build with python -I tools/portable/build.py and reproduce with python -I tools/portable/chat.py <package-directory>. Next verify protected memory repair with the additional --partial-memory run in a disposable profile. Keep all six orders active.
+
 # Owner recovery · 8d4c939e
 
 [Approved report path](desktop-01429-fence/README.md) passed 448 clean Windows checks. Keep the production admission closed. [Quick Actions source](https://github.com/TheHalfmoon/ZeBot/commit/95f5b8327757a0bbd51ca8dc2edd29233dc7d28a) passed bilingual VM checks. Rebuild from that commit and verify with the portable commands below.

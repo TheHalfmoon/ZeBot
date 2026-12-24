@@ -1531,7 +1531,8 @@
         "desktop-01423/README.md",
         "desktop-01427/README.md",
         "desktop-01428/README.md",
-        "desktop-01429/README.md"
+        "desktop-01429/README.md",
+        "desktop-01430/README.md"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],
@@ -1548,7 +1549,7 @@
         "accept": "Switch from Arabic to English halfway through an upload, resume at seq 12 and retain one attachment and original thread.",
         "negative": "controller offline during correction",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
-        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard. Desktop SQLite checkpoints selection progress, language and retained indexes by thread. Re-selection requires matching serialized files. Draft insertion and cursor retirement share a transaction. Packaged review resumes without a removed invoice.",
+        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard. Desktop SQLite checkpoints selection progress, language and retained indexes by thread. Re-selection requires matching serialized files. Draft insertion and cursor retirement share a transaction. Packaged review resumes without a removed invoice. Bilingual Quick Actions reuses report palette controls and preserves conversation search.",
         "missingImplementation": "Recover offline corrections and image attachments. The native selector still returns a bounded whole selection before review blocks.",
         "missingIntegration": "Connect pending corrections to the desktop recovery flow and qualify multi-view attachment state.",
         "missingVerification": "Exercise native picker, mid-transfer process interruption in packaged UI, offline correction, rollback and keyboard behavior. Real worker restart at sequence 12 passed.",
