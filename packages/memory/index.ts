@@ -26,6 +26,7 @@ type Note = {
 }
 type Fact = Note & Version & Actor & {readers:string[],offset:number}
 const checksum = (value:string)=>createHash('sha256').update(value).digest('hex')
+export const factsSchema='CREATE TABLE facts(id TEXT PRIMARY KEY, rev INTEGER, payload TEXT) STRICT'
 const identifier = (s:string)=>typeof s==='string' && /^[\w-]{1,80}$/.test(s) && !unsafe(s)
 const credentialLabel = /\b(?:bearer|basic|password|token|api[-_ ]?key|secret|authorization|cookie|credential)\b/i
 function deny():never {throw Error('memory denied')}
@@ -50,7 +51,7 @@ export class Memory {
       db.function('checksum',{deterministic:true},v=>checksum(String(v)))
       db.exec('PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL; PRAGMA guard.synchronous=FULL; PRAGMA secure_delete=ON')
       if(fresh) db.exec(
-        'BEGIN IMMEDIATE; CREATE TABLE facts(id TEXT PRIMARY KEY, rev INTEGER, payload TEXT) STRICT; '+
+        'BEGIN IMMEDIATE; '+factsSchema+'; '+
         'CREATE TABLE guard.head(id TEXT PRIMARY KEY, rev INTEGER, digest TEXT, expires INTEGER) STRICT; '+
         'CREATE TABLE guard.clock(high INTEGER NOT NULL) STRICT; INSERT INTO guard.clock VALUES(0); COMMIT')
       const codec=settings.codec

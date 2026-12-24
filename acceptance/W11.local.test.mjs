@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import http from 'node:http'
 import {once} from 'node:events'
 import {models,generate} from '../packages/teams/local.mjs'
+import {openTeam} from '../packages/teams/desktop.mjs'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 
 const model='local:latest'
 const messages=[{role:'system',content:'Use Arabic.'},{role:'user',content:'Hello',extra:'discard'}]
@@ -18,12 +22,13 @@ async function fixture(t,mode={}){
     if(mode.redirect) return res.writeHead(307,{location:'/unexpected'}).end()
     if(mode.stall) return
     const json=value=>res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(value))
-    if(req.url==='/api/tags') return json({models:[{name:model,model},{name:'gpt:cloud'},
+    if(req.url==='/api/tags') return json({models:[...(mode.entries??[{name:model,model}]),{name:'gpt:cloud'},
       {name:'gpt:20b-cloud'},{name:'alias',remote_host:'remote'},{name:'other',remote_model:'hidden'}]})
     if(req.url==='/api/show') return json({model_info:{},remote_host:mode.remote?'remote':''})
-    if(req.url==='/v1/models') return json({data:[{id:model}]})
+    if(req.url==='/v1/models') return json({data:mode.entries??[{id:model}]})
     if(req.url==='/unexpected') return res.writeHead(403).end()
     const lm=req.url==='/v1/chat/completions'
+    mode.dispatched?.()
     res.writeHead(200,{'content-type':lm?'text/event-stream':'application/x-ndjson'})
     const line=(content,done=false)=>lm?
       'data: '+JSON.stringify({model,choices:[{delta:{content},finish_reason:done?'stop':null}]})+'\r\n\r\n':
@@ -64,10 +69,11 @@ for(const [provider,port] of [['ollama',11434],['ollama-local',11435],['lmstudio
     assert.equal(answer,'مرحبا!')
     assert.deepEqual([...new Set(ports)],[port])
     assert.deepEqual(seen.map(r=>r.path),provider==='lmstudio'?
-      ['/v1/models','/v1/models','/v1/chat/completions']:['/api/tags','/api/tags','/api/show','/api/chat'])
+      ['/v1/models','/v1/models','/v1/chat/completions','/v1/models']:['/api/tags','/api/tags','/api/show','/api/chat','/api/tags'])
     for(const call of seen) assert.equal(call.headers.authorization,undefined)
-    assert.deepEqual(seen.at(-1).body.messages,[messages[0],{role:'user',content:'Hello'}])
-    assert.equal(seen.at(-1).body.stream,true)
+    assert.deepEqual(seen.at(-2).body.messages,[messages[0],{role:'user',content:'Hello'}])
+    assert.equal(seen.at(-2).body.stream,true)
+    assert.equal(seen.at(-1).body,undefined)
   })
 }
 test('W11 blocks remote aliases, redirects, unknown routes and unsolicited models before prompt delivery',async t=>{
@@ -82,6 +88,37 @@ test('W11 blocks remote aliases, redirects, unknown routes and unsolicited model
   assert.deepEqual(seen.map(r=>r.path),['/api/tags','/api/tags','/api/show','/api/tags'])
   assert.ok(seen.every(r=>!r.body?.messages))
 })
+
+// Adapt W11.desktop.test.mjs persisted jobs with the real desktop adapter
+// and a local receiver. Only the test port is redirected.
+for(const [provider,change] of [['ollama','removed'],['ollama-local','replaced'],['lmstudio','remote']]){
+  test('W11 desktop withholds a completed stream after the model is '+change,async t=>{
+    const pinned={name:model,id:model,digest:'a'.repeat(64)}
+    const mode={entries:[pinned],dispatched(){
+      mode.entries=change==='removed'?[]:change==='replaced'?
+        [{...pinned,digest:'b'.repeat(64)}]:[{...pinned,remote_host:'remote'}]
+    }}
+    const {seen}=await fixture(t,mode)
+    const root=mkdtempSync(join(tmpdir(),'ze-model-release-'))
+    const final=Promise.withResolvers()
+    let team=openTeam(root,state=>{if(!state.running)final.resolve(state)})
+    t.after(()=>{team.close();rmSync(root,{recursive:true,force:true,maxRetries:4})})
+    const bots=[{id:'one',name:'One',provider,model,instructions:'Answer briefly.'}]
+    team.run({op:'start',ids:['one'],lead:'one',mode:'sequential',strategy:'quick',task:'Say hello'},bots)
+    const result=await final.promise
+    assert.equal(result.error,'MODEL_UNAVAILABLE')
+    assert.equal(result.status,'failed')
+    assert.equal(result.answer,'')
+    assert.equal(result.steps[0].text,'')
+    assert.ok(result.steps[0].budget>0)
+    team.close()
+    team=openTeam(root)
+    assert.deepEqual(team.run({op:'status'}),result)
+    assert.equal(team.run({op:'usage',id:'one'},bots).held,result.steps[0].budget)
+    assert.equal(seen.filter(r=>r.body?.messages).length,1)
+    assert.equal(seen.at(-1).path,provider==='lmstudio'?'/v1/models':'/api/tags')
+  })
+}
 
 test('W11 stop interrupts a live response and a cancelled prompt never starts',async t=>{
   const {seen}=await fixture(t,{hold:true})
@@ -113,13 +150,13 @@ test('W11 rejects unfinished or malformed responses and bounds stalled discovery
 
 test('W11 private authority checks cover discovery, metadata, dispatch and publication',async t=>{
   const {seen}=await fixture(t)
-  for(const denied of [1,2,3,4]){
+  for(const denied of [1,2,3,4,5]){
     seen.length=0
     let calls=0,holds=0
     await assert.rejects(generate({...input,authorize:async()=>++calls!==denied,
       beforeDispatch:()=>{holds++}}),{code:'DENIED'})
     assert.equal(seen.length,denied-1)
-    assert.equal(holds,denied===4?1:0)
+    assert.equal(holds,denied>=4?1:0)
   }
   seen.length=0
   await assert.rejects(models('ollama',async()=>{throw Error('private')}),{code:'DENIED'})

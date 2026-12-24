@@ -87,18 +87,22 @@ async function discover(provider,signal,authorize){
   const result=await request(provider,lm?'/v1/models':'/api/tags',undefined,signal)
   const entries=lm?result?.data:result?.models
   if(!Array.isArray(entries) || result.error) fail()
-  const ids=new Set(),blocked=new Set()
+  const ids=new Map(),blocked=new Set()
   for(const entry of entries){
     const id=lm?entry?.id:entry?.name
     if(!safeName(id)) continue
     if(remote(entry) || (!lm && entry.model && entry.model!==id) || ids.has(id)) blocked.add(id)
-    ids.add(id)
+    // Ollama exposes a content digest for a mutable tag. Other compatible
+    // servers may only supply a model name. Never substitute another tag.
+    if(entry.digest!==undefined&&(typeof entry.digest!=='string'||!entry.digest.trim()||entry.digest.length>256))blocked.add(id)
+    ids.set(id,entry.digest)
   }
-  return [...ids].filter(id=>!blocked.has(id))
+  for(const id of blocked)ids.delete(id)
+  return ids
 }
 
 export async function models(provider,authorize){
-  return discover(provider,undefined,authorize)
+  return [...(await discover(provider,undefined,authorize)).keys()]
 }
 
 export async function generate({provider,model,messages,signal,onToken,beforeDispatch,authorize}={}){
@@ -110,7 +114,9 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
        !content.trim() || content.length>262144) fail('INVALID_REQUEST')
     return {role,content}
   })
-  if(!safeName(model) || !(await discover(provider,signal,authorize)).includes(model)) fail('MODEL_UNAVAILABLE')
+  if(!safeName(model))fail('MODEL_UNAVAILABLE')
+  const selected=await discover(provider,signal,authorize)
+  if(!selected.has(model))fail('MODEL_UNAVAILABLE')
   const lm=provider==='lmstudio'
   if(!lm){
     await allowed(authorize,signal)
@@ -160,6 +166,11 @@ export async function generate({provider,model,messages,signal,onToken,beforeDis
   })
   if(signal?.aborted) fail('ABORTED')
   if(!text.trim()) fail()
+  // Match authenticatedTeam's final registry check. Disappearance, a new
+  // remote alias, or a replaced tag during generation prevents publication.
+  // This is a metadata read only. Never resubmit an uncertain generation.
+  const current=await discover(provider,signal,authorize)
+  if(!current.has(model)||current.get(model)!==selected.get(model))fail('MODEL_UNAVAILABLE')
   await allowed(authorize,signal)
   return text
 }

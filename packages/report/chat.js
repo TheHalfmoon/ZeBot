@@ -350,6 +350,17 @@
     audience.append(tr('Only this chat · ','هذه المحادثة فقط · '))
     add(audience,'bdi','','',state.current.bot.name)
     audience.append(tr(' · Switching chats ends access.',' · ينتهي الإذن عند تبديل المحادثات.'))
+    const options=add(pane,'fieldset','connectionOptions')
+    add(options,'legend','','',tr('Read rows and optionally allow','قراءة البنود مع إمكانية السماح بما يلي'))
+    function choice(id,title){
+      const label=add(options,'label')
+      const input=add(label,'input',id)
+      input.type='checkbox'
+      label.append(title)
+      return input
+    }
+    const prompts=choice('allowPreview',tr('Preview prompts','معاينة الطلبات'))
+    const totals=choice('allowCalculate',tr('Calculate totals','حساب الإجماليات'))
     const connect=button(pane,'connectionConnect',()=>request('connect'),'z-primary',tr('Allow and connect','السماح والاتصال'),'link')
     connect.setAttribute('aria-describedby',scope.id+' '+audience.id)
     const row=add(pane,'div','','z-row')
@@ -372,7 +383,7 @@
       revoked:tr('Access revoked','تم سحب الإذن'),cancelled:tr('Request cancelled','أُلغي الطلب'),
       unavailable:tr('Unavailable. Refresh to check again.','غير متاح. حدّث الحالة للتحقق مجددًا.')
     }
-    let sequence=0,connected=false,available=false,mayRevoke=false
+    let sequence=0,connected=false,available=false,readable=false,mayRevoke=false
     function controls(pending=''){
       const active=!!pending
       const cancellable=['connect','probe','evidence','source','preview'].includes(pending)
@@ -383,7 +394,10 @@
       probe.disabled=active||!connected
       revoke.disabled=active&&!cancellable
       fixture.disabled=active||!connected
-      preview.disabled=source.disabled=invoke.disabled=active||!available
+      prompts.disabled=totals.disabled=active||connected
+      source.disabled=active||!readable
+      preview.disabled=source.disabled||!prompts.checked
+      invoke.disabled=source.disabled||!available
       cancel.hidden=!cancellable
     }
     async function request(op){
@@ -396,7 +410,9 @@
       try{
         await flush()
         if(token!==sequence||!pane.isConnected||!dialog.open||state.current.id!==thread)return
-        reply=await api.connection({op,fixture:sample,language:root.lang},state.revision)
+        const command={op,fixture:sample,language:root.lang}
+        if(op==='connect')command.allow=['source',...(prompts.checked?['preview']:[]),...(totals.checked?['calculate']:[])]
+        reply=await api.connection(command,state.revision)
       }
       catch{reply=null}
       // A late reply cannot undo cancellation or replace a newer result.
@@ -408,14 +424,18 @@
       connected=code==='connected'
       // A cancelled calculation can leave the underlying session connected.
       mayRevoke=connected||code==='cancelled'||code==='unavailable'
-      available=connected&&Array.isArray(reply.tools)&&reply.tools.length===1&&reply.tools[0]==='report_net'
+      readable=connected&&Array.isArray(reply.allow)&&reply.allow.includes('source')
+      prompts.checked=readable&&reply.allow.includes('preview')
+      totals.checked=readable&&reply.allow.includes('calculate')
+      available=totals.checked&&Array.isArray(reply.tools)&&reply.tools.length===1&&reply.tools[0]==='report_net'
       status.dataset.state=code
       status.textContent=messages[code]
       tools.replaceChildren()
       if(available){
         tools.append(tr('Read-only tool · ','أداة للقراءة فقط · '))
         add(tools,'code','','','report_net').dir='ltr'
-      }else if(connected)tools.textContent=tr('Check tools to find the invoice calculator.','افحص الأدوات للعثور على حاسبة الفواتير.')
+      }else if(readable&&!totals.checked)tools.textContent=tr('Calculator off · Revoke to change permissions.','الحاسبة متوقفة · اسحب الإذن لتغييره.')
+      else if(connected)tools.textContent=tr('Check tools to find the invoice calculator.','افحص الأدوات للعثور على حاسبة الفواتير.')
       function offerDraft(id,value){
         const append=button(result,id,()=>{
           if(token!==sequence||!dialog.open||!append.isConnected||!connected||sample!==fixture.value||
@@ -425,14 +445,14 @@
         append.disabled=prompt.disabled||busy
         result.scrollIntoView({block:'nearest'})
       }
-      if(op==='preview'&&connected&&available&&reply.fixture===sample&&typeof reply.preview==='string'){
+      if(op==='preview'&&readable&&prompts.checked&&reply.fixture===sample&&typeof reply.preview==='string'){
         add(result,'strong','','',tr('Preview only · Nothing sent to a model','معاينة فقط · لم يُرسل شيء إلى أي نموذج'))
         const text=add(result,'div','connectionPrompt','studio-content',reply.preview)
         text.dir='auto'
         text.tabIndex=0
         offerDraft('connectionAppend',reply.preview)
       }
-      if(op==='source'&&connected&&available&&reply.source?.fixture===sample){
+      if(op==='source'&&readable&&reply.source?.fixture===sample){
         const table=add(result,'table','connectionRows')
         add(table,'caption','','',tr('Checked against the bundled file · ','تمت المطابقة مع الملف المرفق · ')+sample+' · SAR')
         const head=add(add(table,'thead'),'tr')

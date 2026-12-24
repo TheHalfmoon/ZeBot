@@ -146,3 +146,7 @@
 #chatFindHits bdi{display:block;overflow-wrap:anywhere;font-weight:400;line-height:1.5}
 #chatMessages article.z-found{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
 #chatPageControls{justify-content:center;margin-bottom:14px}
+
+#connectionOptions{margin:12px 0;padding:8px 12px;display:flex;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;min-width:0}
+#connectionOptions label{display:flex;align-items:center;gap:6px;margin:0;min-height:32px;cursor:pointer}
+#connectionOptions input{width:18px;height:18px;margin:0;accent-color:var(--accent)}

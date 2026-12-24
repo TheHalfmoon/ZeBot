@@ -4,11 +4,13 @@
 // The host supplies the current bot from its own authenticated thread.
 // No model commands, implicit extraction or automatic prompt injection.
 import {hash,randomUUID} from 'node:crypto'
-import {lstatSync,renameSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {lstatSync,renameSync,mkdirSync,readFileSync,writeFileSync,readdirSync,unlinkSync} from 'node:fs'
+import {DatabaseSync} from 'node:sqlite'
 import {basename,isAbsolute,join,resolve} from 'node:path'
 import {openOwner} from '../../apps/owner/index.ts'
 import {localAnchor} from '../fencing/anchor.ts'
 import {openWindowsMemory} from './windows.ts'
+import {factsSchema} from './index.ts'
 
 const actor={workspace:'desktop-memory',subject:'desktop-user'}
 const grant='desktop-memory-access'
@@ -120,6 +122,37 @@ function openStore(root,anchor){
   if(!(anchor?/^memory-v2-[a-f0-9-]{36}$/:/^memory-[a-f0-9-]{36}$/).test(name))deny()
   return openProfile(join(root,name),false,anchor)
 }
+// The chat worker owns the exclusive profile lock. A missing data file alone
+// must not strand the repair picker. Reuse the desktop staged publication
+// pattern and validate the existing W12 ledger, key and W46 head first.
+function recoverProjection(owner,options,home){
+  const {file,ledger,envelope}=options
+  const present=path=>!!lstatSync(path,{throwIfNoEntry:false})
+  if(options.create||!options.anchor||present(file))return
+  ordinary(ledger)
+  ordinary(envelope)
+  function quiescent(){
+    if(present(file)||readdirSync(home).some(name=>/^(facts|ledger)\.sqlite-(wal|shm|journal|mj)/i.test(name)))deny()
+  }
+  quiescent()
+  const staged=join(home,'projection-'+randomUUID()+'.sqlite')
+  writeFileSync(staged,Buffer.alloc(0),{flag:'wx',mode:0o600})
+  let published=false
+  try{
+    const db=new DatabaseSync(staged,{allowExtension:false})
+    try{db.exec(factsSchema)}finally{db.close()}
+    // Never create or import authority during repair. Reopening in existing
+    // mode verifies the seal and reconciles expiry against the current ledger.
+    openWindowsMemory(owner,{...options,file:staged}).close()
+    quiescent()
+    ordinary(staged)
+    if(['-wal','-shm','-journal'].some(suffix=>present(staged+suffix)))deny()
+    renameSync(staged,file)
+    published=true
+  }finally{
+    if(!published&&present(staged))unlinkSync(staged)
+  }
+}
 function openProfile(home,create,anchor){
   const identity=join(home,'profile')
   const data=join(home,'authority'),witnessDirectory=join(home,'proof')
@@ -144,9 +177,11 @@ function openProfile(home,create,anchor){
     // Initial provisioning only. Never reissue a missing or revoked grant.
     if(create&&!owner.addGrant({subject:actor.subject,id:grant,scopeRef:'memory',
       device:'desktop',version:1,expires:Number.MAX_SAFE_INTEGER}).ok)deny()
-    memory=openWindowsMemory(owner,{...actor,profile,create,anchor,now:Date.now,
+    const options={...actor,profile,create,anchor,now:Date.now,
       file:join(home,'facts.sqlite'),ledger:join(home,'ledger.sqlite'),envelope:join(home,'key.dpapi'),
-      grantFor:()=>grant,source:(_,source,page)=>page===1&&source===citation?.source?citation.text:undefined})
+      grantFor:()=>grant,source:(_,source,page)=>page===1&&source===citation?.source?citation.text:undefined}
+    recoverProjection(owner,options,home)
+    memory=openWindowsMemory(owner,options)
   }catch(error){owner.close();throw error}
 
   function list(local){

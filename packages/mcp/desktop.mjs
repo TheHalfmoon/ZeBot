@@ -9,14 +9,16 @@ import {fixtures,sourceUri,verifySource,review,verifyPrompt} from './sources.mjs
 const date='2028-02-29'
 const tool='report_net'
 const peer={kind:'stdio',application:'reports'}
-const result=state=>({state,tools:state==='connected'?[tool]:[]})
+const result=state=>({state,tools:[]})
+const permissions=['source','preview','calculate']
 
 export function desktopConnection(){
   const slot=connectionSlot()
   let state='disconnected',current,closed=false
   function status(){
-    if(state==='connected' && current?.session?.health().state!=='ready')return result('unavailable')
-    return result(state)
+    if(state!=='connected')return result(state)
+    if(current?.session?.health().state!=='ready')return result('unavailable')
+    return {state,tools:current.allow.includes('calculate')?[tool]:[],allow:[...current.allow]}
   }
   async function retire(reason){
     const previous=current
@@ -29,24 +31,25 @@ export function desktopConnection(){
     await slot.close().catch(()=>{})
     return result(reason)
   }
-  async function connect(){
+  async function connect(allow){
     if(current){
       current.ended='cancelled'
       current.job?.controller.abort()
     }
-    const grant={}
+    const grant={allow}
     current=grant
     state='disconnected'
     try{
       const permit=(method,name,args)=>{
         if(current!==grant || closed)return false
         const job=grant.job
-        if(method==='prompts/get')return job?.op==='preview'&&!job.controller.signal.aborted&&
+        if(method==='prompts/get')return allow.includes('preview')&&job?.op==='preview'&&!job.controller.signal.aborted&&
           name===review&&args?.fixture===job.fixture&&args.language===job.language&&Object.keys(args).length===2
-        if(method==='resources/read')return (job?.op==='source'||job?.op==='evidence')&&!job.controller.signal.aborted&&
+        if(method==='resources/read')return allow.includes('source')&&
+          (job?.op==='source'||(job?.op==='evidence'&&allow.includes('calculate')))&&!job.controller.signal.aborted&&
           name===sourceUri(job.fixture)&&args&&Object.keys(args).length===0
         if(method!=='tools/call')return ['connect','ready','discover','tools/list','resources/list','prompts/list','ping'].includes(method)
-        return (job?.op==='invoke'||job?.op==='evidence') && !job.controller.signal.aborted && name===tool &&
+        return allow.includes('calculate')&&(job?.op==='invoke'||job?.op==='evidence') && !job.controller.signal.aborted && name===tool &&
           args?.fixture===job.fixture && args.language===job.language && args.date===date &&
           Object.keys(args).length===3
       }
@@ -65,11 +68,26 @@ export function desktopConnection(){
   }
   async function run(command){
     if(closed)return result('disconnected')
-    if(!command || typeof command!=='object' ||
-       Object.keys(command).some(key=>!['op','fixture','language'].includes(key)))return result('unavailable')
+    const invalid=async()=>{
+      if(command?.op==='connect'&&current)await retire('revoked')
+      return result('unavailable')
+    }
+    if(!command || typeof command!=='object'||Array.isArray(command)||
+       Object.keys(command).some(key=>!['op','fixture','language'].includes(key)&&
+         !(key==='allow'&&command.op==='connect')))return invalid()
     const {op,fixture,language}=command
     if(op==='status')return status()
-    if(op==='connect')return connect()
+    if(op==='connect'){
+      const {allow}=command
+      if(!Object.hasOwn(command,'allow')||!Array.isArray(allow)||!allow.length||
+        allow.length>permissions.length)return invalid()
+      // Take an immutable copy before discovery. A response or the original
+      // request must never mutate the permissions of an active connection.
+      const approved=Object.freeze([...allow])
+      if(!approved.includes('source')||new Set(approved).size!==approved.length||
+        approved.some(item=>!permissions.includes(item)))return invalid()
+      return connect(approved)
+    }
     if(op==='revoke')return retire('revoked')
     const grant=current
     if(op==='cancel'){
@@ -81,6 +99,8 @@ export function desktopConnection(){
     }
     if(!grant?.session || state!=='connected')return status()
     if(grant.job || !['invoke','source','preview','probe','evidence'].includes(op) ||
+       (op==='preview'&&!grant.allow.includes('preview'))||
+       ((op==='invoke'||op==='evidence')&&!grant.allow.includes('calculate'))||
        (op!=='probe' && (!fixtures.includes(fixture)||!['en','ar'].includes(language))))return result('unavailable')
     const job={op,fixture,language,controller:new AbortController()}
     grant.job=job
@@ -96,7 +116,7 @@ export function desktopConnection(){
         if(current!==grant)return result(grant.ended)
         signal.throwIfAborted()
         if(grant.session.health().state!=='ready')throw Error('Unavailable')
-        return {...result('connected'),fixture,preview:verifyPrompt(args,reply)}
+        return {...status(),fixture,preview:verifyPrompt(args,reply)}
       }
       // Keep both SDK reads on the same cancellable grant. Neither partial
       // results nor arbitrary peer-provided text can enter the chat draft.
@@ -108,7 +128,7 @@ export function desktopConnection(){
         signal.throwIfAborted()
         if(grant.session.health().state!=='ready')throw Error('Unavailable')
         source=verifySource(uri,reply)
-        if(op==='source')return {...result('connected'),source}
+        if(op==='source')return {...status(),source}
       }
       const args={fixture,language,date}
       const reply=await grant.session.invoke('tools/call',tool,args,signal)
@@ -124,7 +144,7 @@ export function desktopConnection(){
         if(source.fixture!==fixture||source.currency!=='SAR'||source.scale!==2||
            !Number.isSafeInteger(sum)||sum!==report.total)throw Error('Inconsistent source')
       }
-      return {...result('connected'),fixture,total:report.total,...(source?{source}:{})}
+      return {...status(),fixture,total:report.total,...(source?{source}:{})}
     }catch{
       if(current!==grant)return result(grant.ended)
       if(signal.aborted)return result('cancelled')

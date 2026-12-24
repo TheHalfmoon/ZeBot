@@ -35,13 +35,13 @@ print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush
 phases = ('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')
 if '--document-recovery' in sys.argv:
     phases = ('document-pause', 'document-resume')
-if '--partial-memory' in sys.argv:
+if '--partial-memory' in sys.argv or '--missing-memory' in sys.argv:
     # Adapt W12.desktop's data-only restore in a new disposable profile.
     # Run the exact packaged owner before Electron acquires the profile.
     phases = ('partial-memory',)
     fixture = """
 import {openDesktopMemories} from './packages/memory/desktop.mjs'
-import {mkdirSync,readFileSync,copyFileSync,writeFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,copyFileSync,writeFileSync,renameSync} from 'node:fs'
 import {join} from 'node:path'
 const base=process.env.APPDATA,root=join(base,'profile')
 mkdirSync(root)
@@ -60,8 +60,10 @@ run({op:'edit',id:a.id,revision:1,text:'Updated reminder'})
 writeFileSync(join(base,'memory-repair.json'),store.recoveryFile().data,{flag:'wx'})
 run({op:'delete',id:b.id,revision:1})
 store.close()
-copyFileSync(prior,facts)
+if(process.env.ZE_MISSING_MEMORY==='1')renameSync(facts,join(base,'missing.sqlite'))
+else copyFileSync(prior,facts)
 """
+    env['ZE_MISSING_MEMORY'] = '1' if '--missing-memory' in sys.argv else '0'
     subprocess.run([folder / 'resources/node/node.exe', '--input-type=module'], input=fixture.encode(),
                    cwd=folder / 'resources/app', env=env, check=True, timeout=120,
                    creationflags=subprocess.CREATE_NO_WINDOW)

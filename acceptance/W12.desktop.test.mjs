@@ -235,6 +235,51 @@ test('W12 Windows explicit duration survives reopen and observed expiry survives
   assert.throws(()=>run({...change,revision:3,days:30}))
 })
 
+test('W12 loss of only the sealed data file permits explicit repair against surviving deletion authority',windows,t=>{
+  const base=mkdtempSync(join(tmpdir(),'ze-memory-loss-'))
+  const root=join(base,'profile')
+  mkdirSync(root)
+  let store=openDesktopMemories(root)
+  t.after(()=>{store.close();rmSync(base,{recursive:true,force:true,maxRetries:5})})
+  const home=join(root,readFileSync(join(root,'memory.active'),'utf8'))
+  const facts=join(home,'facts.sqlite'),ledger=join(home,'ledger.sqlite'),key=join(home,'key.dpapi')
+  const run=command=>store.run(command,'ze')
+  const [a]=run({op:'add',scope:'bot',text:'Keep the example itinerary'}).items
+  const b=run({op:'add',scope:'shared',text:'Discard the example reminder'}).items.at(-1)
+  const {data}=store.recoveryFile()
+  store.close()
+  copyFileSync(ledger,join(base,'stale-ledger'))
+  store=openDesktopMemories(root)
+  run({op:'delete',id:b.id,revision:b.revision})
+  store.close()
+  renameSync(facts,join(base,'detached'))
+  const refuse=()=>{
+    assert.throws(()=>openDesktopMemories(root))
+    assert.equal(existsSync(facts),false)
+  }
+  for(const path of [key,ledger,root+'.memory-head.sqlite']){
+    renameSync(path,path+'.absent')
+    refuse()
+    renameSync(path+'.absent',path)
+  }
+  for(const path of [facts+'-journal',ledger+'-wal',facts+'-mj-test']){
+    writeFileSync(path,'pending',{flag:'wx'})
+    refuse()
+    assert.equal(readFileSync(path,'utf8'),'pending')
+    renameSync(path,join(base,path.slice(home.length+1)))
+  }
+  renameSync(ledger,join(base,'latest-ledger'))
+  copyFileSync(join(base,'stale-ledger'),ledger)
+  refuse()
+  copyFileSync(join(base,'latest-ledger'),ledger)
+  store=openDesktopMemories(root)
+  assert.deepEqual(run({op:'list'}),{items:[],incomplete:true,continuity:'separate'})
+  assert.throws(()=>store.recoveryFile())
+  assert.deepEqual(store.recoveryFile(data),{restored:1})
+  store.close()
+  store=openDesktopMemories(root)
+  assert.deepEqual(run({op:'list'}),{items:[a],continuity:'separate'})
+})
 test('W12 desktop repair accepts only missing live rows, keeps bot scopes and refuses direct renderer access',windows,t=>{
   const base=mkdtempSync(join(tmpdir(),'ze-repair-')),root=join(base,'profile')
   mkdirSync(root)

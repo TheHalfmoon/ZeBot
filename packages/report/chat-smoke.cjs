@@ -432,21 +432,22 @@ module.exports=async function(view,folder,phase){
       return
     }
     if(phase==='partial-memory'){
+      const missing=existsSync(join(folder,'missing.sqlite'))
       delete report.model
       for(const lang of ['en','ar']){
         await language(lang)
         await click('#chatMemory')
-        await wait('remaining current note',s=>s.editable&&s.memory?.includes('Current reminder'))
+        await wait('open incomplete memory',s=>s.editable&&(missing||s.memory?.includes('Current reminder')))
         const warning=await dom(()=>{
           const status=document.getElementById('memoryContinuity')
           const panel=document.getElementById('memoryItems')
           return {state:status.dataset.state,message:status.textContent,
             clear:!!document.querySelector('#memoryClearActions button'),notes:panel.textContent}
         })
-        if(warning.state!=='incomplete'||warning.clear||/Deleted reminder|Old reminder|Updated reminder/.test(warning.notes)||
+        if(warning.state!=='incomplete'||warning.clear||(missing&&warning.notes.includes('Current reminder'))||/Deleted reminder|Old reminder|Updated reminder/.test(warning.notes)||
           !(lang==='en'?warning.message.includes('incomplete'):/[\u0600-\u06ff]/.test(warning.message)))
           throw Error('Partial restore warning or deletion isolation failed')
-        record('incomplete memory after data-only restore',{lang,image:await capture('partial-'+lang)})
+        record(missing?'missing data file':'incomplete memory after data-only restore',{lang,image:await capture('partial-'+lang)})
         await click('#memoryClose')
       }
       await click('#chatMemory')
@@ -737,6 +738,23 @@ module.exports=async function(view,folder,phase){
       await expect('disconnected')
       await click('#connectionConnect')
       await expect('connected')
+      await click('#connectionClose')
+      await click('#chatMenu')
+      await click('#chatConnections')
+      await expect('connected')
+      await click('#connectionSource')
+      await expect('connected')
+      if(!await dom(()=>document.querySelector('#connectionRows tbody tr')!==null&&
+        ['allowPreview','allowCalculate'].every(id=>!document.getElementById(id).checked)&&
+        ['allowPreview','allowCalculate','connectionPreview','connectionInvoke'].every(id=>document.getElementById(id).disabled)&&
+        !document.getElementById('connectionTools').textContent.includes('report_net')))throw Error('Unexpected invoice permissions')
+      record('rows only after reopening',{image:await capture('scoped')})
+      await click('#connectionRevoke')
+      await expect('revoked')
+      await click('#allowPreview')
+      await click('#allowCalculate')
+      await click('#connectionConnect')
+      await expect('connected')
       await click('#connectionProbe')
       await expect('connected')
       if(!await dom(()=>document.getElementById('connectionTools').textContent.includes('report_net')))throw Error('Missing tool')
@@ -781,6 +799,8 @@ module.exports=async function(view,folder,phase){
       await expect('cancelled')
       await click('#connectionRevoke')
       await expect('revoked')
+      await click('#allowPreview')
+      await click('#allowCalculate')
       await click('#connectionConnect')
       await expect('connected')
       await click('#connectionPreview')
@@ -800,6 +820,8 @@ module.exports=async function(view,folder,phase){
       await expect('revoked')
       record('reconnected and revoked',{image:await capture('revoked')})
       if(!existsSync(reopened)){
+        await click('#allowPreview')
+        await click('#allowCalculate')
         await click('#connectionConnect')
         await expect('connected')
         if(!await dom(()=>document.getElementById('connectionAudience').textContent.includes('Only this chat · Ze')))
