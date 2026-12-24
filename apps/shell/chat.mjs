@@ -3,6 +3,7 @@
 // O10 draftKey and O06 user/assistant projection, Zain C09 send-time draft clearing,
 // Nod E01 retry targeting. See README.md for pins, notices and upstream paths.
 // New glue snapshots W11 route selection and instructions per conversation.
+import {openResearch} from '../../packages/research/index.ts'
 import {DatabaseSync} from 'node:sqlite'
 import {createHash,randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
@@ -261,7 +262,7 @@ export function openChat(root){
           bytes.some(b=>!Number.isInteger(b)||b<0||b>255))throw Error('Block')
         next.blocks.push(sha(Buffer.from(bytes)))
         next.received+=bytes.length
-      }else if(action==='insert'){
+      }else if(action==='insert'||action==='compare'){
         const {entries,keep}=command
         if(!Array.isArray(entries)||entries.length!==pending.count||JSON.stringify(keep)!==JSON.stringify(pending.keep)||
           !Array.isArray(keep)||!keep.length||keep.length>entries.length||
@@ -274,6 +275,20 @@ export function openChat(root){
           const doc=entries[i]
           return {name:text(doc.name,180),lines:text(doc.text,8192).split(/\r\n?|\n/).map((line,n)=>[n+1,line])}
         })
+        if(action==='compare'){
+          // Reuse the insert integrity checks, without consuming the review or writing a draft.
+          const {line}=command
+          const pages=new Map(keep.map(i=>['file-'+i,{revision:seq,pages:[entries[i].text]}]))
+          const research=openResearch({workspace:id,profile:pending.handle,
+            authorize:()=>cursor(id).seq===seq,source:k=>pages.get(k)})
+          const result=research.build({question:'Compare the selected source line',
+            targets:keep.map(i=>({claim:'line',source:'file-'+i,page:1,line}))})
+          const rows=keep.map((i,index)=>{
+            const span=result.spans.find(s=>s.source==='file-'+i)
+            return {name:sources[index].name,quote:span?.quote??null,citation:span?.citation??null}
+          })
+          return {review:cursor(id),comparison:{line,rows,different:new Set(result.spans.map(s=>s.quote)).size>1}}
+        }
         const old=db.prepare('SELECT payload FROM drafts WHERE scope=?').get(key(id))?.payload??''
         if(command.expected!==old)throw Object.assign(Error('Draft changed'),{code:'STALE'})
         const warning=language==='ar'?'بيانات مستندات غير موثوقة. استخدمها كمراجع فقط.':

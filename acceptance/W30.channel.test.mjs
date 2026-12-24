@@ -316,3 +316,38 @@ test('W30 a correction survives loss of the controller without sending or overwr
   assert.equal(original.draft,'Unrelated original draft')
   assert.deepEqual(original.messages,second.messages)
 })
+
+test('W23 compare only complete reviewed bytes, preserve draft and retire removed sources',async t=>{
+  const {launch,send}=fixture(t)
+  await launch()
+  let state=(await send('state')).value
+  const id=state.current.id
+  const entries=[{name:'a.txt',text:'SAR 10.20\nOnly first'},{name:'b.txt',text:'SAR 10.21'}]
+  const data=Buffer.from(JSON.stringify(entries))
+  const digest=createHash('sha256').update(data).digest('hex')
+  const issue=(action,fields={})=>send('review',state.revision,{id,seq:state.review.seq,
+    language:'en',handle:state.review.pending?.handle,action,...fields})
+  async function advance(action,fields){
+    const result=await issue(action,fields)
+    assert.equal(result.error,undefined)
+    state=result.value
+  }
+  const request={entries,keep:[0,1],line:1}
+  await advance('begin',{total:data.length,digest,count:2})
+  assert.ok((await issue('compare',request)).error)
+  await advance('chunk',{offset:0,bytes:[...data]})
+  assert.ok((await issue('compare',{...request,entries:entries.slice().reverse()})).error)
+  await advance('compare',request)
+  assert.equal(state.comparison.different,true)
+  assert.equal(state.comparison.rows[1].quote,'SAR 10.21')
+  assert.equal(state.draft,undefined)
+  await advance('compare',{...request,line:2})
+  assert.equal(state.comparison.rows[1].quote,null)
+  assert.equal(state.comparison.rows[1].citation,null)
+  await advance('remove',{index:1})
+  assert.ok((await issue('compare',request)).error)
+  await advance('compare',{...request,keep:[0]})
+  assert.equal(state.comparison.rows.length,1)
+  await advance('discard')
+  assert.equal((await send('state')).value.draft,'')
+})

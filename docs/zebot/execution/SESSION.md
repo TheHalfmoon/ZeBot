@@ -1,3 +1,7 @@
+# Windows 0.14.48-dev · source comparison
+
+[30 focused passes](desktop-01448/reviewed.txt) after independent review. Build python -I tools/portable/build.py and run python -I tools/portable/chat.py PACKAGE --document-recovery. Recheck offline totals with node tools/conformance/index.ts. The seven newly eligible orders are W10, W16, W17, W22, W25, W41 and W42. Keep native and production holds.
+
 # Windows 0.14.47-dev · schedules and voice
 
 At 6923c91a76c2750919999191efd957ec67cfd767 the [clean suite](desktop-01447/qualified.txt) passed 619 tests. [W09](evidence/W09/README.md) and [W20](evidence/W20/README.md) passed independent local synthetic review. Active work includes W42, W10, W22, W35, W15, W16, W17, W23, W25, W33, W41. Start with status.json and the locked inputs. Reproduce with the commands in desktop-01444/README.md. Preserve W04-R10 and W05-R12. No production, live account or native qualification.

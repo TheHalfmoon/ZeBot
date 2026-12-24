@@ -77,6 +77,46 @@ window.installDocuments=function({chat,review,prepare,button,add,tr,getState,mod
         close.disabled=language.disabled=false
       }
     },'z-primary',tr('Add to draft','إضافة للمسودة'))
+    const comparePanel=add(panel,'section','documentResearch')
+    files.before(comparePanel)
+    const lineLabel=add(comparePanel,'label')
+    const lineName=add(lineLabel,'span')
+    const line=add(lineLabel,'input','documentLine')
+    line.type='number'
+    line.min='1'
+    line.max='65536'
+    line.value='1'
+    const compare=button(comparePanel,'documentCompare',inspect)
+    const result=add(comparePanel,'div','documentEvidence')
+    result.setAttribute('role','status')
+    line.oninput=()=>result.replaceChildren()
+    async function inspect(){
+      if(!active()||select.disabled||!docs.length)return
+      if(!line.value||!line.validity.valid){line.focus();line.reportValidity();return}
+      select.disabled=language.disabled=true
+      draw()
+      let evidence
+      try{
+        evidence=await commit({action:'compare',line:line.valueAsNumber,entries:originalDocs,
+          keep:docs.map(doc=>originalDocs.indexOf(doc))})
+      }catch{problem=true}
+      if(!active())return
+      select.disabled=language.disabled=false
+      draw()
+      if(!evidence)return
+      const missing=evidence.rows.some(row=>!row.citation)
+      add(result,'strong','','',evidence.different?tr('Different text','النصوص مختلفة'):
+        missing?tr('Incomplete evidence','أدلة غير مكتملة'):docs.length>1?tr('Matching text','النصوص متطابقة'):tr('Source line','سطر المصدر'))
+      for(const row of evidence.rows){
+        const block=add(result,'article')
+        add(block,'bdi','','',row.name+' · '+evidence.line)
+        if(row.citation){
+          add(block,'blockquote','','studio-content',row.quote).dir='auto'
+          add(block,'small','','',row.citation).dir='ltr'
+        }else add(block,'p','','',tr('No citation. Line missing, blank or unsupported.','لا يوجد استشهاد. السطر مفقود أو فارغ أو غير مدعوم.'))
+      }
+      result.scrollIntoView({block:'nearest'})
+    }
     let docs=[],originalDocs=[],problem=false
     const commit=command=>review(source,{...command,language:tr('en','ar')})
     function active(){
@@ -94,11 +134,16 @@ window.installDocuments=function({chat,review,prepare,button,add,tr,getState,mod
       name(close,tr('Close','إغلاق'))
       name(discard,tr('Discard review','تجاهل المراجعة'))
       name(select,tr('Choose files','اختيار الملفات'))
+      lineName.textContent=tr('Line number','رقم السطر')
+      name(compare,tr('Compare source lines','مقارنة سطور المصادر'))
       name(insert,tr('Add to draft','إضافة للمسودة'))
     }
     localize()
     function draw(){
       files.replaceChildren()
+      comparePanel.hidden=!docs.length
+      compare.disabled=line.disabled=select.disabled
+      result.replaceChildren()
       const checks=window.zeInvoicePreview(docs)
       docs.forEach((doc,index)=>{
         const card=add(files,'article')

@@ -2658,7 +2658,7 @@
         "node tools/intake/parity.ts --order W35 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Independent local role conversations, durable drafts, entry editing and SAR arithmetic. Offline Hermes exports succeeded on both platforms. Android source permissions checked. Windows detached 585 passed, zero skipped.",
+      "results": "Bilingual local edit review and invalidation passed 11 tests. Both Hermes bundles exported offline.",
       "failures": [],
       "skipped": [
         "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open."
@@ -2667,11 +2667,13 @@
         "windows-045-orders/orders.txt",
         "desktop-01446/windows.txt",
         "evidence/W35/strict.json",
-        "evidence/W35/metro.json"
+        "evidence/W35/metro.json",
+        "desktop-01447/metro.json",
+        "desktop-01447/mobile.txt"
       ],
       "rollback": "Revoke device key and drop mobile cache.",
       "blockers": [],
-      "next": "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open.",
+      "next": "Verify native locks, toolchains, merged permissions, lifecycle and physical devices.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2692,7 +2694,7 @@
         "accept": "Lost phone key and stale notification cannot approve. A supported explicit app intent yields a scoped return receipt.",
         "negative": "notification on revoked device",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Independent local role conversations, durable drafts, entry editing and SAR arithmetic. Offline Hermes exports succeeded on both platforms. Android source permissions checked.",
+        "implemented": "Bilingual local edit review and invalidation passed 11 tests. Both Hermes bundles exported offline.",
         "missingImplementation": "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open.",
         "missingIntegration": "Independent conversation and result first. Conditional PocketPal extraction on isolated mobile pins. Pairing, revocation and offline recovery remain mandatory.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W35/",
@@ -2772,15 +2774,18 @@
         "node tools/intake/parity.ts --order W15 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Offline materialization reconciles 22446 rows, 22468 translations and 119 n8n edges. Fixed replay after revoke and filter scope drift. Zero live verification.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01448/reviewed.txt",
+        "evidence/W15/strict.json"
+      ],
       "rollback": "Restore previous catalog and quarantine mismatched revisions.",
       "blockers": [],
-      "next": "Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.",
+      "next": "Review persistent freshness across process restarts and reconcile remaining family evidence.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2794,7 +2799,7 @@
         "accept": "Reconcile the full baseline, 119 n8n scope edges and all proposed translations. Report per-family verified numerator with unknown denominator where appropriate.",
         "negative": "duplicate alias and vanished API",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Offline materialization reconciles 22446 rows, 22468 translations and 119 n8n edges. Fixed replay after revoke and filter scope drift. Zero live verification.",
         "missingImplementation": "Materialize every inventory row by stable ID. Resolve scopes and versions. Run the family-specific tests in connections.md and record unavailable cases explicitly.",
         "missingIntegration": "Keep historical candidate and eligibility units separate. Verify through final cursor, mutations and negative controls by binding.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W15/",
@@ -3063,15 +3068,18 @@
         "node tools/intake/parity.ts --order W23 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Owner compares selected reviewed text by line, preserves conflicts and refuses unsupported citations. Synthetic research exports reopen independently. Fixed UTF-8 hashes, negative zero and erasure during lookup.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01448/reviewed.txt",
+        "evidence/W23/strict.json"
+      ],
       "rollback": "Withdraw derived artifact links and rebuild from immutable permitted input.",
       "blockers": [],
-      "next": "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
+      "next": "Verify packaged comparison after recovery. Qualify owner-scoped research, independent evaluation, accessible exports and P7.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3085,7 +3093,7 @@
         "accept": "Reopen outputs independently. Check totals, reading order and unknown cells. Missing sources must stay missing.",
         "negative": "malformed document and missing page",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at research gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Owner compares selected reviewed text by line, preserves conflicts and refuses unsupported citations. Synthetic research exports reopen independently. Fixed UTF-8 hashes, negative zero and erasure during lookup.",
         "missingImplementation": "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
         "missingIntegration": "Admit citation locators, broken references and evidence bundles. Preserve conflicting sources and user edits.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W23/",
@@ -3246,15 +3254,18 @@
         "node tools/intake/parity.ts --order W33 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
+      "results": "Offline signed resource fixtures enforce quota, scope, quarantine and deletion. Fixed isolation of version withdrawals and removal during quarantine.",
       "failures": [],
       "skipped": [
         "not run"
       ],
-      "receipts": [],
+      "receipts": [
+        "desktop-01448/reviewed.txt",
+        "evidence/W33/strict.json"
+      ],
       "rollback": "Withdraw index entry and refuse its digest.",
       "blockers": [],
-      "next": "Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases.",
+      "next": "Verify registry rollback and version qualification independently. Public installation remains held.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3268,7 +3279,7 @@
         "accept": "Quarantine missing digest, publisher switch and deleted package. A reviewed custom peer installs and removes offline.",
         "negative": "registry publisher changes",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "implemented": "Offline signed resource fixtures enforce quota, scope, quarantine and deletion. Fixed isolation of version withdrawals and removal during quarantine.",
         "missingImplementation": "Define manifest, generator, per-version runner and registry tombstone importer. Sign locally reviewed releases.",
         "missingIntegration": "Inspect versioned packages and permission deltas. Keep search and installation contextual. Defer public store expansion.",
         "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W33/",

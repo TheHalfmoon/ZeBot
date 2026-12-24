@@ -1624,7 +1624,7 @@
       }
       documents.refresh()
       controls()
-      return next.review
+      return command.action==='compare'?next.comparison:next.review
     })
     checkpoint=task.catch(()=>{})
     return task

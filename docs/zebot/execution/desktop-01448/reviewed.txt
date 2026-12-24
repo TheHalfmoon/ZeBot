@@ -1,0 +1,41 @@
+✔ AW15 frozen identities, scopes, translations and family units (594.9504ms)
+✔ Q18, Q20 interrupted raw enumeration, loop, resume and signed terminal (8.8592ms)
+✔ Q19 region exclusions and vanished API retain source identities (1.6051ms)
+✔ Q19 signed deletion survives replay and revoked bindings cannot restart (1.2883ms)
+✔ Q18 a complete but differently filtered export cannot replace history or manufacture vanished rows (1.478ms)
+✔ PF35–38 distinct operation versions with independent evidence levels (0.442ms)
+✔ PF34 signed catalog, scoped selection, drift and revocation (2093.0936ms)
+ℹ First query 8.2 ms, warm p95 12.4 ms
+✔ AW23 locator hashes the complete UTF-8 page and signed zero survives JSON handoff (4.5684ms)
+✔ PI09 a later lookup cannot release earlier erased, revised or overwritten evidence (2.2861ms)
+✔ T06 AW23 preserves contradictory prices, dated units and missing references (0.6126ms)
+✔ T06 expired, undated and invalid dates cannot substantiate a current comparison (0.4165ms)
+✔ T16 AW23 independent workbook and slide reopen links exact cents, flagged digit and safe edits (131.7702ms)
+✔ PB04 PI09 current authority rejects a stale handoff and erased backup, preserves annotations on correction (3.0332ms)
+✔ PK04 PK05 frozen score rejects metric drift and reproduces an improvement without publishing (1.7153ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (628.6375ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (394.448ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (689.5154ms)
+✔ W19 reviewed counter targets only its original installation and exact active grant (334.1051ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5377.286ms)
+✔ W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy (1309.9335ms)
+✔ W12 memory file authority stays outside renderer commands and expires before owner access (5307.3856ms)
+✔ W30 a correction survives loss of the controller without sending or overwriting either original draft (986.0092ms)
+✔ W23 compare only complete reviewed bytes, preserve draft and retire removed sources (336.3123ms)
+✔ AW33 PF07 offline custom resource, independent W13 readback, access loss and removal (37.2439ms)
+✔ AW33 PF29 publisher switch, missing digest, mutation and deleted registry rows fence old reviews (30.7215ms)
+✔ AW33 unrelated tombstones preserve installed releases and quarantine permits removal (46.1843ms)
+✔ PF07 scoped source census, separate same-label profiles and persistent revocation (61.7396ms)
+ℹ {"census":[{"unit":"C44","source":"R036","pin":"matched","live":"unavailable offline"},{"unit":"C58","source":"R074","pin":"matched","live":"unavailable offline"},{"unit":"C59","source":"R074","pin":"matched","live":"unavailable offline"},{"unit":"C60","source":"R022","pin":"matched","live":"unavailable offline"},{"unit":"C69","source":"R192","pin":"matched","live":"unavailable offline"}],"fixturePasses":1,"live":0}
+✔ PF28 version-bound review, permission delta, no downgrade and explicit digest withdrawal (26.9832ms)
+✔ PF32 isolated data-only adapter rejects signed executable fields, oversized payloads, quota bypass and clock rewind (41.8751ms)
+✔ PF31 P4 250k synthetic operation versions return the first 20 permitted matches without exposing blocked entries (133.17ms)
+ℹ {"rows":250000,"coldMs":64.40430000000003,"warmP95ms":0.017499999999984084,"live":0}
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19284.1218
