@@ -1,3 +1,7 @@
+# Windows 0.14.47-dev · schedules and voice
+
+At 6923c91a76c2750919999191efd957ec67cfd767 the [clean suite](desktop-01447/qualified.txt) passed 619 tests. [W09](evidence/W09/README.md) and [W20](evidence/W20/README.md) passed independent local synthetic review. Active work includes W42, W10, W22, W35, W15, W16, W17, W23, W25, W33, W41. Start with status.json and the locked inputs. Reproduce with the commands in desktop-01444/README.md. Preserve W04-R10 and W05-R12. No production, live account or native qualification.
+
 # Windows task journey and independent mobile review
 
 [Results and recovery](desktop-01447/README.md). Run the detached Windows suite for W09 and W20. Retain W35 native holds and all prior release gates. Source intake now accepts W15, W23 and W33 for offline comparison.

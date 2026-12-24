@@ -89,3 +89,19 @@ test('W20 every final releases input and synchronous takeover wins',()=>{
   assert.equal(a.preview(),null)
   assert.throws(()=>a.press())
 })
+
+test('W20 P5 two interleaved simulated seats, local abort and inhibit timing',t=>{
+  const {seats,events,advance}=setup(),a=seats.open('a'),b=seats.open('b'),samples=[]
+  for(let i=0;i<100;i++){
+    const first=a.press(),second=b.press()
+    const start=performance.now()
+    const tickets=first.partial('Ze stop all')
+    assert.ok(first.signal.aborted&&second.signal.aborted)
+    assert.deepEqual(events.slice(-2),['stop a','stop b'])
+    samples.push(+(performance.now()-start).toFixed(4))
+    advance(3000)
+    a.handback(tickets.a)
+    b.handback(tickets.b)
+  }
+  t.diagnostic(JSON.stringify({label:'partial-stop-all',p95:samples.toSorted((a,b)=>a-b)[94],samples}))
+})

@@ -232,3 +232,16 @@ test('AV3-27 paused schedule retains the missed lock on fresh preparation withou
   f.env.now=next.due
   assert.deepEqual(f.api.poll(),[])
 })
+
+test('W09 P2 prepare commit and readback timings on one synthetic owner',t=>{
+  const {api}=fixture(t),samples=[]
+  for(let i=0;i<100;i++){
+    const id='item-'+i
+    const start=performance.now()
+    const proof=api.prepare({...rule,id})
+    api.commit(proof,id)
+    assert.equal(api.status(id).activation,id)
+    samples.push(+(performance.now()-start).toFixed(3))
+  }
+  t.diagnostic(JSON.stringify({label:'prepare-commit-readback',p95:samples.toSorted((a,b)=>a-b)[94],samples}))
+})

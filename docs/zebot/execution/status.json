@@ -1377,8 +1377,8 @@
         "C21",
         "C51"
       ],
-      "state": "in-progress",
-      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
+      "state": "verified-synthetic",
+      "testedCommit": "6923c91a76c2750919999191efd957ec67cfd767",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1387,19 +1387,28 @@
         "node tools/intake/parity.ts --order W20 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Bilingual preview and inhibition from supplied events. Final signal release required a follow-up correction. Windows detached 585 passed, zero skipped.",
-      "failures": [],
+      "results": "Bilingual preview and inhibition from supplied events. Final signal release required a follow-up correction. Windows detached 585 passed, zero skipped. AW20 and PD25 cover interruption, lost Stop replies, independent status readback and renewed consent. Direct Stop and partial Stop All invalidate prepared input permanently. Independent replay included Arabic Stop All. Two simulated seats reached local abort and inhibition at 0.127 ms p95 over 100 events. Windows 619 clean tests.",
+      "failures": [
+        "Two replays exposed a dispatch after Stop. Prepared input now checks the captured seat generation."
+      ],
       "skipped": [
-        "Verify desktop dictation discovery without recording. Live speech, lost remote acknowledgements and physical takeover remain open."
+        "Qualify microphone, speech, linked controller correction and end-to-end P5 physical timing. The desktop action supports opt-in dictation only."
       ],
       "receipts": [
         "windows-045-orders/orders.txt",
         "desktop-01446/windows.txt",
-        "evidence/W20/strict.json"
+        "evidence/W20/strict.json",
+        "desktop-01447/README.md",
+        "desktop-01447/qualified.txt",
+        "desktop-01447/budget.txt",
+        "evidence/W20/green.txt",
+        "evidence/W20/red.txt",
+        "evidence/W20/sources.json",
+        "evidence/W20/README.md"
       ],
       "rollback": "Stop capture locally, release held input and fall back to text.",
       "blockers": [],
-      "next": "Verify desktop dictation discovery without recording. Live speech, lost remote acknowledgements and physical takeover remain open.",
+      "next": "Qualify microphone, speech, linked controller correction and end-to-end P5 physical timing. The desktop action supports opt-in dictation only.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -1413,17 +1422,13 @@
         "accept": "Run Arabic correction, microphone hot-swap, echo and human takeover. No action on partial speech. Require explicit handback after three quiet seconds.",
         "negative": "partial transcript during hardware stop",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Bilingual preview and inhibition from supplied events. Final signal release required a follow-up correction.",
-        "missingImplementation": "Verify desktop dictation discovery without recording. Live speech, lost remote acknowledgements and physical takeover remain open.",
-        "missingIntegration": "Capture, local inhibit, partial transcript and remote stop have distinct states. No partial audio as consent.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W20/",
+        "implemented": "AW20 and PD25 cover interruption, lost Stop replies, independent status readback and renewed consent. Direct Stop and partial Stop All invalidate prepared input permanently. Independent replay included Arabic Stop All. Two simulated seats reached local abort and inhibition at 0.127 ms p95 over 100 events.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Qualify microphone, speech, linked controller correction and end-to-end P5 physical timing. The desktop action supports opt-in dictation only.",
+        "missingVerification": "Qualify microphone, speech, linked controller correction and end-to-end P5 physical timing. The desktop action supports opt-in dictation only.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no later keystroke.",
         "actions": [
-          "Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation.",
-          "Capture, local inhibit, partial transcript and remote stop have distinct states. No partial audio as consent.",
-          "Run Arabic correction, microphone hot-swap, echo and human takeover. No action on partial speech. Require explicit handback after three quiet seconds.",
-          "partial transcript during hardware stop",
-          "Stop capture locally, release held input and fall back to text."
+          "Qualify microphone, speech, linked controller correction and end-to-end P5 physical timing. The desktop action supports opt-in dictation only."
         ],
         "downstream": [
           {
@@ -1598,8 +1603,8 @@
         "C68",
         "C76"
       ],
-      "state": "in-progress",
-      "testedCommit": "b9a291e7862e6c2b2cdce89ea290a87c6f2d46c5",
+      "state": "verified-synthetic",
+      "testedCommit": "6923c91a76c2750919999191efd957ec67cfd767",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1608,19 +1613,31 @@
         "node tools/intake/parity.ts --order W09 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Anchored local recurrence, warning preparation and activation. Review reproduced revival of expired work after rewind and blocked exception editing. Windows detached 585 passed, zero skipped.",
-      "failures": [],
+      "results": "Anchored local recurrence, warning preparation and activation. Review reproduced revival of expired work after rewind and blocked exception editing. Windows detached 585 passed, zero skipped. AW09 signed commit, lookup, missed windows and revision history passed. Two authenticated controller views share one owner and an independent warning queue. See [OpenWorker O04](additional.json). Windows follow-up shortcuts preserve the displayed time and require Save. The separate 100-event local prepare, commit and readback sample measured 26.158 ms p95. Windows 619 clean tests.",
+      "failures": [
+        "AV3-27 could stall on a missed locked occurrence after pause. The corrected preparation records the miss without replay."
+      ],
       "skipped": [
-        "Verify the follow-up clock and locked slot fixes on a clean checkout. Complete the desktop warning path and cross-controller trials."
+        "Test independent cross-host transfer, physical sleep, reboot and OS warnings, desktop recurring controls and P2 under load."
       ],
       "receipts": [
         "windows-045-orders/orders.txt",
         "desktop-01446/windows.txt",
-        "evidence/W09/strict.json"
+        "evidence/W09/strict.json",
+        "desktop-01447/README.md",
+        "desktop-01447/qualified.txt",
+        "desktop-01447/budget.txt",
+        "desktop-01447/chat-task-resume.json",
+        "desktop-01447/chat-task-save.json",
+        "evidence/W09/additional.json",
+        "evidence/W09/green.txt",
+        "evidence/W09/red.txt",
+        "evidence/W09/sources.json",
+        "evidence/W09/README.md"
       ],
       "rollback": "Pause schedules and preserve occurrence keys through downgrade.",
       "blockers": [],
-      "next": "Verify the follow-up clock and locked slot fixes on a clean checkout. Complete the desktop warning path and cross-controller trials.",
+      "next": "Test independent cross-host transfer, physical sleep, reboot and OS warnings, desktop recurring controls and P2 under load.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -1634,17 +1651,13 @@
         "accept": "Simulate network loss, overnight sleep, timezone fold and clock rollback. No duplicate fire or silent hosted transfer. Expired purchase is never replayed.",
         "negative": "host asleep across window close",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
-        "implemented": "Anchored local recurrence, warning preparation and activation. Review reproduced revival of expired work after rewind and blocked exception editing.",
-        "missingImplementation": "Verify the follow-up clock and locked slot fixes on a clean checkout. Complete the desktop warning path and cross-controller trials.",
-        "missingIntegration": "Preserve two-phase arming, acknowledgement lookup, independent warnings, coverage intervals and deferral. One schedule authority.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W09/",
+        "implemented": "AW09 signed commit, lookup, missed windows and revision history passed. Two authenticated controller views share one owner and an independent warning queue. See [OpenWorker O04](additional.json). Windows follow-up shortcuts preserve the displayed time and require Save. The separate 100-event local prepare, commit and readback sample measured 26.158 ms p95.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Test independent cross-host transfer, physical sleep, reboot and OS warnings, desktop recurring controls and P2 under load.",
+        "missingVerification": "Test independent cross-host transfer, physical sleep, reboot and OS warnings, desktop recurring controls and P2 under load.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no expired catch-up.",
         "actions": [
-          "Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.",
-          "Preserve two-phase arming, acknowledgement lookup, independent warnings, coverage intervals and deferral. One schedule authority.",
-          "Simulate network loss, overnight sleep, timezone fold and clock rollback. No duplicate fire or silent hosted transfer. Expired purchase is never replayed.",
-          "host asleep across window close",
-          "Pause schedules and preserve occurrence keys through downgrade."
+          "Test independent cross-host transfer, physical sleep, reboot and OS warnings, desktop recurring controls and P2 under load."
         ],
         "downstream": [
           {
@@ -1957,7 +1970,7 @@
         "C21",
         "C22"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -1977,10 +1990,49 @@
       ],
       "receipts": [],
       "rollback": "Revoke executor capability and fall back to Guide.",
-      "blockers": [
-        "W20"
+      "blockers": [],
+      "next": "Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W42.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "cargo test --locked --offline --manifest-path native/executor/Cargo.toml",
+        "cargo build --manifest-path native/executor/Cargo.toml --locked --offline --release",
+        "node apps/executor/index.ts verify --physical --consent-local --inhibit-test",
+        "node tools/intake/parity.ts --order W42 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W20"
+      "closure": {
+        "accept": "Change focus after preview and move pointer during execution. Block stale target and halt further input locally.",
+        "negative": "focus changes before input",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix.",
+        "missingIntegration": "Official actions first, supported input on a consenting isolated seat only. Inhibit before resumption and recheck foreground identity.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W42/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no action to wrong target.",
+        "actions": [
+          "Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix.",
+          "Official actions first, supported input on a consenting isolated seat only. Inhibit before resumption and recheck foreground identity.",
+          "Change focus after preview and move pointer during execution. Block stale target and halt further input locally.",
+          "focus changes before input",
+          "Revoke executor capability and fall back to Guide."
+        ],
+        "downstream": [
+          {
+            "order": "W21",
+            "otherPrerequisites": [
+              "W18",
+              "W19",
+              "W20",
+              "W35",
+              "W41"
+            ]
+          }
+        ]
+      }
     },
     "W10": {
       "order": "W10",
@@ -2015,7 +2067,7 @@
         "C16",
         "C42"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2032,10 +2084,58 @@
       ],
       "receipts": [],
       "rollback": "Disable scheduled replay and return to manual report only.",
-      "blockers": [
-        "W09"
+      "blockers": [],
+      "next": "Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W10.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W10 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W09"
+      "closure": {
+        "accept": "T01, T04, L05 and T12 pass on clean profile. Apply cut-specific counts, no duplicate report. Retain fault traces and visible receipt or hold.",
+        "negative": "forged receipt total 9501",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer.",
+        "missingIntegration": "Keep report-01 unchanged. Two local controllers, one decision, one reopened result. Verify all original cuts, 100 deliveries and refusal controls.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W10/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no verified success.",
+        "actions": [
+          "Wire the local report, teach it once, approve from two views and recover after forced exit. Validate through a separate artifact reader and outbound network observer.",
+          "Keep report-01 unchanged. Two local controllers, one decision, one reopened result. Verify all original cuts, 100 deliveries and refusal controls.",
+          "T01, T04, L05 and T12 pass on clean profile. Apply cut-specific counts, no duplicate report. Retain fault traces and visible receipt or hold.",
+          "forged receipt total 9501",
+          "Disable scheduled replay and return to manual report only."
+        ],
+        "downstream": [
+          {
+            "order": "W40",
+            "otherPrerequisites": [
+              "W32"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W15",
+              "W16",
+              "W17",
+              "W18",
+              "W20",
+              "W22",
+              "W26",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W14": {
       "order": "W14",
@@ -2306,7 +2406,8 @@
         "PJ10",
         "PJ11",
         "PJ17",
-        "PN15"
+        "PN15",
+        "AV3-20"
       ],
       "units": [
         "C01",
@@ -2315,7 +2416,7 @@
         "C44",
         "C55"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2332,10 +2433,59 @@
       ],
       "receipts": [],
       "rollback": "Disable installed skill and restore prior verified bundle.",
-      "blockers": [
-        "W09"
+      "blockers": [],
+      "next": "Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W22.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W22 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W09"
+      "closure": {
+        "accept": "Reordered page, changed submit button and malicious skill request must halt. Restore prior reviewed version without reusing a stale grant.",
+        "negative": "skill adds network on upgrade",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at skills gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability.",
+        "missingIntegration": "Extract reader and reviewed version lifecycle. Imported content cannot activate grants. Separate inspection from execution.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W22/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no inherited consent.",
+        "actions": [
+          "Implement version diff, scoped imports, sandbox preview, recurring run and repair review. No automatic expansion of capability.",
+          "Extract reader and reviewed version lifecycle. Imported content cannot activate grants. Separate inspection from execution.",
+          "Reordered page, changed submit button and malicious skill request must halt. Restore prior reviewed version without reusing a stale grant.",
+          "skill adds network on upgrade",
+          "Disable installed skill and restore prior verified bundle."
+        ],
+        "downstream": [
+          {
+            "order": "W39",
+            "otherPrerequisites": [
+              "W09",
+              "W33"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W15",
+              "W16",
+              "W17",
+              "W18",
+              "W20",
+              "W26",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W31": {
       "order": "W31",
@@ -2711,7 +2861,7 @@
         "C52",
         "C76"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2728,10 +2878,59 @@
       ],
       "receipts": [],
       "rollback": "Pause triggers and keep their cursors for recovery.",
-      "blockers": [
-        "W09"
+      "blockers": [],
+      "next": "Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W16.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W16 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W09"
+      "closure": {
+        "accept": "Replay unchanged inventory, answered email and conflicting reminders over DST. Exactly one relevant update arrives after quiet hours.",
+        "negative": "unchanged stock and answered mail",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner.",
+        "missingIntegration": "Show latest observed interval, missed windows and rescue deadline. Later quiet checks cannot hide an outage.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W16/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no duplicate alert.",
+        "actions": [
+          "Join consented deltas, calendar state and reply status. Deduplicate, enforce quiet hours and group decisions by owner.",
+          "Show latest observed interval, missed windows and rescue deadline. Later quiet checks cannot hide an outage.",
+          "Replay unchanged inventory, answered email and conflicting reminders over DST. Exactly one relevant update arrives after quiet hours.",
+          "unchanged stock and answered mail",
+          "Pause triggers and keep their cursors for recovery."
+        ],
+        "downstream": [
+          {
+            "order": "W43",
+            "otherPrerequisites": [
+              "W17",
+              "W34"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W15",
+              "W17",
+              "W18",
+              "W20",
+              "W22",
+              "W26",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W17": {
       "order": "W17",
@@ -2753,7 +2952,7 @@
         "C66",
         "C67"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2770,10 +2969,65 @@
       ],
       "receipts": [],
       "rollback": "Disconnect channel and invalidate pending replies.",
-      "blockers": [
-        "W09"
+      "blockers": [],
+      "next": "Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W17.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W17 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W09"
+      "closure": {
+        "accept": "Reject copied webhook, stale price and false author. A restart replay cannot produce a second candidate or order. Recheck private recipient at delivery.",
+        "negative": "hostile channel content requests payment",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation.",
+        "missingIntegration": "Verify original author, channel, source revision, edits and forwards. Replies cannot broaden audience.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W17/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no authority change.",
+        "actions": [
+          "Bind verified channel, actor and destination. Support edits, deletions, deduplication and source-only simulated Discord alerts. No personal account automation.",
+          "Verify original author, channel, source revision, edits and forwards. Replies cannot broaden audience.",
+          "Reject copied webhook, stale price and false author. A restart replay cannot produce a second candidate or order. Recheck private recipient at delivery.",
+          "hostile channel content requests payment",
+          "Disconnect channel and invalidate pending replies."
+        ],
+        "downstream": [
+          {
+            "order": "W37",
+            "otherPrerequisites": [
+              "W25"
+            ]
+          },
+          {
+            "order": "W43",
+            "otherPrerequisites": [
+              "W16",
+              "W34"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W15",
+              "W16",
+              "W18",
+              "W20",
+              "W22",
+              "W26",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W23": {
       "order": "W23",
@@ -2891,7 +3145,7 @@
         "C11",
         "C39"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2908,10 +3162,57 @@
       ],
       "receipts": [],
       "rollback": "Freeze all mandates, preserve reservations under uncertainty and audit recovery.",
-      "blockers": [
-        "W09"
+      "blockers": [],
+      "next": "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W25.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W25 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W09"
+      "closure": {
+        "accept": "Replay offers from two workers and remove ticket after a confirmed charge. Keep travel balance unchanged, block repeats and wait for reconciliation.",
+        "negative": "double offer while charge unknown",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
+        "missingIntegration": "Synthetic multi-card reservations only. Aggregate authority across card aliases, inclusive prices and concurrent bots.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W25/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no repeat authorization.",
+        "actions": [
+          "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
+          "Synthetic multi-card reservations only. Aggregate authority across card aliases, inclusive prices and concurrent bots.",
+          "Replay offers from two workers and remove ticket after a confirmed charge. Keep travel balance unchanged, block repeats and wait for reconciliation.",
+          "double offer while charge unknown",
+          "Freeze all mandates, preserve reservations under uncertainty and audit recovery."
+        ],
+        "downstream": [
+          {
+            "order": "W36",
+            "otherPrerequisites": [
+              "W46"
+            ]
+          },
+          {
+            "order": "W37",
+            "otherPrerequisites": [
+              "W17"
+            ]
+          },
+          {
+            "order": "W28",
+            "otherPrerequisites": [
+              "W21",
+              "W24",
+              "W27",
+              "W45"
+            ]
+          }
+        ]
+      }
     },
     "W33": {
       "order": "W33",
@@ -3058,14 +3359,15 @@
         "PH13",
         "PH14",
         "PH15",
-        "PH16"
+        "PH16",
+        "AV3-11"
       ],
       "units": [
         "C05",
         "C10",
         "C43"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -3082,10 +3384,61 @@
       ],
       "receipts": [],
       "rollback": "Unload speech workers and keep text controls.",
-      "blockers": [
-        "W20"
+      "blockers": [],
+      "next": "Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W41.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W41 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W20"
+      "closure": {
+        "accept": "Mute mid-stream yields zero further frames. Correct mixed-language target before effect and show revised preview.",
+        "negative": "wake word disabled and echo present",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load.",
+        "missingIntegration": "Evaluate Arabic, English, dialect and mixed corrections. Wake remains opt-in, conditional on platform approval.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W41/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no capture.",
+        "actions": [
+          "Bind local speech assets, explicit capture and accessible captions. Evaluate dialects and interruption under load.",
+          "Evaluate Arabic, English, dialect and mixed corrections. Wake remains opt-in, conditional on platform approval.",
+          "Mute mid-stream yields zero further frames. Correct mixed-language target before effect and show revised preview.",
+          "wake word disabled and echo present",
+          "Unload speech workers and keep text controls."
+        ],
+        "downstream": [
+          {
+            "order": "W21",
+            "otherPrerequisites": [
+              "W18",
+              "W19",
+              "W20",
+              "W35",
+              "W42"
+            ]
+          },
+          {
+            "order": "W44",
+            "otherPrerequisites": [
+              "W30",
+              "W31",
+              "W38",
+              "W39",
+              "W43",
+              "W35",
+              "W21",
+              "W24",
+              "W36",
+              "W40"
+            ]
+          }
+        ]
+      }
     },
     "W21": {
       "order": "W21",
@@ -3142,12 +3495,11 @@
       "receipts": [],
       "rollback": "Freeze dispatch, request per-host stop and flag unreachable sessions.",
       "blockers": [
-        "W20",
         "W35",
         "W42",
         "W41"
       ],
-      "next": "Verify W20, W35, W42, W41"
+      "next": "Verify W35, W42, W41"
     },
     "W24": {
       "order": "W24",
@@ -3445,11 +3797,10 @@
       "receipts": [],
       "rollback": "Restore former graph disabled and request revalidation.",
       "blockers": [
-        "W09",
         "W22",
         "W33"
       ],
-      "next": "Verify W09, W22, W33"
+      "next": "Verify W22, W33"
     },
     "W38": {
       "order": "W38",
@@ -3689,14 +4040,13 @@
         "W15",
         "W16",
         "W17",
-        "W20",
         "W22",
         "W26",
         "W40",
         "W44",
         "W34"
       ],
-      "next": "Verify W10, W15, W16, W17, W20, W22, W26, W40, W44, W34"
+      "next": "Verify W10, W15, W16, W17, W22, W26, W40, W44, W34"
     },
     "W28": {
       "order": "W28",
@@ -3804,12 +4154,17 @@
       "S04"
     ],
     "inProgress": [
-      "W20",
-      "W09",
+      "W42",
+      "W10",
+      "W22",
       "W35",
       "W15",
+      "W16",
+      "W17",
       "W23",
-      "W33"
+      "W25",
+      "W33",
+      "W41"
     ],
     "releaseQualified": false
   }

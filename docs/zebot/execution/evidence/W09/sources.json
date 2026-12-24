@@ -1,0 +1,326 @@
+{
+  "order": "W09",
+  "base": "6923c91a76c2750919999191efd957ec67cfd767",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W05",
+      "commit": null,
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "W05.md",
+          "sha256": "783463494c85b01c08049387ff9c7deb020885da78c39d5367da247e8f50248b"
+        },
+        {
+          "path": "W05-evidence/red.txt",
+          "sha256": "fc81c815b9ebe87a0a74d560b48bfc4523901649adc0a76394611cfb80822c15"
+        },
+        {
+          "path": "W05-evidence/w05-test.txt",
+          "sha256": "7bb2d2769f716bef5c4f817828411d6831ea5b3186da49487ce544872762c21d"
+        },
+        {
+          "path": "W05-evidence/acceptance.txt",
+          "sha256": "5012055a966030cdfc9f9f2f4839f1799afbbe129c2cde9aabea8676de4c208b"
+        },
+        {
+          "path": "W05-evidence/parity-W05.txt",
+          "sha256": "2df8f8ed56aa8211f1219b6548d1e6bcf56c5b33509bcbf38399a05ff7a5b2fb"
+        },
+        {
+          "path": "W05-evidence/compose-check.txt",
+          "sha256": "03d46960f26748d9d3e0887077d7d1d6e02d63506afcc556f6cbeaa4bea64ef6"
+        },
+        {
+          "path": "W05-evidence/rollback.txt",
+          "sha256": "6e66c35df92ca54c734703aa20923bb5fbc40624d602d54ddaa81a9ad4d2993a"
+        },
+        {
+          "path": "W05-evidence/observer-traces.json",
+          "sha256": "10e2ef15e9b961c7e841bd95cf3fa3e4053630c0df61f7cda65ebbb83a4290b8"
+        },
+        {
+          "path": "W05-evidence/durability-timing.json",
+          "sha256": "eb9eb1e5714b77a3bbdee54ebc488df8db94d8bc554a235a489bfbedc8c965d6"
+        },
+        {
+          "path": "W05-evidence/scale-timing.json",
+          "sha256": "af1937236f925d9d4c00b02b1edc5a699df3d327bee4999a671db9ad532f31d3"
+        },
+        {
+          "path": "W05-evidence/reconstruction-timing.json",
+          "sha256": "986fb070dd361a364f72923c6d2d2bc543108480682af7186721d41ee0974413"
+        },
+        {
+          "path": "W05-review/independent-review.json",
+          "sha256": "28ca62845bd58f50114d70ddd786f853e9f31dcabfa10529c73fbe3c9741ebde"
+        },
+        {
+          "path": "W05-review/independent-review-followup.json",
+          "sha256": "ff8ee1bdfd6c61412d16f20c5e3d39fde2201e81449d455ce5e9615b700c43bd"
+        },
+        {
+          "path": "W05-review/independent-review-final.json",
+          "sha256": "ca18992fff28b307a54a2ec459b0bb166f9ba4f007e95760cab8972d1ecc3165"
+        },
+        {
+          "path": "W05-review/independent-review-recheck.json",
+          "sha256": "8f4bdd2ab6d6fd01838a470b97a1e40406d6866830c8ae9cca3ab3e0c0f0d10d"
+        },
+        {
+          "path": "W05-review/independent-review-confirmation.json",
+          "sha256": "2e551ee2839e2bd52ed83aa46422355bd02d6c5687a4847b645816972efc0ac2"
+        },
+        {
+          "path": "W05-review/independent-review-closing.json",
+          "sha256": "1194ea15140a22c970524a361213cad077cd12e2d3bca709a5d17d8f7300b78a"
+        },
+        {
+          "path": "W05-review/independent-review-migration.json",
+          "sha256": "d8471ef4316b4c2025acf616d9fa5505cd4db301fd5a5cc7d1c507a52f057d01"
+        },
+        {
+          "path": "W05-review/independent-review-locking.json",
+          "sha256": "2995c061e8e6cc6665117049472101610acd9f987415a240ac90a96656eae544"
+        },
+        {
+          "path": "W05-review/independent-review-restore.json",
+          "sha256": "6abf7712428e17a1b1946b38408a7303d844774bb2e741cc413f184e2e4e895c"
+        },
+        {
+          "path": "W05-review/independent-review-recovery-final.json",
+          "sha256": "f70d4eac7f0fea6b9439497c110a63c92f7393795561570344b6de3d879b1111"
+        },
+        {
+          "path": "W05-review/independent-review-identity.json",
+          "sha256": "b61a6adb85215001c3d914a0dbe5491da9ad85695bbc47cb16c526b344bfb063"
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "commit": "8dfbd16a613006f3082b9ba8a03bc1408856bf0d",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "W08.md",
+          "sha256": "dacbd2c7bd83740ee8e4027b62fee28d50993320adc2aa2422f15373fadcf4d6"
+        },
+        {
+          "path": "W08-evidence/windows.txt",
+          "sha256": "8ead5009061130769145f4b79b67ca6c4a65c95a86352358492d7d77d145a413"
+        },
+        {
+          "path": "W08-evidence/p2.json",
+          "sha256": "8c82fa98b99b122bf2e9e28eebc698fe01b0bf1c4e06ed95b2084bbfe46b2016"
+        },
+        {
+          "path": "W08-evidence/desktop.json",
+          "sha256": "213eb200f33b389abdc81d98101e4840a178c0901aea9ef37e98c493e585db29"
+        },
+        {
+          "path": "W30.md",
+          "sha256": "61b8d5e860a396d6f7ffb7b226bc671b317a616b0a9ebb46cc29d9b70d895449"
+        }
+      ]
+    },
+    {
+      "id": "W46",
+      "commit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "SESSION.md",
+          "sha256": "729e2e028f48969dfc068b097e227337d4c4ef3b0b345b63b77f2daa8a9b0278"
+        },
+        {
+          "path": "integration-tests.txt",
+          "sha256": "b4f43eaaad82aa3d0c1de3743e3539a2a6b0b73d8322aab788e4a371a6feec12"
+        },
+        {
+          "path": "DEVICE-STUDIO.md",
+          "sha256": "2ee98bdba7fbe52361e2b742d7fd9759c863a67966e54f2406a06fbd51751957"
+        },
+        {
+          "path": "desktop-012/windows.txt",
+          "sha256": "206709e667de1b6746ff4dadc9066044aa818bd7129110e2d2d34a5084b0c1b1"
+        },
+        {
+          "path": "desktop-012/pins.jsonl",
+          "sha256": "b8b72e97e81c0b5d543b829ae73be4667a665228fb0ad957d3677c723134327a"
+        },
+        {
+          "path": "desktop-014/README.md",
+          "sha256": "491402c5844ae4221ef4844b307a1c347fbe1caaa3c9fa41d8b8889a6ee609dc"
+        },
+        {
+          "path": "desktop-0141/README.md",
+          "sha256": "861666c73ecff34d8d52e602f405f8d2daee77216096ebb53724c164faa77d53"
+        },
+        {
+          "path": "desktop-0141/windows.txt",
+          "sha256": "8b106390c09bcc65304952f58f9f3f20f38649a7389918a36e965d7cf3940799"
+        },
+        {
+          "path": "desktop-0143/windows.txt",
+          "sha256": "45a29024d905d8759e754d56c30db50ef6866f6e5ac1ff7d1dfb53e863b6640e"
+        },
+        {
+          "path": "desktop-0144/windows.txt",
+          "sha256": "275050ec3eb9ad7c7690d1b133a6cc9a18685c1ffa6a4951b8f7fa8e042029b6"
+        },
+        {
+          "path": "desktop-0147/README.md",
+          "sha256": "66029141a142481ea509186ec90fbc7a12b5ccd81b609c183d73584ddf63b9ab"
+        },
+        {
+          "path": "desktop-0146/README.md",
+          "sha256": "b3d99a510741d11791eff76191a0baab1a54777fbd635f8ccbddd5d559381c75"
+        },
+        {
+          "path": "desktop-01413/README.md",
+          "sha256": "9b821b102e5b442be2b3eb0fdeaa3f9bb79eccbe11d45298de7d69485e49a5fb"
+        },
+        {
+          "path": "desktop-01420/witness/README.md",
+          "sha256": "49b38e23444a5868bfeeebb3945bdf041b904da725c9467abce6a620b0c8974c"
+        },
+        {
+          "path": "desktop-01424/README.md",
+          "sha256": "965590e812c69d5887be3340829d5fb76f150589b1d0cc766bd7b5f48f52f790"
+        },
+        {
+          "path": "desktop-01429-fence/README.md",
+          "sha256": "b9874e50ebb034087f85b83e78593041e10c112c982fb3876cff6a2e9f7afb54"
+        },
+        {
+          "path": "desktop-01445/README.md",
+          "sha256": "5a5235439b124e7e87f91659c347fc90cde630f208f54b6b3362c84062127a8e"
+        },
+        {
+          "path": "desktop-01445/gate.txt",
+          "sha256": "da295ee669816ce374778f70f975d34d2e90e14c26ba13bb12157795f1affc3a"
+        },
+        {
+          "path": "desktop-01445/p2.txt",
+          "sha256": "4c62a3c844966717dec071efa9acd7be7d63a9713682dc5f66dfe5b1cf2cc867"
+        },
+        {
+          "path": "desktop-01445/fold.txt",
+          "sha256": "9bc2658edb01b769b7cf018e83b8b8335d1ee99fd8f5c997ba5e7fec3ae2b606"
+        },
+        {
+          "path": "desktop-01445/review.txt",
+          "sha256": "7816bd17c135abed51d77ecbfa8dc3e4b071c4565c4fb48fd9bb874a756055f2"
+        },
+        {
+          "path": "evidence/W46/green.txt",
+          "sha256": "e38fb786dcaa5b364a9ae5a39c3ee98eebd29fc7a3d865e2b7373d52497eeb3d"
+        },
+        {
+          "path": "evidence/W46/red.txt",
+          "sha256": "f59e47380cafca70ffb4e1b214f9db1c346904fb41f72fbc333b17b27cd6de48"
+        },
+        {
+          "path": "evidence/W46/sources.json",
+          "sha256": "6ac052387cd27748b425724f97a2dfd13f3f7ef9f792a164aea795f3bad2ff87"
+        },
+        {
+          "path": "evidence/W46/strict.json",
+          "sha256": "0a33e10b29796066644cac304ce2206e3aeccfdd68ae1f3bf7d9037d65a86b83"
+        },
+        {
+          "path": "evidence/W46/README.md",
+          "sha256": "03a15588865392fabe58c628eec8a345d3852e16bf53aed95aebed2940aae714"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C13",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/ScheduledTaskService.ts",
+      "symbol": "listDueTasks|nextRunAfterRun",
+      "gitBlob": "a0f43805429beff863f446d33de735a6e0471349"
+    },
+    {
+      "key": "C18",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "TheHalfmoon/Orcel",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-jobs/src/lib.rs",
+      "symbol": "JobStore|DurableWorkflowState|OutboxState",
+      "gitBlob": "3abf0ce2a627941716053beeb9ecabf8129210b8"
+    },
+    {
+      "key": "C26",
+      "decision": "EXTRACT",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/addat",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/lease.go",
+      "symbol": "LeaseWindow|WithAuthority",
+      "gitBlob": "df2e392f4503daa8d62cbc0c757c3b245ca9ede6"
+    },
+    {
+      "key": "C68",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "nanocoai/nanoclaw",
+      "commit": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168",
+      "path": "src/modules/scheduling/recurrence.ts",
+      "symbol": "handleRecurrence",
+      "gitBlob": "60a817863da3231078d2a1bb46259f87e0a674a8"
+    },
+    {
+      "key": "C76",
+      "decision": "EXTRACT",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "symbol": "nextScheduledRunAt|isMissedFixedTimeRun",
+      "gitBlob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad"
+    },
+    {
+      "key": "O04",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "surfaces/gui/src/components/ScheduledView.tsx",
+      "symbol": "ScheduledView",
+      "gitBlob": "ff6d7161db1b7e84b51f091ab9dd9a73a682cb27"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01447/qualified.txt",
+      "sha256": "fa3741841248e94ac8d12ad91744383ae12a206dbb40473cd8044c6d4feafebd"
+    },
+    {
+      "path": "desktop-01447/budget.txt",
+      "sha256": "0c8d47566f9c2569ae29bf8861b602343f7e83daadb562028df1132b42a337f4"
+    },
+    {
+      "path": "evidence/W09/red.txt",
+      "sha256": "8e84b84bd67c2440c47cb10ae7e92a8f6cf0d928f39dd4e5031ce9f908ceb945"
+    },
+    {
+      "path": "evidence/W09/green.txt",
+      "sha256": "1b5526894a99abc3142bfef166fb5a908dbd59d0c237927496195d4a477858aa"
+    },
+    {
+      "path": "evidence/W09/strict.json",
+      "sha256": "91761fc7d562fad102eb42d613ca36240d2fe524739c3d35310dad28faa904cd"
+    }
+  ]
+}
