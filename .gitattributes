@@ -26,3 +26,4 @@
 /docs/zebot/execution/desktop-0146/*.png binary
 /docs/zebot/execution/desktop-0147/*.png binary
 /docs/zebot/execution/desktop-*/*.png binary
+/docs/zebot/execution/desktop-*/**/*.png binary
