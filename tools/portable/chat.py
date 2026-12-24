@@ -33,8 +33,8 @@ for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
 phases = ('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')
-if '--role-draft' in sys.argv:
-    phases = ('role-draft',)
+if '--role-draft' in sys.argv or '--local-modes' in sys.argv:
+    phases = ('local-modes',) if '--local-modes' in sys.argv else ('role-draft',)
     fixture = """
 import {openChat} from './apps/shell/chat.mjs'
 import {mkdirSync} from 'node:fs'
@@ -46,6 +46,8 @@ chat.run({op:'configure',provider:'ollama-local',model:'llama3.2:3b'})
 chat.run({op:'bot',name:'role-bot',instructions:'NEVER-TRANSFER',provider:'ollama-local',model:'qwen2.5-coder:1.5b'})
 chat.close()
 """
+    if '--local-modes' in sys.argv:
+        fixture = fixture.replace('NEVER-TRANSFER', 'Be concise and follow the requested output format.')
     subprocess.run([folder / 'resources/node/node.exe', '--input-type=module'], input=fixture.encode(),
                    cwd=folder / 'resources/app', env=env, check=True, timeout=120,
                    creationflags=subprocess.CREATE_NO_WINDOW)
@@ -116,7 +118,7 @@ for phase in phases:
     if phase != 'first':
         args.append('--' + phase)
     with (evidence / (phase + '.log')).open('wb') as log:
-        result = subprocess.run(args, env=env, cwd=evidence, timeout=2100 if phase == "reopen" else 600,
+        result = subprocess.run(args, env=env, cwd=evidence, timeout=2100 if phase in ("reopen", "local-modes") else 600,
                                 stdout=log, stderr=subprocess.STDOUT,
                                 creationflags=subprocess.CREATE_NO_WINDOW)
     receipt = evidence / ('chat-' + phase + '.json')

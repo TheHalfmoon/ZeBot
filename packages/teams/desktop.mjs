@@ -8,6 +8,7 @@ import {availableParallelism,freemem} from 'node:os'
 import {ModelRouteBudgetTracker,amount} from './reserve.ts'
 import {openMessages} from './messages.mjs'
 import {openRosters} from './rosters.mjs'
+import {modeRules,modeSources,numbered,extract,findings} from './modes.mjs'
 import * as local from './local.mjs'
 import '../report/calculate.js'
 import '../report/verify.js'
@@ -121,8 +122,9 @@ export function reserveLocal(root,bot,messages){
   },{units})
 }
 
-function assignment(bot,task,row,answers,updates){
+function assignment(bot,task,row,answers,updates,state){
   const rules={
+    ...modeRules,
     quick:'Answer the task directly.',
     contribution:'Make an independent contribution using only this assignment.',
     candidate:'Propose your own answer independently. Distinguish evidence from assumptions and identify uncertainty.',
@@ -132,7 +134,9 @@ function assignment(bot,task,row,answers,updates){
   }
   // Only corrections explicitly released to this lead. Never forward
   // private focus fields or other participants' configuration.
-  const content=answers?JSON.stringify(updates.length?{task,answers,userUpdates:updates}:{task,answers}):row.assignment?JSON.stringify({task,assignment:row.assignment}):task
+  let content=answers?JSON.stringify(updates.length?{task,answers,userUpdates:updates}:{task,answers}):row.assignment?JSON.stringify({task,assignment:row.assignment}):task
+  if(state.strategy==='research')content=JSON.stringify({numberedSources:numbered(state.sources),assignment:content})
+  if(row.phase==='draft')content=JSON.stringify({outline:state.steps[state.scheduled].text,assignment:content})
   if(content.length>262144)reject('TRUNCATED')
   return [
     {role:'system',content:[bot.instructions,rules[row.phase],
@@ -220,7 +224,7 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
     row.status='running'
     const updates=answers?state.steps.slice(0,state.scheduled).flatMap((s,index)=>
       s.shareWithLead===true?[{index,requirement:s.assignment}]:[]):[]
-    const messages=assignment(bot,state.task,row,answers,updates)
+    const messages=assignment(bot,state.task,row,answers,updates,state)
     // Preserve independent candidates. Supply only arithmetic already
     // derivable from the common task, never a private assignment or edit.
     if(['synthesis','reconciliation'].includes(row.phase)&&
@@ -260,10 +264,13 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
     signal.throwIfAborted()
     if(typeof text!=='string'||!text.trim()||text.includes('\0')||text.length>48000)reject('INVALID_RESPONSE')
     settle()
-    row.text=text
+    if(state.strategy==='research'){
+      Object.assign(row,extract(state.sources,text))
+      if(index===bots.length-1)state.research=findings(state.sources,state.steps)
+    }else row.text=text
     row.elapsedMs+=Math.round(performance.now()-started)
     row.status='done'
-    if(index===bots.length-1)state.answer=text
+    if(index===bots.length-1)state.answer=row.text
     else publish(state)
   }
   async function execute(job){
@@ -273,13 +280,19 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
       // Await every dispatched slot before reusing its capacity.
       async function attempt(index){
         const row=steps[index]
-        const answers=index<count?undefined:steps.slice(0,index).flatMap(({phase,text,corrected,shareWithLead},i)=>
+        const answers=index<count||row.phase==='plan'?undefined:steps.slice(0,index).flatMap(({phase,text,corrected,shareWithLead},i)=>
           corrected&&!shareWithLead?[]:[{index:i,phase,text}])
         try{await step(job,index,answers)}
         catch(error){if(steps[index]===row)throw error}
         finally{job.inFlight.delete(index)}
       }
       while(active===job){
+        // Keep contributor indices stable for corrections and saved jobs.
+        // The lead's independent outline is a prerequisite of every draft.
+        if(job.state.strategy==='autopilot'&&steps[count].status!=='done'){
+          await attempt(count)
+          continue
+        }
         const pending=steps.map((s,i)=>i<count&&s.status!=='done'?i:-1).filter(i=>i>=0)
         if(pending.length){
           await Promise.all(pending.slice(0,width).map(attempt))
@@ -324,7 +337,10 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
           return structuredClone(bot)
         })
         // Prior reservations still count, including uncertain dispatches.
-        const clean=step=>({...step,status:'queued',text:''})
+        const clean=step=>{
+          const {references,rejected,...rest}=step
+          return {...rest,status:'queued',text:''}
+        }
         if(op==='correct'){
           const {index,focus,shareWithLead=false}=command
           if(typeof shareWithLead!=='boolean'||(shareWithLead&&prior.strategy==='quick'))reject()
@@ -332,17 +348,19 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
              index>=prior.scheduled||typeof focus!=='string'||!focus.trim()||focus.length>4096||
              focus.includes('\0')||focus===prior.steps[index].assignment)reject()
           const job=active,state=job.state
-          const steps=state.steps.map((row,i)=>i===index||i>=state.scheduled?clean(row):row)
+          const affected=i=>i===index||(i>=state.scheduled&&state.steps[i].phase!=='plan')
+          const steps=state.steps.map((row,i)=>affected(i)?clean(row):row)
           Object.assign(steps[index],{assignment:focus,corrected:true,shareWithLead})
           // Commit before cancelling anything. execute() retains the array and
           // each unaffected attempt retains its own row by identity.
           const revision=state.revision+1
-          save({...state,steps,answer:'',revision})
+          save({...state,steps,answer:'',revision,research:undefined})
           state.steps.splice(0,steps.length,...steps)
+          delete state.research
           state.answer=''
           state.revision=revision
           for(const [i,controller] of job.inFlight)
-            if(i===index||i>=state.scheduled)controller.abort()
+            if(affected(i))controller.abort()
           if(job===active)notify(state)
           return structuredClone(state)
         }
@@ -351,6 +369,7 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
           concurrency:capacity(prior.mode,prior.scheduled,prior.concurrency),
           steps:prior.steps.map(step=>step.status==='done'?step:clean(step))}
         delete state.error
+        delete state.research
         // Move the resumed job to the most recent position for restart recovery.
         db.prepare('INSERT OR REPLACE INTO jobs VALUES(?,?)').run(state.id,JSON.stringify(state))
         const job={state,bots:selected,abort:new AbortController(),inFlight:new Map(),started:performance.now(),previousMs:state.elapsedMs}
@@ -381,7 +400,7 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
         }
         if(!db.prepare('SELECT 1 FROM saved WHERE job=?').get(job.id))reject()
         const members=job.steps.slice(0,job.scheduled)
-        return {...(job.roster?{roster:job.roster}:{}),strategy:job.strategy,mode:job.mode,task:job.task,lead:job.steps.at(-1).botId,
+        return {...(job.roster?{roster:job.roster}:{}),...(job.sources?{sources:job.sources}:{}),strategy:job.strategy,mode:job.mode,task:job.task,lead:job.steps.at(-1).botId,
           ids:members.map(s=>s.botId),assignments:Object.fromEntries(members.filter(s=>s.assignment).map(s=>[s.botId,s.assignment]))}
       }
       if(op==='allowance'||op==='setAllowance')return configureAllowance(root,bots.find(b=>b.id===command.id),command)
@@ -397,14 +416,17 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
       }
       if(active)reject('BUSY')
       if(op!=='start'||!Array.isArray(ids)||!ids.length||ids.length>16||new Set(ids).size!==ids.length||
-        !['quick','team','council'].includes(strategy)||typeof assignments!=='object'||!assignments||
+        !['quick','team','council','research','autopilot'].includes(strategy)||typeof assignments!=='object'||!assignments||
         Array.isArray(assignments)||![1,2].includes(concurrency)||
         (strategy==='quick'&&ids.length!==1)||(strategy==='council'&&ids.length<2)||
         !Array.isArray(bots)||!['parallel','sequential'].includes(mode)||
         typeof task!=='string'||!task.trim()||task.length>8192||task.includes('\0'))reject()
       for(const [id,text] of Object.entries(assignments))
         if(!ids.includes(id)||typeof text!=='string'||!text.trim()||text.length>4096||text.includes('\0'))reject()
-      const reviewers=strategy==='quick'?[]:strategy==='team'?[lead]:[lead,lead]
+      const sources=modeSources(command,reject)
+      const reviewPhases={quick:[],team:['synthesis'],council:['critique','reconciliation'],
+        research:['comparison','researchSummary'],autopilot:['plan','check','revision']}[strategy]
+      const reviewers=reviewPhases.map(()=>lead)
       const roster=checkRoster(command.roster,[...ids,...reviewers],bots)
       const seqs=command.contextSeqs??[]
       if(!Array.isArray(seqs)||seqs.length&&!roster)reject()
@@ -414,22 +436,23 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
         const matches=bots.filter(bot=>bot.id===id)
         if(matches.length!==1)reject()
         const bot=structuredClone(matches[0])
+        if(bot.disconnected)reject('STALE_TEAM')
         validate(bot)
         if(typeof bot.name!=='string'||!bot.name.trim()||bot.name.length>80||
           typeof bot.instructions!=='string'||bot.instructions.length>8192)reject()
         return bot
       })
-      const phases={quick:'quick',team:'contribution',council:'candidate'}
+      const phases={quick:'quick',team:'contribution',council:'candidate',research:'evidence',autopilot:'draft'}
       const steps=selected.map(({id:botId,name,provider,model},index)=>({
         botId,name,provider,model,binding:fingerprint(selected[index]),status:'queued',text:'',budget:0,elapsedMs:0,
         assignment:index<ids.length&&Object.hasOwn(assignments,botId)?assignments[botId]:'',
-        phase:index<ids.length?phases[strategy]:strategy==='team'?'synthesis':index===ids.length?'critique':'reconciliation'
+        phase:index<ids.length?phases[strategy]:reviewPhases[index-ids.length]
       }))
       // Only schedule a second request with CPU and memory headroom. The
       // local model server remains free to serialize inference internally.
       const width=capacity(mode,ids.length,concurrency)
       const state={...(context.length?{context}:{}),...(roster?{roster}:{}),id:randomUUID(),revision:1,running:true,steps,answer:'',task,mode,status:'running',
-        strategy,scheduled:ids.length,concurrency:width,elapsedMs:0}
+        ...(sources?{sources}:{}),strategy,scheduled:ids.length,concurrency:width,elapsedMs:0}
       save(state)
       const job={state,bots:selected,abort:new AbortController(),inFlight:new Map(),started:performance.now(),previousMs:0}
       active=job

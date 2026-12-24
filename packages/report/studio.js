@@ -217,6 +217,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
               setPool(row.ids.filter(id=>!row.paused.includes(id)),row)
             }else setPool()
             task.value=plan.task
+            sources.value=(plan.sources||[]).join('\n')
             mode.value=plan.mode
             applyProposal(plan)
             saved.open=false
@@ -431,7 +432,9 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     preview.hidden=true
     const choices=add(panel,'div','','studio-fields')
     const strategy=input(choices,tr('Strategy','الاستراتيجية'),'select','teamStrategy')
-    for(const [key,title] of [['smart',tr('Smart','ذكي')],['quick',tr('Quick','سريع')],['team',tr('Team','فريق')],['council',tr('Council','مجلس')]])
+    for(const [key,title] of [['smart',tr('Smart','ذكي')],['quick',tr('Quick','سريع')],['team',tr('Team','فريق')],['council',tr('Council','مجلس')],
+      ['research',tr('Deep Research · local sources','بحث معمّق · مصادر محلية')],
+      ['autopilot',tr('Autopilot · draft only','الطيار الآلي · مسودة فقط')]])
       strategy.add(new Option(title,key))
     const suggest=button(choices,'teamSuggest',()=>{
       if(strategy.value==='smart'&&!picked().length&&window.zeVerify.render(preview,task.value,'',[],tr)){
@@ -455,6 +458,14 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       members.scrollIntoView({block:'nearest'})
     }
     const guide=add(panel,'small','teamGuide')
+    const sources=input(panel,tr('Sources · paste 2–6 excerpts, one per line','المصادر · ألصق من مقتطفين إلى ستة، كل منها في سطر'),
+      'textarea','teamSources',3200)
+    sources.rows=5
+    sources.dir='auto'
+    sources.oninput=controls
+    const excerpts=()=>sources.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+    const countNote=add(sources.parentElement,'small','teamSourceCount')
+    countNote.setAttribute('aria-live','polite')
     const members=add(panel,'fieldset','teamMembers')
     add(members,'legend','','',tr('Choose your team','اختر فريقك'))
     const checks=bots.map(bot=>{
@@ -508,7 +519,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     const hint=add(panel,'small','teamHint')
     const actions=add(panel,'div','','studio-actions')
     const start=button(actions,'teamStart',()=>request({op:'start',contextSeqs:picked(),roster:rosterRef,ids:selected().map(b=>b.id),
-      strategy:strategy.value,assignments:focuses(),lead:strategy.value==='quick'?selected()[0].id:lead.value,task:task.value.trim(),mode:mode.value}),'z-primary',tr('Start task','بدء المهمة'))
+      strategy:strategy.value,...(strategy.value==='research'?{sources:excerpts()}:{}),assignments:focuses(),lead:strategy.value==='quick'?selected()[0].id:lead.value,task:task.value.trim(),mode:mode.value}),'z-primary',tr('Start task','بدء المهمة'))
     const stop=button(actions,'teamStop',()=>request({op:'stop',id:displayed.id,revision:displayed.revision}),'z-danger',tr('Stop team','إيقاف الفريق'),'stop')
     const reload=button(actions,'teamRefresh',()=>request({op:'status'}),'',tr('Refresh','تحديث'),'retry')
     const status=add(panel,'div','teamStatus','studio-status')
@@ -605,6 +616,8 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     const reuse=button(panel,'teamReuse',()=>{task.value=previous.textContent;task.oninput();task.focus()},
       '',tr('Reuse task text','استخدام نص المهمة مجددًا'),'retry')
     const steps=add(panel,'ol','teamSteps')
+    const citations=add(panel,'section','teamCitations')
+    citations.hidden=true
     const final=add(panel,'div','teamFinal')
     add(final,'h3','','',tr('Combined answer','الإجابة الموحّدة'))
     const verification=add(final,'aside','teamVerify','ze-check')
@@ -672,14 +685,25 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       const deterministic=auto&&!picked().length&&!!window.zeVerify.compute(task.value)
       suggest.textContent=deterministic?tr('Calculate locally','احسب محليًا'):tr('Suggest a team','اقتراح فريق')
       suggest.disabled=locked||!task.value.trim()||(!deterministic&&lead.options.length<2)
-      const ready=count>=(council?2:1)&&count<=(quick?1:16)
-      const calls=count+(quick?0:council?2:1)
+      const research=strategy.value==='research',autopilot=strategy.value==='autopilot'
+      const inputRows=excerpts()
+      const invalidSources=research&&(inputRows.length<2||inputRows.length>6||inputRows.some(x=>x.length>512))
+      sources.parentElement.hidden=!research
+      sources.disabled=locked||!research
+      countNote.textContent=invalidSources?tr('Use 2–6 lines, up to 512 characters each.','استخدم من سطرين إلى ستة أسطر، حتى ٥١٢ حرفًا لكل سطر.'):
+        tr('Excerpts · ','المقتطفات · ')+inputRows.length
+      const ready=count>=(council?2:1)&&count<=(quick?1:research||autopilot?4:16)
+      const calls=count+(quick?0:autopilot?3:council||research?2:1)
       guide.textContent=auto?tr('Describe the work and select Suggest a team. Review the proposed mode and recipients before starting.','صف العمل واختر اقتراح فريق. راجع الوضع والمستلمين قبل البدء.'):
+        research?tr('All selected assistants and the lead receive these excerpts. Compare exact quotes and review omissions. No web access.',
+          'يتلقى جميع المشاركين والقائد هذه المقتطفات. قارن الاقتباسات وراجع ما فات. لا يوجد تصفح للويب.'):
+        autopilot?tr('The lead shares a plan with the team, then checks and revises the draft. Nothing is sent outside the local team or scheduled.',
+          'يشارك القائد خطة مع الفريق، ثم يراجع المسودة وينقحها. لا إرسال خارج الفريق المحلي ولا جدولة.'):
         council?tr('Independent proposals, then a critique and reconciliation by the lead. Always check the evidence.','مقترحات مستقلة ثم نقد وتوفيق من القائد. تحقق من الأدلة دائمًا.'):
         quick?tr('One assistant receives the task. No synthesis.','يتلقى مساعد واحد المهمة دون دمج.'):
         tr('Each contributor receives the task and their focus. The lead sees their replies.','يتلقى كل مشارك المهمة وتخصصه. يرى القائد ردودهم.')
       hint.textContent=lead.options.length<2?tr('Configure a local assistant first.','أعدّ مساعدًا محليًا أولاً.'):
-        auto?'':!ready?(quick?tr('Select exactly one assistant.','اختر مساعدًا واحدًا.'):council?tr('Select 2 to 16 contributors.','اختر من ٢ إلى ١٦ مشاركًا.'):tr('Select 1 to 16 contributors.','اختر من ١ إلى ١٦ مشاركًا.')):
+        auto?'':!ready&&(research||autopilot)?tr('Select 1 to 4 contributors.','اختر من مشارك واحد إلى أربعة.'):!ready?(quick?tr('Select exactly one assistant.','اختر مساعدًا واحدًا.'):council?tr('Select 2 to 16 contributors.','اختر من ٢ إلى ١٦ مشاركًا.'):tr('Select 1 to 16 contributors.','اختر من ١ إلى ١٦ مشاركًا.')):
         tr('Local calls · ','طلبات محلية · ')+calls+tr(' · Maximum output tokens · ',' · الحد الأقصى لرموز الإخراج · ')+(calls*2048)+tr(' · Maximum concurrent requests · ',' · الحد الأقصى للطلبات المتزامنة · ')+(mode.value==='parallel'?Math.min(2,count):1)
       thread.inert=locked||threadBusy
       post.disabled=!draft.value.trim()
@@ -691,7 +715,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       })
       scopeNote.textContent=!picked().length?'':invalid?tr('Selected messages cannot go to all recipients. Change the team or deselect the messages.','لا يجوز إرسال الرسائل المختارة لكل المستلمين. عدّل الفريق أو ألغِ الاختيار.'):
         tr('Included messages · ','الرسائل المرفقة · ')+picked().length+' → '+activePool.filter(b=>recipients.has(b.id)).map(displayName).join(' · ')
-      start.disabled=locked||threadBusy||invalid||picked().length>16||groupBusy||unavailable||auto||!ready||(!quick&&!lead.value)||!task.value.trim()
+      start.disabled=locked||invalidSources||threadBusy||invalid||picked().length>16||groupBusy||unavailable||auto||!ready||(!quick&&!lead.value)||!task.value.trim()
       start.hidden=running
       stop.hidden=!running
       stop.disabled=loading
@@ -729,7 +753,24 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       }
       running=result.running
       status.dataset.running=String(running)
-      const list=result.steps
+      const list=result.strategy==='autopilot'?[...result.steps.filter(r=>r.phase==='plan'),...result.steps.filter(r=>r.phase!=='plan')]:result.steps
+      citations.hidden=!result.research
+      if(changed||!running){
+        citations.replaceChildren()
+        if(result.research){
+          const {references,gaps,contradictions,rejected}=result.research
+          add(citations,'strong','','',tr('Exact source matches','اقتباسات مطابقة للمصادر'))
+          add(citations,'p','','',tr('Check meaning separately. A match verifies wording only.',
+            'تحقق من المعنى بشكل منفصل. المطابقة تتحقق من النص فقط.'))
+          for(const number of references){
+            const line=add(citations,'blockquote','','studio-content','['+number+'] '+result.sources[number-1])
+            line.dir='auto'
+          }
+          if(gaps.length)add(citations,'p','teamGaps','',tr('Missing sources · ','مصادر غائبة · ')+gaps.join(', '))
+          for(const group of contradictions)add(citations,'p','','',tr('Unresolved conflict · ','تعارض دون حسم · ')+group.join(' / '))
+          if(rejected)add(citations,'p','','',tr('Unsupported lines excluded · ','أسطر مستبعدة بلا سند · ')+rejected)
+        }
+      }
       const message=running?tr('Team working…','الفريق يعمل…'):result.answer?tr('Answer ready','الإجابة جاهزة'):
         list.length?tr('Task ended without a combined answer.','انتهت المهمة دون إجابة موحّدة.'):''
       if(status.textContent!==message)status.textContent=message
@@ -752,7 +793,9 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         const [header,model,details]=row.children
         header.firstChild.textContent=item.name
         header.lastChild.textContent=Object.hasOwn(states,item.status)?states[item.status]:item.status
-        const phases={quick:tr('Quick','سريع'),candidate:tr('Independent proposal','مقترح مستقل'),critique:tr('Critique','نقد'),reconciliation:tr('Reconciliation','توفيق')}
+        const phases={evidence:tr('Evidence','الأدلة'),comparison:tr('Source comparison','مقارنة المصادر'),
+          researchSummary:tr('Cited findings','النتائج الموثّقة'),plan:tr('Plan','الخطة'),draft:tr('Draft','مسودة'),
+          check:tr('Review','مراجعة'),revision:tr('Revision','تنقيح'),quick:tr('Quick','سريع'),candidate:tr('Independent proposal','مقترح مستقل'),critique:tr('Critique','نقد'),reconciliation:tr('Reconciliation','توفيق')}
         const role=phases[item.phase]||(index===list.length-1?tr('Lead','القائد'):tr('Contributor','مشارك'))
         const budget=item.budget?tr(' · Reserved units ',' · الوحدات المحجوزة ')+item.budget:''
         model.textContent=role+' · '+route(item)+budget+(item.elapsedMs!=null?' · '+item.elapsedMs+' ms':'')+(item.assignment?' · '+item.assignment:'')
@@ -762,7 +805,8 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         summary.setAttribute('aria-label',[summary.textContent,index+1,role,participant(item)].join(' · '))
         if(details.lastChild.textContent!==item.text)details.lastChild.textContent=item.text||''
       })
-      final.firstChild.textContent=result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
+      final.firstChild.textContent=result.strategy==='research'?tr('Cited findings','النتائج الموثّقة'):
+        result.strategy==='autopilot'?tr('Draft for review','مسودة للمراجعة'):result.strategy==='quick'?tr('Answer','الإجابة'):result.strategy==='council'?tr('Council recommendation','توصية المجلس'):tr('Combined answer','الإجابة الموحّدة')
       const scoped=result.context?.length||!window.proposeTeam.taskOnly(list)
       const checked=result.answer&&window.zeVerify.render(verification,scoped?'':result.task,result.answer,list.filter(s=>s.corrected).map(s=>s.assignment),tr)
       const calculation=window.zeVerify.invoiceAnswer(checked,tr)

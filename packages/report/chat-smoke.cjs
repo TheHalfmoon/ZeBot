@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase,observation){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['role-draft','accounts','task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['local-modes','role-draft','accounts','task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -377,6 +377,41 @@ module.exports=async function(view,folder,phase,observation){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='local-modes'){
+      delete report.model
+      await click('#chatTeams')
+      await wait('team loaded',s=>s.team==='false')
+      for(const strategy of ['research','autopilot']){
+        await fill('teamStrategy',strategy)
+        const lead=await dom(()=>{
+          const choices=Array.from(document.querySelectorAll('#teamMembers input[type=checkbox]')).filter(c=>!c.disabled)
+          const target=choices.find(c=>c.closest('label').textContent.includes('role-bot'))
+          if(!target)throw Error('No local worker')
+          for(const c of choices)if(c!==target&&c.checked)c.click()
+          if(!target.checked)target.click()
+          return target.value
+        })
+        await fill('teamLead',lead)
+        await fill('teamTask',strategy==='research'?'Quote both prices verbatim with their original [number] prefixes.':'Write one short sentence inviting the team for tea at noon.')
+        if(strategy==='research')await fill('teamSources','Price: SAR 21\nPrice: SAR 25')
+        await wait('ready',s=>s.canStart)
+        await click('#teamStart')
+        await wait('started',s=>s.team==='true')
+        const {answer,teamFailure}=await wait('done',s=>s.team==='false',900000)
+        const steps=await teamSteps()
+        const summary=await dom(()=>document.getElementById('teamCitations').innerText)
+        record(strategy,{answer,steps,summary,teamFailure,image:await capture(strategy)})
+        save()
+        if(teamFailure||steps.length!==(strategy==='research'?3:4))throw Error('Incomplete '+strategy)
+        if(strategy==='research'){
+          if(!summary.includes('Unresolved conflict')||(!answer&&!summary.includes('Missing sources'))||
+            answer&&answer.split('\n').some(x=>!['[1] Price: SAR 21','[2] Price: SAR 25'].includes(x)))throw Error('Unverified quote')
+        }else if(!answer||steps.some(x=>!x.response))throw Error('Missing draft')
+      }
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='role-draft'){
       delete report.model
       await language('ar')
