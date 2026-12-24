@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -377,6 +377,36 @@ module.exports=async function(view,folder,phase){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='actions'){
+      delete report.model
+      const expected=['','chatSearch','','chatName','chatRefresh','teamClose','memoryClose','connectionClose','deviceClose','chatRename']
+      for(const lang of ['en','ar']){
+        await language(lang)
+        for(const digit of [1,2,3,4,5,6,7,8,9,0]){
+          const count=(await state()).threads
+          await dom(()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyP',ctrlKey:true,shiftKey:true})))
+          if(digit===1)record('keyboard shortcuts',{lang,image:await capture('shortcuts-'+lang)})
+          await dom(digit=>{
+            const query=document.getElementById('chatActionQuery')
+            if(!query||document.activeElement!==query)throw Error('Missing action focus')
+            query.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,cancelable:true,code:'Digit'+digit,ctrlKey:true}))
+          },digit)
+          if(digit===0)await wait('changed language',s=>s.lang!==lang)
+          else if(digit===1)await wait('focused search',s=>!s.dialog)
+          else if(digit===2)await wait('created conversation',s=>s.threads===count+1)
+          else await wait('opened action '+digit,s=>s.dialog)
+          if(expected[digit]&&!await dom((id,digit)=>{
+            const target=document.getElementById(id)
+            return digit===1?document.activeElement===target:!!target?.closest('dialog[open]')
+          },expected[digit],digit))throw Error('Wrong keyboard target '+digit)
+          record('two chords',{lang,digit,target:expected[digit]||(digit?'new chat':'language')})
+          if(digit>2)await click('#chatDialog .z-icon')
+        }
+      }
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='history'){
       delete report.model
       async function page(last){

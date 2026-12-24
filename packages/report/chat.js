@@ -281,6 +281,8 @@
     query.maxLength=90
     query.placeholder=query.ariaLabel=tr('Find an action','ابحث عن إجراء')
     const list=add(dialog,'div','chatActionList')
+    // Keep shortcuts tied to actions even when filtering or disabling a row.
+    const shortcuts=[locale,search,start,botNew,model,$('chatTeams'),$('chatMemory'),connections,$('chatDevices'),more]
     const empty=add(dialog,'p','','',tr('No matching actions','لا توجد إجراءات مطابقة'))
     empty.setAttribute('role','status')
     function filter(){
@@ -300,13 +302,24 @@
             target.click()
           }
         },'',tr(en,ar))
-        if(hint)add(item,'kbd','','',hint).dir='ltr'
+        const digit=shortcuts.indexOf(target)
+        if(digit!==-1){
+          item.dataset.digit=String(digit)
+          item.setAttribute('aria-keyshortcuts','Control+'+digit)
+          add(item,'kbd','','','Ctrl '+digit).dir='ltr'
+        }else if(hint)add(item,'kbd','','',hint).dir='ltr'
       }
       empty.hidden=!!list.childElementCount
       list.scrollTop=0
     }
     query.oninput=filter
     const navigate=e=>{
+      if(!e.isComposing&&e.keyCode!==229&&e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey&&/^Digit[0-9]$/.test(e.code)){
+        e.preventDefault()
+        e.stopPropagation()
+        if(!e.repeat)list.querySelector('[data-digit="'+e.code.slice(-1)+'"]')?.click()
+        return
+      }
       if(e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey)return
       if(e.key==='Enter'&&e.target===query){
         e.preventDefault()

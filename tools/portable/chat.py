@@ -33,6 +33,8 @@ for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
 phases = ('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')
+if '--actions' in sys.argv:
+    phases = ('actions',)
 if '--history' in sys.argv:
     phases = ('history',)
     # Reuse W30's recursive fixture with the desktop owner's real turn schema.
