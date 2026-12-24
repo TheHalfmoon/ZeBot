@@ -471,7 +471,7 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "f32b9c317a6f18c5e167caf96bbb24ce1e43747e",
+      "testedCommit": "7af91b39d3df5f6efa04c0dd8ef8f28be5a8d6af",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -481,7 +481,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged. Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged. Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Owner tests with local protocol receivers denied model removal before dispatch and held an interrupted attempt without release or fallback. Independent sibling allowances, a shared-cap race and parent and child memory separation passed.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -555,11 +555,12 @@
         "desktop-01424/README.md",
         "desktop-01427/README.md",
         "desktop-01428/README.md",
-        "desktop-01429/README.md"
+        "desktop-01429/README.md",
+        "desktop-01432/README.md"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
-      "next": "Bind per-bot desktop provider selection and accounting to authenticated W04 profiles. Exercise revocation on local protocol services.",
+      "next": "Connect the verified owner path to a provisioned W04 desktop session. Qualify authenticated account lifecycle and local-only rollback.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -572,15 +573,15 @@
         "accept": "Remove pinned model mid-run and exhaust a child budget. No silent provider switch or outbound charge. Parent cannot read child-private memory.",
         "negative": "two children oversubscribe a shared cap",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate.",
-        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Bilingual model discovery now distinguishes timeout, denial, malformed responses and unavailable servers without silent fallback. Saved desktop per-agent choices now feed authenticated owner team dispatch on local test services.",
+        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Bilingual model discovery now distinguishes timeout, denial, malformed responses and unavailable servers without silent fallback. Saved desktop per-agent choices now feed authenticated owner team dispatch on local test services. Owner tests with local protocol receivers denied model removal before dispatch and held an interrupted attempt without release or fallback. Independent sibling allowances, a shared-cap race and parent and child memory separation passed.",
         "missingImplementation": "Account lifecycle and authenticated, per-agent billing boundaries",
         "missingIntegration": "Connect W04 authenticated provider references to the desktop picker and dispatch",
-        "missingVerification": "Remove the pinned model during a team run, race child budgets, check zero fallback and sibling memory isolation, rehearse rollback",
+        "missingVerification": "Repeat scoped route removal and budget checks through the packaged authenticated UI, then exercise hosted billing with authorized test accounts.",
         "external": "Hosted account evidence needs authorized test access. Use local protocol peers first.",
         "actions": [
-          "Bind per-bot desktop provider selection and accounting to authenticated W04 profiles. Exercise revocation on local protocol services.",
+          "Connect the verified owner path to a provisioned W04 desktop session. Qualify authenticated account lifecycle and local-only rollback.",
           "Connect W04 authenticated provider references to the desktop picker and dispatch",
-          "Remove the pinned model during a team run, race child budgets, check zero fallback and sibling memory isolation, rehearse rollback",
+          "Repeat scoped route removal and budget checks through the packaged authenticated UI, then exercise hosted billing with authorized test accounts.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate."
         ],
         "downstream": [
@@ -679,7 +680,7 @@
         "C53"
       ],
       "state": "in-progress",
-      "testedCommit": "f32b9c317a6f18c5e167caf96bbb24ce1e43747e",
+      "testedCommit": "f94fd8468bec83fee4c18ab1dd0e95f76dfa10e1",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -689,7 +690,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W12 --offline"
       ],
-      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft. Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner.",
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft. Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner. Same-installation DPAPI repair restored one missing correction without restoring an erased note. Packaged recovery and 67 focused tests passed.",
       "failures": [],
       "skipped": [
         "Personal data, database encryption, external ledger rollback and privacy qualification"
@@ -729,7 +730,7 @@
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
-      "next": "Exercise interrupted commits and qualify the protected independent anchor with the approved OS credential store.",
+      "next": "Qualify independent continuity and offline replicas on supported platforms.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -748,7 +749,7 @@
         "missingVerification": "Independently qualify protected storage, physical replicas, native file UI and rollback with interrupted writes.",
         "external": "Platform protected storage qualification and independent privacy review before personal data.",
         "actions": [
-          "Exercise interrupted commits and qualify the protected independent anchor with the approved OS credential store.",
+          "Qualify independent continuity and offline replicas on supported platforms.",
           "Bind the protected desktop store to production identity and supported offline replica transport.",
           "Independently qualify protected storage, physical replicas, native file UI and rollback with interrupted writes.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate."
@@ -828,7 +829,7 @@
         "C70"
       ],
       "state": "in-progress",
-      "testedCommit": "688f46c78518b84544c48d6257880c2058fa52d4",
+      "testedCommit": "7af91b39d3df5f6efa04c0dd8ef8f28be5a8d6af",
       "commands": [
         "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
         "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
@@ -842,7 +843,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W13 --offline"
       ],
-      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests. Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. W13 Q13/Q14 synthetic commit-before-fault tests retained one wire call through restart, refused resubmission after reconnect and required independent observation. 55 staged checks passed. Windows local process through probe p95 1205.043 ms over 100 connections. Package 0.14.27 verified chat-scoped consent. Worker drops delayed results after cancel and revoke. See prior 0.14.26 failure.",
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests. Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. W13 Q13/Q14 synthetic commit-before-fault tests retained one wire call through restart, refused resubmission after reconnect and required independent observation. 55 staged checks passed. Windows local process through probe p95 1205.043 ms over 100 connections. Package 0.14.27 verified chat-scoped consent. Worker drops delayed results after cancel and revoke. See prior 0.14.26 failure. The approved SDK supports modern resource templates and one scoped update. Changed tool contracts are refused across reconnect on one slot. Revoking inbound authority stopped both consumers without blocking permitted outbound access.",
       "failures": [],
       "skipped": [
         "Public inbound server, hosted services and distribution review"
@@ -883,11 +884,12 @@
         "desktop-01426/README.md",
         "desktop-01427/README.md",
         "desktop-01428/README.md",
-        "desktop-01429/README.md"
+        "desktop-01429/README.md",
+        "desktop-01432/README.md"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
-      "next": "Verify resource template and subscription policy, PF06 source reconciliation, shaped remote fixture and changed descriptor rollback. Keep W14 account and W15 catalog coverage separate.",
+      "next": "Qualify reinstallation and catalog reconciliation, native consent and shaped remote service.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -900,15 +902,15 @@
         "accept": "Exercise stdio and Streamable HTTP fixture peers with expired cursors, session loss, renamed tools and incompatible versions. Assert no recursive call or inherited grant.",
         "negative": "malformed remote frame and reconnect loop",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. Frozen tool definitions, single-send boundary, manual input status, W05 uncertain hold and independent synthetic readback. Single-chat permission and stale release suppression after revocation. Owner SDK lists resource templates and monitors one discovered URI for one notification on the modern profile. Desktop remains invoice-only.",
+        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. Frozen tool definitions, single-send boundary, manual input status, W05 uncertain hold and independent synthetic readback. Single-chat permission and stale release suppression after revocation. Owner SDK lists resource templates and monitors one discovered URI for one notification on the modern profile. Desktop remains invoice-only. The approved SDK supports modern resource templates and one scoped update. Changed tool contracts are refused across reconnect on one slot. Revoking inbound authority stopped both consumers without blocking permitted outbound access.",
         "missingImplementation": "Complete operation-level grants and recovery for the approved catalog",
         "missingIntegration": "Bind authenticated desktop account and operation to the owner gateway",
-        "missingVerification": "Rehearse inbound disable and changed descriptor quarantine across reconnect. Measure shaped remote boot through probe. Reconcile catalog and alert evidence with responsible downstream orders.",
+        "missingVerification": "Recheck pinning across process replacement and native consent. Measure remote fixture at 80 ms RTT with 1% loss. Reconcile PF06 and alert timing with downstream orders.",
         "external": "Remote account tests need approved fixtures and distribution review. Local SDK peers remain available.",
         "actions": [
-          "Verify resource template and subscription policy, PF06 source reconciliation, shaped remote fixture and changed descriptor rollback. Keep W14 account and W15 catalog coverage separate.",
+          "Qualify reinstallation and catalog reconciliation, native consent and shaped remote service.",
           "Bind authenticated desktop account and operation to the owner gateway",
-          "Rehearse inbound disable and changed descriptor quarantine across reconnect. Measure shaped remote boot through probe. Reconcile catalog and alert evidence with responsible downstream orders.",
+          "Recheck pinning across process replacement and native consent. Measure remote fixture at 80 ms RTT with 1% loss. Reconcile PF06 and alert timing with downstream orders.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate."
         ],
         "downstream": [
@@ -964,7 +966,7 @@
         "C27"
       ],
       "state": "in-progress",
-      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
+      "testedCommit": "7af91b39d3df5f6efa04c0dd8ef8f28be5a8d6af",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -974,7 +976,7 @@
         "python -I tools/portable/build.py",
         "python -I tools/portable/chat.py <build-folder>"
       ],
-      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation. Packaged bilingual session simulator with isolated grants, signed preview and revocation. Restart rejects stale device revisions. Simulated device controller checks membership, private view, consent and lease continuity. Simulated grant replacement and observed membership loss invalidate stale consent. One-time simulated signed probes remove temporary permissions and consume the revision. No hardware enrollment. Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review.",
+      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation. Packaged bilingual session simulator with isolated grants, signed preview and revocation. Restart rejects stale device revisions. Simulated device controller checks membership, private view, consent and lease continuity. Simulated grant replacement and observed membership loss invalidate stale consent. One-time simulated signed probes remove temporary permissions and consume the revision. No hardware enrollment. Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review. Signed batch counter review and opt-in W46-backed device owner verified separately. Two-process tests quarantine stale copies and lost witness acknowledgment.",
       "failures": [],
       "skipped": [
         "Physical devices, production transport and protected journal restore"
@@ -999,11 +1001,12 @@
         "desktop-01417/README.md",
         "desktop-01420/README.md",
         "desktop-01422/README.md",
-        "desktop-01429/README.md"
+        "desktop-01429/README.md",
+        "desktop-01432/README.md"
       ],
       "rollback": "Revoke session generation and unpair affected worker.",
       "blockers": [],
-      "next": "Exercise owner continuity in desktop registration and separately qualify supported physical platforms.",
+      "next": "Integrate durable membership and installation continuity through approved platform adapters while preserving session-only simulator semantics.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1018,15 +1021,15 @@
         "accept": "Re-enroll under the same nickname. Exclude the replacement and stale binding. Revoke during work and deny pending operations.",
         "negative": "device replaced under old label",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Signed simulated enrollment, consent and scoped one-time operations Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review. Frozen multi-target simulated preflight with per-installation confirmation and all-or-none counter updates passed packaged and worker checks.",
-        "missingImplementation": "Durable membership and capability epochs through enrollment, replacement and recovery outside the simulator.",
+        "implemented": "Signed simulated enrollment, consent and scoped one-time operations Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review. Frozen multi-target simulated preflight with per-installation confirmation and all-or-none counter updates passed packaged and worker checks. Signed batch counter review and opt-in W46-backed device owner verified separately. Two-process tests quarantine stale copies and lost witness acknowledgment.",
+        "missingImplementation": "Authenticated durable membership recovery and capability epochs in deployment.",
         "missingIntegration": "Bind the device UI to authorized membership and capability epochs",
-        "missingVerification": "Repeat replacement and revocation across durable authorized membership, including restart and rollback.",
+        "missingVerification": "Qualify durable enrollment with actual authorized membership, power interruptions, supported physical platforms and independent rollback review.",
         "external": "Physical targets and supported platform transport qualification remain separate.",
         "actions": [
-          "Exercise owner continuity in desktop registration and separately qualify supported physical platforms.",
+          "Integrate durable membership and installation continuity through approved platform adapters while preserving session-only simulator semantics.",
           "Bind the device UI to authorized membership and capability epochs",
-          "Repeat replacement and revocation across durable authorized membership, including restart and rollback.",
+          "Qualify durable enrollment with actual authorized membership, power interruptions, supported physical platforms and independent rollback review.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate."
         ],
         "downstream": [
@@ -1084,7 +1087,7 @@
         "C26"
       ],
       "state": "in-progress",
-      "testedCommit": "f32b9c317a6f18c5e167caf96bbb24ce1e43747e",
+      "testedCommit": "8d4c939e3ffb68fa6b80625483717c4c8a83358c",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -1092,7 +1095,7 @@
         "node --test \"acceptance/W46*.test.mjs\"",
         "node tools/intake/parity.ts --order W46 --offline"
       ],
-      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives. Windows owner and separate head retain observed expiration after reopening under earlier test time. Anchored synthetic dispatch retains an effect-specific receipt across local restoration. Signed settlement checks W05 independent verification and outbox removal. Fourteen focused checks passed. The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement.",
+      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives. Windows owner and separate head retain observed expiration after reopening under earlier test time. Anchored synthetic dispatch retains an effect-specific receipt across local restoration. Signed settlement checks W05 independent verification and outbox removal. Fourteen focused checks passed. The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement. W08 handback, signed cancellation, W04 handle loss and post-reservation abort passed using a separately maintained synthetic authority.",
       "failures": [],
       "skipped": [
         "Protected platform witness, dual-host qualification, W04-R10 and W05-R12"
@@ -1117,7 +1120,7 @@
       ],
       "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
       "blockers": [],
-      "next": "Bind W04 identity and protected independent storage to the coordinator. Exercise handover interruptions and recovery without affirmative evidence. Keep W04-R10 and W05-R12 open.",
+      "next": "Provision a protected coordinator and prove dual-host continuity. Keep W04-R10 and W05-R12 open.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1136,7 +1139,7 @@
         "missingVerification": "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
         "external": "Independent platform storage and dual-host evidence. Keep W04-R10 and W05-R12 open.",
         "actions": [
-          "Bind W04 identity and protected independent storage to the coordinator. Exercise handover interruptions and recovery without affirmative evidence. Keep W04-R10 and W05-R12 open.",
+          "Provision a protected coordinator and prove dual-host continuity. Keep W04-R10 and W05-R12 open.",
           "Provision protected admission and a separately managed coordinator in the desktop owner. Qualify default deployment after W04-R10 and W05-R12.",
           "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate."
@@ -1447,7 +1450,7 @@
         "C09"
       ],
       "state": "in-progress",
-      "testedCommit": "c9b10ae05cbf1017311a5b99da78c469dd4c0bd0",
+      "testedCommit": "7af91b39d3df5f6efa04c0dd8ef8f28be5a8d6af",
       "commands": [
         "node --test acceptance/W30.test.mjs",
         "node tools/intake/parity.ts --order W30 --offline",
@@ -1457,7 +1460,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node --test \"acceptance/W30*.test.mjs\""
       ],
-      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches. Distinct accessible names passed in packaged team controls. Explicit prompt append preserved existing draft. Narrow sidebar releases composer focus after explicit draft insertion. Transport failure discards partial response. Explicit stop keeps it marked interrupted. Renderer commands cannot answer worker challenges. Recovered an older private group message after restart with no inherited selection. Switch review language without reselecting documents, preserving the original thread guard. Windows 0.14.23 corrected exact quoted identifier extraction after an observed five-digit model answer to a six-digit question.",
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches. Distinct accessible names passed in packaged team controls. Explicit prompt append preserved existing draft. Narrow sidebar releases composer focus after explicit draft insertion. Transport failure discards partial response. Explicit stop keeps it marked interrupted. Renderer commands cannot answer worker challenges. Recovered an older private group message after restart with no inherited selection. Switch review language without reselecting documents, preserving the original thread guard. Windows 0.14.23 corrected exact quoted identifier extraction after an observed five-digit model answer to a six-digit question. Bilingual palette and packaged document review switched language halfway and reopened at sequence 12 in the original conversation. Changed bytes refused and the one retained document inserted once.",
       "failures": [
         "Stale phase and competing writer regression corrected",
         "Package exceeded report target in first run. Repeat passed. Performance qualification open.",
@@ -1533,11 +1536,12 @@
         "desktop-01427/README.md",
         "desktop-01428/README.md",
         "desktop-01429/README.md",
-        "desktop-01430/README.md"
+        "desktop-01430/README.md",
+        "desktop-01432/README.md"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],
-      "next": "Qualify native picker behavior, pagination and assistive technologies. Extend document evidence checks.",
+      "next": "Exercise offline correction and CLI recovery, native picker and assistive technology.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1550,15 +1554,15 @@
         "accept": "Switch from Arabic to English halfway through an upload, resume at seq 12 and retain one attachment and original thread.",
         "negative": "controller offline during correction",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
-        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard. Desktop SQLite checkpoints selection progress, language and retained indexes by thread. Re-selection requires matching serialized files. Draft insertion and cursor retirement share a transaction. Packaged review resumes without a removed invoice. Bilingual Quick Actions reuses report palette controls and preserves conversation search.",
+        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard. Desktop SQLite checkpoints selection progress, language and retained indexes by thread. Re-selection requires matching serialized files. Draft insertion and cursor retirement share a transaction. Packaged review resumes without a removed invoice. Bilingual Quick Actions reuses report palette controls and preserves conversation search. Bilingual palette and packaged document review switched language halfway and reopened at sequence 12 in the original conversation. Changed bytes refused and the one retained document inserted once.",
         "missingImplementation": "Recover offline corrections and image attachments. The native selector still returns a bounded whole selection before review blocks.",
         "missingIntegration": "Connect pending corrections to the desktop recovery flow and qualify multi-view attachment state.",
-        "missingVerification": "Exercise native picker, mid-transfer process interruption in packaged UI, offline correction, rollback and keyboard behavior. Real worker restart at sequence 12 passed.",
+        "missingVerification": "Qualify native selection, image handles, offline controller correction and projection discard on supported platforms.",
         "external": "Human assistive-technology and native picker checks, additional platform and P3 evidence.",
         "actions": [
-          "Qualify native picker behavior, pagination and assistive technologies. Extend document evidence checks.",
+          "Exercise offline correction and CLI recovery, native picker and assistive technology.",
           "Connect pending corrections to the desktop recovery flow and qualify multi-view attachment state.",
-          "Exercise native picker, mid-transfer process interruption in packaged UI, offline correction, rollback and keyboard behavior. Real worker restart at sequence 12 passed.",
+          "Qualify native selection, image handles, offline controller correction and projection discard on supported platforms.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate."
         ],
         "downstream": [

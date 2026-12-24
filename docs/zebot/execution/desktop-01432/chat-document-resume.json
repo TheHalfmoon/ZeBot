@@ -1,0 +1,25 @@
+{
+  "phase": "document-resume",
+  "started": "2026-12-24T09:56:37.957Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T09:56:38.265Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "one original draft and one pending selection",
+      "at": "2026-12-24T09:56:38.523Z",
+      "sequence": 12,
+      "progress": 50,
+      "image": "chat-document-resume-cursor.png"
+    },
+    {
+      "step": "rejected changed content then committed the exact original once",
+      "at": "2026-12-24T09:56:40.852Z",
+      "image": "chat-document-resume-insert.png"
+    }
+  ],
+  "completed": true
+}
