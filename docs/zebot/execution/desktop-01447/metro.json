@@ -1,0 +1,35 @@
+{
+  "scope": "Offline Expo exports and generated Android source manifest only. No native build, merged manifest or device trial.",
+  "matches": {
+    "App.tsx": "eee45a9cac9535d039c6d9c560565248af0ac339e1d089cc5b2e9dbf84fc6621",
+    "index.ts": "c1b1a0e91ab87830a41ffe1d351c6f0430746e25581a038e6d6f3d8ce4514ebc",
+    "main.tsx": "376172167620b812fa9b6a836a97151ee5a31ba0f9c021c468da158f914b8e87",
+    "package.json": "5c372fabe3f8cb0613d58cd1dbac4eea4b294f88684dd964bf18016471bc882e",
+    "pnpm-lock.yaml": "ba7912d3b2970dc5e1a0fbdc7d16b6f04d02c920061819addab881b3306e9190",
+    "app.json": "6bc9e04f42a8c508d8c53b767915dc4c131967f674881aa023e62d1d9c17abfd",
+    "tsconfig.json": "f88c2102ccaf987a2e7cd71a43328e3818b984a770c77b3cc92bc11991cce5ec",
+    "pnpm-workspace.yaml": "9c717ae37e15926ca2052ef4a5ac7ffd40ccff7c3ec14e3cd7dd0bcf087fa3a1"
+  },
+  "outputs": {
+    "android": {
+      "bundle": "main-7f5948eaa8b43cb682c33a48b34d432e.hbc",
+      "size": 1638550,
+      "sha256": "aa1c1befcb8efa932a89b909fa1f044adb305bb9d00994eebe03827ca1463b08"
+    },
+    "ios": {
+      "bundle": "main-360109e24ecdbdc4f78937c287392500.hbc",
+      "size": 1633532,
+      "sha256": "8317ad2cb15e331af02c16980281fc32658de449d78927dcfa2f1f332b6141a0"
+    }
+  },
+  "sourceManifest": "719b36d9992bb3998bfac8074f8bb6128b95a34d8ef099ea9582c8259357183a",
+  "removed": [
+    "android.permission.CAMERA",
+    "android.permission.INTERNET",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.VIBRATE",
+    "android.permission.WRITE_EXTERNAL_STORAGE"
+  ]
+}

@@ -104,18 +104,60 @@ export function localPhone(db:Storage,profile:string){
   db.execSync('PRAGMA synchronous=FULL; PRAGMA secure_delete=ON; CREATE TABLE IF NOT EXISTS phone(profile TEXT PRIMARY KEY, body TEXT NOT NULL)')
   const initial:Phone={profile,revision:0,role:'ze',ze:empty(),personal:empty()}
   db.runSync('INSERT OR IGNORE INTO phone VALUES (?,?)',profile,JSON.stringify(initial))
-  const row=db.getFirstSync('SELECT body FROM phone WHERE profile=?',profile) as {body:string}
-  let body=row.body
-  validate(JSON.parse(body),profile)
+  function readBody(){
+    const row=db.getFirstSync('SELECT body FROM phone WHERE profile=?',profile) as {body:string}
+    validate(JSON.parse(row.body),profile)
+    return row.body
+  }
+  let body=readBody()
   const state=():Phone=>JSON.parse(body)
-  return {state,apply(a:Action){
+  function apply(a:Action){
+    dismissReview()
     const updated=reducePhone(state(),a)
     const encoded=JSON.stringify(updated)
     const result=db.runSync('UPDATE phone SET body=? WHERE profile=? AND body=?',encoded,profile,body)
     if(result.changes!==1)throw Error('Local session changed')
     body=encoded
     if(a.kind==='save')return {profile,role:updated.role,revision:updated.revision,mode:a.mode,scope:'phone' as const}
-  }}
+  }
+  // The durable proposal is the existing role-scoped edit draft. A screen
+  // capability exists only in memory and can only replace that local entry.
+  let channel:ReturnType<typeof reviewChannel>|undefined
+  let receipt:ReturnType<typeof apply>
+  function dismissReview(){channel=undefined}
+  function current(){
+    if(readBody()!==body)return null
+    const s=state(),thread=s[s.role]
+    const item=thread.items.find(entry=>entry.id===thread.editing)
+    const summary=thread.draft.trim()
+    if(!item||!summary||item.text===summary)return null
+    if(item.mode==='sar')balance(summary)
+    return {device:profile,epoch:1,request:s.role+'-'+item.id,revision:s.revision,summary}
+  }
+  function openReview(){
+    dismissReview()
+    channel=reviewChannel(current,()=>{
+      const s=state(),thread=s[s.role]
+      const item=thread.items.find(entry=>entry.id===thread.editing)
+      if(!item)return false
+      receipt=apply({kind:'save',mode:item.mode})
+      return !!receipt
+    })
+    return channel.open()
+  }
+  function confirmEdit(input:unknown){
+    const live=channel
+    dismissReview()
+    receipt=undefined
+    if(!live?.confirm(input))return null
+    return receipt??null
+  }
+  function reload(){
+    dismissReview()
+    body=readBody()
+    return state()
+  }
+  return {state,apply,reload,openReview,dismissReview,confirmEdit}
 }
 
 type Review=Readonly<{device:string,epoch:number,request:string,revision:number,summary:string}>

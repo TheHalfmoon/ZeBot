@@ -1,3 +1,7 @@
+# Windows task journey and independent mobile review
+
+[Results and recovery](desktop-01447/README.md). Run the detached Windows suite for W09 and W20. Retain W35 native holds and all prior release gates. Source intake now accepts W15, W23 and W33 for offline comparison.
+
 # Windows 0.14.47-dev · task editing and interrupted input
 
 [40 focused tests](desktop-01447/focused.txt) passed. W09 controller and W20 Stop replay passed independent review. Build python -I tools/portable/build.py and run python -I tools/portable/chat.py PACKAGE --follow-ups. Repeat detached suite before changing gates. Mobile review changes remain separate.

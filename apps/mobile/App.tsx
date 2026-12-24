@@ -1,7 +1,9 @@
 // AUTH-1 PocketPal P01 active role and composer adapted to a local-only editor.
 // MIT © 2024 Asghar Ghorbani. See README.md for attribution and changes.
 import React,{useEffect,useRef,useState} from 'react'
-import {Alert,KeyboardAvoidingView,Platform,Pressable,ScrollView,StatusBar,StyleSheet,Text,TextInput,View} from 'react-native'
+import {Alert,AppState,KeyboardAvoidingView,Platform,Pressable,ScrollView,StatusBar,StyleSheet,Text,TextInput,View} from 'react-native'
+// Listen for invalidation only. Avoid the push auto-registration entry point.
+import {addNotificationResponseReceivedListener} from 'expo-notifications/build/NotificationsEmitter'
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context'
 import {openDatabaseSync} from 'expo-sqlite'
 import {balance,localPhone,type Action} from './index'
@@ -25,6 +27,31 @@ function Desk({phone}:{phone:Phone}){
   const [ar,setArabic]=useState(false)
   const [problem,setProblem]=useState('')
   const [editSaved,setEditSaved]=useState(false)
+  const [review,setReview]=useState<ReturnType<Phone['openReview']>>(null)
+  const [active,setActive]=useState(AppState.currentState==='active')
+  const [refused,setRefused]=useState(false)
+  function dismiss(){
+    phone.dismissReview()
+    setReview(null)
+  }
+  function reload(){
+    dismiss()
+    try{setState(phone.reload());setActive(true)}
+    catch{setActive(false)}
+  }
+  useEffect(()=>{
+    const lifecycle=AppState.addEventListener('change',next=>{
+      if(next==='active')reload()
+      else{dismiss();setActive(false);setEditSaved(false)}
+    })
+    // Never use notification data to select an entry or accept an edit.
+    const notices=addNotificationResponseReceivedListener(()=>{
+      dismiss()
+      setEditSaved(false)
+      setRefused(true)
+    })
+    return ()=>{lifecycle.remove();notices.remove();phone.dismissReview()}
+  },[phone])
   const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null)
   const tr=(en:string,arabic:string)=>ar?arabic:en
   const align=ar?s.right:s.left
@@ -45,6 +72,8 @@ function Desk({phone}:{phone:Phone}){
   }
   function act(action:Action){
     if(phone.state().role!==role)return
+    dismiss()
+    setRefused(false)
     setEditSaved(false)
     try{
       phone.apply(action)
@@ -65,6 +94,34 @@ function Desk({phone}:{phone:Phone}){
         tr('Change not saved. Reopen the app and check storage.','لم يُحفظ التغيير. أعد فتح التطبيق وتحقق من التخزين.'))
     }
   }
+  function preview(){
+    dismiss()
+    setEditSaved(false)
+    setProblem('')
+    setRefused(false)
+    try{
+      setState(phone.reload())
+      const current=phone.openReview()
+      if(!current){setRefused(true);return}
+      setReview(current)
+      setTab('review')
+    }catch{
+      setProblem(tr('Check the saved entry and the amounts in your draft.','تحقق من السجل المحفوظ والمبالغ في المسودة.'))
+    }
+  }
+  function saveReviewed(){
+    setReview(null)
+    try{
+      if(review&&AppState.currentState==='active'&&phone.confirmEdit(review)){
+        setState(phone.state())
+        setTab('work')
+        setEditSaved(true)
+        return
+      }
+    }catch{/* Keep the durable draft and require a new review. */}
+    setRefused(true)
+    reload()
+  }
   function erase(){
     const revision=state.revision
     Alert.alert(tr('Clear this conversation?','مسح هذه المحادثة؟'),assistant+' · '+
@@ -78,18 +135,38 @@ function Desk({phone}:{phone:Phone}){
   const tabs:[Tab,string][]=[['chat',tr('Conversation','المحادثة')],['review',tr('Needs you','بانتظارك')],['work',tr('Work','أعمالي')]]
   const entries=tab==='work'?[...thread.items].reverse().sort((a,b)=>Number(b.pinned)-Number(a.pinned)):thread.items
   const canEdit=thread.editing===null&&!thread.draft
+  if(!active)return <View style={s.page}>
+    <Text style={[s.text,align]}>{tr('Open the local copy to continue.','افتح النسخة المحلية للمتابعة.')}</Text>
+    <Button label={tr('Reload','إعادة التحميل')} onPress={()=>{if(AppState.currentState==='active')reload()}}/>
+  </View>
   return <KeyboardAvoidingView style={[s.page,{direction:ar?'rtl':'ltr'}]} behavior={Platform.OS==='ios'?'padding':undefined}>
     <View style={s.row}>
       <Text style={s.title} accessibilityRole="header">ZeBot</Text>
       <Button label={ar?'English':'العربية'} onPress={()=>setArabic(!ar)}/>
     </View>
-    {tab!=='review'&&<View style={s.row}>
+    <View style={s.row}>
       <Button label={tr('Ze','زي')} selected={role==='ze'} onPress={()=>act({kind:'role',role:'ze'})}/>
       <Button label={tr('Personal assistant','مساعدي')} selected={role==='personal'} onPress={()=>act({kind:'role',role:'personal'})}/>
-    </View>}
+    </View>
     <ScrollView key={tab+role} ref={scroll} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
       <Text style={[s.muted,align]}>{claims}</Text>
       {tab==='review'?<>
+        <View style={s.card}>
+          <Text style={[s.heading,align]}>{tr('Local changes','التغييرات المحلية')} · {assistant}</Text>
+          {editor&&thread.draft.trim()!==editor.text?<>
+            <Text style={[s.muted,align]}>{tr('Saved version','النسخة المحفوظة')}</Text>
+            <Text selectable style={[s.text,align]}>{editor.text}</Text>
+            {editor.mode==='sar'&&<Text style={[s.result,align]}>{summary(editor.text)}</Text>}
+            {editor.pinned&&<Text style={[s.muted,align]}>{tr('Stays pinned','سيبقى مثبتًا')}</Text>}
+            {review&&review.revision===state.revision?<>
+              <Text style={[s.muted,align]}>{tr('Proposed change','التغيير المقترح')}</Text>
+              <Text selectable style={[s.text,align]}>{review.summary}</Text>
+              {editor.mode==='sar'&&<Text style={[s.result,align]}>{summary(review.summary)}</Text>}
+              <Button selected label={tr('Save on this phone','حفظ على هذا الهاتف')} onPress={saveReviewed}/>
+            </>:<Button selected label={tr('Review changes','مراجعة التغييرات')} disabled={!thread.draft.trim()} onPress={preview}/>}
+            <Button label={tr('Continue editing','متابعة التعديل')} onPress={()=>{dismiss();setTab('chat')}}/>
+          </>:<Text style={[s.text,align]}>{tr('Edit a saved entry to compare changes here.','عدّل سجلًا محفوظًا لمقارنة التغييرات هنا.')}</Text>}
+        </View>
         <Text style={[s.heading,align]}>{tr('No connected device','لا يوجد جهاز متصل')}</Text>
         <Text style={[s.text,align]}>{tr('Background warnings are unavailable. Notifications cannot approve requests. No decision will be queued.',
           'تنبيهات الخلفية غير متاحة. الإشعارات لا تمنح الموافقة ولن تُحفظ قرارات للإرسال لاحقًا.')}</Text>
@@ -114,20 +191,24 @@ function Desk({phone}:{phone:Phone}){
       </>}
     </ScrollView>
     {!!problem&&<Text accessibilityRole="alert" style={[s.red,align]}>{problem}</Text>}
+    {refused&&<Text accessibilityRole="alert" style={[s.red,align]}>{tr('No change saved. Review the current draft again.',
+      'لم يُحفظ أي تغيير. راجع المسودة الحالية مجددًا.')}</Text>}
     {editSaved&&<Text accessibilityRole="alert" style={[s.result,align]}>{tr('Edit saved locally.','حُفظ التعديل محليًا.')}</Text>}
     {tab==='chat'&&<View style={s.composer}>
       <TextInput key={role} multiline style={[s.input,align]} maxLength={2048} value={thread.draft}
         accessibilityLabel={tr('Local draft','مسودة محلية')} placeholder={tr('Write a note or enter amounts','اكتب ملاحظة أو مبالغ')}
         placeholderTextColor="#596965" onChangeText={text=>act({kind:'draft',text})}/>
       <View style={s.row}>
-        {(!editor||editor.mode==='note')&&<Button label={tr('Save note','حفظ ملاحظة')} selected={role==='personal'||!!editor}
+        {!editor&&<Button label={tr('Save note','حفظ ملاحظة')} selected={role==='personal'}
           disabled={!thread.draft.trim()} onPress={()=>act({kind:'save',mode:'note'})}/>}
-        {(!editor||editor.mode==='sar')&&<Button label={tr('Total SAR','حساب المبلغ')} selected={role==='ze'||!!editor}
+        {!editor&&<Button label={tr('Total SAR','حساب المبلغ')} selected={role==='ze'}
           disabled={!thread.draft.trim()} onPress={()=>act({kind:'save',mode:'sar'})}/>}
+        {editor&&<Button selected label={tr('Review changes','مراجعة التغييرات')} onPress={preview}
+          disabled={!thread.draft.trim()||editor.text===thread.draft.trim()}/>}
         {editor&&<Button label={tr('Cancel edit','إلغاء التعديل')} onPress={()=>act({kind:'cancel'})}/>}
       </View>
     </View>}
-    <View style={s.row}>{tabs.map(([key,label])=><Button key={key} label={label} selected={tab===key} onPress={()=>{setEditSaved(false);setTab(key)}}/>)}</View>
+    <View style={s.row}>{tabs.map(([key,label])=><Button key={key} label={label} selected={tab===key} onPress={()=>{dismiss();setEditSaved(false);setTab(key)}}/>)}</View>
   </KeyboardAvoidingView>
 }
 
