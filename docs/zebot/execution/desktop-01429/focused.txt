@@ -1,0 +1,21 @@
+✔ W11 saved desktop identities route Ze and a custom agent independently through W04 (108.5715ms)
+✔ W11 desktop refuses stale release during disconnect (49.0498ms)
+✔ W11 desktop refuses stale release during close (54.9812ms)
+✔ W11 desktop refuses stale release during revoke (45.5332ms)
+✔ W19 a frozen counter selection requires every proof and original grant before mutating any counter (37.2656ms)
+✔ W19 a delayed final proof cannot extend a frozen counter review (6.2233ms)
+✔ W19 desktop requires explicit frozen order, cancellation and one authenticated confirmation (396.9274ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (655.915ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (316.5606ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (956.2278ms)
+✔ W19 reviewed counter targets only its original installation and exact active grant (508.0318ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5484.1803ms)
+✔ W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy (4319.9725ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13621.7271

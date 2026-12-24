@@ -1,3 +1,9 @@
+# Windows desktop · 0.14.29-dev
+
+PR 1 on codex/zebot-engineering. [d9ae3090](desktop-01429/README.md) passed report verification, all five launches, 13 focused checks and CI. Rebuild with python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory>. Use disposable inputs only. Keep the failed [0.14.28 team run](desktop-01428/README.md).
+
+Six active orders remain. Continue trusted W04 provider setup, memory replica erasure, catalog grants, membership binding, offline correction and protected report continuity. Re-evaluate the dependencies in master-plan-v2/WORK-ORDERS.json after changes. Keep W04-R10, W05-R12 and independent experience, privacy, recovery and device gates.
+
 # Windows desktop · 0.14.28-dev
 
 [1ed078ec](desktop-01428/README.md) passed CI and targeted checks, then stopped in the second packaged launch with a team timeout. Run python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> after the team error and multi-device changes. Last full packaged pass remains 688f46c7. Six orders remain active.
