@@ -393,6 +393,25 @@ module.exports=async function(view,folder,phase){
         record('incomplete memory after data-only restore',{lang,image:await capture('partial-'+lang)})
         await click('#memoryClose')
       }
+      await click('#chatMemory')
+      await wait('open recovery actions',s=>s.editable)
+      await click('#memoryRepair summary')
+      if(!await dom(()=>document.querySelector('#memoryBackup').disabled&&!document.querySelector('#memoryRestore').disabled))
+        throw Error('Missing restore gate')
+      await click('#memoryRestore')
+      await wait('matched updated note',s=>s.editable&&s.memory.includes('Updated reminder'))
+      if(!await dom(()=>{
+        const notes=document.querySelector('#memoryItems').textContent
+        return document.querySelector('#memoryContinuity').dataset.state==='separate'&&
+          notes.includes('Current reminder')&&!/Deleted reminder|Old reminder/.test(notes)&&
+          document.querySelector('#memoryRestore').disabled&&!document.querySelector('#memoryBackup').disabled
+      }))throw Error('Unexpected restored note')
+      await click('#memoryBackup')
+      await wait('sealed repair file saved',s=>s.editable&&existsSync(join(folder,'memory-saved.json')))
+      const saved=readFileSync(join(folder,'memory-saved.json'),'utf8')
+      if(/reminder/i.test(saved)||JSON.parse(saved).rows.length!==2)throw Error('Unexpected repair file')
+      record('restored only current revisions and saved two sealed notes',{image:await capture('restored')})
+      await click('#memoryClose')
       report.completed=true
       save()
       return

@@ -41,11 +41,11 @@ function fixture(t,challenge){
       pending.clear()
     })
   }
-  function send(op,revision,args={}){
+  function send(op,revision,args={},memoryFile=false){
     const id=++serial
     return new Promise((resolve,reject)=>{
       pending.set(id,{resolve,reject})
-      worker.send({id,command:{op,revision,...args}})
+      worker.send({id,memoryFile,command:{op,revision,...args}})
     })
   }
   async function kill(){
@@ -264,4 +264,19 @@ test('W30 desktop resumes verified blocks at sequence 12 after worker loss and i
   assert.ok((await issue('remove',{index:1})).error)
   await advance('remove',{index:0})
   assert.equal(state.review.pending,null)
+})
+
+test('W12 memory file authority stays outside renderer commands and expires before owner access',{timeout:20000},async t=>{
+  let challenges=0
+  const {launch,send}=fixture(t,()=>{challenges++})
+  await launch()
+  const {revision}=(await send('state')).value
+  const command={save:true,memoryFile:true}
+  assert.equal((await send('privateMemoryFile',revision,command)).error,'DENIED')
+  assert.equal(challenges,0)
+  const result=await send('privateMemoryFile',revision,command,true)
+  assert.equal(result.error,'DENIED')
+  assert.equal(challenges,1)
+  assert.equal(result.repairData,undefined)
+  assert.equal(result.value,undefined)
 })

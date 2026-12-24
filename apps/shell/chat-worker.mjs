@@ -48,7 +48,7 @@ const chat=controller(process.argv[2],event=>{
   }
   process.send?.({event})
 },undefined,authorize)
-async function execute({id,command}){
+async function execute({id,command,memoryFile}){
   try{
     if(command?.op==='connection'){
       const active=connection
@@ -132,6 +132,18 @@ async function execute({id,command}){
         deviceRevision=randomUUID()
       }
       process.send?.({id,value:{items:devices.list(),revision:deviceRevision,receipt,pending:pendingCounter?.view}})
+      return
+    }
+    if(command?.op==='privateMemoryFile'){
+      const denied=()=>process.send?.({id,error:'DENIED'})
+      if(memoryFile!==true||typeof command.save!=='boolean'||!await authorize())return denied()
+      if(command.revision!==revision)throw Object.assign(Error('Changed session'),{code:'STALE'})
+      memories??=openDesktopMemories(process.argv[2])
+      if(!command.save&&typeof command.data!=='string')throw Error('Missing recovery file')
+      if(!await authorize()||command.revision!==revision)return denied()
+      const value=memories.recoveryFile(command.save?undefined:command.data)
+      if(!await authorize()||command.revision!==revision)return denied()
+      process.send?.(command.save?{id,repairData:value.data}:{id,value})
       return
     }
     if(command?.op==='team'||command?.op==='memory'){

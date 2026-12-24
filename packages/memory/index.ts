@@ -209,6 +209,70 @@ export class Memory {
       return {records:this.#records(actor),incomplete:this.#incomplete()}
     })
   }
+  #recoveryOwner(actor:Actor){
+    const owner=this.#settings.recoveryOwner
+    if(!owner||!this.#anchor||!this.#settings.codec||owner.workspace!==actor.workspace||
+       owner.subject!==actor.subject||!this.#member(actor))deny()
+    return owner
+  }
+  #recoveryRow(row:unknown){
+    if(!row||typeof row!=='object'||Array.isArray(row)||Reflect.ownKeys(row).length!==3||
+       !['id','rev','payload'].every(k=>Object.hasOwn(row,k)))deny()
+    const {id,rev,payload}=row as Record<string,unknown>
+    if(typeof id!=='string'||!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)||
+       typeof rev!=='number'||!Number.isSafeInteger(rev)||rev<1||typeof payload!=='string'||!payload||
+       payload.length>65536||Buffer.byteLength(payload)>65536)deny()
+    return {id,rev,payload}
+  }
+  #verifyRecoveryRow(row:Version & {payload:string},owner:Actor,expires:unknown){
+    const fact=this.#decode(row)
+    if(fact.workspace!==owner.workspace||fact.subject!==owner.subject||fact.id!==row.id||
+       fact.rev!==row.rev||fact.expires!==expires||fact.consent!==true)deny()
+  }
+  recoveryRows(actor:Actor){
+    return this.#transaction(now=>{
+      const owner=this.#recoveryOwner(actor)
+      if(this.#incomplete())deny()
+      const rows:(Version & {payload:string})[]=[]
+      let bytes=0
+      for(const {expires,...data} of this.#db.prepare(`SELECT f.id,f.rev,f.payload,h.expires
+        FROM facts f JOIN guard.head h ON h.id=f.id ORDER BY f.rowid LIMIT 1025`).iterate()){
+        const row=this.#recoveryRow(data)
+        bytes+=Buffer.byteLength(row.payload)
+        if(rows.length>=1024||bytes>8388608||typeof expires!=='number'||expires<=now)deny()
+        this.#verifyRecoveryRow(row,owner,expires)
+        rows.push(row)
+      }
+      if(!this.#member(owner))deny()
+      return rows
+    })
+  }
+  // Reuse reconcile's exact ledger predicate and the existing sealed reader.
+  // A backup supplies candidate payloads only. Its state is never authoritative.
+  repair(actor:Actor,rows:unknown):number {
+    return this.#transaction(now=>{
+      const owner=this.#recoveryOwner(actor)
+      if(!Array.isArray(rows)||rows.length>1024)deny()
+      const eligible=this.#db.prepare(`SELECT expires FROM guard.head
+        WHERE id=? AND rev=? AND digest=? AND expires>?
+        AND NOT EXISTS (SELECT 1 FROM facts WHERE id=guard.head.id)`)
+      const insert=this.#db.prepare('INSERT INTO facts(id,rev,payload) VALUES(?,?,?)')
+      let bytes=0,restored=0
+      for(let i=0;i<rows.length;i++){
+        const row=this.#recoveryRow(rows[i])
+        const {id,rev,payload}=row
+        bytes+=Buffer.byteLength(payload)
+        if(bytes>8388608)deny()
+        const head=eligible.get(id,rev,checksum(payload),now)
+        if(!head)continue
+        this.#verifyRecoveryRow(row,owner,head.expires)
+        insert.run(id,rev,payload)
+        restored++
+      }
+      if(!this.#member(owner))deny()
+      return restored
+    })
+  }
   export(actor:Actor) {
     return this.#transaction(()=>{
       if(!this.#member(actor)) return []

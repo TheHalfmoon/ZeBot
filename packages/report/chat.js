@@ -1051,7 +1051,7 @@
     return task
   }
   const context={chat,review,prepare:flush,appendDraft,sidebar,dialog,modal,button,add,field,tr,getState:()=>state,act,render,
-    api:{...api,devices:scoped('devices'),team:scoped('team'),memory:scoped('memory')}}
+    api:{...api,memoryFile:op=>scoped(op)(),devices:scoped('devices'),team:scoped('team'),memory:scoped('memory')}}
   studio=window.installStudio(context)
   documents=window.installDocuments(context)
   render()

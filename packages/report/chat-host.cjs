@@ -42,16 +42,18 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
       const auth=bridge.authenticate(event,envelope,true)
       if(!auth.valid()||pending.size>=8)return {error:'DENIED'}
       const {op}=envelope.payload
-      const save=op==='saveChatFile'
+      if(typeof op!=='string'||op==='privateMemoryFile')return {error:'DENIED'}
+      const memory=op==='saveMemoryFile'||op==='openMemoryFile'
+      const save=op==='saveChatFile'||op==='saveMemoryFile'
       const files=require('./transfer.cjs')
       let path,command=envelope.payload
-      if(save||op==='openChatFile'){
+      if(memory||save||op==='openChatFile'){
         if(selecting)return {error:'BUSY'}
         selecting=true
-        try{path=await selectTransfer(save)}finally{selecting=false}
+        try{path=await selectTransfer(save,memory)}finally{selecting=false}
         if(!auth.valid())throw Error()
         if(!path)return {value:{cancelled:true}}
-        command={op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
+        command=memory?{op:'privateMemoryFile',save,revision:envelope.payload.revision}:{op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
         if(!save)command.data=files.load(path)
       }
       if(child&&!valid?.()){clear();return {error:'DENIED'}}
@@ -64,11 +66,19 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
           pending.delete(id)
           resolve(auth.valid()?result:{error:'DENIED'})
         })
-        child.send({id,command},err=>{if(err&&pending.has(id))clear()})
+        child.send({id,command,memoryFile:memory},err=>{if(err&&pending.has(id))clear()})
       })
+      if(result.repairData!==undefined){
+        if(!memory||!save||!auth.valid()||result.error||typeof result.repairData!=='string')throw Error()
+        return {value:files.save(path,result.repairData)}
+      }
       if(save&&!result.error){
-        if(!auth.valid()||!result.value?.data||envelope.payload.preview!==result.value.data)throw Error()
+        if(memory||!auth.valid()||!result.value?.data||envelope.payload.preview!==result.value.data)throw Error()
         return {value:files.save(path,result.value.data)}
+      }
+      if(memory&&!result.error){
+        if(!Number.isSafeInteger(result.value?.restored))throw Error()
+        return {value:{restored:result.value.restored}}
       }
       return result
     }catch{return {error:'DENIED'}}

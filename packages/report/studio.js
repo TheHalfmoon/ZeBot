@@ -767,6 +767,14 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       'بيانات تجريبية فقط. تنتهي صلاحية الذكريات بعد ٣٠ يومًا افتراضيًا. أدرج الذكرى في المسودة لاستخدامها في المحادثة.'))
     const continuity=add(panel,'small','memoryContinuity')
     continuity.setAttribute('role','status')
+    const repair=add(panel,'details','memoryRepair')
+    add(repair,'summary','','',tr('Repair missing memories','إصلاح الذكريات المفقودة'))
+    add(repair,'p','','',tr(
+      'For this installation only. The file contains encrypted notes for all bots, record IDs and revision numbers. Keep it private. Deleting a note does not erase saved files. Only missing notes that match the current deletion record can return.',
+      'لهذا التثبيت فقط. يحتوي الملف على ملاحظات مشفّرة لكل المساعدين ومعرّفات السجلات وأرقام الإصدارات. احتفظ به بسرية. حذف ملاحظة لا يمحو الملفات المحفوظة. لا يمكن استعادة إلا الملاحظات المفقودة المطابقة لسجل الحذف الحالي.'))
+    const files=add(repair,'div','','studio-actions')
+    const backup=button(files,'memoryBackup',()=>request({op:'list'},null,'saveMemoryFile'),'',tr('Save repair file','حفظ ملف الإصلاح'))
+    const restore=button(files,'memoryRestore',()=>request({op:'list'},null,'openMemoryFile'),'',tr('Choose repair file','اختيار ملف الإصلاح'))
     const scope=input(panel,tr('Visible to','متاح لـ'),'select','memoryScope')
     const names={bot:tr('Only ','فقط ')+current.bot.name,shared:tr('All bots','كل المساعدين')}
     for(const value of ['bot','shared'])scope.add(new Option(names[value],value))
@@ -856,6 +864,9 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     function controls(){
       const blocked=loading||unavailable
       reload.disabled=loading||suspended
+      repair.hidden=unavailable||!['incomplete','separate'].includes(continuity.dataset.state)
+      backup.disabled=blocked||incomplete
+      restore.disabled=blocked||!incomplete
       text.parentElement.hidden=unavailable&&!!editing
       text.disabled=search.disabled=reset.disabled=blocked
       scope.disabled=blocked||!!editing
@@ -938,14 +949,29 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         term?tr('No matches','لا توجد نتائج'):tr('No saved memories yet.','لا توجد ذكريات محفوظة بعد.'))
       controls()
     }
-    async function request(command,insert){
+    async function request(command,insert,file){
       if(loading||suspended||!dialog.open||getState()?.current.id!==current.id)return
       if(unavailable&&(command.op!=='list'||insert))return
+      if(file&&(unavailable||repair.hidden||(file==='saveMemoryFile'?backup.disabled:restore.disabled)))return
       resumePending=false
       loading=true
       controls()
       status.textContent=tr('Checking memories…','جارٍ التحقق من الذكريات…')
       try{
+        let notice
+        if(file){
+          try{
+            const result=await api.memoryFile(file)
+            notice=result.cancelled?tr('Cancelled.','أُلغي الطلب.'):
+              result.saved?tr('Repair file saved.','حُفظ ملف الإصلاح.'):
+              result.restored?tr('Restored notes · ','الملاحظات المستعادة · ')+result.restored:
+              tr('No missing notes matched this file.','لم تتطابق أي ملاحظات مفقودة مع هذا الملف.')
+          }catch{
+            notice=tr('Could not confirm the file operation. Check the current notes. Save to a new file or choose a matching repair file.',
+              'تعذّر تأكيد العملية. تحقق من الملاحظات الحالية. احفظ في ملف جديد أو اختر ملف إصلاح مطابقًا.')
+          }
+          if(!dialog.open||!panel.isConnected||getState()?.current.id!==current.id||suspended||resumePending)return
+        }
         const result=await api.memory(command)
         if(!dialog.open||!panel.isConnected||getState()?.current.id!==current.id)return
         if(resumePending){
@@ -999,7 +1025,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
           search.value=''
           draw()
         }
-        status.textContent=command.op==='clear'?tr('Memories deleted · ','تم حذف الذكريات · ')+command.versions.length:
+        status.textContent=notice?notice:command.op==='clear'?tr('Memories deleted · ','تم حذف الذكريات · ')+command.versions.length:
           command.op==='list'?'':command.op==='delete'?tr('Memory deleted.','حُذفت الذكرى.'):tr('Memory saved.','حُفظت الذكرى.')
       }catch{
         unavailable=true

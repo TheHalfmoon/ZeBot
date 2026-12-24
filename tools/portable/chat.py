@@ -39,7 +39,7 @@ if '--partial-memory' in sys.argv:
     phases = ('partial-memory',)
     fixture = """
 import {openDesktopMemories} from './packages/memory/desktop.mjs'
-import {mkdirSync,readFileSync,copyFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,copyFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 const base=process.env.APPDATA,root=join(base,'profile')
 mkdirSync(root)
@@ -55,6 +55,7 @@ const facts=join(root,name,'facts.sqlite'),prior=join(base,'prior.sqlite')
 copyFileSync(facts,prior)
 store=openDesktopMemories(root)
 run({op:'edit',id:a.id,revision:1,text:'Updated reminder'})
+writeFileSync(join(base,'memory-repair.json'),store.recoveryFile().data,{flag:'wx'})
 run({op:'delete',id:b.id,revision:1})
 store.close()
 copyFileSync(prior,facts)

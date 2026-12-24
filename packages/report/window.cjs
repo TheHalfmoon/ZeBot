@@ -58,13 +58,13 @@ app.whenReady().then(async()=>{
   const view=window.webContents
   const bridge=reportBridge(view,page)
   const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,
-    async selectTransfer(save){
-      if(chatSmoke)return join(testFolder,'chat-transfer.json')
+    async selectTransfer(save,memory=false){
+      if(chatSmoke)return join(testFolder,memory?(save?'memory-saved.json':'memory-repair.json'):'chat-transfer.json')
       const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
       const filters=[{name:'ZeBot JSON',extensions:['json']}]
-      const choice=save?await dialog.showSaveDialog(window,{filters,defaultPath:'ZeBot-chat.json',
-        title:ar?'حفظ نسخة تجريبية في ملف جديد':'Save test chat to a new file',properties:['dontAddToRecent']}):
-        await dialog.showOpenDialog(window,{filters,title:ar?'اختر محادثة تجريبية':'Choose a test chat',
+      const choice=save?await dialog.showSaveDialog(window,{filters,defaultPath:memory?'ZeBot-memory-repair.json':'ZeBot-chat.json',
+        title:memory?(ar?'حفظ ملف إصلاح مشفّر لكل المساعدين':'Save encrypted repair file for all bots'):ar?'حفظ نسخة تجريبية في ملف جديد':'Save test chat to a new file',properties:['dontAddToRecent']}):
+        await dialog.showOpenDialog(window,{filters,title:memory?(ar?'اختر ملف إصلاح الذاكرة لهذا الجهاز':'Choose a memory repair file from this installation'):ar?'اختر محادثة تجريبية':'Choose a test chat',
           properties:['openFile','dontAddToRecent']})
       if(!choice.canceled)return save?choice.filePath:choice.filePaths[0]
     }

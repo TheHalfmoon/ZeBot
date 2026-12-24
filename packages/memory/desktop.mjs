@@ -85,7 +85,7 @@ export function openDesktopMemories(root){
   try{
     const profile=openStore(root,{scope:'desktop-memory',store})
     let closed=false
-    return {run:profile.run,close(){
+    return {run:profile.run,recoveryFile:profile.recoveryFile,close(){
       if(closed)return
       closed=true
       try{profile.close()}finally{store.close()}
@@ -204,7 +204,23 @@ function openProfile(home,create,anchor){
     }finally{citation=undefined}
     return list(local)
   }
-  return {run,close(){
+  // Trusted file handback only. Never attach sealed rows to run() or
+  // send recovery metadata to a model. Same installation, all bot scopes.
+  function recoveryFile(data){
+    if(closed||!anchor)deny()
+    const format='ZeBot.memory-repair.v1',limit=4194304
+    if(data===undefined){
+      const rows=memory.recoveryRows(actor)
+      const encoded=JSON.stringify({format,rows})
+      if(Buffer.byteLength(encoded)>limit)deny()
+      return {data:encoded}
+    }
+    if(typeof data!=='string'||!data.length||Buffer.byteLength(data)>limit)deny()
+    const parsed=JSON.parse(data)
+    if(parsed?.format!==format||Object.keys(parsed).length!==2||!Array.isArray(parsed.rows))deny()
+    return {restored:memory.repair(actor,parsed.rows)}
+  }
+  return {run,recoveryFile,close(){
     if(closed)return
     closed=true
     try{memory.close()}finally{owner.close()}
