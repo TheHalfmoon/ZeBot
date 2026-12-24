@@ -50,7 +50,7 @@ export function proposalStream(model:string,context:Context){
       if(!ended||!usage)refuse()
       // Two fixed fields, no nesting or duplicate keys. JSON.parse alone
       // would erase an earlier conflicting invoice or amount.
-      if(args.split(':').length!==3)refuse()
+      if(args.split(':').length!==3||!/"total"\s*:\s*(?:0|[1-9]\d*)\s*[,}]/.test(args))refuse()
       const value=JSON.parse(args)
       if(!fields(value,['invoice','total'])||value.invoice!==context.invoice||value.total!==context.total)refuse()
       return {usage,proposal:{name:'review',arguments:{invoice:context.invoice,total:context.total},image:context.image}}
@@ -63,10 +63,16 @@ export function proposalStream(model:string,context:Context){
 export function eventStream(handle:{push:(frame:unknown)=>void,cancel:()=>void,finish:()=>ReturnType<ReturnType<typeof proposalStream>['finish']>['proposal']}){
   const decoder=new TextDecoder('utf8',{fatal:true})
   let tail='',done=false,closed=false,size=0
+  let pending:string|undefined
   function line(value:string){
-    if(!value.trim())return
-    if(done||!value.startsWith('data:'))refuse()
-    const data=value.slice(5).trim()
+    if(value!==''){
+      if(done||pending!==undefined||!value.startsWith('data:')||value.includes('\r'))refuse()
+      pending=value.slice(5).trim()
+      return
+    }
+    if(pending===undefined)return
+    const data=pending
+    pending=undefined
     if(data==='[DONE]'){done=true;return}
     handle.push(JSON.parse(data))
   }
@@ -88,8 +94,7 @@ export function eventStream(handle:{push:(frame:unknown)=>void,cancel:()=>void,f
     finish(){
       try{
         if(closed)refuse()
-        line(tail+decoder.decode())
-        if(!done)refuse()
+        if(tail+decoder.decode()!==''||pending!==undefined||!done)refuse()
         closed=true
         return handle.finish()
       }catch{cancel();refuse()}

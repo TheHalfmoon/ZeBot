@@ -35,6 +35,10 @@ export class ModelRouteBudgetTracker {
       workspace TEXT NOT NULL, request TEXT NOT NULL, status TEXT NOT NULL,
       tokens INTEGER NOT NULL, cost INTEGER NOT NULL, PRIMARY KEY(workspace,request)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS team_route_trace(
+      workspace TEXT NOT NULL, request TEXT NOT NULL, instance TEXT NOT NULL, account TEXT NOT NULL,
+      provider TEXT NOT NULL, model TEXT NOT NULL, version TEXT NOT NULL, PRIMARY KEY(workspace,request)
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS team_scopes(
       workspace TEXT NOT NULL, bot TEXT NOT NULL, request TEXT NOT NULL,
       PRIMARY KEY(workspace,bot,request)
@@ -59,7 +63,8 @@ export class ModelRouteBudgetTracker {
     return end
   }
 
-  reserve(request:string, limits:Limit[], tokens:number, cost:number, currentCap?:(id:string)=>number) {
+  reserve(request:string, limits:Limit[], tokens:number, cost:number, currentCap?:(id:string)=>number,
+    trace?:{instanceId:string,account:string,provider:string,model:string,version:string}) {
     const db=this.#db, workspace=this.#workspace
     if (!amount(tokens)) throw Error('Invalid token ceiling')
     amount(cost)
@@ -81,6 +86,8 @@ export class ModelRouteBudgetTracker {
       }
       db.prepare("INSERT INTO team_holds VALUES(?,?,'held',?,?)").run(workspace,request,tokens,cost)
       db.prepare('INSERT INTO team_requests VALUES(?,?,?)').run(workspace,request,this.#scope)
+      if(trace)db.prepare('INSERT INTO team_route_trace VALUES(?,?,?,?,?,?,?)')
+        .run(workspace,request,trace.instanceId,trace.account,trace.provider,trace.model,trace.version)
       db.exec('COMMIT')
     } catch (e) {
       db.exec('ROLLBACK')

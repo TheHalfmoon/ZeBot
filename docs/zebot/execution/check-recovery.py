@@ -37,9 +37,9 @@ if hashlib.sha256(lock_bytes).hexdigest() != historical_lock:
         b"\n  packages/contracts: {}\n\n  packages/policy: {}\n",
     ]
     restored = lock_bytes
-    # Reverse only the five dependency-free synthetic workspace entries.
+    # Reverse only the seven dependency-free synthetic workspace entries.
     # Any other change must still match the original harness digest below.
-    for package in ('devices', 'fencing', 'memory', 'report', 'teams'):
+    for package in ('build-bridge','devices', 'fencing', 'memory','providers', 'report', 'teams'):
         restored = restored.replace(f"\n  packages/{package}: {{}}\n".encode(), b'', 1)
     for addition in w05_lock_additions:
         if addition in restored:

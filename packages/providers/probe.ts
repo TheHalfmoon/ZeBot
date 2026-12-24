@@ -4,6 +4,7 @@
 // timeout and explicit unsupported results. Preserve teams/T3-Code-LICENSE.txt.
 // Owner-approved synthetic receivers only. Never accept a renderer target,
 // history, credentials or user input. This is not a hosted provider client.
+import {hideSecrets} from '../policy/keyring.ts'
 import {request,type IncomingMessage} from 'node:http'
 import {isDeepStrictEqual} from 'node:util'
 
@@ -46,7 +47,7 @@ export async function probeLocal(profile:Profile,permit:(profile:Profile)=>boole
     const {provider,model,bot,account,endpoint,dataClass}=pin
     const spec=dialects.get(provider)
     if(!spec||dataClass!=='synthetic'||Object.keys(pin).sort().join(',')!=='account,bot,dataClass,endpoint,model,provider'||
-       ![bot,account,model].every(s=>typeof s==='string'&&/^[a-zA-Z0-9_][a-zA-Z0-9_:.@-]{0,127}$/.test(s))||
+       ![bot,account,model].every(s=>typeof s==='string'&&hideSecrets(s)===s&&!/oskey:/i.test(s)&&/^[a-zA-Z0-9_][a-zA-Z0-9_:.@-]{0,127}$/.test(s))||
        /(?:^|[-.:@_])cloud(?:$|[-.:@_])|\.\./i.test(model))fail()
     const [dialect,path]=spec
     const url=new URL(endpoint)
@@ -115,7 +116,7 @@ export async function probeLocal(profile:Profile,permit:(profile:Profile)=>boole
     if(![input,output,total].every(n=>Number.isSafeInteger(n)&&n>0)||input+output!==total||output>32||
       typeof text!=='string'||!/^\s*\{\s*"verified"\s*:\s*true\s*\}\s*$/.test(text))fail()
     authorize()
-    return {provider,model,dialect,privacy:'synthetic-loopback',result:{verified:true},usage:{input,output,total},
+    return {provider,responder:provider==='openrouter'?'OpenAI':provider,model,dialect,privacy:'synthetic-loopback',result:{verified:true},usage:{input,output,total},
       supports:{text:true,tools:false,stream:false,media:false,hosted:false}}
   }catch{fail()}
 }

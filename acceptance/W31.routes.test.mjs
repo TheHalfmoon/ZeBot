@@ -129,7 +129,7 @@ test('PC11–15 disconnection fences outstanding work and ambiguous labels canno
 
 import {pinnedReview} from '../packages/providers/index.ts'
 import fixture from '../fixtures/W31.json' with {type:'json'}
-test('W31 W04 profile pins the streamed proposal and denies late release after a role edit',t=>{
+test('W31 W04 profile pins the streamed proposal and denies late release after retiring and rolling back a replacement',t=>{
   const {db,routes,profiles,open}=setup(t)
   routes[0].capabilities=['text','stream','image','structured','tools']
   const service=open('A')
@@ -141,13 +141,58 @@ test('W31 W04 profile pins the streamed proposal and denies late release after a
       function:{name:'review',arguments:JSON.stringify(fixture.expected.arguments)}}]},finish_reason:'tool_calls'}]},
     {id:'one',model:'same',choices:[],usage:{prompt_tokens:26,completion_tokens:8,total_tokens:34}}
   ].map(frame=>'data: '+JSON.stringify(frame)+'\n\n').join('')+'data: [DONE]\n\n')
+  const old=service.prepare(request)
+  profiles.A.revision++
+  assert.throws(()=>old.release({}))
+  choose(service,'a')
   const a=job('first')
   assert.equal(a.usage().tokens,40)
   a.write(wire)
   assert.deepEqual(a.finish(),fixture.expected)
+  routes[2].local=true
+  routes[2].provider='ollama'
+  routes[2].capabilities=routes[0].capabilities.slice()
+  choose(service,'c')
   const b=job('second')
   b.write(wire)
-  profiles.A.revision++
+  routes[2].enabled=false
+  choose(service,'a')
   assert.throws(()=>b.finish())
+  assert.equal(open('A').prepare(request).route.instanceId,'a')
+  assert.throws(()=>job('over-budget'))
+  assert.deepEqual(db.prepare('SELECT instance,tokens,status FROM team_route_trace JOIN team_holds USING(workspace,request) ORDER BY request').all().map(r=>[r.instance,r.tokens,r.status]),[['a',34,'settled'],['c',40,'held']])
   assert.equal(db.prepare("SELECT status FROM team_holds WHERE request='second'").get().status,'held')
+})
+
+test('PB13–16 Arabic reconfiguration cannot redirect English wire, profile or settlement',t=>{
+  const {db,open,profiles,routes}=setup(t)
+  profiles.A.persona='محرر عربي'
+  profiles.B.persona='English editor'
+  routes[0].model='arabic-v1'
+  routes[1].model='english-v2'
+  routes[1].capabilities=['text','image','tools','stream','structured']
+  const a=open('A'),b=open('B')
+  choose(a,'a')
+  choose(b,'b')
+  const previous=b.prepare(request)
+  const limit={maxTokensPerSession:100,maxCost:100}
+  const wire=pinnedReview(db,b,{context:fixture.context,request:'english',limit,workspaceLimit:limit})
+  choose(a,'c','selected')
+  routes[2].enabled=false
+  assert.throws(()=>a.prepare(request))
+  const again=open('B').prepare(request)
+  assert.deepEqual(again.route,previous.route)
+  assert.equal(again.route.credential,'oskey:b')
+  assert.equal(again.persona,'English editor')
+  assert.equal(again.history,'none')
+  for(const data of [
+    {choices:[{index:0,delta:{tool_calls:[{index:0,id:'review',type:'function',
+      function:{name:'review',arguments:JSON.stringify(fixture.expected.arguments)}}]},finish_reason:'tool_calls'}]},
+    {choices:[],usage:{prompt_tokens:25,completion_tokens:6,total_tokens:31}}
+  ])wire.write(Buffer.from('data: '+JSON.stringify({...data,model:'english-v2',id:'reply'})+'\n\n'))
+  wire.write(Buffer.from('data: [DONE]\n\n'))
+  assert.deepEqual(wire.finish(),fixture.expected)
+  assert.deepEqual({...db.prepare(`SELECT instance,account,model,tokens,cost FROM team_route_trace
+    JOIN team_holds USING(workspace,request) WHERE request='english'`).get()},
+    {instance:'b',account:'account-b',model:'english-v2',tokens:31,cost:31})
 })

@@ -16,6 +16,13 @@ function setup(t){
   const root=mkdtempSync(join(tmpdir(),'ze-build-'))
   const state={allowed:true,now:1000,base:hash('sha256',f.before),calls:[],cancelled:[],reviewed:0}
   const projects=[f.project,f.other].map(id=>({id,name:'checkout'}))
+  state.bot={...f.coordinator,notes:f.sentinel}
+  const revisions=new Map(projects.map(({id})=>[id,new Map([f.before,f.after].map(text=>[hash('sha256',text),text]))]))
+  const original=({project,base})=>{
+    const text=revisions.get(project)?.get(base)
+    if(!text)throw Error('Unknown revision')
+    return text
+  }
   for(const {id} of projects){
     const dir=join(root,id,'checkout')
     mkdirSync(dir,{recursive:true})
@@ -36,21 +43,26 @@ function setup(t){
       state.calls.push(turn)
       const dir=join(root,turn.child)
       mkdirSync(dir)
-      writeFileSync(join(dir,f.file),f.before,{flag:'wx'})
+      writeFileSync(join(dir,f.file),original(turn),{flag:'wx'})
       jobs.set(turn.child,{...turn,cursor:1,phase:'running'})
       if(state.lost)throw Error('lost acknowledgment')
     },
     status:child=>jobs.get(child),
     watch:child=>jobs.get(child),
-    cancel:child=>state.cancelled.push(child),
+    cancel:child=>{
+      if(!state.cancelled.includes(child))state.cancelled.push(child)
+      return {child,cancelled:true}
+    },
     getPatch:child=>({...jobs.get(child),after:readFileSync(join(root,child,f.file),'utf8'),...state.patch})
   }
   const open=(peer=adapter)=>{
     db?.close()
     db=new DatabaseSync(dbFile)
-    return buildBridge(db,{now:()=>state.now,allowed:scope=>state.allowed&&scope.thread===f.thread,
+    return buildBridge(db,{now:()=>state.now,
+      allowed:(scope,bot)=>state.allowed&&scope.thread===f.thread&&bot.profile===f.coordinator.profile,
+      coordinator:()=>state.bot,
       composer:()=>({isEditing:false,pendingApprovals:[],hasNonPromptContent:false,...state.draft}),
-      original:scope=>scope.base===hash('sha256',f.after)?f.after:f.before,
+      original,
       review:()=>{state.reviewed++;state.onReview?.();return state.review!==false}},peer)
   }
   const scope={project:f.project,base:state.base,thread:f.thread,request:'request1',expires:2000}
@@ -183,7 +195,7 @@ test('W18 revocation during review prevents release, including replay',t=>{
 })
 
 test('PG10–13 uncorrected, nonreproducing or unreviewed results remain incomplete',t=>{
-  const {open,start,complete,state}=setup(t),bridge=open()
+  const {open,start,complete,state,root}=setup(t),bridge=open()
   const {child}=start(bridge)
   complete(child,f.before)
   assert.equal(bridge.resume(child).state,'incomplete')
@@ -193,7 +205,85 @@ test('PG10–13 uncorrected, nonreproducing or unreviewed results remain incompl
   assert.equal(bridge.resume(unreviewed.child).state,'incomplete')
   state.base=hash('sha256',f.after)
   const next=start(bridge,{request:'alreadyFixed',base:state.base})
+  assert.equal(readFileSync(join(root,next.child,f.file),'utf8'),f.after)
   complete(next.child)
   state.review=true
   assert.equal(bridge.resume(next.child).state,'incomplete')
+})
+
+test('PB06 owner selects isolated Coding coordinator, template or caller cannot grant access',t=>{
+  const {open,start,state}=setup(t),bridge=open()
+  for(const change of [{role:'Research'},{profile:'denied'},{context:'shared'}]){
+    state.bot={...f.coordinator,...change}
+    assert.throws(()=>start(bridge,{coordinator:f.coordinator}))
+  }
+  state.bot={...f.coordinator,notes:f.sentinel}
+  const {child}=start(bridge)
+  assert.equal(state.calls.length,1)
+  assert.deepEqual(state.calls[0].coordinator,f.coordinator)
+  assert.ok(!JSON.stringify(state.calls).includes(f.sentinel))
+  state.bot.profile='denied'
+  assert.throws(()=>open().resume(child))
+})
+
+test('PG16 explicit negotiation transport outage returns draft, policy failures throw',t=>{
+  const {open,start,state,adapter}=setup(t)
+  const draft=start(open(null))
+  for(const method of ['listProjects','prepare']){
+    const down=()=>{throw Object.assign(Error('offline'),{code:'ECONNREFUSED'})}
+    assert.deepEqual(start(open({...adapter,[method]:down})),draft)
+    assert.throws(()=>start(open({...adapter,[method]:()=>{throw Error('denied')}})),/denied/)
+    assert.throws(()=>start(open({...adapter,[method]:()=>{state.allowed=false;down()}})),/Unavailable/)
+    state.allowed=true
+  }
+  assert.deepEqual(state.calls,[])
+})
+
+test('W18 ready cursor and content remain immutable after failed review and reopen',t=>{
+  const {open,start,state,complete,jobs}=setup(t),bridge=open()
+  const {child}=start(bridge)
+  complete(child)
+  state.review=false
+  assert.equal(bridge.resume(child).state,'incomplete')
+  state.review=true
+  jobs.get(child).phase='running'
+  assert.throws(()=>open().resume(child))
+  complete(child,f.before)
+  assert.throws(()=>open().resume(child))
+  complete(child)
+  assert.equal(open().resume(child).state,'verified')
+  assert.equal(state.reviewed,2)
+})
+
+test('PG09 disconnected cancellation remains requested until child acknowledgement',t=>{
+  const {open,start,state,adapter}=setup(t)
+  const {child}=start(open())
+  assert.equal(open(null).cancel(child).state,'cancelling')
+  assert.equal(open({...adapter,cancel:()=>{throw Error('disconnected')}}).resume(child).state,'cancelling')
+  assert.equal(open({...adapter,cancel:()=>({child:'other',cancelled:true})}).resume(child).state,'cancelling')
+  assert.equal(open().resume(child).state,'cancelled')
+  assert.equal(open().resume(child).state,'cancelled')
+  assert.deepEqual(state.cancelled,[child])
+})
+
+test('W18 ready status survives interrupted watch, even before patch fetch',t=>{
+  const {open,start,adapter,jobs,complete}=setup(t)
+  const {child}=start(open())
+  complete(child)
+  assert.equal(open({...adapter,watch:()=>undefined}).resume(child).state,'pending')
+  jobs.get(child).phase='running'
+  assert.throws(()=>open().resume(child))
+  complete(child)
+  assert.equal(open().resume(child).state,'verified')
+})
+
+test('W18 interrupted watch preserves the latest running cursor across restart',t=>{
+  const {open,start,adapter,jobs,complete}=setup(t)
+  const {child}=start(open())
+  jobs.get(child).cursor=7
+  assert.equal(open({...adapter,watch:()=>undefined}).resume(child).state,'pending')
+  complete(child)
+  assert.throws(()=>open().resume(child))
+  jobs.get(child).cursor=8
+  assert.equal(open().resume(child).state,'verified')
 })

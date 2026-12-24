@@ -11,7 +11,8 @@ export type Composer={isEditing:boolean,pendingApprovals:readonly unknown[],hasN
 export function blocked(draft:Composer){
   return draft.isEditing||draft.pendingApprovals.length>0||draft.hasNonPromptContent
 }
-export type Turn=Scope & {child:string,branch:string,file:'checkout.json',task:'fix checkout',test:'discount-v1'}
+export type Coordinator={role:string,profile:string,context:string}
+export type Turn=Scope & {coordinator:Coordinator,child:string,branch:string,file:'checkout.json',task:'fix checkout',test:'discount-v1'}
 export type Progress=Turn & {cursor:number,phase:'running'|'ready'}
 export type Adapter={
   listProjects():{id:string,name:string}[]
@@ -19,7 +20,7 @@ export type Adapter={
   submitTurn(turn:Turn):void
   status(child:string):Progress|undefined
   watch(child:string,cursor:number):Progress|undefined
-  cancel(child:string):void
+  cancel(child:string):{child:string,cancelled:boolean}
   getPatch(child:string):Progress & {after:string}
 }
 export function validate(turn:Turn,update:Progress,minimum:number){
@@ -46,10 +47,24 @@ export function journal(db:DatabaseSync){
       if(!isDeepStrictEqual(read(turn.child).turn,turn))throw Error('Changed approval')
       return inserted.changes===1
     },
-    advance(child:string,cursor:number,state:'running'|'cancelled'|'verified',result?:unknown){
+    advance(child:string,cursor:number,state:'running'|'ready'|'cancelling'|'cancelled'|'verified',result?:unknown){
+      const previous=read(child)
+      const allowed={
+        running:['pending','running'],ready:['pending','running','ready'],
+        cancelling:['pending','running','ready'],cancelled:['cancelling'],verified:['ready']
+      }
+      if(!allowed[state].includes(previous.state)||cursor<previous.cursor||
+        (previous.state==='ready'&&cursor!==previous.cursor)||
+        (previous.state==='running'&&state==='ready'&&cursor===previous.cursor))
+        throw Error('Stale turn')
+      if(previous.state==='ready'&&state==='ready'&&previous.result){
+        if(result!==undefined&&previous.result!==result)throw Error('Changed patch')
+        return
+      }
       const change=db.prepare(`UPDATE build_turns SET cursor=?,state=?,result=?
-        WHERE child=? AND cursor<=? AND state IN ('pending','running')`)
-        .run(cursor,state,result?JSON.stringify(result):null,child,cursor)
+        WHERE child=? AND cursor=? AND state=? AND result IS ?`)
+        .run(cursor,state,result?JSON.stringify(result):null,child,previous.cursor,previous.state,
+          previous.result?JSON.stringify(previous.result):null)
       if(change.changes!==1)throw Error('Stale turn')
     }
   }

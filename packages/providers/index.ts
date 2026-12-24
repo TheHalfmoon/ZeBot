@@ -2,7 +2,7 @@
 // exact registry matching. Frame input is decoded by the transport adapter.
 import type {DatabaseSync} from 'node:sqlite'
 import {isDeepStrictEqual} from 'node:util'
-import {isKeyReference} from '../policy/keyring.ts'
+import {isKeyReference,hideSecrets} from '../policy/keyring.ts'
 import {ModelRouteBudgetTracker,amount,costByCategory} from '../teams/reserve.ts'
 import type {Route} from '../teams/index.ts'
 import {proposalStream,eventStream,type Context} from './stream.ts'
@@ -10,7 +10,7 @@ import {proposalStream,eventStream,type Context} from './stream.ts'
 type Limit={maxTokensPerSession:number,maxCost:number}
 type Plan={request:string,bot:string,route:Route,current:()=>Route|undefined,authorized:()=>boolean,
   limit:Limit,workspaceLimit:Limit,context:Context}
-const valid=(s:string)=>typeof s==='string'&&/^[\w-]{1,100}$/.test(s)
+const valid=(s:string)=>typeof s==='string'&&hideSecrets(s)===s&&/^[\w-]{1,100}$/.test(s)
 function deny():never{throw Error('Provider stream unavailable')}
 
 export function providerStreams(db:DatabaseSync,workspace:string,session:string){
@@ -18,6 +18,13 @@ export function providerStreams(db:DatabaseSync,workspace:string,session:string)
   const tracker=new ModelRouteBudgetTracker(db,workspace,session)
   const shared='@provider-streams'
   return {
+    trace(request:string){
+      const row=db.prepare(`SELECT t.instance,t.account,t.provider,t.model,t.version,h.status,h.tokens,h.cost
+        FROM team_route_trace t JOIN team_requests r USING(workspace,request)
+        JOIN team_holds h USING(workspace,request)
+        WHERE t.workspace=? AND t.request=? AND r.scope=?`).get(workspace,request,session)
+      return row?{...row}:null
+    },
     usage(request:string){
       const row=db.prepare(`SELECT h.status,h.tokens,h.cost,s.bot FROM team_holds h
         JOIN team_requests r USING(workspace,request) JOIN team_scopes s USING(workspace,request)
@@ -31,9 +38,10 @@ export function providerStreams(db:DatabaseSync,workspace:string,session:string)
       const total=amount(amount(context.textTokens)+amount(context.imageTokens)+amount(context.outputTokens))
       const url=new URL(route.endpoint)
       if(!valid(request)||!valid(bot)||!valid(route.instanceId)||!valid(route.account)||!valid(route.version)||
+        /oskey:|:\/\/|\.\./i.test(route.model)||hideSecrets(route.model)!==route.model||
         !valid(context.invoice)||!/^sha256:[a-f0-9]{64}$/.test(context.image)||!context.textTokens||
         !context.imageTokens||!context.outputTokens||!route.enabled||!isKeyReference(route.credential)||
-        !['openai-compatible','openai','lmstudio','ollama','llama.cpp','deepseek','xai'].includes(route.provider)||!route.model||
+        !['openai-compatible','openai','lmstudio','ollama','llama.cpp','deepseek','xai'].includes(route.provider)||typeof route.model!=='string'||!/^[a-z0-9_][a-z0-9_./:@+-]{0,255}$/i.test(route.model)||
         !['127.0.0.1','[::1]'].includes(url.hostname)||url.pathname!=='/v1/chat/completions'||
         url.username||url.password||url.search||url.hash||!['http:','https:'].includes(url.protocol)||
         total>amount(route.context))deny()
@@ -46,7 +54,7 @@ export function providerStreams(db:DatabaseSync,workspace:string,session:string)
         if(!active||authorized()!==true||!isDeepStrictEqual(current(),route)||Date.now()>=deadline)deny()
       }
       check()
-      const settle=tracker.reserve(request,[{...limit,id:bot},{...workspaceLimit,id:shared}],total,amount(unit*total))
+      const settle=tracker.reserve(request,[{...limit,id:bot},{...workspaceLimit,id:shared}],total,amount(unit*total),undefined,route)
       const reader=proposalStream(route.model,context)
       return {
         cancel(){active=false},

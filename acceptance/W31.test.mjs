@@ -38,6 +38,11 @@ test('AW31 equal labels remain pinned across interleaved calls and charged once'
   assert.throws(()=>open('one'))
   assert.deepEqual(db.prepare("SELECT request,status,tokens,cost FROM team_holds ORDER BY request").all().map(Object.values),
     [['one','settled',36,36],['two','settled',36,72]])
+  for(const [id,account,cost] of [['one','a',36],['two','b',72]]){
+    assert.deepEqual(streams.trace(id),{instance:account,account,model:'shared',provider:'openai-compatible',
+      version:'1',cost,tokens:36,status:'settled'})
+    assert.equal(providerStreams(db,'office','outside').trace(id),null)
+  }
   assert.deepEqual(streams.usage('one'),{status:'settled',tokens:36,cost:36,bot:'a'})
   assert.deepEqual(streams.usage('two'),{status:'settled',tokens:36,cost:72,bot:'b'})
 })
@@ -130,4 +135,23 @@ test('W31 incomplete and malformed wire text cannot create a tool call',t=>{
   h.push(last)
   h.push(usage('x'))
   assert.throws(()=>h.finish())
+})
+
+for(const fault of ['joined','unfinished','fraction'])test('W31 release rejects '+fault+' SSE payload',t=>{
+  const {open,streams}=setup(t)
+  const chunks=[start('s'),end('s'),usage('s')]
+  if(fault==='fraction')chunks[1].choices[0].delta.tool_calls[0].function.arguments='A","total":42.0000000000000001}'
+  const payload=chunks.map(row=>'data: '+JSON.stringify(row)).concat('data: [DONE]').join(fault==='joined'?'\n':'\n\n')
+  const wire=eventStream(open('broken'))
+  assert.throws(()=>{wire.write(Buffer.from(payload+(fault==='unfinished'?'':'\n\n')));wire.finish()})
+  assert.equal(streams.usage('broken').status,'held')
+})
+
+test('W31 trace refuses reference and URL aliases before a hold',t=>{
+  const {open,routes,streams}=setup(t)
+  for(const model of ['oskey:a','http://private','../name']){
+    routes[0].model=model
+    assert.throws(()=>open('aliases'))
+    assert.equal(streams.trace('aliases'),null)
+  }
 })

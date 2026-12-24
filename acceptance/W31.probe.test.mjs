@@ -58,6 +58,7 @@ for(const [i,row] of cases.entries())test('PC'+String(i+1).padStart(2,'0')+' sco
   assert.equal(report.dialect,dialect)
   assert.deepEqual(report.result,{verified:true})
   assert.deepEqual(report.usage,{input:6,output:2,total:8})
+  assert.equal(report.responder,report.provider==='openrouter'?'OpenAI':report.provider)
   assert.equal(report.privacy,'synthetic-loopback')
   assert.deepEqual(report.supports,{text:true,tools:false,stream:false,media:false,hosted:false})
   assert.doesNotMatch(JSON.stringify(report),/private-|127\.0\.0\.1|synthetic-key/)
@@ -114,4 +115,10 @@ test('W31 router requires the named responder, coherent usage and active release
   mode.mutate=()=>{allowed=false}
   await assert.rejects(probeLocal(profile,()=>allowed))
   assert.equal(requests.length,4)
+})
+
+test('W31 probe will not send credential aliases',async t=>{
+  const {profile,requests}=await fixture(t,cases[0])
+  await assert.rejects(probeLocal({...profile,model:'oskey:demo'},()=>true))
+  assert.equal(requests.length,0)
 })

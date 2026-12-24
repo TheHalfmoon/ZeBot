@@ -33,7 +33,7 @@ const sha = (data: string | Buffer) => createHash('sha256').update(data).digest(
 export function historicalLockfile(lock: string): string | null {
   if (sha(lock) === historicalLock) return lock
   // Dependency-free synthetic workspaces added after W05.
-  for (const name of ['devices','fencing','memory','report','teams']) {
+  for (const name of ['build-bridge','devices','fencing','memory','providers','report','teams']) {
     lock = lock.replace(`\n  packages/${name}: {}\n`, '')
   }
   if (!lock.includes(w05Importers) || !lock.includes(w05EmptyImporters)) return null
