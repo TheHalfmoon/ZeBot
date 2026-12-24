@@ -1,3 +1,7 @@
+# Windows 0.14.49-dev · task and local integration results
+
+[Packaged follow-ups and 31 integration tests](desktop-01449/README.md) passed. Run the linked commands, then detached Windows suite and independent review for W10, W16 and W17. W04-R10 and W05-R12 remain open. Continue W22, W25, W41 and W42 from status.json.
+
 # Desktop 0.14.49-dev · local follow-up brief
 
 [Document recovery passed](desktop-01448/README.md). [18 focused tests](desktop-01449/tasks.txt) passed for the current-page brief and conversation. Run python -I tools/portable/build.py and python -I tools/portable/chat.py PACKAGE --follow-ups. W16 remains open for consented feeds and qualification.
