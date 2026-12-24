@@ -471,7 +471,7 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
+      "testedCommit": "f32b9c317a6f18c5e167caf96bbb24ce1e43747e",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -481,7 +481,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged. Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged. Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -551,7 +551,8 @@
         "desktop-01418/README.md",
         "desktop-01420/README.md",
         "desktop-01420/draft.txt",
-        "desktop-01422/README.md"
+        "desktop-01422/README.md",
+        "desktop-01424/README.md"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
@@ -568,7 +569,7 @@
         "accept": "Remove pinned model mid-run and exhaust a child budget. No silent provider switch or outbound charge. Parent cannot read child-private memory.",
         "negative": "two children oversubscribe a shared cap",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate.",
-        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure.",
+        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test.",
         "missingImplementation": "Account lifecycle and authenticated, per-agent billing boundaries",
         "missingIntegration": "Connect W04 authenticated provider references to the desktop picker and dispatch",
         "missingVerification": "Remove the pinned model during a team run, race child budgets, check zero fallback and sibling memory isolation, rehearse rollback",
@@ -675,7 +676,7 @@
         "C53"
       ],
       "state": "in-progress",
-      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
+      "testedCommit": "f32b9c317a6f18c5e167caf96bbb24ce1e43747e",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -685,7 +686,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W12 --offline"
       ],
-      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft. Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction.",
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft. Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner.",
       "failures": [],
       "skipped": [
         "Personal data, database encryption, external ledger rollback and privacy qualification"
@@ -716,7 +717,8 @@
         "desktop-01412/README.md",
         "desktop-01413/README.md",
         "desktop-01416/README.md",
-        "desktop-01422/README.md"
+        "desktop-01422/README.md",
+        "desktop-01424/README.md"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
@@ -733,7 +735,7 @@
         "accept": "Restore a pre-delete backup and reconnect an offline replica. No deleted value in search, export, summary or notification.",
         "negative": "deleted fact in stale index",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
-        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction.",
+        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner.",
         "missingImplementation": "Protected storage and offline replica erasure across every projection",
         "missingIntegration": "Connect the protected storage path to the desktop memory owner",
         "missingVerification": "Restore pre-delete state and reconnect a stale replica. Check search, export, summaries and notifications, then rehearse interruption and restore",
@@ -1069,7 +1071,7 @@
         "C26"
       ],
       "state": "in-progress",
-      "testedCommit": "e9bbae89cfcefbea519c616671f5d555acccb3cd",
+      "testedCommit": "f32b9c317a6f18c5e167caf96bbb24ce1e43747e",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -1077,7 +1079,7 @@
         "node --test \"acceptance/W46*.test.mjs\"",
         "node tools/intake/parity.ts --order W46 --offline"
       ],
-      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives. Windows owner and separate head retain observed expiration after reopening under earlier test time. Anchored synthetic dispatch retains an effect-specific receipt across local restoration. Signed settlement checks W05 independent verification and outbox removal. Fourteen focused checks passed.",
+      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives. Windows owner and separate head retain observed expiration after reopening under earlier test time. Anchored synthetic dispatch retains an effect-specific receipt across local restoration. Signed settlement checks W05 independent verification and outbox removal. Fourteen focused checks passed. The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement.",
       "failures": [],
       "skipped": [
         "Protected platform witness, dual-host qualification, W04-R10 and W05-R12"
@@ -1096,7 +1098,8 @@
         "desktop-0147/README.md",
         "desktop-0146/README.md",
         "desktop-01413/README.md",
-        "desktop-01420/witness/README.md"
+        "desktop-01420/witness/README.md",
+        "desktop-01424/README.md"
       ],
       "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
       "blockers": [],
@@ -1113,14 +1116,14 @@
         "accept": "Restore old snapshot and boot both sides across every handoff cut. At most one can consume, neither if proof is missing.",
         "negative": "old host wakes after lost handoff ack",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
-        "implemented": "Anchored synthetic W05 dispatch, uncertain outcome hold and signed positive reconciliation",
+        "implemented": "Anchored synthetic W05 dispatch, uncertain outcome hold and signed positive reconciliation The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement.",
         "missingImplementation": "Protected monotonic witness, identity binding and forward recovery after interrupted transfer",
-        "missingIntegration": "Admit a trusted checkpoint before opening the profile and share the live W05 owner with the inbox and thread. Never open a second owner or sign an untrusted restored image.",
+        "missingIntegration": "Provision independent admission and signed recovery through trusted W04 identity and bind the inbox to the admitted report session.",
         "missingVerification": "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
         "external": "Independent platform storage and dual-host evidence. Keep W04-R10 and W05-R12 open.",
         "actions": [
           "Bind W04 identity and protected independent storage to the coordinator. Exercise handover interruptions and recovery without affirmative evidence. Keep W04-R10 and W05-R12 open.",
-          "Admit a trusted checkpoint before opening the profile and share the live W05 owner with the inbox and thread. Never open a second owner or sign an untrusted restored image.",
+          "Provision independent admission and signed recovery through trusted W04 identity and bind the inbox to the admitted report session.",
           "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate."
         ],

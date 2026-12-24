@@ -34,3 +34,9 @@ Retain the hold across crashes, refusals after consumption and lost acknowledgme
 Dispatch checks the reservation read-only and finishes verifying the signed image before opening W05. Recovery on open may advance the stored time. Refuse a clock earlier than the stored high-water mark. Once claimed, failures during open also retain the hold.
 
 For a verified positive outcome, use W05 reconcile with a trusted independent lookup. Close the profile and sign the settle command containing the resulting ownerSnapshot digest against the pending checkpoint. Pass the same independent business key, attempt and observed action digest to settleSnapshot. It checks the exact held effect, matching W05 verification and cleared outbox before advancing. This adapts the checks in apps/owner/index.ts for a lost acknowledgment where no receipt exists. Unknown outcomes and cases without affirmative proof remain held for independent recovery. The coordinator must validate the evidence source and image lineage before signing.
+
+## One open report owner
+
+openReportFence adapts createReportSession for an already provisioned, exclusively held synthetic report profile. The coordinator checks the independent active checkpoint against the closed image, opens the report owner once and keeps its locks through dispatch. If opening updates the time, reconcile that change and sign the new checkpoint independently. The original admission cannot authorize the changed image. Hold the receipt through lost replies and require the W06 independent recovery path before signed settlement.
+
+The W46 integration test uses a real synthetic report file and denies another writer, stale admission and rollback. It uses trusted paths, signing and a local executor. The default desktop inbox has no independent provisioning service. Never auto-enroll a restored image, accept keys over IPC or substitute the raw save path after admission fails.

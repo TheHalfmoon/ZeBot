@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.24-dev
+
+[Revision f32b9c31](desktop-01424/README.md) passed the standalone partial-memory recovery test and all five packaged launches. Verify using python -I tools/portable/chat.py <package-directory> --partial-memory and the same command without the flag. [Ledger](status.json) tracks W11, W12, W13, W19, W30 and W46. Preserve W04-R10 and W05-R12, Gate B and C and NB12. The authenticated preference adapter and report fence still require trusted caller provisioning. Continue W13 final transport guard and independent readback tests.
+
 # Windows desktop · 0.14.23-dev
 
 [0.14.23](desktop-01423/README.md) passed all five packaged launches and exact document extraction. [0.14.22](desktop-01422/README.md) has detached Windows evidence for 399 workspace and 12 historical checks. The two counts refer to the earlier revision. Continue W12 partial-restore qualification, W11 owner identity and W46 live report admission on codex/zebot-engineering. The [order ledger](status.json) preserves all other prerequisites.

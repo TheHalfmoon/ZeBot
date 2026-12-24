@@ -75,3 +75,9 @@ This is a live document and worker lifetime check for local adapters. It does no
 ## Group message history
 
 The desktop uses W30-style chronological keyset pages of 50 posts. One extra row indicates whether earlier history exists. Content is scoped to the saved roster revision and active recipients. The renderer retains up to 16 explicitly checked posts across pages and clears them on team change. New posts return to the most recent page. Only sequence numbers are submitted as task context. The owner re-reads the selected rows and checks every recipient, including reviewers. No additional history is implicitly delivered.
+
+## Desktop bot identities for authenticated preferences
+
+The trusted chat store resolves Ze or a stored desktop UUID. A bot- prefix maps every custom UUID to the W11 role and preference grammar without renaming conversations, rosters, memory or local choices. Use the same mapping when provisioning authorized routes. desktopProviderEditor reuses the W04-bound providerEditor and exposes view, select and clear with opaque, one-use options. The owning service must supply the authorized store, session, route registry and account display names. Selection binds a reference. Clearing it does not revoke the underlying account.
+
+The test uses local protocol peers and real desktop bot creation, reopen and isolated selection. The portable picker remains local. Its IPC document check is insufficient for provisioning an OS identity or enrolling credentials.
