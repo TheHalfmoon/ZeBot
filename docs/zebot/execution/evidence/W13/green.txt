@@ -1,0 +1,14 @@
+✔ AV3-16 UI resource discovery grants no reads, tools, prompts or events (527.2296ms)
+✔ AV3-16 rejects UI resource swap (24.332ms)
+✔ AV3-16 rejects UI resource mime (21.0088ms)
+✔ AV3-16 rejects UI resource extra (17.4536ms)
+✔ AV3-16 rejects UI resource unsolicited (21.7165ms)
+✔ AV3-16 rejects UI resource variant (22.4275ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 643.1957

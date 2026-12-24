@@ -1,3 +1,7 @@
+# Windows 0.14.45-dev · synthetic gates
+
+At 6f3b17f3a16a5ea7479af217dd7fc80848b673d4 the [detached suite](desktop-01445/gate.txt) passed 565 tests. Independent synthetic gates passed for [memory](evidence/W12/README.md), [MCP](evidence/W13/README.md), [devices](evidence/W19/README.md) and [continuity](evidence/W46/README.md). Begin W20, W32, W09, W14, W35. Consult status.json for exact donor, rollback and verification obligations. Preserve earlier platform failures, W04-R10 and W05-R12. No release qualification or production access.
+
 # Windows 0.14.45-dev · [local checks](desktop-01445/README.md)
 
 W12 indexed recall, W13 inert UI resource validation, W19 PD27 and W46 checked transfer. Follow with detached full regression, packaged --missing-memory / --partial-memory, strict parity and review. W05 CI P2 miss retained. W04-R10 and W05-R12 remain open.

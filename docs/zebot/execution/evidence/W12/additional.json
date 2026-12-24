@@ -1,0 +1,45 @@
+{
+  "order": "W12",
+  "baselineMatched": [
+    "C23",
+    "C31",
+    "C32",
+    "C53"
+  ],
+  "records": [
+    {
+      "id": "N03",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/memory-ops.ts",
+      "symbol": "applyOps",
+      "expected": "55e8823b81b3a740e8477a6fc4269369c5d6e050",
+      "actual": "55e8823b81b3a740e8477a6fc4269369c5d6e050"
+    },
+    {
+      "id": "N04",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/memory-tree.ts",
+      "symbol": "personalSecret",
+      "expected": "9c931c187a01771808096b44796dd5133262f2b8",
+      "actual": "9c931c187a01771808096b44796dd5133262f2b8"
+    },
+    {
+      "id": "E05",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/web/pages/memory.tsx",
+      "symbol": "Memory",
+      "expected": "935c92fbab1b687e399496468711fb15e3f86e9e",
+      "actual": "935c92fbab1b687e399496468711fb15e3f86e9e"
+    },
+    {
+      "id": "E06",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "tests/memory-application.test.ts",
+      "symbol": "memory-tests",
+      "expected": "229c3ad7aa69f51cdc4c12605a5de086d344a98c",
+      "actual": "229c3ad7aa69f51cdc4c12605a5de086d344a98c"
+    }
+  ],
+  "unavailable": [],
+  "live": 0
+}

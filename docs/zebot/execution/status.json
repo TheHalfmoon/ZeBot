@@ -692,7 +692,8 @@
         "PI17",
         "PN12",
         "PN17",
-        "PX08"
+        "PX08",
+        "AV3-22"
       ],
       "units": [
         "C23",
@@ -700,8 +701,8 @@
         "C32",
         "C53"
       ],
-      "state": "in-progress",
-      "testedCommit": "5d93f08817249bcb74e125f7df53c46d9ce3fade",
+      "state": "verified-synthetic",
+      "testedCommit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -711,10 +712,12 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W12 --offline"
       ],
-      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft. Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner. Same-installation DPAPI repair restored one missing correction without restoring an erased note. Packaged recovery and 67 focused tests passed. Packaged desktop repair after complete loss of facts.sqlite verified the surviving key, ledger and head. Both active revisions returned and a deleted note stayed absent.",
-      "failures": [],
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft. Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner. Same-installation DPAPI repair restored one missing correction without restoring an erased note. Packaged recovery and 67 focused tests passed. Packaged desktop repair after complete loss of facts.sqlite verified the surviving key, ledger and head. Both active revisions returned and a deleted note stayed absent. AW12 restores both old files against the surviving deletion ledger. The audience index caches candidate IDs, invalidates on external changes, validates each live digest, and can be disabled and rebuilt. PN17 runs three queries after correction. PN12 returned ten facts with Node network permission disabled. PB17 combines the W12 audience check with four W11 children, three reservations and one redacted answer. The packaged Windows owner recovered a missing file and a partial restore. Windows 565 clean tests.",
+      "failures": [
+        "The two-event Node 24 pilot was slow. The final sealed synthetic benchmark ran 100 events per case on each runtime. Pinned Node 26 measured 47.36 ms warm search and 48.05 ms retrieval p95 with 100 visible facts among 100,000. A first read took 2.60 s. Neither benchmark used an independent anchor."
+      ],
       "skipped": [
-        "Personal data, database encryption, external ledger rollback and privacy qualification"
+        "Measure protected cold and warm reads, physically separate replicas and power loss. Qualify mobile storage, native permissions and independently observed zero egress before personal data."
       ],
       "receipts": [
         "SESSION.md",
@@ -749,11 +752,24 @@
         "desktop-01429/README.md",
         "desktop-01431/README.md",
         "desktop-01436/README.md",
-        "desktop-01437/README.md"
+        "desktop-01437/README.md",
+        "desktop-01445/README.md",
+        "desktop-01445/gate.txt",
+        "desktop-01445/node24.json",
+        "desktop-01445/node26.json",
+        "desktop-01445/restricted.txt",
+        "desktop-01445/missing/chat-partial-memory.json",
+        "desktop-01445/partial/chat-partial-memory.json",
+        "evidence/W12/additional.json",
+        "evidence/W12/green.txt",
+        "evidence/W12/red.txt",
+        "evidence/W12/sources.json",
+        "evidence/W12/strict.json",
+        "evidence/W12/README.md"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
-      "next": "Qualify independent continuity and offline replicas on supported platforms.",
+      "next": "Measure protected cold and warm reads, physically separate replicas and power loss. Qualify mobile storage, native permissions and independently observed zero egress before personal data.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -766,16 +782,13 @@
         "accept": "Restore a pre-delete backup and reconnect an offline replica. No deleted value in search, export, summary or notification.",
         "negative": "deleted fact in stale index",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
-        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner. Withdraw memory cards on hide. Recheck the owner before resuming. Failed verification blocks writes and misleading empty results. Encrypted Windows repair file restores only current missing rows under the existing owner and head. Sealed disconnected data and deletion filtering passed across all five owner projections. Packaged desktop repair after complete loss of facts.sqlite verified the surviving key, ledger and head. Both active revisions returned and a deleted note stayed absent.",
-        "missingImplementation": "Cross-installation replica erasure and independently protected continuity storage.",
-        "missingIntegration": "Bind the protected desktop store to production identity and supported offline replica transport.",
-        "missingVerification": "Independently qualify protected storage, physical replicas, native file UI and rollback with interrupted writes.",
+        "implemented": "AW12 restores both old files against the surviving deletion ledger. The audience index caches candidate IDs, invalidates on external changes, validates each live digest, and can be disabled and rebuilt. PN17 runs three queries after correction. PN12 returned ten facts with Node network permission disabled. PB17 combines the W12 audience check with four W11 children, three reservations and one redacted answer. The packaged Windows owner recovered a missing file and a partial restore.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Measure protected cold and warm reads, physically separate replicas and power loss. Qualify mobile storage, native permissions and independently observed zero egress before personal data.",
+        "missingVerification": "Measure protected cold and warm reads, physically separate replicas and power loss. Qualify mobile storage, native permissions and independently observed zero egress before personal data.",
         "external": "Platform protected storage qualification and independent privacy review before personal data.",
         "actions": [
-          "Qualify independent continuity and offline replicas on supported platforms.",
-          "Bind the protected desktop store to production identity and supported offline replica transport.",
-          "Independently qualify protected storage, physical replicas, native file UI and rollback with interrupted writes.",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate."
+          "Measure protected cold and warm reads, physically separate replicas and power loss. Qualify mobile storage, native permissions and independently observed zero egress before personal data."
         ],
         "downstream": [
           {
@@ -842,7 +855,8 @@
         "PF15",
         "PF16",
         "Q13",
-        "Q14"
+        "Q14",
+        "AV3-16"
       ],
       "units": [
         "C24",
@@ -851,8 +865,8 @@
         "C62",
         "C70"
       ],
-      "state": "in-progress",
-      "testedCommit": "735ec37a2f6560e21681a6fece3b7762564cab23",
+      "state": "verified-synthetic",
+      "testedCommit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
       "commands": [
         "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
         "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
@@ -866,10 +880,12 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W13 --offline"
       ],
-      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests. Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. W13 Q13/Q14 synthetic commit-before-fault tests retained one wire call through restart, refused resubmission after reconnect and required independent observation. 55 staged checks passed. Windows local process through probe p95 1205.043 ms over 100 connections. Package 0.14.27 verified chat-scoped consent. Worker drops delayed results after cancel and revoke. See prior 0.14.26 failure. The approved SDK supports modern resource templates and one scoped update. Changed tool contracts are refused across reconnect on one slot. Revoking inbound authority stopped both consumers without blocking permitted outbound access. Explicit invoice grants allow rows by default and optional calculation and prompt preview independently. Invalid replacement retires prior authority. Cancellation refreshes current permissions.",
-      "failures": [],
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests. Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. W13 Q13/Q14 synthetic commit-before-fault tests retained one wire call through restart, refused resubmission after reconnect and required independent observation. 55 staged checks passed. Windows local process through probe p95 1205.043 ms over 100 connections. Package 0.14.27 verified chat-scoped consent. Worker drops delayed results after cancel and revoke. See prior 0.14.26 failure. The approved SDK supports modern resource templates and one scoped update. Changed tool contracts are refused across reconnect on one slot. Revoking inbound authority stopped both consumers without blocking permitted outbound access. Explicit invoice grants allow rows by default and optional calculation and prompt preview independently. Invalid replacement retires prior authority. Cancellation refreshes current permissions. AW13 covers both local transports, discovery, lost sessions, bad frames, incompatible versions, cursor loss and revoked authority. Q13 and Q14 preserve one original request and hold uncertain effects. AV3-16 keeps UI content inert. Disable incoming access and quarantine changed descriptors across reconnect. PF06 reconciles five F06 units in strict.json and N02 in additional.json. C58 and C59 drive the staged SDK, C24 supplies the interface, C62 and C70 remain references. No missing source IDs. No live accounts counted. Windows 565 clean tests.",
+      "failures": [
+        "Run the AV3-16 cases from W13.resources.test.mjs against a36a509a and the gate revision. Five prior failures became six passes including the positive control. The HTTP timing fixture simulated delayed exchanges over loopback. Local boot results are in desktop-01425/probe.json."
+      ],
       "skipped": [
-        "Public inbound server, hosted services and distribution review"
+        "Qualify the installed gateway, full remote link with actual packet loss, physical consent and distribution. Measure catalog scale and alerts when composed. No public listener or automatic grants."
       ],
       "receipts": [
         "SESSION.md",
@@ -910,11 +926,20 @@
         "desktop-01429/README.md",
         "desktop-01432/README.md",
         "desktop-01436/README.md",
-        "desktop-01437/README.md"
+        "desktop-01437/README.md",
+        "desktop-01445/README.md",
+        "desktop-01445/gate.txt",
+        "desktop-01445/shaped.json",
+        "evidence/W13/additional.json",
+        "evidence/W13/green.txt",
+        "evidence/W13/red.txt",
+        "evidence/W13/sources.json",
+        "evidence/W13/strict.json",
+        "evidence/W13/README.md"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
-      "next": "Qualify reinstallation and catalog reconciliation, native consent and shaped remote service.",
+      "next": "Qualify the installed gateway, full remote link with actual packet loss, physical consent and distribution. Measure catalog scale and alerts when composed. No public listener or automatic grants.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -927,16 +952,13 @@
         "accept": "Exercise stdio and Streamable HTTP fixture peers with expired cursors, session loss, renamed tools and incompatible versions. Assert no recursive call or inherited grant.",
         "negative": "malformed remote frame and reconnect loop",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. Frozen tool definitions, single-send boundary, manual input status, W05 uncertain hold and independent synthetic readback. Single-chat permission and stale release suppression after revocation. Owner SDK lists resource templates and monitors one discovered URI for one notification on the modern profile. Desktop remains invoice-only. The approved SDK supports modern resource templates and one scoped update. Changed tool contracts are refused across reconnect on one slot. Revoking inbound authority stopped both consumers without blocking permitted outbound access. Explicit invoice grants allow rows by default and optional calculation and prompt preview independently. Invalid replacement retires prior authority. Cancellation refreshes current permissions.",
-        "missingImplementation": "Apply operation grants and recovery across the approved catalog beyond bundled invoice fixtures.",
-        "missingIntegration": "Bind authenticated desktop account and operation to the owner gateway",
-        "missingVerification": "Recheck pinning across process replacement and native consent. Measure remote fixture at 80 ms RTT with 1% loss. Reconcile PF06 and alert timing with downstream orders.",
+        "implemented": "AW13 covers both local transports, discovery, lost sessions, bad frames, incompatible versions, cursor loss and revoked authority. Q13 and Q14 preserve one original request and hold uncertain effects. AV3-16 keeps UI content inert. Disable incoming access and quarantine changed descriptors across reconnect. PF06 reconciles five F06 units in strict.json and N02 in additional.json. C58 and C59 drive the staged SDK, C24 supplies the interface, C62 and C70 remain references. No missing source IDs. No live accounts counted.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Qualify the installed gateway, full remote link with actual packet loss, physical consent and distribution. Measure catalog scale and alerts when composed. No public listener or automatic grants.",
+        "missingVerification": "Qualify the installed gateway, full remote link with actual packet loss, physical consent and distribution. Measure catalog scale and alerts when composed. No public listener or automatic grants.",
         "external": "Remote account tests need approved fixtures and distribution review. Local SDK peers remain available.",
         "actions": [
-          "Qualify reinstallation and catalog reconciliation, native consent and shaped remote service.",
-          "Bind authenticated desktop account and operation to the owner gateway",
-          "Recheck pinning across process replacement and native consent. Measure remote fixture at 80 ms RTT with 1% loss. Reconcile PF06 and alert timing with downstream orders.",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate."
+          "Qualify the installed gateway, full remote link with actual packet loss, physical consent and distribution. Measure catalog scale and alerts when composed. No public listener or automatic grants."
         ],
         "downstream": [
           {
@@ -980,7 +1002,8 @@
         "PD10",
         "PD11",
         "PD12",
-        "PD27"
+        "PD27",
+        "R20-Overnight"
       ],
       "units": [
         "C03",
@@ -990,8 +1013,8 @@
         "C26",
         "C27"
       ],
-      "state": "in-progress",
-      "testedCommit": "7af91b39d3df5f6efa04c0dd8ef8f28be5a8d6af",
+      "state": "verified-synthetic",
+      "testedCommit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -1001,10 +1024,12 @@
         "python -I tools/portable/build.py",
         "python -I tools/portable/chat.py <build-folder>"
       ],
-      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation. Packaged bilingual session simulator with isolated grants, signed preview and revocation. Restart rejects stale device revisions. Simulated device controller checks membership, private view, consent and lease continuity. Simulated grant replacement and observed membership loss invalidate stale consent. One-time simulated signed probes remove temporary permissions and consume the revision. No hardware enrollment. Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review. Signed batch counter review and opt-in W46-backed device owner verified separately. Two-process tests quarantine stale copies and lost witness acknowledgment.",
-      "failures": [],
+      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation. Packaged bilingual session simulator with isolated grants, signed preview and revocation. Restart rejects stale device revisions. Simulated device controller checks membership, private view, consent and lease continuity. Simulated grant replacement and observed membership loss invalidate stale consent. One-time simulated signed probes remove temporary permissions and consume the revision. No hardware enrollment. Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review. Signed batch counter review and opt-in W46-backed device owner verified separately. Two-process tests quarantine stale copies and lost witness acknowledgment. AW19 and PD10–12 reject a replaced installation and invalidate pending probes. PD27 drops a simulated reply, unpairs, revokes the generation and validates the original observation while a sibling remains usable. A trusted fixture coordinator grants the new installation only after readback. Fresh consent remains mandatory. Windows 565 clean tests.",
+      "failures": [
+        "Run W19 changed grant from W19.authorized.test.mjs against cb2997c and the gate revision. The stale consent reproduction failed before the fix. Local feedback and inhibition samples in p5.txt and review.txt interleave simulated seats on one thread."
+      ],
       "skipped": [
-        "Physical devices, production transport and protected journal restore"
+        "Qualify durable membership, independent seat coordination and hardware. Test real input, speech, simultaneous seats, LAN and remote timing on supported platforms."
       ],
       "receipts": [
         "SESSION.md",
@@ -1027,11 +1052,20 @@
         "desktop-01420/README.md",
         "desktop-01422/README.md",
         "desktop-01429/README.md",
-        "desktop-01432/README.md"
+        "desktop-01432/README.md",
+        "desktop-01445/README.md",
+        "desktop-01445/gate.txt",
+        "desktop-01445/p5.txt",
+        "desktop-01445/review.txt",
+        "evidence/W19/green.txt",
+        "evidence/W19/red.txt",
+        "evidence/W19/sources.json",
+        "evidence/W19/strict.json",
+        "evidence/W19/README.md"
       ],
       "rollback": "Revoke session generation and unpair affected worker.",
       "blockers": [],
-      "next": "Integrate durable membership and installation continuity through approved platform adapters while preserving session-only simulator semantics.",
+      "next": "Qualify durable membership, independent seat coordination and hardware. Test real input, speech, simultaneous seats, LAN and remote timing on supported platforms.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1046,16 +1080,13 @@
         "accept": "Re-enroll under the same nickname. Exclude the replacement and stale binding. Revoke during work and deny pending operations.",
         "negative": "device replaced under old label",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Signed simulated enrollment, consent and scoped one-time operations Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review. Frozen multi-target simulated preflight with per-installation confirmation and all-or-none counter updates passed packaged and worker checks. Signed batch counter review and opt-in W46-backed device owner verified separately. Two-process tests quarantine stale copies and lost witness acknowledgment.",
-        "missingImplementation": "Authenticated durable membership recovery and capability epochs in deployment.",
-        "missingIntegration": "Bind the device UI to authorized membership and capability epochs",
-        "missingVerification": "Qualify durable enrollment with actual authorized membership, power interruptions, supported physical platforms and independent rollback review.",
+        "implemented": "AW19 and PD10–12 reject a replaced installation and invalidate pending probes. PD27 drops a simulated reply, unpairs, revokes the generation and validates the original observation while a sibling remains usable. A trusted fixture coordinator grants the new installation only after readback. Fresh consent remains mandatory.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Qualify durable membership, independent seat coordination and hardware. Test real input, speech, simultaneous seats, LAN and remote timing on supported platforms.",
+        "missingVerification": "Qualify durable membership, independent seat coordination and hardware. Test real input, speech, simultaneous seats, LAN and remote timing on supported platforms.",
         "external": "Physical targets and supported platform transport qualification remain separate.",
         "actions": [
-          "Integrate durable membership and installation continuity through approved platform adapters while preserving session-only simulator semantics.",
-          "Bind the device UI to authorized membership and capability epochs",
-          "Qualify durable enrollment with actual authorized membership, power interruptions, supported physical platforms and independent rollback review.",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate."
+          "Qualify durable membership, independent seat coordination and hardware. Test real input, speech, simultaneous seats, LAN and remote timing on supported platforms."
         ],
         "downstream": [
           {
@@ -1104,15 +1135,18 @@
         "PN23",
         "PX05",
         "Q01",
-        "Q27"
+        "Q27",
+        "R20-Overnight",
+        "AV3-04",
+        "HANDOFF"
       ],
       "units": [
         "C14",
         "C18",
         "C26"
       ],
-      "state": "in-progress",
-      "testedCommit": "8d4c939e3ffb68fa6b80625483717c4c8a83358c",
+      "state": "verified-synthetic",
+      "testedCommit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -1120,10 +1154,12 @@
         "node --test \"acceptance/W46*.test.mjs\"",
         "node tools/intake/parity.ts --order W46 --offline"
       ],
-      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives. Windows owner and separate head retain observed expiration after reopening under earlier test time. Anchored synthetic dispatch retains an effect-specific receipt across local restoration. Signed settlement checks W05 independent verification and outbox removal. Fourteen focused checks passed. The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement. W08 handback, signed cancellation, W04 handle loss and post-reservation abort passed using a separately maintained synthetic authority.",
-      "failures": [],
+      "results": "Separate synthetic continuity authority, signed transfer, pending holds and receipt floor, offline W05 snapshot rejection for restored local pairs at four cuts. Local witness tests rerun. Abrupt team owner exit coverage is separate from external witness qualification. External synthetic witness head rejects stale execution after local rollback. Separate synthetic head detects paired memory rollback when the head survives. Windows owner and separate head retain observed expiration after reopening under earlier test time. Anchored synthetic dispatch retains an effect-specific receipt across local restoration. Signed settlement checks W05 independent verification and outbox removal. Fourteen focused checks passed. The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement. W08 handback, signed cancellation, W04 handle loss and post-reservation abort passed using a separately maintained synthetic authority. AW46 compares original and restored checkpoints across transfer cuts. Q01 rejects erased exports before release and old copies at acceptance. Q27 denies old and newly signed attempts after Stop, correction, grant removal and freeze. PE09 and PE15 cover crash, fold, missed deadline and earlier epoch. PN23 returns a bilingual private hold until independent readback. Preserve the highest fence and reconcile forward. Windows 565 clean tests.",
+      "failures": [
+        "The prior 7e13f08e module lacked reportHold. The approved private inbox case now verifies both languages and removal after signed settlement. Windows P2 acknowledgment samples and the earlier CI miss are retained. No copied writer activation."
+      ],
       "skipped": [
-        "Protected platform witness, dual-host qualification, W04-R10 and W05-R12"
+        "Provision independent monotonic storage and operator identity. Qualify both physical hosts, platform durability under load, native inbox wiring, recovery after interruptions and W04-R10 and W05-R12."
       ],
       "receipts": [
         "SESSION.md",
@@ -1141,11 +1177,21 @@
         "desktop-01413/README.md",
         "desktop-01420/witness/README.md",
         "desktop-01424/README.md",
-        "desktop-01429-fence/README.md"
+        "desktop-01429-fence/README.md",
+        "desktop-01445/README.md",
+        "desktop-01445/gate.txt",
+        "desktop-01445/p2.txt",
+        "desktop-01445/fold.txt",
+        "desktop-01445/review.txt",
+        "evidence/W46/green.txt",
+        "evidence/W46/red.txt",
+        "evidence/W46/sources.json",
+        "evidence/W46/strict.json",
+        "evidence/W46/README.md"
       ],
       "rollback": "Retain highest fence, quarantine both writers and reconcile forward.",
       "blockers": [],
-      "next": "Provision a protected coordinator and prove dual-host continuity. Keep W04-R10 and W05-R12 open.",
+      "next": "Provision independent monotonic storage and operator identity. Qualify both physical hosts, platform durability under load, native inbox wiring, recovery after interruptions and W04-R10 and W05-R12.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1158,16 +1204,13 @@
         "accept": "Restore old snapshot and boot both sides across every handoff cut. At most one can consume, neither if proof is missing.",
         "negative": "old host wakes after lost handoff ack",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
-        "implemented": "Anchored synthetic W05 dispatch, uncertain outcome hold and signed positive reconciliation The admitted report session holds one W05 owner through a real synthetic file write, independent readback and signed settlement. Trusted synthetic inbox approval, W04 recheck at execution and signed cancellation now use the same admitted W06 session.",
-        "missingImplementation": "Protected monotonic witness, identity binding and forward recovery after interrupted transfer",
-        "missingIntegration": "Provision protected admission and a separately managed coordinator in the desktop owner. Qualify default deployment after W04-R10 and W05-R12.",
-        "missingVerification": "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
+        "implemented": "AW46 compares original and restored checkpoints across transfer cuts. Q01 rejects erased exports before release and old copies at acceptance. Q27 denies old and newly signed attempts after Stop, correction, grant removal and freeze. PE09 and PE15 cover crash, fold, missed deadline and earlier epoch. PN23 returns a bilingual private hold until independent readback. Preserve the highest fence and reconcile forward.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Provision independent monotonic storage and operator identity. Qualify both physical hosts, platform durability under load, native inbox wiring, recovery after interruptions and W04-R10 and W05-R12.",
+        "missingVerification": "Provision independent monotonic storage and operator identity. Qualify both physical hosts, platform durability under load, native inbox wiring, recovery after interruptions and W04-R10 and W05-R12.",
         "external": "Independent platform storage and dual-host evidence. Keep W04-R10 and W05-R12 open.",
         "actions": [
-          "Provision a protected coordinator and prove dual-host continuity. Keep W04-R10 and W05-R12 open.",
-          "Provision protected admission and a separately managed coordinator in the desktop owner. Qualify default deployment after W04-R10 and W05-R12.",
-          "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
-          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate."
+          "Provision independent monotonic storage and operator identity. Qualify both physical hosts, platform durability under load, native inbox wiring, recovery after interruptions and W04-R10 and W05-R12."
         ],
         "downstream": [
           {
@@ -1325,7 +1368,8 @@
         "PH05",
         "PH06",
         "PH07",
-        "PH08"
+        "PH08",
+        "R20-Correction"
       ],
       "units": [
         "C05",
@@ -1333,7 +1377,7 @@
         "C21",
         "C51"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -1350,10 +1394,76 @@
       ],
       "receipts": [],
       "rollback": "Stop capture locally, release held input and fall back to text.",
-      "blockers": [
-        "W19"
+      "blockers": [],
+      "next": "Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W20.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W20 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W19"
+      "closure": {
+        "accept": "Run Arabic correction, microphone hot-swap, echo and human takeover. No action on partial speech. Require explicit handback after three quiet seconds.",
+        "negative": "partial transcript during hardware stop",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation.",
+        "missingIntegration": "Capture, local inhibit, partial transcript and remote stop have distinct states. No partial audio as consent.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W20/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no later keystroke.",
+        "actions": [
+          "Add push-to-talk, final transcript routing, correction and local stop priority. Serialize each shared seat and preserve dedicated session isolation.",
+          "Capture, local inhibit, partial transcript and remote stop have distinct states. No partial audio as consent.",
+          "Run Arabic correction, microphone hot-swap, echo and human takeover. No action on partial speech. Require explicit handback after three quiet seconds.",
+          "partial transcript during hardware stop",
+          "Stop capture locally, release held input and fall back to text."
+        ],
+        "downstream": [
+          {
+            "order": "W42",
+            "otherPrerequisites": [
+              "W19",
+              "W46"
+            ]
+          },
+          {
+            "order": "W41",
+            "otherPrerequisites": [
+              "W30",
+              "W31"
+            ]
+          },
+          {
+            "order": "W21",
+            "otherPrerequisites": [
+              "W18",
+              "W19",
+              "W35",
+              "W42",
+              "W41"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W15",
+              "W16",
+              "W17",
+              "W18",
+              "W22",
+              "W26",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W32": {
       "order": "W32",
@@ -1366,13 +1476,15 @@
         "T13",
         "AW32",
         "PI18",
-        "Q12"
+        "Q12",
+        "X11",
+        "AV3-12"
       ],
       "units": [
         "C14",
         "C23"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -1389,11 +1501,58 @@
       ],
       "receipts": [],
       "rollback": "Keep quarantined copy sealed and return to witnessed store.",
-      "blockers": [
-        "W12",
-        "W46"
+      "blockers": [],
+      "next": "Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W32.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W32 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W12, W46"
+      "closure": {
+        "accept": "Erase one fact after backup then restore offline. Viewer, search and export deny it until current deletion proof and thereafter.",
+        "negative": "backup predates erasure",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore.",
+        "missingIntegration": "Encrypted consistent export. No restored authorization. Check all watermark and deletion floors before use.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W32/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no stale search.",
+        "actions": [
+          "Snapshot encrypted storage, rotate keys, rebuild filtered indexes and quarantine old grants before restore.",
+          "Encrypted consistent export. No restored authorization. Check all watermark and deletion floors before use.",
+          "Erase one fact after backup then restore offline. Viewer, search and export deny it until current deletion proof and thereafter.",
+          "backup predates erasure",
+          "Keep quarantined copy sealed and return to witnessed store."
+        ],
+        "downstream": [
+          {
+            "order": "W40",
+            "otherPrerequisites": [
+              "W10"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W15",
+              "W16",
+              "W17",
+              "W18",
+              "W20",
+              "W22",
+              "W26",
+              "W40",
+              "W44",
+              "W34"
+            ]
+          }
+        ]
+      }
     },
     "W09": {
       "order": "W09",
@@ -1415,7 +1574,9 @@
         "PE14",
         "PE18",
         "Q02",
-        "Q03"
+        "Q03",
+        "R20-Overnight",
+        "AV3-27"
       ],
       "units": [
         "C13",
@@ -1424,7 +1585,7 @@
         "C68",
         "C76"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -1441,12 +1602,82 @@
       ],
       "receipts": [],
       "rollback": "Pause schedules and preserve occurrence keys through downgrade.",
-      "blockers": [
-        "W05",
-        "W08",
-        "W46"
+      "blockers": [],
+      "next": "Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W09.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W09 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W05, W08, W46"
+      "closure": {
+        "accept": "Simulate network loss, overnight sleep, timezone fold and clock rollback. No duplicate fire or silent hosted transfer. Expired purchase is never replayed.",
+        "negative": "host asleep across window close",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.",
+        "missingIntegration": "Preserve two-phase arming, acknowledgement lookup, independent warnings, coverage intervals and deferral. One schedule authority.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W09/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no expired catch-up.",
+        "actions": [
+          "Extract C76 and adapt the W46 fence. Use a prepared acknowledgement then a commit for each new schedule. Apply contracts.md slot and time rules.",
+          "Preserve two-phase arming, acknowledgement lookup, independent warnings, coverage intervals and deferral. One schedule authority.",
+          "Simulate network loss, overnight sleep, timezone fold and clock rollback. No duplicate fire or silent hosted transfer. Expired purchase is never replayed.",
+          "host asleep across window close",
+          "Pause schedules and preserve occurrence keys through downgrade."
+        ],
+        "downstream": [
+          {
+            "order": "W10",
+            "otherPrerequisites": [
+              "W07",
+              "W08",
+              "W30"
+            ]
+          },
+          {
+            "order": "W22",
+            "otherPrerequisites": [
+              "W07",
+              "W12",
+              "W13"
+            ]
+          },
+          {
+            "order": "W16",
+            "otherPrerequisites": [
+              "W12",
+              "W14"
+            ]
+          },
+          {
+            "order": "W17",
+            "otherPrerequisites": [
+              "W11",
+              "W14"
+            ]
+          },
+          {
+            "order": "W25",
+            "otherPrerequisites": [
+              "W05",
+              "W11",
+              "W14",
+              "W46"
+            ]
+          },
+          {
+            "order": "W39",
+            "otherPrerequisites": [
+              "W22",
+              "W33"
+            ]
+          }
+        ]
+      }
     },
     "W30": {
       "order": "W30",
@@ -1730,11 +1961,9 @@
       "receipts": [],
       "rollback": "Revoke executor capability and fall back to Guide.",
       "blockers": [
-        "W19",
-        "W20",
-        "W46"
+        "W20"
       ],
-      "next": "Verify W19, W20, W46"
+      "next": "Verify W20"
     },
     "W10": {
       "order": "W10",
@@ -1821,7 +2050,7 @@
         "C61",
         "C63"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -1838,10 +2067,78 @@
       ],
       "receipts": [],
       "rollback": "Revoke newly issued tokens and evict only affected caches.",
-      "blockers": [
-        "W13"
+      "blockers": [],
+      "next": "Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W14.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W14 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W13"
+      "closure": {
+        "accept": "Connect two identities with the same label, revoke one during read and verify the other survives. Changed scopes force review.",
+        "negative": "two identical aliases and one revoked token",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations.",
+        "missingIntegration": "Explicit account and broker selection. Revoke and re-probe. Inspect new destinations before reads and writes.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W14/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no account substitution.",
+        "actions": [
+          "Adapt Nod discovery, auth status, regional search, manual endpoint and account picker. Differentiate native, community, local and hosted destinations.",
+          "Explicit account and broker selection. Revoke and re-probe. Inspect new destinations before reads and writes.",
+          "Connect two identities with the same label, revoke one during read and verify the other survives. Changed scopes force review.",
+          "two identical aliases and one revoked token",
+          "Revoke newly issued tokens and evict only affected caches."
+        ],
+        "downstream": [
+          {
+            "order": "W15",
+            "otherPrerequisites": [
+              "W13"
+            ]
+          },
+          {
+            "order": "W16",
+            "otherPrerequisites": [
+              "W09",
+              "W12"
+            ]
+          },
+          {
+            "order": "W17",
+            "otherPrerequisites": [
+              "W09",
+              "W11"
+            ]
+          },
+          {
+            "order": "W23",
+            "otherPrerequisites": [
+              "W11",
+              "W12"
+            ]
+          },
+          {
+            "order": "W25",
+            "otherPrerequisites": [
+              "W05",
+              "W09",
+              "W11",
+              "W46"
+            ]
+          },
+          {
+            "order": "W33",
+            "otherPrerequisites": [
+              "W13"
+            ]
+          }
+        ]
+      }
     },
     "W18": {
       "order": "W18",
@@ -2008,12 +2305,9 @@
       "receipts": [],
       "rollback": "Disable installed skill and restore prior verified bundle.",
       "blockers": [
-        "W07",
-        "W12",
-        "W13",
         "W09"
       ],
-      "next": "Verify W07, W12, W13, W09"
+      "next": "Verify W09"
     },
     "W31": {
       "order": "W31",
@@ -2156,7 +2450,11 @@
         "PD04",
         "PD05",
         "Q04",
-        "Q17"
+        "Q17",
+        "R20-Standalone",
+        "R01",
+        "AV3-19",
+        "PHONE"
       ],
       "units": [
         "C24",
@@ -2165,7 +2463,7 @@
         "C27",
         "C63"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -2189,11 +2487,68 @@
       ],
       "receipts": [],
       "rollback": "Revoke device key and drop mobile cache.",
-      "blockers": [
-        "W19",
-        "W46"
+      "blockers": [],
+      "next": "Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W35.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/mobile/prepare.ts --offline --verify-locks",
+        "pnpm --dir apps/mobile exec expo prebuild --no-install --clean",
+        "node tools/mobile/prepare.ts --offline --restore-locks",
+        "pod install --project-directory=apps/mobile/ios --deployment --no-repo-update",
+        "./apps/mobile/android/gradlew -p apps/mobile/android --offline testDebugUnitTest assembleDebug connectedDebugAndroidTest",
+        "xcodebuild -workspace apps/mobile/ios/ZeBot.xcworkspace -scheme ZeBot -destination \"platform=iOS Simulator,name=iPhone 16\" build",
+        "node tools/mobile/prepare.ts --device-test apps/mobile/fixtures/pairing.yaml",
+        "node tools/intake/parity.ts --order W35 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W19, W46"
+      "closure": {
+        "accept": "Lost phone key and stale notification cannot approve. A supported explicit app intent yields a scoped return receipt.",
+        "negative": "notification on revoked device",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace.",
+        "missingIntegration": "Independent conversation and result first. Conditional PocketPal extraction on isolated mobile pins. Pairing, revocation and offline recovery remain mandatory.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W35/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no approval.",
+        "actions": [
+          "Pair native controllers, bind secure handles and implement scoped intents, app links and local inhibition. Use R034 mobile dependency family. Configure Expo local plugin with native secure storage and notification permission. Generate only disposable iOS and Android projects under apps/mobile/ios and apps/mobile/android from app.json. Restore reviewed locks and verify generated permission diff before compilation. Run both native lanes and pair two physical devices. Record target build, device key fingerprint and refusal trace.",
+          "Independent conversation and result first. Conditional PocketPal extraction on isolated mobile pins. Pairing, revocation and offline recovery remain mandatory.",
+          "Lost phone key and stale notification cannot approve. A supported explicit app intent yields a scoped return receipt.",
+          "notification on revoked device",
+          "Revoke device key and drop mobile cache."
+        ],
+        "downstream": [
+          {
+            "order": "W21",
+            "otherPrerequisites": [
+              "W18",
+              "W19",
+              "W20",
+              "W42",
+              "W41"
+            ]
+          },
+          {
+            "order": "W44",
+            "otherPrerequisites": [
+              "W30",
+              "W31",
+              "W38",
+              "W39",
+              "W41",
+              "W43",
+              "W21",
+              "W24",
+              "W36",
+              "W40"
+            ]
+          }
+        ]
+      }
     },
     "W15": {
       "order": "W15",
@@ -2242,10 +2597,9 @@
       "receipts": [],
       "rollback": "Restore previous catalog and quarantine mismatched revisions.",
       "blockers": [
-        "W13",
         "W14"
       ],
-      "next": "Verify W13, W14"
+      "next": "Verify W14"
     },
     "W16": {
       "order": "W16",
@@ -2295,10 +2649,9 @@
       "rollback": "Pause triggers and keep their cursors for recovery.",
       "blockers": [
         "W09",
-        "W12",
         "W14"
       ],
-      "next": "Verify W09, W12, W14"
+      "next": "Verify W09, W14"
     },
     "W17": {
       "order": "W17",
@@ -2385,10 +2738,9 @@
       "receipts": [],
       "rollback": "Withdraw derived artifact links and rebuild from immutable permitted input.",
       "blockers": [
-        "W12",
         "W14"
       ],
-      "next": "Verify W12, W14"
+      "next": "Verify W14"
     },
     "W25": {
       "order": "W25",
@@ -2439,10 +2791,9 @@
       "rollback": "Freeze all mandates, preserve reservations under uncertainty and audit recovery.",
       "blockers": [
         "W09",
-        "W14",
-        "W46"
+        "W14"
       ],
-      "next": "Verify W09, W14, W46"
+      "next": "Verify W09, W14"
     },
     "W33": {
       "order": "W33",
@@ -2484,10 +2835,9 @@
       "receipts": [],
       "rollback": "Withdraw index entry and refuse its digest.",
       "blockers": [
-        "W13",
         "W14"
       ],
-      "next": "Verify W13, W14"
+      "next": "Verify W14"
     },
     "W40": {
       "order": "W40",
@@ -2579,7 +2929,7 @@
       "blockers": [
         "W20"
       ],
-      "next": "Verify W20, W31"
+      "next": "Verify W20"
     },
     "W21": {
       "order": "W21",
@@ -2636,13 +2986,12 @@
       "receipts": [],
       "rollback": "Freeze dispatch, request per-host stop and flag unreachable sessions.",
       "blockers": [
-        "W19",
         "W20",
         "W35",
         "W42",
         "W41"
       ],
-      "next": "Verify W18, W19, W20, W35, W42, W41"
+      "next": "Verify W20, W35, W42, W41"
     },
     "W24": {
       "order": "W24",
@@ -2695,7 +3044,7 @@
       "blockers": [
         "W23"
       ],
-      "next": "Verify W18, W23"
+      "next": "Verify W23"
     },
     "W26": {
       "order": "W26",
@@ -2733,10 +3082,9 @@
       "receipts": [],
       "rollback": "Invalidate sharing links and keep private revisions.",
       "blockers": [
-        "W12",
         "W23"
       ],
-      "next": "Verify W12, W23"
+      "next": "Verify W23"
     },
     "W34": {
       "order": "W34",
@@ -2848,10 +3196,9 @@
       "receipts": [],
       "rollback": "Freeze simulator and reconcile every hold before resetting seed.",
       "blockers": [
-        "W25",
-        "W46"
+        "W25"
       ],
-      "next": "Verify W25, W46"
+      "next": "Verify W25"
     },
     "W37": {
       "order": "W37",
@@ -2991,10 +3338,9 @@
       "receipts": [],
       "rollback": "Retire shared revision, invalidate links and retain local draft.",
       "blockers": [
-        "W12",
         "W26"
       ],
-      "next": "Verify W12, W26, W31"
+      "next": "Verify W26"
     },
     "W43": {
       "order": "W43",
@@ -3137,7 +3483,7 @@
         "W36",
         "W40"
       ],
-      "next": "Verify W31, W38, W39, W41, W43, W35, W21, W24, W36, W40"
+      "next": "Verify W38, W39, W41, W43, W35, W21, W24, W36, W40"
     },
     "W27": {
       "order": "W27",
@@ -3195,7 +3541,7 @@
         "W34",
         "W32"
       ],
-      "next": "Verify W10, W15, W16, W17, W18, W20, W22, W26, W40, W44, W34, W32"
+      "next": "Verify W10, W15, W16, W17, W20, W22, W26, W40, W44, W34, W32"
     },
     "W28": {
       "order": "W28",
@@ -3303,10 +3649,11 @@
       "S04"
     ],
     "inProgress": [
-      "W12",
-      "W13",
-      "W19",
-      "W46"
+      "W20",
+      "W32",
+      "W09",
+      "W14",
+      "W35"
     ],
     "releaseQualified": false
   }

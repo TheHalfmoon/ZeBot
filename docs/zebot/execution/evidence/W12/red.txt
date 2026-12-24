@@ -1,0 +1,37 @@
+{
+  "profile": "W12 P3 warm synthetic local library, sealed facts, separate ledger, no external anchor",
+  "platform": "win32",
+  "release": "10.0.26300",
+  "node": "v24.19.0",
+  "count": 100000,
+  "audiences": 1000,
+  "events": 2,
+  "seed": 712,
+  "units": "ms",
+  "open": 677.769400000001,
+  "firstRead": 8621.558399999998,
+  "search": {
+    "min": 7540.761999999999,
+    "median": 7823.8039499999995,
+    "p95": 8106.8459,
+    "peak": 8106.8459,
+    "limit": 150,
+    "passed": false,
+    "samples": [
+      7540.761999999999,
+      8106.8459
+    ]
+  },
+  "retrieval": {
+    "min": 6978.607000000004,
+    "median": 7689.5223000000005,
+    "p95": 8400.437599999997,
+    "peak": 8400.437599999997,
+    "limit": 200,
+    "passed": false,
+    "samples": [
+      6978.607000000004,
+      8400.437599999997
+    ]
+  }
+}
