@@ -304,7 +304,11 @@ export function openTeam(root,emit=()=>{},adapter=local,authorize){
       const {op,ids,lead,task,mode,strategy='team',assignments={},concurrency=2}=command
       if(op==='messageList'||op==='messagePage'||op==='messagePost')return thread(command,bots)
       if(typeof op==='string'&&op.startsWith('roster')){
-        if(active&&['rosterSave','rosterDelete'].includes(op))reject('BUSY')
+        if(active&&['rosterSave','rosterDelete','rosterExportRoles','rosterPreviewRoles'].includes(op))reject('BUSY')
+        if(op==='rosterExportRoles'){
+          if(!Array.isArray(ids)||!ids.length||ids.length>16)reject()
+          checkRoster(command.roster,ids,bots)
+        }
         return rosters(command,bots)
       }
       if(op==='correct'||op==='resume'){

@@ -33,6 +33,22 @@ for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
 phases = ('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')
+if '--role-draft' in sys.argv:
+    phases = ('role-draft',)
+    fixture = """
+import {openChat} from './apps/shell/chat.mjs'
+import {mkdirSync} from 'node:fs'
+import {join} from 'node:path'
+const root=join(process.env.APPDATA,'profile')
+mkdirSync(root)
+const chat=openChat(root)
+chat.run({op:'configure',provider:'ollama-local',model:'llama3.2:3b'})
+chat.run({op:'bot',name:'role-bot',instructions:'NEVER-TRANSFER',provider:'ollama-local',model:'qwen2.5-coder:1.5b'})
+chat.close()
+"""
+    subprocess.run([folder / 'resources/node/node.exe', '--input-type=module'], input=fixture.encode(),
+                   cwd=folder / 'resources/app', env=env, check=True, timeout=120,
+                   creationflags=subprocess.CREATE_NO_WINDOW)
 if '--accounts' in sys.argv:
     phases = ('accounts',)
 if '--follow-ups' in sys.argv:

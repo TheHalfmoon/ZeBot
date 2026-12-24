@@ -1,6 +1,6 @@
 // AUTH-1 private synthetic owner. W26 immutable artifacts, W11 graph and
 // budget checks, W31 local route pinning. See README.md for source notices.
-import {hash} from 'node:crypto'
+import {hash,randomUUID} from 'node:crypto'
 import type {DatabaseSync} from 'node:sqlite'
 import {openArtifacts,type Draft} from '../../apps/artifacts/index.ts'
 import {teamRoles,type Role} from '../teams/roles.ts'
@@ -53,25 +53,38 @@ export function openShares({db,workspace,account,room,owner,member,now,generatio
   db.exec('CREATE TABLE IF NOT EXISTS room_state(scope TEXT PRIMARY KEY,highest INTEGER,epoch INTEGER) STRICT;'+
     'CREATE TABLE IF NOT EXISTS room_members(scope TEXT,subject TEXT,epoch INTEGER,PRIMARY KEY(scope,subject)) STRICT;'+
     'CREATE TABLE IF NOT EXISTS room_links(scope TEXT,token TEXT PRIMARY KEY,subject TEXT,role TEXT,expires INTEGER,epoch INTEGER,room_epoch INTEGER) STRICT')
-  db.prepare('INSERT OR IGNORE INTO room_state VALUES(?,0,0)').run(scope)
+  db.exec('BEGIN IMMEDIATE')
+  try{
+    if(!db.prepare("SELECT 1 FROM pragma_table_info('room_state') WHERE name='pending'").get())
+      db.exec('ALTER TABLE room_state ADD COLUMN pending TEXT')
+    db.prepare('INSERT OR IGNORE INTO room_state(scope,highest,epoch) VALUES(?,0,0)').run(scope)
+    db.exec('COMMIT')
+  }catch(error){if(db.isTransaction)db.exec('ROLLBACK');throw error}
   let observed=0
+  let claim:string|undefined
   function time(){
     const current=now()
-    check(serial(current)&&current>=observed)
+    check(claim&&serial(current)&&current>=observed)
     observed=current
-    check(db.prepare('UPDATE room_state SET highest=? WHERE scope=? AND highest<=?')
-      .run(current,scope,current).changes===1)
+    check(db.prepare('SELECT 1 FROM room_state WHERE scope=? AND pending=? AND highest<=?')
+      .get(scope,claim,current))
     return current
   }
-  function guarded<T>(operation:()=>T){
-    check(!db.isTransaction)
-    try{return operation()}
-    catch(error){
-      // W26 rolls back its transaction before returning an error. Retain only
-      // the latest observed time, even if now() has already moved backwards.
-      check(!db.isTransaction)
-      db.prepare('UPDATE room_state SET highest=max(highest,?) WHERE scope=?').run(observed,scope)
-      throw error
+  // Commit the claim before even the first clock sample. A killed owner
+  // leaves a durable fence, including between W26 rollback and this finally.
+  function guarded<A extends unknown[],T>(operation:(...args:A)=>T){
+    return (...args:A)=>{
+      check(!db.isTransaction&&!claim)
+      const token=randomUUID()
+      check(db.prepare('UPDATE room_state SET pending=? WHERE scope=? AND pending IS NULL')
+        .run(token,scope).changes===1)
+      claim=token
+      try{return operation(...args)}
+      finally{
+        claim=undefined
+        check(!db.isTransaction&&db.prepare('UPDATE room_state SET highest=max(highest,?),pending=NULL WHERE scope=? AND pending=?')
+          .run(observed,scope,token).changes===1)
+      }
     }
   }
   function ownerOnly(){check(member(owner)==='owner')}
@@ -111,7 +124,7 @@ export function openShares({db,workspace,account,room,owner,member,now,generatio
     check(row)
     const a=audience(subject,Number(row.expires))
     check(a.epoch===row.epoch&&a.roomEpoch===row.room_epoch&&a.role===row.role)
-    const artifact=guarded(()=>store(a,before).reopen(url,subject))
+    const artifact=store(a,before).reopen(url,subject)
     live(a)
     check(generation()===before)
     return {artifact,a,before}
@@ -151,7 +164,7 @@ export function openShares({db,workspace,account,room,owner,member,now,generatio
       return draft
     },
     // R01 audience preview requires one named room member and version.
-    preview(id:string,revision:number,subject:string,expires:number){
+    preview:guarded((id:string,revision:number,subject:string,expires:number)=>{
       pending=undefined
       const before=generation()
       const a=audience(subject,expires)
@@ -160,31 +173,49 @@ export function openShares({db,workspace,account,room,owner,member,now,generatio
       live(a)
       check(generation()===before)
       return pending=Object.freeze({...a,room,id,revision,digest:artifact.digest,generation:before})
-    },
-    confirm(input:unknown){
+    }),
+    confirm:guarded((input:unknown)=>{
       const ticket=pending
       pending=undefined
       check(ticket&&input===ticket)
       live(ticket)
       check(generation()===ticket.generation&&privateStore.read(ticket.id,ticket.revision).digest===ticket.digest)
-      const url=guarded(()=>store(ticket,ticket.generation).share(ticket.id,ticket.revision,ticket.subject))
+      const url=store(ticket,ticket.generation).share(ticket.id,ticket.revision,ticket.subject)
       try{
         live(ticket)
         check(generation()===ticket.generation)
-        db.prepare('INSERT INTO room_links VALUES(?,?,?,?,?,?,?)')
-          .run(scope,digest(url),ticket.subject,ticket.role,ticket.expires,ticket.epoch,ticket.roomEpoch)
+        check(claim&&db.prepare('INSERT INTO room_links SELECT ?,?,?,?,?,?,? FROM room_state WHERE scope=? AND pending=?')
+          .run(scope,digest(url),ticket.subject,ticket.role,ticket.expires,ticket.epoch,ticket.roomEpoch,scope,claim).changes===1)
         return url
       }catch(error){db.prepare('DELETE FROM artifact_links WHERE token=?').run(digest(url));throw error}
-    },
-    reopen(url:string,subject:string){return lookup(url,subject).artifact},
-    edit(url:string,subject:string,cell:string,annotation:string){
+    }),
+    reopen:guarded((url:string,subject:string)=>lookup(url,subject).artifact),
+    edit:guarded((url:string,subject:string,cell:string,annotation:string)=>{
       const {artifact,a,before}=lookup(url,subject)
       check(a.role==='operator')
       const {id,revision,title,notes,rows}=artifact
       const row=rows.find(r=>r.id===cell)
       check(row)
       row.annotation=annotation
-      return guarded(()=>store(a,before).save(id,revision,{title,notes,rows} satisfies Draft))
+      return store(a,before).save(id,revision,{title,notes,rows} satisfies Draft)
+    }),
+    recover(){
+      check(!claim&&!db.isTransaction)
+      ownerOnly()
+      pending=undefined
+      db.exec('BEGIN IMMEDIATE')
+      try{
+        const current=now()
+        ownerOnly()
+        check(serial(current)&&current>=observed&&db.prepare(
+          'UPDATE room_state SET highest=?,epoch=epoch+1,pending=NULL WHERE scope=? AND pending IS NOT NULL AND highest<=?'
+        ).run(current,scope,current).changes===1)
+        // Match the W26 scope even if a grant committed before its room
+        // link was inserted. Only this room's links are retired.
+        db.prepare('DELETE FROM artifact_links WHERE scope=?').run(digest(JSON.stringify([scope,account,owner])))
+        db.prepare('DELETE FROM room_links WHERE scope=?').run(scope)
+        db.exec('COMMIT')
+      }catch(error){if(db.isTransaction)db.exec('ROLLBACK');throw error}
     },
     revoke(subject:string){
       ownerOnly()

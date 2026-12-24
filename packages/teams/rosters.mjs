@@ -2,6 +2,9 @@
 // and five-field configuration fingerprint. See README.md and T3-Code-LICENSE.txt.
 // A roster is only a selection. The desktop owner supplies the current bots.
 import {hash,randomUUID} from 'node:crypto'
+import {DatabaseSync} from 'node:sqlite'
+import {teamRoles} from './roles.ts'
+import {openShares} from '../shares/index.ts'
 
 function reject(code='INVALID_REQUEST'){
   throw Object.assign(Error(code),{code})
@@ -28,8 +31,32 @@ function bindings(ids,bots,code){
   })
 }
 const fields={
+  rosterExportRoles:['op','ids','lead','roster'],rosterPreviewRoles:['op','text'],
   rosterList:['op'],rosterRead:['op','id'],rosterDelete:['op','id','revision'],
   rosterSave:['op','title','ids','lead','paused','id','revision']
+}
+
+// W38 local text only. No room, grant, registry or persistent import escapes
+// this disposable owner. Names, prompts and renderer templates are never roles.
+function roleDraft(command,bots){
+  const db=new DatabaseSync(':memory:',{allowExtension:false})
+  try{
+    const shares=openShares({db,workspace:'desktop',account:'local',room:'preview',owner:'local',
+      member:id=>id==='local'?'owner':undefined,generation:()=>0,now:Date.now})
+    if(command.op==='rosterPreviewRoles'){
+      const {active,roles}=shares.importTeam(command.text)
+      return {active,roles}
+    }
+    const {ids,lead}=command
+    members(ids,lead,[])
+    bindings(ids,bots,'STALE_TEAM')
+    const children=ids.filter(id=>id!==lead).map((id,i)=>{
+      const {role}=bots.find(b=>b.id===id)
+      return {id:'child'+i,role:role!=='main'&&teamRoles.includes(role)?role:'custom',delegates:[]}
+    })
+    const main={id:'lead',role:'main',delegates:children.map(child=>child.id)}
+    return {text:shares.exportTeam([main,...children])}
+  }finally{db.close()}
 }
 
 export function openRosters(db){
@@ -50,6 +77,7 @@ export function openRosters(db){
     const {op,id,revision,ids,lead,paused,title}=command
     if(typeof op!=='string'||!Object.hasOwn(fields,op)||
       Object.keys(command).some(k=>!fields[op].includes(k)))reject()
+    if(op==='rosterExportRoles'||op==='rosterPreviewRoles')return roleDraft(command,bots)
     if(op==='rosterList')return db.prepare('SELECT id,title,revision FROM rosters ORDER BY rowid DESC')
       .all().map(row=>({...row}))
     if(op==='rosterRead'){

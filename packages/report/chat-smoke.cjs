@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase,observation){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['accounts','task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['role-draft','accounts','task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -377,6 +377,43 @@ module.exports=async function(view,folder,phase,observation){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='role-draft'){
+      delete report.model
+      await language('ar')
+      await click('#chatTeams')
+      await wait('team loaded',s=>s.team==='false')
+      await fill('teamStrategy','team')
+      const lead=await dom(()=>{
+        const choices=Array.from(document.querySelectorAll('#teamMembers input[type=checkbox]')).filter(c=>!c.disabled)
+        if(choices.length!==2)throw Error('Expected two available roles')
+        for(const c of choices)if(!c.checked)c.click()
+        return choices[0].value
+      })
+      await fill('teamLead',lead)
+      await click('#teamPortable summary')
+      await click('#teamExportRoles')
+      let text=''
+      for(let i=0;i<200&&!text;i++){
+        text=await dom(()=>document.getElementById('teamRoleOutput')?.value||'')
+        if(!text)await pause(50)
+      }
+      const draft=JSON.parse(text)
+      if(draft.active!==false||draft.roles.length!==2||draft.roles.some(r=>r.active!==false||r.prompt!=='')||
+        /NEVER-TRANSFER|role-bot|ollama|llama3|qwen/i.test(text))throw Error('Unsafe role draft')
+      await fill('teamRoleInput',text)
+      await click('#teamPreviewRoles')
+      for(let i=0;i<200;i++){
+        if(await dom(()=>document.querySelector('#teamRoleStatus')?.dataset.state==='preview'&&
+          document.querySelectorAll('#teamRoleList li').length===2))break
+        if(i===199)throw Error('No role preview')
+        await pause(50)
+      }
+      if((await state()).team!=='false')throw Error('Unexpected activation')
+      record('Two inactive roles without model or prompts',{image:await capture('roles')})
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='accounts'){
       delete report.model
       async function ready(op){

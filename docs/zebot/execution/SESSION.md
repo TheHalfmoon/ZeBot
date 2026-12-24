@@ -1,3 +1,7 @@
+# Desktop portable role preview · 0.14.57-dev
+
+[Tests and reproduction](desktop-01457/README.md). Verify the committed role preview and clean suite. W35 SDK discovery now accepts the official 37.0 directory. Check native resolution separately. Keep W38, W43 and W45 in progress pending qualification.
+
 # Windows synthetic qualification · 845 passes
 
 3afa82ae5816202081b9ecb9afc52a29abdca79e · [Clean tests, later packaged XML export and targeted checks](desktop-01456/README.md). W36, W37 and W40 passed bounded independent review. W35 needs native qualification. Verify the W38 and W43 fixes and continue the independent W45 evidence checks. Active orders include W35, W38, W43, W45. Reproduce with desktop-01444/README.md and status.json. Keep physical P1, W04-R10, W05-R12 and production holds.

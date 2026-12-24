@@ -12,8 +12,15 @@ function fixture(t,channel='feed',account='work'){
   const {privateKey,publicKey}=generateKeyPairSync('ed25519')
   const scope={profile:'alex',account,channel,bot:'ze',source:'inbox',author:'author',
     recipient:'owner',watch:'stock',generation:1,release:'a'.repeat(64)}
-  const clock={now:1000,listen:true,private:true}
+  let generation=scope.generation
+  const clock=new Proxy({now:1000,listen:true,private:true},{
+    set(target,key,value){
+      if((key==='listen'||key==='private')&&value!==target[key])generation++
+      return Reflect.set(target,key,value)
+    }
+  })
   const options={file,key:publicKey,scope,now:()=>clock.now,deadline:100000,lastUseful:90000,
+    authorityGeneration:()=>generation,
     permit:(s,access)=>{clock.onCheck?.(access);return clock[access]&&s.account===account}}
   let watch=notifications(options)
   t.after(()=>{watch.close();rmSync(root,{recursive:true,force:true,maxRetries:4})})
@@ -130,6 +137,26 @@ test('AW43 losing listen permission inside the private check prevents release an
   assert.equal(f.deliver(1),null)
   assert.equal(f.send(f.event(2)),null)
   assert.equal(f.watch.cursor(),1)
+})
+
+for(const restore of [false,true])test('AW43 private permission changes during final listen check, restored='+restore,t=>{
+  const f=fixture(t)
+  f.send(f.event(1))
+  let listen=0
+  f.clock.onCheck=access=>{
+    if(access==='listen'&&++listen===2){
+      f.clock.private=false
+      if(restore)f.clock.private=true
+    }
+  }
+  assert.equal(f.deliver(1),null)
+  assert.equal(listen,2)
+  assert.equal(f.inspect().inbox.length,0)
+  assert.equal(f.inspect().notices[0].payload,null)
+  f.clock.private=true
+  f.reopen()
+  assert.equal(f.deliver(1),null)
+  assert.equal(f.inspect().owner.revoked,1)
 })
 
 test('AW43 delayed delivery checks time after permission and retains the clock across restart',t=>{

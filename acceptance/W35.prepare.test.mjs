@@ -110,3 +110,18 @@ test('W35 offline JS diagnostics never authorize native verification or restorat
   assert.equal(run('--offline','--verify-manifest').status,1)
   assert.equal(run('--verify-js').status,1)
 })
+
+test('W35 accepts the SDK manager 37.0 directory and still refuses an unreviewed build',t=>{
+  const dir=scratch(t)
+  for(const p of ['platforms/android-37.0/android.jar','build-tools/37.0.0/source.properties','ndk/27.1.12297006/source.properties']){
+    mkdirSync(join(dir,p,'..'),{recursive:true})
+    writeFileSync(join(dir,p),'fixture')
+  }
+  const result=spawnSync(process.execPath,[join(root,'tools/mobile/prepare.ts'),'--offline','--verify-locks'],
+    {encoding:'utf8',windowsHide:true,timeout:20000,env:{...process.env,ANDROID_HOME:dir,ANDROID_SDK_ROOT:''}})
+  assert.equal(result.status,1)
+  const {native}=JSON.parse(result.stdout)
+  assert.deepEqual(native.missingAndroidInputs,[])
+  assert.equal(native.reviewedLocks,false)
+  assert.equal(native.android,'unverified')
+})

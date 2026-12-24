@@ -44,7 +44,10 @@ export function verifyManifest(path:string){
 
 function nativeStatus(){
   const sdk=process.env.ANDROID_HOME||process.env.ANDROID_SDK_ROOT
-  const tools=['platforms/android-37/android.jar','build-tools/37.0.0/source.properties','ndk/27.1.12297006/source.properties']
+  // SDK manager 22 uses the explicit major.minor directory, including .0.
+  const platform=sdk&&existsSync(join(sdk,'platforms/android-37.0/android.jar'))?
+    'platforms/android-37.0/android.jar':'platforms/android-37/android.jar'
+  const tools=[platform,'build-tools/37.0.0/source.properties','ndk/27.1.12297006/source.properties']
   const locks=['gradle.lockfile','Podfile.lock'].map(name=>'apps/mobile/locks/'+name)
   return {
     missingLocks:locks.filter(path=>!existsSync(join(root,path))),

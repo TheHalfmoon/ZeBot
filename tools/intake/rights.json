@@ -1912,6 +1912,42 @@
       "tests": [
         "W43.test.mjs"
       ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W45",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "tools/financial-gates/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W25 journal and W23 evidence pin review for offline, separate rail checks.",
+      "notice": "tools/financial-gates/README.md",
+      "tests": [
+        "W45.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W45",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "tools/financial-gates/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W25 journal and W23 evidence pin review for offline, separate rail checks.",
+      "notice": "tools/financial-gates/README.md",
+      "tests": [
+        "W45.test.mjs"
+      ]
     }
   ],
   "dependencyNotices": [

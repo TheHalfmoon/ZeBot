@@ -11,7 +11,7 @@ type Scope=Readonly<{profile:string,account:string,channel:typeof channels[numbe
 type Change={id:string,revision:number,kind:'update',text:string,quantity?:number}|
   {id:string,revision:number,kind:'cancel'}
 type Event={scope:Scope,cursor:number,sent:number,from:number,to:number,change:Change|null}
-type Options={file:string,key:KeyObject,scope:Scope,deadline:number,lastUseful:number,
+type Options={file:string,key:KeyObject,scope:Scope,deadline:number,lastUseful:number,authorityGeneration:()=>number,
   now:()=>number,permit:(scope:Scope,access:'listen'|'private')=>boolean}
 type Owner={binding:string,high:number,cursor:number,revoked:number,start:number|null,end:number|null}
 const millis=(n:number)=>Number.isSafeInteger(n)&&n>=0
@@ -23,13 +23,13 @@ export const statement=(e:Event)=>Buffer.from(JSON.stringify(['ZeBot.notice.v1',
 
 // Trusted owner supplies one immutable W34 binding and one private file per
 // installation. An account label or notification payload is never authority.
-export function notifications({file,key,scope:input,deadline,lastUseful,now,permit}:Options){
+export function notifications({file,key,scope:input,deadline,lastUseful,now,permit,authorityGeneration}:Options){
   const scope=Object.freeze(structuredClone(input))
   check(keys(scope,'account,author,bot,channel,generation,profile,recipient,release,source,watch')&&
     channels.includes(scope.channel)&&[scope.profile,scope.account,scope.bot,scope.source,scope.author,
       scope.recipient,scope.watch].every(id)&&typeof scope.release==='string'&&/^[a-f0-9]{64}$/.test(scope.release)&&
     millis(scope.generation)&&scope.generation>0&&millis(deadline)&&millis(lastUseful)&&lastUseful<deadline&&
-    key.type==='public'&&key.asymmetricKeyType==='ed25519')
+    typeof authorityGeneration==='function'&&key.type==='public'&&key.asymmetricKeyType==='ed25519')
   const binding=hash('sha256',JSON.stringify([scope,deadline,lastUseful,key.export({type:'spki',format:'der'}).toString('base64')]))
   const db=new DatabaseSync(file,{allowExtension:false})
   const owner=()=>db.prepare('SELECT * FROM owner WHERE pk=1').get() as unknown as Owner
@@ -62,14 +62,17 @@ export function notifications({file,key,scope:input,deadline,lastUseful,now,perm
       if(s.revoked)return null
       const before=now()
       check(millis(before)&&before>=s.high)
-      let listen=false,allowed=false
+      let allowed=false
       try{
-        listen=permit(scope,'listen')===true
-        // A private recipient lookup can observe a source revocation.
-        allowed=listen&&(!privateView||(permit(scope,'private')===true&&permit(scope,'listen')===true))
+        allowed=authorityGeneration()===scope.generation&&permit(scope,'listen')===true&&
+          (!privateView||(permit(scope,'private')===true&&permit(scope,'listen')===true))
       }catch{/* Revoke this installation. */}
       const time=now()
-      if(!listen||!allowed){revoke();return null}
+      // One monotonic owner generation covers both permissions. Even a
+      // revoke followed by a regrant invalidates the whole signed binding.
+      try{allowed=allowed&&authorityGeneration()===scope.generation}
+      catch{allowed=false}
+      if(!allowed){revoke();return null}
       if(!millis(time)||time<before){
         db.prepare('UPDATE owner SET high=?').run(before)
         return null

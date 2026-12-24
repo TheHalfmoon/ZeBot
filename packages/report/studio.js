@@ -513,6 +513,75 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     const reload=button(actions,'teamRefresh',()=>request({op:'status'}),'',tr('Refresh','تحديث'),'retry')
     const status=add(panel,'div','teamStatus','studio-status')
     status.setAttribute('role','status')
+    // W38 is deliberately separate from proposals, tasks and saved rosters.
+    const portable=add(panel,'details','teamPortable')
+    add(portable,'summary','','',tr('Portable roles','نقل الأدوار'))
+    add(portable,'p','','',tr(
+      'Check the assistants above and choose one of them as lead. Export includes only roles and reporting lines. Names, messages, models and permissions stay here.',
+      'حدّد المساعدين أعلاه واختر أحدهم قائدًا. يُصدّر التطبيق الأدوار وعلاقات التفويض فقط. تبقى الأسماء والرسائل والنماذج والأذونات هنا.'))
+    const exportRoles=button(portable,'teamExportRoles',()=>roleRequest(true),'',tr('Export selected roles','تصدير الأدوار المحددة'))
+    const roleOutput=input(portable,tr('Role JSON to copy','بيانات الأدوار للنسخ بصيغة JSON'),'textarea','teamRoleOutput',32768)
+    roleOutput.readOnly=true
+    const roleInput=input(portable,tr('Paste role JSON to preview','ألصق بيانات الأدوار بصيغة JSON للمعاينة'),'textarea','teamRoleInput',32768)
+    for(const el of [roleOutput,roleInput]){
+      el.dir='ltr'
+      el.spellcheck=false
+      el.autocomplete='off'
+      el.rows=4
+    }
+    const previewRoles=button(portable,'teamPreviewRoles',()=>roleRequest(false),'',tr('Preview inactive roles','معاينة الأدوار غير النشطة'))
+    const roleStatus=add(portable,'p','teamRoleStatus')
+    roleStatus.setAttribute('role','status')
+    const roleList=add(portable,'ol','teamRoleList')
+    let roleBusy=false,lastSelection=''
+    function roleSelection(){
+      const ids=selected().map(b=>b.id)
+      const captain=strategy.value==='quick'?(ids.length===1?ids[0]:''):lead.value
+      return {op:'rosterExportRoles',ids,lead:captain,roster:rosterRef}
+    }
+    function clearRoles(){
+      roleList.replaceChildren()
+      roleStatus.textContent=''
+      roleStatus.dataset.state=''
+    }
+    roleInput.oninput=()=>{clearRoles();controls()}
+    async function roleRequest(exporting){
+      if(roleBusy||running||loading||getState()?.current?.id!==originalThread)return
+      const selection=lastSelection,text=roleInput.value
+      const current=()=>dialog.open&&panel.isConnected&&!running&&!loading&&getState()?.current?.id===originalThread&&
+        (exporting?selection===JSON.stringify(roleSelection()):text===roleInput.value)
+      roleBusy=true
+      if(exporting)roleOutput.value=''
+      clearRoles()
+      controls()
+      try{
+        const result=await api.team(exporting?roleSelection():{op:'rosterPreviewRoles',text})
+        if(!current())return
+        if(exporting){
+          roleOutput.value=result.text
+          roleOutput.focus()
+          roleOutput.select()
+          roleStatus.textContent=tr('Role JSON is ready to copy.','بيانات الأدوار جاهزة للنسخ.')
+          roleStatus.dataset.state='export'
+        }else{
+          for(const item of result.roles){
+            const label=item.role==='main'?tr('Lead','القائد'):item.role==='custom'?tr('Custom','مخصص'):item.role
+            const links=item.delegates.length?' → '+item.delegates.join(', '):''
+            const row=add(roleList,'li','','',label+' · ')
+            add(row,'bdi','','',item.id+links).dir='ltr'
+          }
+          roleStatus.textContent=tr('Preview only. All roles are inactive. Your team is unchanged.',
+            'معاينة فقط. جميع الأدوار غير نشطة ولم يتغير فريقك.')
+          roleStatus.dataset.state='preview'
+        }
+      }catch{
+        if(current()){
+          roleStatus.dataset.state='error'
+          roleStatus.textContent=exporting?tr('Check the selected assistants and lead.','تحقق من المساعدين المحددين والقائد.'):
+            tr('Use the original role JSON from Teams.','استخدم بيانات JSON الأصلية المصدّرة من الفرق.')
+        }
+      }finally{roleBusy=false;if(panel.isConnected)controls()}
+    }
     const correction=add(panel,'details','teamRevision')
     add(correction,'summary','','',tr('Change an assignment','تعديل مهمة أحد المشاركين'))
     add(correction,'small','','',tr('The original task stays the same. This replaces one focus and repeats any dependent reviews. Earlier reservations may still count.','تبقى المهمة الأصلية كما هي. يتغير تكليف مشارك واحد وتُعاد المراجعات التابعة له. قد تبقى الحجوزات السابقة محسوبة.'))
@@ -576,6 +645,16 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     }
     function controls(){
       const locked=loading||running
+      const projection=roleSelection()
+      const snapshot=JSON.stringify(projection)
+      if(lastSelection!==snapshot){
+        lastSelection=snapshot
+        roleOutput.value=''
+        if(roleStatus.dataset.state==='export')clearRoles()
+      }
+      portable.inert=locked
+      exportRoles.disabled=locked||roleBusy||groupBusy||!projection.ids.includes(projection.lead)
+      previewRoles.disabled=locked||roleBusy||!roleInput.value.trim()
       useTotal.disabled=locked||prompt.disabled
       leave.disabled=locked
       groups.inert=locked||groupBusy

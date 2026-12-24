@@ -2,6 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
+import {spawnSync} from 'node:child_process'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
@@ -23,7 +24,7 @@ function fixture(t){
   const members=new Map([['alice','owner'],['bob','operator'],['eve','viewer'],['cara','operator']])
   const open=(overrides={})=>openShares({db,workspace:'east',account:'house',room:'family',owner:'alice',
     now:()=>env.now,generation:()=>env.generation,member:id=>env.owner?members.get(id):undefined,...overrides})
-  return {a:open(),open,env,members,db,restart(){db.close();db=new DatabaseSync(file);return open()}}
+  return {a:open(),open,env,members,file,get db(){return db},restart(){db.close();db=new DatabaseSync(file);return open()}}
 }
 test('AW38 PN11 PB25–27 export projects all roles, no grants, IDs, prompts, keys or memories',t=>{
   const {a,open,env}=fixture(t)
@@ -191,4 +192,54 @@ test('PN16 peer revocation clears both link records and fences pending reviews a
   for(const table of ['room_links','artifact_links'])
     assert.equal(db.prepare('SELECT COUNT(*) n FROM '+table).get().n,0)
   assert.equal(a.read('sheet',1).title,draft.title)
+})
+
+for(const cut of ['reopen','edit','confirm','orphan'])test('W38 process exit after W26 '+cut+' requires explicit recovery',t=>{
+  const f=fixture(t)
+  f.a.save('chart',0,draft)
+  const link=f.a.confirm(f.a.preview('chart',1,'bob',2000))
+  const peer=f.open()
+  const old=peer.preview('chart',1,'eve',4000)
+  const child=spawnSync(process.execPath,['--input-type=module','-e',`
+    import {DatabaseSync} from 'node:sqlite'
+    import {openShares} from './packages/shares/index.ts'
+    const [,file,link,cut]=process.argv
+    const db=new DatabaseSync(file)
+    let ticks=0
+    const a=openShares({db,workspace:'east',account:'house',room:'family',owner:'alice',
+      member:id=>id==='alice'?'owner':'operator',generation:()=>1,
+      now:()=>db.isTransaction&&++ticks===(cut==='reopen'?1:4)&&cut!=='orphan'?2000:1000})
+    const review=a.preview('chart',1,'eve',2000)
+    const exec=db.exec.bind(db)
+    db.exec=sql=>{
+      exec(sql)
+      if(cut==='orphan'?sql==='COMMIT'&&ticks===4:sql==='ROLLBACK'&&ticks>0)process.exit(86)
+    }
+    if(cut==='reopen')a.reopen(link,'bob')
+    else if(cut==='edit')a.edit(link,'bob','price','late')
+    else a.confirm(review)
+  `,f.file,link,cut],{windowsHide:true,encoding:'utf8',timeout:15000})
+  assert.equal(child.status,86,child.stderr)
+  assert.throws(()=>f.a.reopen(link,'bob'))
+  assert.throws(()=>peer.confirm(old))
+  const next=f.restart()
+  assert.equal(next.history('chart').length,1)
+  assert.throws(()=>next.reopen(link,'bob'))
+  assert.throws(()=>next.preview('chart',1,'bob',4000))
+  assert.throws(()=>next.edit(link,'bob','price','late'))
+  assert.equal(f.db.prepare('SELECT COUNT(*) n FROM artifact_links').get().n,cut==='orphan'?2:1)
+  f.env.now=999
+  assert.throws(()=>next.recover())
+  f.env.now=2100
+  f.env.owner=false
+  assert.throws(()=>next.recover())
+  f.env.owner=true
+  next.recover()
+  assert.throws(()=>next.recover())
+  assert.throws(()=>next.reopen(link,'bob'))
+  assert.equal(f.db.prepare('SELECT COUNT(*) n FROM artifact_links').get().n,0)
+  assert.equal(f.db.prepare('SELECT COUNT(*) n FROM room_links').get().n,0)
+  assert.deepEqual({...f.db.prepare('SELECT epoch,highest FROM room_state').get()},{epoch:1,highest:2100})
+  const fresh=next.confirm(next.preview('chart',1,'bob',4000))
+  assert.equal(next.reopen(fresh,'bob').revision,1)
 })

@@ -7,7 +7,7 @@ const {fork}=require('node:child_process')
 const {reportBridge}=require('./bridge.cjs')
 const smoke=process.argv.includes('--smoke')
 const chatSmoke=process.argv.includes('--chat-smoke')
-const phase=process.argv.includes('--accounts')?'accounts':process.argv.includes('--task-save')?'task-save':process.argv.includes('--task-resume')?'task-resume':
+const phase=process.argv.includes('--role-draft')?'role-draft':process.argv.includes('--accounts')?'accounts':process.argv.includes('--task-save')?'task-save':process.argv.includes('--task-resume')?'task-resume':
   process.argv.includes('--actions')?'actions':process.argv.includes('--history')?'history':process.argv.includes('--document-pause')?'document-pause':
   process.argv.includes('--document-resume')?'document-resume':
   process.argv.includes('--partial-memory')?'partial-memory':process.argv.includes('--resume')?'resume':process.argv.includes('--deleted')?'deleted':process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
