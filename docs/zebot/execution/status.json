@@ -471,7 +471,7 @@
         "C54"
       ],
       "state": "in-progress",
-      "testedCommit": "a9014639e77323be8d0eeee9a1be7678a6220bff",
+      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -481,7 +481,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W11 --offline"
       ],
-      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged.",
+      "results": "Authenticated routing, per-bot route persistence, local OpenAI and Anthropic protocol services and concurrent reservations. Authenticated configuration, generation budgets and split pricing. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Two-model team assignment, explicit synthesis and shared daily local reservation ledger. Editable role templates, text copying, two-model lead synthesis and process interruption coverage. Separate authenticated owner adapter tested with local DeepSeek, xAI, OpenRouter, Gemini-compatible and generic OpenAI-compatible paths. No new hosted or desktop account qualification. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Separate owner-only disconnect, stale selection and ancestor rechecks passed 69 W11 tests including four new cases. Local Smart calculation, Quick and Council comparisons, recipient-scoped group history and private correction exclusions exercised. Hosted profiles remain restricted. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Standalone invoice synthesis and correction checks passed. Live Team and Council openings each correct on one of two tasks. Windows synthetic per-bot DPAPI provisioning and disconnect-authorized revocation passed on local receivers. Revocation after transport blocks publication while verified usage settles. 50 focused tests passed. The 87-unit replay now triggers a conflicting total alert and a draft built from exact arithmetic. Local inference requires live frame authority at discovery, metadata, dispatch and completion. Group conversation pages preserve explicit selections and clear them across restart. Recovery passed after fixing the old page assumption. Test revision 631491fa verified checked drafts on 96 synthetic bilingual invoices across 288 competing replies with correction withdrawal. Live accuracy unchanged. Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure.",
       "failures": [
         "Arabic clear-sky factual errors and model arithmetic errors. Independent W06 card correct."
       ],
@@ -550,7 +550,8 @@
         "desktop-01415/README.md",
         "desktop-01418/README.md",
         "desktop-01420/README.md",
-        "desktop-01420/draft.txt"
+        "desktop-01420/draft.txt",
+        "desktop-01422/README.md"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
@@ -562,7 +563,80 @@
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W11 --offline",
         "node tools/intake/compose.ts --check"
-      ]
+      ],
+      "closure": {
+        "accept": "Remove pinned model mid-run and exhaust a child budget. No silent provider switch or outbound charge. Parent cannot read child-private memory.",
+        "negative": "two children oversubscribe a shared cap",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate.",
+        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure.",
+        "missingImplementation": "Account lifecycle and authenticated, per-agent billing boundaries",
+        "missingIntegration": "Connect W04 authenticated provider references to the desktop picker and dispatch",
+        "missingVerification": "Remove the pinned model during a team run, race child budgets, check zero fallback and sibling memory isolation, rehearse rollback",
+        "external": "Hosted account evidence needs authorized test access. Use local protocol peers first.",
+        "actions": [
+          "Bind per-bot desktop provider selection and accounting to authenticated W04 profiles. Exercise revocation on local protocol services.",
+          "Connect W04 authenticated provider references to the desktop picker and dispatch",
+          "Remove the pinned model during a team run, race child budgets, check zero fallback and sibling memory isolation, rehearse rollback",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate."
+        ],
+        "downstream": [
+          {
+            "order": "W20",
+            "otherPrerequisites": [
+              "W19"
+            ]
+          },
+          {
+            "order": "W14",
+            "otherPrerequisites": [
+              "W13",
+              "W30"
+            ]
+          },
+          {
+            "order": "W18",
+            "otherPrerequisites": [
+              "W30"
+            ]
+          },
+          {
+            "order": "W31",
+            "otherPrerequisites": [
+              "W30"
+            ]
+          },
+          {
+            "order": "W17",
+            "otherPrerequisites": [
+              "W09",
+              "W14"
+            ]
+          },
+          {
+            "order": "W23",
+            "otherPrerequisites": [
+              "W12",
+              "W14"
+            ]
+          },
+          {
+            "order": "W25",
+            "otherPrerequisites": [
+              "W09",
+              "W14",
+              "W46"
+            ]
+          },
+          {
+            "order": "W38",
+            "otherPrerequisites": [
+              "W12",
+              "W26",
+              "W31"
+            ]
+          }
+        ]
+      }
     },
     "W12": {
       "order": "W12",
@@ -601,7 +675,7 @@
         "C53"
       ],
       "state": "in-progress",
-      "testedCommit": "aff5a64d6201b7079ecedea8b7e80f92ee148b64",
+      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -611,7 +685,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W12 --offline"
       ],
-      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft.",
+      "results": "W05 grant checks and encrypted fact payloads with correction, deletion and stale-data recovery. CurrentUser DPAPI key wrapping tested on Windows. Packaged manual memory edit, persistence and deletion across relaunches. Relaunched protected synthetic memory and verified deletion in a fourth packaged process. Separate synthetic anchor detects paired memory and ledger rollback. External trust and simultaneous loss remain open. Windows desktop new-profile DPAPI and separate SQLite deletion head passed restore tests. Manual duration change, retention on edit, panel reopen and delete passed in packaged Windows. Clock reversal after observed expiration cannot recover a note on reopen. Hidden renderer focus clears stale memory content. Blocked insertion redraws sibling records without truncating a full draft. Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction.",
       "failures": [],
       "skipped": [
         "Personal data, database encryption, external ledger rollback and privacy qualification"
@@ -641,7 +715,8 @@
         "desktop-0146/README.md",
         "desktop-01412/README.md",
         "desktop-01413/README.md",
-        "desktop-01416/README.md"
+        "desktop-01416/README.md",
+        "desktop-01422/README.md"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
@@ -653,7 +728,67 @@
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W12 --offline",
         "node tools/intake/compose.ts --check"
-      ]
+      ],
+      "closure": {
+        "accept": "Restore a pre-delete backup and reconnect an offline replica. No deleted value in search, export, summary or notification.",
+        "negative": "deleted fact in stale index",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
+        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction.",
+        "missingImplementation": "Protected storage and offline replica erasure across every projection",
+        "missingIntegration": "Connect the protected storage path to the desktop memory owner",
+        "missingVerification": "Restore pre-delete state and reconnect a stale replica. Check search, export, summaries and notifications, then rehearse interruption and restore",
+        "external": "Platform protected storage qualification and independent privacy review before personal data.",
+        "actions": [
+          "Exercise interrupted commits and qualify the protected independent anchor with the approved OS credential store.",
+          "Connect the protected storage path to the desktop memory owner",
+          "Restore pre-delete state and reconnect a stale replica. Check search, export, summaries and notifications, then rehearse interruption and restore",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate."
+        ],
+        "downstream": [
+          {
+            "order": "W32",
+            "otherPrerequisites": [
+              "W46"
+            ]
+          },
+          {
+            "order": "W22",
+            "otherPrerequisites": [
+              "W13",
+              "W09"
+            ]
+          },
+          {
+            "order": "W16",
+            "otherPrerequisites": [
+              "W09",
+              "W14"
+            ]
+          },
+          {
+            "order": "W23",
+            "otherPrerequisites": [
+              "W11",
+              "W14"
+            ]
+          },
+          {
+            "order": "W26",
+            "otherPrerequisites": [
+              "W23",
+              "W30"
+            ]
+          },
+          {
+            "order": "W38",
+            "otherPrerequisites": [
+              "W11",
+              "W26",
+              "W31"
+            ]
+          }
+        ]
+      }
     },
     "W13": {
       "order": "W13",
@@ -684,7 +819,7 @@
         "C70"
       ],
       "state": "in-progress",
-      "testedCommit": "8fdca0d7145e8509eb3f04752a8fc1ca4887464b",
+      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
       "commands": [
         "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
         "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
@@ -698,7 +833,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W13 --offline"
       ],
-      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests.",
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests. Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion.",
       "failures": [],
       "skipped": [
         "Public inbound server, hosted services and distribution review"
@@ -733,7 +868,8 @@
         "desktop-01410/README.md",
         "desktop-01412/README.md",
         "desktop-01419/README.md",
-        "desktop-01420/README.md"
+        "desktop-01420/README.md",
+        "desktop-01422/README.md"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
@@ -745,7 +881,51 @@
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W13 --offline",
         "node tools/intake/compose.ts --check"
-      ]
+      ],
+      "closure": {
+        "accept": "Exercise stdio and Streamable HTTP fixture peers with expired cursors, session loss, renamed tools and incompatible versions. Assert no recursive call or inherited grant.",
+        "negative": "malformed remote frame and reconnect loop",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
+        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion.",
+        "missingImplementation": "Complete operation-level grants and recovery for the approved catalog",
+        "missingIntegration": "Bind authenticated desktop account and operation to the owner gateway",
+        "missingVerification": "Repeat cursor, version, rename, disconnect, cancellation and recursive forwarding cases through integrated paths. Rehearse revocation and rollback",
+        "external": "Remote account tests need approved fixtures and distribution review. Local SDK peers remain available.",
+        "actions": [
+          "Connect authenticated operations to the desktop and independently qualify additional adapters.",
+          "Bind authenticated desktop account and operation to the owner gateway",
+          "Repeat cursor, version, rename, disconnect, cancellation and recursive forwarding cases through integrated paths. Rehearse revocation and rollback",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate."
+        ],
+        "downstream": [
+          {
+            "order": "W14",
+            "otherPrerequisites": [
+              "W11",
+              "W30"
+            ]
+          },
+          {
+            "order": "W22",
+            "otherPrerequisites": [
+              "W12",
+              "W09"
+            ]
+          },
+          {
+            "order": "W15",
+            "otherPrerequisites": [
+              "W14"
+            ]
+          },
+          {
+            "order": "W33",
+            "otherPrerequisites": [
+              "W14"
+            ]
+          }
+        ]
+      }
     },
     "W19": {
       "order": "W19",
@@ -770,7 +950,7 @@
         "C27"
       ],
       "state": "in-progress",
-      "testedCommit": "a9014639e77323be8d0eeee9a1be7678a6220bff",
+      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
       "commands": [
         "node tools/intake/index.ts check --offline",
         "node node_modules/typescript/bin/tsc --noEmit",
@@ -780,7 +960,7 @@
         "python -I tools/portable/build.py",
         "python -I tools/portable/chat.py <build-folder>"
       ],
-      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation. Packaged bilingual session simulator with isolated grants, signed preview and revocation. Restart rejects stale device revisions. Simulated device controller checks membership, private view, consent and lease continuity. Simulated grant replacement and observed membership loss invalidate stale consent. One-time simulated signed probes remove temporary permissions and consume the revision. No hardware enrollment.",
+      "results": "Durable device journal, signed pairing and dispatch, bilingual simulated consent console, signed read-only local calculation and grant rotation. Packaged bilingual session simulator with isolated grants, signed preview and revocation. Restart rejects stale device revisions. Simulated device controller checks membership, private view, consent and lease continuity. Simulated grant replacement and observed membership loss invalidate stale consent. One-time simulated signed probes remove temporary permissions and consume the revision. No hardware enrollment. Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review.",
       "failures": [],
       "skipped": [
         "Physical devices, production transport and protected journal restore"
@@ -803,7 +983,8 @@
         "desktop-0144/windows.txt",
         "desktop-0147/README.md",
         "desktop-01417/README.md",
-        "desktop-01420/README.md"
+        "desktop-01420/README.md",
+        "desktop-01422/README.md"
       ],
       "rollback": "Revoke session generation and unpair affected worker.",
       "blockers": [],
@@ -817,7 +998,55 @@
         "go -C native/binding test -mod=readonly -count=1 ./...",
         "node tools/intake/parity.ts --order W19 --offline",
         "node tools/intake/compose.ts --check"
-      ]
+      ],
+      "closure": {
+        "accept": "Re-enroll under the same nickname. Exclude the replacement and stale binding. Revoke during work and deny pending operations.",
+        "negative": "device replaced under old label",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
+        "implemented": "Signed simulated enrollment, consent and scoped one-time operations Review, cancel and confirm an installation-bound simulated counter update. Consent changes or revocation invalidate review.",
+        "missingImplementation": "Durable binding and frozen multi-target preflight through replacement",
+        "missingIntegration": "Bind the device UI to authorized membership and capability epochs",
+        "missingVerification": "Re-enroll the same nickname, revoke while pending, deny stale bindings and rehearse rollback",
+        "external": "Physical targets and supported platform transport qualification remain separate.",
+        "actions": [
+          "Exercise owner continuity in desktop registration and separately qualify supported physical platforms.",
+          "Bind the device UI to authorized membership and capability epochs",
+          "Re-enroll the same nickname, revoke while pending, deny stale bindings and rehearse rollback",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate."
+        ],
+        "downstream": [
+          {
+            "order": "W20",
+            "otherPrerequisites": [
+              "W11"
+            ]
+          },
+          {
+            "order": "W42",
+            "otherPrerequisites": [
+              "W20",
+              "W46"
+            ]
+          },
+          {
+            "order": "W35",
+            "otherPrerequisites": [
+              "W30",
+              "W46"
+            ]
+          },
+          {
+            "order": "W21",
+            "otherPrerequisites": [
+              "W18",
+              "W20",
+              "W35",
+              "W42",
+              "W41"
+            ]
+          }
+        ]
+      }
     },
     "W46": {
       "order": "W46",
@@ -879,7 +1108,63 @@
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W46 --offline",
         "node tools/intake/compose.ts --check"
-      ]
+      ],
+      "closure": {
+        "accept": "Restore old snapshot and boot both sides across every handoff cut. At most one can consume, neither if proof is missing.",
+        "negative": "old host wakes after lost handoff ack",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
+        "implemented": "Anchored synthetic W05 dispatch, uncertain outcome hold and signed positive reconciliation",
+        "missingImplementation": "Protected monotonic witness, identity binding and forward recovery after interrupted transfer",
+        "missingIntegration": "Admit a trusted checkpoint before opening the profile and share the live W05 owner with the inbox and thread. Never open a second owner or sign an untrusted restored image.",
+        "missingVerification": "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
+        "external": "Independent platform storage and dual-host evidence. Keep W04-R10 and W05-R12 open.",
+        "actions": [
+          "Bind W04 identity and protected independent storage to the coordinator. Exercise handover interruptions and recovery without affirmative evidence. Keep W04-R10 and W05-R12 open.",
+          "Admit a trusted checkpoint before opening the profile and share the live W05 owner with the inbox and thread. Never open a second owner or sign an untrusted restored image.",
+          "Boot both peers across every cut, including lost acknowledgment and missing proof. Check single consumption and rollback quarantine",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate."
+        ],
+        "downstream": [
+          {
+            "order": "W32",
+            "otherPrerequisites": [
+              "W12"
+            ]
+          },
+          {
+            "order": "W09",
+            "otherPrerequisites": []
+          },
+          {
+            "order": "W42",
+            "otherPrerequisites": [
+              "W19",
+              "W20"
+            ]
+          },
+          {
+            "order": "W35",
+            "otherPrerequisites": [
+              "W19",
+              "W30"
+            ]
+          },
+          {
+            "order": "W25",
+            "otherPrerequisites": [
+              "W09",
+              "W11",
+              "W14"
+            ]
+          },
+          {
+            "order": "W36",
+            "otherPrerequisites": [
+              "W25"
+            ]
+          }
+        ]
+      }
     },
     "W07": {
       "order": "W07",
@@ -1145,7 +1430,7 @@
         "C09"
       ],
       "state": "in-progress",
-      "testedCommit": "a9014639e77323be8d0eeee9a1be7678a6220bff",
+      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
       "commands": [
         "node --test acceptance/W30.test.mjs",
         "node tools/intake/parity.ts --order W30 --offline",
@@ -1155,7 +1440,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node --test \"acceptance/W30*.test.mjs\""
       ],
-      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches. Distinct accessible names passed in packaged team controls. Explicit prompt append preserved existing draft. Narrow sidebar releases composer focus after explicit draft insertion. Transport failure discards partial response. Explicit stop keeps it marked interrupted. Renderer commands cannot answer worker challenges. Recovered an older private group message after restart with no inherited selection.",
+      "results": "Five Windows tests. Scoped drafts, cursor, attachment metadata, progress serialization and last 50 indexed reads. Desktop command palette for controlled reports. Bilingual task history, scoped filtering, restart and verified reopen integrated in Windows 0.8.5-dev. Windows packaged chat, streaming, branching, restart, Qwen and Llama per-bot selection through local Ollama. Fifty-turn desktop pages, cross-page retry, multi-file text review and packaged Markdown discussion. Labelled content-only JSON transfer, bounded to 10,000 messages and 4 MiB. Four-turn packaged round trip passed. Windows 0.13.2-dev passed five packaged launches and 150 regression tests. Corrected an assignment and resumed on explicit confirmation after relaunch. Earlier 0.13.1-dev verifies bot versions, pause and restoration, 43 templates in source, local planning, Council and saved workflows. Model quality limitations recorded separately. Windows 0.13.7-dev passed all five local launches, including a separate saved roster, paused member exclusion, correction sharing and literal number comparison. Council invented a price. The packaged flow passed but quality failed. Windows portable chat export and import passed with generated paths on a disposable profile. Manual chooser and assistive technology qualification remain open. Windows 0.14.3 returned 95.00 for the approved sample after a 15.00 model error. Bilingual CSV preview flags conflicting amounts. Delegation rechecks live approval, ancestor credentials, registry and expiry before transport. Per-conversation history limits in the packaged UI and authenticated opaque provider selections in local service tests. Packaged verified total and expandable unverified proposal passed five launches. Distinct accessible names passed in packaged team controls. Explicit prompt append preserved existing draft. Narrow sidebar releases composer focus after explicit draft insertion. Transport failure discards partial response. Explicit stop keeps it marked interrupted. Renderer commands cannot answer worker challenges. Recovered an older private group message after restart with no inherited selection. Switch review language without reselecting documents, preserving the original thread guard.",
       "failures": [
         "Stale phase and competing writer regression corrected",
         "Package exceeded report target in first run. Repeat passed. Performance qualification open.",
@@ -1224,7 +1509,9 @@
         "desktop-01410/README.md",
         "desktop-01412/README.md",
         "desktop-01416/README.md",
-        "desktop-01420/README.md"
+        "desktop-01420/README.md",
+        "desktop-01421/README.md",
+        "desktop-01422/README.md"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],
@@ -1236,7 +1523,86 @@
         "node --test \"acceptance/*.test.mjs\"",
         "node tools/intake/parity.ts --order W30 --offline",
         "node tools/intake/compose.ts --check"
-      ]
+      ],
+      "closure": {
+        "accept": "Switch from Arabic to English halfway through an upload, resume at seq 12 and retain one attachment and original thread.",
+        "negative": "controller offline during correction",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
+        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard.",
+        "missingImplementation": "Recover pending attachment and correction state at a durable cursor",
+        "missingIntegration": "Connect the sequence-aware W30 cursor and document selection to the same shell conversation",
+        "missingVerification": "Switch Arabic to English mid-transfer, interrupt and resume at sequence 12. Verify one attachment, original thread, offline correction, rollback and keyboard behavior",
+        "external": "Human assistive-technology and native picker checks, additional platform and P3 evidence.",
+        "actions": [
+          "Qualify native picker behavior, pagination and assistive technologies. Extend document evidence checks.",
+          "Connect the sequence-aware W30 cursor and document selection to the same shell conversation",
+          "Switch Arabic to English mid-transfer, interrupt and resume at sequence 12. Verify one attachment, original thread, offline correction, rollback and keyboard behavior",
+          "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate."
+        ],
+        "downstream": [
+          {
+            "order": "W10",
+            "otherPrerequisites": [
+              "W09"
+            ]
+          },
+          {
+            "order": "W14",
+            "otherPrerequisites": [
+              "W11",
+              "W13"
+            ]
+          },
+          {
+            "order": "W18",
+            "otherPrerequisites": [
+              "W11"
+            ]
+          },
+          {
+            "order": "W31",
+            "otherPrerequisites": [
+              "W11"
+            ]
+          },
+          {
+            "order": "W35",
+            "otherPrerequisites": [
+              "W19",
+              "W46"
+            ]
+          },
+          {
+            "order": "W41",
+            "otherPrerequisites": [
+              "W20",
+              "W31"
+            ]
+          },
+          {
+            "order": "W26",
+            "otherPrerequisites": [
+              "W12",
+              "W23"
+            ]
+          },
+          {
+            "order": "W44",
+            "otherPrerequisites": [
+              "W31",
+              "W38",
+              "W39",
+              "W41",
+              "W43",
+              "W35",
+              "W21",
+              "W24",
+              "W36",
+              "W40"
+            ]
+          }
+        ]
+      }
     },
     "W42": {
       "order": "W42",

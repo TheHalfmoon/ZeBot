@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.22-dev
+
+Branch codex/zebot-engineering, PR 1. [Application 14a3b6c8](desktop-01422/README.md) passed the five packaged workflows after the [0.14.21 streaming observation failure](desktop-01421/README.md). The document answer omitted one digit despite the correct source warning. Require an exact answer in the next build. Test revision b3694d47 adds W13 bilingual verification. Reproduce via python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory>. [Six order checklists](status.json) include the original conditions, missing evidence and downstream dependencies. None of the other blocked orders has all prerequisites. Preserve existing gates.
+
 # W46 synthetic owner recovery · e9bbae89
 
 Branch codex/zebot-engineering, PR 1. [Dispatch and settlement](desktop-01420/witness/README.md) use W05 and an independent synthetic witness. Preserve the pending receipt after any uncertain outcome. Follow [the coordinator contract](../../../packages/fencing/README.md) for independent lookup and signed settlement. Continue protected W04 binding, interruption and handover tests alongside the five other [active orders](status.json). The packaged application remains [0.14.20-dev](desktop-01420/README.md). Gate B and Gate C remain held and NB12 stays deferred.
