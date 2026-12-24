@@ -213,3 +213,22 @@ test('PE11 stale preparation requires fresh proof and preflight cannot extend a 
   assert.deepEqual(api.poll(),[])
   assert.equal(api.status(rule.id).slots[0].state,'missed')
 })
+
+test('AV3-27 paused schedule retains the missed lock on fresh preparation without rearming',t=>{
+  const f=fixture(t)
+  const proof=f.api.prepare({...rule,lockedReason:'train'})
+  f.api.commit(proof,'first')
+  f.api.status(rule.id)
+  f.api.pause(rule.id)
+  f.env.now=due+65000
+  f.reopen()
+  assert.deepEqual(f.api.poll(),[])
+  const next=f.api.prepare({...rule,revision:2,date:'2026-11-02',time:'03:30'})
+  assert.equal(next.due,Date.parse('2026-11-02T08:30Z'))
+  f.reopen()
+  const state=f.api.status(rule.id)
+  assert.equal(state.state,'prepared')
+  assert.deepEqual(state.slots,[{slot:'morning:2026-11-01:0',due,state:'missed',reason:'train'}])
+  f.env.now=next.due
+  assert.deepEqual(f.api.poll(),[])
+})

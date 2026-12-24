@@ -167,9 +167,9 @@ export function openSchedules(input:Options){
       return transaction((s,now)=>{
         const prior=s.tasks.find(t=>t.rule.id===rule.id)
         const refresh=prior?.state==='prepared'&&isDeepStrictEqual(rule,prior.rule)
-        // Prepared work is never consumed by poll. Only a fresh request can
+        // Prepared and paused work is never consumed by poll. Only a fresh request can
         // retire its expired recurring slot, without activating the next one.
-        if(prior?.state==='prepared'&&prior.rule.repeat!=='once'){
+        if((prior?.state==='prepared'||prior?.state==='paused')&&prior.rule.repeat!=='once'){
           for(let n=0;prior.next!==null&&n<366;n++){
             const locked=fixed(prior)
             if(now<prior.next+(locked?.windowMs??prior.rule.windowMs))break

@@ -13,7 +13,7 @@ type Owner={now:()=>number,permit:(id:string)=>boolean,microphone:(id:string)=>s
   inhibit:(id:string)=>void,silence:(id:string)=>void}
 type Preview={kind:'preview',target:string}
 type Capture={controller:AbortController,mic:string,start:number,timer:ReturnType<typeof setTimeout>}
-type Slot={capture?:Capture,result?:Preview,mic?:string,hold?:{ticket:string,time:number}}
+type Slot={generation?:symbol,capture?:Capture,result?:Preview,mic?:string,hold?:{ticket:string,time:number}}
 function denied():never{throw Error('Voice unavailable')}
 const limit=5*60*1000
 function phrase(text:string){
@@ -43,6 +43,7 @@ export function voiceSeats(owner:Owner){
     // Fence every seat before releasing input, including reentrant callbacks.
     for(const [id,slot] of entries){
       tickets[id]=randomUUID()
+      slot.generation=Symbol()
       slot.hold={ticket:tickets[id],time:Infinity}
     }
     let missed=false
@@ -68,6 +69,14 @@ export function voiceSeats(owner:Owner){
     function hardwareStop(){return stop(new Map([[id,slot]]))[id]!}
     return {
       hardwareStop,
+      dispatchGuard(){
+        const generation=slot.generation
+        function check(){
+          if(owner.permit(id)!==true||failed||slot.hold||generation!==slot.generation)denied()
+        }
+        check()
+        return check
+      },
       handback(ticket:string){
         const h=slot.hold
         if(!h||h.ticket!==ticket||now()-h.time<3000||owner.permit(id)!==true||slot.hold!==h)denied()

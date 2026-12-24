@@ -479,6 +479,37 @@
       time.min='1969-12-31T00:00'
       time.max='9999-12-31T23:59'
       time.value=wallMinute(item?.dueAt??Date.now()+3600000)
+      const shifts=add(dialog,'div','','follow-bar')
+      const day=button(shifts,'followDay',()=>advance(1),'',tr('Add one day','إضافة يوم'))
+      const week=button(shifts,'followWeek',()=>advance(7),'',tr('Add one week','إضافة أسبوع'))
+      const feedback=add(dialog,'small','followDateStatus')
+      feedback.setAttribute('role','status')
+      time.setAttribute('aria-describedby','followDateStatus')
+      time.oninput=()=>{feedback.textContent=''}
+      function advance(days){
+        const value=time.value
+        if(!time.validity.valid||!Number.isFinite(deadline(value))){
+          feedback.textContent=tr('Enter a valid local date and time first.','أدخل تاريخًا ووقتًا محليين صالحين أولًا.')
+          return
+        }
+        // Advance calendar fields without applying a zone offset. Round-trip
+        // through deadline before changing the input to reject skipped minutes.
+        const calendar=new Date(value+'Z')
+        calendar.setUTCDate(calendar.getUTCDate()+days)
+        const candidate=calendar.toISOString().slice(0,16)
+        const due=deadline(candidate)
+        if(calendar.getUTCFullYear()>9999||due<0||due>=Date.UTC(9999,11,31)){
+          feedback.textContent=tr('Date unchanged. Choose an earlier date.','لم يتغير الموعد. اختر تاريخًا أسبق.')
+          return
+        }
+        if(!Number.isFinite(due)){
+          feedback.textContent=tr('That local time does not exist on the new date. Date unchanged. Choose another time.',
+            'هذا الوقت المحلي غير موجود في التاريخ الجديد. لم يتغير الموعد. اختر وقتًا آخر.')
+          return
+        }
+        time.value=candidate
+        feedback.textContent=tr('New due date · ','الموعد الجديد · ')+date.format(due)+tr(' · Unsaved',' · غير محفوظ')
+      }
       const phase=field(tr('Status','الحالة'),'select','followPhase','')
       for(const [value,label] of Object.entries(phases))phase.add(new Option(label,value))
       phase.value=item?.phase??'waiting'
@@ -490,7 +521,7 @@
           note.textContent=tr('Enter a task and a valid date.','أدخل مهمة وتاريخًا صالحًا.')
           return
         }
-        const inputs=[save,title,time,phase,$('followBack'),$('followClose')]
+        const inputs=[save,title,time,day,week,phase,$('followBack'),$('followClose')]
         for(const input of inputs)input.disabled=true
         const status=phase.value
         const ok=await act({op:'followUp',id,expected:item?.version??0,title:title.value.trim(),dueAt,phase:status})

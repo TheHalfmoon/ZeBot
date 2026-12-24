@@ -1,3 +1,7 @@
+# Windows 0.14.47-dev · task editing and interrupted input
+
+[40 focused tests](desktop-01447/focused.txt) passed. W09 controller and W20 Stop replay passed independent review. Build python -I tools/portable/build.py and run python -I tools/portable/chat.py PACKAGE --follow-ups. Repeat detached suite before changing gates. Mobile review changes remain separate.
+
 # Windows 0.14.46-dev · Connection Center and restore
 
 At 7c6d69c2f4053d37fd4bea94d55fbc6d024c1517 the [clean suite](desktop-01446/qualified.txt) passed 602 tests. [W14](evidence/W14/README.md) and [W32](evidence/W32/README.md) passed independent local synthetic review. Active work includes W20, W09, W35, W15, W23, W33. Start with status.json and the locked inputs. Reproduce with the commands in desktop-01444/README.md. Preserve W04-R10 and W05-R12. No production, live account or native qualification.
