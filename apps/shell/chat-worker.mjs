@@ -25,7 +25,7 @@ function authorize(){
   })
 }
 const connection=desktopConnection()
-let team,memories,devices,deviceRevision
+let team,memories,devices,deviceRevision,pendingCounter
 let revision=randomUUID(),terminal
 const chat=controller(process.argv[2],event=>{
   if(event.state){
@@ -54,24 +54,53 @@ async function execute({id,command}){
         process.send?.({id,error:'STALE'})
         return
       }
+      // Keep the signed challenge private to this worker and focus. Only
+      // the original device revision can confirm. A change cancels review.
+      if(pendingCounter&&pendingCounter.focus!==revision){
+        pendingCounter=undefined
+        deviceRevision=randomUUID()
+        if(request.op!=='list')return process.send?.({id,error:'STALE'})
+      }
       if(request?.op!=='list'){
         const {op,name,id:peer,scope,allow}=request
-        if(op==='register'&&devices.list().length<12)devices.register(name)
-        else if(op==='consent')devices.consent(peer,scope,allow)
+        if(op==='reviewCounter'&&!pendingCounter&&scope==='bell'){
+          // Reuse the simulator's installation-bound signed proof and grant.
+          const finish=devices.prepare(peer,scope)
+          const {fingerprint,bells}=devices.list().find(item=>item.id===peer)
+          pendingCounter={focus:revision,finish,view:{id:peer,scope,fingerprint,bells}}
+        }else if(op==='confirmCounter'||op==='cancelCounter'){
+          const pending=pendingCounter
+          if(!pending||peer!==pending.view.id||scope!==pending.view.scope)throw Error('Invalid review')
+          pendingCounter=undefined
+          deviceRevision=randomUUID()
+          if(op==='confirmCounter'){
+            if(!await authorize()||command.revision!==revision)return process.send?.({id,error:'DENIED'})
+            const row=pending.finish()
+            receipt={scope,id:peer,fingerprint:row.fingerprint,bells:row.bells}
+          }
+        }else if(op==='register'&&!pendingCounter&&devices.list().length<12)devices.register(name)
+        else if(op==='consent'){
+          devices.consent(peer,scope,allow)
+          pendingCounter=undefined
+        }
+        else if(op==='revoke'){
+          devices.revoke(peer)
+          pendingCounter=undefined
+        }
+        else if(pendingCounter)throw Error('Review pending')
         else if(op==='testOnce'){
           // Consume the intent even if signing or delivery fails.
           deviceRevision=randomUUID()
           const {preview}=devices.testOnce(peer,scope)
           const row=devices.list().find(item=>item.id===peer)
           receipt={scope,id:peer,fingerprint:row.fingerprint,bells:row.bells,display:preview?.display,once:true}
-        }else if(op==='probe'){
+        }else if(op==='probe'&&scope!=='bell'){
           const row=devices.probe(peer,scope)
           receipt={scope,id:peer,fingerprint:row.fingerprint,bells:row.bells,display:row.preview?.display}
-        }else if(op==='revoke')devices.revoke(peer)
-        else throw Error('Unsupported device request')
+        }else throw Error('Unsupported device request')
         deviceRevision=randomUUID()
       }
-      process.send?.({id,value:{items:devices.list(),revision:deviceRevision,receipt}})
+      process.send?.({id,value:{items:devices.list(),revision:deviceRevision,receipt,pending:pendingCounter?.view}})
       return
     }
     if(command?.op==='team'||command?.op==='memory'){

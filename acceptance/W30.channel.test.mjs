@@ -128,6 +128,56 @@ test('W19 simulated device grants expire on worker restart even when the device 
   assert.equal((await devices({...revoke,revision:next.revision})).value.items.length,0)
 })
 
+test('W19 reviewed counter targets only its original installation and exact active grant',async t=>{
+  const {launch,send}=fixture(t)
+  await launch()
+  const revision=(await send('state')).value.revision
+  const call=command=>send('devices',revision,{command})
+  let state=(await call({op:'list'})).value
+  const step=async(op,fields={})=>{
+    const frame=await call({op,...fields,revision:state.revision})
+    assert.ok(frame.value,frame.error)
+    state=frame.value
+  }
+  await step('register',{name:'Tablet'})
+  const {id,fingerprint}=state.items[0]
+  const target={scope:'bell',id}
+  await step('consent',{...target,allow:true})
+  assert.ok((await call({op:'probe',...target,revision:state.revision})).error)
+  await step('reviewCounter',target)
+  assert.deepEqual(state.pending,{...target,fingerprint,bells:0})
+  const old={op:'confirmCounter',...target,revision:state.revision}
+  assert.ok((await call({...old,id:'2'})).error)
+  assert.ok((await call({...old,scope:'status'})).error)
+  await step('cancelCounter',target)
+  assert.equal(state.items[0].bells,0)
+  assert.equal((await call(old)).error,'STALE')
+  await step('reviewCounter',target)
+  await step('consent',{...target,allow:false})
+  assert.equal(state.pending,undefined)
+  await step('consent',{...target,allow:true})
+  assert.ok((await call({...old,revision:state.revision})).error)
+  await step('reviewCounter',target)
+  const replay={...old,revision:state.revision}
+  await step('confirmCounter',target)
+  assert.equal(state.receipt.bells,1)
+  assert.equal((await call(replay)).error,'STALE')
+  await step('reviewCounter',target)
+  assert.equal(state.pending.bells,1)
+  const revoked={...old,revision:state.revision}
+  await step('revoke',{id})
+  await step('register',{name:'Tablet'})
+  const replacement=state.items[0]
+  assert.notEqual(replacement.fingerprint,fingerprint)
+  assert.equal(replacement.bells,0)
+  assert.deepEqual(replacement.permissions,[])
+  assert.equal(state.pending,undefined)
+  assert.equal((await call(revoked)).error,'STALE')
+  assert.ok((await call({...revoked,id:replacement.id,revision:state.revision})).error)
+  await step('list')
+  assert.equal(state.items[0].bells,0)
+})
+
 test('W30 renderer payloads cannot authorize local discovery or block unrelated state reads',{timeout:30000},async t=>{
   const received=Promise.withResolvers()
   const {launch,send}=fixture(t,(worker,nonce)=>{

@@ -373,12 +373,20 @@
           const evidence=add(result,'div','connectionEvidence','studio-content',lines.join('\n'))
           evidence.dir='ltr'
           evidence.tabIndex=0
-          offerDraft('connectionAddEvidence',lines.join('\n'))
+          add(result,'small','','',tr('Add the source rows to ask about this invoice.','أضف بنود المصدر لطرح سؤال حول هذه الفاتورة.'))
+          offerDraft('connectionAddEvidence',invoiceDraft({fixture:sample,currency:'SAR',scale:2,rows:reply.source.rows}))
         }else result.textContent=tr('No matching total. Check tools and retry.','لا توجد نتيجة مطابقة. افحص الأدوات ثم أعد المحاولة.')
       }
       controls()
     }
     void request('status')
+  }
+  // One exact source representation for W06 attachments and W13 tool evidence.
+  // The owner rechecks the fixture independently before answering a net question.
+  function invoiceDraft(doc){
+    const amount=value=>(value/10**doc.scale).toFixed(doc.scale)
+    return [doc.fixture+'.json · '+doc.currency,tr('Invoice | Gross | Discount','الفاتورة | الإجمالي | الخصم'),
+      ...doc.rows.map(([invoice,gross,discount])=>[invoice,amount(gross),amount(discount)].join(' | '))].join('\n')
   }
   function attachmentMenu(){
     modal(tr('Add invoice data','إضافة بيانات فاتورة'))
@@ -394,10 +402,7 @@
         const doc=await window.localReport[action]()
         if(!dialog.open||!hint.isConnected||doc?.dismissed||state.current.id!==original)return
         if(!doc?.rows)throw Error('Unsupported')
-        const amount=value=>(value/10**doc.scale).toFixed(doc.scale)
-        const lines=[doc.fixture+'.json · '+doc.currency,tr('Invoice | Gross | Discount','الفاتورة | الإجمالي | الخصم'),
-          ...doc.rows.map(([invoice,gross,discount])=>[invoice,amount(gross),amount(discount)].join(' | '))]
-        appendDraft(lines.join('\n'),hint)
+        appendDraft(invoiceDraft(doc),hint)
       }catch{hint.textContent=tr('Select an unchanged sample invoice.','اختر ملف فاتورة تجريبية غير معدّل.')}
       finally{pending=false}
     }

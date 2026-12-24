@@ -29,6 +29,8 @@ module.exports=async function(view,folder,phase){
       rosterReady:get('teamGroups')?.open&&!get('teamGroups').inert&&get('teamShelf').dataset.loaded==='true',teams:get('teamShelf')?.textContent,
       savedNotice:get('teamNotice')?.textContent,library:get('teamLibrary')?.textContent,task:get('teamTask')?.value,
       deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
+      bellReady:get('deviceList')?.querySelector('.device-test-bell')?.disabled===false,
+      counterReview:get('deviceCounterReview')?.textContent,
       previewReady:get('deviceList')?.querySelector('.device-test-preview')?.disabled===false,
       ready:!!get('chatPrompt').placeholder&&!get('chatPrompt').disabled,
       title:get('chatTitle').textContent,model:get('chatModel').title,
@@ -122,6 +124,19 @@ module.exports=async function(view,folder,phase){
   async function turn(step,text,{stop=false,retry=false}={}){
     const before=await state()
     const started=Date.now()
+    // A short streamed response may finish between two IPC polls. Observe
+    // text in the actual streaming element, never the final transcript.
+    if(step==='knowledge')await dom(()=>{
+      const messages=document.getElementById('chatMessages')
+      const observer=new MutationObserver(()=>{
+        const text=messages.querySelector('#chatStream')?.textContent
+        if(!text?.trim())return
+        messages.dataset.firstDelta=text
+        observer.disconnect()
+      })
+      delete messages.dataset.firstDelta
+      observer.observe(messages,{childList:true,subtree:true,characterData:true})
+    })
     if(retry)await click('#chatMessages article:last-child .z-mutate:not(.z-icon)')
     else{
       await fill('chatPrompt',text)
@@ -129,12 +144,13 @@ module.exports=async function(view,folder,phase){
     }
     const visible=await wait(step,s=>s.stream?.trim() || (s.ready && (retry?s.threads>before.threads:s.count>before.count)),330000)
     const firstTextMs=Date.now()-started
-    const partial=visible.stream
+    const partial=visible.stream?.trim()?visible.stream:step==='knowledge'?
+      await dom(()=>document.getElementById('chatMessages').dataset.firstDelta):null
     if(stop){
       if(!partial)throw Error('Generation ended before stop')
       await click('#chatStop')
     }
-    if(step==='knowledge'&&partial)record('streaming',{partial,firstTextMs,image:await capture('stream')})
+    if(step==='knowledge'&&partial)record('streaming',{partial,firstTextMs,...(visible.stream?.trim()?{image:await capture('stream')}:{observedBy:'DOM mutation'})})
     const after=await wait(step,s=>s.ready&&s.stream===null,stop?15000:330000)
     const rows=await transcript()
     const last=rows.at(-1)
@@ -633,7 +649,7 @@ module.exports=async function(view,folder,phase){
       await expect('connected')
       await click('#connectionAddEvidence')
       if(!await dom(text=>document.getElementById('chatPrompt').value==='Review this sample\n\n'+text+'\n'&&
-        document.activeElement?.id==='chatPrompt',evidence))throw Error('Evidence draft mismatch')
+        document.activeElement?.id==='chatPrompt',['report-02.json · SAR','Invoice | Gross | Discount','C | 110.10 | 10.05','D | 22.00 | 2.00','E | 5.00 | 5.00'].join('\n')))throw Error('Evidence draft mismatch')
       record('checked rows appended without sending')
       await fill('chatPrompt','Review this sample')
       await click('#chatMenu')
@@ -685,11 +701,32 @@ module.exports=async function(view,folder,phase){
         record('signed simulated preview',{receipt:receipt.deviceStatus,image:await capture('device')})
         await click('.device-preview')
         await wait('permission removed',s=>s.deviceCount===1&&!s.previewReady)
+        await click('.device-bell')
+        await wait('counter granted',s=>s.bellReady)
+        await click('.device-test-bell')
+        const review=await wait('counter confirmation',s=>s.counterReview?.includes('Test tablet')&&s.counterReview.includes('0 → 1'))
+        if(!await dom(()=>document.activeElement?.id==='deviceCancel'))throw Error('Unsafe review focus')
+        await click('#deviceCancel')
+        await wait('no increment',s=>s.bellReady&&s.deviceStatus.includes('Counter unchanged'))
+        await click('.device-test-bell')
+        await wait('same counter',s=>s.counterReview===review.counterReview)
+        await click('#deviceConfirm')
+        await wait('one increment',s=>s.bellReady&&s.deviceStatus.includes('Signed simulation passed')&&s.deviceStatus.endsWith(' · 1'))
+        await click('.device-test-bell')
+        await wait('pending second increment',s=>s.counterReview?.includes('1 → 2'))
+        record('counter confirmation and cancellation',{image:await capture('counter')})
         await click('.device-revoke')
         await wait('device revoked',s=>s.deviceCount===0)
-        await fill('deviceName','Session only')
+        await fill('deviceName','Test tablet')
         await click('#devicePair')
-        await wait('temporary enrollment',s=>s.deviceCount===1)
+        await wait('replacement enrollment',s=>s.deviceCount===1&&!s.bellReady&&!s.previewReady&&!s.counterReview)
+        if(!await dom(previous=>{
+          const card=document.querySelector('#deviceList article')
+          const fingerprint=card.querySelector('small').textContent.split(' · ')[0]
+          return fingerprint&&!previous.includes(fingerprint)&&card.textContent.includes('Counter 0')&&
+            !card.querySelector('[aria-pressed="true"]')&&!document.getElementById('deviceConfirm')
+        },review.counterReview))throw Error('Replacement inherited the prior device')
+        record('same-name replacement has new identity and no grants')
       }else record('simulated registrations cleared')
       await click('#deviceClose')
     }

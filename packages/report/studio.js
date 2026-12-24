@@ -42,7 +42,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     const refresh=button(panel,'deviceReload',()=>request({op:'list'}),'',tr('Reload devices','إعادة تحميل الأجهزة'))
     const labels={status:tr('Read status','قراءة الحالة'),bell:tr('Increment test counter','زيادة عداد الاختبار'),preview:tr('Preview sample invoice','معاينة فاتورة تجريبية')}
     let revision,busy=false
-    function draw(items){
+    function draw(items,pending){
       list.replaceChildren()
       for(const item of items){
         const card=add(list,'article')
@@ -55,16 +55,25 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
           add(row,'span','','',label+' · '+(granted?tr('Allowed','مسموح'):tr('Off','معطّل')))
           const toggle=button(row,'',()=>request({op:'consent',id:item.id,scope,allow:!granted}),
             'device-'+scope,granted?tr('Remove','إزالة'):tr('Allow','سماح'))
+          toggle.disabled=!!pending&&!(item.id===pending.id&&scope===pending.scope)
           toggle.setAttribute('aria-pressed',String(granted))
           toggle.setAttribute('aria-label',[identity,label,tr('Permission','إذن')].join(' · '))
           const once=button(row,'',()=>request({op:'testOnce',id:item.id,scope}),
             'device-once-'+scope,tr('Test once','اختبار لمرة واحدة'))
-          once.hidden=granted
+          once.hidden=granted||!!pending
           once.setAttribute('aria-label',[once.textContent,identity,label].join(' · '))
-          const test=button(row,'',()=>request({op:'probe',id:item.id,scope}),
-            'device-test-'+scope,tr('Test','اختبار'))
-          test.hidden=test.disabled=!granted
+          const test=button(row,'',()=>request({op:scope==='bell'?'reviewCounter':'probe',id:item.id,scope}),
+            'device-test-'+scope,scope==='bell'?tr('Review test','مراجعة الاختبار'):tr('Test','اختبار'))
+          test.hidden=test.disabled=!granted||!!pending
           test.setAttribute('aria-label',[identity,label,test.textContent].join(' · '))
+          if(pending&&item.id===pending.id&&scope===pending.scope){
+            const desc=add(card,'p','deviceCounterReview','',identity+' · '+tr('Counter ','العداد ')+pending.bells+' → '+(pending.bells+1))
+            desc.dir='auto'
+            const actions=add(card,'div','','z-row')
+            const cancel=button(actions,'deviceCancel',()=>request({op:'cancelCounter',id:item.id,scope}),'',tr('Cancel test','إلغاء الاختبار'))
+            const confirm=button(actions,'deviceConfirm',()=>request({op:'confirmCounter',id:item.id,scope}),'z-primary',tr('Increment once','زيادة لمرة واحدة'))
+            for(const action of [cancel,confirm])action.setAttribute('aria-describedby',desc.id)
+          }
         }
         const revoke=button(card,'',()=>request({op:'revoke',id:item.id}),'z-danger device-revoke',tr('Revoke device','إلغاء تسجيل الجهاز'))
         revoke.ariaLabel=revoke.textContent+' · '+identity
@@ -79,12 +88,14 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         if(!panel.isConnected||!dialog.open)return
         revision=result.revision
         if(command.op==='register')name.value=''
-        draw(result.items)
+        draw(result.items,result.pending)
         const receipt=result.receipt
         status.textContent=receipt?[tr('Signed simulation passed','نجحت المحاكاة الموقعة'),'#'+receipt.id,receipt.fingerprint,labels[receipt.scope],receipt.display??(receipt.scope==='bell'?receipt.bells:tr('Available','متاح'))].join(' · ')+(receipt.once?tr(' · Access off',' · الإذن معطّل'):''):
+          result.pending?tr('Review the device before confirming. Revoking a device cancels this test.','راجع الجهاز قبل التأكيد. إلغاء تسجيل أي جهاز يلغي الاختبار.'):
+          command.op==='cancelCounter'?tr('Test cancelled. Counter unchanged.','أُلغي الاختبار دون تغيير العداد.'):
           command.op==='consent'?'#'+command.id+' · '+labels[command.scope]+' · '+(command.allow?tr('Allowed','مسموح'):tr('Off','معطّل')):
           result.items.length?tr('Registered devices · ','الأجهزة المسجلة · ')+result.items.length:tr('No simulated devices','لا توجد أجهزة محاكاة')
-        pair.disabled=result.items.length>=12
+        pair.disabled=!!result.pending||result.items.length>=12
         refresh.hidden=true
       }catch(error){
         if(/STALE|OFFLINE|DENIED/.test(error.message)){
@@ -100,7 +111,11 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         refresh.hidden=false
         list.replaceChildren()
         pair.disabled=true
-      }finally{panel.inert=false;busy=false}
+      }finally{
+        panel.inert=false
+        busy=false
+        if(command.op==='reviewCounter'&&dialog.open&&panel.isConnected)list.querySelector('#deviceCancel')?.focus()
+      }
     }
     void request({op:'list'})
   }
