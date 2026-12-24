@@ -30,6 +30,7 @@ module.exports=async function(view,folder,phase){
       savedNotice:get('teamNotice')?.textContent,library:get('teamLibrary')?.textContent,task:get('teamTask')?.value,
       deviceStatus:get('deviceStatus')?.textContent,deviceCount:get('deviceList')?.childElementCount,
       bellReady:get('deviceList')?.querySelector('.device-test-bell')?.disabled===false,
+      counterChoices:get('deviceList')?.querySelectorAll('.device-counter-select').length,
       counterReview:get('deviceCounterReview')?.textContent,
       previewReady:get('deviceList')?.querySelector('.device-test-preview')?.disabled===false,
       ready:!!get('chatPrompt').placeholder&&!get('chatPrompt').disabled,
@@ -39,7 +40,7 @@ module.exports=async function(view,folder,phase){
       count:get('chatMessages').childElementCount,threads:get('chatThreads').querySelectorAll('button').length,
       info:get('chatModelInfo')?.textContent,scanned:get('chatRefresh')?.disabled===false,
       apply:get('chatApply')?.disabled===false,dialog:get('chatDialog').open,
-      team:get('teamStatus')?.dataset.running,teamRev:get('teamStatus')?.dataset.revision,recover:get('teamRecovery')?.hidden===false,answer:get('teamAnswer')?.textContent,
+      teamFailure:get('teamStatus')?.dataset.failure,team:get('teamStatus')?.dataset.running,teamRev:get('teamStatus')?.dataset.revision,recover:get('teamRecovery')?.hidden===false,answer:get('teamAnswer')?.textContent,
       recent:get('teamRecent')?.querySelectorAll('button').length,
       strategy:get('teamStrategy')?.value,canStart:get('teamStart')?.disabled===false,
       memory:get('memoryItems')?.textContent,editable:get('memoryText')?.disabled===false,
@@ -192,7 +193,8 @@ module.exports=async function(view,folder,phase){
       const start=Date.now()
       await click('#teamStart')
       await wait(strategy+' dispatch',s=>s.team==='true')
-      const {answer}=await wait(strategy+' completion',s=>s.team==='false',900000)
+      const {answer,teamFailure}=await wait(strategy+' completion',s=>s.team==='false',900000)
+      if(teamFailure||!answer)throw Error(strategy+' failed before verification · '+(teamFailure||'EMPTY'))
       const elapsedMs=Date.now()-start
       const steps=await teamSteps()
       const expected=17+25
@@ -775,6 +777,26 @@ module.exports=async function(view,folder,phase){
             !card.querySelector('[aria-pressed="true"]')&&!document.getElementById('deviceConfirm')
         },review.counterReview))throw Error('Replacement inherited the prior device')
         record('same-name replacement has new identity and no grants')
+        await click('.device-bell')
+        await wait('replacement explicitly granted',s=>s.bellReady)
+        await fill('deviceName','Test notebook')
+        await click('#devicePair')
+        await wait('second registration',s=>s.deviceCount===2)
+        await dom(()=>{
+          const card=[...document.querySelectorAll('#deviceList article')].find(el=>el.textContent.includes('Test notebook'))
+          card.querySelector('.device-bell').click()
+        })
+        await wait('two eligible counters',s=>s.counterChoices===2)
+        await click('#deviceList article:nth-last-child(2) .device-counter-select')
+        await click('#deviceList article:last-child .device-counter-select')
+        await click('#deviceReviewSelected')
+        await wait('review two devices',s=>s.counterReview?.includes('Test tablet')&&s.counterReview.includes('Test notebook'))
+        record('two simulated targets reviewed',{image:await capture('batch-review')})
+        await click('#deviceConfirm')
+        await wait('two signed counter updates',s=>s.deviceStatus?.startsWith('Counters updated')&&s.counterChoices===2)
+        if(!await dom(()=>[...document.querySelectorAll('#deviceList article>small')].filter(el=>el.textContent.endsWith('Counter 1')).length===2))
+          throw Error('Counter batch mismatch')
+        record('each selected counter incremented once',{image:await capture('batch-result')})
       }else record('simulated registrations cleared')
       await click('#deviceClose')
     }

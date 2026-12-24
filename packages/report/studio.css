@@ -25,7 +25,7 @@
 #chatDialog #teamMembers label{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;margin:0;border:1px solid var(--line);cursor:pointer}
 #teamMembers label:has(:checked){background:var(--result);border-color:var(--accent)!important}
 #chatDialog #teamMembers small{font-weight:400;margin:0}
-#chatDialog #teamMembers input{width:18px;height:18px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--accent)}
+#chatDialog #deviceList .device-counter-select,#chatDialog #teamMembers input{width:18px;height:18px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--accent)}
 #teamSteps{list-style:none;margin:0;padding:0}
 #teamSteps li,#memoryItems article,#documentList article,#teamFinal{margin-top:12px;border-radius:13px;padding:14px;border:1px solid var(--line)}
 #teamSteps bdi,#documentList bdi{font-weight:600}

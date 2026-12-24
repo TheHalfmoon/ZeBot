@@ -113,7 +113,7 @@ function bind(workspace:string,access:Omit<Access,'key'>){
     if (!result.ok || result.identity.workspace!==workspace || !isId(result.session.generation) ||
         !ring.lookup(result.session.applicationKeyRef,result.identity.principal).ok) return
     const {principal,epoch,generation}=result.session
-    return {...result.identity,scope:JSON.stringify([principal,epoch,generation])}
+    return {...result.identity,channel:result.session.channel,scope:JSON.stringify([principal,epoch,generation])}
   }
 }
 
@@ -457,4 +457,43 @@ export function desktopProviderEditor(db:DatabaseSync,workspace:string,access:Ac
     }
     throw Error('Denied')
   }
+}
+
+// Trusted desktop owner only. Profiles and paths come from its approved
+// assignment, never from a renderer. Resolve the same IDs and saved choices
+// as desktopProviderEditor. No profile may supply an alternate route.
+export function desktopProviderTeam(db:DatabaseSync,workspace:string,access:Access,
+  store:{providerIdentity:(id:string)=>string},profiles:Omit<Bot,'selection'>[]){
+  const bots=structuredClone(profiles)
+  const ids=new Map(bots.map(p=>[p.id,store.providerIdentity(p.id)]))
+  const originals=new Map([...ids].map(([id,key])=>[key,id]))
+  if(ids.size!==bots.length||originals.size!==bots.length)throw Error('Ambiguous bot')
+  function resolve(id:string){
+    const key=ids.get(id)
+    if(!key||store.providerIdentity(id)!==key)throw Error('Unknown bot')
+    return key
+  }
+  const actor=bind(workspace,access)()
+  if(!actor||actor.channel!=='desktop')throw Error('Denied')
+  const scoped:Access={...access,configure(principal,bot,route){
+    const original=originals.get(bot)
+    return !!original&&resolve(original)===bot&&
+      ['127.0.0.1','[::1]'].includes(new URL(route.endpoint).hostname)&&
+      access.configure(principal,bot,route)===true
+  }}
+  const choices=authenticatedPreferences(db,workspace,scoped)
+  const selected=bots.map(profile=>{
+    if('selection' in profile)throw Error('Unexpected route')
+    const id=resolve(profile.id)
+    const saved=choices.read(id)
+    if(!saved)throw Error('Missing provider selection')
+    return {...profile,id,delegates:profile.delegates.map(resolve),selection:saved.selection}
+  })
+  // authenticatedTeam pins revisions and repeats W04, vault, route, budget
+  // and permission checks through final publication. Keep its stop controls.
+  const team=authenticatedTeam(db,workspace,selected,{...scoped,preferences:choices})
+  return {stop:team.stop,singleAssistant:team.singleAssistant,async run(input:Request){
+    const q=structuredClone(input)
+    return team.run({...q,path:q.path.map(resolve)})
+  }}
 }

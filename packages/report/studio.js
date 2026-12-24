@@ -44,6 +44,32 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     let revision,busy=false
     function draw(items,pending){
       list.replaceChildren()
+      const selected=new Set()
+      const targets=pending?.targets
+      let review
+      if(targets){
+        const card=add(list,'article')
+        add(card,'strong','','',tr('Review selected counters','مراجعة العدادات المحددة'))
+        const desc=add(card,'div','deviceCounterReview')
+        for(const target of targets){
+          add(desc,'p','','','#'+target.id+' · '+target.name+' · '+target.fingerprint+' · '+target.bells+' → '+(target.bells+1)).dir='auto'
+        }
+        add(desc,'small','','',tr('Confirm within 30 seconds. If a permission or device changes, no counters will change.',
+          'أكّد خلال ٣٠ ثانية. إذا تغيّر إذن أو جهاز فلن يتغيّر أي عدّاد.'))
+        const actions=add(card,'div','','studio-actions')
+        const finish=op=>request({op,scope:'bell',ids:targets.map(t=>t.id)})
+        const cancel=button(actions,'deviceCancel',()=>finish('cancelCounter'),'',tr('Cancel test','إلغاء الاختبار'))
+        const confirm=button(actions,'deviceConfirm',()=>finish('confirmCounter'),'z-primary',
+          tr('Increment each once','زيادة كل عداد مرة واحدة')+' ('+targets.length+')')
+        for(const action of [cancel,confirm])action.setAttribute('aria-describedby',desc.id)
+      }else if(!pending&&items.filter(item=>item.permissions.includes('bell')).length>=2){
+        const card=add(list,'article')
+        add(card,'small','','',tr('Select at least two allowed counters to test them together.',
+          'اختر عدادين مسموحًا بهما على الأقل لاختبارهما معًا.'))
+        review=button(card,'deviceReviewSelected',()=>request({op:'reviewCounters',scope:'bell',ids:[...selected]}),'',
+          tr('Review selected counters','مراجعة العدادات المحددة'))
+        review.disabled=true
+      }
       for(const item of items){
         const card=add(list,'article')
         const identity='#'+item.id+' · '+item.name+' · '+item.fingerprint
@@ -55,7 +81,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
           add(row,'span','','',label+' · '+(granted?tr('Allowed','مسموح'):tr('Off','معطّل')))
           const toggle=button(row,'',()=>request({op:'consent',id:item.id,scope,allow:!granted}),
             'device-'+scope,granted?tr('Remove','إزالة'):tr('Allow','سماح'))
-          toggle.disabled=!!pending&&!(item.id===pending.id&&scope===pending.scope)
+          toggle.disabled=!!pending&&!(scope===pending.scope&&(item.id===pending.id||targets?.some(t=>t.id===item.id)))
           toggle.setAttribute('aria-pressed',String(granted))
           toggle.setAttribute('aria-label',[identity,label,tr('Permission','إذن')].join(' · '))
           const once=button(row,'',()=>request({op:'testOnce',id:item.id,scope}),
@@ -66,6 +92,20 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
             'device-test-'+scope,scope==='bell'?tr('Review test','مراجعة الاختبار'):tr('Test','اختبار'))
           test.hidden=test.disabled=!granted||!!pending
           test.setAttribute('aria-label',[identity,label,test.textContent].join(' · '))
+          if(review&&granted&&scope==='bell'){
+            const line=add(card,'label','','z-row')
+            const choose=add(line,'input','','device-counter-select')
+            choose.type='checkbox'
+            const caption=tr('Include this counter','إدراج هذا العداد')
+            add(line,'span','','',caption)
+            choose.setAttribute('aria-label',caption+' · '+identity)
+            choose.onchange=()=>{
+              if(choose.checked)selected.add(item.id)
+              else selected.delete(item.id)
+              review.disabled=selected.size<2
+              review.textContent=tr('Review selected counters','مراجعة العدادات المحددة')+' ('+selected.size+')'
+            }
+          }
           if(pending&&item.id===pending.id&&scope===pending.scope){
             const desc=add(card,'p','deviceCounterReview','',identity+' · '+tr('Counter ','العداد ')+pending.bells+' → '+(pending.bells+1))
             desc.dir='auto'
@@ -90,7 +130,9 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         if(command.op==='register')name.value=''
         draw(result.items,result.pending)
         const receipt=result.receipt
-        status.textContent=receipt?[tr('Signed simulation passed','نجحت المحاكاة الموقعة'),'#'+receipt.id,receipt.fingerprint,labels[receipt.scope],receipt.display??(receipt.scope==='bell'?receipt.bells:tr('Available','متاح'))].join(' · ')+(receipt.once?tr(' · Access off',' · الإذن معطّل'):''):
+        status.textContent=receipt?.targets?tr('Counters updated · ','تم تحديث العدادات · ')+receipt.targets.map(t=>'#'+t.id+' · '+t.fingerprint+' → '+t.bells).join(' / '):
+          result.pending?.targets?tr('Check every selected device before confirming.','تحقق من كل جهاز محدد قبل التأكيد.'):
+          receipt?[tr('Signed simulation passed','نجحت المحاكاة الموقعة'),'#'+receipt.id,receipt.fingerprint,labels[receipt.scope],receipt.display??(receipt.scope==='bell'?receipt.bells:tr('Available','متاح'))].join(' · ')+(receipt.once?tr(' · Access off',' · الإذن معطّل'):''):
           result.pending?tr('Review the device before confirming. Revoking a device cancels this test.','راجع الجهاز قبل التأكيد. إلغاء تسجيل أي جهاز يلغي الاختبار.'):
           command.op==='cancelCounter'?tr('Test cancelled. Counter unchanged.','أُلغي الاختبار دون تغيير العداد.'):
           command.op==='consent'?'#'+command.id+' · '+labels[command.scope]+' · '+(command.allow?tr('Allowed','مسموح'):tr('Off','معطّل')):
@@ -114,7 +156,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       }finally{
         panel.inert=false
         busy=false
-        if(command.op==='reviewCounter'&&dialog.open&&panel.isConnected)list.querySelector('#deviceCancel')?.focus()
+        if(['reviewCounter','reviewCounters'].includes(command.op)&&dialog.open&&panel.isConnected)list.querySelector('#deviceCancel')?.focus()
       }
     }
     void request({op:'list'})
@@ -647,7 +689,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       const calculation=window.zeVerify.invoiceAnswer(checked,tr)
       reviewed=calculation?{text:calculation,result}:null
       useTotal.hidden=!reviewed
-      proposal.open=!checked
+      proposal.open=!!result.answer&&!checked
       proposalLabel.setAttribute('aria-label',result.answer&&list.length?
         proposalLabel.textContent+' · '+participant(list.at(-1)):proposalLabel.textContent)
       if(checked)final.firstChild.textContent=tr('Checked result','النتيجة المحسوبة')
@@ -679,6 +721,9 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       answer.textContent=result.answer||''
       save.hidden=saveName.parentElement.hidden=!!result.context?.length||list.some(s=>s.corrected&&!s.shareWithLead)||!result.steps[0]?.binding
       final.hidden=!result.answer
+      status.dataset.failure=result.error||''
+      if(result.error==='TIMEOUT')status.textContent=tr('The local model timed out. Check the server, then resume unfinished work.',
+        'انتهت مهلة النموذج المحلي. تحقق من الخادم ثم استأنف العمل المتبقي.')
       if(result.error==='BUDGET')status.textContent=tr('The local model budget was exhausted.','نفدت ميزانية النموذج المحلي.')
       if(result.error==='MODEL_UNAVAILABLE')status.textContent=tr('Check that the selected model is available.','تحقق من توفر النموذج المحدد.')
     }

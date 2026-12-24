@@ -32,6 +32,7 @@ export class SimulatedDevices {
   }
   #next=1
   #session=randomUUID()
+  #staged=new Set<string>()
   #owner=new DeviceOwner(':memory:','simulator','local',
     (request,peer)=>{
       const sim=this.#devices.get(peer.device)
@@ -42,7 +43,7 @@ export class SimulatedDevices {
     },
     (request,peer)=>{
       if(request.operation==='preview' && this.#preview) return this.#preview()
-      if(request.operation==='bell') this.#lookup(peer.device).bells++
+      if(request.operation==='bell'&&!this.#staged.has(request.requestId)) this.#lookup(peer.device).bells++
     })
   #lookup(id:string){
     const sim=this.#devices.get(id)
@@ -77,14 +78,57 @@ export class SimulatedDevices {
     return this.#inspect(sim)
   }
   prepare(id:string,permission:string){
+    return this.#prepare(id,permission,randomUUID())
+  }
+  #prepare(id:string,permission:string,requestId:string){
     const sim=this.#lookup(id)
-    const proof=this.#owner.challenge(sim.binding,{requestId:randomUUID(),clientSessionId:this.#session,
+    const proof=this.#owner.challenge(sim.binding,{requestId,clientSessionId:this.#session,
       capability:'simulation',operation:scope(permission),arguments:sim.permissions.get(scope(permission))??'{}'})
     const signature=sim.prove(proof.bytes)
     return ()=>{
       const preview=proof.finish(signature)
       return {...this.#inspect(sim),preview}
     }
+  }
+  // W19 selection and single-use proofs. Only local simulated counters can
+  // defer their visible mutation until every signed request has passed.
+  reviewCounters(ids:readonly string[]){
+    if(!Array.isArray(ids)||ids.length<2||ids.length>12||new Set(ids).size!==ids.length)
+      throw Error('invalid device selection')
+    const selected=this.#owner.select(Array.from(ids,id=>this.#lookup(id).binding))
+    const start=process.hrtime.bigint(),wall=Date.now()
+    const targets=selected.map(peer=>{
+      const sim=this.#lookup(peer.device)
+      const grant=sim.permissions.get('bell')
+      if(!grant)throw Error('dispatch denied')
+      const requestId=randomUUID()
+      const {id,name,fingerprint,bells}=this.#inspect(sim)
+      return {sim,grant,requestId,view:Object.freeze({id,name,fingerprint,bells}),
+        finish:this.#prepare(id,'bell',requestId)}
+    })
+    const current=()=>{
+      // Apply W19's proof lifetime to the whole review, including time
+      // spent verifying the later signatures before the local commit.
+      const elapsed=Date.now()-wall
+      if(elapsed<0||elapsed>=30000||process.hrtime.bigint()-start>=30000000000n)
+        throw Error('expired selection')
+      if(this.#owner.preflight(selected).includes(false)||targets.some(({sim,grant,view})=>
+        sim.permissions.get('bell')!==grant||sim.bells!==view.bells))throw Error('stale selection')
+    }
+    let spent=false
+    const finish=()=>{
+      if(spent)throw Error('review spent')
+      spent=true
+      current()
+      for(const target of targets){
+        this.#staged.add(target.requestId)
+        try{target.finish()}finally{this.#staged.delete(target.requestId)}
+      }
+      current()
+      for(const {sim} of targets)sim.bells++
+      return targets.map(({view,sim})=>({...view,bells:sim.bells}))
+    }
+    return {targets:Object.freeze(targets.map(t=>t.view)),finish}
   }
   probe(id:string,permission:string){
     return this.prepare(id,permission)()

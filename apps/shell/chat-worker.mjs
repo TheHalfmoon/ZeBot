@@ -89,20 +89,25 @@ async function execute({id,command}){
       }
       if(request?.op!=='list'){
         const {op,name,id:peer,scope,allow}=request
-        if(op==='reviewCounter'&&!pendingCounter&&scope==='bell'){
+        if(op==='reviewCounters'&&!pendingCounter&&scope==='bell'&&peer===undefined){
+          const {finish,targets}=devices.reviewCounters(request.ids)
+          pendingCounter={focus:revision,finish,view:{scope,targets}}
+        }else if(op==='reviewCounter'&&!pendingCounter&&scope==='bell'){
           // Reuse the simulator's installation-bound signed proof and grant.
           const finish=devices.prepare(peer,scope)
           const {fingerprint,bells}=devices.list().find(item=>item.id===peer)
           pendingCounter={focus:revision,finish,view:{id:peer,scope,fingerprint,bells}}
         }else if(op==='confirmCounter'||op==='cancelCounter'){
           const pending=pendingCounter
-          if(!pending||peer!==pending.view.id||scope!==pending.view.scope)throw Error('Invalid review')
+          if(!pending||peer!==pending.view.id||scope!==pending.view.scope||
+            (pending.view.targets?JSON.stringify(request.ids)!==JSON.stringify(pending.view.targets.map(t=>t.id)):
+             request.ids!==undefined))throw Error('Invalid review')
           pendingCounter=undefined
           deviceRevision=randomUUID()
           if(op==='confirmCounter'){
             if(!await authorize()||command.revision!==revision)return process.send?.({id,error:'DENIED'})
             const row=pending.finish()
-            receipt={scope,id:peer,fingerprint:row.fingerprint,bells:row.bells}
+            receipt=pending.view.targets?{scope,targets:row}:{scope,id:peer,fingerprint:row.fingerprint,bells:row.bells}
           }
         }else if(op==='register'&&!pendingCounter&&devices.list().length<12)devices.register(name)
         else if(op==='consent'){
