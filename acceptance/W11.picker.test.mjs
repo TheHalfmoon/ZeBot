@@ -74,3 +74,27 @@ test('W11 stale provider responses and same-name models on another server cannot
   assert.equal(ui.models.value,'')
   assert.doesNotMatch(ui.info.textContent,/private details/)
 })
+
+test('W11 model discovery explains recoverable errors without changing the saved route',async()=>{
+  for(const [code,en,arabic] of [
+    ['TIMEOUT',/too long/,/المهلة/],
+    ['INVALID_RESPONSE',/model list/,/قائمة النماذج/],
+    ['DENIED',/permission/,/الإذن/],
+    ['STALE',/reopen/,/أعد فتح/],
+    ['UNAVAILABLE',/check the port/,/المنفذ/]
+  ])for(const ar of [false,true]){
+    const ui=mount(ar)
+    ui.requests[0].reject(Error(code))
+    await setImmediate()
+    assert.match(ui.info.textContent,ar?arabic:en)
+    assert.equal(ui.valid(),false)
+    assert.equal(ui.apply.disabled,true)
+    assert.equal(ui.refresh.disabled,false)
+    const retry=ui.refresh.onclick()
+    assert.equal(ui.requests[1].provider,'ollama')
+    ui.requests[1].resolve(['first','saved'])
+    await retry
+    assert.equal(ui.models.value,'saved')
+    assert.equal(ui.valid(),true)
+  }
+})

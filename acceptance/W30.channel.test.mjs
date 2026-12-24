@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto'
+import {readdirSync,readFileSync} from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fork} from 'node:child_process'
@@ -46,7 +48,12 @@ function fixture(t,challenge){
       worker.send({id,command:{op,revision,...args}})
     })
   }
-  return {launch,send,frames}
+  async function kill(){
+    const exited=once(worker,'exit')
+    worker.kill()
+    await exited
+  }
+  return {launch,send,frames,kill,root}
 }
 
 test('W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread',async t=>{
@@ -191,4 +198,70 @@ test('W30 renderer payloads cannot authorize local discovery or block unrelated 
   const state=await send('state',initial.revision,{authorityReply:nonce})
   assert.equal(state.value.revision,initial.revision)
   assert.equal((await pending).error,'DENIED')
+})
+
+test('W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy',async t=>{
+  const {launch,send,kill,root}=fixture(t)
+  await launch()
+  const initial=(await send('state')).value
+  const id=initial.current.id
+  const entries=[{name:'private-sample.txt',text:'PRIVATE-EXAMPLE'}]
+  const remaining=10240-Buffer.byteLength(JSON.stringify(entries))
+  entries[0].text+='"'.repeat(Math.floor(remaining/2))+'x'.repeat(remaining%2)
+  const data=Buffer.from(JSON.stringify(entries))
+  const digest=createHash('sha256').update(data).digest('hex')
+  let state=initial
+  const issue=(action,fields={})=>send('review',state.revision,{id,seq:state.review.seq,
+    language:state.review.pending?.language??'ar',handle:state.review.pending?.handle,action,...fields})
+  const advance=async(action,fields)=>{
+    const result=await issue(action,fields)
+    assert.equal(result.error,undefined)
+    state=result.value
+  }
+  await advance('begin',{total:data.length,digest,count:1})
+  const chunk=offset=>advance('chunk',{offset,bytes:[...data.subarray(offset,offset+512)]})
+  for(let i=0;i<5120;i+=512)await chunk(i)
+  await advance('language',{language:'en'})
+  assert.equal(state.review.seq,12)
+  const before=state
+  const insert={expected:'',entries,keep:[0]}
+  assert.ok((await issue('insert',insert)).error)
+  assert.ok((await issue('chunk',{offset:0,bytes:[0]})).error)
+  await kill()
+  for(const file of readdirSync(root).filter(name=>name.startsWith('conversations.sqlite'))){
+    const contents=readFileSync(join(root,file))
+    assert.ok(!contents.includes('private-sample')&&!contents.includes('PRIVATE-EXAMPLE'))
+  }
+  await launch()
+  state=(await send('state')).value
+  assert.equal(state.current.id,id)
+  assert.deepEqual(state.review,before.review)
+  assert.equal(state.review.pending.received,5120)
+  assert.equal(state.review.pending.origin,'ar')
+  assert.equal(state.review.pending.language,'en')
+  assert.equal((await send('review',before.revision,{action:'discard'})).error,'STALE')
+  for(let i=5120;i<data.length;i+=512)await chunk(i)
+  assert.ok((await issue('insert',{...insert,entries:[{...entries[0],text:'different'}]})).error)
+  assert.ok((await issue('insert',{...insert,keep:[0,0]})).error)
+  assert.equal((await issue('insert',{...insert,expected:'changed'})).error,'STALE')
+  const previous=state
+  await advance('insert',insert)
+  assert.equal(state.review.pending,null)
+  assert.equal(state.draft.match(/PRIVATE-EXAMPLE/g).length,1)
+  await kill()
+  await launch()
+  state=(await send('state')).value
+  assert.equal(state.current.id,id)
+  assert.equal(state.draft.match(/PRIVATE-EXAMPLE/g).length,1)
+  assert.equal((await issue('insert',{...insert,seq:previous.review.seq})).error,'STALE')
+  await advance('begin',{total:data.length,digest,count:1})
+  await advance('discard')
+  await advance('begin',{total:data.length,digest,count:2})
+  await advance('remove',{index:1})
+  await launch()
+  state=(await send('state')).value
+  assert.deepEqual(state.review.pending.keep,[0])
+  assert.ok((await issue('remove',{index:1})).error)
+  await advance('remove',{index:0})
+  assert.equal(state.review.pending,null)
 })

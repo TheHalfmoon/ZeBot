@@ -750,6 +750,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     const clearRow=add(panel,'div','memoryClearActions','studio-actions')
     const list=add(panel,'div','memoryItems')
     let items=[],loading=false,editing=null,confirming=null,expiryTimer,incomplete=false
+    let unavailable=true,suspended=false,resumePending=false
     // Refresh the visible projection after suspension or a clock jump.
     // The owner still decides expiry and checks revisions on every operation.
     function prune(){
@@ -777,27 +778,49 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       return removed
     }
     function checkExpiry(){
-      if(prune()&&!loading)void request({op:'list'})
+      if(!unavailable&&prune()&&!loading)void request({op:'list'})
+    }
+    // A resumed panel cannot assume the prior list is still authoritative.
+    // Discard its cards until a fresh owner read, including after an in-flight
+    // request. Keep an unsent edit hidden until its revision is validated.
+    function visibility(){
+      if(!dialog.open||!panel.isConnected)return
+      suspended=document.visibilityState==='hidden'
+      resumePending=true
+      unavailable=true
+      clearTimeout(expiryTimer)
+      confirming=null
+      items=[]
+      list.replaceChildren()
+      clearRow.replaceChildren()
+      clearRow.hidden=true
+      continuity.textContent=''
+      delete continuity.dataset.state
+      controls()
+      if(!suspended&&!loading)void request({op:'list'})
     }
     window.addEventListener('focus',checkExpiry)
-    document.addEventListener('visibilitychange',checkExpiry)
+    document.addEventListener('visibilitychange',visibility)
     dialog.addEventListener('close',()=>{
       clearTimeout(expiryTimer)
       window.removeEventListener('focus',checkExpiry)
-      document.removeEventListener('visibilitychange',checkExpiry)
+      document.removeEventListener('visibilitychange',visibility)
     },{once:true})
     search.oninput=()=>{confirming=null;draw()}
     text.oninput=controls
     function controls(){
-      text.disabled=reload.disabled=reset.disabled=loading
-      scope.disabled=loading||!!editing
+      const blocked=loading||unavailable
+      reload.disabled=loading||suspended
+      text.parentElement.hidden=unavailable&&!!editing
+      text.disabled=search.disabled=reset.disabled=blocked
+      scope.disabled=blocked||!!editing
       reset.hidden=!editing
       expiry.parentElement.hidden=!editing
-      expiry.disabled=loading||!editing
+      expiry.disabled=blocked||!editing
       const setDays=!editing||expiry.value==='change'
       days.parentElement.hidden=!setDays
-      days.disabled=loading||!setDays
-      save.disabled=loading||!text.value.trim()||(setDays&&(!days.value||!days.validity.valid))
+      days.disabled=blocked||!setDays
+      save.disabled=blocked||!text.value.trim()||(setDays&&(!days.value||!days.validity.valid))
       for(const b of list.querySelectorAll('button'))b.disabled=loading
       for(const b of clearRow.querySelectorAll('button'))b.disabled=loading
     }
@@ -813,6 +836,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     }
     function draw(){
       list.replaceChildren()
+      if(unavailable)return
       const term=search.value.trim().toLocaleLowerCase()
       // Adapt single-note confirmation. Never clear a filtered set or
       // silently extend a preview to cover new or corrected memories.
@@ -870,13 +894,25 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       controls()
     }
     async function request(command,insert){
-      if(loading||!dialog.open||getState()?.current.id!==current.id)return
+      if(loading||suspended||!dialog.open||getState()?.current.id!==current.id)return
+      if(unavailable&&(command.op!=='list'||insert))return
+      resumePending=false
       loading=true
       controls()
       status.textContent=tr('Checking memories…','جارٍ التحقق من الذكريات…')
       try{
         const result=await api.memory(command)
         if(!dialog.open||!panel.isConnected||getState()?.current.id!==current.id)return
+        if(resumePending){
+          if(command.op==='add'||command.op==='edit'){
+            text.value=''
+            editing=null
+            days.value='30'
+            scope.value='bot'
+          }
+          return
+        }
+        unavailable=false
         incomplete=result.incomplete===true
         items=result.items
         prune()
@@ -921,6 +957,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         status.textContent=command.op==='clear'?tr('Memories deleted · ','تم حذف الذكريات · ')+command.versions.length:
           command.op==='list'?'':command.op==='delete'?tr('Memory deleted.','حُذفت الذكرى.'):tr('Memory saved.','حُفظت الذكرى.')
       }catch{
+        unavailable=true
         items=[]
         confirming=null
         if(editing){text.value='';editing=null;scope.value='bot'}
@@ -929,8 +966,15 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         clearRow.hidden=true
         continuity.textContent=''
         delete continuity.dataset.state
-        status.textContent=tr('Could not confirm this memory. Refresh and check the current version.','تعذّر تأكيد الذكرى. حدّث القائمة وتحقّق من الإصدار الحالي.')
-      }finally{loading=false;controls()}
+        status.textContent=command.op==='list'&&!insert?
+          tr('Saved memories could not be verified. Keep the current profile and deletion record. Refresh to retry. If this followed a restore, use the latest matching profile.',
+            'تعذّر التحقق من الذكريات المحفوظة. احتفظ بالملف الحالي وسجل الحذف. اضغط تحديث لإعادة المحاولة. إذا حدث ذلك بعد الاستعادة، فاستخدم أحدث ملف مطابق.'):
+          tr('Could not confirm this memory. Refresh and check the current version.','تعذّر تأكيد الذكرى. حدّث القائمة وتحقّق من الإصدار الحالي.')
+      }finally{
+        loading=false
+        controls()
+        if(resumePending&&!suspended&&dialog.open&&panel.isConnected)void request({op:'list'})
+      }
     }
     void request({op:'list'})
   }

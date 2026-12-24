@@ -33,6 +33,15 @@ export async function connectPeer(peer,permit,signal){
   }
   function guard(message,layer){
     if(Array.isArray(message))throw Error('Batch unavailable')
+    if(message?.method==='subscriptions/listen'){
+      if(!watch||!isDeepStrictEqual(message.params.notifications,watch.filter)||
+         (layer==='sdk'?watch.id!==undefined:watch.wire||watch.id!==message.id))throw Error('Denied')
+      watch.stop.throwIfAborted()
+      check(message.method,watch.uri,{})
+      if(layer==='sdk')watch.id=message.id
+      else watch.wire=true
+      return
+    }
     if(message?.method!=='tools/call')return
     const call=calls.getStore()
     if(!call||call[layer]||message.params?.name!==call.name||
@@ -84,7 +93,7 @@ export async function connectPeer(peer,permit,signal){
     transport=new StdioClientTransport({command:process.execPath,args:[join(import.meta.dirname,peer.application==='reports'?'report-peer.mjs':'peer.mjs')],
       env:{ZEBOT_MCP_STAGE:process.env.ZEBOT_MCP_STAGE}})
   } else throw Error('Unknown peer')
-  let state='connecting',lastChecked=null
+  let state='connecting',lastChecked=null,watch
   const catalog=new Map()
   const retire=reason=>{
     if(state==='ready'||state==='connecting')state=reason
@@ -109,15 +118,16 @@ export async function connectPeer(peer,permit,signal){
     async function scan(kinds,abort){
       const found=new Map()
       for(const kind of kinds){
-        if(!caps?.[kind]) continue
-        const method=kind+'/list', cursors=new Set()
+        const templates=kind==='resourceTemplates'
+        if(!caps?.[templates?'resources':kind]) continue
+        const method=templates?'resources/templates/list':kind+'/list', cursors=new Set()
         let cursor
         for(let page=0;page<20;page++){
           check(method)
           abort?.throwIfAborted()
           const listed=await client.request({method,params:cursor?{cursor}:{}},{timeout:15000,signal:abort})
           for(const item of listed[kind]){
-            const key=kind+'/'+(kind==='resources'?item.uri:item.name)
+            const key=kind+'/'+(templates?item.uriTemplate:kind==='resources'?item.uri:item.name)
             if(found.has(key)||found.size>=512) throw Error('Ambiguous catalog')
             found.set(key,item)
           }
@@ -152,7 +162,54 @@ export async function connectPeer(peer,permit,signal){
         throw error
       }
     }
-    return {close,health,async probe(){
+    // C58 modern listen() exposes a scoped filter and a cancellation handle.
+    // An update is a hint only. Returning resource content still requires
+    // an independent resources/read decision on the discovered URI.
+    if(peer.profile==='2026-07-28'&&caps?.resources?.subscribe===true){
+      client.setNotificationHandler('notifications/resources/updated',({params})=>{
+        if(watch?.id!==undefined&&params.uri===watch.uri&&
+          params._meta?.['io.modelcontextprotocol/subscriptionId']===watch.id)watch.changed.resolve(true)
+      })
+    }
+    return {close,health,async resourceTemplates(abort){
+      if(!caps?.resources)throw Error('Unsupported resources')
+      const stop=AbortSignal.any([signal,abort].filter(Boolean))
+      const items=await scan(['resourceTemplates'],stop)
+      stop.throwIfAborted()
+      check('resources/templates/list')
+      // Metadata only. A template is never permission to read an expansion.
+      return structuredClone([...items.values()])
+    },async waitForResource(uri,abort){
+      const method='subscriptions/listen'
+      check(method,uri,{})
+      if(client.getProtocolEra()!=='modern'||caps?.resources?.subscribe!==true)throw Error('Unsupported subscription')
+      if(typeof uri!=='string'||!catalog.has('resources/'+uri))throw Error('Undiscovered resource')
+      if(watch)throw Error('Subscription busy')
+      const stop=AbortSignal.any([signal,abort,AbortSignal.timeout(15000)].filter(Boolean))
+      const current={uri,stop,filter:{resourceSubscriptions:[uri]},changed:Promise.withResolvers()}
+      watch=current
+      let subscription
+      try{
+        await refresh(['resources'],stop)
+        stop.throwIfAborted()
+        check(method,uri,{})
+        subscription=await client.listen(structuredClone(current.filter),{signal:stop,timeout:15000})
+        if(!isDeepStrictEqual(subscription.honoredFilter,current.filter))throw Error('Unexpected subscription')
+        check(method,uri,{})
+        const changed=await Promise.race([current.changed.promise,subscription.closed.then(()=>false)])
+        stop.throwIfAborted()
+        if(!changed)throw Error('Subscription closed')
+        await subscription.close()
+        check(method,uri,{})
+        await refresh(['resources'],stop)
+        stop.throwIfAborted()
+        check(method,uri,{})
+        return {uri,changed:true}
+      }finally{
+        watch=undefined
+        await subscription?.close()
+      }
+    },async probe(){
       check('ping')
       try{
         await client.ping({timeout:5000,signal})

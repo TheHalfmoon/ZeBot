@@ -476,8 +476,24 @@
         }
         models.value=prior||list[0]
         choose()
-      }catch{
-        if(request===scan)info.textContent=tr('Start the selected server and check the port, then try again.','شغّل الخادم المحدد وتحقق من المنفذ ثم أعد البحث.')
+      }catch(error){
+        if(request!==scan||id!==provider.value)return
+        switch(error?.message){
+          case 'TIMEOUT':
+            info.textContent=tr('The server took too long. Wait for it to finish starting, then refresh.','انتهت المهلة. انتظر حتى يكتمل تشغيل الخادم ثم أعد البحث.')
+            break
+          case 'INVALID_RESPONSE':
+            info.textContent=tr('Could not read the model list. Check that the port matches the selected provider.','تعذرت قراءة قائمة النماذج. تأكد من أن المنفذ يطابق المزوّد المحدد.')
+            break
+          case 'DENIED':
+            info.textContent=tr('Check your permission to use this server, then refresh.','تحقق من الإذن باستخدام الخادم ثم أعد البحث.')
+            break
+          case 'STALE':
+            info.textContent=tr('The conversation changed. Close and reopen model settings.','تغيرت المحادثة. أغلق إعدادات النماذج ثم أعد فتحها.')
+            break
+          default:
+            info.textContent=tr('Start the selected server and check the port, then try again.','شغّل الخادم المحدد وتحقق من المنفذ ثم أعد البحث.')
+        }
       }finally{if(request===scan)refresh.disabled=false}
     }
     models.onchange=choose
@@ -810,7 +826,7 @@
     prompt.disabled=locked
     send.hidden=!!state?.running
     stop.hidden=!state?.running
-    send.disabled=locked||!!state?.current.disabled||!!state?.current.disconnected||(!prompt.value.trim()&&!!state?.current.bot.model)
+    send.disabled=locked||!!state?.review?.pending||!!state?.current.disabled||!!state?.current.disconnected||(!prompt.value.trim()&&!!state?.current.bot.model)
     stop.disabled=busy
     status.textContent=state?.running?tr('Responding…','جارٍ الرد…'):busy?tr('Working…','جارٍ التنفيذ…'):''
     if(state&&!state.current.bot.model)label(send,tr('Choose model','اختيار نموذج'),'settings',true)
@@ -867,7 +883,7 @@
     error(null)
     controls()
     try{
-      if(command.op!=='state')await flush()
+      if(command.op!=='state'){await checkpoint;await flush()}
       if(command.op!=='stop')partial=''
       const next=await api.run({...command,revision:state?.revision})
       if(token!==generation)return
@@ -882,6 +898,7 @@
     }
   }
   function submit(){
+    if(state.review?.pending)return chat.querySelector('#chatDocuments').click()
     if(state.current.disabled)return
     if(state.current.disconnected||!state.current.bot.model)return setup('configure')
     if(prompt.value.trim())act({op:'start',text:prompt.value})
@@ -928,7 +945,32 @@
     if(!source||source!==state)throw Error('STALE')
     return api.run({op,command,revision:source.revision})
   }
-  const context={chat,appendDraft,sidebar,dialog,modal,button,add,field,tr,getState:()=>state,act,render,
+  // Serialize document checkpoints behind any outstanding draft flush.
+  // Keep the chat owner revision in sync even when the dialog closes.
+  let checkpoint=Promise.resolve()
+  function review(source,command){
+    const task=checkpoint.then(async()=>{
+      if(source!==state||busy||state.running)throw Error('STALE')
+      await flush()
+      if(source!==state||busy||state.running)throw Error('STALE')
+      const {seq,pending}=source.review
+      const next=await api.run({...command,op:'review',id:source.current.id,seq,
+        handle:pending?.handle,revision:source.revision})
+      if(source!==state)throw Error('STALE')
+      source.revision=next.revision
+      source.review=next.review
+      if(next.draft!==undefined){
+        source.draft=next.draft
+        prompt.value=next.draft
+      }
+      documents.refresh()
+      controls()
+      return next.review
+    })
+    checkpoint=task.catch(()=>{})
+    return task
+  }
+  const context={chat,review,prepare:flush,appendDraft,sidebar,dialog,modal,button,add,field,tr,getState:()=>state,act,render,
     api:{...api,devices:scoped('devices'),team:scoped('team'),memory:scoped('memory')}}
   studio=window.installStudio(context)
   documents=window.installDocuments(context)
