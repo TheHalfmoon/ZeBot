@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.33-dev
+
+[ccb3ae67](desktop-01433/README.md) passed all five packaged launches including correction, strict parity across all six orders and CI. Use python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory>. Next verify per-bot local limits and retain the separate protected-storage and controller gates.
+
 # Windows desktop · 0.14.32-dev
 
 [7af91b39](desktop-01432/README.md) passed the report smoke, both document recovery launches, all five regular launches, 102 Windows checks and CI. Use python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --document-recovery and repeat without the flag. Follow with offline corrections, recovery and catalog qualification. Keep all six controls active.
