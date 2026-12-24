@@ -398,5 +398,12 @@ export function openChat(root){
       return state()
     })
   }
-  return {run,context,close(){if(db.isOpen)db.close()}}
+  // Owner-only W11 identity. Keep original chat, team and memory keys
+  // intact. A UUID may start with a digit, which W11 slugs cannot.
+  function providerIdentity(id){
+    if(typeof id!=='string'||(id!=='ze'&&!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id))||
+       botById(id).id!==id)throw Error('Unknown bot')
+    return id==='ze'?id:'bot-'+id
+  }
+  return {run,context,providerIdentity,close(){if(db.isOpen)db.close()}}
 }

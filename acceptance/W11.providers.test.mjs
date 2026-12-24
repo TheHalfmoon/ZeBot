@@ -478,3 +478,40 @@ test('W11 lease read failures do not expose private storage details during publi
   await assert.rejects(run('ze','lost',{...access,key}),{message:'Denied'})
   assert.deepEqual(released,[])
 })
+
+import {openChat} from '../apps/shell/chat.mjs'
+import {desktopProviderEditor} from '../packages/teams/providers.ts'
+
+test('W11 existing desktop bots retain distinct authenticated choices across restart without exposing endpoints',async t=>{
+  const {db,access}=await setup(t)
+  const root=mkdtempSync(join(tmpdir(),'ze-provider-bots-'))
+  let chat=openChat(root)
+  t.after(()=>{chat.close();rmSync(root,{recursive:true,force:true})})
+  const ids=['North','West'].map(name=>chat.run({op:'bot',name,provider:'ollama',model:'small'}).current.botId)
+  const keys=ids.map(id=>chat.providerIdentity(id))
+  assert.deepEqual(keys,ids.map(id=>'bot-'+id))
+  assert.equal(chat.providerIdentity('ze'),'ze')
+  assert.throws(()=>chat.providerIdentity(keys[0]))
+  assert.throws(()=>chat.providerIdentity('00000000-0000-4000-8000-000000000000'))
+  const config={...access,canDisconnect:(p,w,b)=>p==='alice'&&w==='office'&&keys.includes(b),
+    configure:(p,b,r)=>p==='alice'&&r.instanceId===['ze','peer'][keys.indexOf(b)]}
+  const editor=i=>desktopProviderEditor(db,'office',config,chat,ids[i],()=>i?'West':'North')
+  const [a,b]=[editor(0),editor(1)]
+  const first=a({op:'view'}),other=b({op:'view'})
+  assert.equal(first.items.length,1)
+  assert.equal(other.items.length,1)
+  assert.doesNotMatch(JSON.stringify([first,other]),/oskey:|127\.0\.0\.1/)
+  const choose=choice=>({op:'select',revision:0,choice})
+  assert.throws(()=>a({...choose(first.items[0].id),account:'forged'}))
+  assert.throws(()=>b(choose(first.items[0].id)))
+  assert.equal(a(choose(first.items[0].id)).configured,true)
+  assert.equal(b(choose(b({op:'view'}).items[0].id)).configured,true)
+  chat.close()
+  chat=openChat(root)
+  assert.throws(()=>a({op:'view'}))
+  assert.deepEqual(ids.map(id=>chat.providerIdentity(id)),keys)
+  const again=editor(0)
+  assert.equal(again({op:'view'}).items[0].selected,true)
+  assert.equal(again({op:'clear',revision:1}).configured,false)
+  assert.equal(editor(1)({op:'view'}).items[0].selected,true)
+})

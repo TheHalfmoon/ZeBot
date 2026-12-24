@@ -435,3 +435,26 @@ export function windowsTestCredentials(workspace:string,access:Omit<Access,'key'
     }
   }
 }
+
+// The trusted desktop owner supplies the store, session and approved route
+// registry. No UI-provided account, key, endpoint or identity is accepted.
+export function desktopProviderEditor(db:DatabaseSync,workspace:string,access:Access,
+  store:{providerIdentity:(id:string)=>string},id:string,label:(account:string)=>string|undefined){
+  const bot=store.providerIdentity(id)
+  const editor=providerEditor(db,workspace,access,bot,label)
+  return (request:unknown)=>{
+    if(store.providerIdentity(id)!==bot||!request||typeof request!=='object'||Array.isArray(request))
+      throw Error('Denied')
+    if(Object.getPrototypeOf(request)!==Object.prototype||
+       Object.keys(request).some(k=>!['op','revision','choice'].includes(k)))throw Error('Denied')
+    const fields=Object.keys(request).sort().join(',')
+    const {op,revision,choice}=request as Record<string,unknown>
+    if(op==='view'&&fields==='op')return editor.view()
+    if(typeof revision==='number'&&Number.isSafeInteger(revision)&&revision>=0){
+      if(op==='select'&&fields==='choice,op,revision'&&typeof choice==='string')
+        return editor.select(revision,choice)
+      if(op==='clear'&&fields==='op,revision')return editor.clear(revision)
+    }
+    throw Error('Denied')
+  }
+}
