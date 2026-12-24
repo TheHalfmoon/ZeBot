@@ -1,0 +1,260 @@
+{
+  "$comment": "ZeBot wire contract v1, from docs/zebot/master-plan-v2/contracts.md. packages/contracts/codegen.ts generates the TypeScript, Rust and Go decoders from this file.",
+  "version": {"major": 1, "minor": 0},
+  "supportedVersions": [{"major": 1, "minor": 0}],
+  "limits": {
+    "maxFrame": 1048576,
+    "maxNesting": 32,
+    "maxList": 500,
+    "maxOutstanding": 32,
+    "maxIdBytes": 128,
+    "maxSafeInteger": 9007199254740991,
+    "maxSigned64": "9223372036854775807",
+    "maxUint64": "18446744073709551615",
+    "chunkBytes": 65536,
+    "subscriberReset": 256
+  },
+  "idPattern": "^[A-Za-z0-9_-]{1,128}$",
+  "features": {
+    "write": "Mutating commands and non-status reads. A client that offers no optional features reads status only."
+  },
+  "statusKinds": ["Inspect", "ArmStatus"],
+  "readKinds": ["Inspect", "Subscribe", "Lookup", "ArmStatus", "Probe"],
+  "monotoneKinds": ["Stop", "Revoke", "TakeOver"],
+  "newRunKinds": ["Submit"],
+  "windowKinds": ["PrepareArm", "CommitArm", "ArmStatus", "Transfer"],
+  "statusProjection": "status",
+  "errorCodes": ["DENIED", "STALE", "CONFLICT", "EXPIRED", "UNSUPPORTED", "BUSY", "UNAVAILABLE", "UNKNOWN", "INVALID"],
+  "eventTypes": ["Accepted", "ProposalChanged", "DecisionRecorded", "Reserved", "Dispatched", "Progress", "ReceiptObserved", "Verified", "Held", "Stopped", "Missed", "Transferred", "Tombstoned"],
+  "envelope": {
+    "v": {"type": "version"},
+    "kind": {"type": "kind"},
+    "commandId": {"type": "id"},
+    "workspace": {"type": "id"},
+    "expectedEpoch": {"type": "uint"},
+    "expectedRev": {"type": "uint", "nullable": true},
+    "expiresAt": {"type": "timestamp"},
+    "traceId": {"type": "id"},
+    "body": {"type": "body"},
+    "ext": {"type": "ext", "optional": true}
+  },
+  "commands": {
+    "Submit": {
+      "originalId": {"type": "id"},
+      "locale": {"type": "text"},
+      "thread": {"type": "id"},
+      "botVersion": {"type": "uint"},
+      "textRef": {"type": "id"},
+      "attachments": {"type": "array", "items": {"type": "id"}},
+      "inputDigest": {"type": "digest"}
+    },
+    "Inspect": {
+      "run": {"type": "id"},
+      "afterSeq": {"type": "uint"},
+      "limit": {"type": "uint", "max": "500"},
+      "projection": {"type": "enum", "values": ["status", "events", "snapshot"]}
+    },
+    "Subscribe": {
+      "run": {"type": "id"},
+      "afterSeq": {"type": "uint"},
+      "limit": {"type": "uint", "max": "500"},
+      "projection": {"type": "enum", "values": ["status", "events", "snapshot"]}
+    },
+    "Propose": {
+      "run": {"type": "id"},
+      "step": {"type": "id"},
+      "actionRef": {"type": "id"},
+      "target": {"type": "id"},
+      "account": {"type": "id"},
+      "schemaHash": {"type": "digest"},
+      "budget": {"type": "uint"},
+      "priorEffect": {"type": "id", "nullable": true}
+    },
+    "Correct": {
+      "run": {"type": "id"},
+      "step": {"type": "id"},
+      "actionRef": {"type": "id"},
+      "target": {"type": "id"},
+      "account": {"type": "id"},
+      "schemaHash": {"type": "digest"},
+      "budget": {"type": "uint"},
+      "priorEffect": {"type": "id", "nullable": true}
+    },
+    "Decide": {
+      "decision": {"type": "id"},
+      "actionHash": {"type": "digest"},
+      "grantVersion": {"type": "uint"},
+      "choice": {"type": "enum", "values": ["allow", "deny"]},
+      "presenceRef": {"type": "id", "nullable": true}
+    },
+    "Pause": {
+      "run": {"type": "id"},
+      "reason": {"type": "text"},
+      "controller": {"type": "id"}
+    },
+    "Resume": {
+      "run": {"type": "id"},
+      "reason": {"type": "text"},
+      "controller": {"type": "id"}
+    },
+    "Stop": {
+      "run": {"type": "id"},
+      "reason": {"type": "text"},
+      "controller": {"type": "id"}
+    },
+    "TakeOver": {
+      "run": {"type": "id"},
+      "reason": {"type": "text"},
+      "controller": {"type": "id"}
+    },
+    "PrepareArm": {
+      "schedule": {"type": "id"},
+      "zone": {"type": "text"},
+      "recurrence": {"type": "text"},
+      "window": {"type": "object", "fields": {"start": {"type": "timestamp"}, "end": {"type": "timestamp"}}},
+      "missedPolicy": {"type": "enum", "values": ["skip", "catch-up"]},
+      "destinationKey": {"type": "id"},
+      "checkpointSeq": {"type": "uint"},
+      "consentRefs": {"type": "array", "items": {"type": "id"}}
+    },
+    "CommitArm": {
+      "schedule": {"type": "id"},
+      "zone": {"type": "text"},
+      "recurrence": {"type": "text"},
+      "window": {"type": "object", "fields": {"start": {"type": "timestamp"}, "end": {"type": "timestamp"}}},
+      "missedPolicy": {"type": "enum", "values": ["skip", "catch-up"]},
+      "destinationKey": {"type": "id"},
+      "checkpointSeq": {"type": "uint"},
+      "consentRefs": {"type": "array", "items": {"type": "id"}}
+    },
+    "ArmStatus": {
+      "schedule": {"type": "id"},
+      "zone": {"type": "text"},
+      "recurrence": {"type": "text"},
+      "window": {"type": "object", "fields": {"start": {"type": "timestamp"}, "end": {"type": "timestamp"}}},
+      "missedPolicy": {"type": "enum", "values": ["skip", "catch-up"]},
+      "destinationKey": {"type": "id"},
+      "checkpointSeq": {"type": "uint"},
+      "consentRefs": {"type": "array", "items": {"type": "id"}}
+    },
+    "Transfer": {
+      "schedule": {"type": "id"},
+      "zone": {"type": "text"},
+      "recurrence": {"type": "text"},
+      "window": {"type": "object", "fields": {"start": {"type": "timestamp"}, "end": {"type": "timestamp"}}},
+      "missedPolicy": {"type": "enum", "values": ["skip", "catch-up"]},
+      "destinationKey": {"type": "id"},
+      "checkpointSeq": {"type": "uint"},
+      "consentRefs": {"type": "array", "items": {"type": "id"}}
+    },
+    "Claim": {
+      "effect": {"type": "id"},
+      "executorKey": {"type": "id"},
+      "seat": {"type": "id"},
+      "generation": {"type": "uint"},
+      "grantVersion": {"type": "uint"},
+      "actionHash": {"type": "digest"}
+    },
+    "Consume": {
+      "effect": {"type": "id"},
+      "executorKey": {"type": "id"},
+      "seat": {"type": "id"},
+      "generation": {"type": "uint"},
+      "grantVersion": {"type": "uint"},
+      "actionHash": {"type": "digest"}
+    },
+    "Receipt": {
+      "effect": {"type": "id"},
+      "attempt": {"type": "id"},
+      "peer": {"type": "id"},
+      "account": {"type": "id"},
+      "observedHash": {"type": "digest"},
+      "evidenceRef": {"type": "id"},
+      "disposition": {"type": "enum", "values": ["received", "proven-absent", "unresolved", "verified"]}
+    },
+    "Lookup": {
+      "effect": {"type": "id"},
+      "attempt": {"type": "id"},
+      "peer": {"type": "id"},
+      "account": {"type": "id"},
+      "observedHash": {"type": "digest", "nullable": true, "nullOnly": true},
+      "evidenceRef": {"type": "id", "nullable": true, "nullOnly": true},
+      "disposition": {"type": "enum", "values": ["received", "proven-absent", "unresolved", "verified"], "nullable": true, "nullOnly": true}
+    },
+    "Verify": {
+      "effect": {"type": "id"},
+      "attempt": {"type": "id"},
+      "peer": {"type": "id"},
+      "account": {"type": "id"},
+      "observedHash": {"type": "digest"},
+      "evidenceRef": {"type": "id"},
+      "disposition": {"type": "enum", "values": ["received", "proven-absent", "unresolved", "verified"]}
+    },
+    "Revoke": {
+      "object": {"type": "id"},
+      "scope": {"type": "text"},
+      "expectedVersion": {"type": "uint"}
+    },
+    "Erase": {
+      "object": {"type": "id"},
+      "scope": {"type": "text"},
+      "expectedVersion": {"type": "uint"}
+    },
+    "Bind": {
+      "peer": {"type": "id"},
+      "protocol": {"type": "text"},
+      "subject": {"type": "id"},
+      "scopes": {"type": "array", "items": {"type": "id"}},
+      "fingerprint": {"type": "digest"}
+    },
+    "Probe": {
+      "peer": {"type": "id"},
+      "protocol": {"type": "text"},
+      "subject": {"type": "id"},
+      "scopes": {"type": "array", "items": {"type": "id"}},
+      "fingerprint": {"type": "digest"}
+    }
+  },
+  "reply": {
+    "v": {"type": "version"},
+    "commandId": {"type": "id"},
+    "seq": {"type": "uint"},
+    "revision": {"type": "uint"},
+    "state": {"type": "text"},
+    "result": {"type": "json", "optional": true},
+    "error": {
+      "type": "object",
+      "optional": true,
+      "fields": {
+        "code": {"type": "enum", "values": ["DENIED", "STALE", "CONFLICT", "EXPIRED", "UNSUPPORTED", "BUSY", "UNAVAILABLE", "UNKNOWN", "INVALID"]},
+        "retryAfterMs": {"type": "uint", "optional": true},
+        "recovery": {"type": "text", "optional": true},
+        "currentRev": {"type": "uint", "optional": true}
+      }
+    },
+    "ext": {"type": "ext", "optional": true}
+  },
+  "event": {
+    "workspace": {"type": "id"},
+    "seq": {"type": "uint"},
+    "eventId": {"type": "id"},
+    "run": {"type": "id"},
+    "revision": {"type": "uint"},
+    "epoch": {"type": "uint"},
+    "type": {"type": "enum", "values": ["Accepted", "ProposalChanged", "DecisionRecorded", "Reserved", "Dispatched", "Progress", "ReceiptObserved", "Verified", "Held", "Stopped", "Missed", "Transferred", "Tombstoned"]},
+    "actorRef": {"type": "id"},
+    "at": {"type": "timestamp"},
+    "causeId": {"type": "id"},
+    "payloadRef": {"type": "id"},
+    "digest": {"type": "digest"},
+    "ext": {"type": "ext", "optional": true}
+  },
+  "hello": {
+    "versions": {"type": "versions"},
+    "requiredFeatures": {"type": "array", "items": {"type": "id"}, "unique": true, "optional": true},
+    "optionalFeatures": {"type": "array", "items": {"type": "id"}, "unique": true, "optional": true},
+    "maxFrame": {"type": "integer", "min": 1, "max": 1048576},
+    "lastCursor": {"type": "uint", "nullable": true},
+    "ext": {"type": "ext", "optional": true}
+  }
+}

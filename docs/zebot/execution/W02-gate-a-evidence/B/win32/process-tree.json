@@ -1,0 +1,42 @@
+{
+  "processes": [
+    {
+      "pid": 2432,
+      "parent": 20892,
+      "name": "electron.exe",
+      "privateWorkingSet": 28205056
+    },
+    {
+      "pid": 8108,
+      "parent": 2432,
+      "name": "electron.exe",
+      "privateWorkingSet": 62304256
+    },
+    {
+      "pid": 18008,
+      "parent": 2432,
+      "name": "electron.exe",
+      "privateWorkingSet": 7745536
+    },
+    {
+      "pid": 20384,
+      "parent": 2432,
+      "name": "node.exe",
+      "privateWorkingSet": 31547392
+    },
+    {
+      "pid": 17012,
+      "parent": 2432,
+      "name": "electron.exe",
+      "privateWorkingSet": 21549056
+    },
+    {
+      "pid": 25584,
+      "parent": 20384,
+      "name": "conhost.exe",
+      "privateWorkingSet": 1171456
+    }
+  ],
+  "serviceProcess": true,
+  "survivingAfterQuit": 5
+}

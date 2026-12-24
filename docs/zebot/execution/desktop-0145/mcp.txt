@@ -1,0 +1,29 @@
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+✔ W13 owner scope rejects unsupported operations, paths and changed arguments (6.0128ms)
+✔ W13 W04 rejects invalid authority before MCP connection or policy call (7.5394ms)
+✔ W13 approved report access is scoped to one fixture and rechecked on every use (1071.6456ms)
+✔ W13 isolates local tools, resources and prompts and refuses swapped names (1464.8528ms)
+✔ W13 revocation after dispatch blocks release and reconnect without a new grant (981.5812ms)
+✔ W13 explicit revoke interrupts in-flight consent and invalidates sibling handles (987.7477ms)
+✔ W13 locked, stale, expired and non-boolean policy results cannot release data (3308.2786ms)
+✔ W13 reconnect never revives a previously expired operation after clock rollback (1.296ms)
+✔ W13 invoice resources require exact identifiers and verified local bytes (5.0422ms)
+✔ W13 owner resource access cannot switch invoices, use a tool or survive revocation (1619.3737ms)
+✔ W13 desktop requires explicit consent and refuses caller endpoints (4.5167ms)
+✔ W13 desktop lists one fixed read-only tool and releases only verified minor units (1051.553ms)
+✔ W13 desktop cancellation retains invocation consent and revoke fences old replies through reconnect (1036.9707ms)
+✔ W13 missing isolated stage reports unavailable without trying another transport (0.818ms)
+✔ W13 desktop source review reads one fixed resource and rejects supplied URIs (495.3869ms)
+✔ W13 pinned SDK stdio (1310.2169ms)
+✔ W13 pinned SDK http (205.4464ms)
+✔ W13 replacement requires fresh authority and never retries in-flight operations (73.1489ms)
+✔ W13 changed tool schema closes the session before dispatch (44.9086ms)
+✔ W13 session-bound stdio reports compute verified totals without granting file paths (650.0208ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14887.1136

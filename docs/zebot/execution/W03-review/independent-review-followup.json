@@ -1,0 +1,306 @@
+{
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "order": "W03",
+  "decision": "pass",
+  "unresolvedCriticalFindings": [],
+  "noncriticalFindings": [
+    {
+      "id": "W03-R12",
+      "severity": "low",
+      "file": "packages/contracts/build-vectors.mjs",
+      "description": "Boundary vectors still use literal limits (nesting 32/33 at lines 53-54, list 500/501 at lines 55-56, Inspect limit 501 at line 65) instead of reading v1.schema.json limits. In a temporary copy with maxNesting changed to 16, regeneration set the Rust and Go constants to 16 and codegen --check then reported no drift, but go test failed on the vector \"nesting 32\" (expected ok, got INVALID). The gap fails closed, but a schema limit change also requires a manual vector edit. Recommend deriving the boundary vectors from schema.limits."
+    },
+    {
+      "id": "W03-R13",
+      "severity": "low",
+      "file": "docs/zebot/execution/W03-evidence/rollback.txt",
+      "description": "supportedVersions contains only 1.0, so rollbackVersion cannot succeed in the shipped configuration and the rollback rehearsal records only the refusal (UNSUPPORTED). The success path, which selects the earlier common version with status-only access, is exercised only by the synthetic 1.1-to-1.0 call in acceptance/W03.test.mjs lines 209-213. This is consistent with contracts.md (\"Previous readers are future compatibility fixtures\") and W03.md states it, but a real rollback rehearsal will be needed when a second version is added."
+    },
+    {
+      "id": "W03-R14",
+      "severity": "low",
+      "file": "docs/zebot/execution/W03.md",
+      "description": "AW03 says \"Use independent fixture observer\". W03.md now states that there is no external observer process. The shared fixtures and vectors are checked by three decoders produced by one generator from one schema, so they are not fully independent of each other. My external differential harness (209 cases, 0 differences) serves as independent observation for this review, but the delivered evidence has no separate observer. Recommend recording how the shared vectors satisfy the observer requirement, or adding a small observer that checks outcomes independently of codegen."
+    }
+  ],
+  "commands": [
+    {
+      "command": "node tools/intake/index.ts check --offline",
+      "result": "pass: {\"profile\":\"synthetic\",\"packages\":[\"@zebot/contracts\",\"@zebot/intake\",\"@zebot/owner-spike\"],\"closure\":4}"
+    },
+    {
+      "command": "pnpm install --offline --frozen-lockfile --ignore-scripts",
+      "result": "pass: done using pnpm 12.14.0, working tree unchanged"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "result": "pass: exit 0"
+    },
+    {
+      "command": "node --test acceptance/W03.test.mjs",
+      "result": "pass: 13/13"
+    },
+    {
+      "command": "node --test \"acceptance/*.test.mjs\"",
+      "result": "pass: 56/56 (PATH deduplicated to 2,644 characters in the reviewer session only)"
+    },
+    {
+      "command": "go -C native/binding test -mod=readonly -count=1 ./...",
+      "result": "pass: ok zebot/native/binding 1.110s, Go 1.27.4"
+    },
+    {
+      "command": "cargo test --locked --offline --manifest-path native/codec/Cargo.toml",
+      "result": "pass: 2/2 vector tests, Rust 1.97.1"
+    },
+    {
+      "command": "node packages/contracts/codegen.ts --check",
+      "result": "pass: no drift: 9 generated files match v1.schema.json and vectors.json matches build-vectors.mjs"
+    },
+    {
+      "command": "node tools/intake/parity.ts --order W03 --offline (ZEBOT_REQUIRE_SOURCE=1, all source variables set)",
+      "result": "pass: C15, C24, C58, C59 and AD matched, none unavailable"
+    },
+    {
+      "command": "node tools/intake/parity.ts --order W03 --offline with ZEBOT_SOURCE_OC, ZEBOT_SOURCE_R074 or ZEBOT_SOURCE_ZB removed from the session one at a time",
+      "result": "exit 1 each time with \"missing donor <key>\" (W03-R06 resolved)"
+    },
+    {
+      "command": "codegen check in a temporary copy: tamper vectors.json; then change fixtures/W03.json without rebuilding",
+      "result": "both report \"generated drift: packages/contracts/vectors.json\", exit 1 (W03-R09 resolved); untampered copy rebuilds 123 vectors identical to the repository"
+    },
+    {
+      "command": "codegen schema test in a temporary copy: maxNesting 32 to 16",
+      "result": "check before regeneration reports drift in wire.ts, lib.rs, vectors.rs, codec.go and codec_test.go; after regeneration Rust MAX_NESTING and Go maxNesting are 16 and check passes (W03-R04 resolved); go test then fails on the literal \"nesting 32\" vector (W03-R12)"
+    },
+    {
+      "command": "differential harness: 209 adversarial cases through the TypeScript, Rust and Go decoders (temporary directory outside the repository), including 34 new cases for status-only projections, Verify and monotone revisions, access and readPermission values, omitted hello feature lists, v 1.1 messages and 1.1 negotiation",
+      "result": "209/209 identical outcomes, error codes, digests and canonical output; 0 cross-language differences"
+    },
+    {
+      "command": "TypeScript ledger, event stream, rollback and immutability probes (temporary script)",
+      "result": "frozen state unchanged by admit; identical retry returns the stored reply; changed content gives CONFLICT; status-only retry DENIED; events apply strictly by sequence; rollback from 1.0 UNSUPPORTED; fractional minor INVALID; unlisted 1.7 not negotiated"
+    },
+    {
+      "command": "donor blob and text-overlap recheck against C15, C24 (lib.rs, lossless_u64.rs, canonical.rs) and C58/C59",
+      "result": "all blobs match pins; 0 shared runs of 40 or more characters from canonical.rs in native/codec/src/lib.rs, native/binding/codec.go or packages/contracts/wire.ts; the only remaining run is a 46-character generic digit-check idiom from lossless_u64.rs (W03-R01 resolved)"
+    },
+    {
+      "command": "provenance table in W03.md compared with COPY-FIRST-MATRIX.csv and tools/intake/rights.json",
+      "result": "strategies extract, interface, SDK and SDK and the C15 disposition match (W03-R07 resolved)"
+    },
+    {
+      "command": "SHA-256 comparison of docs/zebot/execution/W03-evidence with evidence/W03",
+      "result": "15 of 15 files identical; evidence/ is ignored by the pre-existing .gitignore line 5"
+    },
+    {
+      "command": "SHA-256 of reviewed files compared with the first review",
+      "result": "changes limited to the claimed implementation, test, evidence and documentation files; planning documents, rights.json, intake code, manifests and the first report files are unchanged"
+    }
+  ],
+  "reviewedFiles": [
+    {
+      "path": ".gitignore",
+      "sha256": "ca17be0843f57c90bd81e5d99edc63811a1d9e18dce8d7d2c8193b7ec176742d"
+    },
+    {
+      "path": "tools/intake/parity.ts",
+      "sha256": "c4cf3adec3348a610db06a7b598ff582768c1e192d8b3f50d5eaa1cb49d0b8a9"
+    },
+    {
+      "path": "tools/intake/profile.json",
+      "sha256": "5d430aed8af5ea0e5d5b3d21ab2df4267e7115fd5f413483117ca85447d8c02f"
+    },
+    {
+      "path": "acceptance/W03.test.mjs",
+      "sha256": "9893e046fecfbffbe3b1975df8057fa8def29a65b26cf52d36e2322f5b04dd36"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/acceptance.txt",
+      "sha256": "91fc6a6be3b624d65d55be8302d8c51a84d5528b83bce859a7aae76f8604393e"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/cargo-test.txt",
+      "sha256": "0cc19dfec1c41b1ea930d7a0e6bb430a9c188dc4b2e5f84b4a35b9f860e7271d"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/codegen-check.txt",
+      "sha256": "b08ff21a807d6dfec5350af1c0dc89b2e14f5c8865a8101f09f2964d483e7bb1"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/frozen-install.txt",
+      "sha256": "d77c204ede401802fd7f0be7bb5bcf6479b9ec18db7b59645b5561d822a4c388"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/go-test.txt",
+      "sha256": "c01372cf8afe23f1bb6479ce45f32a310edb66011e97815a0785799a9c8feb22"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/intake.txt",
+      "sha256": "5f2137f3335b6b095dae31c92da72ba330ce97b937b55f697485bea61f7b5ef6"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/parity-W01.txt",
+      "sha256": "ee243f44ee7041e510291b4f00c8475350653842645ba950d6daf6b98348fa66"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/parity-W02.txt",
+      "sha256": "055e221d70a363b41577fd7ad08ad7bd2a9de7f3e59c7813008220a996646642"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/parity-W03.txt",
+      "sha256": "6abe1722eb4ef06f1938ec74c970e5960d81e0a7d3bf86c0f5c234242d00b38e"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/red.txt",
+      "sha256": "f4ab32c48642576c54155de116e0ce54a895df9fc6aed0214ea1540a3b043cc7"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/rollback.txt",
+      "sha256": "bf32eaf4cc74fc6b3f825772b54a1ef5d0d0dbece124458264ad493313e2074f"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/typecheck.txt",
+      "sha256": "8356557cafd53ae41ba4cf6027c83cf964d18b0e2468fadd004a59d71faf5fc5"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/w03-test.txt",
+      "sha256": "99d2e3127534245f95201b989871500995e988f07318b44d47d709add67c5f42"
+    },
+    {
+      "path": "docs/zebot/execution/W03-review/REVIEW-REQUEST.md",
+      "sha256": "bfd48ac4b9385f1d66bbc66193e6e666d99651177b384b3d4c17b0bafe21e2c8"
+    },
+    {
+      "path": "docs/zebot/execution/W03.md",
+      "sha256": "f6f50e6920f990169edc8e2d0c087414e34630df477d22fcf22cf59b8ce943b8"
+    },
+    {
+      "path": "fixtures/W03.json",
+      "sha256": "b3c8cf3ae97251dbe90863494f3faf48f4124b418235d0f1646fcfdf29b6e6ed"
+    },
+    {
+      "path": "native/binding/codec.go",
+      "sha256": "19f33edfec8387afa03348822143acd7e257f89ebe2bcee7b03cd0adab03269a"
+    },
+    {
+      "path": "native/binding/codec_test.go",
+      "sha256": "b553854c98916a1a95d916185a49362b54680975e051fd5910f27b5e32445966"
+    },
+    {
+      "path": "native/binding/go.mod",
+      "sha256": "c96945e4c2e939a752e6b3bca643f00c9cd53ccf939e017bd9d3ac9d1669cba2"
+    },
+    {
+      "path": "native/binding/go.sum",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/codec/Cargo.lock",
+      "sha256": "77c5637c7e4daf430562e5f263f5b57836e4e0a48d0f09d138c9d673561b0ec8"
+    },
+    {
+      "path": "native/codec/Cargo.toml",
+      "sha256": "633f8faf3b36bcb7d033003c05abd77e1e5add1889dd9d1ade07d2ca59399f62"
+    },
+    {
+      "path": "native/codec/src/lib.rs",
+      "sha256": "acd2dd1122d4fc3a9c11023e45ce79f74d4c4fa44c10e6218c0cddd5a64e09c1"
+    },
+    {
+      "path": "native/codec/tests/vectors.rs",
+      "sha256": "abe1b13fcaffd8a9dcc2d391f81777496b4dff23112e4e4354f0eee2a8f83762"
+    },
+    {
+      "path": "packages/contracts/build-vectors.mjs",
+      "sha256": "3b735dffe92b4d0a554f5dd55284a622f8299cfb2be2e241634d5a53fbd21845"
+    },
+    {
+      "path": "packages/contracts/codegen.ts",
+      "sha256": "daca2eabe3f79f69bc1abadea02687f4f15b4a21444a1cbfa6c21336ba4735ef"
+    },
+    {
+      "path": "packages/contracts/index.ts",
+      "sha256": "a0459e651519c9e1e01b5cc48d0505aedf1d4ca8da90e1d2d918b6a3e225e3b4"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "sha256": "47c2a49f22acad603f44d32649bb6f84893e9ac0abb8d5223b78efd01a4e8913"
+    },
+    {
+      "path": "packages/contracts/templates/codec.go.txt",
+      "sha256": "18ed4c7bb90e9fbf39e229338be1656856d624bab70cc2b7f6e81b4ef7d31ea3"
+    },
+    {
+      "path": "packages/contracts/templates/codec.rs.txt",
+      "sha256": "94d76f97cced9204211357fa9a6f87c110683ed0fabafd010a916d0390cb0518"
+    },
+    {
+      "path": "packages/contracts/templates/codec_test.go.txt",
+      "sha256": "ed65b83e2185ccafeab61353871e90bae79cf2d4c941a57f3dee9b726003cd4e"
+    },
+    {
+      "path": "packages/contracts/templates/vectors.rs.txt",
+      "sha256": "0f4266d39353e3437dfafd4fc2a14f7cea0c4befe04c5532b06dc1f4e6df5bcc"
+    },
+    {
+      "path": "packages/contracts/templates/wire.ts.txt",
+      "sha256": "9b5f50312a6d35ae55ad9f4c6563c929f240e1f13375a5ea6c1c9d822178d4fd"
+    },
+    {
+      "path": "packages/contracts/v1.schema.json",
+      "sha256": "13492171f05116ab34f5dea32f3d0a512daa3e567ec6b2b828beb14fff22485c"
+    },
+    {
+      "path": "packages/contracts/vectors.json",
+      "sha256": "c8400bef676ca3545c05dfa56b06e7abb7ed780db466c6560f586989ff45b0af"
+    },
+    {
+      "path": "packages/contracts/wire.ts",
+      "sha256": "c4b67c4833958cd7ddbd437baca58bd7b6f16bd9d442e1c67d7e0ca196ea5712"
+    },
+    {
+      "path": "docs/zebot/master-plan-v2/contracts.md",
+      "sha256": "970bc0b6191d069ba28aa4b9a291d8d086e543ca0c8bb756e4faab321acf22e8"
+    },
+    {
+      "path": "docs/zebot/master-plan-v2/WORK-ORDERS.json",
+      "sha256": "2c85ab6b46600f36e0605833df1f7696c82f1a36a60b0fd2dad9e591d2d6cf71"
+    },
+    {
+      "path": "docs/zebot/master-plan-v2/ACCEPTANCE-TESTS.json",
+      "sha256": "69841f4b8f02acd737335e4f9fe7bf6d8e4511fa011cbd5386ed51d610f8bac6"
+    },
+    {
+      "path": "docs/zebot/master-plan-v2/COPY-FIRST-MATRIX.csv",
+      "sha256": "83dce31781ba7ba6e2d3e9f49ddd6ea05f418d4684bd8e5bfbbe3b6777ac722f"
+    },
+    {
+      "path": "tools/intake/rights.json",
+      "sha256": "854db56b5980b264b4d1a0853b4c675c275daa965376a349aba638f8f87d4276"
+    },
+    {
+      "path": "tools/intake/index.ts",
+      "sha256": "ce49736028da9e1b6a5fae32e8579bbf5f09aec452192125e2696d120d390e89"
+    },
+    {
+      "path": "tools/intake/check-lock.ts",
+      "sha256": "ce9f3c95e3fa5140164796d776e445fddbf24154e09933e5f1480d8a603b77e2"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/overlap-check.txt",
+      "sha256": "f4f10a14b40068a51fe72509a864db33eeb269d733e2aa49e96244e823c74253"
+    },
+    {
+      "path": "docs/zebot/execution/W03-evidence/decode-timing.json",
+      "sha256": "a675a17d1e93e7dcc7d41950eca255e1622dd634067c79dbbf6ab327cedb454b"
+    },
+    {
+      "path": "docs/zebot/execution/W03-review/independent-review.json",
+      "sha256": "c8a68146d7f9d924d13ce57f1a4d2b9c688a27ae18ff293c367db273bf7d7585"
+    },
+    {
+      "path": "docs/zebot/execution/W03-review/independent-review.md",
+      "sha256": "6d48bc7e66629d845f12c6cef24c0c42713e5327e73a6ef9d92e1c1c384772e9"
+    }
+  ]
+}

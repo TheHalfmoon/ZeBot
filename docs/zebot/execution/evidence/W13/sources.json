@@ -1,0 +1,247 @@
+{
+  "order": "W13",
+  "base": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W04",
+      "commit": null,
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "W04.md",
+          "sha256": "682cf3723f7be31935aab6c2d3d1eb3ceebcf60487a44facbc9b1d4e61b8c136"
+        },
+        {
+          "path": "W04-evidence/acceptance.txt",
+          "sha256": "d18f8567a5b3920a0c33e8d38f350941cb4c13d0270f50fdcd895dd1e4e72439"
+        },
+        {
+          "path": "W04-evidence/w04-test.txt",
+          "sha256": "5d1d7fc67cd13e931e3c60364d949ac54a4a0a6d63e409afae7b9894595ce5ee"
+        },
+        {
+          "path": "W04-evidence/parity-W04.txt",
+          "sha256": "71170c334d48ec653cdd49907ae2f06c708c484581e1adae61960db41bfa93f9"
+        },
+        {
+          "path": "W04-evidence/observer-traces.json",
+          "sha256": "fda47d687ef3d96d114e0ebaa9ee62467a5f3ff87caf823831b0921fd168d68f"
+        },
+        {
+          "path": "W04-evidence/rollback.txt",
+          "sha256": "01df7975f681209c9d437bd1dadf1b79995077e26e0fb9ccf72dc410d5fbef35"
+        },
+        {
+          "path": "W04-evidence/overlap-check.txt",
+          "sha256": "3cdb5b476c650072d3780e7bdd9e269a8af5f4d038abc1027058c437e3614dfd"
+        },
+        {
+          "path": "W04-review/independent-review.json",
+          "sha256": "95494c0a2e14b01cef225eabd7bdea94e3cf3679a9c1c320eec4ef109e9929fe"
+        },
+        {
+          "path": "W04-review/independent-review-followup.json",
+          "sha256": "82a58ba73b8a2f74c3d600e72a9816c3ddfc902ee06d87b73a6369dcd7e3c8db"
+        },
+        {
+          "path": "W04-review/independent-review-final.json",
+          "sha256": "73f9a4b7dc9d522081964fb63d2510bc03116af39990d3457fa074808b3ba9cb"
+        },
+        {
+          "path": "W04-review/independent-review-confirmation.json",
+          "sha256": "70b53ba05d3439d1f425d8f022c477077a04d08189666506c5489241d349bbf5"
+        },
+        {
+          "path": "W04-review/independent-review-closing.json",
+          "sha256": "44c076260e5cba4a5ffecd21e44d783332c578b7a51e5caba9034f0493007674"
+        },
+        {
+          "path": "W04-review/independent-review-recheck.json",
+          "sha256": "7632f28b7e6106c51cfebe2625f6f037b839aee878ab8703651c0e2bf2b9e5dc"
+        }
+      ]
+    },
+    {
+      "id": "W05",
+      "commit": null,
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "W05.md",
+          "sha256": "783463494c85b01c08049387ff9c7deb020885da78c39d5367da247e8f50248b"
+        },
+        {
+          "path": "W05-evidence/red.txt",
+          "sha256": "fc81c815b9ebe87a0a74d560b48bfc4523901649adc0a76394611cfb80822c15"
+        },
+        {
+          "path": "W05-evidence/w05-test.txt",
+          "sha256": "7bb2d2769f716bef5c4f817828411d6831ea5b3186da49487ce544872762c21d"
+        },
+        {
+          "path": "W05-evidence/acceptance.txt",
+          "sha256": "5012055a966030cdfc9f9f2f4839f1799afbbe129c2cde9aabea8676de4c208b"
+        },
+        {
+          "path": "W05-evidence/parity-W05.txt",
+          "sha256": "2df8f8ed56aa8211f1219b6548d1e6bcf56c5b33509bcbf38399a05ff7a5b2fb"
+        },
+        {
+          "path": "W05-evidence/compose-check.txt",
+          "sha256": "03d46960f26748d9d3e0887077d7d1d6e02d63506afcc556f6cbeaa4bea64ef6"
+        },
+        {
+          "path": "W05-evidence/rollback.txt",
+          "sha256": "6e66c35df92ca54c734703aa20923bb5fbc40624d602d54ddaa81a9ad4d2993a"
+        },
+        {
+          "path": "W05-evidence/observer-traces.json",
+          "sha256": "10e2ef15e9b961c7e841bd95cf3fa3e4053630c0df61f7cda65ebbb83a4290b8"
+        },
+        {
+          "path": "W05-evidence/durability-timing.json",
+          "sha256": "eb9eb1e5714b77a3bbdee54ebc488df8db94d8bc554a235a489bfbedc8c965d6"
+        },
+        {
+          "path": "W05-evidence/scale-timing.json",
+          "sha256": "af1937236f925d9d4c00b02b1edc5a699df3d327bee4999a671db9ad532f31d3"
+        },
+        {
+          "path": "W05-evidence/reconstruction-timing.json",
+          "sha256": "986fb070dd361a364f72923c6d2d2bc543108480682af7186721d41ee0974413"
+        },
+        {
+          "path": "W05-review/independent-review.json",
+          "sha256": "28ca62845bd58f50114d70ddd786f853e9f31dcabfa10529c73fbe3c9741ebde"
+        },
+        {
+          "path": "W05-review/independent-review-followup.json",
+          "sha256": "ff8ee1bdfd6c61412d16f20c5e3d39fde2201e81449d455ce5e9615b700c43bd"
+        },
+        {
+          "path": "W05-review/independent-review-final.json",
+          "sha256": "ca18992fff28b307a54a2ec459b0bb166f9ba4f007e95760cab8972d1ecc3165"
+        },
+        {
+          "path": "W05-review/independent-review-recheck.json",
+          "sha256": "8f4bdd2ab6d6fd01838a470b97a1e40406d6866830c8ae9cca3ab3e0c0f0d10d"
+        },
+        {
+          "path": "W05-review/independent-review-confirmation.json",
+          "sha256": "2e551ee2839e2bd52ed83aa46422355bd02d6c5687a4847b645816972efc0ac2"
+        },
+        {
+          "path": "W05-review/independent-review-closing.json",
+          "sha256": "1194ea15140a22c970524a361213cad077cd12e2d3bca709a5d17d8f7300b78a"
+        },
+        {
+          "path": "W05-review/independent-review-migration.json",
+          "sha256": "d8471ef4316b4c2025acf616d9fa5505cd4db301fd5a5cc7d1c507a52f057d01"
+        },
+        {
+          "path": "W05-review/independent-review-locking.json",
+          "sha256": "2995c061e8e6cc6665117049472101610acd9f987415a240ac90a96656eae544"
+        },
+        {
+          "path": "W05-review/independent-review-restore.json",
+          "sha256": "6abf7712428e17a1b1946b38408a7303d844774bb2e741cc413f184e2e4e895c"
+        },
+        {
+          "path": "W05-review/independent-review-recovery-final.json",
+          "sha256": "f70d4eac7f0fea6b9439497c110a63c92f7393795561570344b6de3d879b1111"
+        },
+        {
+          "path": "W05-review/independent-review-identity.json",
+          "sha256": "b61a6adb85215001c3d914a0dbe5491da9ad85695bbc47cb16c526b344bfb063"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C24",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "TheHalfmoon/Orcel",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-contracts/src/lib.rs",
+      "symbol": "RequestEnvelope",
+      "gitBlob": "8ec95e0ff4e9e30c89f6d040aa13e3bcf8aa037f"
+    },
+    {
+      "key": "C58",
+      "decision": "INTEGRATE",
+      "pathRole": "SDK only",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "be37b5cdb5842d3ba256162956489f1fdc06ab3a",
+      "path": "packages/client/src/client/client.ts",
+      "symbol": "Client",
+      "gitBlob": "f8956c0efa98c2af40471a5b33693c1f1323472b"
+    },
+    {
+      "key": "C59",
+      "decision": "INTEGRATE",
+      "pathRole": "SDK only",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "be37b5cdb5842d3ba256162956489f1fdc06ab3a",
+      "path": "packages/server/src/server/server.ts",
+      "symbol": "Server",
+      "gitBlob": "05c977f017907ec5f5da59b94da4b0b7f2d97423"
+    },
+    {
+      "key": "C62",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "NousResearch/hermes-agent",
+      "commit": "2819be45678626c000b584c6755068c55085e5bd",
+      "path": "tools/mcp/policy.py",
+      "symbol": "classify_retry_safety",
+      "gitBlob": "7546e749acef6d2a722fa0ef80b8836556bfe3c0"
+    },
+    {
+      "key": "C70",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "modelcontextprotocol/servers",
+      "commit": "27190e142ff46b7795382ebdb54bff916d751726",
+      "path": "src/filesystem/index.ts",
+      "symbol": "resolveAllowedDirectories",
+      "gitBlob": "227891ed53f77d2f1f44d1129de1ad90ff96b67f"
+    },
+    {
+      "key": "N02",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "n8n-io/nod",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/discovered/remote.ts",
+      "symbol": "createDiscoveredTransport",
+      "gitBlob": "fe76e355dd57c3829c589ab36b4099d879dc3bd0"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01445/gate.txt",
+      "sha256": "da295ee669816ce374778f70f975d34d2e90e14c26ba13bb12157795f1affc3a"
+    },
+    {
+      "path": "evidence/W13/additional.json",
+      "sha256": "94a94ddca38935c8608cadc79caafe6af3350aa7efff56c6eb97de37262ca2fe"
+    },
+    {
+      "path": "evidence/W13/red.txt",
+      "sha256": "dca2b825019a52b9a7728652cb6bf11f320d2287bb0e40fb225fc60549c904a8"
+    },
+    {
+      "path": "evidence/W13/green.txt",
+      "sha256": "04d301a2d2d7a6a9665cb5b5f5ec979c4ac7ed965d09b5abcb75ec3421d1ed60"
+    },
+    {
+      "path": "evidence/W13/strict.json",
+      "sha256": "d52e10471195a54db5da9b9e4eadf9cb57cec3ae02446537380c0170054fd635"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "phase": "document-resume",
+  "started": "2026-12-24T13:56:11.196Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T13:56:13.155Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "one original draft and one pending selection",
+      "at": "2026-12-24T13:56:13.443Z",
+      "sequence": 12,
+      "progress": 50,
+      "image": "chat-document-resume-cursor.png"
+    },
+    {
+      "step": "Reviewed phrase citation",
+      "at": "2026-12-24T13:56:15.857Z",
+      "image": "chat-document-resume-phrase.png"
+    },
+    {
+      "step": "cited the reviewed bytes without insertion",
+      "at": "2026-12-24T13:56:17.235Z",
+      "image": "chat-document-resume-citation.png"
+    },
+    {
+      "step": "reopened selected line only",
+      "at": "2026-12-24T13:56:17.603Z",
+      "image": "chat-document-resume-export.png"
+    },
+    {
+      "step": "rejected changed content then committed the exact original once",
+      "at": "2026-12-24T13:56:19.969Z",
+      "image": "chat-document-resume-insert.png"
+    }
+  ],
+  "completed": true
+}

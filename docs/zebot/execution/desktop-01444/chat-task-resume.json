@@ -1,0 +1,33 @@
+{
+  "phase": "task-resume",
+  "started": "2026-12-24T11:19:23.261Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T11:19:23.692Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T11:19:23.731Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "overdue in two selections",
+      "at": "2026-12-24T11:19:26.021Z",
+      "image": "chat-task-resume-overdue.png"
+    },
+    {
+      "step": "five changes after restart",
+      "at": "2026-12-24T11:19:26.309Z",
+      "image": "chat-task-resume-timeline.png"
+    },
+    {
+      "step": "completed then deleted",
+      "at": "2026-12-24T11:19:26.699Z"
+    }
+  ],
+  "completed": true
+}

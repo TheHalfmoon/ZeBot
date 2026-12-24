@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #1d2330;
+  background: #f6f7f9;
+}
+body {
+  margin: 0;
+}
+.view {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header h1 {
+  font-size: 20px;
+  margin: 0;
+  flex: 1;
+}
+section {
+  background: #fff;
+  border: 1px solid #d9dde5;
+  border-radius: 12px;
+  padding: 16px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #b8c0cc;
+  border-radius: 8px;
+  resize: vertical;
+}
+textarea:focus,
+button:focus-visible {
+  outline: 3px solid #2f6fed;
+  outline-offset: 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #9aa5b4;
+  background: #fff;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+output {
+  font-size: 28px;
+  font-weight: 700;
+}
+h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+p {
+  margin: 4px 0;
+}

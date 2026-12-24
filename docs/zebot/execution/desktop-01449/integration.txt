@@ -1,0 +1,68 @@
+✔ T01 L05 V01 V03 two controllers and one independently reopened report en (3039.5671ms)
+ℹ {"mode":"normal","state":"verified","connections":0,"reads":11,"writes":1,"deliveries":0}
+✔ T01 L05 V01 V03 two controllers and one independently reopened report ar (1892.7038ms)
+ℹ {"mode":"normal","state":"verified","connections":0,"reads":11,"writes":1,"deliveries":0}
+✔ AW10 T12 V02 cut before-decision (3333.4501ms)
+ℹ {"mode":"before-decision","state":"before-decision","connections":0,"reads":2,"writes":0,"deliveries":0}
+ℹ {"mode":"pending","state":"pending","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut reserved (4329.3389ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"verified","connections":0,"reads":102,"writes":1,"deliveries":100}
+✔ AW10 T12 V02 cut consumed (1518.0301ms)
+ℹ {"mode":"consumed","state":"consumed","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"hold","state":"unknown","connections":0,"reads":1,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut written (3467.1481ms)
+ℹ {"mode":"written","state":"written","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut receipt (2008.9811ms)
+ℹ {"mode":"receipt","state":"receipt","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut verified (2607.7824ms)
+ℹ {"mode":"verified","state":"verified","connections":0,"reads":7,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal drift (377.049ms)
+ℹ {"mode":"drift","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal revoked (2060.4042ms)
+ℹ {"mode":"revoked","state":"refused","connections":0,"reads":6,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal old (817.2865ms)
+ℹ {"mode":"old","state":"refused","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal offline (829.0487ms)
+ℹ {"mode":"offline","state":"deferred","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal expired (1050.2577ms)
+ℹ {"mode":"expired","state":"expired","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal stop (1407.3368ms)
+ℹ {"mode":"stop","state":"stopped","connections":0,"reads":5,"writes":0,"deliveries":0}
+✔ PA11 unsent claim remains stopped after resume-revoked (3900.5032ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume-revoked","state":"refused","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ PA11 unsent claim remains stopped after resume-expired (3494.6608ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume-expired","state":"refused","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ V09 missing independent lookup keeps the original target held without retry (1860.6979ms)
+ℹ {"mode":"written","state":"written","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"hold","state":"unknown","connections":0,"reads":1,"writes":0,"deliveries":100}
+✔ V10 PN10 successful receipt cannot prove a forged 9501 total (1915.6471ms)
+ℹ {"mode":"receipt","state":"receipt","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"forged","state":"failed","connections":0,"reads":2,"writes":0,"deliveries":100}
+✔ T02 AW16 unchanged stock, answered mail and repeated calendar reminders yield one update after the DST fold (77.6887ms)
+✔ PE06 PE07 PM11–13 only fresh signed and scoped changes reach one recipient (25.5048ms)
+✔ PN01 PN02 five updates and three local preparation drafts once, zero sends (18.2968ms)
+✔ Q07 revoke before display invalidates content across reconnect and rejects a different account (20.8221ms)
+✔ W16 pause keeps the cursor, a later quiet check preserves missed intervals and rescue deadline (34.0051ms)
+✔ W16 corrected changes replace held previews and expired observations never reach the brief (24.0986ms)
+✔ W16 a fresh envelope cannot refresh an old observation and rewinding the clock cannot reopen it (17.4341ms)
+✔ W16 desktop follow-up brief stays local, chronological and bilingual (3.828ms)
+✔ T11 replay after restart produces one simulation and edits invalidate it (85.2699ms)
+✔ AW17 PX04 signed author, channel, audience, freshness, forwarded and hostile input (61.7964ms)
+✔ PM01 two profiles, changed source, delivery ACL, deletion, restart and disconnect (77.2997ms)
+✔ T11 pre-create edits, stale quote on reopen, clock rewind and expired lease (44.991ms)
+✔ P6 local alert enqueue for four bots and two accounts (481.554ms)
+ℹ {"events":100,"enqueueP95ms":5.188499999999976,"orders":0}
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41569.3697

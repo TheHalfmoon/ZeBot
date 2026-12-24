@@ -1,0 +1,11 @@
+✔ W30 bounded selected file round trip, no overwrite, link or stream (54.1357ms)
+✔ W30 native chat preview runs the importer validation without mutating history (44.3751ms)
+✔ W30 failed verification or persistence never publishes a partial destination (2.5825ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 358.3633

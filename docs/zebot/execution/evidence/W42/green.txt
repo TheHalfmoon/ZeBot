@@ -1,0 +1,18 @@
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix windows (29.9502ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix macos (5.2667ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix wayland (5.9065ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix x11 (4.2012ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix browser (5.0055ms)
+✔ AW42 exact foreground and origin rechecked at use, protected fields never requested (43.6622ms)
+✔ PD16 PD17 PD18 Guide on stale files, unavailable portals and unsupported fallback (3.3562ms)
+✔ AW42 pointer motion inside grant recheck inhibits outstanding dispatch before the counter changes (11.9842ms)
+ℹ synthetic veto ms 0.051
+✔ PA13 PD23 PD24 pointer veto, lost response and independent handback without stale input (15.0223ms)
+✔ AW42 expired preview, key loss, epoch change, revocation and copied proof fail closed (14.0757ms)
+✔ AW42 final foreground observation crosses preview deadline before input (2.1646ms)
+✔ AW42 final foreground observation crosses grant deadline before input (2.4901ms)
+✔ PA13 takeover cancels pending report and stale approval cannot recreate it (4.7419ms)
+✔ PD23 PD24 lost acknowledgement holds report dependency through reconnect and independent background verification (10.616ms)
+✔ PD24 background report refuses lost consent, target replacement and stale grant (35.991ms)
+✔ W42 local measurement · two simulated seats to observed local action (205.9111ms)
+ℹ {"order":"W42","cost":0,"p50":1.8951,"p95":3.272,"ms":[1.9476,2.4573,3.272,2.2241,2.9622,3.0539,2.9177,3.075,2.6582,1.0909,1.1858,1.3914,1.2265,1.0586,1.1088,1.1093,1.1164,1.0467,2.4122,2.3251,1.9861,1.7662,1.8951,1.8121,1.8772,1.7223,1.8555,2.2446,2.2022,2.6548,2.4498,3.6396,2.5221,2.2924,1.3784,1.3407,1.5082,1.795,1.6527,2.459,1.5803,1.4735,4.1758,3.5129,2.4271,1.8117,2.627,2.9655,2.3989,1.6876,1.1424,1.2933,2.2043,2.4978,2.3971,2.9976,1.5321,1.589,1.6368,2.5457,2.9116,2.7135,3.6764,2.4934,1.9505,2.3976,2.6921,2.2879,1.4407,2.7375,1.4143,1.2486,1,1.0062,1.0308,1.2777,1.1294,1.9272,2.8399,2.5424,2.4561,4.1077,2.4722,2.4865,1.5993,1.3311,1.1653,2.8613,1.9164,1.4261,1.5209,2.216,1.209,1.3842,1.1133,1.3345,1.1256,1.0771,1.0373,1.0016]}

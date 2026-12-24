@@ -1,0 +1,1417 @@
+{
+  "description": "Shared W03 vectors for the TypeScript, Rust and Go decoders. Expected outcomes follow docs/zebot/master-plan-v2/contracts.md.",
+  "cases": [
+    {
+      "name": "command Submit",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Submit\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"0\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"originalId\":\"orig-1\",\"locale\":\"ar\",\"thread\":\"thread-1\",\"botVersion\":\"2\",\"textRef\":\"text-1\",\"attachments\":[\"att-1\"],\"inputDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Inspect",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Subscribe",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Subscribe\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"events\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Propose",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Propose\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"step\":\"step-1\",\"actionRef\":\"action-1\",\"target\":\"target-1\",\"account\":\"account-1\",\"schemaHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"budget\":\"100\",\"priorEffect\":null}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Correct",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Correct\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"step\":\"step-1\",\"actionRef\":\"action-2\",\"target\":\"target-1\",\"account\":\"account-1\",\"schemaHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"budget\":\"90\",\"priorEffect\":\"effect-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Decide",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Pause",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Pause\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user paused\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Resume",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Resume\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user resumed\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Stop",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command TakeOver",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"TakeOver\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"controller takeover\",\"controller\":\"controller-2\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command PrepareArm",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"PrepareArm\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"schedule\":\"schedule-1\",\"zone\":\"Asia/Riyadh\",\"recurrence\":\"daily\",\"window\":{\"start\":\"2026-12-22T06:00:00.000Z\",\"end\":\"2026-12-22T07:00:00.000Z\"},\"missedPolicy\":\"skip\",\"destinationKey\":\"owner-key-1\",\"checkpointSeq\":\"10\",\"consentRefs\":[\"consent-1\"]}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command CommitArm",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"CommitArm\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"schedule\":\"schedule-1\",\"zone\":\"Asia/Riyadh\",\"recurrence\":\"daily\",\"window\":{\"start\":\"2026-12-22T06:00:00.000Z\",\"end\":\"2026-12-22T07:00:00.000Z\"},\"missedPolicy\":\"skip\",\"destinationKey\":\"owner-key-1\",\"checkpointSeq\":\"10\",\"consentRefs\":[\"consent-1\"]}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command ArmStatus",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"ArmStatus\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"schedule\":\"schedule-1\",\"zone\":\"Asia/Riyadh\",\"recurrence\":\"daily\",\"window\":{\"start\":\"2026-12-22T06:00:00.000Z\",\"end\":\"2026-12-22T07:00:00.000Z\"},\"missedPolicy\":\"skip\",\"destinationKey\":\"owner-key-1\",\"checkpointSeq\":\"10\",\"consentRefs\":[\"consent-1\"]}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Transfer",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Transfer\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"schedule\":\"schedule-1\",\"zone\":\"Asia/Riyadh\",\"recurrence\":\"daily\",\"window\":{\"start\":\"2026-12-22T06:00:00.000Z\",\"end\":\"2026-12-22T07:00:00.000Z\"},\"missedPolicy\":\"skip\",\"destinationKey\":\"owner-key-2\",\"checkpointSeq\":\"10\",\"consentRefs\":[\"consent-1\",\"consent-2\"]}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Claim",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Claim\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"executorKey\":\"executor-1\",\"seat\":\"seat-1\",\"generation\":\"1\",\"grantVersion\":\"1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Consume",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Consume\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"executorKey\":\"executor-1\",\"seat\":\"seat-1\",\"generation\":\"1\",\"grantVersion\":\"1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Receipt",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Receipt\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"attempt\":\"attempt-1\",\"peer\":\"peer-1\",\"account\":\"account-1\",\"observedHash\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"evidenceRef\":\"evidence-1\",\"disposition\":\"received\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Lookup",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Lookup\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"attempt\":\"attempt-1\",\"peer\":\"peer-1\",\"account\":\"account-1\",\"observedHash\":null,\"evidenceRef\":null,\"disposition\":null}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Verify",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Verify\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"attempt\":\"attempt-1\",\"peer\":\"peer-1\",\"account\":\"account-1\",\"observedHash\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"evidenceRef\":\"evidence-2\",\"disposition\":\"verified\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Revoke",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Revoke\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"object\":\"grant-1\",\"scope\":\"workspace\",\"expectedVersion\":\"1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Erase",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Erase\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"object\":\"artifact-1\",\"scope\":\"workspace\",\"expectedVersion\":\"1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Bind",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Bind\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"peer\":\"peer-1\",\"protocol\":\"mcp\",\"subject\":\"subject-1\",\"scopes\":[\"read\"],\"fingerprint\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "command Probe",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Probe\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"peer\":\"peer-1\",\"protocol\":\"mcp\",\"subject\":\"subject-1\",\"scopes\":[\"read\"],\"fingerprint\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "stop digest",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": true,
+        "digest": "e8bec969aba42617e8e22dfeb6b7c6783deaad3b2c4d896c53a45f8cb0ae001c"
+      },
+      "type": "command"
+    },
+    {
+      "name": "duplicate top-level key",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"commandId\":\"cmd-2\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "escaped duplicate key",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"command\\u0049d\":\"cmd-2\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "nested duplicate key",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"x\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "duplicate key in extension",
+      "op": "decode",
+      "input": "{\"ext\":{\"a\":1,\"a\":1}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "ambiguous commandId \"\"",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "ambiguous commandId \" cmd-1\"",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\" cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "ambiguous commandId \"cmd/1\"",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd/1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "ambiguous commandId \"cmd.1\"",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd.1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "ambiguous commandId \"ｃｍｄ\"",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"ｃｍｄ\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "ambiguous commandId \"cmd-١\"",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-١\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "ambiguous commandId \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "numeric commandId",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":12,\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "case-sensitive identifier",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"CMD-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "unknown major",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":2,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED"
+      },
+      "type": "command"
+    },
+    {
+      "name": "major zero",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":0,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED"
+      },
+      "type": "command"
+    },
+    {
+      "name": "unsupported minor of major 1",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":3},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED"
+      },
+      "type": "command"
+    },
+    {
+      "name": "fractional minor",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0.5},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "inspect with unknown projection",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"anything\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "hello without feature lists",
+      "op": "decode",
+      "input": "{\"versions\":[{\"major\":1,\"minor\":0}],\"maxFrame\":65536,\"lastCursor\":null}",
+      "expect": {
+        "ok": true
+      },
+      "type": "hello"
+    },
+    {
+      "name": "string major",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":\"1\",\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "unknown kind",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Execute\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "unknown envelope field",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"},\"principal\":\"admin\"}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "unknown body field",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\",\"extra\":true}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "missing body field",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "extension preserved",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"},\"ext\":{\"future-field\":\"x\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "ambiguous extension key",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"},\"ext\":{\"future field\":\"x\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "noncanonical epoch 01",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"01\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "noncanonical epoch -1",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"-1\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "noncanonical epoch +1",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"+1\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "noncanonical epoch 1.0",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"1.0\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "noncanonical epoch 9223372036854775808",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"9223372036854775808\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "noncanonical epoch 18446744073709551615",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"18446744073709551615\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "numeric epoch",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":7,\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "maximum signed-64 epoch",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"9223372036854775807\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "command"
+    },
+    {
+      "name": "lossy uint64 number",
+      "op": "decode",
+      "input": "{\"ext\":{\"n\":9007199254740993}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "uint64 maximum as number",
+      "op": "decode",
+      "input": "{\"ext\":{\"n\":18446744073709551615}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "fraction",
+      "op": "decode",
+      "input": "{\"ext\":{\"n\":1.5}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "exponent",
+      "op": "decode",
+      "input": "{\"ext\":{\"n\":1e3}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "negative zero",
+      "op": "decode",
+      "input": "{\"ext\":{\"n\":-0}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "safe integer",
+      "op": "decode",
+      "input": "{\"ext\":{\"n\":9007199254740991}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "json"
+    },
+    {
+      "name": "nesting 32",
+      "op": "decode",
+      "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+      "expect": {
+        "ok": true
+      },
+      "type": "json"
+    },
+    {
+      "name": "nesting 33",
+      "op": "decode",
+      "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "list 500",
+      "op": "decode",
+      "input": "[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+      "expect": {
+        "ok": true
+      },
+      "type": "json"
+    },
+    {
+      "name": "list 501",
+      "op": "decode",
+      "input": "[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "invalid UTF-8",
+      "op": "decode",
+      "base64": "eyJhIjoiwygifQ==",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "byte order mark",
+      "op": "decode",
+      "input": "﻿{}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "unpaired surrogate",
+      "op": "decode",
+      "input": "{\"a\":\"\\ud800\"}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "trailing content",
+      "op": "decode",
+      "input": "{} {}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "json"
+    },
+    {
+      "name": "invalid calendar day",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-02-30T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "timestamp without milliseconds",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "lookup carries result fields",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Lookup\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"attempt\":\"attempt-1\",\"peer\":\"peer-1\",\"account\":\"account-1\",\"observedHash\":null,\"evidenceRef\":null,\"disposition\":\"verified\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "window end before start",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"PrepareArm\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"schedule\":\"schedule-1\",\"zone\":\"Asia/Riyadh\",\"recurrence\":\"daily\",\"window\":{\"start\":\"2026-12-22T07:00:00.000Z\",\"end\":\"2026-12-22T06:00:00.000Z\"},\"missedPolicy\":\"skip\",\"destinationKey\":\"owner-key-1\",\"checkpointSeq\":\"10\",\"consentRefs\":[\"consent-1\"]}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "inspect limit above 500",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"501\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "command"
+    },
+    {
+      "name": "hello frame above 1048576",
+      "op": "decode",
+      "input": "{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048577,\"lastCursor\":null}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "hello"
+    },
+    {
+      "name": "reply with result",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"commandId\":\"cmd-1\",\"seq\":\"11\",\"revision\":\"4\",\"state\":\"queued\",\"result\":{\"decision\":\"accepted\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "reply"
+    },
+    {
+      "name": "reply with error",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"commandId\":\"cmd-1\",\"seq\":\"10\",\"revision\":\"3\",\"state\":\"awaiting decision\",\"error\":{\"code\":\"STALE\",\"currentRev\":\"3\",\"recovery\":\"inspect\"}}",
+      "expect": {
+        "ok": true
+      },
+      "type": "reply"
+    },
+    {
+      "name": "reply with result and error",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"commandId\":\"cmd-1\",\"seq\":\"11\",\"revision\":\"4\",\"state\":\"queued\",\"result\":{\"decision\":\"accepted\"},\"error\":{\"code\":\"STALE\",\"currentRev\":\"3\",\"recovery\":\"inspect\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "reply"
+    },
+    {
+      "name": "reply with unknown error code",
+      "op": "decode",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"commandId\":\"cmd-1\",\"seq\":\"10\",\"revision\":\"3\",\"state\":\"awaiting decision\",\"error\":{\"code\":\"OTHER\",\"currentRev\":\"3\",\"recovery\":\"inspect\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "reply"
+    },
+    {
+      "name": "event",
+      "op": "decode",
+      "input": "{\"workspace\":\"ws-1\",\"seq\":\"1\",\"eventId\":\"evt-1\",\"run\":\"run-1\",\"revision\":\"1\",\"epoch\":\"7\",\"type\":\"Accepted\",\"actorRef\":\"principal-1\",\"at\":\"2026-12-21T11:00:00.000Z\",\"causeId\":\"cmd-1\",\"payloadRef\":\"payload-1\",\"digest\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}",
+      "expect": {
+        "ok": true
+      },
+      "type": "event"
+    },
+    {
+      "name": "event with unknown type",
+      "op": "decode",
+      "input": "{\"workspace\":\"ws-1\",\"seq\":\"1\",\"eventId\":\"evt-1\",\"run\":\"run-1\",\"revision\":\"1\",\"epoch\":\"7\",\"type\":\"Invented\",\"actorRef\":\"principal-1\",\"at\":\"2026-12-21T11:00:00.000Z\",\"causeId\":\"cmd-1\",\"payloadRef\":\"payload-1\",\"digest\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "type": "event"
+    },
+    {
+      "name": "hello",
+      "op": "decode",
+      "input": "{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":null}",
+      "expect": {
+        "ok": true
+      },
+      "type": "hello"
+    },
+    {
+      "name": "negotiate current client",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": true,
+        "access": "full"
+      }
+    },
+    {
+      "name": "negotiate old client without optional features",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[],\"maxFrame\":65536,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": true,
+        "access": "status-only"
+      }
+    },
+    {
+      "name": "negotiate incompatible major",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":2,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED"
+      }
+    },
+    {
+      "name": "negotiate unknown required feature",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[\"unknown-feature\"],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED"
+      }
+    },
+    {
+      "name": "negotiate server requires write",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[],\"maxFrame\":65536,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[\"write\"],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED"
+      }
+    },
+    {
+      "name": "negotiate hello without feature lists",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":1,\"minor\":0}],\"maxFrame\":65536,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": true,
+        "access": "status-only"
+      }
+    },
+    {
+      "name": "negotiate unsupported minor",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":1,\"minor\":1}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":1}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED"
+      }
+    },
+    {
+      "name": "negotiate fractional minor",
+      "op": "negotiate",
+      "input": "{\"client\":{\"versions\":[{\"major\":1,\"minor\":0.5}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":null},\"server\":{\"versions\":[{\"major\":1,\"minor\":0}],\"requiredFeatures\":[],\"optionalFeatures\":[\"write\"],\"maxFrame\":1048576,\"lastCursor\":\"10\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      }
+    },
+    {
+      "name": "admit decide at current revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "reject stale revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"2\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "STALE"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "reject future revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"4\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "STALE"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "reject stale epoch",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"6\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "STALE"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "reject mutation without revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "stop ignores stale revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"1\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "submit starts at revision zero",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Submit\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"0\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"originalId\":\"orig-1\",\"locale\":\"ar\",\"thread\":\"thread-1\",\"botVersion\":\"2\",\"textRef\":\"text-1\",\"attachments\":[\"att-1\"],\"inputDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "submit at another revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Submit\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"originalId\":\"orig-1\",\"locale\":\"ar\",\"thread\":\"thread-1\",\"botVersion\":\"2\",\"textRef\":\"text-1\",\"attachments\":[\"att-1\"],\"inputDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+      "expect": {
+        "ok": false,
+        "code": "STALE"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "read with null revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "expired command",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T11:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "EXPIRED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "other workspace",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-2\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "old client reads status",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "status-only",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "old client reads arming status",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"ArmStatus\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"schedule\":\"schedule-1\",\"zone\":\"Asia/Riyadh\",\"recurrence\":\"daily\",\"window\":{\"start\":\"2026-12-22T06:00:00.000Z\",\"end\":\"2026-12-22T07:00:00.000Z\"},\"missedPolicy\":\"skip\",\"destinationKey\":\"owner-key-1\",\"checkpointSeq\":\"10\",\"consentRefs\":[\"consent-1\"]}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "status-only",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "old client cannot decide",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Decide\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"decision\":\"decision-1\",\"actionHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"grantVersion\":\"1\",\"choice\":\"allow\",\"presenceRef\":\"presence-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "status-only",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "old client cannot stop",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "status-only",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "revoked read permission",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": false
+      }
+    },
+    {
+      "name": "string read permission",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": "true"
+      }
+    },
+    {
+      "name": "old client cannot inspect events",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"events\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "status-only",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "missing session access",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "unknown session access",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Inspect\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"afterSeq\":\"0\",\"limit\":\"50\",\"projection\":\"status\"}}",
+      "expect": {
+        "ok": false,
+        "code": "DENIED"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "everything",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "verify without revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Verify\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"attempt\":\"attempt-1\",\"peer\":\"peer-1\",\"account\":\"account-1\",\"observedHash\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"evidenceRef\":\"evidence-2\",\"disposition\":\"verified\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "verify at current revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Verify\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"3\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"effect\":\"effect-1\",\"attempt\":\"attempt-1\",\"peer\":\"peer-1\",\"account\":\"account-1\",\"observedHash\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"evidenceRef\":\"evidence-2\",\"disposition\":\"verified\"}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "stop without revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"Stop\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":null,\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"user stopped\",\"controller\":\"controller-1\"}}",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "takeover ignores stale revision",
+      "op": "admit",
+      "input": "{\"v\":{\"major\":1,\"minor\":0},\"kind\":\"TakeOver\",\"commandId\":\"cmd-1\",\"workspace\":\"ws-1\",\"expectedEpoch\":\"7\",\"expectedRev\":\"1\",\"expiresAt\":\"2026-12-21T12:00:00.000Z\",\"traceId\":\"trace-1\",\"body\":{\"run\":\"run-1\",\"reason\":\"controller takeover\",\"controller\":\"controller-2\"}}",
+      "expect": {
+        "ok": true
+      },
+      "state": {
+        "workspace": "ws-1",
+        "epoch": "7",
+        "revision": "3"
+      },
+      "context": {
+        "principal": "principal-1",
+        "now": "2026-12-21T11:00:00.000Z",
+        "access": "full",
+        "readPermission": true
+      }
+    },
+    {
+      "name": "framed command",
+      "op": "frame",
+      "base64": "AAAA/HsidiI6eyJtYWpvciI6MSwibWlub3IiOjB9LCJraW5kIjoiU3RvcCIsImNvbW1hbmRJZCI6ImNtZC0xIiwid29ya3NwYWNlIjoid3MtMSIsImV4cGVjdGVkRXBvY2giOiI3IiwiZXhwZWN0ZWRSZXYiOiIzIiwiZXhwaXJlc0F0IjoiMjAyNi0xMi0yMVQxMjowMDowMC4wMDBaIiwidHJhY2VJZCI6InRyYWNlLTEiLCJib2R5Ijp7InJ1biI6InJ1bi0xIiwicmVhc29uIjoidXNlciBzdG9wcGVkIiwiY29udHJvbGxlciI6ImNvbnRyb2xsZXItMSJ9fQ==",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "oversized frame length",
+      "op": "frame",
+      "base64": "ABAAAQ==",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      }
+    },
+    {
+      "name": "truncated frame",
+      "op": "frame",
+      "base64": "AAAABXs=",
+      "expect": {
+        "ok": false,
+        "code": "INVALID"
+      }
+    },
+    {
+      "name": "canonical key order",
+      "op": "canonical",
+      "input": "{\"b\":1,\"a\":[true,null,\"x\\\"\\n\"],\"\\u20ac\":\"é\",\"\\r\":2,\"1\":3}",
+      "expect": {
+        "ok": true,
+        "canonical": "{\"\\r\":2,\"1\":3,\"a\":[true,null,\"x\\\"\\n\"],\"b\":1,\"€\":\"é\"}"
+      }
+    },
+    {
+      "name": "canonical UTF-16 order",
+      "op": "canonical",
+      "input": "{\"\\ufb33\":1,\"\\ud83d\\ude00\":2}",
+      "expect": {
+        "ok": true,
+        "canonical": "{\"😀\":2,\"דּ\":1}"
+      }
+    },
+    {
+      "name": "canonical control escapes",
+      "op": "canonical",
+      "input": "{\"k\":\"\\u0001\\b\\f\\t\\/\"}",
+      "expect": {
+        "ok": true,
+        "canonical": "{\"k\":\"\\u0001\\b\\f\\t/\"}"
+      }
+    }
+  ]
+}

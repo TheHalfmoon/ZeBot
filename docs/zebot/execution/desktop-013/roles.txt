@@ -1,0 +1,10 @@
+✔ W11 live template comparison (28081.6177ms)
+ℹ {"model":"llama3.2:3b","task":"Apply your assigned role to this release note. Build 12 must reject an empty name. Select Save with a blank name to reproduce. Expected: show an error. Target language for translation: Arabic. Keep it under 80 words.","results":[{"role":"translator","status":"done","elapsedMs":17848,"answer":"Release Note Translation:\n\n\"Building 12 must reject an empty name. If the user selects 'Save with a blank name', the application should display an error message. This behavior ensures data integrity and prevents potential issues. Translation: لا يمكن بناء 12 يجب أن يرفض الاسم الخالي. إذا選択 'حفظ مع اسم خالي'، يجب أن يظهر رسالة خطأ. \n\nTerminology Note: لا يمكن تعريف اسم خالي."},{"role":"qa-engineer","status":"done","elapsedMs":9768,"answer":"Test Case: Empty Name Error\n\n* Input: Empty name in \"Save\" field\n* Reproduction Steps:\n\t1. Open application\n\t2. Click \"Save\"\n\t3. Enter empty name in \"Name\" field\n\t4. Click \"Save\"\n* Expected Outcome: Error message displayed in Arabic (e.g., \"الاسم الزero الحد الأدنى\")\n* Negative Input: Validate error message for other empty fields.\n* Recovery: Verify application behaves as expected after correcting empty name."}],"checks":{"arabic":true,"keepsBuild":true,"testStructure":true,"distinct":true}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28602.494

@@ -1,0 +1,13 @@
+✔ W11 selected context must cover contributors and downstream reviewers by ID (33.3365ms)
+✔ W11 refuses missing, ambiguous, paused or stale audiences and forged authors (6.8212ms)
+✔ W11 history is scoped to roster and revision, and deletion removes all revisions (5.0848ms)
+✔ W11 owner history reopens in chronological pages without implicit dispatch (259.7817ms)
+✔ W11 page cursors follow the selected roster revision across gaps and refuse stale membership (41.2336ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 562.6552

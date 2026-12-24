@@ -1,0 +1,39 @@
+{
+  "description": "Redacted observer trace. The executor observer is a log outside the owner database that records every send handed to the executor.",
+  "crashAfterDispatch": {
+    "childExitStatus": 86,
+    "fault": "after-dispatch"
+  },
+  "recoveryUnknown": [
+    "effect-1"
+  ],
+  "replays": {
+    "count": 100,
+    "outcomes": [
+      "unknown"
+    ]
+  },
+  "lookupWithUnknownEvidence": "unknown",
+  "stateBeforeVerification": "held",
+  "lookupWithPresentEvidence": "verified",
+  "finalState": "settled",
+  "observerSends": 1,
+  "observerEntries": [
+    {
+      "effect": "effect-1",
+      "attempt": 1,
+      "entryDigest": "2d30aaff464fff9a"
+    }
+  ],
+  "journal": {
+    "ok": true,
+    "events": 5
+  },
+  "continuity": {
+    "state": "established",
+    "reason": "",
+    "dispatchAllowed": true,
+    "reconciliationRequired": false,
+    "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+  }
+}

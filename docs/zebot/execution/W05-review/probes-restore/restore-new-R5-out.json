@@ -1,0 +1,42 @@
+﻿{
+  "R5-no-readable-previous": {
+    "childExit": 86,
+    "filesBeforeStart": [
+      "owner.sqlite.previous-07467d0c-baaa-473e-9d00-dd70dbcedbe5.sqlite",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite-shm",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite-wal",
+      "owner.sqlite.restore-state.json"
+    ],
+    "start": {
+      "opened": false,
+      "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+    },
+    "filesAfterStart": [
+      "owner.sqlite.previous-07467d0c-baaa-473e-9d00-dd70dbcedbe5.sqlite",
+      "owner.sqlite.previous-07467d0c-baaa-473e-9d00-dd70dbcedbe5.sqlite-shm",
+      "owner.sqlite.previous-07467d0c-baaa-473e-9d00-dd70dbcedbe5.sqlite-wal",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite-shm",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite-wal",
+      "owner.sqlite.restore-state.json"
+    ],
+    "secondStart": {
+      "opened": false,
+      "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+    },
+    "afterDocumentedHandRecovery": {
+      "opened": false,
+      "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+    },
+    "filesAfterHandRecovery": [
+      "owner.sqlite.previous-07467d0c-baaa-473e-9d00-dd70dbcedbe5.sqlite",
+      "owner.sqlite.previous-07467d0c-baaa-473e-9d00-dd70dbcedbe5.sqlite-shm",
+      "owner.sqlite.previous-07467d0c-baaa-473e-9d00-dd70dbcedbe5.sqlite-wal",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite-shm",
+      "owner.sqlite.restore-f812913f-4aec-4e23-8ced-b817a02a7deb.sqlite-wal",
+      "owner.sqlite.restore-state.json"
+    ]
+  }
+}

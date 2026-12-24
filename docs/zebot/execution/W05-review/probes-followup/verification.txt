@@ -1,0 +1,64 @@
+
+=== versions exit=0
+v26.12.1
+12.14.0
+=== install exit=0
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 56m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 490ms using pnpm v12.14.0
+=== tsc exit=0
+
+=== w05 exit=0
+ok 1 - AW05 commits inbox, run, event and command receipt in one transaction and deduplicates retries
+ok 2 - AW05 makes the event journal append-only
+ok 3 - AW05 crash before commit leaves no partial inbox, event or outbox state
+ok 4 - AW05 crash after commit keeps the committed request and a retry returns it
+ok 5 - AW05 crash after database commit and before witness finalization recovers the committed request
+ok 6 - AW05 crash after dispatch before receipt becomes unknown and is never resent
+ok 7 - AW05 lost acknowledgement and missing receipt keep one outcome
+ok 8 - AW05 allows only one local owner per profile
+ok 9 - AW05 bounds queues and returns BUSY
+ok 10 - W05 persists cancellation and revocation across restart
+ok 11 - W04-R10 keeps an expired grant expired after restart, missing checkpoint and clock rollback
+ok 12 - W05 rejects corrupted continuity records and fails closed
+ok 13 - W05 refuses incompatible database versions
+ok 14 - W05 rolls back an interrupted migration
+ok 15 - W05 quarantines restoration from an old backup
+ok 16 - PE08 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind
+ok 17 - PE16 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind
+ok 18 - PE17 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind
+ok 19 - PN14 compensates one confirmed action once under separate approval
+ok 20 - W05 keeps personal data disabled until an encrypted driver is qualified
+ok 21 - W05 rollback stops admission, retains uncertain keys and keeps a restored snapshot quarantined
+ok 22 - W05 refuses a second owner on a database copy that shares the continuity witness
+ok 23 - W05 verification requires the observed postcondition to match the expected hash
+ok 24 - W05 detects journal tampering at startup
+ok 25 - W05 stopping one run leaves another run and its reservation intact
+ok 26 - W04-R10 keeps the composed W04 policy gate expired after restart without a supplied checkpoint and clock rollback
+ok 27 - W05 loads the generated composition through the workspace packages
+ok 28 - W05 composes only verified features and lists the files named by the work order
+ok 29 - W05 measures durable acknowledgement against the P2 budget
+# tests 29
+# pass 29
+# fail 0
+=== all exit=0
+# tests 103
+# pass 103
+# fail 0
+# cancelled 0
+=== parity-W01 exit=0
+{"order":"W01","sourcePins":["C17","C58","C59"],"localBlobMatches":["C17","C58","C59","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+=== parity-W02 exit=0
+{"order":"W02","sourcePins":["C11","C12","C13","C14","C15","C16","C17","C18","C68","C73","C74","C75","C76"],"localBlobMatches":["C11","C12","C13","C14","C15","C16","C17","C18","C68","C73","C74","C75","C76","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+=== parity-W03 exit=0
+{"order":"W03","sourcePins":["C15","C24","C58","C59"],"localBlobMatches":["C15","C24","C58","C59","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+=== parity-W04 exit=0
+{"order":"W04","sourcePins":["C19","C23","C26"],"localBlobMatches":["C19","C23","C26","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+=== parity-W05 exit=0
+{"order":"W05","sourcePins":["C14","C15","C16","C18","C35","C75"],"localBlobMatches":["C14","C15","C16","C18","C35","C75","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+=== intake exit=0
+{"profile":"synthetic","packages":["@zebot/contracts","@zebot/intake","@zebot/owner","@zebot/owner-spike","@zebot/policy"],"closure":4}
+=== recovery exit=0
+1080 current cases across 6 runs. Physical P1 pending.
+DONE

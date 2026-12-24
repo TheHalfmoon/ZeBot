@@ -1,0 +1,22 @@
+{
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "logicalProcessors": 12,
+  "memoryBytes": 16888094720,
+  "osRelease": "10.0.26300",
+  "physical": true,
+  "virtual": false,
+  "hypervisorPresent": true,
+  "purpose": "development",
+  "machineId": "dbdbf5deda1dae1ac7f343efd7692ee9186daa0064c9dc4b35e0f0d8107c73c1",
+  "node": "26.12.1",
+  "recordedAt": "2026-12-21T10:58:59.202Z",
+  "manufacturer": "HUAWEI",
+  "model": "MCLG-XX",
+  "os": "Microsoft Windows 11 Home 10.0.26300",
+  "storage": "SSD Device 512GB",
+  "battery": "HB4692Z9ECW-22T",
+  "boot": "2026-12-18T17:22:22.4596810+03:00",
+  "power": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+}

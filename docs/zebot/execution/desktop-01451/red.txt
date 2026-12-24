@@ -1,0 +1,35 @@
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · en (7.4465ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · ar (1.6824ms)
+✔ W30 PN05 shortcut scope and modifiers en (3.6234ms)
+✔ W30 PN05 shortcut scope and modifiers ar (2.2677ms)
+✔ W30 local follow-ups reject missing wall minutes and retain a saved repeated hour (5.2418ms)
+✖ W41 a delayed close from the previous dialog cannot retire a new voice list or consume its cancellation listener (8.9085ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.8635
+
+✖ failing tests:
+
+test at acceptance\W30.actions.test.mjs:94:1
+✖ W41 a delayed close from the previous dialog cannot retire a new voice list or consume its cancellation listener (8.9085ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'true'
+
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W30.actions.test.mjs:111:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'true',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

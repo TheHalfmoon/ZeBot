@@ -1,0 +1,29 @@
+{
+  "order": "W23",
+  "records": [
+    {
+      "id": "G01",
+      "repo": "TheHalfmoon/Gomri",
+      "commit": "5f299a7a6174ad3a1180f827778db5f4400a4d71",
+      "path": "servers/fastapi/gomrey/citations.py",
+      "symbol": "make_locator, citation_id, resolve, BrokenCitation",
+      "decision": "EXTRACT",
+      "role": "primary",
+      "expected": "6fd79345b711cfeb620a7b3ca74ae2393741e129",
+      "actual": "6fd79345b711cfeb620a7b3ca74ae2393741e129"
+    },
+    {
+      "id": "G02",
+      "repo": "TheHalfmoon/Gomri",
+      "commit": "5f299a7a6174ad3a1180f827778db5f4400a4d71",
+      "path": "servers/fastapi/gomrey/evidence_bundle.py",
+      "symbol": "EvidenceBundle, build_bundle, bundle_digest",
+      "decision": "EXTRACT",
+      "role": "primary",
+      "expected": "7396f9cc04c48f434d08efb3a5d5d5f2d7db659a",
+      "actual": "7396f9cc04c48f434d08efb3a5d5d5f2d7db659a"
+    }
+  ],
+  "unavailable": [],
+  "scope": "Pin comparison only. See order README for use and exclusions."
+}

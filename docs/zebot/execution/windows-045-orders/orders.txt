@@ -1,0 +1,46 @@
+✔ AW01 rejects modified content before even creating the staging path (23.178ms)
+✔ AW01 missing, omitted or changed attribution prevents transfer (27.7284ms)
+✔ AW01 source is private by default and no uncontrolled files are admitted (3.9522ms)
+✔ AW01 Addat path vectors preserve legal Arabic and reject hidden controls (0.6443ms)
+✔ AW01 rejects linked directories (6.3352ms)
+✔ AW01 clean admission retains exact bytes and notices, refuses overwrite (13.2954ms)
+✔ Q16 duplicate package declarations and names in the wrong scope are denied (0.6197ms)
+✔ Q16 lifecycle hooks are rejected before install (0.4731ms)
+✔ Q16 an edited lock or unexpected manifest cannot reuse a receipt (2.3341ms)
+✔ AW01 clean disconnected install refuses empty store and succeeds from vetted cache (25153.4364ms)
+✔ AW01 workspace gate and immutable synthetic input (24.5037ms)
+✔ AW01 composition refuses missing, cyclic and unverified factory imports (0.6163ms)
+✔ AW01 all registered pins match the frozen work orders and cannot be self-admitted (7.5394ms)
+✔ AW01 synthetic labels cannot authorize new bytes or arbitrary destinations (4.0437ms)
+✔ AW01 policy drift and local config hooks are refused (6.4226ms)
+✔ Q16 omitted transitives and interchanged tarball identities fail separately (1.038ms)
+✔ AW09 first fold, skipped gap and weekly civil recurrence (24.0051ms)
+✔ Q02 PE01 PE02 PE03 lost preparation, independent warning, selected device, no hosted fallback (322.6704ms)
+✔ Q03 R20-Overnight PE10 PE11 PE12 signed commit, lost reply, lookup, stale owner and restart (317.6037ms)
+ℹ local consume ms 3.94
+✔ AW09 PE14 PE18 overnight sleep misses purchase permanently, pause preserves slot keys (348.5373ms)
+✔ PA09 AV3-27 revision history and locked occurrence retain reason (390.239ms)
+✔ PE11 stale preparation requires fresh proof and preflight cannot extend a window (347.1142ms)
+✔ AW14 PF17–PF27 Q09 same labels, revoke in flight, inspect changed scopes and reprobe (601.5511ms)
+✔ W14 inspect requires the owned account and revocation outside the center invalidates consent (15.3273ms)
+✔ W14 restoring authority after denied approval requires a fresh inspection (23.4684ms)
+✔ AW20 PH05–08 interrupt playback, correct in Arabic, preview only the final target (2.9691ms)
+✔ AW20 echo, microphone replacement, cancellation and permission loss discard callbacks (0.6024ms)
+✔ PD25 partial Stop and hardware interruption inhibit first, isolate siblings and require handback (4.0654ms)
+✔ W20 timer expiry or clock rollback cannot reactivate a prior capture (0.2913ms)
+✔ AW32 T13 PI18 X11 AV3-12 sealed offline recovery, reauthorization, missing history and rollback (667.9074ms)
+ℹ local repair ms 13.91
+✔ Q12 restart after tombstone before replica cleanup denies stale projections and paired rollback (444.3214ms)
+✔ PHONE an abrupt exit after a draft correction retains only the owning profile (185.9228ms)
+✔ R01 local SAR entries survive process loss, accept Arabic digits and preserve discount signs (34.4963ms)
+✔ PHONE scoped draft, pinned exception, role isolation and stale writer after erasure (51.1079ms)
+✔ W35 failed save leaves the draft intact and invalid storage is never silently overwritten (24.23ms)
+✔ AW35 Q17 notification cannot approve, lost key and offline decisions are never queued (0.5079ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30307.2348

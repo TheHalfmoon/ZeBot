@@ -1,0 +1,6 @@
+packages: []
+ignoreScripts: true
+verifyStoreIntegrity: true
+strictDepBuilds: true
+strictPeerDependencies: true
+nodeLinker: hoisted

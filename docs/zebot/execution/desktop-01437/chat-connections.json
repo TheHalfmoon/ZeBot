@@ -1,0 +1,172 @@
+{
+  "phase": "connections",
+  "started": "2026-12-24T10:23:56.589Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T10:23:57.156Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "edited memory duration",
+      "at": "2026-12-24T10:24:01.513Z",
+      "image": "chat-connections-duration.png"
+    },
+    {
+      "step": "stale renderer cleared on focus",
+      "at": "2026-12-24T10:24:01.571Z"
+    },
+    {
+      "step": "full draft retained and memory list refreshed",
+      "at": "2026-12-24T10:24:01.693Z"
+    },
+    {
+      "step": "private memory erasure review",
+      "at": "2026-12-24T10:24:03.876Z",
+      "image": "chat-connections-clear-memory.png"
+    },
+    {
+      "step": "shared memory retained after private erasure",
+      "at": "2026-12-24T10:24:03.928Z"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-24T10:24:05.148Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:06.263Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:06.374Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:06.482Z"
+    },
+    {
+      "step": "rows only after reopening",
+      "at": "2026-12-24T10:24:08.306Z",
+      "image": "chat-connections-scoped.png"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-24T10:24:08.420Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:09.075Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:09.199Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:09.308Z"
+    },
+    {
+      "step": "invoice resource",
+      "at": "2026-12-24T10:24:10.713Z",
+      "rows": [
+        [
+          "C",
+          "110.10",
+          "10.05"
+        ],
+        [
+          "D",
+          "22.00",
+          "2.00"
+        ],
+        [
+          "E",
+          "5.00",
+          "5.00"
+        ]
+      ],
+      "image": "chat-connections-source.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:10.819Z"
+    },
+    {
+      "step": "verified prompt preview",
+      "at": "2026-12-24T10:24:11.061Z",
+      "image": "chat-connections-prompt.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:11.178Z"
+    },
+    {
+      "step": "report_net",
+      "at": "2026-12-24T10:24:11.439Z",
+      "total": "Checked against source rowsreport-02.json · SAR\nGross − discount = net\nC · 110.10 − 10.05 = 100.05\nD · 22.00 − 2.00 = 20.00\nE · 5.00 − 5.00 = 0.00\nNet total · 120.05 SARAdd the source rows to ask about this invoice.Add to draft",
+      "image": "chat-connections-result.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:11.555Z"
+    },
+    {
+      "step": "checked rows appended without sending",
+      "at": "2026-12-24T10:24:11.567Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:11.681Z"
+    },
+    {
+      "step": "cancelled",
+      "at": "2026-12-24T10:24:11.790Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-24T10:24:11.900Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:12.557Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:12.666Z"
+    },
+    {
+      "step": "appended without sending",
+      "at": "2026-12-24T10:24:14.829Z",
+      "image": "chat-connections-draft.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:15.006Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-24T10:24:15.117Z"
+    },
+    {
+      "step": "reconnected and revoked",
+      "at": "2026-12-24T10:24:17.170Z",
+      "image": "chat-connections-revoked.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:24:17.825Z"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-24T10:24:17.982Z"
+    },
+    {
+      "step": "new chat requires new consent",
+      "at": "2026-12-24T10:24:20.092Z",
+      "image": "chat-connections-scope.png"
+    }
+  ],
+  "completed": true
+}

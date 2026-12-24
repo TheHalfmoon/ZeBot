@@ -1,0 +1,325 @@
+﻿{
+  "Q1-crash-before-commit-continuity": {
+    "childExit": 86,
+    "pendingOnDisk": {
+      "phase": "pending",
+      "authoritySeq": 3,
+      "previousSeq": 2,
+      "digestEqualsPrevious": false,
+      "previousEqualsCommitted": true
+    },
+    "witnessAfterRecovery": {
+      "phase": "final",
+      "authoritySeq": 3,
+      "digestIsIntendedNotCommitted": true
+    },
+    "databaseCounts": {
+      "inbox": 0,
+      "runs": 0,
+      "events": 0,
+      "commands": 0,
+      "effects": 0,
+      "outbox": 0,
+      "receipts": 0
+    },
+    "continuityAfterOpen": {
+      "state": "reconciliation-required",
+      "reason": "database was restored from an older snapshot",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "submitRetry": true,
+    "reserve": {
+      "ok": false,
+      "error": {
+        "code": "DENIED"
+      }
+    },
+    "dispatch": {
+      "sent": false,
+      "outcome": "missing",
+      "error": {
+        "code": "INVALID"
+      }
+    },
+    "sends": 0,
+    "continuityAfterSecondRestart": {
+      "state": "reconciliation-required",
+      "reason": "database was restored from an older snapshot",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    }
+  },
+  "Q2-backward-branch-with-first-pending-record": {
+    "continuity": "established",
+    "reason": ""
+  },
+  "Q3-business-key-reuse-after-received": {
+    "firstDispatch": {
+      "sent": true,
+      "outcome": "received"
+    },
+    "reuseWhileReceived": {
+      "threw": "UNIQUE constraint failed: effect.businessKey"
+    },
+    "reuseWhileHeldControl": {
+      "ok": false,
+      "error": {
+        "code": "CONFLICT"
+      }
+    },
+    "effects": 2,
+    "continuityAfter": "established"
+  },
+  "Q4-two-policy-gates-lose-revocation": {
+    "revokedTo": "8",
+    "storedAfterRevocation": [
+      [
+        "ws-team",
+        "8"
+      ]
+    ],
+    "storedAfterOtherGateCall": [
+      [
+        "ws-team",
+        "7"
+      ]
+    ],
+    "epochsAfterRestart": [
+      [
+        "ws-team",
+        "7"
+      ]
+    ]
+  },
+  "Q5-missing-key-variants": {
+    "keyDeleted": {
+      "continuity": "reconciliation-required",
+      "reason": "witness authentication failed",
+      "keyRegenerated": true,
+      "afterOriginalKeyRestored": {
+        "continuity": "established",
+        "reason": ""
+      }
+    },
+    "keyInvalid": {
+      "continuity": "reconciliation-required",
+      "reason": "witness key missing or invalid",
+      "submitInQuarantine": true
+    },
+    "keyDeletedAtRuntime": {
+      "dispatch": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "continuity": "reconciliation-required",
+      "reason": "witness key missing or invalid"
+    },
+    "witnessDirectoryRemovedAtRuntime": {
+      "removed": "remove failed: EPERM",
+      "dispatch": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "continuity": "reconciliation-required",
+      "reason": "witness missing"
+    },
+    "orphanKeyFreshDatabase": {
+      "continuity": "reconciliation-required",
+      "reason": "witness missing"
+    }
+  },
+  "Q6-lost-witness-write": {
+    "continuity": "reconciliation-required",
+    "reason": "protected authority state does not match the database",
+    "redispatch": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "sends": 1
+  },
+  "Q7-backup-restoration": {
+    "craftedSnapshot": {
+      "restored": {
+        "ok": true,
+        "retained": [
+          "eff-1"
+        ]
+      },
+      "dispatchAfterRestore": {
+        "sent": false,
+        "outcome": "reconciliation-required",
+        "error": {
+          "code": "UNAVAILABLE"
+        }
+      },
+      "reopen": "reconciliation-required",
+      "dispatchAfterReopen": {
+        "sent": false,
+        "outcome": "reconciliation-required",
+        "error": {
+          "code": "UNAVAILABLE"
+        }
+      },
+      "witnessRemovedThenReopen": "reconciliation-required",
+      "dispatchAfterWitnessRemoved": {
+        "sent": false,
+        "outcome": "reconciliation-required",
+        "error": {
+          "code": "UNAVAILABLE"
+        }
+      },
+      "sends": 1
+    },
+    "oldBackupWitnessAndKeyDeleted": {
+      "continuity": "reconciliation-required",
+      "reason": "witness missing",
+      "grantUsable": false
+    },
+    "backupAfterEpochRevocation": {
+      "liveGrantStates": [
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked"
+      ],
+      "backupGrantStates": [
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked",
+        "revoked"
+      ],
+      "backupEpochs": [
+        [
+          "ws-team",
+          "8"
+        ]
+      ],
+      "liveEpochs": [
+        [
+          "ws-team",
+          "8"
+        ]
+      ],
+      "highWaterKept": true,
+      "sessionsKept": true,
+      "grantRows": 0,
+      "accumulatorRows": 0
+    }
+  },
+  "Q8-concurrent-ownership": {
+    "differentProfileSameDatabase": "refused: database is bound to a different owner or profile",
+    "upperCasePath": "refused: another owner already holds this profile",
+    "junctionPath": "refused: another owner already holds this profile",
+    "firstOwnerDispatch": {
+      "sent": true,
+      "outcome": "unknown"
+    },
+    "sends": 1
+  },
+  "Q9-replay-100-across-restarts": {
+    "distinctRuns": 1,
+    "duplicateReplies": 100,
+    "inbox": 1,
+    "sends": [
+      "eff-1:1"
+    ],
+    "dispatchReportedSent": 1,
+    "finalState": "held",
+    "continuity": "established"
+  },
+  "Q10-unkeyed-accumulator-forgery": {
+    "continuity": "reconciliation-required",
+    "reason": "stored authority accumulator does not match the database contents",
+    "redispatch": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "sends": 0,
+    "sourceRegistersNonDeterministic": true,
+    "sourceUsesHmac": true
+  },
+  "Q11-received-state": {
+    "dispatch": {
+      "sent": true,
+      "outcome": "received"
+    },
+    "outcome": "unknown",
+    "stop": {
+      "ok": true,
+      "stopGeneration": 1,
+      "uncertain": [
+        "eff-1"
+      ]
+    },
+    "uncertain": [
+      {
+        "id": "eff-1",
+        "businessKey": "bk-1",
+        "state": "received"
+      }
+    ],
+    "replay": {
+      "sent": false,
+      "outcome": "received",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "reconcileMismatch": "unknown",
+    "reconcileMatch": "verified",
+    "finalState": "settled"
+  },
+  "Q12-clock-far-forward-then-back": {
+    "usableBefore": true,
+    "usableFuture": false,
+    "usableBack": false,
+    "usableRestart": false
+  },
+  "Q13-approver-identity-asserted": {
+    "enrolled": {
+      "ok": true
+    },
+    "approvedWithoutAnyApproverCredential": {
+      "ok": true
+    }
+  },
+  "Q14-compose-check-command": {
+    "check": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "nonsenseArgument": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "composeReadsArgv": false,
+    "profilePinsGeneratedFile": false
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "startupMs": 4894,
+  "blockedRendererNetwork": 0,
+  "peakObservedWorkerRss": 78536704,
+  "electronWorkingSetKiB": 350480,
+  "timings": [
+    {
+      "action": "prepare",
+      "ms": 1606
+    },
+    {
+      "action": "pause",
+      "ms": 65
+    },
+    {
+      "action": "resume",
+      "ms": 72
+    },
+    {
+      "action": "approve",
+      "ms": 677
+    },
+    {
+      "action": "open",
+      "ms": 44
+    },
+    {
+      "action": "recover",
+      "ms": 45
+    },
+    {
+      "action": "prepare",
+      "ms": 488
+    },
+    {
+      "action": "cancel",
+      "ms": 114
+    },
+    {
+      "action": "prepare",
+      "ms": 285
+    },
+    {
+      "action": "save",
+      "ms": 784
+    },
+    {
+      "action": "prepare",
+      "ms": 158
+    },
+    {
+      "action": "save",
+      "ms": 670
+    },
+    {
+      "action": "prepare",
+      "ms": 190
+    },
+    {
+      "action": "save",
+      "ms": 747
+    },
+    {
+      "action": "prepare",
+      "ms": 165
+    },
+    {
+      "action": "save",
+      "ms": 562
+    },
+    {
+      "action": "prepare",
+      "ms": 144
+    },
+    {
+      "action": "save",
+      "ms": 508
+    },
+    {
+      "action": "prepare",
+      "ms": 172
+    },
+    {
+      "action": "save",
+      "ms": 478
+    },
+    {
+      "action": "prepare",
+      "ms": 166
+    },
+    {
+      "action": "save",
+      "ms": 534
+    },
+    {
+      "action": "prepare",
+      "ms": 150
+    },
+    {
+      "action": "save",
+      "ms": 515
+    },
+    {
+      "action": "prepare",
+      "ms": 122
+    },
+    {
+      "action": "save",
+      "ms": 551
+    },
+    {
+      "action": "prepare",
+      "ms": 155
+    },
+    {
+      "action": "save",
+      "ms": 435
+    },
+    {
+      "action": "prepare",
+      "ms": 116
+    },
+    {
+      "action": "save",
+      "ms": 693
+    },
+    {
+      "action": "prepare",
+      "ms": 160
+    },
+    {
+      "action": "save",
+      "ms": 674
+    },
+    {
+      "action": "prepare",
+      "ms": 149
+    },
+    {
+      "action": "save",
+      "ms": 639
+    },
+    {
+      "action": "prepare",
+      "ms": 180
+    },
+    {
+      "action": "save",
+      "ms": 667
+    },
+    {
+      "action": "prepare",
+      "ms": 149
+    },
+    {
+      "action": "save",
+      "ms": 698
+    },
+    {
+      "action": "prepare",
+      "ms": 209
+    },
+    {
+      "action": "save",
+      "ms": 599
+    },
+    {
+      "action": "prepare",
+      "ms": 153
+    },
+    {
+      "action": "save",
+      "ms": 556
+    },
+    {
+      "action": "prepare",
+      "ms": 150
+    },
+    {
+      "action": "save",
+      "ms": 567
+    },
+    {
+      "action": "prepare",
+      "ms": 189
+    },
+    {
+      "action": "save",
+      "ms": 428
+    },
+    {
+      "action": "prepare",
+      "ms": 146
+    },
+    {
+      "action": "save",
+      "ms": 628
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/parity.ts --order W02 --offline
+{"order":"W02","sourcePins":["C11","C12","C13","C14","C15","C16","C17","C18","C68","C73","C74","C75","C76"],"localBlobMatches":["C11","C12","C13","C14","C15","C16","C17","C18","C68","C73","C74","C75","C76","AD","ZB","ZB","ZB","ZB"],"unavailable":[],"imports":7}
+
+exit 0

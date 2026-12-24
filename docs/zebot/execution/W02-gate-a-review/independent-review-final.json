@@ -1,0 +1,131 @@
+{
+  "independent": true,
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "decision": "pass",
+  "candidatesReviewed": ["A", "B"],
+  "harness": "a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490",
+  "evidenceManifests": {
+    "A": "0a35f3c4968fcb7f5dfb34ac3dcbbd72bf9340558959cee3af9c7fb4a67c2183",
+    "B": "cd17f601996f9e01a8974a1bef50b2075bcd5d697c514b876020a31d10b14782"
+  },
+  "packageManifestSha256": "17f947eb6ecbb4379faad0f5507b5946cf1be4612141a8f3ecfeee3a6dd6f3c1",
+  "previousPackageManifestSha256": {
+    "initial": "e4e7fa1bc56c4554e44aedded37204cc1180ece05647f48337b81b4d3ebf9ba7",
+    "followup": "cab51606cff036e7fabd2d9d61e8b6fc57982cf1f30ba7892beca623d7aebcf4"
+  },
+  "followUpOf": [
+    "docs/zebot/execution/W02-gate-a-review/independent-review.json",
+    "docs/zebot/execution/W02-gate-a-review/independent-review-followup.json"
+  ],
+  "wrapper": "e9bb1739d70dd95a258b7a34f84d53a887be704ff45dafbc0486eb4fc828ba19",
+  "reviewedAt": "2026-12-21",
+  "unresolvedCriticalFindings": [],
+  "earlierFindingStatus": {
+    "N1": "fixed",
+    "N2": "fixed",
+    "N3": "fixed in code; the review-file documentation is still missing (R1)",
+    "F12": "fully corrected",
+    "F1, F2": "remain fixed",
+    "F3-F11, F13, F14": "not part of these changes; remain open as recorded in the initial review"
+  },
+  "findings": [
+    {
+      "id": "N1",
+      "severity": "resolved",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "Null or non-object entries in a fault ledger or graphical checks no longer crash selection",
+      "detail": "gateA now replaces non-object rows and graphical entries with empty objects, so the requirement checks fail instead of throwing. Probed with copies of the real evidence, each with a rebuilt evidence manifest bound by the review. B was given each of: a null row; a null graphical check; rows and graphical checks that were numbers, strings, arrays and booleans; every row and check replaced by null; rows and graphical as non-arrays; null entries in installed-bytes, candidate-inventory, renderer-inventory and process-tree; effects.json as an array; and fault-ledger.json as null. Every case exited 0, selected A and preserved B's failure with specific reasons. A null row or graphical check in A's own evidence failed A, and nothing was selected. The new acceptance test covers null ledger entries in a competitor on the command line.",
+      "recommendation": "None."
+    },
+    {
+      "id": "N2",
+      "severity": "resolved",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "Findings with unknown or malformed candidate scopes apply to every candidate",
+      "detail": "A finding is now limited to particular candidates only when it is an object with a non-empty candidates array whose every entry is exactly A or B. These scopes failed both candidates: [\"a\"], [\"Candidate A\"], [\"B\",\"x\"], [null], [[\"B\"]], the string \"B\", an object, an empty array, a missing candidates field, a bare string finding and a null finding. A finding scoped to A failed A, scoped to A and B failed both, and scoped to B, or to B twice, failed only B, so A was selected.",
+      "recommendation": "None."
+    },
+    {
+      "id": "N3",
+      "severity": "resolved",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "Review decisions are validated, and a per-candidate pass cannot override a top-level failure",
+      "detail": "The top-level decision must be exactly pass, and candidateDecisions can only restrict it. These reviews failed both candidates: top-level fail with A and B marked pass, top-level PASS, a missing top-level decision, and candidateDecisions that were null, an array, a string, keyed C or a, or held the values Pass or null. An empty candidateDecisions passes. {B: fail} fails only B. {A: fail, B: pass} selects nothing, because B stays rejected for safety. A duplicate decision key is rejected by the strict parser.",
+      "recommendation": "Document the fields in REVIEW-REQUEST.md (R1)."
+    },
+    {
+      "id": "F12",
+      "severity": "resolved",
+      "scope": [13],
+      "candidates": ["B"],
+      "title": "W02-CANDIDATE-A.md comparison table separates the two evidence sets",
+      "detail": "The table now has one row for surviving processes in the preserved development evidence (A 0, B 0) and another for the Gate A evidence (A 0, B 5). The paragraph below it reports the three rechecks and states that B remains rejected. The document no longer contradicts the Gate A evidence.",
+      "recommendation": "None."
+    },
+    {
+      "id": "R1",
+      "severity": "minor, documentation",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "REVIEW-REQUEST.md does not describe candidateDecisions or finding scopes",
+      "detail": "The review request still shows only a top-level decision and unresolvedCriticalFindings. A reviewer would not know that candidateDecisions can only restrict the top-level decision, or that a finding is scoped only by a candidates array of A and B. The code fails closed for every malformed form, so this is a documentation gap, not a correctness problem.",
+      "recommendation": "Add both fields and their rules to the review request."
+    },
+    {
+      "id": "R2",
+      "severity": "information",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "An invalid candidate decision for one candidate fails the review for both",
+      "detail": "For example, candidateDecisions {A: \"Pass\"} also fails B, with the reason \"invalid candidate decision for A\". This is conservative and treats the whole review as malformed. It is consistent with failing closed.",
+      "recommendation": "None required. Keep this behaviour if it is intended."
+    },
+    {
+      "id": "R3",
+      "severity": "minor, predates these changes, fails closed",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "A malformed --performance file crashes the Gate A command",
+      "detail": "The command-line path reads the shared performance assessment with plain JSON.parse to build the ranking. A malformed file stops the command with exit 1 and a SyntaxError, and no result is preserved. gateA itself reads the same file strictly and would report it as malformed. This is a shared input, not a competitor's evidence, and no candidate can be selected wrongly.",
+      "recommendation": "Read it with the guarded strict parser and leave the reporting to gateA."
+    }
+  ],
+  "commandsRun": [
+    {
+      "command": "node script: SHA-256 and byte count of every file in package-manifest.json, the manifest digests, both evidence manifests, and a file-by-file comparison with package-manifest-followup.json",
+      "result": "281 of 281 files match. The current manifest is 17f947eb6ecbb4379faad0f5507b5946cf1be4612141a8f3ecfeee3a6dd6f3c1. package-manifest-followup.json hashes to cab51606...ebcf4, the value bound by the follow-up review. Evidence manifests are unchanged. Changed: qualify.ts, W02.ui.test.mjs, W02-CANDIDATE-A.md. Added: the two follow-up review files and package-manifest-followup.json. Nothing was removed. This matches changesSinceFollowupReview."
+    },
+    {
+      "command": "Probe script in %TEMP% (deleted afterwards): 42 runs of qualify.ts --scope gate-a --select on temporary copies of the real evidence, with re-bound manifests and temporary reviews",
+      "result": "No crash in any case. N1, N2 and N3 behave as described. A candidate with a safety failure was never selected. With A made unsafe and B's leak removed, B was selected, as the rules require."
+    },
+    {
+      "command": "node --test \"acceptance/*.test.mjs\"",
+      "result": "43 of 43 pass"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "result": "Exit 0, no errors"
+    },
+    {
+      "command": "node labs/owner-spike/ui/qualify.ts --scope gate-a --evidence-root docs/zebot/execution/W02-gate-a-evidence --performance docs/zebot/execution/W02-gate-a-evidence/performance-assessment.json --source-parity docs/zebot/execution/W02-gate-a-evidence/source-parity-W02.json --review docs/zebot/execution/W02-gate-a-review/independent-review-followup.json --select",
+      "result": "Exit 0, A selected (complexity 0, 385641661 bytes, p95 582.52 ms). A passes with no reasons. B fails on the process leak and the reversible runtime boundary."
+    },
+    {
+      "command": "node labs/owner-spike/ui/qualify.ts --scope gate-a --evidence-root docs/zebot/execution/W02-gate-a-evidence --performance docs/zebot/execution/W02-gate-a-evidence/performance-assessment.json --source-parity docs/zebot/execution/W02-gate-a-evidence/source-parity-W02.json --review docs/zebot/execution/W02-gate-a-review/independent-review-final.json --select",
+      "result": "Exit 0, A selected. A passes with no reasons and the review verified. B fails on the process leak and the reversible runtime boundary."
+    },
+    {
+      "command": "Same command with --performance pointing to a temporary file containing '{'",
+      "result": "Exit 1 with SyntaxError (R3)"
+    },
+    {
+      "command": "wrapperDigest() and digest() from labs/owner-spike/index.ts",
+      "result": "Wrapper e9bb1739d70dd95a258b7a34f84d53a887be704ff45dafbc0486eb4fc828ba19 and harness a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490, both unchanged"
+    }
+  ],
+  "report": "Decision: pass. There are no unresolved critical correctness findings for A and B. The current package manifest (17f947eb...f3c1) matches all 281 files, and the evidence manifests, harness and wrapper are unchanged. N1 is fixed: null or non-object fault-ledger and graphical entries fail only the candidate they belong to, and a passing candidate is still selected. N2 is fixed: unknown or malformed finding scopes apply to every candidate. N3 is fixed: the top-level decision must be pass, candidate decisions are validated, and a per-candidate pass cannot override a top-level failure. F12 is fully corrected. No change weakens a check or lets a candidate with a safety failure be selected. Remaining minor items: REVIEW-REQUEST.md does not yet document the per-candidate fields (R1), an invalid candidate decision fails the review for both candidates (R2, information), and a malformed shared --performance file crashes the command (R3, predates these changes, fails closed). F3-F11, F13 and F14 from the initial review remain open. Tests pass 43 of 43, the typecheck is clean, and the Gate A command selects A, with B rejected for its recorded process leak. Full report: independent-review-final.md."
+}

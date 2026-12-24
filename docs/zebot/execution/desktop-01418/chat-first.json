@@ -1,0 +1,153 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T18:54:49.500Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T18:54:49.758Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "one-time device preview",
+      "at": "2026-12-23T18:54:52.030Z",
+      "image": "chat-first-once.png"
+    },
+    {
+      "step": "signed simulated preview",
+      "at": "2026-12-23T18:54:52.378Z",
+      "receipt": "Signed simulation passed · #1 · 3aa1e29a10a08ec3 · Preview sample invoice · SAR 95.00",
+      "image": "chat-first-device.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T18:54:54.742Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T18:54:54.790Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-23T18:55:00.172Z",
+      "partial": "Berlin,",
+      "firstTextMs": 3131,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-23T18:55:00.176Z",
+      "prompt": "What is the capital of Germany? Reply with the city followed by the code 128145. One line only.",
+      "answer": "Berlin, 128145",
+      "interrupted": false,
+      "firstTextMs": 3131,
+      "elapsedMs": 5384,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-23T18:55:00.776Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "128145",
+      "interrupted": false,
+      "firstTextMs": 402,
+      "elapsedMs": 592,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-23T18:55:02.873Z",
+      "expectedCapital": "Berlin",
+      "expectedCode": 128145,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T18:55:02.924Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-23T18:55:03.698Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "السماء في يوم صافٍ كانت أبيض.",
+      "interrupted": false,
+      "firstTextMs": 350,
+      "elapsedMs": 773,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-23T18:55:05.229Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T18:55:05.236Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-23T18:55:07.572Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-23T18:55:07.622Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-23T18:55:07.963Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1",
+      "interrupted": true,
+      "firstTextMs": 291,
+      "elapsedMs": 340,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-23T18:55:09.922Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-23T18:55:14.235Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1. One\n2. Two\n3. Three\n4. Four\n5. Five\n6. Six\n7. Seven\n8. Eight\n9. Nine\n10. Ten\n11. Eleven\n12. Twelve\n13. Thirteen\n14. Fourteen\n15. Fifteen\n16. Sixteen\n17. Seventeen\n18. Eighteen\n19. Nineteen\n20. Twenty\n21. Twenty-one\n22. Twenty-two\n23. Twenty-three\n24. Twenty-four\n25. Twenty-five",
+      "interrupted": false,
+      "firstTextMs": 143,
+      "elapsedMs": 4312,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-23T18:55:16.392Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T18:55:16.393Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "c5147b0af124c782048424e0e5c8cf5a03533096dc4bbdd0990e4a19bf0886eb"
+}

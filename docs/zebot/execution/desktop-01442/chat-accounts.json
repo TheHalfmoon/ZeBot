@@ -1,0 +1,41 @@
+{
+  "phase": "accounts",
+  "started": "2026-12-24T10:44:28.706Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T10:44:29.565Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "verified local account",
+      "at": "2026-12-24T10:44:31.945Z",
+      "name": "North",
+      "image": "chat-accounts-north.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T10:44:32.032Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "verified local account",
+      "at": "2026-12-24T10:44:34.305Z",
+      "name": "East",
+      "image": "chat-accounts-east.png"
+    },
+    {
+      "step": "verified local account",
+      "at": "2026-12-24T10:44:34.656Z",
+      "name": "West",
+      "image": "chat-accounts-west.png"
+    },
+    {
+      "step": "lead selection survives sibling disconnect",
+      "at": "2026-12-24T10:44:34.864Z"
+    }
+  ],
+  "completed": true
+}

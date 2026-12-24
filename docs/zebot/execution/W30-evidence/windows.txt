@@ -1,0 +1,15 @@
+✔ AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12 (1373.0866ms)
+✔ PA06-07 PN09 stale approvals stay invalid after reconnect and correction (1106.8189ms)
+✔ A delayed waiting phase cannot re-enable an approval after checking (2451.6427ms)
+✔ The waiting check holds the conversation writer through W08 authorization (2226.1246ms)
+✔ W30 indexed last 50 of 100k turns, exclusive pagination and stale scope (4790.8274ms)
+ℹ 100 page reads in ms [16.526,9.01,11.742,10.087,16.125,7.475,3.742,6.399,7.884,5.485,5.287,4.615,4.917,8.43,4.488,19.228,22.364,5.08,16.095,6.443,11.327,7.987,8.571,10.295,10.892,12.733,8.586,4.842,5.916,8.967,5.705,9.949,5.253,5.535,5.969,4.607,8.77,10.005,8.71,21.253,36.876,10.666,6.669,9.141,19.536,19.596,17.327,19.541,12.399,43.584,26.248,15.67,58.508,26.025,25.076,20.352,21.138,16.01,12.279,13.804,9.137,20.034,8.618,10.343,14.968,22.402,15.196,13.682,18.382,41.086,17.819,16.753,34.719,13.719,19.135,16.876,19.034,10.364,6.235,14.192,10.038,6.946,12.249,3.171,7.15,8.171,12.162,13.714,7.834,19.773,16.97,14.618,62.127,11.249,14.445,8.315,11.057,11.839,13.743,24.153]
+ℹ nearest rank p95 ms 34.71910000000025
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12972.5499

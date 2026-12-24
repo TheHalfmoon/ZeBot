@@ -1,0 +1,6 @@
+{
+  "workspace": "synthetic",
+  "intent": "research",
+  "persona": "مساعد بحث",
+  "roles": ["main","chief-of-staff","secretary","personal","travel","shopping","operations","custom","researcher","engineering-coordinator","creative-director","finance"]
+}

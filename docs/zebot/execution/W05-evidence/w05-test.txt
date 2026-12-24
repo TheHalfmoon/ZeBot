@@ -1,0 +1,58 @@
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe --test acceptance/W05.test.mjs
+✔ AW05 commits inbox, run, event and command receipt in one transaction and deduplicates retries (647.0723ms)
+✔ AW05 makes the event journal append-only (359.2919ms)
+✔ AW05 crash before commit leaves no partial inbox, event or outbox state (687.9454ms)
+✔ AW05 crash after commit keeps the committed request and a retry returns it (560.8446ms)
+✔ AW05 crash after database commit and before witness finalization recovers the committed request (545.0889ms)
+✔ AW05 crash after dispatch before receipt becomes unknown and is never resent (730.549ms)
+✔ AW05 lost acknowledgement and missing receipt keep one outcome (848.819ms)
+✔ AW05 allows only one local owner per profile (2002.6463ms)
+✔ AW05 bounds queues and returns BUSY (1579.7081ms)
+✔ W05 persists cancellation and revocation across restart (304.0779ms)
+✔ W04-R10 keeps an expired grant expired after restart, missing checkpoint and clock rollback (488.743ms)
+✔ W05 rejects corrupted continuity records and fails closed (251.0295ms)
+✔ W05 refuses incompatible database versions (251.7181ms)
+✔ W05 upgrades a version 1 database to the current compensation index (308.8616ms)
+✔ W05 replaces a compensation cancelled before sending and rejects reuse of its ID (418.0351ms)
+✔ W05 keeps the live database when a restored snapshot cannot be upgraded (426.4492ms)
+✔ W05 returns CONFLICT when a compensation step collides with an existing action step (320.1296ms)
+✔ W05 refuses to restore the live database onto itself (369.5745ms)
+✔ W05 recovers a restoration interrupted while the live database was being replaced (375.9146ms)
+✔ W05 rolls back an interrupted migration (184.9378ms)
+✔ W05 quarantines restoration from an old backup (335.296ms)
+✔ PE08 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1051.7222ms)
+✔ PE16 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1071.9865ms)
+✔ PE17 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1064.438ms)
+✔ PN14 compensates one confirmed action once under separate approval (387.4259ms)
+✔ W05 keeps personal data disabled until an encrypted driver is qualified (205.2809ms)
+✔ W05 rollback stops admission, retains uncertain keys and keeps a restored snapshot quarantined (381.2337ms)
+✔ W05 refuses a second owner on a database copy that shares the continuity witness (391.8201ms)
+✔ W05 verification requires the observed postcondition to match the expected hash (265.9664ms)
+✔ W05 detects journal tampering at startup (235.8557ms)
+✔ W05 stopping one run leaves another run and its reservation intact (345.9408ms)
+✔ W04-R10 keeps the composed W04 policy gate expired after restart without a supplied checkpoint and clock rollback (373.8429ms)
+✔ W05 loads the generated composition through the workspace packages (0.5797ms)
+✔ W05 composes only verified features and lists the files named by the work order (1.461ms)
+✔ W05 pending recovery refuses a database edited during the commit window (472.2658ms)
+✔ W05 persists a W04 policy revocation made while reconciliation is required (219.8094ms)
+✔ W05 bounds the compensation permit by the original grant expiry (305.5786ms)
+✔ W05 backup excludes active W04 grants and keeps revoked grants and epochs (232.0205ms)
+✔ W05 received effects stay unknown until verification and leave the outstanding bound (541.8558ms)
+✔ COMPOSE checks generated imports against the pinned profile and rejects changed input (1883.1707ms)
+✔ COMPOSE rejects a composition that starts a watcher or a deferred timer during import (4252.21ms)
+✔ W05 shares one W04 policy gate so a later gate cannot overwrite a revocation (233.7861ms)
+✔ W05 returns CONFLICT when a business key is reused while its effect is received (304.6301ms)
+✔ W05 refuses dispatch without cancelling the reserved effect when continuity is lost during the run (350.2118ms)
+✔ W05 sends a reserved compensation through generic dispatch only with the compensation checks (353.4947ms)
+✔ W05 reports a compensation refused when continuity is lost and keeps its approval unused (346.9717ms)
+✔ W05 measures durable acknowledgement against the P2 budget (852.5571ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28409.7279
+
+exit 0

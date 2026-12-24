@@ -1,0 +1,131 @@
+{
+  "F1-forward-recovery-accepts-tampered-database": {
+    "heldBefore": "held",
+    "childExit": 86,
+    "witnessPhaseAfterCrash": "pending",
+    "continuityAfterTamper": "reconciliation-required",
+    "effectStateAfterTamper": "reserved",
+    "secondDispatch": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "externalSends": [
+      "eff-1:1"
+    ]
+  },
+  "F1-control-tamper-with-final-witness": {
+    "continuity": "reconciliation-required",
+    "reason": "protected authority state does not match the database"
+  },
+  "F2-compensation-permit-beyond-grant-expiry": {
+    "compensate": {
+      "ok": true,
+      "executed": true,
+      "duplicate": false,
+      "compensation": "comp-1",
+      "outcome": "unknown"
+    },
+    "grantExpires": 1797843600500,
+    "permitUntil": 1797843600500,
+    "exceedsByMs": 0
+  },
+  "F3-caller-minted-approver": {
+    "enrolled": {
+      "ok": false,
+      "error": {
+        "code": "DENIED"
+      }
+    },
+    "approved": {
+      "ok": false,
+      "error": {
+        "code": "DENIED"
+      }
+    },
+    "compensate": {
+      "ok": false,
+      "error": {
+        "code": "DENIED"
+      },
+      "executed": false
+    },
+    "sends": 0
+  },
+  "F4-backup-grant-content": {
+    "reserveResult": {
+      "ok": true,
+      "id": "eff-1",
+      "duplicate": false
+    },
+    "grantRowsInBackup": 0,
+    "effectsInBackup": [
+      {
+        "id": "eff-1",
+        "state": "reserved",
+        "grantRef": null
+      }
+    ],
+    "scheduleGrantRefs": [],
+    "w04RevokedInBackup": null,
+    "w04CheckpointKeys": [
+      "sessions",
+      "grants",
+      "epochs",
+      "occurrences",
+      "slots",
+      "highWater",
+      "bridgeEnabled"
+    ],
+    "w04GrantsKeys": [
+      "grants",
+      "reserved",
+      "children"
+    ],
+    "policyCheckpointPresent": true,
+    "w04GrantsInBackup": 0,
+    "w04GrantIdsInBackup": []
+  },
+  "F5-policy-revocation-in-quarantine": {
+    "continuity": "reconciliation-required",
+    "revokedTo": "8",
+    "epochsBefore": [
+      [
+        "ws-team",
+        "7"
+      ]
+    ],
+    "persistedEpochs": [
+      [
+        "ws-team",
+        "8"
+      ]
+    ]
+  },
+  "F6-received-effects-fill-outstanding-bound": {
+    "last3": [
+      "received",
+      "received",
+      "received"
+    ],
+    "state0": "received"
+  },
+  "F7-second-owner-variants": {
+    "sharedWitnessWhileFirstRuns": "refused: another owner already holds this profile",
+    "copiedWitnessDirectory": {
+      "state": "reconciliation-required",
+      "reason": "witness is bound to a different database file",
+      "dispatchAllowed": false,
+      "reconciliationRequired": true,
+      "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+    },
+    "originalAfter": "established"
+  },
+  "F8-reopen-time": {
+    "runs": 1500,
+    "events": 3000,
+    "reopenMs": 219.8
+  }
+}

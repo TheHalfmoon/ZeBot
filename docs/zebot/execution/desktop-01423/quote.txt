@@ -1,0 +1,17 @@
+✔ W30 only the local adapter can publish an answer, stopped streams cannot cross threads (118.3652ms)
+✔ Cancelled prompts and malformed streams never enter later context (88.0025ms)
+✔ An unfinished prompt cannot enter a new request after owner restart (96.7983ms)
+✔ Verified sample net replaces a wrong proposal on retry without sending either turn (330.5132ms)
+✔ Direct chat remembers the selected history ceiling per conversation and never changes past settings (242.6003ms)
+✔ W30 failed streams discard partial output before persistence even on transport loss (62.8874ms)
+✔ W30 exact document identifiers retain leading zeros and never enter model history (88.5729ms)
+✔ document selections preserve literal text and withhold paths, reject unsafe batches atomically (102.6174ms)
+✔ compare complete number groups against matching quoted lines, never a substring (4.7421ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1412.5882

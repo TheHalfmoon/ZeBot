@@ -1,0 +1,5 @@
+Comparison with Orcel crates/orcel-contracts/src/canonical.rs at de38c940dab9c067828168f4408f14f3dda63654, whitespace normalized, runs of at least 40 characters
+native/codec/src/lib.rs: runs=0 characters=0
+native/binding/codec.go: runs=0 characters=0
+packages/contracts/wire.ts: runs=0 characters=0
+exit code: 0

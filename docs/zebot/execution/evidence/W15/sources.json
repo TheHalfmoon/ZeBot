@@ -1,0 +1,377 @@
+{
+  "order": "W15",
+  "base": "ed5e58ad58a62c20f023c6ef5bca4d9d4e29bf37",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W13",
+      "commit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "SESSION.md",
+          "sha256": "26b9c0502346d9e63209de3a1aacbf707ad9d06bbdca468d83d15c2727a98ab4"
+        },
+        {
+          "path": "integration-tests.txt",
+          "sha256": "b4f43eaaad82aa3d0c1de3743e3539a2a6b0b73d8322aab788e4a371a6feec12"
+        },
+        {
+          "path": "W08-evidence/windows.txt",
+          "sha256": "8ead5009061130769145f4b79b67ca6c4a65c95a86352358492d7d77d145a413"
+        },
+        {
+          "path": "LOCAL-CHAT.md",
+          "sha256": "a8c123111f5515f042913dbf881ffe11bfd5f1ae6f97c12ba3cc9b73a4629696"
+        },
+        {
+          "path": "chat-evidence/windows.txt",
+          "sha256": "e7903de83e1ec287e3c0467fa79caeb9211adcb22137cfd0fc7342a034153bfb"
+        },
+        {
+          "path": "chat-evidence/chat-connections.json",
+          "sha256": "f39010458b1c251d4c7a5bfa9e21e12440ef478ecb79bd4af30b1ffad930951c"
+        },
+        {
+          "path": "LOCAL-STUDIO.md",
+          "sha256": "03035e4df41928ef03d8ee010dbbd5959e5ff09da55955ef3d4665297a8c7757"
+        },
+        {
+          "path": "studio-evidence/chat-first.json",
+          "sha256": "936cd670afd76740f100602e48686345af37caeaadd8777cabf1ca97dd992af1"
+        },
+        {
+          "path": "studio-evidence/chat-reopen.json",
+          "sha256": "1788f97db5264b6a93b82d7c60aa2e1433a6370823889c1d3bdfd132d525668f"
+        },
+        {
+          "path": "studio-evidence/chat-connections.json",
+          "sha256": "7a2318a5f7c45a257645289b93c25930cd4229a006e9997e3706013e70365871"
+        },
+        {
+          "path": "studio-evidence/chat-deleted.json",
+          "sha256": "5132fc28f0017d623a58e280b4b2f985f0d481702eaab1f76f6be63b30e30ed8"
+        },
+        {
+          "path": "DEVICE-STUDIO.md",
+          "sha256": "2ee98bdba7fbe52361e2b742d7fd9759c863a67966e54f2406a06fbd51751957"
+        },
+        {
+          "path": "desktop-012/windows.txt",
+          "sha256": "206709e667de1b6746ff4dadc9066044aa818bd7129110e2d2d34a5084b0c1b1"
+        },
+        {
+          "path": "desktop-012/pins.jsonl",
+          "sha256": "b8b72e97e81c0b5d543b829ae73be4667a665228fb0ad957d3677c723134327a"
+        },
+        {
+          "path": "desktop-012/chat-first.json",
+          "sha256": "111f4eee81478e16640972609f9e79a3a401230c760a25236a7ebadcf8ad48aa"
+        },
+        {
+          "path": "desktop-012/chat-reopen.json",
+          "sha256": "b636f732f3f199bdae820ecdd8d2d7f2b388c0a67658b2e1fcf43009570701d1"
+        },
+        {
+          "path": "desktop-012/chat-connections.json",
+          "sha256": "31585240d936f8efe6d0a41d58ce3639063f1dfbfcee28cbfe57bd5ef22c5793"
+        },
+        {
+          "path": "desktop-012/chat-deleted.json",
+          "sha256": "b0c6a8d1c7e7e866eceaaf112b05e7e60ba200ad8365142ba4ada5af3a29fe98"
+        },
+        {
+          "path": "desktop-014/README.md",
+          "sha256": "491402c5844ae4221ef4844b307a1c347fbe1caaa3c9fa41d8b8889a6ee609dc"
+        },
+        {
+          "path": "desktop-0141/README.md",
+          "sha256": "861666c73ecff34d8d52e602f405f8d2daee77216096ebb53724c164faa77d53"
+        },
+        {
+          "path": "desktop-0141/windows.txt",
+          "sha256": "8b106390c09bcc65304952f58f9f3f20f38649a7389918a36e965d7cf3940799"
+        },
+        {
+          "path": "desktop-0143/windows.txt",
+          "sha256": "45a29024d905d8759e754d56c30db50ef6866f6e5ac1ff7d1dfb53e863b6640e"
+        },
+        {
+          "path": "desktop-0144/windows.txt",
+          "sha256": "275050ec3eb9ad7c7690d1b133a6cc9a18685c1ffa6a4951b8f7fa8e042029b6"
+        },
+        {
+          "path": "desktop-0145/README.md",
+          "sha256": "6473105997ec420e31ce3889804deecc2d496c44d9e13006f7c7403139dbc4ce"
+        },
+        {
+          "path": "desktop-0145/mcp.txt",
+          "sha256": "e092ccb3b662f0312a6d737d0809be12129578bdc6f7a7e2cc5c29c491a55278"
+        },
+        {
+          "path": "desktop-0149/README.md",
+          "sha256": "3cece8c3d44477a14e27541bed72d58a2058059d12696e278afec94b5d6f5453"
+        },
+        {
+          "path": "desktop-01410/README.md",
+          "sha256": "036a311371ff05e0d9b72679c6441e015c09ecc7894911bba8e1f2a48cef194f"
+        },
+        {
+          "path": "desktop-01412/README.md",
+          "sha256": "5d64885d9409ad659d459328c24b05f50b1f9a9720a7bfa2cf5563cf0d3791a0"
+        },
+        {
+          "path": "desktop-01419/README.md",
+          "sha256": "8dc2b16fca259052f8d3ada5de7d90688515fbeb731c806d12b4b48dc55eb0d9"
+        },
+        {
+          "path": "desktop-01420/README.md",
+          "sha256": "db54c64d82e6be4e61d193dd27dd4739ffbd81d24cb120777e45edab34b6ea57"
+        },
+        {
+          "path": "desktop-01422/README.md",
+          "sha256": "2c94a236a331c9b6baeba7895d34730acf6dcab1fe7573862f2a2fc62001b0b9"
+        },
+        {
+          "path": "desktop-01425/README.md",
+          "sha256": "043ad886d9675d7cdcd44756daf3413ff2f2af97f36eceac135cbcaae7ab358c"
+        },
+        {
+          "path": "desktop-01426/README.md",
+          "sha256": "9abf19bf693d61796984e3a25280e3995bcf9c54617e8d9b7e0ae9e43a2d9208"
+        },
+        {
+          "path": "desktop-01427/README.md",
+          "sha256": "486e0c7727f308cea6876df7cc16b427c65876cea146f2918ee04f8992c1e844"
+        },
+        {
+          "path": "desktop-01428/README.md",
+          "sha256": "0774c4a494dc7a3c201bcfb042c972ed45d04e1bcfbf08cacb8cc4c33a90965a"
+        },
+        {
+          "path": "desktop-01429/README.md",
+          "sha256": "b42335882f23fdf2df38a3ab1687761a2fa9e38971d5aa293ac479863f8bc295"
+        },
+        {
+          "path": "desktop-01432/README.md",
+          "sha256": "bbae943dfe00b6321ffa2222f591f246d20a076a45b3e2880943c079ce2d41a4"
+        },
+        {
+          "path": "desktop-01436/README.md",
+          "sha256": "053c326a2b45fbacb5b5718653359d8a4f617fc2aa56e9ff7951e296d6dc3c3c"
+        },
+        {
+          "path": "desktop-01437/README.md",
+          "sha256": "841d4fb211a577e51d7445039b97cda021e66420c7becd0ac4338cfa100d1b05"
+        },
+        {
+          "path": "desktop-01445/README.md",
+          "sha256": "5a5235439b124e7e87f91659c347fc90cde630f208f54b6b3362c84062127a8e"
+        },
+        {
+          "path": "desktop-01445/gate.txt",
+          "sha256": "da295ee669816ce374778f70f975d34d2e90e14c26ba13bb12157795f1affc3a"
+        },
+        {
+          "path": "desktop-01445/shaped.json",
+          "sha256": "9abc40715e8f1b2dcc4c0fad916673942ce0903a86586065eba32dc0fe1a2e5a"
+        },
+        {
+          "path": "evidence/W13/additional.json",
+          "sha256": "94a94ddca38935c8608cadc79caafe6af3350aa7efff56c6eb97de37262ca2fe"
+        },
+        {
+          "path": "evidence/W13/green.txt",
+          "sha256": "04d301a2d2d7a6a9665cb5b5f5ec979c4ac7ed965d09b5abcb75ec3421d1ed60"
+        },
+        {
+          "path": "evidence/W13/red.txt",
+          "sha256": "dca2b825019a52b9a7728652cb6bf11f320d2287bb0e40fb225fc60549c904a8"
+        },
+        {
+          "path": "evidence/W13/sources.json",
+          "sha256": "3043ff3a834bdb98ab6a712ae7d375c1d43bdcba2f2f1a7e63accc714d390902"
+        },
+        {
+          "path": "evidence/W13/strict.json",
+          "sha256": "d52e10471195a54db5da9b9e4eadf9cb57cec3ae02446537380c0170054fd635"
+        },
+        {
+          "path": "evidence/W13/README.md",
+          "sha256": "5451707fdb60bf02b4983412f38fe25a37c5d1d46685aaf3ff1d44cb65a41e11"
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "commit": "7c6d69c2f4053d37fd4bea94d55fbc6d024c1517",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "windows-045-orders/orders.txt",
+          "sha256": "4944404c8362348003153df1e3bf6290dafb852cf80dfe9eb5ee86a2ee143e82"
+        },
+        {
+          "path": "desktop-01446/windows.txt",
+          "sha256": "0dcc9cfd4a963b175bc2456236600d995187897470a686eec162aeebe4a6e69e"
+        },
+        {
+          "path": "evidence/W14/strict.json",
+          "sha256": "31a5d410326cf668094187f3c9f65f9978643d763dee50d3b336afe459ee9a03"
+        },
+        {
+          "path": "desktop-01446/README.md",
+          "sha256": "679d97b984ab3807fc9774e99c8471966baf72d6173206fa2d4b624cfe5be2f8"
+        },
+        {
+          "path": "desktop-01446/qualified.txt",
+          "sha256": "5e448895abd8cdd5a0fae2fd53da9dce458565211a48f32c13eac50ca330a4e9"
+        },
+        {
+          "path": "desktop-01446/budget.txt",
+          "sha256": "ebef727fda69bf7198638a752e023554c5d2fff6486d28adb564d320d3ee5010"
+        },
+        {
+          "path": "desktop-01446/chat-connections.json",
+          "sha256": "ea713238714d4a5dac6cbc1ce7e61169a843f247c9b486affe19912a8b2fa99c"
+        },
+        {
+          "path": "evidence/W14/additional.json",
+          "sha256": "8f50eb88f26f1ace547eeda03dcdb314bf824eac3dccbb5b0e4995855a8c909c"
+        },
+        {
+          "path": "evidence/W14/green.txt",
+          "sha256": "5c03440560ce45c03109a4ee07f078dafaaf93a62ae3eba26336ad575ecddce0"
+        },
+        {
+          "path": "evidence/W14/red.txt",
+          "sha256": "8b044993531c7fa4d0f4f12acde4515bb6b3ccf6b66e91fac0cdf2f963b60471"
+        },
+        {
+          "path": "evidence/W14/sources.json",
+          "sha256": "324d0ec12bbb09406b6ff3dd912ad5d1bc217bc1759cc2a5f826b8f2d2889e76"
+        },
+        {
+          "path": "evidence/W14/README.md",
+          "sha256": "441d333fa967943bec9752bb38166b357f8eb52c948daaff5b205d0f3d1a0846"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C60",
+      "decision": "EXTRACT",
+      "pathRole": "primary",
+      "repo": "n8n-io/nod",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "symbol": "loadAppCatalog",
+      "gitBlob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30"
+    },
+    {
+      "key": "C61",
+      "decision": "EXTRACT",
+      "pathRole": "primary",
+      "repo": "n8n-io/nod",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "symbol": "catalogItem",
+      "gitBlob": "b28f851a0148ec37e22edf9e498ee9724d964922"
+    },
+    {
+      "key": "C62",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "NousResearch/hermes-agent",
+      "commit": "2819be45678626c000b584c6755068c55085e5bd",
+      "path": "tools/mcp/policy.py",
+      "symbol": "classify_retry_safety",
+      "gitBlob": "7546e749acef6d2a722fa0ef80b8836556bfe3c0"
+    },
+    {
+      "key": "C63",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "stablyai/orca",
+      "commit": "722a7adc9dba4f39e99c08256b2c108075e22e20",
+      "path": "mobile/src/bots/tools/bot-tool-operations.ts",
+      "symbol": "botToolsListRead",
+      "gitBlob": "6e7896bb0e001aed56ed62efc5c57810b53267e5"
+    },
+    {
+      "key": "C64",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "activepieces/activepieces",
+      "commit": "d37c0ab4f0e3c0eb1ccfe1fd2b0a8ad6229ef297",
+      "path": "packages/pieces/community/gmail/src/index.ts",
+      "symbol": "gmail",
+      "gitBlob": "a3c60bbd75a1f804a05f6865949e21f8606f362e"
+    },
+    {
+      "key": "C65",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "n8n-io/n8n",
+      "commit": "fe08365ed4167528b241b542daee3960daf3fc56",
+      "path": "packages/cli/src/modules/mcp/tools/mcp-servers/custom-mcp-server-tools.service.ts",
+      "symbol": "listServersInput",
+      "gitBlob": "d2cfb9598969d25e1fba7767a8f448fd02652db8"
+    },
+    {
+      "key": "C66",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "coworker/mcp/tools.py",
+      "symbol": "build_callables",
+      "gitBlob": "cadec8f7099ad6e9ac2e55150bcf145e94e4f101"
+    },
+    {
+      "key": "C67",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "openclaw/openclaw",
+      "commit": "1fa1777df0d8b1372545b56ba29b2211be4ac738",
+      "path": "extensions/mcp-relay/index.ts",
+      "symbol": "register",
+      "gitBlob": "6a73ffb587d79093211a97f82d3fe092ccc3c468"
+    },
+    {
+      "key": "C69",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "modelcontextprotocol/registry",
+      "commit": "3390d0031e6beb8a924dceecd3c27c39197807fa",
+      "path": "internal/api/handlers/v0/servers.go",
+      "symbol": "RegisterServersEndpoints",
+      "gitBlob": "1c16a2477bd1a1cabe291d41c39e24709d381a17"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01452/qualified.txt",
+      "sha256": "bac751d4f0593d85055a5451610f94f64c70e38a8a4dadd78f5dbbafa26a6854"
+    },
+    {
+      "path": "desktop-01453/measure.txt",
+      "sha256": "5d8ebdfeb596a26ab69aa3e095af935e3a11e5dc27cf64d4c1a70f06cf1c5cba"
+    },
+    {
+      "path": "evidence/W15/red.txt",
+      "sha256": "0422a63100d211bc505bb866dada5fb56aec04ce164b059cc9434ab213b78398"
+    },
+    {
+      "path": "evidence/W15/green.txt",
+      "sha256": "5d074b0b27093abdcf915649dc925bbd6d4a85dfacb82e3779fb8dbe5e07d27a"
+    },
+    {
+      "path": "evidence/W15/strict.json",
+      "sha256": "e3f075b7fb7c4697c7cc03d116ff1ffd2e61c6d3a9aaa39f72036c24ff953490"
+    }
+  ]
+}

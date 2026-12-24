@@ -1,0 +1,49 @@
+{
+  "phase": "deleted",
+  "started": "2026-12-23T17:46:24.615Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T17:46:25.479Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "deletion persisted",
+      "at": "2026-12-23T17:46:28.843Z",
+      "image": "chat-deleted-empty.png"
+    },
+    {
+      "step": "verified chat file",
+      "at": "2026-12-23T17:46:31.257Z",
+      "image": "chat-deleted-chat-file.png"
+    },
+    {
+      "step": "chat round trip",
+      "at": "2026-12-23T17:46:33.608Z",
+      "history": "443b8ec13a284e5d1ba36a1ac37e47b5f11f39111be25538e0e81b3995992861",
+      "turns": 4,
+      "image": "chat-deleted-imported.png"
+    },
+    {
+      "step": "version comparison",
+      "at": "2026-12-23T17:46:36.029Z",
+      "image": "chat-deleted-versions.png"
+    },
+    {
+      "step": "assistant restored and resumed",
+      "at": "2026-12-23T17:46:36.156Z"
+    },
+    {
+      "step": "correction audience",
+      "at": "2026-12-23T17:46:38.419Z",
+      "audience": "Share the change and its reply with the lead. Leave unchecked to withhold both from review · Ze · Ollama · 11435 · qwen2.5-coder:1.5b",
+      "image": "chat-deleted-audience.png"
+    },
+    {
+      "step": "corrected task stopped",
+      "at": "2026-12-23T17:46:38.518Z"
+    }
+  ],
+  "completed": true
+}

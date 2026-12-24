@@ -1,0 +1,34 @@
+✔ W12 desktop persists explicit corrections and isolates bot facts on reopen (2726.1773ms)
+✔ W12 desktop rejects source forgery and refuses missing keys without reprovisioning (745.0664ms)
+✔ W12 Windows desktop refuses a full pre-deletion profile restore with its DPAPI envelope (2770.2656ms)
+✔ W12 Windows desktop keeps existing unanchored profiles readable and clearly labeled (1147.6027ms)
+✔ W12 desktop resumes initial head publication and leaves abandoned first attempts isolated (1471.0622ms)
+✔ W12 encrypted facts follow owner grant, deletion floor and session revocation (276.5819ms)
+✔ W12 revocation during trusted page lookup prevents saving a selected fact (225.5971ms)
+✔ AW12 stale index, pre-delete data restore and offline reconnect (84.3524ms)
+✔ PI source, consent, private scope, correction, revocation and retention (69.0583ms)
+✔ reject a bare password selected from a credential-bearing page (15.6222ms)
+✔ PN12 retrieve ten private facts (69.8367ms)
+✔ E06 Nod personal secret controls (0.523ms)
+✔ W12 independent head refuses restoration of both pre-delete files, lost anchor and scope substitution (50.7823ms)
+✔ W12 independent head preserves observed expiry on a rejected operation (39.5871ms)
+✔ W12 failed external expiry commit fences the local profile across clock reversal and reopen (36.1536ms)
+✔ W12 Windows DPAPI reopens an authorized profile and refuses lost or rebound envelopes (2434.7797ms)
+✔ W30 real report activity survives restart without exposing file paths or decision tokens (919.3197ms)
+✔ A failed W30 projection cannot change or replay a verified W06 save (641.0215ms)
+✔ Lease expiry includes uncertainty and requires fresh admission (1.2132ms)
+✔ Revoke and clock regression permanently fence admitted sessions (0.3981ms)
+✔ AW46 freeze, irreversible release and lost replies fence old snapshots (46.7887ms)
+✔ A late correction supersedes frozen handoff and corrupt storage fails closed (37.1774ms)
+✔ Shared witness serializes competing snapshots and isolates workspaces (42.8754ms)
+✔ AW46 whole W05 rollback cannot sign over a newer image at any transfer cut (814.5076ms)
+✔ W46 independent anchor rejects a complete old witness, concurrent restoration and unanchored access (43.9447ms)
+✔ W46 anchor loss, refusal and lost acknowledgement never silently re-provision (26.6553ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15843.9075

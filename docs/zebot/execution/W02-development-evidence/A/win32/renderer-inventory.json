@@ -1,0 +1,33 @@
+{
+    "electron":  "44.10.1",
+    "bundler":  "@voidzero-dev/vite-plus-core@1.4.0",
+    "files":  [
+                  {
+                      "path":  "ui/index.html",
+                      "bytes":  573,
+                      "sha256":  "07786e22758ef9cae212b48a4a8ee2acb9dfdd7b30ac1e69bca410cb5e9e2d98"
+                  },
+                  {
+                      "path":  "ui/main.mjs",
+                      "bytes":  689494,
+                      "sha256":  "6425db9ec0e4696578b5abd8cab0fff381baf978ebff6739f59896c778ea2ac6"
+                  },
+                  {
+                      "path":  "ui/preload.cjs",
+                      "bytes":  762,
+                      "sha256":  "7675f4bf0a8e8d111295fd40ed1dd56af42665c67fe66bcf34952637fc01984b"
+                  },
+                  {
+                      "path":  "ui/view.css",
+                      "bytes":  1185,
+                      "sha256":  "528a00e24177770a65063f8666675b2721a4b058bd51d333b2fa07704034b18f"
+                  },
+                  {
+                      "path":  "ui/view.js",
+                      "bytes":  574106,
+                      "sha256":  "b993e872041676e8421eb05af77a50ae4febd2d891037c70eb885b915fb45ac6"
+                  }
+              ],
+    "electronVersionSource":  "release archive version file; corrected after collection because electron --version under ELECTRON_RUN_AS_NODE reported embedded Node 24.22.1",
+    "embeddedNode":  "v24.22.1"
+}

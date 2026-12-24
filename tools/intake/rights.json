@@ -1,0 +1,2002 @@
+{
+  "scope": "synthetic",
+  "authorization": "Founder confirms copy, modification, extraction, integration and renaming of supplied and portfolio sources. Verify distribution, hosted use, dependencies and attribution separately.",
+  "toolPins": {
+    "node": "26.12.1",
+    "packageManager": "pnpm@12.14.0"
+  },
+  "publicImports": [
+    {
+      "unit": "C11",
+      "destination": "labs/owner-spike/budget.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/modelGateway/ModelRouteBudget.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Unchanged budget tracker. Caller restores the one-unit fixture reservation from the transaction.",
+      "sha256": "183003ee056d1efa58b15d5f477ba3b37bf9b71de635bced07284a74275abdbd",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C12",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/provider/ProviderInstanceRegistry.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Extract resolveEntryEnabled and replace discovery with the sole local profile.",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C14",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/orchestration-v2/Orchestrator.migration.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Adapt effect status and lease transitions. Only a consumed running row becomes unknown on process loss.",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C15",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/orchestration-v2/RunReceiptCompaction.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Extract accepted/rejected receipt schema and insert-if-absent semantics. Bind principal and content.",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C16",
+      "destination": "labs/owner-spike/zain.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/orchestration-v2/RunReceiptCompaction.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Adapt applied dispatch reconciliation to the independent synthetic peer and require principal and grant.",
+      "sha256": "d8a4b51c7ffe5729a992e1026743c4a0d15dd29a926cecee988938bf4e0cae61",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C75",
+      "destination": "labs/owner-spike/sqlite.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "packages/shared/src/nodeSqliteClient.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Unchanged Effect SQL adapter including read and checkpoint workers. Synthetic SQLite only.",
+      "sha256": "e62a4f0df2ae16c407097f47499dce59eded8e05c6fbd917a2e4ddf74092b2a8",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "unit": "C76",
+      "destination": "labs/owner-spike/schedule.ts",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/scheduledTasks/Schedule.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "acceptance/W02.test.mjs",
+      "changes": "Replace the Build contracts import with local schedule variant types. Retain date arithmetic.",
+      "sha256": "e217f77b0979c0971fc53071686ad5bbf7b8f9e954f5cbd3edc79bf21a53c5d5",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    }
+  ],
+  "units": {
+    "C01": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/TeachDraft.ts",
+      "blob": "fc066fc2f2631a4526a0644799b6b626a6fa6231",
+      "symbol": "teachDraft",
+      "strategy": "copy",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C02": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/BotTeam.ts",
+      "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
+      "symbol": "createTeam",
+      "strategy": "adapt",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C03": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DevicePlanner.ts",
+      "blob": "cdf87bd86a0e823af50bd0641771f3d207ef2c45",
+      "symbol": "DevicePlanner",
+      "strategy": "adapt",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C04": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbol": "createWatch",
+      "strategy": "adapt",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C05": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/VoiceFleet.ts",
+      "blob": "3998535a5290d53fba86724e202be1989d6cc4d4",
+      "symbol": "phrases",
+      "strategy": "adapt",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C06": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbol": "labWallet",
+      "strategy": "copy",
+      "disposition": "frozen synthetic lab only, see adaptations"
+    },
+    "C07": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-research.mjs",
+      "blob": "b7c4a342e992b2d3fb22af8530b41f7328b5d718",
+      "symbol": "experiment",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C08": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/zeBot.ts",
+      "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
+      "symbol": "routeZeBot",
+      "strategy": "copy",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C09": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/useComposerSend.ts",
+      "blob": "8cfafb501ad09b253671ce7f3218f6d5acd9606d",
+      "symbol": "useComposerSend",
+      "strategy": "interface",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C10": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/client-runtime/src/voice-input/controller.ts",
+      "blob": "968ae7b215e5358f3c59f0b5a456430333d85d4e",
+      "symbol": "VoiceInputController",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C11": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+      "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+      "symbol": "ModelRouteBudgetTracker",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C12": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/provider/ProviderInstanceRegistry.ts",
+      "blob": "8909410b571428186042af76563cc30bc6542911",
+      "symbol": "ProviderInstanceRegistry",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C13": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/ScheduledTaskService.ts",
+      "blob": "a0f43805429beff863f446d33de735a6e0471349",
+      "symbol": "listDueTasks|nextRunAfterRun",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C14": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "blob": "c20a76125e06431a708ad635eb47947e5add8069",
+      "symbol": "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C15": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/CommandReceiptStore.ts",
+      "blob": "c2b4ea238d5b5f3dcbf4e0dbaf396586a5d66e96",
+      "symbol": "CommandReceiptStoreV2",
+      "strategy": "extract",
+      "disposition": "reviewed for W02 synthetic host only"
+    },
+    "C16": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
+      "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
+      "symbol": "reconcileOrphanedRunReceipts",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C17": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "package.json",
+      "blob": "94e7c8e0fbbfa249bbf9cfbd8a53833e4b46a04f",
+      "symbol": "pnpm@12.14.0",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C18": {
+      "key": "OC",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-jobs/src/lib.rs",
+      "blob": "3abf0ce2a627941716053beeb9ecabf8129210b8",
+      "symbol": "JobStore|DurableWorkflowState|OutboxState",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C19": {
+      "key": "OC",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-policy/src/lib.rs",
+      "blob": "0a46edf29c2efbf87c7a9053c4bf91f8cbb48eca",
+      "symbol": "PolicyEngine",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C20": {
+      "key": "OC",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-provider-browser/src/lib.rs",
+      "blob": "247dbe6f9cd9a3f31e2f66029b3d4f6ff418f9cb",
+      "symbol": "ValidatedDestination",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C21": {
+      "key": "OC",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-provider-uia/src/lib.rs",
+      "blob": "ddbc4a57d0d66838424a183735e06b6c2f145003",
+      "symbol": "DesktopShapeQualification",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C22": {
+      "key": "OC",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-provider-fs/src/lib.rs",
+      "blob": "282c48458b612a6a55c5c69f832e54b580ad3969",
+      "symbol": "WritePreview",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C23": {
+      "key": "OC",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-redact/src/lib.rs",
+      "blob": "c626eea9c8d79ba25f45cb78a3b57b7d9f2c1a5d",
+      "symbol": "redact_text",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C24": {
+      "key": "OC",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-contracts/src/lib.rs",
+      "blob": "8ec95e0ff4e9e30c89f6d040aa13e3bcf8aa037f",
+      "symbol": "RequestEnvelope",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C25": {
+      "key": "AD",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/registry.go",
+      "blob": "60438a6b82eaf2bc0c58f92b79ddea83007b883f",
+      "symbol": "Registry",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C26": {
+      "key": "AD",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/lease.go",
+      "blob": "df2e392f4503daa8d62cbc0c757c3b245ca9ede6",
+      "symbol": "LeaseWindow|WithAuthority",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C27": {
+      "key": "AD",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/fleet/inventory.go",
+      "blob": "f1b5ace28922196b0cc31e7930f235f0367c6bb8",
+      "symbol": "BoundHost",
+      "strategy": "extract",
+      "disposition": "not admitted"
+    },
+    "C28": {
+      "key": "R028",
+      "commit": "6cfb8f8fb2a904a38f5dccad3c9668535bf52355",
+      "path": "src/teach/Recorder.ts",
+      "blob": "31e4ea34d58bba36c0353eddf8c32ccc99ddb3d4",
+      "symbol": "RecordedStep",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C29": {
+      "key": "R025",
+      "commit": "ccf81e11fc111a03c541166c85b6d009576c45a3",
+      "path": "src/resume.ts",
+      "blob": "0ce20e6d0426c7fcb242a41f54fd5ff49eaf1683",
+      "symbol": "kindFromStateKey",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C30": {
+      "key": "R012",
+      "commit": "f00f81913052ff0e9eb597c6f0a4ef310601c9cd",
+      "path": "typescript/renderers/lit/src/index.ts",
+      "blob": "e40cec87af17fede1f473179e8d4687fc5a44d0e",
+      "symbol": "export",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C31": {
+      "key": "R011",
+      "commit": "cdb6ff92721d4b575ea7e5c70465b3cb0791552f",
+      "path": "graphiti_core/utils/maintenance/temporal_edge_utils.py",
+      "blob": "6a8e161e7510fcd5349828ff773ff686c6f05f78",
+      "symbol": "normalize_future_temporal_bounds",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C32": {
+      "key": "R032",
+      "commit": "1f96601d03ed5a69710174627e581da816a5d574",
+      "path": "crates/screenpipe-redact/src/lib.rs",
+      "blob": "4f9d8f32fecb9eeaf1ee9bce255b2bd3a4551bb3",
+      "symbol": "DatabaseErrorHook",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C33": {
+      "key": "R007",
+      "commit": "2c15b77c977d2a5ea82737c719aea99d5a8ee4a4",
+      "path": "changedetectionio/processors/restock_diff/difference.py",
+      "blob": "8caff137b58ef7e8088ed2e9666ce978551ba1c3",
+      "symbol": "compute_price_summary",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C34": {
+      "key": "R024",
+      "commit": "cca301d5176cc82e1146b240ebd6db56900006c1",
+      "path": "src/agents/handoffs/history.py",
+      "blob": "06928747731ef46205d274754285eca81cf23385",
+      "symbol": "set_conversation_history_wrappers",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C35": {
+      "key": "R015",
+      "commit": "a17c5dc0f228aeec0306ff935080b1a8479b1ea2",
+      "path": "libs/langgraph/langgraph/pregel/_retry.py",
+      "blob": "f121c0ee61be8038b82a16c5140ca4ee832b413a",
+      "symbol": "_timeout_secs",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C36": {
+      "key": "R026",
+      "commit": "1fa1777df0d8b1372545b56ba29b2211be4ac738",
+      "path": "src/infra/event-session-routing.ts",
+      "blob": "ded8788dc086dbbc65fa83b16d0f0a982bdd9af4",
+      "symbol": "EventSessionRoutingPolicy",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C37": {
+      "key": "R023",
+      "commit": "2819be45678626c000b584c6755068c55085e5bd",
+      "path": "tools/skill_manager_scan.py",
+      "blob": "6c9dbed6c892d1ff8736bb8967623f4580e2f5de",
+      "symbol": "_background_origin",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C38": {
+      "key": "R033",
+      "commit": "57caccaf48cd7cac0db6b8c20d38d2d24bb1e077",
+      "path": "llm/templates.py",
+      "blob": "1919e0484b2da70d059d04c52825d6122af2c402",
+      "symbol": "AttachmentType",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C39": {
+      "key": "R002",
+      "commit": "9f48aa39b69ba1c28b1b2124dfa689f04613e4df",
+      "path": "packages/desktop-client/src/components/accounts/Reconcile.tsx",
+      "blob": "3df1208ba2fe89d18d7311154ba83f1b4c3c0ec1",
+      "symbol": "ReconcilingMessageProps",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C40": {
+      "key": "R013",
+      "commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
+      "path": "code/sdk/python/ap2/models/mandate.py",
+      "blob": "e3cead0247bc243d0038cd659f0f6b43468ff0ea",
+      "symbol": "IntentMandate",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C41": {
+      "key": "R038",
+      "commit": "1eb55138ceb1a3b0d4ecc009169159387a538c10",
+      "path": "apps/api/src/routes/incidents.ts",
+      "blob": "3d269fd5ebbfaa50511291faeebb1f9e5a1d336d",
+      "symbol": "visibility",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C42": {
+      "key": "R035",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbol": "DsseEnvelopeV1",
+      "strategy": "adapt",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C43": {
+      "key": "R041",
+      "commit": "3945fed6b713da23c0ec954b3a95234ff41dd8df",
+      "path": "crates/wispral-speech/src/lib.rs",
+      "blob": "5ee7d4210eacd0273c9f3f0532e939c0fbefee7b",
+      "symbol": "sha256_file_hex",
+      "strategy": "adapt",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C44": {
+      "key": "R036",
+      "commit": "0b0d7173e653419cb79e87c6c4887b467b7fe587",
+      "path": "ui/src/lib/skill-studio.ts",
+      "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
+      "symbol": "TERMINAL_RUN_STATUSES",
+      "strategy": "adapt",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C45": {
+      "key": "R001",
+      "commit": "d37c0ab4f0e3c0eb1ccfe1fd2b0a8ad6229ef297",
+      "path": "packages/server/engine/src/lib/operations/trigger-hook.operation.ts",
+      "blob": "bd51a412448c898284903f949319858296317215",
+      "symbol": "triggerHookOperation",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C46": {
+      "key": "R016",
+      "commit": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "path": "src/open_deep_research/deep_researcher.py",
+      "blob": "279dbffd9e49e07962fb4e1cfeff79e45adc43e9",
+      "symbol": "clarify_with_user",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C47": {
+      "key": "R005",
+      "commit": "bd027adfb422827d0f773d9afbe493874b8409dc",
+      "path": "frontend/src/core/subagents/hooks.ts",
+      "blob": "4f3e548f8c7ee4bbc54c46b6614fd0fa509faea4",
+      "symbol": "SUBAGENTS_QUERY_KEY",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C48": {
+      "key": "R019",
+      "commit": "3ad018d01cdd2227f8e0942c18b199df547503b5",
+      "path": "packages/markitdown/src/markitdown/converters/_docx_converter.py",
+      "blob": "e22fda1e610b68b181ee14277da6be94dfa8f299",
+      "symbol": "_read_embedded_style_map",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C49": {
+      "key": "R009",
+      "commit": "c45fb81d1e6d2ae927c90759a9bc6e6c31b37ce0",
+      "path": "docling/models/stages/table_structure/table_structure_model.py",
+      "blob": "9566e8f2314eb51db185aa757fd275b5caefed43",
+      "symbol": "_uncovered",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C50": {
+      "key": "R006",
+      "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+      "path": "packages/features/busyTimes/services/getBusyTimes.ts",
+      "blob": "6a39cbb5b85006d233f2259a4acc0350f5c973ae",
+      "symbol": "BATCH_SIZE_FOR_LIMIT_CHECKS",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C51": {
+      "key": "R031",
+      "commit": "177ba24cdb8056d91558d48c444df2ed92c68111",
+      "path": "src/pipecat/turns/user_turn_processor.py",
+      "blob": "1b34304b3bcaafe3fd0de4aedfa586bca024eb09",
+      "symbol": "UserTurnProcessor",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C52": {
+      "key": "R010",
+      "commit": "059459bb2aded721f965cefbf3fa669540cc0a3b",
+      "path": "apps/web/utils/follow-up/process.ts",
+      "blob": "9b20bd12ee290b67885583c5182c012497ac73fb",
+      "symbol": "FollowUpNotificationChannel",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C53": {
+      "key": "R040",
+      "commit": "47d5d2aaaaeb7b3499f943b43ff82188ddcca7fe",
+      "path": "syag/global_graph.py",
+      "blob": "a287bd467d0c47d3a8fbf9af25e625258c27927e",
+      "symbol": "_load_manifest",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C54": {
+      "key": "R029",
+      "commit": "b81fb509104b60fb11be17ff3aabd0fbf9c95772",
+      "path": "server/src/services/budgets.ts",
+      "blob": "f02e3afbae89b4ebf9e890c839cfa0dbd05531ce",
+      "symbol": "PolicyRow",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C55": {
+      "key": "R028",
+      "commit": "6cfb8f8fb2a904a38f5dccad3c9668535bf52355",
+      "path": "src/actions/executor.ts",
+      "blob": "3098ae18b4894aad78d2812f8797600c66cface2",
+      "symbol": "ActionResult",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C56": {
+      "key": "R020",
+      "commit": "28ec17cb547dfa2b5d7c1b37378b32639240d2a5",
+      "path": "packages/playwright-core/src/server/recorder/recorderApp.ts",
+      "blob": "b070d97df6d93ad44872e117268d6457e801d7f4",
+      "symbol": "RecorderAppParams",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C57": {
+      "key": "R014",
+      "commit": "228791fb499afffb54b46200aca536f79142f117",
+      "path": "train.py",
+      "blob": "2e743974c7f06b54311643b314712303fbb26e65",
+      "symbol": "GPTConfig",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C58": {
+      "key": "R074",
+      "commit": "be37b5cdb5842d3ba256162956489f1fdc06ab3a",
+      "path": "packages/client/src/client/client.ts",
+      "blob": "f8956c0efa98c2af40471a5b33693c1f1323472b",
+      "symbol": "Client",
+      "strategy": "SDK",
+      "disposition": "not admitted"
+    },
+    "C59": {
+      "key": "R074",
+      "commit": "be37b5cdb5842d3ba256162956489f1fdc06ab3a",
+      "path": "packages/server/src/server/server.ts",
+      "blob": "05c977f017907ec5f5da59b94da4b0b7f2d97423",
+      "symbol": "Server",
+      "strategy": "SDK",
+      "disposition": "not admitted"
+    },
+    "C60": {
+      "key": "R022",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbol": "loadAppCatalog",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C61": {
+      "key": "R022",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+      "symbol": "catalogItem",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    },
+    "C62": {
+      "key": "R023",
+      "commit": "2819be45678626c000b584c6755068c55085e5bd",
+      "path": "tools/mcp/policy.py",
+      "blob": "7546e749acef6d2a722fa0ef80b8836556bfe3c0",
+      "symbol": "classify_retry_safety",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C63": {
+      "key": "R034",
+      "commit": "722a7adc9dba4f39e99c08256b2c108075e22e20",
+      "path": "mobile/src/bots/tools/bot-tool-operations.ts",
+      "blob": "6e7896bb0e001aed56ed62efc5c57810b53267e5",
+      "symbol": "botToolsListRead",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C64": {
+      "key": "R001",
+      "commit": "d37c0ab4f0e3c0eb1ccfe1fd2b0a8ad6229ef297",
+      "path": "packages/pieces/community/gmail/src/index.ts",
+      "blob": "a3c60bbd75a1f804a05f6865949e21f8606f362e",
+      "symbol": "gmail",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C65": {
+      "key": "R072",
+      "commit": "fe08365ed4167528b241b542daee3960daf3fc56",
+      "path": "packages/cli/src/modules/mcp/tools/mcp-servers/custom-mcp-server-tools.service.ts",
+      "blob": "d2cfb9598969d25e1fba7767a8f448fd02652db8",
+      "symbol": "listServersInput",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C66": {
+      "key": "R003",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "coworker/mcp/tools.py",
+      "blob": "cadec8f7099ad6e9ac2e55150bcf145e94e4f101",
+      "symbol": "build_callables",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C67": {
+      "key": "R026",
+      "commit": "1fa1777df0d8b1372545b56ba29b2211be4ac738",
+      "path": "extensions/mcp-relay/index.ts",
+      "blob": "6a73ffb587d79093211a97f82d3fe092ccc3c468",
+      "symbol": "register",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C68": {
+      "key": "R191",
+      "commit": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168",
+      "path": "src/modules/scheduling/recurrence.ts",
+      "blob": "60a817863da3231078d2a1bb46259f87e0a674a8",
+      "symbol": "handleRecurrence",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C69": {
+      "key": "R192",
+      "commit": "3390d0031e6beb8a924dceecd3c27c39197807fa",
+      "path": "internal/api/handlers/v0/servers.go",
+      "blob": "1c16a2477bd1a1cabe291d41c39e24709d381a17",
+      "symbol": "RegisterServersEndpoints",
+      "strategy": "interface",
+      "disposition": "not admitted"
+    },
+    "C70": {
+      "key": "R193",
+      "commit": "27190e142ff46b7795382ebdb54bff916d751726",
+      "path": "src/filesystem/index.ts",
+      "blob": "227891ed53f77d2f1f44d1129de1ad90ff96b67f",
+      "symbol": "resolveAllowedDirectories",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C71": {
+      "key": "R014",
+      "commit": "228791fb499afffb54b46200aca536f79142f117",
+      "path": "prepare.py",
+      "blob": "06bea9165abd3ae94ea82dd733997aec7928f40c",
+      "symbol": "evaluate_bpb",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C72": {
+      "key": "R198",
+      "commit": "475fbc6464577f8443862c9d1ddd14d982c6382d",
+      "path": "src/evaluator/engine.ts",
+      "blob": "009464db2c45919eca9baf47c9d7c5931a3cd60b",
+      "symbol": "updateAssertionMetrics",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C73": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/server.ts",
+      "blob": "883d0cc044585749ac3464ba911412625b9c6418",
+      "symbol": "runServer",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C74": {
+      "key": "R023",
+      "commit": "2819be45678626c000b584c6755068c55085e5bd",
+      "path": "gateway/run.py",
+      "blob": "88ab8b4a1e422a99da19ae2ab9c67acdd089ecb5",
+      "symbol": "start_gateway",
+      "strategy": "reference",
+      "disposition": "reference only"
+    },
+    "C75": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/shared/src/nodeSqliteClient.ts",
+      "blob": "a5f58e66773f162473b212e3e4f5f313fcbb95bb",
+      "symbol": "SqliteClientConfig|layer",
+      "strategy": "adapt",
+      "disposition": "reviewed for W02 synthetic host only"
+    },
+    "C76": {
+      "key": "ZB",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
+      "symbol": "nextScheduledRunAt|isMissedFixedTimeRun",
+      "strategy": "extract",
+      "disposition": "synthetic adaptation only, see adaptations"
+    }
+  },
+  "adaptations": [
+    {
+      "key": "AD",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "tools/source-intake/verify",
+      "blob": "1f479e249ccd3495c044f1e781d7e49c3253eca8",
+      "symbols": [
+        "safe_path",
+        "ordinary_path",
+        "file_digests"
+      ],
+      "destination": "tools/intake/notice-check.ts",
+      "disposition": "founder-authorized TypeScript adaptation, no source archive",
+      "dependencies": [
+        "node:fs",
+        "node:crypto",
+        "node:path"
+      ],
+      "notice": "docs/zebot/execution/reuse.md",
+      "tests": [
+        "AW01",
+        "Q16"
+      ]
+    },
+    {
+      "unit": "C14",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "blob": "c20a76125e06431a708ad635eb47947e5add8069",
+      "symbols": [
+        "EffectOutboxV2",
+        "PROCESS_BOUND_EFFECT_TYPES"
+      ],
+      "destination": "apps/owner/consumer.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Keep the rule that a consumed effect still running after process loss becomes unknown_outcome. Remove CoreBridge activation and the Build-only effect union. A sent effect without a receipt is held and never resent automatically.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": [
+        "AW05",
+        "PN14"
+      ]
+    },
+    {
+      "unit": "C15",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/CommandReceiptStore.ts",
+      "blob": "c2b4ea238d5b5f3dcbf4e0dbaf396586a5d66e96",
+      "symbols": [
+        "CommandReceiptStoreV2"
+      ],
+      "destination": "apps/owner/index.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Keep insert-if-absent command receipts and lookup by command ID. Add the workspace principal and bind the receipt to the content digest.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": [
+        "AW05"
+      ]
+    },
+    {
+      "unit": "C16",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
+      "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
+      "symbols": [
+        "reconcileOrphanedRunReceipts"
+      ],
+      "destination": "apps/owner/reader.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Read stored receipts through an independent read-only connection instead of the Build-only ledger. Missing evidence stays unresolved.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": [
+        "AW05"
+      ]
+    },
+    {
+      "unit": "C75",
+      "key": "ZB",
+      "order": "W05",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/shared/src/nodeSqliteClient.ts",
+      "blob": "a5f58e66773f162473b212e3e4f5f313fcbb95bb",
+      "symbols": [
+        "SqliteClientConfig",
+        "layer"
+      ],
+      "destination": "apps/owner/store.ts",
+      "disposition": "founder-authorized adaptation for the W05 synthetic owner; inherited T3 Code MIT notice retained",
+      "changes": "Keep the node:sqlite connection, WAL, synchronous FULL and BEGIN IMMEDIATE writes on one owner connection. Replace the Effect layer and workers with synchronous calls. Synthetic SQLite only; personal data stays disabled until an encrypted driver is qualified.",
+      "notice": "docs/zebot/execution/W05.md",
+      "tests": [
+        "AW05"
+      ]
+    },
+    {
+      "unit": "C25",
+      "key": "AD",
+      "order": "W19",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/registry.go",
+      "blob": "60438a6b82eaf2bc0c58f92b79ddea83007b883f",
+      "symbols": [
+        "Registry"
+      ],
+      "destination": "packages/devices/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Port single-workspace owner, active instance and tombstone checks. No persistent admission or peer proof.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W19.test.mjs"
+      ]
+    },
+    {
+      "unit": "C26",
+      "key": "AD",
+      "order": "W46",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/lease.go",
+      "blob": "df2e392f4503daa8d62cbc0c757c3b245ca9ede6",
+      "symbols": [
+        "LeaseWindow",
+        "WithAuthority"
+      ],
+      "destination": "packages/fencing/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Port sequence, uncertainty and deadline rules, additionally close on clock regression. No external witness.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W46.test.mjs"
+      ]
+    },
+    {
+      "unit": "C08",
+      "key": "ZB",
+      "order": "W06",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/zeBot.ts",
+      "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
+      "symbols": [
+        "routeZeBot"
+      ],
+      "destination": "packages/report/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse the addressed command grammar with the W02 local calculator and bounded file reader.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W06.test.mjs"
+      ]
+    },
+    {
+      "unit": "C02",
+      "key": "ZB",
+      "order": "W11",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/BotTeam.ts",
+      "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
+      "symbols": [
+        "createTeam"
+      ],
+      "destination": "packages/teams/roles.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt team role separation and routing.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W11.test.mjs"
+      ]
+    },
+    {
+      "unit": "C11",
+      "key": "ZB",
+      "order": "W11",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+      "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+      "symbols": [
+        "ModelRouteBudgetTracker"
+      ],
+      "destination": "packages/teams/reserve.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Move route budget reservation to the owner database.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W11.test.mjs"
+      ]
+    },
+    {
+      "unit": "C12",
+      "key": "ZB",
+      "order": "W11",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/provider/ProviderInstanceRegistry.ts",
+      "blob": "8909410b571428186042af76563cc30bc6542911",
+      "symbols": [
+        "ProviderInstanceRegistry"
+      ],
+      "destination": "packages/teams/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt provider lookup per assigned member.",
+      "notice": "docs/zebot/execution/SESSION.md",
+      "tests": [
+        "W11.test.mjs"
+      ]
+    },
+    {
+      "unit": "C08",
+      "key": "ZB",
+      "order": "W18",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/zeBot.ts",
+      "blob": "0e52a2e298bd0743ecdc0d197344629a23be763f",
+      "symbols": [
+        "routeZeBot"
+      ],
+      "destination": "packages/build-bridge/intent.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bilingual prefix and explicit plan, explain, review and edit routing.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C09",
+      "key": "ZB",
+      "order": "W18",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/useComposerSend.ts",
+      "blob": "8cfafb501ad09b253671ce7f3218f6d5acd9606d",
+      "symbols": [
+        "useComposerSend"
+      ],
+      "destination": "packages/build-bridge/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Text-only composer guard. Reject changed selections and attachments.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C16",
+      "key": "ZB",
+      "order": "W18",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
+      "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
+      "symbols": [
+        "reconcileOrphanedRunReceipts"
+      ],
+      "destination": "packages/build-bridge/turn.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Persist an isolated child ID before submission and reconcile by ID only.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W18",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "packages/build-bridge/verify.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse the observed manifest_sha256 field. Local unsigned replay only. No signature, CAS or assurance module.",
+      "notice": "packages/build-bridge/README.md",
+      "tests": [
+        "W18.test.mjs"
+      ]
+    },
+    {
+      "unit": "C05",
+      "key": "ZB",
+      "order": "W20",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/VoiceFleet.ts",
+      "blob": "3998535a5290d53fba86724e202be1989d6cc4d4",
+      "symbols": [
+        "phrases"
+      ],
+      "destination": "packages/voice/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bilingual preview vocabulary with local stop priority.",
+      "notice": "packages/voice/README.md",
+      "tests": [
+        "W20.test.mjs"
+      ]
+    },
+    {
+      "unit": "C10",
+      "key": "ZB",
+      "order": "W20",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/client-runtime/src/voice-input/controller.ts",
+      "blob": "968ae7b215e5358f3c59f0b5a456430333d85d4e",
+      "symbols": [
+        "VoiceInputController"
+      ],
+      "destination": "packages/voice/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Exclusive microphone turns and timeout.",
+      "notice": "packages/voice/README.md",
+      "tests": [
+        "W20.test.mjs"
+      ]
+    },
+    {
+      "unit": "C76",
+      "key": "ZB",
+      "order": "W09",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
+      "symbols": [
+        "nextScheduledRunAt|isMissedFixedTimeRun"
+      ],
+      "destination": "packages/schedules/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W02 civil schedule calculation with explicit time zones.",
+      "notice": "packages/schedules/README.md",
+      "tests": [
+        "W09.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "apps/connections/index.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Extract name and version validation for the reviewed catalog.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "C61",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+      "symbols": [
+        "catalogItem"
+      ],
+      "destination": "apps/connections/index.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind account to the authenticated owner.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "E07",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/web/components/manual-mcp-dialog.tsx",
+      "blob": "820e0852c2768d5853c5cc77301b6f666143bab1",
+      "symbols": [
+        "ManualMcpDialog"
+      ],
+      "destination": "apps/connections/index.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Abort and serialize inspection.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "E08",
+      "key": "R022",
+      "order": "W14",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "tests/integrations.test.ts",
+      "blob": "85d33c3caad92100af7058e0c45f761d8b8774ad",
+      "symbols": [
+        "connection-tests"
+      ],
+      "destination": "acceptance/W14.test.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Test revoked subjects and surviving scopes.",
+      "notice": "apps/connections/README.md",
+      "tests": [
+        "W14.test.mjs"
+      ]
+    },
+    {
+      "unit": "P01",
+      "key": "PP",
+      "order": "W35",
+      "commit": "d09af07c93bd8af8fba44236ccb39ba0e63be79e",
+      "path": "src/screens/ChatScreen/ChatScreen.tsx",
+      "blob": "a0ea6006b079cda0c4a76a6b464cf2b1af531fee",
+      "symbols": [
+        "ChatScreen, useChatSession, useVoiceMode"
+      ],
+      "destination": "apps/mobile/App.tsx",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Independent local role and composer.",
+      "notice": "apps/mobile/README.md",
+      "tests": [
+        "W35.test.mjs"
+      ]
+    },
+    {
+      "unit": "P02",
+      "key": "PP",
+      "order": "W35",
+      "commit": "d09af07c93bd8af8fba44236ccb39ba0e63be79e",
+      "path": "src/store/ChatSessionStore.ts",
+      "blob": "9a27b83c70c859a7fbf4ffe1788801648e1dae54",
+      "symbols": [
+        "ChatSessionStore, deleteSession, sessionDrafts"
+      ],
+      "destination": "apps/mobile/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt draft saving, restart and deletion.",
+      "notice": "apps/mobile/README.md",
+      "tests": [
+        "W35.test.mjs"
+      ]
+    },
+    {
+      "unit": "P06",
+      "key": "PP",
+      "order": "W35",
+      "commit": "d09af07c93bd8af8fba44236ccb39ba0e63be79e",
+      "path": "src/store/PalStore.ts",
+      "blob": "2e11b639eadb829632858a5b455b0e98f77f0d68",
+      "symbols": [
+        "PalStore.updatePal"
+      ],
+      "destination": "apps/mobile/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt role selection to local state.",
+      "notice": "apps/mobile/README.md",
+      "tests": [
+        "W35.test.mjs"
+      ]
+    },
+    {
+      "unit": "C14",
+      "key": "ZB",
+      "order": "W10",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "blob": "c20a76125e06431a708ad635eb47947e5add8069",
+      "symbols": [
+        "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES"
+      ],
+      "destination": "tests/vertical/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Rehearse recovery with independent receipt checks.",
+      "notice": "tests/vertical/README.md",
+      "tests": [
+        "W10.test.mjs"
+      ]
+    },
+    {
+      "unit": "C16",
+      "key": "ZB",
+      "order": "W10",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/RunReceiptReconciler.ts",
+      "blob": "a5a85e04c8c04c50010dae2ab821b752a3b7c124",
+      "symbols": [
+        "reconcileOrphanedRunReceipts"
+      ],
+      "destination": "tests/vertical/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Rehearse recovery with independent receipt checks.",
+      "notice": "tests/vertical/README.md",
+      "tests": [
+        "W10.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W10",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "tests/vertical/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Rehearse recovery with independent receipt checks.",
+      "notice": "tests/vertical/README.md",
+      "tests": [
+        "W10.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W15",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "packages/catalog/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reconcile rows and permission scopes without enabling a binding.",
+      "notice": "packages/catalog/README.md",
+      "tests": [
+        "W15.test.mjs"
+      ]
+    },
+    {
+      "unit": "C61",
+      "key": "R022",
+      "order": "W15",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+      "symbols": [
+        "catalogItem"
+      ],
+      "destination": "packages/catalog/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reconcile rows and permission scopes without enabling a binding.",
+      "notice": "packages/catalog/README.md",
+      "tests": [
+        "W15.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W16",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "packages/briefing/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind owned delta feeds and calendar intervals.",
+      "notice": "packages/briefing/README.md",
+      "tests": [
+        "W16.test.mjs"
+      ]
+    },
+    {
+      "unit": "C76",
+      "key": "ZB",
+      "order": "W16",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
+      "symbols": [
+        "nextScheduledRunAt|isMissedFixedTimeRun"
+      ],
+      "destination": "packages/briefing/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind owned delta feeds and calendar intervals.",
+      "notice": "packages/briefing/README.md",
+      "tests": [
+        "W16.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W17",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "packages/channels/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt the source watch to a signed synthetic channel.",
+      "notice": "packages/channels/README.md",
+      "tests": [
+        "W17.test.mjs"
+      ]
+    },
+    {
+      "unit": "C01",
+      "key": "ZB",
+      "order": "W22",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/TeachDraft.ts",
+      "blob": "fc066fc2f2631a4526a0644799b6b626a6fa6231",
+      "symbols": [
+        "teachDraft"
+      ],
+      "destination": "apps/skills/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Check reviewed skill versions, capability scope and preview.",
+      "notice": "apps/skills/README.md",
+      "tests": [
+        "W22.test.mjs"
+      ]
+    },
+    {
+      "unit": "C44",
+      "key": "R036",
+      "order": "W22",
+      "commit": "0b0d7173e653419cb79e87c6c4887b467b7fe587",
+      "path": "ui/src/lib/skill-studio.ts",
+      "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
+      "symbols": [
+        "TERMINAL_RUN_STATUSES"
+      ],
+      "destination": "apps/skills/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Check reviewed skill versions, capability scope and preview.",
+      "notice": "apps/skills/README.md",
+      "tests": [
+        "W22.test.mjs"
+      ]
+    },
+    {
+      "unit": "C07",
+      "key": "ZB",
+      "order": "W23",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-research.mjs",
+      "blob": "b7c4a342e992b2d3fb22af8530b41f7328b5d718",
+      "symbols": [
+        "experiment"
+      ],
+      "destination": "packages/research/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound experiments and reconstruct the evidence for comparison.",
+      "notice": "packages/research/README.md",
+      "tests": [
+        "W23.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W23",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "packages/research/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound experiments and reconstruct the evidence for comparison.",
+      "notice": "packages/research/README.md",
+      "tests": [
+        "W23.test.mjs"
+      ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W25",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "labs/wallet/zebot-zecard-lab.mjs",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Retain frozen local lab and adapt aggregate reservation limits.",
+      "notice": "labs/wallet/README.md",
+      "tests": [
+        "W25.test.mjs"
+      ]
+    },
+    {
+      "unit": "C11",
+      "key": "ZB",
+      "order": "W25",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+      "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+      "symbols": [
+        "ModelRouteBudgetTracker"
+      ],
+      "destination": "labs/wallet/ledger.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Retain frozen local lab and adapt aggregate reservation limits.",
+      "notice": "labs/wallet/README.md",
+      "tests": [
+        "W25.test.mjs"
+      ]
+    },
+    {
+      "unit": "C44",
+      "key": "R036",
+      "order": "W33",
+      "commit": "0b0d7173e653419cb79e87c6c4887b467b7fe587",
+      "path": "ui/src/lib/skill-studio.ts",
+      "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
+      "symbols": [
+        "TERMINAL_RUN_STATUSES"
+      ],
+      "destination": "packages/connector-kit/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Admit reviewed fixture manifests and reject withdrawn digests.",
+      "notice": "packages/connector-kit/README.md",
+      "tests": [
+        "W33.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W33",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "packages/connector-kit/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Admit reviewed fixture manifests and reject withdrawn digests.",
+      "notice": "packages/connector-kit/README.md",
+      "tests": [
+        "W33.test.mjs"
+      ]
+    },
+    {
+      "unit": "C05",
+      "key": "ZB",
+      "order": "W41",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/VoiceFleet.ts",
+      "blob": "3998535a5290d53fba86724e202be1989d6cc4d4",
+      "symbols": [
+        "phrases"
+      ],
+      "destination": "packages/speech/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W20 and verify pinned local speech assets.",
+      "notice": "packages/speech/README.md",
+      "tests": [
+        "W41.test.mjs"
+      ]
+    },
+    {
+      "unit": "C10",
+      "key": "ZB",
+      "order": "W41",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "packages/client-runtime/src/voice-input/controller.ts",
+      "blob": "968ae7b215e5358f3c59f0b5a456430333d85d4e",
+      "symbols": [
+        "VoiceInputController"
+      ],
+      "destination": "packages/speech/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W20 and verify pinned local speech assets.",
+      "notice": "packages/speech/README.md",
+      "tests": [
+        "W41.test.mjs"
+      ]
+    },
+    {
+      "unit": "C43",
+      "key": "R041",
+      "order": "W41",
+      "commit": "3945fed6b713da23c0ec954b3a95234ff41dd8df",
+      "path": "crates/wispral-speech/src/lib.rs",
+      "blob": "5ee7d4210eacd0273c9f3f0532e939c0fbefee7b",
+      "symbols": [
+        "sha256_file_hex"
+      ],
+      "destination": "packages/speech/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W20 and verify pinned local speech assets.",
+      "notice": "packages/speech/README.md",
+      "tests": [
+        "W41.test.mjs"
+      ]
+    },
+    {
+      "unit": "C03",
+      "key": "ZB",
+      "order": "W42",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DevicePlanner.ts",
+      "blob": "cdf87bd86a0e823af50bd0641771f3d207ef2c45",
+      "symbols": [
+        "DevicePlanner"
+      ],
+      "destination": "apps/executor/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bind a synthetic seat to a verified plan and veto stale input.",
+      "notice": "apps/executor/README.md",
+      "tests": [
+        "W42.test.mjs"
+      ]
+    },
+    {
+      "unit": "C14",
+      "key": "ZB",
+      "order": "W40",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "blob": "c20a76125e06431a708ad635eb47947e5add8069",
+      "symbols": [
+        "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES"
+      ],
+      "destination": "tools/installer/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse process-loss handling through the existing owner in disposable migration.",
+      "notice": "tools/installer/README.md",
+      "tests": [
+        "W40.test.mjs"
+      ]
+    },
+    {
+      "unit": "C01",
+      "key": "ZB",
+      "order": "W39",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/TeachDraft.ts",
+      "blob": "fc066fc2f2631a4526a0644799b6b626a6fa6231",
+      "symbols": [
+        "teachDraft"
+      ],
+      "destination": "packages/workflows/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W07, W09 and W22 with a signed local workflow and explicit repair review.",
+      "notice": "packages/workflows/README.md",
+      "tests": [
+        "W39.test.mjs"
+      ]
+    },
+    {
+      "unit": "C76",
+      "key": "ZB",
+      "order": "W39",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/scheduledTasks/Schedule.ts",
+      "blob": "6726c8ebfbf0cf643d2fe12c6ca1e2247f7ba2ad",
+      "symbols": [
+        "nextScheduledRunAt|isMissedFixedTimeRun"
+      ],
+      "destination": "packages/workflows/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W07, W09 and W22 with a signed local workflow and explicit repair review.",
+      "notice": "packages/workflows/README.md",
+      "tests": [
+        "W39.test.mjs"
+      ]
+    },
+    {
+      "unit": "C44",
+      "key": "R036",
+      "order": "W39",
+      "commit": "0b0d7173e653419cb79e87c6c4887b467b7fe587",
+      "path": "ui/src/lib/skill-studio.ts",
+      "blob": "63832bea1ff3970c40396a72474604b6fe3c305b",
+      "symbols": [
+        "TERMINAL_RUN_STATUSES"
+      ],
+      "destination": "packages/workflows/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Compose W07, W09 and W22 with a signed local workflow and explicit repair review.",
+      "notice": "packages/workflows/README.md",
+      "tests": [
+        "W39.test.mjs"
+      ]
+    },
+    {
+      "unit": "C60",
+      "key": "R022",
+      "order": "W34",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/server/app-catalog.ts",
+      "blob": "dc6fe1ff8caec9bda8ba21b9186b30fb7c988c30",
+      "symbols": [
+        "loadAppCatalog"
+      ],
+      "destination": "tools/packs/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt W15 manifest and catalog checks to account-scoped matrix and W33 installation.",
+      "notice": "tools/packs/README.md",
+      "tests": [
+        "W34.test.mjs"
+      ]
+    },
+    {
+      "unit": "C61",
+      "key": "R022",
+      "order": "W34",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/composio/integrations.ts",
+      "blob": "b28f851a0148ec37e22edf9e498ee9724d964922",
+      "symbols": [
+        "catalogItem"
+      ],
+      "destination": "tools/packs/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt W15 manifest and catalog checks to account-scoped matrix and W33 installation.",
+      "notice": "tools/packs/README.md",
+      "tests": [
+        "W34.test.mjs"
+      ]
+    },
+    {
+      "unit": "C07",
+      "key": "ZB",
+      "order": "W24",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-research.mjs",
+      "blob": "b7c4a342e992b2d3fb22af8530b41f7328b5d718",
+      "symbols": [
+        "experiment"
+      ],
+      "destination": "labs/experiments/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W23 frozen scoring with integer resource accounting from W11.",
+      "notice": "labs/experiments/README.md",
+      "tests": [
+        "W24.test.mjs"
+      ]
+    },
+    {
+      "unit": "C11",
+      "key": "ZB",
+      "order": "W24",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.ts",
+      "blob": "f0607d22aab2a858cc37b9eb119a098f1358cf21",
+      "symbols": [
+        "ModelRouteBudgetTracker"
+      ],
+      "destination": "labs/experiments/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W23 frozen scoring with integer resource accounting from W11.",
+      "notice": "labs/experiments/README.md",
+      "tests": [
+        "W24.test.mjs"
+      ]
+    },
+    {
+      "unit": "C23",
+      "key": "OC",
+      "order": "W26",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-redact/src/lib.rs",
+      "blob": "c626eea9c8d79ba25f45cb78a3b57b7d9f2c1a5d",
+      "symbols": [
+        "redact_text"
+      ],
+      "destination": "apps/artifacts/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse sensitive-text filtering and W23 scoped citation checks.",
+      "notice": "apps/artifacts/README.md",
+      "tests": [
+        "W26.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W26",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "apps/artifacts/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse sensitive-text filtering and W23 scoped citation checks.",
+      "notice": "apps/artifacts/README.md",
+      "tests": [
+        "W26.test.mjs"
+      ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W36",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "packages/issuer-sandbox/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reconcile issuer and merchant independently through W25.",
+      "notice": "packages/issuer-sandbox/README.md",
+      "tests": [
+        "W36.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W37",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "labs/paper/feed.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound signed watch feeds to synthetic W25 journal primitives.",
+      "notice": "labs/paper/README.md",
+      "tests": [
+        "W37.test.mjs"
+      ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W37",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "labs/paper/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Bound signed watch feeds to synthetic W25 journal primitives.",
+      "notice": "labs/paper/README.md",
+      "tests": [
+        "W37.test.mjs"
+      ]
+    },
+    {
+      "unit": "C02",
+      "key": "ZB",
+      "order": "W38",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/BotTeam.ts",
+      "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
+      "symbols": [
+        "createTeam"
+      ],
+      "destination": "packages/shares/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse role graph validation and tenant membership for inert cross-room drafts.",
+      "notice": "packages/shares/README.md",
+      "tests": [
+        "W38.test.mjs"
+      ]
+    },
+    {
+      "unit": "C25",
+      "key": "AD",
+      "order": "W38",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/registry.go",
+      "blob": "60438a6b82eaf2bc0c58f92b79ddea83007b883f",
+      "symbols": [
+        "Registry"
+      ],
+      "destination": "packages/shares/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse role graph validation and tenant membership for inert cross-room drafts.",
+      "notice": "packages/shares/README.md",
+      "tests": [
+        "W38.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W43",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "packages/notifications/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt W17 watches to local signed notices with durable cancellation and permission checks.",
+      "notice": "packages/notifications/README.md",
+      "tests": [
+        "W43.test.mjs"
+      ]
+    },
+    {
+      "unit": "C06",
+      "key": "ZB",
+      "order": "W45",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "blob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086",
+      "symbols": [
+        "labWallet"
+      ],
+      "destination": "tools/financial-gates/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W25 journal and W23 evidence pin review for offline, separate rail checks.",
+      "notice": "tools/financial-gates/README.md",
+      "tests": [
+        "W45.test.mjs"
+      ]
+    },
+    {
+      "unit": "C42",
+      "key": "R035",
+      "order": "W45",
+      "commit": "f9b539c6449277fa6c25021cd7a94ae5bf093b88",
+      "path": "src/evidence/manifest.ts",
+      "blob": "5d368fcf8ede1e6656da41094b225ebdb4bc54d4",
+      "symbols": [
+        "DsseEnvelopeV1"
+      ],
+      "destination": "tools/financial-gates/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse W25 journal and W23 evidence pin review for offline, separate rail checks.",
+      "notice": "tools/financial-gates/README.md",
+      "tests": [
+        "W45.test.mjs"
+      ]
+    }
+  ],
+  "dependencyNotices": [
+    {
+      "package": "effect@4.1.2",
+      "notice": "labs/owner-spike/notices/Effect-LICENSE.txt",
+      "noticeSha256": "774c3bc5924ad8ae6c5a75f1c53db13feb238ade15989625c513d07b60dedf30"
+    }
+  ],
+  "testImports": [
+    {
+      "unit": "C11",
+      "destination": "acceptance/W02.donor.test.mjs",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/modelGateway/ModelRouteBudget.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "Preserve test bodies with node:test assertion shim",
+      "changes": "Test imports and assertion runner only",
+      "sha256": "2e67a1664ac15c0436201251e42b5a393dc629b5f6027adaaa4d8d5bfd3c25eb",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43",
+      "path": "apps/server/src/modelGateway/ModelRouteBudget.test.ts",
+      "blob": "5bf1759299bdcce101697e5941be82b3d2e625f9",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "symbol": "ModelRouteBudget test suite"
+    },
+    {
+      "unit": "C76",
+      "destination": "acceptance/W02.donor.test.mjs",
+      "source": "TheHalfmoon/Zain",
+      "order": "W02",
+      "notice": "labs/owner-spike/notices/T3-Code-LICENSE.txt",
+      "grant": "Founder authorization with inherited T3 Code MIT notice retained. Synthetic benchmark only.",
+      "sourceTest": "apps/server/src/scheduledTasks/Schedule.test.ts",
+      "dependencies": "Node 26.12.1 builtins and Effect 4.1.2 (MIT)",
+      "update": "re-pin and compare donor vectors, then repeat all crash trials",
+      "rollback": "revert W02 and discard disposable profiles",
+      "parity": "Preserve test bodies with node:test assertion shim",
+      "changes": "Test imports and assertion runner only",
+      "sha256": "2e67a1664ac15c0436201251e42b5a393dc629b5f6027adaaa4d8d5bfd3c25eb",
+      "noticeSha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43",
+      "path": "apps/server/src/scheduledTasks/Schedule.test.ts",
+      "blob": "0941c7392ff94adc127bad8e612254817deb83ce",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "symbol": "Schedule test suite"
+    }
+  ]
+}

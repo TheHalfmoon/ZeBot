@@ -1,0 +1,129 @@
+{
+  "gate": "A",
+  "selection": {
+    "gate": "A",
+    "selected": "A",
+    "state": "provisionally-selected",
+    "provisional": true,
+    "eligible": [
+      "A"
+    ],
+    "preservedResults": [
+      {
+        "candidate": "A",
+        "passed": true,
+        "rejectedForSafety": false,
+        "reasons": []
+      },
+      {
+        "candidate": "B",
+        "passed": false,
+        "rejectedForSafety": true,
+        "reasons": [
+          "process leak: 5 processes survived exit",
+          "Gate A requirement failed: reversible runtime boundary"
+        ]
+      }
+    ],
+    "ranking": [
+      {
+        "candidate": "A",
+        "complexity": 0,
+        "installedBytes": 385641661,
+        "launchP95Ms": 582.52
+      }
+    ],
+    "gateB": "pending",
+    "gateC": "pending and release blocking",
+    "replaceableRuntimeBoundary": true,
+    "reasons": []
+  },
+  "candidates": [
+    {
+      "candidate": "A",
+      "gate": "A",
+      "passed": true,
+      "state": "development-qualified",
+      "requirements": {
+        "verified execution ownership": true,
+        "verified transaction integrity": true,
+        "verified authorization": true,
+        "verified cancellation": true,
+        "verified duplicate prevention": true,
+        "verified recovery": true,
+        "verified revocation": true,
+        "working graphical interaction": true,
+        "reversible runtime boundary": true,
+        "verified source identity": true,
+        "documented provisional performance assessment": true,
+        "independent review of critical correctness": true
+      },
+      "safetyFailures": [],
+      "rejectedForSafety": false,
+      "independentReviewVerified": true,
+      "deferredToGateB": [
+        "missing evidence: independent-verdict.json",
+        "missing evidence: samples.coldLaunches",
+        "missing evidence: samples.idleIntervals",
+        "missing evidence: samples.batteryRuns"
+      ],
+      "gateB": {
+        "qualified": false,
+        "status": "pending"
+      },
+      "gateC": {
+        "qualified": false,
+        "status": "pending",
+        "releaseBlocking": true
+      },
+      "evidenceManifestSha256": "0a35f3c4968fcb7f5dfb34ac3dcbbd72bf9340558959cee3af9c7fb4a67c2183",
+      "reasons": []
+    },
+    {
+      "candidate": "B",
+      "gate": "A",
+      "passed": false,
+      "state": "development-unqualified",
+      "requirements": {
+        "verified execution ownership": true,
+        "verified transaction integrity": true,
+        "verified authorization": true,
+        "verified cancellation": true,
+        "verified duplicate prevention": true,
+        "verified recovery": true,
+        "verified revocation": true,
+        "working graphical interaction": true,
+        "reversible runtime boundary": false,
+        "verified source identity": true,
+        "documented provisional performance assessment": true,
+        "independent review of critical correctness": true
+      },
+      "safetyFailures": [
+        "process leak: 5 processes survived exit"
+      ],
+      "rejectedForSafety": true,
+      "independentReviewVerified": true,
+      "deferredToGateB": [
+        "missing evidence: independent-verdict.json",
+        "missing evidence: samples.coldLaunches",
+        "missing evidence: samples.idleIntervals",
+        "missing evidence: samples.batteryRuns",
+        "formal platform budget: warm launch p95 1084.23 ms exceeds 600 ms"
+      ],
+      "gateB": {
+        "qualified": false,
+        "status": "pending"
+      },
+      "gateC": {
+        "qualified": false,
+        "status": "pending",
+        "releaseBlocking": true
+      },
+      "evidenceManifestSha256": "cd17f601996f9e01a8974a1bef50b2075bcd5d697c514b876020a31d10b14782",
+      "reasons": [
+        "process leak: 5 processes survived exit",
+        "Gate A requirement failed: reversible runtime boundary"
+      ]
+    }
+  ]
+}

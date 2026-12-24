@@ -1,0 +1,918 @@
+{
+  "candidate": "A",
+  "offlineInstall": true,
+  "kind": "disposable unpacked development package: built application plus Electron 44.10.1 runtime",
+  "files": [
+    {
+      "path": "app/inventory.json",
+      "bytes": 22236,
+      "sha256": "9073f7e19d64b5f39700b0cffb836f1ea3c2a8f48fb48793aeb0d2681cd28294"
+    },
+    {
+      "path": "app/notices/Effect-LICENSE.txt",
+      "bytes": 1083,
+      "sha256": "774c3bc5924ad8ae6c5a75f1c53db13feb238ade15989625c513d07b60dedf30"
+    },
+    {
+      "path": "app/notices/OpenWorker-LICENSE.txt",
+      "bytes": 1066,
+      "sha256": "b874c49d0408b72b87638e9cab1349c12d9525e924d2e625525095430b88f449"
+    },
+    {
+      "path": "app/notices/React-DOM-LICENSE.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "app/notices/React-LICENSE.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "app/notices/T3-Code-LICENSE.txt",
+      "bytes": 1070,
+      "sha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43"
+    },
+    {
+      "path": "app/package.json",
+      "bytes": 92,
+      "sha256": "25c803abfdbdc0dec2062e4943e2e7db3951130e327f12294f746bb5bebc98c3"
+    },
+    {
+      "path": "app/service/fixtures/report-01.mjs",
+      "bytes": 430,
+      "sha256": "8b44d90676b0a0800742c4061c3b588bbc50f059188d079ac78862137631ddf9"
+    },
+    {
+      "path": "app/service/fixtures/W02.mjs",
+      "bytes": 93,
+      "sha256": "a8d792870a19eb1d7f3358cccdd1d3409088bee2f1cb4a71253fcc156c2cfba7"
+    },
+    {
+      "path": "app/service/labs/owner-spike/budget.mjs",
+      "bytes": 1151,
+      "sha256": "04dcae8ad33dc205d4651b7fbcc1ecd4f806e016dcf2b716538cafca8033564d"
+    },
+    {
+      "path": "app/service/labs/owner-spike/guard.mjs",
+      "bytes": 865,
+      "sha256": "e8c4c491d9d913009d72df7d8bab0c00e070408e2fbfb7081040cd1f9e2fadcd"
+    },
+    {
+      "path": "app/service/labs/owner-spike/schedule.mjs",
+      "bytes": 888,
+      "sha256": "e5768e0f4a70604c839403713ef77b934b7c577e6eab753c57c8a1198fd681ef"
+    },
+    {
+      "path": "app/service/labs/owner-spike/sqlite.mjs",
+      "bytes": 22048,
+      "sha256": "726d0a8e037899eb13ea003c37210b599f7b5c527de01f70e517c4686349adf0"
+    },
+    {
+      "path": "app/service/labs/owner-spike/ui/owner-host.mjs",
+      "bytes": 4154,
+      "sha256": "76633d0bfe500d8974eef613f9eee783539b25f6ad76e0ea6e73f0083d5810fa"
+    },
+    {
+      "path": "app/service/labs/owner-spike/zain.mjs",
+      "bytes": 8646,
+      "sha256": "7adb9e2e0e109ec99930ff74b901654bfafc1704eefe0b3f37551d70512c7bcd"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Array.mjs",
+      "bytes": 441,
+      "sha256": "7f8150986b767637af9a0a2f303dbf049ca00f2ccfea52adeba4b668e4a74e1d"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/BigDecimal.mjs",
+      "bytes": 2319,
+      "sha256": "f316c664bea43c313584fc5c3c441d4f12030961ff779d9aee143ac077121b64"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Bytes.mjs",
+      "bytes": 192,
+      "sha256": "f5d6106691b07d5bc74884b07e42f991959b3ec4685059b51bcd130eb6c9629c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Cache.mjs",
+      "bytes": 1965,
+      "sha256": "a2cbe1ed00a5907674ee29b7c40c661a46022b43c599ada6b7aa567e31cbaa64"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Cause.mjs",
+      "bytes": 430,
+      "sha256": "342db2111c5d5eb4a07822cae952ad36c60518232c11538720735c2ebcc280a7"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Channel.mjs",
+      "bytes": 900,
+      "sha256": "07b6eb55b5327688d9c827128692c58a450b4c4d51a443763830a4d154a63a13"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Clock.mjs",
+      "bytes": 78,
+      "sha256": "e2ca19057d0ca08bf634dcd63c7672e76f663d76c137dc173ef7cfdc957c577f"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Context.mjs",
+      "bytes": 3645,
+      "sha256": "6d8c9767dc094fec55a001949b2ac046e43cd827be81d1e65ad202b9001bf005"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Data.mjs",
+      "bytes": 164,
+      "sha256": "216e58edcb2d769ade7b792b7f454c26afc7173e248488eaf6a8d23be5452be2"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/DateTime.mjs",
+      "bytes": 465,
+      "sha256": "cc921dfab2bbb12d2963ddf5d26615ff65b5f67b407c976008efd2ef2a1c28dd"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Deferred.mjs",
+      "bytes": 644,
+      "sha256": "32f4e56ae03c4307112ee43732db078824be92ed28af316a999bed3447fcde37"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Duration.mjs",
+      "bytes": 6031,
+      "sha256": "fa39b1466a3611fe6cefc37231a1058c8a787ca07a7a98858ef0902ad81980ca"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Effect.mjs",
+      "bytes": 2202,
+      "sha256": "6278f47d251046275afbba1fb8d90e7e5047ce43eae236b831ab43a9e711c5e5"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Effectable.mjs",
+      "bytes": 136,
+      "sha256": "f0417de030d8fc945a16599cc0a582004f1f02059aabecc56265b7975ce4e33a"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/encoding/Base64.mjs",
+      "bytes": 2092,
+      "sha256": "df6dccc60d1477c7f5cdcd63ad51373129364f6ab33375ed0b7a44525a1b5841"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/encoding/EncodingError.mjs",
+      "bytes": 197,
+      "sha256": "5a76f51a1dc1c99c3cbf616368825587e56c7cb125ed87abd8239b979ab2dc99"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/encoding/Hex.mjs",
+      "bytes": 1294,
+      "sha256": "9f80467ff1f5870f943ad559d0a2c7105a4ea044c0e494d953be9114cf9d5709"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Equal.mjs",
+      "bytes": 2489,
+      "sha256": "8e8190c323403fed58468e3abce8345affc04a2e75fd67c4a7a66737cff89961"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Equivalence.mjs",
+      "bytes": 369,
+      "sha256": "c3b1d6b89649d5fde76ac71fc2e2ef96ffb74ed54265b3772611e187dd2c9cdb"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Exit.mjs",
+      "bytes": 320,
+      "sha256": "c0590edcf685fc7d097d50df2e4019b38f9bfb42f11d3552aa24163059421c08"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Fiber.mjs",
+      "bytes": 121,
+      "sha256": "db9e74a1d8a2ed6082db23634dc5203bc4e9b057cd642c7ce06e23464714e901"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Formatter.mjs",
+      "bytes": 3157,
+      "sha256": "58b2dc34c8ff4ab1c57034bfc7fc58301105e35ccc95051d0a5e1ea533bf24c5"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Function.mjs",
+      "bytes": 1677,
+      "sha256": "a10b9d37e6b2608db80bd8ed062b0dcd2d6f8db0572c1c4a009991756d604b1c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Hash.mjs",
+      "bytes": 2156,
+      "sha256": "b1ae3b6a6398acb61e075cbb5896f6e45d54299fbe16335e2d490cbf05edaf72"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/Cookies.mjs",
+      "bytes": 4572,
+      "sha256": "59ff5fd50f8258edc7a5d422ae1816e97bcf5389bca71ad1569e9de4fc245dec"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/Headers.mjs",
+      "bytes": 1129,
+      "sha256": "b8a61931656f494d1b1cfd1fed2b703e37999005093fb8c695672aab1e5e687c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/internal/urlParams.mjs",
+      "bytes": 100,
+      "sha256": "99128b4816ed026d09e84b5a9291d926f558b6a4dcffeba48d1d8b8f9711df3d"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/http/UrlParams.mjs",
+      "bytes": 2383,
+      "sha256": "331125e854448dd5ed7203aa1f47829360b9a199cddd7f2d49f5f83cb9ed1490"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Inspectable.mjs",
+      "bytes": 666,
+      "sha256": "539e1923e70a79b4ecd77f3ec62cbec38ba11b1f8ecf3aa1a4d26d20881077e9"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/array.mjs",
+      "bytes": 51,
+      "sha256": "2d00944996aa54c8eca3258523b9dbe8a6384e48eb71b31fde31c2f9672ee90e"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/core.mjs",
+      "bytes": 6296,
+      "sha256": "fa73da5ad0265a620294cc371123fef89ea42fcce3e98c807362eebf5e86af84"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/count.mjs",
+      "bytes": 54,
+      "sha256": "3e145e25763311aff5c19af3064514af311fbd8c133b70e2298ee3636fde87d4"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/dateTime.mjs",
+      "bytes": 7000,
+      "sha256": "23c091e1f13d356421e2ac76791d7c4733b5e09188af3b1646fba8f393ec889b"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/effect.mjs",
+      "bytes": 34259,
+      "sha256": "a5793ca52bca0543e3477cd31b9bc0b264462d8f3cf861c92ccf9469c77440a7"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/equal.mjs",
+      "bytes": 739,
+      "sha256": "0700f8f404dc047d7db20641a243b94cd4f0b76227388f753d0a1b39c12a2427"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/hash.mjs",
+      "bytes": 66,
+      "sha256": "7fc343bd54cf6ffa4d463bde12dc4f68c56fde31c3dd9e0071095320dfb2d778"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/layer.mjs",
+      "bytes": 469,
+      "sha256": "98a717b9d878145223250297199ad705c7f9cef6c0399bd2ec06264e61fa4bb9"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/metric.mjs",
+      "bytes": 80,
+      "sha256": "38c12f25ab0857475edf1e30733465457a4eb7dd5ab5f307ec49f12619313b7d"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/option.mjs",
+      "bytes": 1266,
+      "sha256": "f0ec29660b680191d6ea34761899fdd4370af8b9db58f50d641ee9c86788d71c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/record.mjs",
+      "bytes": 336,
+      "sha256": "84206a84b3d4707b92ebc11c8f10e9b471b6fad297f0882aab0af2280bf6720a"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/redacted.mjs",
+      "bytes": 195,
+      "sha256": "7c9d64e4faacc7f74c0c74959b5a6c9a14186af9ad58c6bfbdf3f75328d1927b"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/references.mjs",
+      "bytes": 1199,
+      "sha256": "0de8b6adc87a85a5c3be3611cdfddc491e910b02d29f5bdf22f13fb8c8a7d738"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/result.mjs",
+      "bytes": 1341,
+      "sha256": "736a5f9f25901dce508f356529a2484ce85b700f36553f1046205c6818d5f116"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/annotations.mjs",
+      "bytes": 406,
+      "sha256": "64add17469557fa3c7876fefe7eb486576f1b3546205274f151886db9522f1dc"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/cause.mjs",
+      "bytes": 319,
+      "sha256": "402c4ff086a54b6a508db35b1f69b9116c689c2ff5c2e93bd86bd340f0f0a4f5"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/compilerRegistry.mjs",
+      "bytes": 938,
+      "sha256": "e827b97e055964556951733c3d5ed1c4e63098eed12e00ec22e0eabd60d30daa"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/interpreter.mjs",
+      "bytes": 2876,
+      "sha256": "4159764eeda52677d1107556f2f3c3ea52d1d68ab2f60501b68a289d0be8c377"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/make.mjs",
+      "bytes": 1086,
+      "sha256": "30d5d0315071fb8e8d945245a723ad7aaecc6c4a46fdfd22878e1ffa9a18470c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schema/parser.mjs",
+      "bytes": 341,
+      "sha256": "3939f170cd31447934def86be66f187244515535516e46e9491e9451c9250e15"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/schemaError.mjs",
+      "bytes": 253,
+      "sha256": "211baccc8a00dfd5b2b7247bed291239b586b50868607933e8d0780016b9a2dc"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/sql.mjs",
+      "bytes": 457,
+      "sha256": "fcdafa9a14aae6fafecaaac672d1e680d3a7cb1bb67edf09fffef3af10581612"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/stackTraceLimit.mjs",
+      "bytes": 352,
+      "sha256": "758d9bb7e19209a3db31c472802bb31fd10fb481663e7f4c0aff9156df1930b8"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/stream.mjs",
+      "bytes": 257,
+      "sha256": "68d6d1fc8567f8c3734f5f7f5aad9aeb9cc2b453db1b8aac9f4eba7f6bdbc3ac"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/internal/tracer.mjs",
+      "bytes": 169,
+      "sha256": "bb63f23dd45a738c5444e606b2c87cead464290af644632d9a83260ceaa4f702"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Layer.mjs",
+      "bytes": 2643,
+      "sha256": "e6832a6551f799539bca8e40a851f64987b18b8c4cb288e8a129b3b356f3ca82"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/MutableHashMap.mjs",
+      "bytes": 1770,
+      "sha256": "b3f93135cfa6c00243ab5af5ba70a9b736ad5b35628cbb955aba668d525d5f09"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/MutableList.mjs",
+      "bytes": 1260,
+      "sha256": "cfd272b62b5e27af6f77b1463585a9a1346306ab723c67c2e7659f32d04c5e35"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/net/Dns.mjs",
+      "bytes": 3245,
+      "sha256": "9e85648846cb86ac034109c2b000a28db2b0cf92527e033e32fda13a84f0f201"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/net/Host.mjs",
+      "bytes": 1129,
+      "sha256": "2bc2ce6ede2dec1c2f47909351a4800672dcc6c5488ab21d870eb7794f36c58d"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/net/NetAddress.mjs",
+      "bytes": 4422,
+      "sha256": "6aa0849b11b779069afc6319bf8ebf8756942b447df7f813652727f35272b7e5"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Option.mjs",
+      "bytes": 467,
+      "sha256": "8235bdd84481fa7e14ef08dbf94cef85c1b14397aab9abf468894681005ad054"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Order.mjs",
+      "bytes": 674,
+      "sha256": "86b11c0d18b75f229d29c6f7777bb8c099096c3db61f3503a37186d61c0b4274"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Pipeable.mjs",
+      "bytes": 690,
+      "sha256": "cfaf88a8199a18f338b9f76df832b3d9c1017770e16925ef97338f8868a4c8bf"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Predicate.mjs",
+      "bytes": 793,
+      "sha256": "ff5051b92de8ec94ee99fdd05a8edce96e51fcb23a1840dd6c8651591089e1c3"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Pull.mjs",
+      "bytes": 143,
+      "sha256": "024d80b7572e7b74dae79b17c1e5040c75fa60bc9faed4e53940161c6dbcaf31"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Queue.mjs",
+      "bytes": 3573,
+      "sha256": "67bc7afdb941af1258c8ff8e2dc61111088ce65944f89e42d3c90aca02b4b80c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/reactivity/Reactivity.mjs",
+      "bytes": 2163,
+      "sha256": "a08c3a11f4a4bfcbf6e4113c493adef5e249fc29552df4ec6593c4420ad895ba"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Record.mjs",
+      "bytes": 456,
+      "sha256": "ac077be9a7781f8c7d6b7536c296e1e61f96c671ab083ebc1aa845eb46f15544"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Redactable.mjs",
+      "bytes": 520,
+      "sha256": "cc48a508ad5d6493f426c8a615c5e27639240762236d2879dafd97521666daa0"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Redacted.mjs",
+      "bytes": 662,
+      "sha256": "bfe854c524615d3a5215e3e34d2ffdda04aecc7e4aa0f8be2f81be48f0ac99bb"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/References.mjs",
+      "bytes": 194,
+      "sha256": "df69f2df39b6c8db003c697c0f7e97c1dc23aed6652536c14b0f2a9736ab5000"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Result.mjs",
+      "bytes": 580,
+      "sha256": "425722050542a90780a74a97a0b93e85cfb06dca3838898485ddae0f089bc523"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Scheduler.mjs",
+      "bytes": 1673,
+      "sha256": "259fa41a67faa0e41aa1d464b6b8559345529315dd28f5f470f7c5da72c5bc8d"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Schema.mjs",
+      "bytes": 14702,
+      "sha256": "4d5c570d07f3d4544a1de0c5149c8c2903d624c5870cb9565268cbad5b9eb5bf"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaAST.mjs",
+      "bytes": 29495,
+      "sha256": "1e8a821ae56f53b4c4379db223c7e633a6e100b986b32665d9861a6e66b77ffd"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaGetter.mjs",
+      "bytes": 1389,
+      "sha256": "885fa970980c3059106bf74ab98c0f5d04d21c816de2aff52c6599783c59e19c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaIssue.mjs",
+      "bytes": 4166,
+      "sha256": "8fa815838dcf92669c3c3097ebb6d4861cccef70101716a418f81f1b7c3a2bc4"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaParser.mjs",
+      "bytes": 2246,
+      "sha256": "632406c9abf1aa7ef964877f5b79c528b84ea28570a92fc03a518b5772ed390c"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/SchemaTransformation.mjs",
+      "bytes": 2467,
+      "sha256": "cb93a713003ca2530093ca26328b326b41f9b6212c820ea7b93e46f928f6d941"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Scope.mjs",
+      "bytes": 300,
+      "sha256": "e1954cb56e530a5502cdf5346acde31ba94d5720efa00347e8da9f7c9aa00132"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Semaphore.mjs",
+      "bytes": 1786,
+      "sha256": "d1c6b25d750eb522b32d429dcbea5ccbe53440cdba7509e764693f3699155fa8"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/sql/SqlClient.mjs",
+      "bytes": 5265,
+      "sha256": "228e9eee1f17198fc634a942593e42d671c5373149b82cc65a93bbe3b4ba43ec"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/sql/SqlError.mjs",
+      "bytes": 3560,
+      "sha256": "23118729c540ec286ebb8feb11ec15257e19c7880eafc4d9a6fc9d06ff738099"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/sql/Statement.mjs",
+      "bytes": 10536,
+      "sha256": "df1a21f98c176db9c468677644a42aa9f8e413efbfdd016a9133b1fcc2d08a63"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Stream.mjs",
+      "bytes": 428,
+      "sha256": "a6df541ad640477a1d6281a354ee9754be7766ee8ad3daa6d27f9b1cfceb8be7"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Struct.mjs",
+      "bytes": 33,
+      "sha256": "746359ecd907a1135cffaad0dc953b36b2dc7e85eca295a35b7b3b64b52c8578"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Tracer.mjs",
+      "bytes": 1657,
+      "sha256": "c1accbd8134a740cdd9f8753ea6c168ade6deaac76a1192645b2a2a242fd34ae"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Tuple.mjs",
+      "bytes": 81,
+      "sha256": "00b9527de329e4c3e53ff556a423581d952bb59f465c8793ade79741cac52a43"
+    },
+    {
+      "path": "app/service/node_modules/.pnpm/effect@4.1.2/node_modules/effect/dist/Utils.mjs",
+      "bytes": 515,
+      "sha256": "953baf07901f640024fdbef8d85875c223a96c599bafbc4601c1e4fe1b1f7f18"
+    },
+    {
+      "path": "app/ui/index.html",
+      "bytes": 573,
+      "sha256": "07786e22758ef9cae212b48a4a8ee2acb9dfdd7b30ac1e69bca410cb5e9e2d98"
+    },
+    {
+      "path": "app/ui/main.mjs",
+      "bytes": 190126,
+      "sha256": "a5057793a3c8780f241ddb873f6f6eec4fce4556fe196594660d5f28458c60d2"
+    },
+    {
+      "path": "app/ui/preload.cjs",
+      "bytes": 524,
+      "sha256": "ff1308cb45939ca6b492e88e2e6228869af98bf489960dbc377e0c5ef6ac98ff"
+    },
+    {
+      "path": "app/ui/view.css",
+      "bytes": 1185,
+      "sha256": "528a00e24177770a65063f8666675b2721a4b058bd51d333b2fa07704034b18f"
+    },
+    {
+      "path": "app/ui/view.js",
+      "bytes": 226175,
+      "sha256": "049b1e7a67cb0da1534b620d61c61670a3416f89bd901e9bf7d0e1d4666178fb"
+    },
+    {
+      "path": "electron/chrome_100_percent.pak",
+      "bytes": 719654,
+      "sha256": "ab7c4b7b6cb8832a31d44b95ec50ce52294f49422a3bdde4e21968eca2930cbe"
+    },
+    {
+      "path": "electron/chrome_200_percent.pak",
+      "bytes": 1269017,
+      "sha256": "30fa4a6e27c9ff2fb0f939f01158477e621a67d86e9ecb84cf11b3947db8eb9d"
+    },
+    {
+      "path": "electron/d3dcompiler_47.dll",
+      "bytes": 4741488,
+      "sha256": "a05f99734f7c4822fefc12b367af21fd0976ed6608752fb1e1e80b6ece7ecbbb"
+    },
+    {
+      "path": "electron/dxcompiler.dll",
+      "bytes": 25744384,
+      "sha256": "ba4139ace78b8c73b7af1ac229b93c7c30ebf46f1456afa279a96f18743b6479"
+    },
+    {
+      "path": "electron/dxil.dll",
+      "bytes": 1509760,
+      "sha256": "77e039c905030a641e53658a008b74e90635a5ea9b6b79eabd0f2003bdfca59a"
+    },
+    {
+      "path": "electron/electron.exe",
+      "bytes": 245785600,
+      "sha256": "1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778"
+    },
+    {
+      "path": "electron/ffmpeg.dll",
+      "bytes": 3113472,
+      "sha256": "7a1c673374b92989b086adc3837b92002f25c97ad7cf5d8822bad6b4cbc25ce6"
+    },
+    {
+      "path": "electron/icudtl.dat",
+      "bytes": 10824576,
+      "sha256": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2"
+    },
+    {
+      "path": "electron/LICENSE",
+      "bytes": 1096,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    },
+    {
+      "path": "electron/LICENSES.chromium.html",
+      "bytes": 20477229,
+      "sha256": "e6e6b1f9cb0f32235412be113de7716333e88121f9159a0ea0ff3be652021af7"
+    },
+    {
+      "path": "electron/locales/af.pak",
+      "bytes": 636155,
+      "sha256": "3017b141bd16e24190d810f0748612f0fd4352ca8553002b9a63a7f77f7154f8"
+    },
+    {
+      "path": "electron/locales/am.pak",
+      "bytes": 1029450,
+      "sha256": "67b938d162bc75db067120bb8366b5bafd9a75fa99a0ca9ad4f46b47d1d37634"
+    },
+    {
+      "path": "electron/locales/ar.pak",
+      "bytes": 1130928,
+      "sha256": "560244ecff0d522b6fbf97693bdde0a318c5bc516615cb15751ee2527a6eb730"
+    },
+    {
+      "path": "electron/locales/bg.pak",
+      "bytes": 1178203,
+      "sha256": "2eb9c74c67e4b13b45a73061fa978738e335bc245da71bab0ea9b205fe91074e"
+    },
+    {
+      "path": "electron/locales/bn.pak",
+      "bytes": 1513545,
+      "sha256": "415621a5c0b1546e6e447d43b76414425a8703cc7681d637ec1f283ad0c787e7"
+    },
+    {
+      "path": "electron/locales/ca.pak",
+      "bytes": 716908,
+      "sha256": "6f28297c1ccb628f534d65dade167ae559f83eace359acf47e48ff890b9409d5"
+    },
+    {
+      "path": "electron/locales/cs.pak",
+      "bytes": 743351,
+      "sha256": "799a789ce531991cb975425730db310f9a8fe74091eee568f3e65fcc7ef0cd57"
+    },
+    {
+      "path": "electron/locales/da.pak",
+      "bytes": 666412,
+      "sha256": "236b73e0bd8cf984609f03612b40d4583525b0293f994ef5bbddecfaa3aa1e7f"
+    },
+    {
+      "path": "electron/locales/de.pak",
+      "bytes": 717898,
+      "sha256": "52b9d92d2d09532a6016ce07a355e7acb385a9ea245436e0db188a76b8b7f622"
+    },
+    {
+      "path": "electron/locales/el.pak",
+      "bytes": 1295538,
+      "sha256": "37d2e1ef69fea9bdb1e0902cbc61a458baa9009fc3761029bd1c1882a7a0c9b2"
+    },
+    {
+      "path": "electron/locales/en-GB.pak",
+      "bytes": 580030,
+      "sha256": "56ea59d5f21fbd25dfc02a6de4504cb134464f388e64509b2ea1657e238aa427"
+    },
+    {
+      "path": "electron/locales/en-US.pak",
+      "bytes": 586582,
+      "sha256": "23b271e8009bfa14783700cd0712b4ecaa5b8f2ea28a4d81ae1d7e05bc0c96b1"
+    },
+    {
+      "path": "electron/locales/es-419.pak",
+      "bytes": 707621,
+      "sha256": "530e5b8edc93f95a64700178c2a3fbb55f4d4eadec8cabba25fd21bc5835c63e"
+    },
+    {
+      "path": "electron/locales/es.pak",
+      "bytes": 703944,
+      "sha256": "f0982c7ebc30101e609225e2011339378c96075e094e082b694a467eca1108cd"
+    },
+    {
+      "path": "electron/locales/et.pak",
+      "bytes": 642216,
+      "sha256": "1e3b4eb21d233e3adaab469310a8c6c61e045379771cbc381c4c000e1716ab28"
+    },
+    {
+      "path": "electron/locales/fa.pak",
+      "bytes": 1063104,
+      "sha256": "0e57a54b3be643b9f5e3c46d40a26d40e00915828b0ab9dfd39991cff1283240"
+    },
+    {
+      "path": "electron/locales/fi.pak",
+      "bytes": 655113,
+      "sha256": "1f3123d7fb5c22a95b5250ea17450b665c3c6cd6a6dfd28bbdde15e1bf684a0e"
+    },
+    {
+      "path": "electron/locales/fil.pak",
+      "bytes": 741385,
+      "sha256": "02e2c70d3d85b0deb677a9ae576ae3cf89e80774532cb3315c14f1e8ce64b310"
+    },
+    {
+      "path": "electron/locales/fr.pak",
+      "bytes": 763461,
+      "sha256": "8bad7fd88072ac66649dd9307da9163962f8ab00313e627bf1c5ca4450a48b4a"
+    },
+    {
+      "path": "electron/locales/gu.pak",
+      "bytes": 1495625,
+      "sha256": "e86e8c240d4b6283abb03c49df9e8899607ef9def6d4933c7a541d63b5835271"
+    },
+    {
+      "path": "electron/locales/he.pak",
+      "bytes": 928748,
+      "sha256": "ddc1f304ab1f4489d19ae2b31e7f8e3ffb47dae439520159e8975422c65e4115"
+    },
+    {
+      "path": "electron/locales/hi.pak",
+      "bytes": 1586602,
+      "sha256": "015b3856dc05e8635a48e749e6970fe43f5d620b8dbd04e5abff586178213f6e"
+    },
+    {
+      "path": "electron/locales/hr.pak",
+      "bytes": 715279,
+      "sha256": "d46c64ae8af3562e37eb80438aa2bee228fafda251d58ba4d0991291f1c72aab"
+    },
+    {
+      "path": "electron/locales/hu.pak",
+      "bytes": 765640,
+      "sha256": "0a46fc8d50f74effd1cfe1979e677df3de6fc47e6b551267303d93d57bd83f50"
+    },
+    {
+      "path": "electron/locales/id.pak",
+      "bytes": 635080,
+      "sha256": "f567569c42a25bb2dfc5c33e13aac558c0e2a1d5d4b969592bbd0841b36438db"
+    },
+    {
+      "path": "electron/locales/it.pak",
+      "bytes": 693987,
+      "sha256": "0a4090fd79acda3b75ea4cbf59c299b7fbb2c8ed69696158c6f3620bf1901955"
+    },
+    {
+      "path": "electron/locales/ja.pak",
+      "bytes": 842014,
+      "sha256": "65a19121dfdd2163072d104cfe71970d132e76847d6ead6a2c103212314e83b0"
+    },
+    {
+      "path": "electron/locales/kn.pak",
+      "bytes": 1720240,
+      "sha256": "af5fed2130102ecc0c878059c88faed9d6db2e8b147fb5ae9e15e3fe69706c8a"
+    },
+    {
+      "path": "electron/locales/ko.pak",
+      "bytes": 718706,
+      "sha256": "56449cc28bc41af4ccbf35b98dd30019839e8cc193f7ecf4ccd8dacc26302303"
+    },
+    {
+      "path": "electron/locales/lt.pak",
+      "bytes": 777281,
+      "sha256": "af969f4407c190dd01a426fa1244cb1ec7cdf2909d1c3ba5b87ff662ba567303"
+    },
+    {
+      "path": "electron/locales/lv.pak",
+      "bytes": 774733,
+      "sha256": "4455ab7c06172c2c80796a99558e41f452cc3b33be76654d70440cf4ac7a2d34"
+    },
+    {
+      "path": "electron/locales/ml.pak",
+      "bytes": 1767850,
+      "sha256": "b5606265910e45098a88e989202a550531f6d00333c6b112ed4c5cbc07b2ff6a"
+    },
+    {
+      "path": "electron/locales/mr.pak",
+      "bytes": 1467313,
+      "sha256": "8465d4077ed5414cbcb7d9bdb00d85e515a1a069703cdc1d4d67c9d6e5623fb0"
+    },
+    {
+      "path": "electron/locales/ms.pak",
+      "bytes": 668356,
+      "sha256": "af7021a00befa586aa067ae3ccb339079e6f13ee0cab1621836f6abb608b6f2a"
+    },
+    {
+      "path": "electron/locales/nb.pak",
+      "bytes": 638121,
+      "sha256": "d97a2b0cbe6adc99add2ed3ce0d15d0bb124b778086c466c126634d60ea72608"
+    },
+    {
+      "path": "electron/locales/nl.pak",
+      "bytes": 664759,
+      "sha256": "b642c8ab5ce11438e9a8fd4639244fa8f1d55cfd70269565490bc55ee907b048"
+    },
+    {
+      "path": "electron/locales/pl.pak",
+      "bytes": 742064,
+      "sha256": "8a0969fc743d3e2f5111387d53c0d79e8c1d9f68256ad6553b87fca2bcaa7e6e"
+    },
+    {
+      "path": "electron/locales/pt-BR.pak",
+      "bytes": 696993,
+      "sha256": "8d893475afae1f579c7199f245aad184650b0224e697e80cfe700b4061f6c16d"
+    },
+    {
+      "path": "electron/locales/pt-PT.pak",
+      "bytes": 701056,
+      "sha256": "bdfa7264dddf70f936f1785737969559a577b51d1952c820a468c611d18b17ca"
+    },
+    {
+      "path": "electron/locales/ro.pak",
+      "bytes": 728144,
+      "sha256": "1e6b5b0dac63a9e951daf523de310f6bd9e5c53e281f37706d41bd35d2a08bb5"
+    },
+    {
+      "path": "electron/locales/ru.pak",
+      "bytes": 1200985,
+      "sha256": "a9e76536472c45b39e7ae2af5f3ae1bc0e50a11646efdb6fb3ca373b5f2e2c70"
+    },
+    {
+      "path": "electron/locales/sk.pak",
+      "bytes": 755529,
+      "sha256": "8eff7365eff78623cd26e40d40540f52b511df96c2824f62531da65f0d3a8087"
+    },
+    {
+      "path": "electron/locales/sl.pak",
+      "bytes": 722714,
+      "sha256": "0e1c50e529821f318e4200e024d863daccd78e15de1a5658fa3fb1ebf6312bd1"
+    },
+    {
+      "path": "electron/locales/sr.pak",
+      "bytes": 1112909,
+      "sha256": "c42a674e3f43aa70cef005931915c8b7ceb34b29566fba3309f8da931dc7861f"
+    },
+    {
+      "path": "electron/locales/sv.pak",
+      "bytes": 646543,
+      "sha256": "7b0399a206bfbebe77d1a4fc598c8a6636a1bd940d3ab56519cf4af0134b6edb"
+    },
+    {
+      "path": "electron/locales/sw.pak",
+      "bytes": 685127,
+      "sha256": "bd41ea707a0d90d683ec8d5d0f0c79f3e925747bc4ea1982562dfb75080199b9"
+    },
+    {
+      "path": "electron/locales/ta.pak",
+      "bytes": 1758067,
+      "sha256": "91fb1460711df108d8d435a378c8be1d1e80b0886c0158d8c6ae92f35812681b"
+    },
+    {
+      "path": "electron/locales/te.pak",
+      "bytes": 1629379,
+      "sha256": "fc8c2706c5dfd36e7af8e380a240e0f697cc5fe969b512092a2185896512c4af"
+    },
+    {
+      "path": "electron/locales/th.pak",
+      "bytes": 1368866,
+      "sha256": "c1f4235c31bc05153230b0e55b7aabc9020d7460d5b0a025c386885e1e4bda3c"
+    },
+    {
+      "path": "electron/locales/tr.pak",
+      "bytes": 697398,
+      "sha256": "3a3bc4efffaf53859a9b2d8488f2ea4862a6a082c2af68a125923cc01f69a79c"
+    },
+    {
+      "path": "electron/locales/uk.pak",
+      "bytes": 1211563,
+      "sha256": "ec5d0b426e289c064e8f2d63636ae2a544ff30fc1e99dde04fe1920971e4d060"
+    },
+    {
+      "path": "electron/locales/ur.pak",
+      "bytes": 1047994,
+      "sha256": "c218e21744df2ff0669a87d497d65d76333073577360d4c662c592de146bf82a"
+    },
+    {
+      "path": "electron/locales/vi.pak",
+      "bytes": 830014,
+      "sha256": "b3171c4c3c1b7803c606eee280456b380d57984745f6719afeb8d95591071c25"
+    },
+    {
+      "path": "electron/locales/zh-CN.pak",
+      "bytes": 592069,
+      "sha256": "66c3984c1345b5aba722005458b9cc0af54496260ad06f2509c7afa011d4981f"
+    },
+    {
+      "path": "electron/locales/zh-TW.pak",
+      "bytes": 583867,
+      "sha256": "45f34b57f5b54ba521561d4f818e650430114a713de36b72603b880db939ad37"
+    },
+    {
+      "path": "electron/resources/default_app.asar",
+      "bytes": 110862,
+      "sha256": "0eb2491b0a9ac94790389d39c09dd5005c6c1f0665842943829bbd0193f6cc4f"
+    },
+    {
+      "path": "electron/resources.pak",
+      "bytes": 12436164,
+      "sha256": "88730058f77397d0dc87ebdbe35f10d2347aedac8bf09fda66c5e820ec010d50"
+    },
+    {
+      "path": "electron/snapshot_blob.bin",
+      "bytes": 369024,
+      "sha256": "14df98e20ee798e9c92df316ff334dfed3edd540728b5b08049221c23061067d"
+    },
+    {
+      "path": "electron/v8_context_snapshot.bin",
+      "bytes": 742456,
+      "sha256": "e22dd7edd9c73081469d3f939e37295f90b67c724960bbb68dcb2765c8ebb910"
+    },
+    {
+      "path": "electron/version",
+      "bytes": 7,
+      "sha256": "2c07439deb43470b14fd0311b1c2d0959cdc284ebe917af526b65df8766f2b84"
+    },
+    {
+      "path": "electron/vk_swiftshader_icd.json",
+      "bytes": 106,
+      "sha256": "32d83ff113fef532a9f97e0d2831f8656628ab1c99e9060f0332b1532839afd9"
+    },
+    {
+      "path": "electron/vk_swiftshader.dll",
+      "bytes": 5520384,
+      "sha256": "d80e5a212f1fc3d35b048826a7355e045463d94bf0a4173b17f882c771fe4569"
+    },
+    {
+      "path": "electron/vulkan-1.dll",
+      "bytes": 939520,
+      "sha256": "93525e73845e925db32c62144161328f04524e2057611ef46e060b4668fe0cf3"
+    }
+  ],
+  "totalBytes": 385641661
+}

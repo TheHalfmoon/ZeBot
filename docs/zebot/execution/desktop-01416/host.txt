@@ -1,0 +1,27 @@
+✔ W06 session binds the current window, isolated document, sequence and idle lifetime (7.9125ms)
+✔ W06 checking a worker never extends a session or revives an invalid frame (0.8662ms)
+✔ W11 ollama discovers and streams Arabic over fixed loopback (74.603ms)
+✔ W11 ollama-local discovers and streams Arabic over fixed loopback (19.2447ms)
+✔ W11 lmstudio discovers and streams Arabic over fixed loopback (14.9444ms)
+✔ W11 blocks remote aliases, redirects, unknown routes and unsolicited models before prompt delivery (15.0304ms)
+✔ W11 stop interrupts a live response and a cancelled prompt never starts (15.4157ms)
+✔ W11 rejects unfinished or malformed responses and bounds stalled discovery (198.3723ms)
+✔ W11 private authority checks cover discovery, metadata, dispatch and publication (21.6294ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (790.86ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (418.0819ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (768.6206ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5391.6656ms)
+✔ W30 only the local adapter can publish an answer, stopped streams cannot cross threads (148.6037ms)
+✔ Cancelled prompts and malformed streams never enter later context (134.7652ms)
+✔ An unfinished prompt cannot enter a new request after owner restart (125.9657ms)
+✔ Verified sample net replaces a wrong proposal on retry without sending either turn (604.7648ms)
+✔ Direct chat remembers the selected history ceiling per conversation and never changes past settings (320.4988ms)
+✔ W30 failed streams discard partial output before persistence even on transport loss (82.7396ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10993.6716

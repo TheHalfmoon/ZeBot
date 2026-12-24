@@ -1,0 +1,71 @@
+{
+  "manifests": {
+    "pnpm-lock.yaml": "206696fe2cdb29cbec13c7a9589212ac0330934e94f403fdb9e5fcf41ccc0b88",
+    "apps/owner/package.json": "065db8a8cd4466bc2079cf928e54bb6ea2ecd074174dcfd939d0cff476ee66e6",
+    "package.json": "6e92e954d22a123d55205d1367d879765d07a86429c86b497127884efa4916bc",
+    "pnpm-workspace.yaml": "30f1f48666014522b3435be0197c3686552d69541f3060f13f95f8bc448e2cb0",
+    "tools/intake/package.json": "b466b322bbce831c865421544a199f0643780abe62ab809bb0fe399ff946939d",
+    "labs/owner-spike/package.json": "45fa94e5de1306965f62f06a9c9f507a2f68f29a29f15f2f570b8beb8016d283",
+    "packages/contracts/package.json": "47c2a49f22acad603f44d32649bb6f84893e9ac0abb8d5223b78efd01a4e8913",
+    "packages/policy/package.json": "fe9ad0279779cfb26a33f9039326ba0a0c9084a3b40c774fbb93845830b35d44",
+    "packages/devices/package.json": "e9385142ee17b6f35d9f20b997bf249eac9096e3a0575f5e509833e4f8520dca",
+    "packages/fencing/package.json": "eb98768198f4585cc1e842d9d228f8460902938de1a5bda9a0e079b1776cc240",
+    "packages/memory/package.json": "6932371542b4d59e5cb8d4c817094951366aeb2534cd71c54bb0c6a539d59dd9",
+    "packages/report/package.json": "ec4d4bb0b6a3cc6cd85a4b2d1bc942f93364d8ec9e03c7a2d0ebf099e3b35b5e",
+    "packages/teams/package.json": "1a204a9b4958def9a0bd328f751af57d8023e9059e4b334915a4df740c0f307b",
+    "packages/build-bridge/package.json": "e872d9992b4008e0e69e536b637ad1639e67310dcae1930d3e67cf53d9c5b730",
+    "packages/providers/package.json": "54e937e7d0ce41c4d2b25089f2960645d42c9910567396a22b1b1d4b26b33566",
+    "apps/mobile/package.json": "5c372fabe3f8cb0613d58cd1dbac4eea4b294f88684dd964bf18016471bc882e",
+    "apps/mobile/pnpm-lock.yaml": "ba7912d3b2970dc5e1a0fbdc7d16b6f04d02c920061819addab881b3306e9190",
+    "apps/mobile/pnpm-workspace.yaml": "9c717ae37e15926ca2052ef4a5ac7ffd40ccff7c3ec14e3cd7dd0bcf087fa3a1"
+  },
+  "composition": {
+    "generated": "apps/owner/features.generated.ts",
+    "sha256": "92c94278c7448a4150d0b0359549be06ab87678eb377a59a4b9f3c91e1880078",
+    "dependencies": {
+      "@zebot/contracts": [],
+      "@zebot/policy": []
+    },
+    "requested": [
+      "@zebot/contracts",
+      "@zebot/policy"
+    ],
+    "verified": [
+      "@zebot/contracts",
+      "@zebot/policy"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "24.12.4",
+    "typescript": "6.0.3"
+  },
+  "roots": [
+    "@types/node@24.12.4",
+    "typescript@6.0.3",
+    "effect@4.1.2"
+  ],
+  "closure": [
+    {
+      "id": "@types/node@24.12.4",
+      "integrity": "sha512-GUUEShf+PBCGW2KaXwcIt3Yk+e3pkKwWKb9GSyM9WQVE+ep2jzmHdGsHzu4wgcZy5fN9FBdVzjpBQsYlpfpgLA==",
+      "needs": [
+        "undici-types@7.16.0"
+      ]
+    },
+    {
+      "id": "effect@4.1.2",
+      "integrity": "sha512-d3Oah1WyKxFLFh19yWheS5IXIVaITzxZ71JkE1rkUozq/6EcJSU5nPk5bF2QrSygZ3SQoiNQB8TsxFriyMeMaQ==",
+      "needs": []
+    },
+    {
+      "id": "typescript@6.0.3",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "needs": []
+    },
+    {
+      "id": "undici-types@7.16.0",
+      "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
+      "needs": []
+    }
+  ]
+}

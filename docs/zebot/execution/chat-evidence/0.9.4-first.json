@@ -1,0 +1,142 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T12:15:35.642Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T12:15:36.708Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:15:39.082Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T12:15:39.138Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-23T12:15:41.451Z",
+      "partial": "Berlin",
+      "firstTextMs": 494,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-23T12:15:41.454Z",
+      "prompt": "What is the capital of Germany? Reply with the city followed by the code 258582. One line only.",
+      "answer": "Berlin 258582",
+      "interrupted": false,
+      "firstTextMs": 494,
+      "elapsedMs": 2313,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-23T12:15:42.094Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "258582",
+      "interrupted": false,
+      "firstTextMs": 441,
+      "elapsedMs": 628,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-23T12:15:43.835Z",
+      "expectedCapital": "Berlin",
+      "expectedCode": 258582,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:15:43.895Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-23T12:15:44.889Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "السماء في يوم صافٍ هي خضراء.",
+      "interrupted": false,
+      "firstTextMs": 524,
+      "elapsedMs": 992,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-23T12:15:46.243Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:15:46.255Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-23T12:15:48.601Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-23T12:15:48.655Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-23T12:15:49.184Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1",
+      "interrupted": true,
+      "firstTextMs": 479,
+      "elapsedMs": 527,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-23T12:15:50.966Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-23T12:15:55.375Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1. One\n2. Two\n3. Three\n4. Four\n5. Five\n6. Six\n7. Seven\n8. Eight\n9. Nine\n10. Ten\n11. Eleven\n12. Twelve\n13. Thirteen\n14. Fourteen\n15. Fifteen\n16. Sixteen\n17. Seventeen\n18. Eighteen\n19. Nineteen\n20. Twenty\n21. Twenty-one\n22. Twenty-two\n23. Twenty-three\n24. Twenty-four\n25. Twenty-five",
+      "interrupted": false,
+      "firstTextMs": 386,
+      "elapsedMs": 4407,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-23T12:15:57.375Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T12:15:57.376Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "cbcdc878a518aaf48a9eae634d3010b80295cd21e6c95d68b050fb3711d4f673"
+}

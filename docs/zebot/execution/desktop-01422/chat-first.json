@@ -1,0 +1,162 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-24T08:31:06.003Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T08:31:06.930Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "one-time device preview",
+      "at": "2026-12-24T08:31:09.316Z",
+      "image": "chat-first-once.png"
+    },
+    {
+      "step": "signed simulated preview",
+      "at": "2026-12-24T08:31:09.718Z",
+      "receipt": "Signed simulation passed · #1 · 4182e04465c86e60 · Preview sample invoice · SAR 95.00",
+      "image": "chat-first-device.png"
+    },
+    {
+      "step": "counter confirmation and cancellation",
+      "at": "2026-12-24T08:31:12.131Z",
+      "image": "chat-first-counter.png"
+    },
+    {
+      "step": "same-name replacement has new identity and no grants",
+      "at": "2026-12-24T08:31:12.235Z"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-24T08:31:15.565Z",
+      "provider": "ollama-local",
+      "info": "Selected · Ollama · 11435 · llama3.2:3b",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-24T08:31:15.618Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-24T08:31:17.942Z",
+      "partial": "Madrid,",
+      "firstTextMs": 694,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-24T08:31:17.945Z",
+      "prompt": "What is the capital of Spain? Reply with the city followed by the code 735946. One line only.",
+      "answer": "Madrid, Spain, 735946",
+      "interrupted": false,
+      "firstTextMs": 694,
+      "elapsedMs": 2324,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-24T08:31:19.425Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "735946",
+      "interrupted": false,
+      "firstTextMs": 1281,
+      "elapsedMs": 1334,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-24T08:31:21.470Z",
+      "expectedCapital": "Madrid",
+      "expectedCode": 735946,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T08:31:21.539Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-24T08:31:24.719Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "ما لون السماء في يوم صافٍ؟ والملكة تلوين السماء بالذهب.",
+      "interrupted": false,
+      "firstTextMs": 2956,
+      "elapsedMs": 3168,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-24T08:31:26.970Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T08:31:26.986Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-24T08:31:29.335Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-24T08:31:29.392Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-24T08:31:31.172Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1, One\n2,",
+      "interrupted": true,
+      "firstTextMs": 1720,
+      "elapsedMs": 1769,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-24T08:31:32.722Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-24T08:31:38.609Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1. One\n2. Two\n3. Three\n4. Four\n5. Five\n6. Six\n7. Seven\n8. Eight\n9. Nine\n10. Ten\n11. Eleven\n12. Twelve\n13. Thirteen\n14. Fourteen\n15. Fifteen\n16. Sixteen\n17. Seventeen\n18. Eighteen\n19. Nineteen\n20. Twenty\n21. Twenty-One\n22. Twenty-Two\n23. Twenty-Three\n24. Twenty-Four\n25. Twenty-Five",
+      "interrupted": false,
+      "firstTextMs": 1295,
+      "elapsedMs": 5885,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-24T08:31:40.183Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-24T08:31:40.184Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "c4c342d92afe964a558cabd7db971017b803bed6481825a773d786ee7d207f3d"
+}

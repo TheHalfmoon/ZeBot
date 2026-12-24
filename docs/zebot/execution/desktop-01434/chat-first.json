@@ -1,0 +1,198 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-24T10:06:09.693Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T10:06:10.131Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T10:06:10.167Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic quick actions",
+      "at": "2026-12-24T10:06:12.468Z",
+      "image": "chat-first-actions-ar.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T10:06:12.477Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "keyboard shortcut and Arabic lookup in English",
+      "at": "2026-12-24T10:06:12.502Z"
+    },
+    {
+      "step": "one-time device preview",
+      "at": "2026-12-24T10:06:14.809Z",
+      "image": "chat-first-once.png"
+    },
+    {
+      "step": "signed simulated preview",
+      "at": "2026-12-24T10:06:17.161Z",
+      "receipt": "Signed simulation passed · #1 · d06ee068fb31e5f6 · Preview sample invoice · SAR 95.00",
+      "image": "chat-first-device.png"
+    },
+    {
+      "step": "counter confirmation and cancellation",
+      "at": "2026-12-24T10:06:19.502Z",
+      "image": "chat-first-counter.png"
+    },
+    {
+      "step": "same-name replacement has new identity and no grants",
+      "at": "2026-12-24T10:06:19.601Z"
+    },
+    {
+      "step": "two simulated targets reviewed",
+      "at": "2026-12-24T10:06:21.897Z",
+      "image": "chat-first-batch-review.png"
+    },
+    {
+      "step": "each selected counter incremented once",
+      "at": "2026-12-24T10:06:22.189Z",
+      "image": "chat-first-batch-result.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-24T10:06:24.868Z",
+      "provider": "ollama-local",
+      "info": "Selected · Ollama · 11435 · llama3.2:3b",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-24T10:06:24.921Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "changed local daily cap",
+      "at": "2026-12-24T10:06:27.279Z",
+      "image": "chat-first-daily-limit.png"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-24T10:06:29.361Z",
+      "partial": "R",
+      "firstTextMs": 803,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-24T10:06:29.364Z",
+      "prompt": "What is the capital of Italy? Reply with the city followed by the code 421272. One line only.",
+      "answer": "Rome, 421272",
+      "interrupted": false,
+      "firstTextMs": 803,
+      "elapsedMs": 2081,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-24T10:06:29.945Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "421272",
+      "interrupted": false,
+      "firstTextMs": 377,
+      "elapsedMs": 564,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-24T10:06:32.011Z",
+      "expectedCapital": "Rome",
+      "expectedCode": 421272,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T10:06:32.031Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-24T10:06:32.794Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "أفضل اللون في السماء هو الأحمر.",
+      "interrupted": false,
+      "firstTextMs": 386,
+      "elapsedMs": 762,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-24T10:06:34.341Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T10:06:34.347Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-24T10:06:36.684Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-24T10:06:36.741Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-24T10:06:37.116Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1",
+      "interrupted": true,
+      "firstTextMs": 327,
+      "elapsedMs": 374,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-24T10:06:39.017Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-24T10:06:43.579Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1, One\n2, Two\n3, Three\n4, Four\n5, Five\n6, Six\n7, Seven\n8, Eight\n9, Nine\n10, Ten\n11, Eleven\n12, Twelve\n13, Thirteen\n14, Fourteen\n15, Fifteen\n16, Sixteen\n17, Seventeen\n18, Eighteen\n19, Nineteen\n20, Twenty\n21, Twenty-One\n22, Twenty-Two\n23, Twenty-Three\n24, Twenty-Four\n25, Twenty-Five",
+      "interrupted": false,
+      "firstTextMs": 238,
+      "elapsedMs": 4561,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-24T10:06:45.568Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-24T10:06:45.569Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "c14cec56d02a1285b849175fab7e95de45fffeeaaa6b8156a59b42e7a5c605f7"
+}

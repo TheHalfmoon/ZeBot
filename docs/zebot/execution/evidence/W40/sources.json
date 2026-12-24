@@ -1,0 +1,147 @@
+{
+  "order": "W40",
+  "base": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W10",
+      "commit": "ed5e58ad58a62c20f023c6ef5bca4d9d4e29bf37",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "desktop-01451/README.md",
+          "sha256": "f9e12dc2d0b98b39858da8d181f267b9da7a5762e7c7113b6db3f4022f12304c"
+        },
+        {
+          "path": "desktop-01451/final.txt",
+          "sha256": "d2ab71a44e1908c392aa0be53d9ba3a63d94d1bd260d83e61448790badc75ad6"
+        },
+        {
+          "path": "evidence/W10/strict.json",
+          "sha256": "244ca6273fe7fce332f58ddddc7ea206a91694df1a891d4f9f30e0b93ef758cb"
+        },
+        {
+          "path": "desktop-01452/README.md",
+          "sha256": "60a378c5c595e58f788eda4fee08541b17306874c54ab9c0031b1ca32e02e11e"
+        },
+        {
+          "path": "desktop-01452/qualified.txt",
+          "sha256": "bac751d4f0593d85055a5451610f94f64c70e38a8a4dadd78f5dbbafa26a6854"
+        },
+        {
+          "path": "desktop-01453/measure.txt",
+          "sha256": "5d8ebdfeb596a26ab69aa3e095af935e3a11e5dc27cf64d4c1a70f06cf1c5cba"
+        },
+        {
+          "path": "evidence/W10/green.txt",
+          "sha256": "b3ac4d165f9dda30f1af6e4343fc908fae554e40e4ab79983e8ed960f878fafe"
+        },
+        {
+          "path": "evidence/W10/red.txt",
+          "sha256": "9316074ab8cfd15ca427fddba491314ddfcacc2049f64d27fd2cf1d797692604"
+        },
+        {
+          "path": "evidence/W10/sources.json",
+          "sha256": "11b1974c5bfe0a15ea0814b838754ea5b73c055321dc85b3af1124a19f1e23b0"
+        },
+        {
+          "path": "evidence/W10/README.md",
+          "sha256": "a16eb8b3a75d8328ea4fed9b8e17d1b7b4d68b9253eb4f0d42763e5c2692b303"
+        }
+      ]
+    },
+    {
+      "id": "W32",
+      "commit": "7c6d69c2f4053d37fd4bea94d55fbc6d024c1517",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "windows-045-orders/orders.txt",
+          "sha256": "4944404c8362348003153df1e3bf6290dafb852cf80dfe9eb5ee86a2ee143e82"
+        },
+        {
+          "path": "desktop-01446/windows.txt",
+          "sha256": "0dcc9cfd4a963b175bc2456236600d995187897470a686eec162aeebe4a6e69e"
+        },
+        {
+          "path": "evidence/W32/strict.json",
+          "sha256": "dd733d1262df2cb38a3158947fa21eeb3de62ad58f8390499829eddd3b92a026"
+        },
+        {
+          "path": "desktop-01446/README.md",
+          "sha256": "679d97b984ab3807fc9774e99c8471966baf72d6173206fa2d4b624cfe5be2f8"
+        },
+        {
+          "path": "desktop-01446/qualified.txt",
+          "sha256": "5e448895abd8cdd5a0fae2fd53da9dce458565211a48f32c13eac50ca330a4e9"
+        },
+        {
+          "path": "desktop-01446/budget.txt",
+          "sha256": "ebef727fda69bf7198638a752e023554c5d2fff6486d28adb564d320d3ee5010"
+        },
+        {
+          "path": "evidence/W32/green.txt",
+          "sha256": "1221bbab4d6375a95aea7db7091e9e568b344f7ce00b83eb226b9cde7d97d1cb"
+        },
+        {
+          "path": "evidence/W32/red.txt",
+          "sha256": "8c746db93ef94be2ddf5095e9f1a9e87d1d90844bb20fb18ca89f0235ef7896f"
+        },
+        {
+          "path": "evidence/W32/sources.json",
+          "sha256": "52f965158f0ecf7c291616d85737c39a24b2d104e2e480b9d49675753ee8acac"
+        },
+        {
+          "path": "evidence/W32/README.md",
+          "sha256": "5f493687a93bfd34589bd09b433354ca06c8ad6fe24ce45fe378c395697f1abe"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C14",
+      "decision": "EXTRACT",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/orchestration-v2/EffectOutbox.ts",
+      "symbol": "EffectOutboxV2|PROCESS_BOUND_EFFECT_TYPES",
+      "gitBlob": "c20a76125e06431a708ad635eb47947e5add8069"
+    },
+    {
+      "key": "C17",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "package.json",
+      "symbol": "pnpm@12.14.0",
+      "gitBlob": "94e7c8e0fbbfa249bbf9cfbd8a53833e4b46a04f"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01456/qualified.txt",
+      "sha256": "335341a7bedc1210739b093da566a9620b151299024b2043ec92ff0602587f04"
+    },
+    {
+      "path": "desktop-01455/post.txt",
+      "sha256": "d6f55d730264e30a1849e89634d8d28de7be7ecf823da43a22522df15c087629"
+    },
+    {
+      "path": "evidence/W40/red.txt",
+      "sha256": "a4c998bd8c29952ffc5d67828e5b960d7356333c5059a5ec77962f5945d658cb"
+    },
+    {
+      "path": "evidence/W40/green.txt",
+      "sha256": "055c91e9c76310d9ced04e8d7c14efcf05aa58189978ea5fc0a0f7d90bcb3799"
+    },
+    {
+      "path": "evidence/W40/strict.json",
+      "sha256": "1021ce01d86bea5ec37b683a93a6030c9949e3f0f65acbd8bcbc7f9853337936"
+    }
+  ]
+}

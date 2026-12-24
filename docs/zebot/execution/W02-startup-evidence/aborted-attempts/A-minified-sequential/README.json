@@ -1,0 +1,11 @@
+{
+    "candidate":  "A",
+    "status":  "aborted before completion",
+    "build":  "minified bundles, owner initialized before the window was created",
+    "startedAt":  "2026-12-21T11:48:44Z",
+    "abortedAt":  "2026-12-21T12:02:58Z",
+    "reason":  "the measurement process was stopped by the execution environment before it wrote startup-A.json",
+    "conditions":  "CPU load on the machine was between 65% and 100%, including an unrelated 7-Zip compression of another project; unrelated applications were not terminated",
+    "contents":  "raw launch probe result files written before the interruption; internal stage times are milliseconds since process start",
+    "formalResult":  false
+}

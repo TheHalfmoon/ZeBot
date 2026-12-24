@@ -1,0 +1,24 @@
+﻿{
+  "restored": {
+    "threw": "injected reopen failure 2"
+  },
+  "injectedFailures": 2,
+  "filesAfter": [
+    "owner-profile-synthetic.lock",
+    "owner-profile-synthetic.lock-journal",
+    "owner.sqlite",
+    "owner.sqlite.previous-6ea50327-75ad-451a-9300-2fb35747e56d.sqlite",
+    "owner.sqlite.restore-state.json"
+  ],
+  "readAfter": {
+    "threw": "database is not open"
+  },
+  "continuityAfter": "reconciliation-required",
+  "close": "closed",
+  "secondClose": "closed",
+  "openInSameProcess": {
+    "opened": true,
+    "continuity": "reconciliation-required"
+  },
+  "openInNewProcessWhileThisProcessRuns": "{\"opened\":true,\"continuity\":\"reconciliation-required\",\"inbox\":1}"
+}

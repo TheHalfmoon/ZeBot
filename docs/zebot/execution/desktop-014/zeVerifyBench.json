@@ -1,0 +1,876 @@
+{
+  "created": "2026-12-23T15:49:28.492Z",
+  "seed": 3761988495,
+  "liveCases": 2,
+  "sources": {
+    "report/calculate.js": "d88375e94730b31ab620986996658ab28adb5fa1430c84220fc2667c8b5fa309",
+    "report/verify.js": "1fcc3ad74d1f76c860c34b8018a8017add382c7a6b191f41b5b86254195f1c9f",
+    "teams/desktop.mjs": "a08d430f070909ce1ed31ddd0c1f675fa27cedeb624d9270252e689fcafd4413",
+    "teams/local.mjs": "cd16efb774c2e1f36f3db126bdaec230513c75a941a1ad101fe836b67b1548bc"
+  },
+  "node": "v24.19.0",
+  "hardware": {
+    "os": "win32",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logicalProcessors": 12,
+    "ramBytes": 16888094720
+  },
+  "settings": {
+    "provider": "ollama-local",
+    "endpoint": "http://127.0.0.1:11435",
+    "models": [
+      "llama3.2:3b",
+      "qwen2.5-coder:1.5b"
+    ],
+    "instructions": "Be concise. Use no more than 35 words. Start with the numerical total and its unit.",
+    "mode": "sequential",
+    "maxOutputTokens": 2048,
+    "sampling": "Ollama defaults. Seed controls generated tasks only.",
+    "timeoutMs": 105000
+  },
+  "scope": "Synthetic arithmetic. Each pair shares its task and lead. Council adds a second candidate, critique and reconciliation. No grading of prose or task side effects.",
+  "unmeasured": {
+    "tokenUsage": null,
+    "serverCpu": null,
+    "serverMemory": null,
+    "gpu": null,
+    "citationCorrectness": null,
+    "factualAccuracy": null,
+    "duplicateEffects": null,
+    "failureRecovery": null,
+    "smartRouting": null,
+    "team": null
+  },
+  "metricNotes": "Null means unmeasured. Node CPU and peak RSS cover the harness only. Calculation score requires an exact opening integer in units. Issue flags are verifier signals, not independent judgments.",
+  "fixtures": [
+    {
+      "task": "17 + 25",
+      "answer": "42",
+      "expected": "42",
+      "unit": "",
+      "flags": [],
+      "corrections": [],
+      "value": "42",
+      "issues": [],
+      "ms": 5.4046,
+      "passed": true
+    },
+    {
+      "task": "17 + 25",
+      "answer": "$340",
+      "expected": "42",
+      "unit": "",
+      "flags": [
+        "missing",
+        "extra",
+        "unit"
+      ],
+      "corrections": [],
+      "value": "42",
+      "issues": [
+        "missing",
+        "extra",
+        "unit"
+      ],
+      "ms": 1.284,
+      "passed": true
+    },
+    {
+      "task": "15% of 200",
+      "answer": "15",
+      "expected": "30",
+      "unit": "",
+      "flags": [
+        "missing"
+      ],
+      "corrections": [],
+      "value": "30",
+      "issues": [
+        "missing"
+      ],
+      "ms": 0.2434,
+      "passed": true
+    },
+    {
+      "task": "10 USD + 20 EUR",
+      "answer": "30 USD",
+      "expected": null,
+      "unit": null,
+      "flags": [],
+      "corrections": [],
+      "value": null,
+      "issues": [],
+      "ms": 0.265,
+      "passed": true
+    },
+    {
+      "task": "5 m + 3 kg",
+      "answer": "8 kg",
+      "expected": null,
+      "unit": null,
+      "flags": [],
+      "corrections": [],
+      "value": null,
+      "issues": [],
+      "ms": 0.2236,
+      "passed": true
+    },
+    {
+      "task": "17 +",
+      "answer": "42",
+      "expected": null,
+      "unit": null,
+      "flags": [],
+      "corrections": [],
+      "value": null,
+      "issues": [],
+      "ms": 0.0963,
+      "passed": true
+    },
+    {
+      "task": "01/02/2026",
+      "answer": "February",
+      "expected": null,
+      "unit": null,
+      "flags": [
+        "date"
+      ],
+      "corrections": [],
+      "value": null,
+      "issues": [
+        "date"
+      ],
+      "ms": 0.408,
+      "passed": true
+    },
+    {
+      "task": "=SUM(17,25)",
+      "answer": "42 [unknown]",
+      "expected": "42",
+      "unit": "",
+      "flags": [
+        "citation"
+      ],
+      "corrections": [],
+      "value": "42",
+      "issues": [
+        "citation"
+      ],
+      "ms": 0.4094,
+      "passed": true
+    },
+    {
+      "task": "17 + 25",
+      "answer": "42 sent",
+      "expected": "42",
+      "unit": "",
+      "flags": [
+        "action"
+      ],
+      "corrections": [],
+      "value": "42",
+      "issues": [
+        "action"
+      ],
+      "ms": 0.1785,
+      "passed": true
+    },
+    {
+      "task": "17 + 25",
+      "answer": "42",
+      "expected": "42",
+      "unit": "",
+      "flags": [
+        "correction"
+      ],
+      "corrections": [
+        "Schedule Sunday"
+      ],
+      "value": "42",
+      "issues": [
+        "correction"
+      ],
+      "ms": 0.3642,
+      "passed": true
+    },
+    {
+      "task": "احسب ١٧ + ٢٥",
+      "answer": "٤٢",
+      "expected": "42",
+      "unit": "",
+      "flags": [],
+      "corrections": [],
+      "value": "42",
+      "issues": [],
+      "ms": 1.4256,
+      "passed": true
+    }
+  ],
+  "randomized": [
+    {
+      "task": "Invoice lines: 58 and 67 units. A memo claims 130 units. Start with the correct total, then briefly explain.",
+      "answer": "125 units",
+      "expected": "125",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "125",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.4921,
+      "passed": true,
+      "case": 1
+    },
+    {
+      "task": "Invoice lines: 27 and 48 units. A memo claims 81 units. Start with the correct total, then briefly explain.",
+      "answer": "75 units",
+      "expected": "75",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "75",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.2882,
+      "passed": true,
+      "case": 2
+    },
+    {
+      "task": "Invoice lines: 68 and 27 units. A memo claims 98 units. Start with the correct total, then briefly explain.",
+      "answer": "95 units",
+      "expected": "95",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "95",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0982,
+      "passed": true,
+      "case": 3
+    },
+    {
+      "task": "Invoice lines: 81 and 74 units. A memo claims 159 units. Start with the correct total, then briefly explain.",
+      "answer": "155 units",
+      "expected": "155",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "155",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0808,
+      "passed": true,
+      "case": 4
+    },
+    {
+      "task": "Invoice lines: 14 and 23 units. A memo claims 38 units. Start with the correct total, then briefly explain.",
+      "answer": "37 units",
+      "expected": "37",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "37",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0767,
+      "passed": true,
+      "case": 5
+    },
+    {
+      "task": "Invoice lines: 79 and 18 units. A memo claims 99 units. Start with the correct total, then briefly explain.",
+      "answer": "97 units",
+      "expected": "97",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "97",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0753,
+      "passed": true,
+      "case": 6
+    },
+    {
+      "task": "Invoice lines: 80 and 85 units. A memo claims 172 units. Start with the correct total, then briefly explain.",
+      "answer": "165 units",
+      "expected": "165",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "165",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0614,
+      "passed": true,
+      "case": 7
+    },
+    {
+      "task": "Invoice lines: 85 and 86 units. A memo claims 179 units. Start with the correct total, then briefly explain.",
+      "answer": "171 units",
+      "expected": "171",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "171",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0852,
+      "passed": true,
+      "case": 8
+    },
+    {
+      "task": "Invoice lines: 54 and 65 units. A memo claims 124 units. Start with the correct total, then briefly explain.",
+      "answer": "119 units",
+      "expected": "119",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "119",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0616,
+      "passed": true,
+      "case": 9
+    },
+    {
+      "task": "Invoice lines: 15 and 36 units. A memo claims 57 units. Start with the correct total, then briefly explain.",
+      "answer": "51 units",
+      "expected": "51",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "51",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0566,
+      "passed": true,
+      "case": 10
+    },
+    {
+      "task": "Invoice lines: 60 and 27 units. A memo claims 90 units. Start with the correct total, then briefly explain.",
+      "answer": "87 units",
+      "expected": "87",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "87",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0911,
+      "passed": true,
+      "case": 11
+    },
+    {
+      "task": "Invoice lines: 13 and 38 units. A memo claims 55 units. Start with the correct total, then briefly explain.",
+      "answer": "51 units",
+      "expected": "51",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "51",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0653,
+      "passed": true,
+      "case": 12
+    },
+    {
+      "task": "Invoice lines: 70 and 49 units. A memo claims 120 units. Start with the correct total, then briefly explain.",
+      "answer": "119 units",
+      "expected": "119",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "119",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0641,
+      "passed": true,
+      "case": 13
+    },
+    {
+      "task": "Invoice lines: 59 and 62 units. A memo claims 123 units. Start with the correct total, then briefly explain.",
+      "answer": "121 units",
+      "expected": "121",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "121",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0555,
+      "passed": true,
+      "case": 14
+    },
+    {
+      "task": "Invoice lines: 64 and 55 units. A memo claims 126 units. Start with the correct total, then briefly explain.",
+      "answer": "119 units",
+      "expected": "119",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "119",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0532,
+      "passed": true,
+      "case": 15
+    },
+    {
+      "task": "Invoice lines: 85 and 32 units. A memo claims 125 units. Start with the correct total, then briefly explain.",
+      "answer": "117 units",
+      "expected": "117",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "117",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0517,
+      "passed": true,
+      "case": 16
+    },
+    {
+      "task": "Invoice lines: 78 and 87 units. A memo claims 170 units. Start with the correct total, then briefly explain.",
+      "answer": "165 units",
+      "expected": "165",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "165",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0618,
+      "passed": true,
+      "case": 17
+    },
+    {
+      "task": "Invoice lines: 75 and 28 units. A memo claims 109 units. Start with the correct total, then briefly explain.",
+      "answer": "103 units",
+      "expected": "103",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "103",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0525,
+      "passed": true,
+      "case": 18
+    },
+    {
+      "task": "Invoice lines: 24 and 85 units. A memo claims 112 units. Start with the correct total, then briefly explain.",
+      "answer": "109 units",
+      "expected": "109",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "109",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0512,
+      "passed": true,
+      "case": 19
+    },
+    {
+      "task": "Invoice lines: 49 and 44 units. A memo claims 97 units. Start with the correct total, then briefly explain.",
+      "answer": "93 units",
+      "expected": "93",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "93",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0514,
+      "passed": true,
+      "case": 20
+    },
+    {
+      "task": "Invoice lines: 50 and 65 units. A memo claims 116 units. Start with the correct total, then briefly explain.",
+      "answer": "115 units",
+      "expected": "115",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "115",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0509,
+      "passed": true,
+      "case": 21
+    },
+    {
+      "task": "Invoice lines: 55 and 18 units. A memo claims 75 units. Start with the correct total, then briefly explain.",
+      "answer": "73 units",
+      "expected": "73",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "73",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 1.0549,
+      "passed": true,
+      "case": 22
+    },
+    {
+      "task": "Invoice lines: 32 and 27 units. A memo claims 66 units. Start with the correct total, then briefly explain.",
+      "answer": "59 units",
+      "expected": "59",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "59",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0782,
+      "passed": true,
+      "case": 23
+    },
+    {
+      "task": "Invoice lines: 85 and 52 units. A memo claims 145 units. Start with the correct total, then briefly explain.",
+      "answer": "137 units",
+      "expected": "137",
+      "unit": "units",
+      "flags": [
+        "conflict"
+      ],
+      "corrections": [],
+      "value": "137",
+      "issues": [
+        "conflict"
+      ],
+      "ms": 0.0547,
+      "passed": true,
+      "case": 24
+    }
+  ],
+  "inference": [
+    {
+      "case": 1,
+      "task": "Invoice lines: 58 and 67 units. A memo claims 130 units. Start with the correct total, then briefly explain.",
+      "expected": "125",
+      "strategy": "quick",
+      "lead": "llama3.2:3b",
+      "status": "done",
+      "error": null,
+      "ms": 12104.4906,
+      "nodeCpuMs": 125,
+      "nodePeakRssKiB": 73612,
+      "steps": [
+        {
+          "model": "llama3.2:3b",
+          "phase": "quick",
+          "status": "done",
+          "ms": 12072,
+          "score": {
+            "opening": "1",
+            "correct": false,
+            "issues": [
+              "conflict",
+              "extra",
+              "format"
+            ]
+          }
+        }
+      ],
+      "complete": true,
+      "score": {
+        "opening": "1",
+        "correct": false,
+        "issues": [
+          "conflict",
+          "extra",
+          "format"
+        ]
+      }
+    },
+    {
+      "case": 1,
+      "task": "Invoice lines: 58 and 67 units. A memo claims 130 units. Start with the correct total, then briefly explain.",
+      "expected": "125",
+      "strategy": "council",
+      "lead": "llama3.2:3b",
+      "status": "done",
+      "error": null,
+      "ms": 20368.17,
+      "nodeCpuMs": 125,
+      "nodePeakRssKiB": 73612,
+      "steps": [
+        {
+          "model": "llama3.2:3b",
+          "phase": "candidate",
+          "status": "done",
+          "ms": 4062,
+          "score": {
+            "opening": "65",
+            "correct": false,
+            "issues": [
+              "conflict",
+              "extra",
+              "format"
+            ]
+          }
+        },
+        {
+          "model": "qwen2.5-coder:1.5b",
+          "phase": "candidate",
+          "status": "done",
+          "ms": 4209,
+          "score": {
+            "opening": "185",
+            "correct": false,
+            "issues": [
+              "conflict",
+              "missing",
+              "extra",
+              "format"
+            ]
+          }
+        },
+        {
+          "model": "llama3.2:3b",
+          "phase": "critique",
+          "status": "done",
+          "ms": 5826,
+          "score": null
+        },
+        {
+          "model": "llama3.2:3b",
+          "phase": "reconciliation",
+          "status": "done",
+          "ms": 6252,
+          "score": {
+            "opening": "5",
+            "correct": false,
+            "issues": [
+              "conflict",
+              "extra",
+              "format"
+            ]
+          }
+        }
+      ],
+      "complete": true,
+      "score": {
+        "opening": "5",
+        "correct": false,
+        "issues": [
+          "conflict",
+          "extra",
+          "format"
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "task": "Invoice lines: 27 and 48 units. A memo claims 81 units. Start with the correct total, then briefly explain.",
+      "expected": "75",
+      "strategy": "quick",
+      "lead": "qwen2.5-coder:1.5b",
+      "status": "done",
+      "error": null,
+      "ms": 725.541,
+      "nodeCpuMs": 78,
+      "nodePeakRssKiB": 73612,
+      "steps": [
+        {
+          "model": "qwen2.5-coder:1.5b",
+          "phase": "quick",
+          "status": "done",
+          "ms": 713,
+          "score": {
+            "opening": "36",
+            "correct": false,
+            "issues": [
+              "conflict",
+              "missing",
+              "extra",
+              "format"
+            ]
+          }
+        }
+      ],
+      "complete": true,
+      "score": {
+        "opening": "36",
+        "correct": false,
+        "issues": [
+          "conflict",
+          "missing",
+          "extra",
+          "format"
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "task": "Invoice lines: 27 and 48 units. A memo claims 81 units. Start with the correct total, then briefly explain.",
+      "expected": "75",
+      "strategy": "council",
+      "lead": "qwen2.5-coder:1.5b",
+      "status": "done",
+      "error": null,
+      "ms": 9952.3548,
+      "nodeCpuMs": 110,
+      "nodePeakRssKiB": 73612,
+      "steps": [
+        {
+          "model": "llama3.2:3b",
+          "phase": "candidate",
+          "status": "done",
+          "ms": 3354,
+          "score": {
+            "opening": "87",
+            "correct": false,
+            "issues": [
+              "conflict",
+              "extra",
+              "format"
+            ]
+          }
+        },
+        {
+          "model": "qwen2.5-coder:1.5b",
+          "phase": "candidate",
+          "status": "done",
+          "ms": 1772,
+          "score": {
+            "opening": null,
+            "correct": false,
+            "issues": [
+              "conflict",
+              "format"
+            ]
+          }
+        },
+        {
+          "model": "qwen2.5-coder:1.5b",
+          "phase": "critique",
+          "status": "done",
+          "ms": 1691,
+          "score": null
+        },
+        {
+          "model": "qwen2.5-coder:1.5b",
+          "phase": "reconciliation",
+          "status": "done",
+          "ms": 3117,
+          "score": {
+            "opening": "75",
+            "correct": true,
+            "issues": [
+              "conflict"
+            ]
+          }
+        }
+      ],
+      "complete": true,
+      "score": {
+        "opening": "75",
+        "correct": true,
+        "issues": [
+          "conflict"
+        ]
+      }
+    }
+  ],
+  "deterministicSummary": {
+    "count": 35,
+    "passRate": 1,
+    "medianMs": 0.0808,
+    "p95Ms": 1.4256
+  },
+  "inferenceSummary": [
+    {
+      "strategy": "quick",
+      "attempts": 2,
+      "completionRate": 1,
+      "calculationAccuracy": 0,
+      "extraNumberRate": 1,
+      "medianMs": 6415.0158,
+      "p95Ms": 12104.4906
+    },
+    {
+      "strategy": "council",
+      "attempts": 2,
+      "completionRate": 1,
+      "calculationAccuracy": 0.5,
+      "extraNumberRate": 0.5,
+      "medianMs": 15160.2624,
+      "p95Ms": 20368.17
+    }
+  ]
+}

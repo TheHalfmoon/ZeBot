@@ -1,0 +1,18 @@
+{
+  "order": "W22",
+  "records": [
+    {
+      "id": "H01",
+      "repo": "NousResearch/hermes-agent",
+      "commit": "2819be45678626c000b584c6755068c55085e5bd",
+      "path": "tools/skills_tool.py",
+      "symbol": "skills_list, skill_view",
+      "decision": "EXTRACT",
+      "role": "conditional",
+      "expected": "9e7530bb5a90218be416fe7f0156f1a0d7b3ba6c",
+      "actual": "9e7530bb5a90218be416fe7f0156f1a0d7b3ba6c"
+    }
+  ],
+  "unavailable": [],
+  "scope": "Pin comparison only. See order README for use and exclusions."
+}

@@ -1,0 +1,20 @@
+﻿{
+  "R7-identity-collision": {
+    "tried": 20000,
+    "liveIdentity": [
+      {
+        "file": "owner.sqlite",
+        "ino": "74872343805268414"
+      },
+      {
+        "file": "owner.sqlite-wal",
+        "ino": "50665495808152534"
+      },
+      {
+        "file": "owner.sqlite-shm",
+        "ino": "54606145482101863"
+      }
+    ],
+    "found": null
+  }
+}

@@ -1,0 +1,19 @@
+✔ W35 generated source permission review rejects additions, undoing removals and backup changes (584.229ms)
+✔ W35 isolated mobile graph rejects changed pins, root participation and alternate Expo configuration (501.3191ms)
+✔ W35 offline JS diagnostics never authorize native verification or restoration (1316.6156ms)
+✔ PHONE an abrupt exit after a draft correction retains only the owning profile (265.4587ms)
+✔ R01 local SAR entries survive process loss, accept Arabic digits and preserve discount signs (48.1604ms)
+✔ PHONE scoped draft, pinned exception, role isolation and stale writer after erasure (98.8206ms)
+✔ W35 failed save leaves the draft intact and invalid storage is never silently overwritten (33.6283ms)
+✔ PHONE AW35 changed plan survives restart without carrying confirmation or notification authority (65.676ms)
+✔ Q17 concurrent correction, role switch and erasure invalidate the displayed local review (61.2441ms)
+✔ PHONE changed SAR total is validated and a failed local write consumes only the review (57.3092ms)
+✔ AW35 Q17 notification cannot approve, lost key and offline decisions are never queued (0.9323ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2654.6266

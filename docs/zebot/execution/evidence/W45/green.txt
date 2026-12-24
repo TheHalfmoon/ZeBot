@@ -1,0 +1,5 @@
+✔ AW45 every missing or expired approval isolates its provider and region, no live permission exists (3120.3937ms)
+✔ PX02 denied profiles, signature provenance, jurisdiction, account, build, rail and contract binding (281.4439ms)
+✔ AW45 replacement requires matching approvals, rejects replay and preserves an audit after revocation (368.5582ms)
+✔ AW45 revocation survives clock rollback and restart without changing the time floor (458.7254ms)
+✔ PX02 expiry during access check survives restart, invalid evidence cannot be replayed (301.148ms)

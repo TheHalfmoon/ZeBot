@@ -1,0 +1,119 @@
+{
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "order": "W04",
+  "reviewType": "follow-up to docs/zebot/execution/W04-review/independent-review.json",
+  "base": "90df0c350a8bed4de1c7c87696db65041fd0ed1a",
+  "branch": "codex/zebot-engineering",
+  "reviewedAt": "2026-12-21",
+  "decision": "pass",
+  "summary": "Both earlier critical findings are resolved, and reviewer probes confirm this. A principal that holds only a delegation grant can no longer delegate to itself or pass on a capability it does not hold directly. An occurrence is bound to the workspace and principal that armed it, and a revoked owner can no longer run it when another workspace has the same epoch number. Scheduled work now needs a verified connection and a schedule grant, and rollback blocks it. Request fields can no longer claim a principal or channel. All verification commands pass: W04 16/16, full suite 72/72, strict parity for W01 to W04. Provenance remains clean. No critical finding is open, so the order passes under the review rule. Two high findings remain and should be fixed before redaction or scheduling is relied on. First, W04-R04 is not resolved. A different regular expression in the rewritten redaction is still quadratic: 160,000 characters take 24.8 s, which extrapolates to about 18 minutes at the 1 MiB limit. W04.md's claim that the scans run in linear time is therefore inaccurate. Second, W04-R13 is new: spelling the same zone differently (US/Eastern, america/new_york) arms the same schedule slot again, and the slot ran three times.",
+  "unresolvedCriticalFindings": [],
+  "priorFindingStatus": [
+    {"id": "W04-R01", "previousSeverity": "critical", "status": "resolved", "evidence": "Replayed: with only grant-alpha-delegate, self-delegation of effect/dispatch is DENIED, delegating effect/dispatch to child-1 is DENIED because the parent holds no source grant, and the transport is not called. reserve() refuses child == parent principal, requires an enrolled child session in the parent's workspace at the current epoch with an unlocked profile, and requires a live, directly held, non-delegated source grant with the same capability, operation and scope. The child grant is bound to the child's bot, revision, account and subject, expires at the earlier of the delegation and source grants (EXPIRED at 12:00 reproduced), and cannot be re-delegated. A child in another workspace is DENIED. New acceptance case: 'PB23 refuses self-delegation, capabilities the parent does not hold and unenrolled children'. See W04-R15 for a related low note."},
+    {"id": "W04-R02", "previousSeverity": "critical", "status": "resolved", "evidence": "Replayed with ws-team and ws-other at epoch 7: after revokeEpoch('ws-team'), the owner's run returns not executed, and a ws-other principal using its own schedule/run grant gets STALE. Neither call reaches the transport. arm() derives the workspace from the session, rejects a mismatched input.workspace and checks the epoch against that workspace only. runOccurrence() requires occurrence.workspace and armedBy to equal the caller's session, and requires the epoch to equal epochOf(occurrence.workspace). The hard-coded 'ws-team' is removed. New acceptance case for the multi-workspace collision."},
+    {"id": "W04-R03", "previousSeverity": "high", "status": "resolved", "evidence": "arm without a connection is DENIED. arm and runOccurrence require schedule/arm and schedule/run grants. After rollback, runOccurrence returns DENIED with no transport call, arm is refused, and openConnection returns null. rollback.txt was regenerated and shows the scheduled path. See W04-R14 for a remaining gap in how the run grant is scoped."},
+    {"id": "W04-R04", "previousSeverity": "high", "status": "unresolved", "evidence": "The URL scan is now linear: 'https://' repeated 25,000 times takes 27 ms, and 200,000 'a' characters take 4 ms. hideWords introduced a new quadratic case. bare = piece.replace(/^[\"'(]+|[\"'),.;]+$/g, '') rescans each trailing punctuation run from every start position. Measured for that regex alone: 20,000 characters take 380 ms, 40,000 take 1,549 ms and 80,000 take 5,328 ms. hideSecrets on ')' x 160,000 + 'x' took 24,805 ms, and on '.' x 80,000 + 'x' or ',' x 80,000 + 'x' it took 5.7 to 6.4 s. MAX_TEXT allows 1,048,576 characters, which extrapolates to about 18 minutes for one reply. The acceptance case 'in linear time' does not include a trailing-punctuation word, and W04.md's sentence 'The redaction scans run in linear time' is not accurate. Severity stays high, as before."},
+    {"id": "W04-R05", "previousSeverity": "medium", "status": "partially resolved", "evidence": "These are now hidden: JSON-quoted keys, Basic and Bearer values, JWTs, 'password is X', AWS_SECRET_ACCESS_KEY=..., URL user:password, and private key blocks and recovery phrases (whole text). Ordinary text such as 'Meeting at 10:30 about the token budget' and URLs without credentials are unchanged. Remaining gaps, now low severity: an escaped quote in a JSON value leaks its tail ({\"password\":\"abc\\\"defghijk\"} becomes [hidden]defghijk\"). 'Authorization: Token X' is not hidden. 'password: correct horse battery staple' hides only the first word. 'https://:secret@host' is not hidden, and 'user:p@ss@host' leaks 'ss'. 'pwd=' is not a recognised name."},
+    {"id": "W04-R06", "previousSeverity": "medium", "status": "resolved", "evidence": "Principal and channel come from a WeakMap-registered, frozen connection object issued by openConnection. These are all DENIED: request fields claiming principal-alpha on beta's connection, a plain {verified: true} object, a frozen copy of a real connection, a connection issued by a different gate, and no connection. openConnection refuses a principal and channel pair with no matching session. See W04-R16 for a low note about the methods exposed on the same object."},
+    {"id": "W04-R07", "previousSeverity": "medium", "status": "resolved", "evidence": "AW04 now asserts the exact code for each case (EXPIRED for the expired grant). PE13 asserts an observer occurrence count of 1. New cases cover self-delegation, unheld capabilities, unenrolled children, use of child grants by the child, multi-workspace epochs, scheduled work after rollback, quoted, JWT and URL secrets, malformed input and timezone folds and gaps. The timing case does not cover the input class in W04-R04."},
+    {"id": "W04-R08", "previousSeverity": "low", "status": "resolved", "evidence": "Child IDs must be enrolled principals in the parent's workspace. With one unit each, children 1 to 4 are accepted and children 5 and 6 are DENIED by the four-active limit; 16 children per parent remains the total. A child grant's budget is still not consumed on use, which is acceptable for W04."},
+    {"id": "W04-R09", "previousSeverity": "low", "status": "resolved", "evidence": "timezone.ts resolves zone, local time and fold through Intl. America/New_York 2026-11-01T01:30:00 gives 05:30Z and 06:30Z. The 2026-03-08T02:30 gap gives no instant and arm returns INVALID. A dueAt that does not match the resolved instant is INVALID. Unknown zones and zones over 64 characters are INVALID. See W04-R13 for a new problem with zone spelling."},
+    {"id": "W04-R10", "previousSeverity": "low", "status": "deferred as documented", "evidence": "Still reproduces: a restart without a checkpoint at 11:00 returns ok for a grant that was EXPIRED, while a checkpoint restart stays EXPIRED. W04.md now states that the checkpoint is unauthenticated and not rollback-resistant and assigns the case to W05 and W46. Accepted for W04."},
+    {"id": "W04-R11", "previousSeverity": "low", "status": "resolved", "evidence": "These return INVALID with no transport call: retrieve with null, undefined, [], a string or a number; delegate with a null child; arm with a null input, a bad zone or a 10,000-character zone. runOccurrence with a null or string owner returns STALE. openConnection(null) returns null."},
+    {"id": "W04-R12", "previousSeverity": "low", "status": "accepted as documented", "evidence": "red.txt is unchanged (sha256 9c7833d4...). W04.md now records that it shows only the missing-module failure and post-dates the implementation files. Evidence remains in docs/zebot/execution/W04-evidence, following the W03 convention. The other evidence was regenerated after the changes and matches fresh runs."}
+  ],
+  "noncriticalFindings": [
+    {
+      "id": "W04-R04",
+      "severity": "high",
+      "file": "packages/policy/keyring.ts (hideWords); docs/zebot/execution/W04.md; acceptance/W04.test.mjs",
+      "description": "Still unresolved; see priorFindingStatus. The trailing-punctuation trim /[\"'),.;]+$/g in hideWords is quadratic. One word of 160,000 closing parentheses followed by a letter takes 24.8 s, and the 1 MiB MAX_TEXT bound allows about 18 minutes per reply. Reply text is untrusted transport content. Trim with index loops from each end of the word instead of the regex, or cap the word length before trimming. Add this input class to the timing test, and correct the linear-time sentence in W04.md."
+    },
+    {
+      "id": "W04-R13",
+      "severity": "high",
+      "file": "packages/policy/index.ts (arm slot key); packages/policy/timezone.ts",
+      "description": "New. The same schedule slot can be armed and run more than once by spelling the zone differently. The slot key includes the raw zone string, while Intl accepts aliases and is case-insensitive. Reproduced: with 'America/New_York' armed for schedule-1 at 2026-11-01T01:30:00 fold 0, arming the same schedule, local time and fold with 'US/Eastern' and with 'america/new_york' under new occurrence IDs was accepted. All three resolve to 05:30Z, all three executed, and the observer recorded three occurrence calls for one slot. contracts.md defines the slot as 'stable schedule ID plus original civil date and occurrence ordinal' and says consumed slots carry across zone edits. Key the slot on workspace, schedule, and the resolved instant or civil date plus ordinal; use the canonical zone from Intl.DateTimeFormat().resolvedOptions().timeZone; add a test."
+    },
+    {
+      "id": "W04-R05",
+      "severity": "low",
+      "file": "packages/policy/keyring.ts",
+      "description": "Remaining redaction gaps; see priorFindingStatus: escaped quotes in JSON values, the 'Token' authorization scheme, multi-word unquoted values, URLs with an empty user or an '@' in the password, and 'pwd='. The field allowlist is still the primary control."
+    },
+    {
+      "id": "W04-R14",
+      "severity": "medium",
+      "file": "packages/policy/index.ts (arm, runOccurrence)",
+      "description": "New. An occurrence does not record the scope or grant it was armed under. Any active schedule/run grant held by the arming principal runs it, whatever its scope. Reproduced: a run grant for 'scope-unrelated' executed an occurrence armed under a scope-alpha arm grant. contracts.md gives the schedule a grantRef. Record the arm grant's scope, or the grant itself, on the occurrence, and require the run grant to match."
+    },
+    {
+      "id": "W04-R15",
+      "severity": "low",
+      "file": "packages/policy/grants.ts (reserve); packages/policy/index.ts (delegate)",
+      "description": "New. Any principal enrolled in the parent's workspace can be a delegation child, including the sibling specialist principal-beta. In the probe, alpha delegated effect/dispatch on scope-alpha to beta, and beta dispatched in scope-alpha. This stays within alpha's own authority, so it is not an escalation. However, product.md describes children as named parts of a decomposed request and separates specialists. Consider limiting children to principals declared as children of the parent bot."
+    },
+    {
+      "id": "W04-R16",
+      "severity": "low",
+      "file": "packages/policy/index.ts; packages/policy/session.ts",
+      "description": "New. Bridge-only and administrative methods are exposed on the same object as the request methods: openConnection, rollback, revokeEpoch, setWallClock, checkpoint, snapshot and occurrence. Any code holding the gate can open a connection for any enrolled principal and channel. snapshot() and occurrence() return armedBy principals and every workspace's epoch without authorization. Connections never expire, while contracts.md sets a 15-minute idle timeout for interactive decisions. Return separate bridge and administrative capabilities from createPolicy, and give connections an expiry."
+    }
+  ],
+  "sourceComparison": {
+    "method": "Read each pinned blob in place with git show, verified its git blob SHA-1, normalized whitespace, and searched for shared character runs of 40 and 24 characters across packages/policy/*.ts (including the new timezone.ts), acceptance/W04.test.mjs and fixtures/W04.json. Also searched for donor identifiers and checked vendor/.",
+    "C19": "Blob 0a46edf2 matches the pin. No shared runs at 40 characters. The only 24-character overlap is still the generic 'request.capability, request.operation' in grants.ts.",
+    "C23": "Blob c626eea9 matches the pin. No shared runs at 40 or 24 characters. The rewritten keyring.ts uses its own index-based scanners and '[hidden]'. It shares only behavioural ideas with the donor, such as whole-text hiding on private keys and recovery phrases, JWT detection and keeping the key name; no text is copied.",
+    "C26": "Blob df2e392f matches the pin. No shared runs at 40 or 24 characters.",
+    "timezone.ts": "New file with no donor unit. It is an independent Intl-based resolver.",
+    "repository": "vendor/ is ignored and has no tracked files. Donor identifiers appear only in tools/intake/rights.json, which is unchanged with C19, C23 and C26 'not admitted'. W04.md's provenance table and the regenerated overlap-check.txt, which now includes timezone.ts, are accurate.",
+    "conclusion": "No unadmitted donor source was copied."
+  },
+  "commands": [
+    {"command": "PATH set to the pinned Node 26.12.1 and pnpm package directories, deduplicated to 2,565 characters; strict parity environment set as in the initial review", "result": "node v26.12.1, pnpm 12.14.0"},
+    {"command": "node tools/intake/index.ts check --offline", "result": "pass: {\"profile\":\"synthetic\",\"packages\":[\"@zebot/contracts\",\"@zebot/intake\",\"@zebot/owner-spike\",\"@zebot/policy\"],\"closure\":4}"},
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "result": "pass: lockfile up to date"},
+    {"command": "node node_modules/typescript/bin/tsc --noEmit", "result": "pass: exit 0"},
+    {"command": "pnpm exec tsc --noEmit", "result": "pass: exit 0"},
+    {"command": "node --test acceptance/W04.test.mjs", "result": "pass: 16/16"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "result": "pass: 72/72"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline (strict)", "result": "pass: C19, C23, C26 and AD matched, none unavailable"},
+    {"command": "node tools/intake/parity.ts --order W03 / W02 / W01 --offline (strict)", "result": "pass for all three"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline with ZEBOT_SOURCE_OC set to a nonexistent path", "result": "fails closed: exit 1"},
+    {"command": "python -I docs/zebot/execution/check-recovery.py", "result": "pass: 1080 current cases across 6 runs. Physical P1 pending."},
+    {"command": "node packages/contracts/codegen.ts --check", "result": "pass: no drift"},
+    {"command": "git diff --stat; git status --untracked-files=all", "result": "tracked changes still limited to tools/intake/parity.ts and tools/intake/profile.json; new untracked packages/policy/timezone.ts"},
+    {"command": "reviewer probe %TEMP%/w04-review-probes/probe2.mjs (earlier probes adapted to the connection API, plus new probes)", "result": "R01, R02, R03, R06, R08, R09 and R11 fixes confirmed; R10 still reproduces as documented; new W04-R13 (three runs for one slot), W04-R14 (run grant from an unrelated scope), W04-R15 (delegation to a sibling specialist), W04-R16 (openConnection callable by any holder); redaction gaps listed under W04-R05"},
+    {"command": "reviewer probe %TEMP%/w04-review-probes/probe3.mjs", "result": "trim regex 380, 1,549 and 5,328 ms at 20k, 40k and 80k characters; hideSecrets 24,805 ms on 160k closing parentheses (W04-R04); delegate with a null child gives INVALID; runOccurrence with a null owner gives STALE"},
+    {"command": "reviewer probe %TEMP%/w04-review-probes/traces2.mjs", "result": "observer-traces.json decisions, transport calls and audit log reproduced exactly"},
+    {"command": "reviewer overlap check %TEMP%/w04-review-probes/overlap.mjs (now including timezone.ts)", "result": "all three donor blobs match pins; zero 40-character shared runs; one generic 24-character overlap with C19"}
+  ],
+  "reviewedFiles": [
+    {"path": "packages/policy/index.ts", "sha256": "6a644d5fdf7ece54ec6a2651e156e2d523adbd9e13c1ef7f45e316ec32558841"},
+    {"path": "packages/policy/session.ts", "sha256": "94598c5d5dc877ab856f3c61faf0fe7f4fdf177b11862fc41c811817889c6959"},
+    {"path": "packages/policy/grants.ts", "sha256": "08be4d8eb6fb55b9bfd43597ceee69b16e3c282774af733418c203b96b59b7ff"},
+    {"path": "packages/policy/keyring.ts", "sha256": "0372041305596c4b69e1fe565215c3a77d77c023b6d94931f095907e49e3068e"},
+    {"path": "packages/policy/timezone.ts", "sha256": "9f2f49c60a8b95a09f63cb9de92168beb62f2854bc6941d681fe86d73d69814e"},
+    {"path": "packages/policy/package.json", "sha256": "fe9ad0279779cfb26a33f9039326ba0a0c9084a3b40c774fbb93845830b35d44"},
+    {"path": "acceptance/W04.test.mjs", "sha256": "9e6b379577b85453a9ca46a34b17362faa2e2561452fb475a75ae7ed902475b6"},
+    {"path": "fixtures/W04.json", "sha256": "c6867fa9bf281059c481f0f4c59f2d64189def9a7b175ce17d3f8d8c3e5bb93c"},
+    {"path": "tools/intake/parity.ts", "sha256": "134b47668e6bd60d96f33b9ff3fb45c5da1e3554ce0e85ce498ebc0442d8f61c"},
+    {"path": "tools/intake/profile.json", "sha256": "da674dc4d7581374476895f174e7cd7ac29c066f39e4f89fd11844fee95fe67f"},
+    {"path": "docs/zebot/execution/W04.md", "sha256": "7a4179af94753f6061284503320a21a6e3f67c1e0ae91721d578fbe0e71dde5a"},
+    {"path": "docs/zebot/execution/W04-review/REVIEW-REQUEST.md", "sha256": "f99b563d91f46a35030d3ce9e3e1725b0540e05911a9b52a806b23d48a5f255e"},
+    {"path": "docs/zebot/execution/W04-evidence/acceptance.txt", "sha256": "3c072e414a56a2364208349fc1c6f78dded3b266818a38b4f13319e8bfec3c29"},
+    {"path": "docs/zebot/execution/W04-evidence/authorization-timing.json", "sha256": "6e6ecfedaa3bc4acf3a5eaf59c83a0de6cea9ab1a5232ba55065a387eb9280e0"},
+    {"path": "docs/zebot/execution/W04-evidence/codegen-check.txt", "sha256": "95373f5a581782213d0726fc7b185683b61b58304a43ace3ad5e7533cf7fd479"},
+    {"path": "docs/zebot/execution/W04-evidence/frozen-install.txt", "sha256": "809e2d02c416b13ec638c4af7a4706fd2fe0803be9205937cb8e83e68c5eca3a"},
+    {"path": "docs/zebot/execution/W04-evidence/intake.txt", "sha256": "43922ad37f1e40237a6384bc6276a0a1db36dc3d29a6a427c4d3f327d6cdbf52"},
+    {"path": "docs/zebot/execution/W04-evidence/observer-traces.json", "sha256": "ccf0a2171451477feb897ebf613b7b83c1141a9995cb5306e3d1ae9b6c16a7bc"},
+    {"path": "docs/zebot/execution/W04-evidence/overlap-check.txt", "sha256": "b74a5dfcded114f18d71ace9a724d4dc1bc3c6c7392500517f2f741899f3cfeb"},
+    {"path": "docs/zebot/execution/W04-evidence/parity-W03.txt", "sha256": "fa5c7d0eca0c766a37fdc955d5e8301c52a04de64af803c2a173f972931898b9"},
+    {"path": "docs/zebot/execution/W04-evidence/parity-W04.txt", "sha256": "71170c334d48ec653cdd49907ae2f06c708c484581e1adae61960db41bfa93f9"},
+    {"path": "docs/zebot/execution/W04-evidence/recovery.txt", "sha256": "4cb9098b4507a32aa1cf5ff060ccca691ad8772fd34e78340b58e5871fb18224"},
+    {"path": "docs/zebot/execution/W04-evidence/red.txt", "sha256": "9c7833d4353f404f97c6984a78b57db596c4dfa01afe9df85c2781c7121d633c"},
+    {"path": "docs/zebot/execution/W04-evidence/rollback.txt", "sha256": "01df7975f681209c9d437bd1dadf1b79995077e26e0fb9ccf72dc410d5fbef35"},
+    {"path": "docs/zebot/execution/W04-evidence/typecheck.txt", "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320"},
+    {"path": "docs/zebot/execution/W04-evidence/w04-test.txt", "sha256": "8bacd4465602ba53702bbcf2528463f8b9c4a13e311dcb24e13d4583cc5e8698"}
+  ]
+}

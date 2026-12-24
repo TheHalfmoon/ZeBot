@@ -1,0 +1,40 @@
+{
+  "order": "W38",
+  "records": [
+    {
+      "id": "O09",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "surfaces/gui/src/components/TeamChatView.tsx",
+      "symbol": "TeamChatView",
+      "decision": "DEFER",
+      "role": "reference only",
+      "expected": "42e0272047258a591422ee2f8a3c832a7962c92d",
+      "actual": "42e0272047258a591422ee2f8a3c832a7962c92d"
+    },
+    {
+      "id": "R01",
+      "repo": "stablyai/orca",
+      "commit": "722a7adc9dba4f39e99c08256b2c108075e22e20",
+      "path": "mobile/src/bots/use-mobile-bot-group-composer.tsx",
+      "symbol": "useMobileBotGroupComposer",
+      "decision": "EXTRACT",
+      "role": "primary",
+      "expected": "71ef266f914951ab49b0ed813fa79f2da7d0b6a7",
+      "actual": "71ef266f914951ab49b0ed813fa79f2da7d0b6a7"
+    },
+    {
+      "id": "G02",
+      "repo": "TheHalfmoon/Gomri",
+      "commit": "5f299a7a6174ad3a1180f827778db5f4400a4d71",
+      "path": "servers/fastapi/gomrey/evidence_bundle.py",
+      "symbol": "EvidenceBundle, build_bundle, bundle_digest",
+      "decision": "EXTRACT",
+      "role": "primary",
+      "expected": "7396f9cc04c48f434d08efb3a5d5d5f2d7db659a",
+      "actual": "7396f9cc04c48f434d08efb3a5d5d5f2d7db659a"
+    }
+  ],
+  "unavailable": [],
+  "scope": "Blob parity only, see component notices for use."
+}

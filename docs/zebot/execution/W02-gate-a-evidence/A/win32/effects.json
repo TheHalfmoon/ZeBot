@@ -1,0 +1,11 @@
+{
+  "candidate": "A",
+  "duplicateEffects": 0,
+  "networkRequests": 0,
+  "networkObservation": "renderer content security policy connect-src 'none' and launcher blocks non-file requests; no packet capture",
+  "buildDependency": false,
+  "verifiedTotal": 9500,
+  "verifiedRows": 10,
+  "forgedTotalRejected": true,
+  "maxArtifactsPerEffect": 1
+}

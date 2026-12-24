@@ -1,0 +1,1101 @@
+{
+  "commit": "0d21a05c33c5defc6ce3a53e3fcd77673f891628",
+  "harness": "a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490",
+  "node": "26.12.1",
+  "pnpm": "12.14.0",
+  "controls": {
+    "accepted": 2,
+    "refused": 5
+  },
+  "fixtures": "report-01",
+  "windows": {
+    "suite": 35,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "dedicated": 12,
+    "sourceMatches": 14
+  },
+  "linuxWSL": {
+    "suite": 35,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "install": "4 reused, 0 downloaded, uid 1000, CapEff zero, lo down, ENETUNREACH"
+  },
+  "screens": {
+    "earlier-wsl-C": {
+      "host": "C",
+      "state": "unmeasured",
+      "reason": "missing staged gateway"
+    },
+    "earlier-wsl-D": {
+      "host": "D",
+      "state": "unmeasured",
+      "reason": "missing staged JobStore"
+    },
+    "14-final-compare-C": {
+      "host": "C",
+      "state": "screen-rejected",
+      "reason": "automatic-off manual-handler-retained",
+      "fullGatewayLaunched": false
+    },
+    "14-final-compare-D": {
+      "host": "D",
+      "state": "screen-rejected",
+      "durabilityTests": 3,
+      "reason": "Independent append journal cannot commit in the approval and budget transaction"
+    },
+    "14-wsl-C": {
+      "host": "C",
+      "state": "unmeasured",
+      "reason": "missing staged gateway"
+    },
+    "14-wsl-D": {
+      "host": "D",
+      "state": "unmeasured",
+      "reason": "missing staged JobStore"
+    },
+    "final-C-C": {
+      "host": "C",
+      "state": "screen-rejected",
+      "reason": "automatic-off manual-handler-retained",
+      "fullGatewayLaunched": false
+    },
+    "final-D-D": {
+      "host": "D",
+      "state": "screen-rejected",
+      "durabilityTests": 3,
+      "reason": "Independent append journal cannot commit in the approval and budget transaction"
+    },
+    "final-compare-C": {
+      "host": "C",
+      "state": "screen-rejected",
+      "reason": "automatic-off manual-handler-retained",
+      "fullGatewayLaunched": false
+    },
+    "final-compare-D": {
+      "host": "D",
+      "state": "screen-rejected",
+      "durabilityTests": 3,
+      "reason": "Independent append journal cannot commit in the approval and budget transaction"
+    },
+    "wsl-C": {
+      "host": "C",
+      "state": "unmeasured",
+      "reason": "missing staged gateway"
+    },
+    "wsl-D": {
+      "host": "D",
+      "state": "unmeasured",
+      "reason": "missing staged JobStore"
+    }
+  },
+  "runs": [
+    {
+      "run": "earlier-A",
+      "platform": "win32",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 353.26,
+          "median": 401.73,
+          "p95": 476.54,
+          "max": 690.86
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.26,
+          "median": 5.265,
+          "p95": 7.4,
+          "max": 8.82
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 354.43,
+          "median": 388.335,
+          "p95": 462.68,
+          "max": 533.75
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.68,
+          "median": 3.6,
+          "p95": 15.44,
+          "max": 20.09
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 103534592,
+          "median": 105193472.0,
+          "p95": 105762816,
+          "max": 106274816
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 104192,
+          "median": 111036.0,
+          "p95": 112516,
+          "max": 113344
+        }
+      }
+    },
+    {
+      "run": "earlier-B",
+      "platform": "win32",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 354.85,
+          "median": 398.65,
+          "p95": 467.24,
+          "max": 488.16
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.26,
+          "median": 5.56,
+          "p95": 8.02,
+          "max": 24.91
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 343.81,
+          "median": 382.45,
+          "p95": 438.16,
+          "max": 461.66
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.61,
+          "median": 3.815,
+          "p95": 14.07,
+          "max": 20.71
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 104423424,
+          "median": 105213952.0,
+          "p95": 105844736,
+          "max": 106360832
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 104432,
+          "median": 110932.0,
+          "p95": 112760,
+          "max": 113816
+        }
+      }
+    },
+    {
+      "run": "earlier-wsl",
+      "platform": "linux",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 262.44,
+          "median": 311.715,
+          "p95": 517.16,
+          "max": 548.45
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 3.97,
+          "median": 4.73,
+          "p95": 8.46,
+          "max": 15.95
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 263.94,
+          "median": 300.62,
+          "p95": 485.4,
+          "max": 603.9
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.77,
+          "median": 3.46,
+          "p95": 9.09,
+          "max": 15.76
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 118386688,
+          "median": 128251904.0,
+          "p95": 131067904,
+          "max": 131432448
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 125500,
+          "median": 134366.0,
+          "p95": 135184,
+          "max": 135448
+        }
+      }
+    },
+    {
+      "run": "earlier-wsl",
+      "platform": "linux",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 330.21,
+          "median": 408.05,
+          "p95": 504.58,
+          "max": 551.52
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.32,
+          "median": 7.41,
+          "p95": 13.42,
+          "max": 19.45
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 332.91,
+          "median": 422.42,
+          "p95": 491.17,
+          "max": 550.8
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.93,
+          "median": 4.465,
+          "p95": 11.09,
+          "max": 17.63
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 118018048,
+          "median": 129300480.0,
+          "p95": 131002368,
+          "max": 131440640
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 126308,
+          "median": 134290.0,
+          "p95": 135128,
+          "max": 135436
+        }
+      }
+    },
+    {
+      "run": "14-final-A",
+      "platform": "win32",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 371.57,
+          "median": 542.505,
+          "p95": 599.58,
+          "max": 645.11
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.33,
+          "median": 7.155,
+          "p95": 9.35,
+          "max": 11.25
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 378.44,
+          "median": 528.015,
+          "p95": 598.4,
+          "max": 647.17
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.82,
+          "median": 5.13,
+          "p95": 22.52,
+          "max": 30.78
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 103915520,
+          "median": 105195520.0,
+          "p95": 105861120,
+          "max": 106397696
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 104472,
+          "median": 110864.0,
+          "p95": 111932,
+          "max": 112576
+        }
+      }
+    },
+    {
+      "run": "14-final-B",
+      "platform": "win32",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 361.4,
+          "median": 438.585,
+          "p95": 561.63,
+          "max": 613.78
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.37,
+          "median": 6.555,
+          "p95": 8.88,
+          "max": 17.6
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 352.32,
+          "median": 421.5,
+          "p95": 561.17,
+          "max": 596.9
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.65,
+          "median": 4.445,
+          "p95": 15.01,
+          "max": 23.39
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 99545088,
+          "median": 105183232.0,
+          "p95": 105897984,
+          "max": 106237952
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 104268,
+          "median": 110920.0,
+          "p95": 112132,
+          "max": 113732
+        }
+      }
+    },
+    {
+      "run": "14-final-compare",
+      "platform": "win32",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 452.72,
+          "median": 557.11,
+          "p95": 1926.79,
+          "max": 3390.5
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.78,
+          "median": 7.73,
+          "p95": 32.05,
+          "max": 97.28
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 440.36,
+          "median": 553.52,
+          "p95": 2178.89,
+          "max": 15038.71
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.84,
+          "median": 6.64,
+          "p95": 26.02,
+          "max": 47.03
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 103149568,
+          "median": 105277440.0,
+          "p95": 107261952,
+          "max": 108220416
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 104516,
+          "median": 111006.0,
+          "p95": 112624,
+          "max": 113440
+        }
+      }
+    },
+    {
+      "run": "14-final-compare",
+      "platform": "win32",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 350.04,
+          "median": 405.315,
+          "p95": 577.17,
+          "max": 679.35
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.26,
+          "median": 6.055,
+          "p95": 8.4,
+          "max": 9.49
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 351.88,
+          "median": 386.485,
+          "p95": 558.34,
+          "max": 581.18
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.71,
+          "median": 4.0,
+          "p95": 14.69,
+          "max": 20.86
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 100134912,
+          "median": 105844736.0,
+          "p95": 107954176,
+          "max": 108494848
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 104772,
+          "median": 111422.0,
+          "p95": 113212,
+          "max": 114132
+        }
+      }
+    },
+    {
+      "run": "14-wsl",
+      "platform": "linux",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 322.72,
+          "median": 426.12,
+          "p95": 509.62,
+          "max": 737.82
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.47,
+          "median": 7.06,
+          "p95": 10.07,
+          "max": 13.9
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 318.01,
+          "median": 429.695,
+          "p95": 540.1,
+          "max": 628.33
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 1.91,
+          "median": 4.44,
+          "p95": 10.58,
+          "max": 15.13
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 118636544,
+          "median": 129032192.0,
+          "p95": 130928640,
+          "max": 131670016
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 125636,
+          "median": 134348.0,
+          "p95": 135008,
+          "max": 135132
+        }
+      }
+    },
+    {
+      "run": "14-wsl",
+      "platform": "linux",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 20,
+        "cancelled": 10,
+        "conflict": 10,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 140,
+          "min": 337.05,
+          "median": 411.415,
+          "p95": 499.08,
+          "max": 539.41
+        },
+        "ackMs": {
+          "n": 130,
+          "min": 4.55,
+          "median": 6.2,
+          "p95": 9.17,
+          "max": 16.69
+        },
+        "reopenMs": {
+          "n": 140,
+          "min": 343.68,
+          "median": 394.21,
+          "p95": 501.66,
+          "max": 607.22
+        },
+        "settleMs": {
+          "n": 140,
+          "min": 2.08,
+          "median": 3.99,
+          "p95": 7.78,
+          "max": 12.96
+        },
+        "rssBytes": {
+          "n": 140,
+          "min": 118820864,
+          "median": 129236992.0,
+          "p95": 130977792,
+          "max": 131407872
+        },
+        "recoveryPeakKiB": {
+          "n": 140,
+          "min": 126024,
+          "median": 134306.0,
+          "p95": 135156,
+          "max": 135472
+        }
+      }
+    },
+    {
+      "run": "final-A",
+      "platform": "win32",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 30,
+        "cancelled": 10,
+        "conflict": 40,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 180,
+          "min": 376.84,
+          "median": 550.67,
+          "p95": 622.58,
+          "max": 664.11
+        },
+        "ackMs": {
+          "n": 170,
+          "min": 4.76,
+          "median": 7.315,
+          "p95": 9.32,
+          "max": 11.4
+        },
+        "reopenMs": {
+          "n": 180,
+          "min": 364.27,
+          "median": 542.5,
+          "p95": 610.76,
+          "max": 638
+        },
+        "settleMs": {
+          "n": 180,
+          "min": 2,
+          "median": 5.62,
+          "p95": 21.19,
+          "max": 31.71
+        },
+        "rssBytes": {
+          "n": 180,
+          "min": 103239680,
+          "median": 105207808.0,
+          "p95": 105902080,
+          "max": 106733568
+        },
+        "recoveryPeakKiB": {
+          "n": 180,
+          "min": 104088,
+          "median": 106076.0,
+          "p95": 109320,
+          "max": 110232
+        }
+      }
+    },
+    {
+      "run": "final-B",
+      "platform": "win32",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 30,
+        "cancelled": 10,
+        "conflict": 40,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 180,
+          "min": 392.08,
+          "median": 556.58,
+          "p95": 622.21,
+          "max": 693.29
+        },
+        "ackMs": {
+          "n": 170,
+          "min": 4.72,
+          "median": 7.97,
+          "p95": 9.75,
+          "max": 11
+        },
+        "reopenMs": {
+          "n": 180,
+          "min": 378.23,
+          "median": 561.96,
+          "p95": 626.8,
+          "max": 680.33
+        },
+        "settleMs": {
+          "n": 180,
+          "min": 2.04,
+          "median": 5.625,
+          "p95": 20.03,
+          "max": 24.97
+        },
+        "rssBytes": {
+          "n": 180,
+          "min": 103092224,
+          "median": 105189376.0,
+          "p95": 105791488,
+          "max": 106131456
+        },
+        "recoveryPeakKiB": {
+          "n": 180,
+          "min": 103936,
+          "median": 106078.0,
+          "p95": 109412,
+          "max": 109856
+        }
+      }
+    },
+    {
+      "run": "final-compare",
+      "platform": "win32",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 30,
+        "cancelled": 10,
+        "conflict": 40,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 180,
+          "min": 372.86,
+          "median": 456.465,
+          "p95": 591.83,
+          "max": 1236.13
+        },
+        "ackMs": {
+          "n": 170,
+          "min": 4.36,
+          "median": 6.225,
+          "p95": 8.25,
+          "max": 12.82
+        },
+        "reopenMs": {
+          "n": 180,
+          "min": 354.23,
+          "median": 436.755,
+          "p95": 667.59,
+          "max": 746.52
+        },
+        "settleMs": {
+          "n": 180,
+          "min": 1.66,
+          "median": 4.605,
+          "p95": 14.52,
+          "max": 843.11
+        },
+        "rssBytes": {
+          "n": 180,
+          "min": 102834176,
+          "median": 105736192.0,
+          "p95": 107380736,
+          "max": 108023808
+        },
+        "recoveryPeakKiB": {
+          "n": 180,
+          "min": 104024,
+          "median": 106958.0,
+          "p95": 110684,
+          "max": 111348
+        }
+      }
+    },
+    {
+      "run": "final-compare",
+      "platform": "win32",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 30,
+        "cancelled": 10,
+        "conflict": 40,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 180,
+          "min": 356.79,
+          "median": 399.725,
+          "p95": 449.36,
+          "max": 521.52
+        },
+        "ackMs": {
+          "n": 170,
+          "min": 4.22,
+          "median": 5.53,
+          "p95": 8,
+          "max": 9.61
+        },
+        "reopenMs": {
+          "n": 180,
+          "min": 347.92,
+          "median": 376.685,
+          "p95": 425.02,
+          "max": 451.27
+        },
+        "settleMs": {
+          "n": 180,
+          "min": 1.67,
+          "median": 3.815,
+          "p95": 13.41,
+          "max": 19.1
+        },
+        "rssBytes": {
+          "n": 180,
+          "min": 104779776,
+          "median": 105633792.0,
+          "p95": 106340352,
+          "max": 106790912
+        },
+        "recoveryPeakKiB": {
+          "n": 180,
+          "min": 104312,
+          "median": 106740.0,
+          "p95": 109708,
+          "max": 110516
+        }
+      }
+    },
+    {
+      "run": "wsl",
+      "platform": "linux",
+      "host": "A",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 30,
+        "cancelled": 10,
+        "conflict": 40,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 180,
+          "min": 382,
+          "median": 433.49,
+          "p95": 524.85,
+          "max": 567.48
+        },
+        "ackMs": {
+          "n": 170,
+          "min": 4.63,
+          "median": 6.835,
+          "p95": 11.16,
+          "max": 17.37
+        },
+        "reopenMs": {
+          "n": 180,
+          "min": 381.63,
+          "median": 440.915,
+          "p95": 533.65,
+          "max": 599.77
+        },
+        "settleMs": {
+          "n": 180,
+          "min": 2.3,
+          "median": 4.94,
+          "p95": 10.9,
+          "max": 19.42
+        },
+        "rssBytes": {
+          "n": 180,
+          "min": 118792192,
+          "median": 129126400.0,
+          "p95": 130953216,
+          "max": 131670016
+        },
+        "recoveryPeakKiB": {
+          "n": 180,
+          "min": 121800,
+          "median": 129686.0,
+          "p95": 132372,
+          "max": 133356
+        }
+      }
+    },
+    {
+      "run": "wsl",
+      "platform": "linux",
+      "host": "B",
+      "states": {
+        "empty": 10,
+        "verified": 60,
+        "held": 30,
+        "cancelled": 10,
+        "conflict": 40,
+        "revoked": 10,
+        "expired": 10,
+        "rejected": 10
+      },
+      "duplicates": 0,
+      "revokedAttempts": 0,
+      "samples": {
+        "startMs": {
+          "n": 180,
+          "min": 386.48,
+          "median": 449.005,
+          "p95": 545,
+          "max": 616.21
+        },
+        "ackMs": {
+          "n": 170,
+          "min": 5.27,
+          "median": 8.025,
+          "p95": 15.18,
+          "max": 23.07
+        },
+        "reopenMs": {
+          "n": 180,
+          "min": 385.3,
+          "median": 449.875,
+          "p95": 573.69,
+          "max": 700.81
+        },
+        "settleMs": {
+          "n": 180,
+          "min": 2.1,
+          "median": 5.065,
+          "p95": 11.92,
+          "max": 18.66
+        },
+        "rssBytes": {
+          "n": 180,
+          "min": 118378496,
+          "median": 128618496.0,
+          "p95": 131026944,
+          "max": 131952640
+        },
+        "recoveryPeakKiB": {
+          "n": 180,
+          "min": 121616,
+          "median": 129424.0,
+          "p95": 132712,
+          "max": 133392
+        }
+      }
+    }
+  ],
+  "independentReview": "All 18 in-memory cuts plus four extra probes passed after fixes. Reviewer checked 2200 original and 2200 altered deliveries. No physical or disk-backed reviewer sign-off.",
+  "limits": "Concurrent CLI profiles only, no packaging or desktop resource qualification. Nearest rank p95.",
+  "failedAttempts": [
+    "The 14-case host projected success after target loss and could spend on null. Missing or malformed input aborted recovery. Earlier before-decision counts corrected to zero actual deliveries. Added four cases and explicit event delivery in the replacement harness.",
+    "First host-test run missing modules, four failed of nine.",
+    "Initial bridge was not in the decision path. Review required pre-restart evidence checks and removal of source on recovery.",
+    "PowerShell mis-splatted compare. Direct invocation exposed IPC exit before final reply. Old incomplete comparison excluded.",
+    "Early rows show individual and WSL results on the superseded harness. The fresh comparison used a buffered observer and explicit final acknowledgement."
+  ],
+  "rollback": "Reverse the additive reports migration and compare durable state, close handles and remove the disposable profile after each case. No service installed.",
+  "runtimeOnly": {
+    "description": "Private synthetic fixture, both candidates together, Node binary and license included. File count and summed logical bytes, including pnpm metadata. Not installer or P1 measurements.",
+    "Windows": {
+      "files": 3040,
+      "logicalBytes": 162177718,
+      "runsPerHost": 18,
+      "deliveriesPerHost": 1800
+    },
+    "UbuntuWSL": {
+      "files": 3040,
+      "logicalBytes": 207174094,
+      "runsPerHost": 18,
+      "deliveriesPerHost": 1800
+    },
+    "dependencies": [
+      "effect@4.1.2"
+    ],
+    "privateSources": false
+  }
+}

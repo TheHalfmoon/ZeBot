@@ -1,0 +1,659 @@
+﻿{
+  "K1-compensation-after-unsent-cancellation": {
+    "newApprovalNewIdThenReplays": {
+      "cancel": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sendsDuringCancel": 0,
+      "approval2": {
+        "ok": true
+      },
+      "second": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "approval3": {
+        "ok": true
+      },
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "replays": {
+        "compensateExecuted": 0,
+        "dispatchSent": 0
+      },
+      "reconcileCancelled": {
+        "outcome": "cancelled"
+      },
+      "states": {
+        "comp1": "cancelled",
+        "comp2": "held",
+        "comp3": null
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2",
+        "approval-3": null
+      }
+    },
+    "reuseCancelledId": {
+      "reuse": {
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "recovery": "compensation ID is already used"
+        },
+        "executed": false
+      },
+      "continuityAfterReuse": "established",
+      "approvalsAfterReuse": {
+        "approval-1": "comp-1",
+        "approval-2": null
+      },
+      "thenNewId": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2"
+      }
+    },
+    "reuseConsumedApproval": {
+      "reuse": {
+        "ok": false,
+        "error": {
+          "code": "DENIED"
+        },
+        "executed": false
+      },
+      "sends": [],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        }
+      ]
+    },
+    "secondReservedThenThird": {
+      "left": {
+        "threw": "simulated crash before the compensation dispatch"
+      },
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "reserved"
+      },
+      "dispatchCancelled": {
+        "sent": false,
+        "outcome": "cancelled",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "resume": {
+        "ok": true,
+        "executed": true,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "thirdAgain": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2",
+        "approval-3": null
+      }
+    },
+    "sentThenRunStopped": {
+      "second": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "stop": true,
+      "stateAfterStop": "held",
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ]
+    },
+    "receivedThenThird": {
+      "second": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "received"
+      },
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "received",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ]
+    },
+    "cancelledByRunStop": {
+      "stop": true,
+      "first": {
+        "sent": false,
+        "outcome": "cancelled",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "second": {
+        "ok": false,
+        "executed": false,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "denied"
+      },
+      "third": {
+        "ok": false,
+        "executed": false,
+        "duplicate": false,
+        "compensation": "comp-3",
+        "outcome": "denied"
+      },
+      "sends": [],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-2"
+        },
+        {
+          "id": "comp-3",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-3"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2",
+        "approval-3": "comp-3"
+      }
+    },
+    "cancelledByGrantRevocation": {
+      "first": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "second": {
+        "ok": false,
+        "error": {
+          "code": "DENIED"
+        },
+        "executed": false
+      },
+      "sends": [],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": null
+      }
+    }
+  },
+  "K2-index-uniqueness": {
+    "indexSql": "CREATE UNIQUE INDEX effect_compensation_once ON effect(compensates)\n  WHERE kind = 'compensation' AND NOT (state = 'cancelled' AND attempt = 0)",
+    "insertReservedWhileComp2Held": "rejected: UNIQUE constraint failed: effect.compensates",
+    "insertCancelledUnsentWhileComp2Held": "accepted",
+    "reviveCancelledComp1": "rejected: UNIQUE constraint failed: effect.compensates",
+    "comp2CancelledAfterSendThenInsert": "rejected: UNIQUE constraint failed: effect.compensates",
+    "comp2AttemptResetToZeroThenInsert": "accepted",
+    "afterAttemptTamper": {
+      "continuity": "reconciliation-required",
+      "reason": "protected authority state does not match the database",
+      "third": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false
+      },
+      "sends": []
+    }
+  },
+  "K3-database-with-earlier-index": {
+    "openedContinuity": "established",
+    "cancel": {
+      "sent": false,
+      "outcome": "denied",
+      "error": {
+        "code": "DENIED"
+      }
+    },
+    "second": {
+      "threw": "UNIQUE constraint failed: effect.compensates"
+    },
+    "continuityAfter": "established",
+    "sends": [],
+    "rows": [
+      {
+        "id": "comp-1",
+        "state": "cancelled",
+        "attempt": 0,
+        "approval": "approval-1"
+      }
+    ],
+    "approvals": {
+      "approval-1": "comp-1",
+      "approval-2": null
+    }
+  },
+  "K4-compose-import-side-effects": {
+    "tcpListen": {
+      "exit": 1,
+      "ms": 345,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "httpListen": {
+      "exit": 1,
+      "ms": 355,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "outboundConnect": {
+      "exit": 1,
+      "ms": 1346,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"TCPWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "udpBind": {
+      "exit": 1,
+      "ms": 397,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:events:505\r"
+      ],
+      "markerWritten": false
+    },
+    "refInterval": {
+      "exit": 1,
+      "ms": 1380,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "unrefInterval": {
+      "exit": 1,
+      "ms": 1341,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenUnrefTimer": {
+      "exit": 1,
+      "ms": 433,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "deferredIntervalImmediateChain": {
+      "exit": 1,
+      "ms": 1313,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenImmediateChain": {
+      "exit": 1,
+      "ms": 319,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenPromiseChain": {
+      "exit": 1,
+      "ms": 286,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "fsWatch": {
+      "exit": 1,
+      "ms": 1371,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"FSEVENTWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "fsWatchFile": {
+      "exit": 1,
+      "ms": 1296,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"STATWATCHER\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "sigintHandler": {
+      "exit": 1,
+      "ms": 1372,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[\"SIGNALWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "exitHandler": {
+      "exit": 1,
+      "ms": 1294,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "stdinResume": {
+      "exit": 1,
+      "ms": 1324,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"PIPEWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "childProcess": {
+      "exit": 1,
+      "ms": 318,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/child_process:437\r"
+      ],
+      "markerWritten": false
+    },
+    "worker": {
+      "exit": 1,
+      "ms": 321,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/worker:284\r"
+      ],
+      "markerWritten": false
+    },
+    "writesFile": {
+      "exit": 1,
+      "ms": 351,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:fs:3028\r"
+      ],
+      "markerWritten": false
+    },
+    "busyLoop": {
+      "exit": 1,
+      "ms": 15152,
+      "rejected": true,
+      "failures": [
+        "composition import did not finish within 15 seconds; it may have started a service"
+      ],
+      "markerWritten": false
+    },
+    "topLevelAwaitForever": {
+      "exit": 1,
+      "ms": 306,
+      "rejected": true,
+      "failures": [
+        "composition import failed: Warning: Detected unsettled top-level await at file:///C:/Users/Shehr/AppData/Local/Temp/w05-kc-topLevelAwai-Gb0VQJ/[eval1]:10\r"
+      ],
+      "markerWritten": false
+    },
+    "noSideEffect": {
+      "exit": 0,
+      "ms": 1321,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "fsWatchFileUnref": {
+      "exit": 1,
+      "ms": 1338,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"STATWATCHER\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "immediateChain900msThenInterval": {
+      "exit": 1,
+      "ms": 1334,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "immediateChain1500msThenInterval": {
+      "exit": 0,
+      "ms": 1344,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "immediateChain1500msThenWatch": {
+      "exit": 0,
+      "ms": 1290,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "timeout1500msThenListen": {
+      "exit": 1,
+      "ms": 1306,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "messagePort": {
+      "exit": 1,
+      "ms": 1334,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"MESSAGEPORT\",\"MESSAGEPORT\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "broadcastChannel": {
+      "exit": 1,
+      "ms": 1314,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"MESSAGEPORT\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "inspectorOpen": {
+      "exit": 1,
+      "ms": 297,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:inspector:191\r"
+      ],
+      "markerWritten": false
+    },
+    "fetchOut": {
+      "exit": 1,
+      "ms": 1357,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "dnsLookup": {
+      "exit": 0,
+      "ms": 1298,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "permissionAwareListen": {
+      "exit": 0,
+      "ms": 1345,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    }
+  }
+}

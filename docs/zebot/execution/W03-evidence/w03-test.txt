@@ -1,0 +1,22 @@
+✔ AW03 accepts every strict command kind from the independent fixture (12.8785ms)
+✔ AW03 rejects duplicate JSON keys, including escaped duplicates and nested duplicates (1.2195ms)
+✔ AW03 rejects ambiguous identifiers without coercion (7.6989ms)
+✔ AW03 rejects incompatible majors, unknown kinds, unknown fields and malformed JSON (1.7369ms)
+✔ AW03 rejects lossy uint64 values and noncanonical integers (2.9406ms)
+✔ AW03 enforces frame, nesting and list limits and length framing (2.1007ms)
+✔ AW03 rejects stale revisions and epochs and leaves state unchanged (4.7751ms)
+✔ AW03 returns the committed reply for identical retries and conflicts on changed content (2.1386ms)
+✔ AW03 negotiates the highest common version and restricts old clients to status reads (4.2465ms)
+✔ AW03 validates replies and events and applies events strictly by sequence (0.9049ms)
+✔ AW03 computes canonical RFC 8785 digests (0.475ms)
+✔ AW03 shared vectors agree with the TypeScript decoder (6.9795ms)
+✔ AW03 generated decoders have no drift and the schema matches the implementation (289.127ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 533.1301
+exit code: 0

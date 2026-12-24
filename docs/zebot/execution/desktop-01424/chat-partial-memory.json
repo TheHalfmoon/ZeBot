@@ -1,0 +1,37 @@
+{
+  "phase": "partial-memory",
+  "started": "2026-12-24T08:52:54.993Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T08:52:55.723Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T08:52:55.726Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "incomplete memory after data-only restore",
+      "at": "2026-12-24T08:52:59.115Z",
+      "lang": "en",
+      "image": "chat-partial-memory-partial-en.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T08:52:59.186Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "incomplete memory after data-only restore",
+      "at": "2026-12-24T08:53:01.578Z",
+      "lang": "ar",
+      "image": "chat-partial-memory-partial-ar.png"
+    }
+  ],
+  "completed": true
+}

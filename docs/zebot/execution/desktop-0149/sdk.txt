@@ -1,0 +1,31 @@
+✔ W13 owner scope rejects unsupported operations, paths and changed arguments (5.4716ms)
+✔ W13 W04 rejects invalid authority before MCP connection or policy call (9.0805ms)
+✔ W13 approved report access is scoped to one fixture and rechecked on every use (1272.7863ms)
+✔ W13 isolates local tools, resources and prompts and refuses swapped names (1529.9024ms)
+✔ W13 revocation after dispatch blocks release and reconnect without a new grant (983.5922ms)
+✔ W13 explicit revoke interrupts in-flight consent and invalidates sibling handles (1048.3865ms)
+✔ W13 locked, stale, expired and non-boolean policy results cannot release data (3190.466ms)
+✔ W13 reconnect never revives a previously expired operation after clock rollback (0.8698ms)
+✔ W13 invoice resources require exact identifiers and verified local bytes (3.7669ms)
+✔ W13 owner resource access cannot switch invoices, use a tool or survive revocation (1337.1527ms)
+✔ W13 grant for a review prompt cannot select a different language or release a tool (456.36ms)
+✔ W13 desktop requires explicit consent and refuses caller endpoints (2.3596ms)
+✔ W13 desktop lists one fixed read-only tool and releases only verified minor units (872.4675ms)
+✔ W13 desktop cancellation retains invocation consent and revoke fences old replies through reconnect (866.0578ms)
+✔ W13 missing isolated stage reports unavailable without trying another transport (0.7133ms)
+✔ W13 desktop source review reads one fixed resource and rejects supplied URIs (436.6924ms)
+✔ W13 checked prompt rejects additional messages and substituted rows (2.5411ms)
+✔ W13 local preview is bilingual, fixture-bound and stops on revoke (485.9154ms)
+✔ W13 pinned SDK stdio (1345.1019ms)
+✔ W13 pinned SDK http (225.0788ms)
+✔ W13 replacement requires fresh authority and never retries in-flight operations (71.7384ms)
+✔ W13 changed tool schema closes the session before dispatch (44.7821ms)
+✔ W13 session-bound stdio reports compute verified totals without granting file paths (603.997ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15267.3987

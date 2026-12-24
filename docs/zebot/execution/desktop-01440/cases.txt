@@ -1,0 +1,41 @@
+✔ PN19 desktop UUID intent bindings survive same-role siblings without permitting path substitution (118.8956ms)
+✔ W11 saved desktop identities route Ze and a custom agent independently through W04 (42.1315ms)
+✔ W11 desktop refuses stale release during disconnect (51.2513ms)
+✔ W11 desktop refuses stale release during close (43.6497ms)
+✔ W11 desktop refuses stale release during revoke (37.1716ms)
+✔ W11 removal during prompt assembly prevents the first send and any provider charge (44.1493ms)
+✔ W11 removed model holds the active attempt and requires explicit editor recovery without fallback (58.8118ms)
+✔ W11 sibling dispatches compete for the same parent ceiling across desktop team handles (48.6464ms)
+✔ W11 an exhausted child cannot borrow a sibling route or charge a refused request (52.6834ms)
+✔ W11 W12 private notes follow the selected desktop subject to its receiver only (125.5701ms)
+✔ W11 desktop queued work can be stopped before the provider sees it (67.643ms)
+✔ W11 P6 four active bots and 100 waiting jobs preserve stop priority and FIFO dispatch (86.1979ms)
+ℹ Provisional in-memory SQLite, synthetic adapter, 100 enqueue-to-dispatch samples, p95 73.26 ms
+✔ PB18–22 four 30-unit children share 100, release one redacted reply and deny sibling facts (69.1377ms)
+✔ AW11 aggregate reservation precedes dispatch, ambiguous charges stay held (9.3797ms)
+✔ AW11 malformed or excess usage holds the reservation before any artifact release check (8.8793ms)
+✔ AW11 pinned route removal, changed account and exhausted child never dispatch (3.0378ms)
+✔ PB01-11 role templates never grant sibling facts or additional tools (17.6305ms)
+✔ PB12 PB18-22 PN19 PN22 independent profiles and four simultaneous requests (6.1231ms)
+✔ revocation during dispatch and rollback quarantine unknown results (4.0283ms)
+✔ PN19 configured specialist intents use only their authorized path and one parent budget (8.8751ms)
+✔ PN19 ambiguous configuration, incorrect roles and empty owner policy deny delegation (2.188ms)
+✔ PN22 four active roles across two accounts meet the synthetic dispatch p95 budget (64.3544ms)
+ℹ PN22 offer to synthetic dispatch p95 0.811 ms across 100 dispatches
+✔ AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12 (506.7864ms)
+✔ PA01-05 a second view preserves ar-SA, directional turns and exact context through locale changes (394.6422ms)
+✔ PA06-07 PN09 stale approvals stay invalid after reconnect and correction (417.0799ms)
+✔ PA06 PA07 PN03 PN04 PN09 two views follow revision four and resume only the selected artifact (478.3463ms)
+✔ A delayed waiting phase cannot re-enable an approval after checking (397.8256ms)
+✔ The waiting check holds the conversation writer through W08 authorization (757.0197ms)
+✔ W30 indexed last 50 of 100k turns, exclusive pagination and stale scope (915.1798ms)
+ℹ 100 page reads in ms [2.865,1.147,1.038,0.913,0.943,1.653,1.674,1.69,1.695,2.638,1.952,1.634,2.263,1.812,1.246,1.185,1.077,1.061,0.987,1.471,0.981,0.818,0.778,0.771,0.845,1.649,1.084,3.139,1.33,1.067,2.185,1.707,1.259,1.183,0.991,1.668,6.722,1.381,1.216,1.16,1.221,1.61,1.184,1.162,1.266,0.886,0.852,1.418,0.861,1.054,0.859,1.472,2.834,2.089,1.993,1.955,1.711,1.525,0.98,0.84,0.806,0.873,0.752,1.267,0.79,0.755,0.762,0.764,0.785,0.755,0.778,0.782,0.834,0.818,1.216,1.211,2.453,1.95,1.93,2.062,1.921,1.892,0.963,1.154,1.443,3.243,2.197,2.094,2.054,2.003,1.535,1.091,0.993,0.964,0.845,0.887,0.88,0.899,0.957,0.908]
+ℹ nearest rank p95 ms 2.6381000000001222
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5805.005

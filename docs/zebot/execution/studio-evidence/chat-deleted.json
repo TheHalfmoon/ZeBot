@@ -1,0 +1,18 @@
+{
+  "phase": "deleted",
+  "started": "2026-12-23T13:36:58.681Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T13:37:00.636Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "deletion persisted",
+      "at": "2026-12-23T13:37:07.373Z",
+      "image": "chat-deleted-empty.png"
+    }
+  ],
+  "completed": true
+}

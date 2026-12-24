@@ -1,0 +1,3 @@
+Rollback rehearsal: switch to the previous negotiated version for compatible reads.
+Supported versions in v1.schema.json: 1.0 only. With no earlier supported version, rollbackVersion refuses with UNSUPPORTED and the session keeps its negotiated version. A status-only session reads status.
+{"supportedVersions":[{"major":1,"minor":0}],"current":{"ok":true,"version":{"major":1,"minor":0},"access":"full","features":["write"],"maxFrame":1048576},"rollback":{"ok":false,"error":{"code":"UNSUPPORTED","message":"no previous negotiated version for compatible reads"}},"statusOnlyRead":{"ok":true}}

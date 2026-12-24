@@ -1,0 +1,284 @@
+{
+  "C1-reserved-compensation-paths": {
+    "validGenericDispatchThenReplays": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "first": {
+          "sent": true,
+          "outcome": "unknown"
+        },
+        "again": {
+          "sent": false,
+          "outcome": "unknown",
+          "error": {
+            "code": "UNKNOWN"
+          }
+        },
+        "viaCompensate": {
+          "ok": true,
+          "executed": false,
+          "duplicate": true,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        }
+      },
+      "sends": 1,
+      "permitUntil": 1797843602000,
+      "finalState": "held",
+      "continuityAfter": "established"
+    },
+    "originalGrantRevoked": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "originalGrantExpiresIn500ms": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": true,
+        "outcome": "unknown"
+      },
+      "sends": 1,
+      "permitUntil": 1797843600500,
+      "finalState": "held",
+      "continuityAfter": "established"
+    },
+    "approverSessionRevoked": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "principalSessionRevoked": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "approverRemovedFromConfiguration": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "approvalExpiredAfter11Minutes": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "dispatch": {
+          "sent": false,
+          "outcome": "denied",
+          "error": {
+            "code": "DENIED"
+          }
+        },
+        "newApproval": {
+          "ok": true
+        },
+        "retryWithNewApprovalAndId": {
+          "ok": true,
+          "executed": false,
+          "duplicate": true,
+          "compensation": "comp-1",
+          "outcome": "cancelled"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "runStopped": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "stop": true,
+        "dispatch": {
+          "sent": false,
+          "outcome": "cancelled",
+          "error": {
+            "code": "DENIED"
+          }
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "admissionStopped": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "sent": false,
+        "outcome": "admission-stopped",
+        "error": {
+          "code": "UNAVAILABLE"
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "established"
+    },
+    "resumeViaCompensateSameIdAndApproval": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": true,
+        "executed": true,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "unknown"
+      },
+      "sends": 1,
+      "permitUntil": 1797843602000,
+      "finalState": "held",
+      "continuityAfter": "established"
+    },
+    "resumeViaCompensateOtherApproval": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "reserved"
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "established"
+    },
+    "resumeViaCompensateOtherId": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "reserved"
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "established"
+    },
+    "resumeAfterGrantRevokedViaCompensate": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "ok": false,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1",
+        "outcome": "denied"
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "cancelled",
+      "continuityAfter": "established"
+    },
+    "decisionRowExpiryEdited": {
+      "approved": true,
+      "before": {
+        "continuity": "established",
+        "state": "reserved"
+      },
+      "result": {
+        "continuity": "reconciliation-required",
+        "dispatch": {
+          "sent": false,
+          "outcome": "reconciliation-required",
+          "error": {
+            "code": "UNAVAILABLE"
+          }
+        }
+      },
+      "sends": 0,
+      "permitUntil": null,
+      "finalState": "reserved",
+      "continuityAfter": "reconciliation-required"
+    }
+  }
+}

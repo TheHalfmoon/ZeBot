@@ -1,0 +1,182 @@
+{
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "independent": true,
+  "order": "W05",
+  "gate": "recovery",
+  "reviewedAt": "2026-12-21",
+  "baseCommit": "6c076a06075228f577417c524099b4ef3f4d1744",
+  "reviewedTree": "uncommitted W05 working tree on codex/zebot-engineering",
+  "decision": "fail",
+  "summary": "All verification commands pass: install, type check, W05 23/23, full suite 97/97, strict parity W01 to W05, intake check and recovery check. The W02 historical digest is preserved and still detects other lockfile changes. Personal data stays disabled, and the T3 Code notice matches the donor. Adversarial probes found four high-severity defects that the acceptance tests miss. (1) A second owner on a database copy that shares the witness directory is accepted while the first is live, and both send the same effect. (2) Compensation is dispatched after session revocation, grant revocation, Stop and stopped admission. (3) The compensation approval and the denied profile are asserted by the caller. (4) Verification settles on any 64-hex digest without comparing it with the expected hash. Medium findings: a crash between commit and witness finalization leaves the owner in permanent quarantine, a workspace-wide stop generation, a permit not bounded by grant expiry, journal tampering undetected at startup, nominal composition, durable acknowledgement p95 above 100 ms after about 1,500 runs, unvalidated receipts, occurrence authority not bound to the owner key, and the documented W46 witness limits. W04-R10 remains open.",
+  "unresolvedCriticalFindings": ["W05-R01", "W05-R02", "W05-R03", "W05-R04"],
+  "findings": [
+    {
+      "id": "W05-R01",
+      "severity": "high",
+      "file": "apps/owner/store.ts; apps/owner/index.ts",
+      "description": "Concurrent ownership. The owner lock covers only the database directory, and the witness is compared with the database only at startup, not before each consume. A second owner opened on a copy of the database with the same witness directory is 'established' while the first owner is live. Both dispatch eff-1 attempt 1, and the independent executor log records two sends.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P6-concurrent-owner-from-copy"
+    },
+    {
+      "id": "W05-R02",
+      "severity": "high",
+      "file": "apps/owner/index.ts",
+      "description": "dispatchCompensation calls the executor without rechecking run state or stop generation, session revocation, grant (compensation grantRef is NULL), admission or the outstanding-request bound. Compensation executes after revokeSession, revokeGrant, stop and stopAdmission. Contracts state that revocation bars further consumes, including descendants.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P3-compensation-after-revocation"
+    },
+    {
+      "id": "W05-R03",
+      "severity": "high",
+      "file": "apps/owner/index.ts",
+      "description": "The 'separate approval' for compensation is any valid ID string, recorded as an approved decision without checking that it exists or who the approver is. The requesting principal's own ID is accepted. The denied profile is enforced only when the caller passes profile: 'denied'. PN14 is met by a stub, not an authorization check.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P4-caller-declared-profile-and-approval"
+    },
+    {
+      "id": "W05-R04",
+      "severity": "high",
+      "file": "apps/owner/index.ts; apps/owner/consumer.ts",
+      "description": "reconcile settles an effect on any 'present' evidence with a 64-hex digest and never compares observedHash with expectedHash. Observed 000...0 against expected ccc...c is 'verified' and 'settled', which then permits compensation. The AW05 test itself uses a mismatched digest. A cancelled effect that was never sent can also be settled.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P5-verification-ignores-expected-hash, P15-settle-cancelled-never-sent"
+    },
+    {
+      "id": "W05-R05",
+      "severity": "medium",
+      "file": "apps/owner/index.ts",
+      "description": "The pending witness record is computed before the transaction, so it never contains the post-commit digest. The 'finalize committed state' branch in checkContinuity therefore cannot match. A crash between COMMIT and witness finalization always leads to permanent reconciliation-required, and no API leaves that state. The AW05 crash-after-commit fault fires after finalization, so this window is untested. recoverInternal and markMissedOccurrences also change authority state without a pending transition. The failure is fail-closed, but crash-after-commit recovery does not work as documented.",
+      "status": "open",
+      "evidence": "probes/commit-window-out.json; probes/probes-out.json P14-quarantine-exit"
+    },
+    {
+      "id": "W05-R06",
+      "severity": "medium",
+      "file": "apps/owner/index.ts",
+      "description": "stop() increments the workspace-wide stopGeneration, and dispatch cancels any effect whose outbox stopGen differs. Stopping run A cancels unrelated run B's reserved effect, while B remains accepted. That cancellation leaves B's budget reservation held.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P1-global-stop-generation"
+    },
+    {
+      "id": "W05-R07",
+      "severity": "medium",
+      "file": "apps/owner/index.ts",
+      "description": "permitUntil is now + 2000 ms and is not bounded by grant expiry. A grant that expires 500 ms after dispatch gets a permit 1,500 ms past expiry. Contracts require the permit to be bounded by grant expiry.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P2-permit-beyond-grant-expiry"
+    },
+    {
+      "id": "W05-R08",
+      "severity": "medium",
+      "file": "apps/owner/store.ts; apps/owner/reader.ts",
+      "description": "The authority digest covers only the journal head, and verifyJournal runs only on demand. After an earlier event is edited (trigger dropped and recreated), the owner reopens 'established' with dispatch allowed. verifyJournal reports brokenAt 1 only when called.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P7-journal-middle-tamper"
+    },
+    {
+      "id": "W05-R09",
+      "severity": "medium",
+      "file": "apps/owner/index.ts; apps/owner/features.generated.ts; acceptance/W05.test.mjs",
+      "description": "The owner imports @zebot/contracts and @zebot/policy and voids them, and never uses features.generated.ts. The composition test checks only typeof. Grants are reimplemented outside the W04 policy gate, whose restart-without-checkpoint behaviour is unchanged. The W04-R10 test deletes data/checkpoint.json, which the owner never creates, so its missing-checkpoint step is vacuous.",
+      "status": "open"
+    },
+    {
+      "id": "W05-R10",
+      "severity": "medium",
+      "file": "apps/owner/store.ts; apps/owner/index.ts",
+      "description": "Every mutation hashes all rows of 16 authority tables at least twice. Measured submit p95 is 31.9 ms at 500 runs, 62 ms at 1,000, 127.6 ms at 1,500 and 165.7 ms at 3,000, with a median of 108.9 ms at 3,000. That exceeds the P2 limit of 100 ms p95. The evidence measures only a nearly empty store, and P2 pending-state reconstruction at 1,000 jobs and 256 runs is not measured.",
+      "status": "open",
+      "evidence": "probes/scale-out.json"
+    },
+    {
+      "id": "W05-R11",
+      "severity": "medium",
+      "file": "apps/owner/index.ts",
+      "description": "recordReceipt accepts receipts for never-dispatched effects and arbitrary attempts, with a non-hex digest and an unauthenticated source. dispatch ignores a rejected executor receipt and returns outcome 'received' with nothing stored, leaving the effect 'sent' instead of 'held'.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P10-receipt-validation"
+    },
+    {
+      "id": "W05-R12",
+      "severity": "medium",
+      "file": "apps/owner/store.ts",
+      "description": "Restoring the database and the witness directory together re-establishes continuity, and an already-sent effect is sent again. A witness re-signed with the adjacent HMAC key is accepted. W05.md documents both and assigns them to W46. Dispatch remains enabled with the synthetic witness, which is acceptable only while the scope is synthetic.",
+      "status": "open, deferred to W46 as documented",
+      "evidence": "probes/probes-out.json P8-restore-db-and-witness-together, P9-forge-witness-with-adjacent-key"
+    },
+    {
+      "id": "W05-R13",
+      "severity": "medium",
+      "file": "apps/owner/index.ts",
+      "description": "runOccurrence compares the presented key with the ownerKey supplied when arming, not with workspace.ownerKey, and the epoch is the constant 7 with no compare-and-swap. An occurrence armed and run with an unrelated key executes. The fixture arms with owner-key-current while the workspace owner is owner-key-1.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P13-occurrence-owner-key"
+    },
+    {
+      "id": "W05-R14",
+      "severity": "low",
+      "file": "apps/owner/index.ts",
+      "description": "Grant revocation and dispatch-time cancellation leave reservations held. Settlement marks a reservation spent without moving budget.held to budget.spent. reserveEffect does not check session revocation.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P12-budget-leak"
+    },
+    {
+      "id": "W05-R15",
+      "severity": "low",
+      "file": "apps/owner/consumer.ts",
+      "description": "outstandingRequests counts held effects, so 16 unresolved holds return busy for every later dispatch in the workspace until reconciled.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P11-outstanding-bound"
+    },
+    {
+      "id": "W05-R16",
+      "severity": "low",
+      "file": "apps/owner/index.ts; apps/owner/store.ts",
+      "description": "restoreSnapshot accepts a snapshot from another workspace, and later calls throw a TypeError. backup() deletes its destination without checking that it is not the live database (EPERM on Windows, unlink on POSIX). restoreFile does not fsync. Backups include grants, which contracts exclude, though the data is synthetic only.",
+      "status": "open",
+      "evidence": "probes/probes-out.json P16-backup-onto-live-db, P17-restore-foreign-snapshot"
+    },
+    {
+      "id": "W05-R17",
+      "severity": "low",
+      "file": "docs/zebot/execution/W05-evidence/red.txt",
+      "description": "The red transcript was recorded with Node v24.19.0 rather than the pinned v26.12.1.",
+      "status": "open"
+    },
+    {
+      "id": "W05-R18",
+      "severity": "low",
+      "file": "apps/owner/store.ts; docs/zebot/execution/W05.md",
+      "description": "The COPY-FIRST matrix change for C75 says to keep the Effect driver surface. W05 replaces the Effect layer with synchronous calls. This is recorded in rights.json and W05.md but is not marked as a deviation from the matrix.",
+      "status": "documented"
+    }
+  ],
+  "commands": [
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "exit": 0, "result": "Lockfile up to date, 6 workspace projects"},
+    {"command": "pnpm exec tsc --noEmit", "exit": 0, "result": "no errors"},
+    {"command": "node --test acceptance/W05.test.mjs", "exit": 0, "result": "23/23 pass"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "exit": 0, "result": "97/97 pass"},
+    {"command": "node tools/intake/parity.ts --order W05 --offline", "exit": 0, "result": "C14, C15, C16, C18, C35, C75 and all adaptations match; unavailable []"},
+    {"command": "node tools/intake/parity.ts --order W01 --offline", "exit": 0, "result": "unavailable []"},
+    {"command": "node tools/intake/parity.ts --order W02 --offline", "exit": 0, "result": "unavailable []"},
+    {"command": "node tools/intake/parity.ts --order W03 --offline", "exit": 0, "result": "unavailable []"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline", "exit": 0, "result": "unavailable []"},
+    {"command": "node tools/intake/index.ts check --offline", "exit": 0, "result": "profile synthetic, 5 packages including @zebot/owner, closure 4"},
+    {"command": "python -I docs/zebot/execution/check-recovery.py", "exit": 0, "result": "1080 current cases across 6 runs. Physical P1 pending."},
+    {"command": "node probes/probes.mjs <repo>", "exit": 0, "result": "Reproduced W05-R01 to R04, R06 to R08 and R11 to R16. See probes/probes-out.json."},
+    {"command": "node probes/commit-window.mjs <repo>", "exit": 0, "result": "Reproduced W05-R05: reconciliation-required after a crash between commit and witness finalization."},
+    {"command": "node probes/scale.mjs <repo> 3000", "exit": 0, "result": "Submit p95 exceeds 100 ms from about 1,500 runs (W05-R10)."},
+    {"command": "powershell -File probes/lockprobe.ps1 -Repo <repo>", "exit": 0, "result": "W02 historical digest is accepted for the current and historical lockfiles, and every other variant probed is rejected by both the Python and TypeScript checks."}
+  ],
+  "w04R10": {
+    "status": "open, partly addressed, not resolved",
+    "detail": "The owner keeps its own grants expired across restart, missing witness and clock rollback, and fails closed when continuity cannot be established. The W04 policy gate is unchanged and not integrated, so its restart-without-checkpoint behaviour remains (W05-R09). The W05 missing-checkpoint test step is vacuous. A crash after commit has no path back to an established state (W05-R05). Whole-machine restore and witness forgery are undetected (W05-R12). It must stay open until W46 provides the rollback-resistant witness and passes independent verification."
+  },
+  "preserved": {
+    "W02HistoricalDigest": "a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490 preserved; other lockfile changes still detected",
+    "priorOrders": "W01 to W04 parity and acceptance pass; candidate A remains the provisional foundation",
+    "personalData": "disabled",
+    "notices": "apps/owner/notices/T3-Code-LICENSE.txt is identical to Zain third_party/t3code/LICENSE at dac15f2 after line-ending normalization"
+  }
+}

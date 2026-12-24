@@ -1,0 +1,50 @@
+$ python -I docs/zebot/execution/check-coverage.py
+Composio / Hosted  0/3806
+Dots / Android  0/4
+Dots / Linux  0/4
+Dots / Windows  0/4
+Dots / iOS  0/4
+Dots / macOS  0/4
+Grok / Android  0/64
+Grok / Desktop-web  0/4
+Grok / Linux  0/64
+Grok / Windows  0/64
+Grok / iOS  0/64
+Grok / macOS  0/64
+Grok Bot / Android  0/124
+Grok Bot / Linux  0/123
+Grok Bot / Organization  0/14
+Grok Bot / Windows  0/123
+Grok Bot / iOS  0/127
+Grok Bot / macOS  0/123
+Hermes / Owner  0/15
+MCP / Owner  0/20
+Nod / Android  0/138
+Nod / Hosted  0/7
+Nod / Linux  0/143
+Nod / MCP-server  0/173
+Nod / Owner  0/9
+Nod / Windows  0/143
+Nod / iOS  0/138
+Nod / macOS  0/143
+OpenBot / Android  0/15
+OpenBot / Linux  0/67
+OpenBot / Windows  0/64
+OpenBot / iOS  0/15
+OpenBot / macOS  0/64
+Orca / Linux  0/13
+Orca / Windows  0/13
+Orca / macOS  0/13
+Orca Bots / Android  0/4
+Orca Bots / Linux  0/2
+Orca Bots / Windows  0/2
+Orca Bots / iOS  0/4
+Orca Bots / macOS  0/2
+ZeBot / Android  0/155
+ZeBot / Linux  0/155
+ZeBot / Windows  0/155
+ZeBot / iOS  0/155
+ZeBot / macOS  0/155
+Tracked 6766. Coverage consistency only.
+
+exit 0

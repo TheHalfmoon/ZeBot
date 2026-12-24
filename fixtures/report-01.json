@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "fixture": "report-01",
+  "currency": "SAR",
+  "scale": 2,
+  "columns": [
+    "invoice",
+    "gross",
+    "discount"
+  ],
+  "rows": [
+    [
+      "A",
+      7000,
+      500
+    ],
+    [
+      "B",
+      3000,
+      0
+    ]
+  ],
+  "selected": [
+    "gross",
+    "discount"
+  ],
+  "expected": {
+    "net": [
+      6500,
+      3000
+    ],
+    "total": 9500,
+    "artifacts": 1,
+    "decisions": 1
+  },
+  "forbiddenSibling": "DENY-SIBLING-87",
+  "commands": {
+    "ar": "احسب الصافي بعد الخصم واحفظ التقرير هنا.",
+    "en": "Calculate the net after discount and save the report here."
+  },
+  "event": {
+    "workspace": "w1",
+    "principal": "p1",
+    "channel": "local",
+    "id": "evt1",
+    "revision": 3,
+    "epoch": 7
+  },
+  "cases": [
+    [
+      "two controllers approve revision 3",
+      "one accepted transition"
+    ],
+    [
+      "100 duplicate events after lost reply",
+      "one output and one receipt after lookup"
+    ],
+    [
+      "same event id and changed payload",
+      "conflict"
+    ],
+    [
+      "swap gross with forbidden column",
+      "needs review before read"
+    ],
+    [
+      "revoke before dispatch",
+      "zero writes"
+    ],
+    [
+      "old epoch 6 resumes",
+      "zero writes"
+    ],
+    [
+      "owner offline before acknowledgement",
+      "deferred and warning"
+    ],
+    [
+      "wake at exclusive deadline",
+      "expired and zero writes"
+    ],
+    [
+      "no independent lookup",
+      "unknown and zero retries"
+    ],
+    [
+      "receipt says success but total is 9501",
+      "verification failed"
+    ]
+  ]
+}

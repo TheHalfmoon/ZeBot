@@ -1,0 +1,153 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T18:58:41.089Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T18:58:41.406Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "one-time device preview",
+      "at": "2026-12-23T18:58:43.745Z",
+      "image": "chat-first-once.png"
+    },
+    {
+      "step": "signed simulated preview",
+      "at": "2026-12-23T18:58:44.091Z",
+      "receipt": "Signed simulation passed · #1 · 6afdf5cf3e139073 · Preview sample invoice · SAR 95.00",
+      "image": "chat-first-device.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T18:58:46.401Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T18:58:46.458Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-23T18:58:51.684Z",
+      "partial": "Tok",
+      "firstTextMs": 2944,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-23T18:58:51.696Z",
+      "prompt": "What is the capital of Japan? Reply with the city followed by the code 528081. One line only.",
+      "answer": "Tokyo, 528081",
+      "interrupted": false,
+      "firstTextMs": 2944,
+      "elapsedMs": 5236,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-23T18:58:52.182Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "528081",
+      "interrupted": false,
+      "firstTextMs": 292,
+      "elapsedMs": 482,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-23T18:58:54.263Z",
+      "expectedCapital": "Tokyo",
+      "expectedCode": 528081,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T18:58:54.304Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-23T18:58:59.669Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "السماء صابراً.",
+      "interrupted": false,
+      "firstTextMs": 5081,
+      "elapsedMs": 5364,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-23T18:59:01.634Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T18:59:01.639Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-23T18:59:03.974Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-23T18:59:04.022Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-23T18:59:04.394Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1,",
+      "interrupted": true,
+      "firstTextMs": 324,
+      "elapsedMs": 371,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-23T18:59:06.341Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-23T18:59:10.870Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1, One\n2, Two\n3, Three\n4, Four\n5, Five\n6, Six\n7, Seven\n8, Eight\n9, Nine\n10, Ten\n11, Eleven\n12, Twelve\n13, Thirteen\n14, Fourteen\n15, Fifteen\n16, Sixteen\n17, Seventeen\n18, Eighteen\n19, Nineteen\n20, Twenty\n21, Twenty-One\n22, Twenty-Two\n23, Twenty-Three\n24, Twenty-Four\n25, Twenty-Five",
+      "interrupted": false,
+      "firstTextMs": 143,
+      "elapsedMs": 4528,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-23T18:59:12.836Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T18:59:12.837Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "2d340ddc26548ca1d355b0aaf411cd0736064d76499f776db5acc16042c73297"
+}

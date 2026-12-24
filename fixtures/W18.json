@@ -1,0 +1,13 @@
+{
+  "project": "checkoutA",
+  "other": "checkoutB",
+  "thread": "original",
+  "coordinator": {"role":"Coding coordinator","profile":"coding","context":"isolated"},
+  "instruction": "ZeBot, fix the failing checkout test",
+  "explain": "Why is the checkout test failing?",
+  "file": "checkout.json",
+  "before": "{\"discount\":\"add\"}\n",
+  "after": "{\"discount\":\"subtract\"}\n",
+  "dirty": "private uncommitted work",
+  "sentinel": "meeting-only-sentinel"
+}

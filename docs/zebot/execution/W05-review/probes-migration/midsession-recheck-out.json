@@ -1,0 +1,1 @@
+{"dispatch":{"sent":false,"outcome":"reconciliation-required","error":{"code":"UNAVAILABLE"}},"sends":0,"effectState":"reserved","reservation":"held","outboxRows":1,"afterWitnessRestored":{"continuity":"established","reason":"","effect":"reserved"},"redispatchAfterRestore":{"sent":true,"outcome":"unknown"},"sendsAfterRestore":1}

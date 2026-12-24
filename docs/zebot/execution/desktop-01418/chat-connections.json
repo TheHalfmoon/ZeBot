@@ -1,0 +1,62 @@
+{
+  "phase": "connections",
+  "started": "2026-12-23T18:56:37.444Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T18:56:37.808Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "document discussion persisted",
+      "at": "2026-12-23T18:56:37.811Z"
+    },
+    {
+      "step": "council result persisted",
+      "at": "2026-12-23T18:56:40.159Z",
+      "image": "chat-connections-council-recovered.png"
+    },
+    {
+      "step": "failure",
+      "at": "2026-12-23T18:57:16.554Z",
+      "image": "chat-connections-failure.png",
+      "state": {
+        "narrow": false,
+        "sideHidden": false,
+        "botNames": "ZZeAAtlas",
+        "posts": "You → @AtlasNotebook section 1.Ask this assistant privatelyYou → @AtlasNotebook section 2.Ask this assistant privatelyYou → @AtlasNotebook section 3.Ask this assistant privatelyYou → @AtlasNotebook section 4.Ask this assistant privatelyYou → @AtlasNotebook section 5.Ask this assistant privatelyYou → @AtlasNotebook section 6.Ask this assistant privatelyYou → @AtlasNotebook section 7.Ask this assistant privatelyYou → @AtlasNotebook section 8.Ask this assistant privatelyYou → @AtlasNotebook section 9.Ask this assistant privatelyYou → @AtlasNotebook section 10.Ask this assistant privatelyYou → @AtlasNotebook section 11.Ask this assistant privatelyYou → @AtlasNotebook section 12.Ask this assistant privatelyYou → @AtlasNotebook section 13.Ask this assistant privatelyYou → @AtlasNotebook section 14.Ask this assistant privatelyYou → @AtlasNotebook section 15.Ask this assistant privatelyYou → @AtlasNotebook section 16.Ask this assistant privatelyYou → @AtlasNotebook section 17.Ask this assistant privatelyYou → @AtlasNotebook section 18.Ask this assistant privatelyYou → @AtlasNotebook section 19.Ask this assistant privatelyYou → @AtlasNotebook section 20.Ask this assistant privatelyYou → @AtlasNotebook section 21.Ask this assistant privatelyYou → @AtlasNotebook section 22.Ask this assistant privatelyYou → @AtlasNotebook section 23.Ask this assistant privatelyYou → @AtlasNotebook section 24.Ask this assistant privatelyYou → @AtlasNotebook section 25.Ask this assistant privatelyYou → @AtlasNotebook section 26.Ask this assistant privatelyYou → @AtlasNotebook section 27.Ask this assistant privatelyYou → @AtlasNotebook section 28.Ask this assistant privatelyYou → @AtlasNotebook section 29.Ask this assistant privatelyYou → @AtlasNotebook section 30.Ask this assistant privatelyYou → @AtlasNotebook section 31.Ask this assistant privatelyYou → @AtlasNotebook section 32.Ask this assistant privatelyYou → @AtlasNotebook section 33.Ask this assistant privatelyYou → @AtlasNotebook section 34.Ask this assistant privatelyYou → @AtlasNotebook section 35.Ask this assistant privatelyYou → @AtlasNotebook section 36.Ask this assistant privatelyYou → @AtlasNotebook section 37.Ask this assistant privatelyYou → @AtlasNotebook section 38.Ask this assistant privatelyYou → @AtlasNotebook section 39.Ask this assistant privatelyYou → @AtlasNotebook section 40.Ask this assistant privatelyYou → @AtlasNotebook section 41.Ask this assistant privatelyYou → @AtlasNotebook section 42.Ask this assistant privatelyYou → @AtlasNotebook section 43.Ask this assistant privatelyYou → @AtlasNotebook section 44.Ask this assistant privatelyYou → @AtlasNotebook section 45.Ask this assistant privatelyYou → @AtlasNotebook section 46.Ask this assistant privatelyYou → @AtlasNotebook section 47.Ask this assistant privatelyYou → @AtlasNotebook section 48.Ask this assistant privatelyYou → @AtlasNotebook section 49.Ask this assistant privatelyYou → @AtlasNotebook section 50.Ask this assistant privately",
+        "messageStatus": "Page 1 · Select up to 16 messages for this task.",
+        "rosterReady": false,
+        "teams": "Weekly reviewersEditRemove",
+        "savedNotice": "Team loaded. Check the current task and recipients before starting.",
+        "library": "",
+        "task": "",
+        "previewReady": false,
+        "ready": true,
+        "title": "report-01.json · SAR Invoice | Gross | Discount A | 70.00 | 5.00",
+        "model": "Ollama · 11435 · qwen2.5-coder:1.5b",
+        "lang": "en",
+        "dir": "ltr",
+        "stream": null,
+        "error": "",
+        "count": 4,
+        "threads": 6,
+        "scanned": false,
+        "apply": false,
+        "dialog": true,
+        "team": "false",
+        "teamRev": "1",
+        "recover": false,
+        "answer": "The correct total, considering the invoice lines list 17 units and 25 units, and assuming the memo claims 45 units, is 107 units. The memo is contradictory because it claims 45 units but the invoice only mentions 17 and 25 units.",
+        "recent": 0,
+        "strategy": "team",
+        "canStart": false,
+        "editable": false,
+        "documentReady": false
+      }
+    }
+  ],
+  "completed": false,
+  "failure": "Timeout during addressed message recovered"
+}

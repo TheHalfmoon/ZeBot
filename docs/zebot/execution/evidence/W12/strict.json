@@ -1,0 +1,32 @@
+{
+  "order": "W12",
+  "sourcePins": [
+    "C23",
+    "C31",
+    "C32",
+    "C53"
+  ],
+  "localBlobMatches": [
+    "C23",
+    "C31",
+    "C32",
+    "C53",
+    "AD",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "AD",
+    "AD",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "ZB",
+    "R035"
+  ],
+  "unavailable": [],
+  "imports": 7
+}

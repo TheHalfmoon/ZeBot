@@ -1,0 +1,6 @@
+{
+  "phase": "first",
+  "completed": false,
+  "failure": "Local Ollama unavailable",
+  "lastStep": "failure"
+}

@@ -1,0 +1,172 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-24T09:37:15.627Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T09:37:15.981Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "one-time device preview",
+      "at": "2026-12-24T09:37:18.298Z",
+      "image": "chat-first-once.png"
+    },
+    {
+      "step": "signed simulated preview",
+      "at": "2026-12-24T09:37:20.638Z",
+      "receipt": "Signed simulation passed · #1 · 8c68f0ea3b557d06 · Preview sample invoice · SAR 95.00",
+      "image": "chat-first-device.png"
+    },
+    {
+      "step": "counter confirmation and cancellation",
+      "at": "2026-12-24T09:37:23.032Z",
+      "image": "chat-first-counter.png"
+    },
+    {
+      "step": "same-name replacement has new identity and no grants",
+      "at": "2026-12-24T09:37:23.139Z"
+    },
+    {
+      "step": "two simulated targets reviewed",
+      "at": "2026-12-24T09:37:25.433Z",
+      "image": "chat-first-batch-review.png"
+    },
+    {
+      "step": "each selected counter incremented once",
+      "at": "2026-12-24T09:37:25.736Z",
+      "image": "chat-first-batch-result.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-24T09:37:26.831Z",
+      "provider": "ollama-local",
+      "info": "Selected · Ollama · 11435 · llama3.2:3b",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-24T09:37:26.882Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "streaming",
+      "at": "2026-12-24T09:37:30.245Z",
+      "partial": "Paris",
+      "firstTextMs": 1138,
+      "image": "chat-first-stream.png"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-24T09:37:30.246Z",
+      "prompt": "What is the capital of France? Reply with the city followed by the code 365827. One line only.",
+      "answer": "Paris, 365827",
+      "interrupted": false,
+      "firstTextMs": 1138,
+      "elapsedMs": 3362,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "follow-up",
+      "at": "2026-12-24T09:37:30.825Z",
+      "prompt": "What was the code in my previous question? Reply with only the six digits.",
+      "answer": "365827",
+      "interrupted": false,
+      "firstTextMs": 337,
+      "elapsedMs": 568,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "response checks",
+      "at": "2026-12-24T09:37:32.849Z",
+      "expectedCapital": "Paris",
+      "expectedCode": 365827,
+      "mentionsCapital": true,
+      "includesCode": true,
+      "recallsCode": true,
+      "image": "chat-first-english.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T09:37:32.903Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "Arabic response",
+      "at": "2026-12-24T09:37:33.878Z",
+      "prompt": "أجب بالعربية فقط. ما لون السماء في يوم صافٍ؟ اكتب جملة واحدة.",
+      "answer": "السماء في يوم صافٍ هي الأخضر.",
+      "interrupted": false,
+      "firstTextMs": 458,
+      "elapsedMs": 972,
+      "observedStreaming": true,
+      "threads": 1
+    },
+    {
+      "step": "Arabic script",
+      "at": "2026-12-24T09:37:35.199Z",
+      "observed": true,
+      "image": "chat-first-arabic.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-24T09:37:35.205Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "new conversation",
+      "at": "2026-12-24T09:37:37.556Z",
+      "image": "chat-first-new.png"
+    },
+    {
+      "step": "returned to original",
+      "at": "2026-12-24T09:37:37.601Z"
+    },
+    {
+      "step": "stop",
+      "at": "2026-12-24T09:37:38.017Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1,",
+      "interrupted": true,
+      "firstTextMs": 366,
+      "elapsedMs": 415,
+      "observedStreaming": true,
+      "threads": 2
+    },
+    {
+      "step": "interrupted transcript",
+      "at": "2026-12-24T09:37:39.909Z",
+      "image": "chat-first-stopped.png"
+    },
+    {
+      "step": "regenerate",
+      "at": "2026-12-24T09:37:45.230Z",
+      "prompt": "List the numbers 1 to 25, each followed by its English spelling. One number per line.",
+      "answer": "1, one\n2, two\n3, three\n4, four\n5, five\n6, six\n7, seven\n8, eight\n9, nine\n10, ten\n11, eleven\n12, twelve\n13, thirteen\n14, fourteen\n15, fifteen\n16, sixteen\n17, seventeen\n18, eighteen\n19, nineteen\n20, twenty\n21, twenty-one\n22, twenty-two\n23, twenty-three\n24, twenty-four\n25, twenty-five",
+      "interrupted": false,
+      "firstTextMs": 177,
+      "elapsedMs": 5319,
+      "observedStreaming": true,
+      "threads": 3
+    },
+    {
+      "step": "retry branch",
+      "at": "2026-12-24T09:37:47.384Z",
+      "image": "chat-first-regenerated.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-24T09:37:47.385Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "c2710287497a88b0cd8eb529fb26bf52ba835eeae8baf43261aae562d7eb2c4d"
+}

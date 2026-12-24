@@ -1,0 +1,159 @@
+{
+  "order": "W05",
+  "title": "Durable owner and journal",
+  "gate": "recovery",
+  "review": "restore review after the locking review",
+  "decision": "pass with findings",
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "independent": true,
+  "date": "2026-12-21",
+  "branch": "codex/zebot-engineering",
+  "baseCommit": "6c076a06075228f577417c524099b4ef3f4d1744",
+  "treeState": "uncommitted W05 changes, including the changes listed in W05.md under 'Changes after the locking review'; 269 modified or untracked files outside the review outputs had identical SHA-256 digests before and after the review (probes-restore/tree-before.sha256)",
+  "decisionReasons": [
+    "Every required acceptance case passed: node --test acceptance/W05.test.mjs passed 47 of 47 in 7 of 7 full runs (3 plain, 2 with --expose-gc, 2 with a full GC every 200 ms in every process including the AW05 holder), and node --test \"acceptance/*.test.mjs\" passed 121 of 121.",
+    "W05-R47 is resolved for the live path, its aliases (case, slashes, dot segments, 8.3 short name, directory junction), the -wal and -shm files and the working files; hard links remain (W05-R50).",
+    "W05-R48 is resolved: interruption at eight points, including two torn replacements, recovers at the next start with 0 sends and stays quarantined on later restarts after a crash during or after the replacement; three of four double failures quarantine, keep the saved copy and the marker, and release the locks on close; successful restores stay quarantined. Residuals are W05-R51 to W05-R53.",
+    "W05-R49 is resolved: the holder collects inside its own process (20 of 20 holder rounds refused at 0, 1.5 and 5 s), and the new cleanup pattern fails in 2.3 s instead of hanging.",
+    "No critical, high or medium defect remains open. The new findings W05-R50 to W05-R53 are low: each fails closed and sends nothing."
+  ],
+  "toolchain": {"node": "v26.12.1", "pnpm": "12.14.0", "python": "3.14.7", "strictSourceEnvironment": true, "ZEBOT_REQUIRE_SOURCE": "1", "duplicatePathEntries": 0},
+  "commands": [
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "exit": 0, "result": "lockfile up to date"},
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile", "exit": 0, "result": "lockfile up to date"},
+    {"command": "pnpm exec tsc --noEmit", "exit": 0, "result": "no errors"},
+    {"command": "node --test acceptance/W05.test.mjs", "runs": 3, "exits": [0, 0, 0], "result": "47 tests, 47 pass, 0 fail each"},
+    {"command": "node --expose-gc --test acceptance/W05.test.mjs", "runs": 2, "exits": [0, 0], "result": "47 tests, 47 pass, 0 fail each"},
+    {"command": "NODE_OPTIONS=\"--expose-gc --import=<probes-restore/gc-preload.mjs>\" node --test acceptance/W05.test.mjs", "runs": 2, "exits": [0, 0], "result": "47 tests, 47 pass, 0 fail each; full GC every 200 ms in every process including the AW05 holder"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "exit": 0, "result": "121 tests, 121 pass, 0 fail"},
+    {"command": "node tools/intake/parity.ts --order W01..W05 --offline", "exit": 1, "result": "unsupported parity scope; the range form is not a supported argument, as in all earlier reviews"},
+    {"command": "node tools/intake/parity.ts --order W01 --offline", "exit": 0, "result": "3 pins, 8 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W02 --offline", "exit": 0, "result": "13 pins, 18 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W03 --offline", "exit": 0, "result": "4 pins, 9 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline", "exit": 0, "result": "3 pins, 8 local matches, 0 unavailable"},
+    {"command": "node tools/intake/parity.ts --order W05 --offline", "exit": 0, "result": "C14, C15, C16, C18, C35, C75 matched; 11 local matches, 0 unavailable"},
+    {"command": "node tools/intake/index.ts check --offline", "exit": 0, "result": "profile synthetic, 5 packages, closure 4"},
+    {"command": "python -I docs/zebot/execution/check-recovery.py", "exit": 0, "result": "1080 current cases across 6 runs. Physical P1 pending."},
+    {"command": "node tools/intake/compose.ts --check", "exit": 0, "result": "4 checks pass, including that importing the composition started no service, listener or timer"},
+    {"command": "node tools/intake/compose.ts --check --seed changed-allowlist", "exit": 1, "result": "rejected: ineligible feature @zebot/policy"},
+    {"command": "node tools/intake/compose.ts --check --seed cycle", "exit": 1, "result": "rejected: cyclic dependency @zebot/contracts"},
+    {"command": "node tools/intake/compose.ts --check --seed stale-output", "exit": 1, "result": "rejected: does not match the digest pinned"},
+    {"command": "node tools/intake/compose.ts --check --seed unknown-seed", "exit": 1, "result": "rejected: unknown seed"},
+    {"command": "node tools/intake/compose.ts", "exit": 2, "result": "usage message"},
+    {"command": "node tools/intake/compose.ts --check --bogus", "exit": 2, "result": "unsupported arguments"},
+    {"command": "node tools/intake/compose.ts --bogus", "exit": 2, "result": "unsupported arguments"},
+    {"command": "node tools/intake/compose.ts --check --seed", "exit": 2, "result": "unsupported arguments: --seed"}
+  ],
+  "totals": {"w05FullRuns": 7, "w05TestExecutions": 329, "w05Failures": 0, "allAcceptanceTests": 121, "allAcceptanceFailures": 0},
+  "digests": {"pnpm-lock.yaml": "c05e5cb965311537536bfc116059056b025e5de8264b915da842e2e213d9e0ec", "features.generated.ts": "92c94278c7448a4150d0b0359549be06ab87678eb377a59a4b9f3c91e1880078", "matchPins": true},
+  "probeRuns": [
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-restore/restore-new.mjs . R1", "exit": 0, "output": "restore-new-R1-out.json", "result": "refused with inbox 2, continuity, files and reopen unchanged: live path, upper case, forward slashes, dot segments, 8.3 short name, -wal, -shm, -WAL, directory junction, .restore-* and .previous-* working files, a .previous-* file through a junction; file symlink not creatable (EPERM); hard link restored, inbox 2 to 1, quarantined (W05-R50)"},
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-restore/restore-new.mjs . R2", "exit": 0, "output": "restore-new-R2-out.json", "result": "8 crash points: staged and previous established and untouched; marker, torn-half, torn-mixed quarantined and recovered (inbox 2, eff-2 held); replaced, reopening, before-cleanup quarantined with the snapshot; 0 sends after restart; later restarts keep the state; torn cases leave the saved copy's -wal and -shm until the following start; a next start that stops after removing restore-state.json leads to established later starts (W05-R51)"},
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-restore/restore-new.mjs . R3", "exit": 0, "output": "restore-new-R3-out.json", "result": "both reopens fail, reopen then copy-back fail, torn then copy-back fail: reconciliation-required, saved copy and marker kept, dispatch and submit throw with 0 sends, new process refused while open, close releases, recovery quarantined; previous-copy failure then reopen failure: continuity established with dispatch allowed while the store is closed, 0 sends (W05-R52)"},
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-restore/restore-new.mjs . R4", "exit": 0, "output": "restore-new-R4-out.json", "result": "older snapshot quarantined in memory and after two reopens, no leftovers; snapshot equal to the live authority state quarantined in memory and established after restart"},
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-restore/restore-new.mjs . R5", "exit": 0, "output": "restore-new-R5-out.json", "result": "torn replacement with a damaged saved copy: start fails closed with 'operator recovery is required' and keeps all files; the documented hand recovery fails with the same error (W05-R53)"},
+    {"command": "node docs/zebot/execution/W05-review/probes-restore/holder-gc.mjs . 5", "exit": 0, "output": "holder-gc-out.json", "result": "mainHold, mainHoldExposeGcAsInTest, mainHoldForcedGc, retainingHolderForcedGc: 20 of 20 refused right after holding, at 1.5 s and at 5 s; opened after kill in 20 of 20"},
+    {"command": "node --test docs/zebot/execution/W05-review/probes-restore/early-exit-new-pattern.test.mjs", "exit": 1, "output": "early-exit-new-pattern-out.txt", "result": "both tests fail as expected ('holder exited', 'holder did not report holding') in 2.3 s; no hang"},
+    {"command": "node --expose-gc --test docs/zebot/execution/W05-review/probes-restore/gc-visible.test.mjs", "exit": 0, "output": "gc-visible-out.txt", "result": "the test process has gc, a spawned child without its own flag does not"},
+    {"command": "node --expose-gc docs/zebot/execution/W05-review/probes-restore/<crash-matrix|closing-crash|observer-trace|migration-new|id-collision|closing-new|probes-recheck|followup-recheck|commit-window-recheck|midsession-recheck|final-recheck|recheck-new|confirm-new|locking-new|live-path-restore|double-fault-restore>.mjs .", "exit": 0, "output": "probe-runs.txt and each *-out.json", "result": "all exit 0"},
+    {"command": "node docs/zebot/execution/W05-review/probes-restore/durability-timing.mjs .", "exit": 0, "output": "durability-timing-out.json", "result": "200 samples: median 8.9 ms, p95 12.2 ms, maximum 15.7 ms, reopen 93 ms"},
+    {"command": "node docs/zebot/execution/W05-review/probes-restore/compare-outputs.mjs .", "exit": 0, "output": "compare-outputs-out.json", "result": "identical to probes-locking: crash-matrix (62 entries, 0 violations), closing-crash (20 entries, 0 violations), observer-trace, migration-new, id-collision, probes-recheck, followup-recheck, commit-window-recheck, midsession-recheck, final-recheck; temporary names only: closing-new 1, recheck-new 4, confirm-new 1 lines; behaviour changed as claimed: locking-new, live-path-restore, double-fault-restore; timing only: durability-timing"},
+    {"command": "node docs/zebot/execution/W05-review/probes-restore/diff-keys.mjs . locking-new", "exit": 0, "result": "differences only in L3-restore/snapshotIsLiveDatabase (now refused by the new guard) and L5-restore-crash torn, replaced and reopening (torn now recovers; reason 'restoration was interrupted'; marker among the files left)"}
+  ],
+  "claimedChanges": {
+    "W05-R47": {"status": "resolved except hard links", "evidence": "R1: refusal of the live path and its aliases, -wal, -shm and working files with no data, continuity or file change; live-path-restore and locking-new now refused", "residual": ["W05-R50"]},
+    "W05-R48": {"status": "resolved", "evidence": "R2: 8 crash points recover at the next start with 0 sends; crashes from the marker onwards stay quarantined on later restarts; torn replacements put the saved copy back. R3: three double failures quarantine, keep the saved copy and the marker, and release the locks on close. R4: successful restores stay quarantined. double-fault-restore and locking-new L5 changed as claimed.", "residual": ["W05-R51", "W05-R52", "W05-R53"]},
+    "W05-R49": {"status": "resolved", "evidence": "main.ts hold calls gc() before 'holding' and every 200 ms; AW05 spawns it with --expose-gc; 20 of 20 holder rounds refused at 0, 1.5 and 5 s; the copied cleanup pattern fails in 2.3 s for an early exit and a silent holder"}
+  },
+  "findings": [
+    {"id": "W05-R47", "severity": "low", "status": "resolved except hard links", "title": "restoreSnapshot no longer refuses the live database path", "residual": ["W05-R50"]},
+    {"id": "W05-R48", "severity": "low", "status": "resolved", "title": "Crashes and double failures inside restoreSnapshot are not cleaned up or documented, and a double failure leaves the profile locked", "residual": ["W05-R51", "W05-R52", "W05-R53"]},
+    {"id": "W05-R49", "severity": "low", "status": "resolved", "title": "AW05 does not force GC in the holder and hangs if the holder exits before 'holding'"},
+    {
+      "id": "W05-R50", "severity": "low", "status": "open",
+      "title": "A hard link to the live database is still restored over it",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-restore/restore-new-R1-out.json (hardLink)"],
+      "detail": "The guard at lines 1170 to 1179 compares resolved path strings. realpathSync.native resolves junctions and short names but not hard links, so restoreSnapshot(<hard link to the live database>) stages the link's main file, which lacks a WAL-only commit. The restore succeeded: inbox 2 to 1, the saved copy deleted, quarantined in memory and after reopen. Needs admission stopped and an operator passing a link; fails closed with 0 sends. File symbolic links could not be created without elevation (EPERM) and are untested.",
+      "fix": "Compare file identity (statSync with bigint dev and ino) of the snapshot with the live database, -wal and -shm, or refuse a snapshot whose link count is above 1; test or document file symbolic links."
+    },
+    {
+      "id": "W05-R51", "severity": "low", "status": "open",
+      "title": "The next start can lose the interruption record, and it leaves the saved copy's WAL and SHM files",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-restore/restore-new-R2-out.json (nextStartCrashAfterMarkerRemoval, torn-half, torn-mixed)", "probes-restore/restore-new-R3-out.json (tornReplacementThenCopyBackFails)"],
+      "detail": "recoverInterruptedRestore removes restore-state.json (line 224) before openOwner writes restore-interrupted-<profile>.json (lines 551 to 553, after new Store, recoverInternal and checkContinuity). A start that stopped right after removing the marker led to established third and fourth starts. The recovered database was the state before the restore and matched the witness, eff-2 stayed held, and nothing was sent, but later restarts no longer require reconciliation. Leftovers are listed before readableDatabase opens the saved copy, so the copy's -wal and -shm files created by that open remain until the following start.",
+      "fix": "Write and fsync the witness marker before removing restore-state.json; remove the saved copy with removeDatabaseFiles or list leftovers after probing."
+    },
+    {
+      "id": "W05-R52", "severity": "low", "status": "open",
+      "title": "One double-failure path still reports established",
+      "files": ["apps/owner/index.ts", "docs/zebot/execution/W05.md"],
+      "evidence": ["probes-restore/restore-new-R3-out.json (previousCopyFailsThenReopenFails)"],
+      "detail": "When copying the live database to the saved copy fails (line 1201) and the reopen in that catch block (line 1203) also fails, storeUnavailable is not set. continuity() reports established with dispatchAllowed true while the store is closed; dispatch and submit throw 'database is not open', 0 sends. The staged file remains until the next start, which opens established with the unreplaced live database. W05.md says continuity() reports reconciliation when the owner cannot reopen after a failed restoration.",
+      "fix": "In that catch block, set storeUnavailable and quarantine when the reopen fails."
+    },
+    {
+      "id": "W05-R53", "severity": "low", "status": "open",
+      "title": "The hand-recovery procedure and the evidence are out of date",
+      "files": ["docs/zebot/execution/W05.md", "docs/zebot/execution/W05-evidence/"],
+      "evidence": ["probes-restore/restore-new-R5-out.json", "W05-evidence/w05-test.txt (42 tests)", "W05-evidence/acceptance.txt (116 tests)"],
+      "detail": "The procedure for 'no readable previous copy exists' copies the saved copy, which is unreadable in exactly that case, and does not remove restore-state.json; following it, the next start fails with the same error. W05-evidence was last written at 22:25, before the changes after the migration and locking reviews, and records 42 W05 and 116 acceptance tests against 47 and 121 now.",
+      "fix": "Name a usable source (another backup, or the staged <database>.restore-*.sqlite snapshot), say to remove restore-state.json and that the owner then requires reconciliation; regenerate the evidence from the current tree."
+    }
+  ],
+  "earlierFindings": {
+    "W05-R01": {"status": "resolved"}, "W05-R02": {"status": "resolved"}, "W05-R03": {"status": "resolved"}, "W05-R04": {"status": "resolved"},
+    "W05-R05": {"status": "resolved"}, "W05-R06": {"status": "resolved"}, "W05-R07": {"status": "resolved"}, "W05-R08": {"status": "resolved"},
+    "W05-R09": {"status": "resolved"}, "W05-R10": {"status": "resolved"}, "W05-R11": {"status": "resolved"},
+    "W05-R12": {"status": "open, assigned to W46", "evidence": "P8 2 sends after restoring database and witness together; P9 forged witness accepted; unchanged"},
+    "W05-R13": {"status": "resolved"}, "W05-R14": {"status": "resolved"}, "W05-R15": {"status": "resolved"}, "W05-R16": {"status": "resolved"},
+    "W05-R17": {"status": "resolved by documentation"}, "W05-R18": {"status": "resolved by documentation"},
+    "W05-R19": {"status": "resolved"}, "W05-R20": {"status": "resolved"}, "W05-R21": {"status": "resolved"}, "W05-R22": {"status": "resolved"},
+    "W05-R23": {"status": "resolved"}, "W05-R24": {"status": "resolved"}, "W05-R25": {"status": "resolved"}, "W05-R26": {"status": "resolved"},
+    "W05-R27": {"status": "resolved"}, "W05-R28": {"status": "resolved"}, "W05-R29": {"status": "resolved"}, "W05-R30": {"status": "resolved"},
+    "W05-R31": {"status": "resolved"},
+    "W05-R32": {"status": "resolved for the synthetic layer", "note": "binding approval to an authenticated W04 identity remains a prerequisite for personal or live use"},
+    "W05-R33": {"status": "resolved"}, "W05-R34": {"status": "resolved"}, "W05-R35": {"status": "resolved"}, "W05-R36": {"status": "resolved"},
+    "W05-R37": {"status": "resolved"}, "W05-R38": {"status": "resolved"}, "W05-R39": {"status": "resolved"}, "W05-R40": {"status": "resolved"},
+    "W05-R41": {"status": "resolved"}, "W05-R42": {"status": "resolved"}, "W05-R43": {"status": "resolved"}, "W05-R44": {"status": "resolved"},
+    "W05-R45": {"status": "resolved"}, "W05-R46": {"status": "resolved"}
+  },
+  "requiredCases": {
+    "crashBeforeCommit": "pass",
+    "crashAfterCommit": "pass, including crash between database commit and witness finalization",
+    "crashAfterDispatch": "pass, held, unknown, never resent (AW05, observer trace, R2)",
+    "lostAcknowledgement": "pass",
+    "missingReceipt": "pass",
+    "concurrentOwnership": "pass: 7 of 7 full runs; 20 of 20 holder rounds including GC inside the holder; in-process refusal; shared-witness database copy refused; profile held during a double failure until close",
+    "repeatedDelivery": "pass: retries return the committed run; different digest returns CONFLICT",
+    "clockRollback": "pass",
+    "expiredGrants": "pass",
+    "corruptedCheckpoints": "pass, fail-closed",
+    "revokedSessions": "pass",
+    "incompatibleDatabaseVersions": "pass: version 3 databases and snapshots refused; version 0 snapshots refused",
+    "interruptedMigrations": "pass: from version 0 (acceptance) and version 1 (M2 injected fault and four kill points)",
+    "restorationFromOldBackups": "pass: quarantined in memory and after reopen; failed restores leave the live database unchanged; interrupted restores recover at every tested point and stay quarantined; residuals W05-R50 to W05-R53",
+    "replay100": "pass: observer trace 100 replays, 0 replay sends, 1 send in total; M1 0 further sends over 100 replays; L4 100 colliding replays CONFLICT and 100 fresh replays 0 further sends",
+    "personalDataDisabled": "pass: toolchains.json personalData.enabled false, requires a qualified encrypted driver and WAL/restore proof"
+  },
+  "documentation": {
+    "accurate": ["W05.md 'Changes after the locking review' for W05-R47 (except that hard links are not covered), W05-R48 and W05-R49"],
+    "incomplete": ["the hand-recovery procedure for 'no readable previous copy exists' does not work as written (W05-R53)", "W05-evidence predates the changes after the migration and locking reviews (W05-R53)", "W05.md says continuity() reports reconciliation after any failed reopen; one path still reports established (W05-R52)"]
+  },
+  "provenance": {"parityW05": "C14, C15, C16, C18, C35, C75 blobs matched under strict sources, 0 unavailable"},
+  "W04-R10": {
+    "status": "open, not fully resolved",
+    "holds": ["expiry survives restart, missing checkpoint and clock rollback", "a missing, damaged or invalid witness or key fails closed", "old backups, including version 1 snapshots and interrupted restores, are quarantined", "revocations persist through the single policy gate", "a reserved compensation is not sent after the original grant is revoked or past its expiry", "a cancelled compensation that was never sent cannot lead to a second send"],
+    "open": ["W05-R12 whole-machine restore and adjacent-key forgery (W46); the interruption marker beside the witness must also be covered by W46"],
+    "closeCondition": "W04-R10 remains open until the W46 obligations are independently verified"
+  },
+  "W05-R12": {"status": "open", "assignedTo": "W46"},
+  "personalData": {"enabled": false},
+  "artifacts": [
+    "docs/zebot/execution/W05-review/independent-review-restore.md",
+    "docs/zebot/execution/W05-review/independent-review-restore.json",
+    "docs/zebot/execution/W05-review/probes-restore/"
+  ],
+  "modifiedByReview": "only the restore review files and probes-restore/; no implementation, test, fixture, lockfile, intake, documentation, evidence or earlier review file was changed"
+}

@@ -1,0 +1,147 @@
+{
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "order": "W04",
+  "base": "90df0c350a8bed4de1c7c87696db65041fd0ed1a",
+  "branch": "codex/zebot-engineering",
+  "reviewedAt": "2026-12-21",
+  "decision": "fail",
+  "summary": "All seven verification commands pass. W04 is 11/11, the full acceptance suite is 67/67, and strict parity matches C19, C23 and C26. The tested cases hold: stolen handle, sibling bot, shared name, changed subject, revoked epoch, expired grant and locked profile or key are denied with zero observer transport calls. Delegation reservations cannot exceed the cap, expiry survives clock rewind and checkpoint restart, and logs and denials carry no identifiers. Provenance is clean. The order fails on two authorization defects found by reviewer probes. First, a principal that holds only a delegation grant can delegate to itself and gain effect/dispatch authority it was never granted. Second, a scheduled occurrence is not bound to a workspace. After its workspace epoch is revoked, the old owner can still run it if any other workspace has the same epoch number.",
+  "unresolvedCriticalFindings": [
+    {
+      "id": "W04-R01",
+      "severity": "critical",
+      "file": "packages/policy/grants.ts (GrantBook.reserve); packages/policy/index.ts (delegate); docs/zebot/execution/W04.md",
+      "description": "Delegation is not limited to the parent's own authority. reserve() checks the scope, the native ceiling and that the child capability is not 'delegation'. It does not check that the parent principal holds an active grant for the child capability and operation, and it does not refuse a child ID equal to the parent principal. Reproduced: with the fixture reduced to grant-alpha-delegate only, dispatch with grant-alpha-dispatch is DENIED. delegate(child 'principal-alpha', capability 'effect', operation 'dispatch') then succeeds. The minted grant 'delegated-grant-alpha-delegate-principal-alpha' passes dispatch() and the observer records 'dispatch:scope-alpha:principal-alpha'. A delegation/reserve grant therefore works as a wildcard for every ceiling capability in its scope, including self-issued effect authority. This contradicts deny-by-default, PB23 'forbid lateral grant', product.md ('The parent grants a subset of its own envelope') and contracts.md ('Intersect membership, user, task, delegation chain, tool ... Denial anywhere wins'). W04.md states that delegation gives a child a subset, which is not accurate for capabilities. Remedy: require the parent principal to hold an active, current-epoch, unexpired grant for the same capability, operation and scope, and bound the child expiry to it. Refuse self-delegation, and require the child to be an enrolled principal bound to the same workspace. Add acceptance cases for each."
+    },
+    {
+      "id": "W04-R02",
+      "severity": "critical",
+      "file": "packages/policy/index.ts (arm, runOccurrence)",
+      "description": "Scheduled-occurrence authority is not bound to a workspace, so a revoked epoch does not stop a prior owner. Occurrences have no workspace field. arm() accepts an epoch equal to the hard-coded epochOf('ws-team') or to any workspace's current epoch. runOccurrence() accepts the owner when the presented epoch equals any workspace's current epoch. Reproduced: with a second workspace ws-other at epoch 7, an occurrence was armed at epoch 7 and revokeEpoch('ws-team') moved ws-team to 8. runOccurrence with epoch '7' and the old owner key then returned executed true, and the observer recorded 'occurrence:schedule-1:owner-key-current'. The single-workspace control correctly returns STALE. Epochs are small integers, so collisions between workspaces are expected. This defeats PE13 ('no prior owner can run it') and the revoked-epoch requirement for scheduled work. The literal 'ws-team' is a fixture identifier embedded in production code. Remedy: record the owning workspace on the occurrence from an authenticated arm request, compare only against epochOf(occurrence.workspace), remove the hard-coded workspace, and add a multi-workspace test."
+    }
+  ],
+  "noncriticalFindings": [
+    {
+      "id": "W04-R03",
+      "severity": "high",
+      "file": "packages/policy/index.ts (arm, runOccurrence, rollback)",
+      "description": "The scheduled path bypasses session, grant and bridge state. arm() and runOccurrence() take no authenticated request and check no grant; any holder of the gate object can arm with any ownerKey string. After rollback(), which reports bridgeEnabled false, runOccurrence still executed and called the transport, and a new arm() was accepted (reproduced). W04.md accurately says that retrieval and dispatch are denied after rollback. The rollback rehearsal does not cover the one other path that calls the transport. Gate arm and runOccurrence on a scheduler identity and grant, and on bridge or rollback state, or document why scheduled effects stay outside rollback."
+    },
+    {
+      "id": "W04-R04",
+      "severity": "high",
+      "file": "packages/policy/keyring.ts (URL_CREDENTIALS, hideSecrets)",
+      "description": "hideSecrets has quadratic regex backtracking. URL_CREDENTIALS, /([a-z][a-z0-9+.-]*:\\/\\/).../gi, has no anchor, so each start position scans to the end of a scheme-like run. Measured on this machine: 40,000 'a' characters take 1.6 s in that regex alone. hideSecrets on 200,000 characters took 61.8 s, and on 40,000 characters of 'a.' or 'a-' it took 6.3 to 6.6 s. Reply text comes from the transport, which is untrusted remote content, and the contract frame cap is 1 MiB. One crafted reply can therefore stall the single-threaded policy gate for minutes. Anchor the scheme with a word boundary or lookbehind, bound the scheme length and input size, or scan for '://' first."
+    },
+    {
+      "id": "W04-R05",
+      "severity": "medium",
+      "file": "packages/policy/keyring.ts (hideSecrets); acceptance/W04.test.mjs (PB23)",
+      "description": "Redaction misses common secret shapes, which pass through the 'text' reply field unchanged (reproduced): JSON-quoted keys such as {\"api_key\": \"abcd1234efgh5678\"} and {\"password\":\"hunter2hunter2\"}, 'Authorization: Basic <base64>', JWTs (eyJ...), and 'my password is ...'. The field allowlist is the primary control and works: siblingPrivateFact and secretRef are dropped. However, PB23's 'one redacted reply' is only tested with the unquoted 'token=' form. The C23 donor covers several of these shapes, including JWTs and line-level marker drops, and could serve as a behavioural reference without copying text."
+    },
+    {
+      "id": "W04-R06",
+      "severity": "medium",
+      "file": "packages/policy/session.ts (SessionTable.resolve); packages/policy/index.ts (PolicyRequest)",
+      "description": "The trust boundary is implicit. authenticatedPrincipal and channel arrive in the same caller-supplied request object as untrusted fields such as handle, workspace and grantId. A caller that presents a stolen handle together with the victim's principal and channel identifiers, which are not secrets, is accepted. The stolen-handle denial therefore holds only if the bridge fills these two fields from the verified connection. contracts.md requires that the 'Server derives principal, channel and owner from verified session', but neither W04.md nor the API makes that a separate, non-forgeable input. Pass the authenticated context as its own argument or a branded object produced by the transport layer, and document the assumption."
+    },
+    {
+      "id": "W04-R07",
+      "severity": "medium",
+      "file": "acceptance/W04.test.mjs",
+      "description": "The tests do not cover the failing cases above: self-delegation or capability escalation, multi-workspace epochs on occurrences, the scheduled path after rollback, and quoted or JWT secrets. Several assertions are weaker than the criteria. AW04 accepts any of DENIED, EXPIRED or STALE for every case, so the expired grant is never asserted to be EXPIRED. PB23's 'parallel' children are sequential microtasks; this is acceptable only because reserve() is synchronous, and it does not exercise concurrency. PE13's 'recorded once' uses the module's own occurrenceCount, and the observer count is compared only with itself (callsAfterFirst) rather than asserted to equal 1."
+    },
+    {
+      "id": "W04-R08",
+      "severity": "low",
+      "file": "packages/policy/grants.ts (reserve)",
+      "description": "Delegation spends budget on children that can never use the grant. delegate to 'principal-beta' reserved 10 units, but the child grant inherits the parent's subject, bot and account and is unusable by the beta session (reproduced). Child IDs are not validated against enrolled principals. product.md also limits children to four concurrent and 16 in total; the 16 limit is enforced per parent, and the concurrency limit is not. Child grants carry a budget that nothing consumes."
+    },
+    {
+      "id": "W04-R09",
+      "severity": "low",
+      "file": "packages/policy/index.ts (arm)",
+      "description": "arm() trusts the caller-supplied dueAt and deadline and does not resolve zone, localTime and fold into an instant. contracts.md asks to 'Resolve a fold once at the first instant'. The fold test proves only that two distinct caller-supplied instants are kept apart, not that a fold is resolved correctly."
+    },
+    {
+      "id": "W04-R10",
+      "severity": "low",
+      "file": "packages/policy/index.ts (createPolicy, checkpoint)",
+      "description": "The rewind protection depends on the checkpoint. A restart without a checkpoint and with an earlier wall clock makes an expired grant valid again (reproduced: retrieve ok at 11:00 after it was EXPIRED at 12:30). The checkpoint is unauthenticated JSON. W04.md correctly states that durable and rollback-resistant storage belongs to W05 and W46; this is recorded so that those orders close it."
+    },
+    {
+      "id": "W04-R11",
+      "severity": "low",
+      "file": "packages/policy/index.ts (authorize); packages/policy/session.ts (resolve)",
+      "description": "A null request throws TypeError instead of returning INVALID. This fails closed, with no transport call, but contracts.md expects malformed input to produce an error code. Arrays, '__proto__' handles, numeric epochs and non-canonical epochs such as '07' are correctly denied."
+    },
+    {
+      "id": "W04-R12",
+      "severity": "low",
+      "file": "docs/zebot/execution/W04-evidence/",
+      "description": "The red baseline shows only a module-not-found failure, not failing assertions. Its timestamp (17:46:37) is later than every implementation file (17:44:23 to 17:45:32), so it was produced by hiding the module afterwards. Evidence is in docs/zebot/execution/W04-evidence rather than evidence/W04/, which follows the W03 convention. The other evidence is consistent with the current files: the reviewer re-derived observer-traces.json decisions, transport calls and audit log exactly, and the test counts, intake, parity and recovery outputs match fresh runs."
+    }
+  ],
+  "sourceComparison": {
+    "method": "Read each pinned blob with git show in place, verified its git blob SHA-1 against the pin, normalized whitespace, and searched for shared character runs of 40 and 24 characters across packages/policy/*.ts, acceptance/W04.test.mjs and fixtures/W04.json. Also searched the repository for donor identifiers.",
+    "C19": "Blob 0a46edf29c2efbf87c7a9053c4bf91f8cbb48eca matches the pin. There are no shared runs of 40 characters. At 24 characters the only overlap is the generic expression 'request.capability, request.operation' in grants.ts. The donor is a Rust PolicyEngine with a hard-coded capability/operation match and filesystem and process validation. W04's CapabilityCeiling keeps only the idea of an allowlist of capability/operation pairs. The use is consistent with the 'interface' strategy and with 'no source shipment'.",
+    "C23": "Blob c626eea9c8d79ba25f45cb78a3b57b7d9f2c1a5d matches the pin. No shared runs at 40 or 24 characters. The donor is a line-oriented Rust scanner using marker lists, token prefixes, OCR wrap normalization, '[REDACTED]' and frame drop. W04 uses four independent regular expressions with a '[hidden]' placeholder and applies a field allowlist first, matching the matrix change 'allowlist logs before extra redaction'. No text was copied. The donor's broader coverage is relevant to W04-R05.",
+    "C26": "Blob df2e392f4503daa8d62cbc0c757c3b245ca9ede6 matches the pin. No shared runs at 40 or 24 characters. The donor LeaseWindow is a mutex-guarded Go type with a sequence, uncertainty-adjusted deadline and permanent revoke. W04 reimplements the concepts of authority that ends at a deadline, stays closed after revocation and uses a high-water clock, without its structure or text.",
+    "repository": "vendor/ is ignored by .gitignore and has no tracked files. Donor identifiers (redact_text, LeaseWindow, WithAuthority, PolicyEngine, SECRET_MARKERS) appear only as pin symbols in tools/intake/rights.json. rights.json is unchanged and keeps C19, C23 and C26 as 'not admitted'. W04.md's provenance table matches the matrix rows and rights dispositions.",
+    "conclusion": "No unadmitted donor source was copied. The provenance statements in W04.md are accurate."
+  },
+  "verifiedProperties": [
+    "Stolen handle from principal-beta, sibling bot, sibling account, shared display name 'Specialist', changed subject, workspace or bot revision, unknown or sibling grant, unknown capability, stale epoch, revoked epoch, expired grant, empty grant set, locked profile and locked application key all return a denial with zero observer transport calls.",
+    "Denial results and audit entries contain only an error code. Snapshots omit the fixture privateFact. Message replies drop siblingPrivateFact and secretRef, and hide the 'token=' value.",
+    "Delegation reservations total at most the cap: four children of 30 against 100 give three reservations and 90 units, exactly 100 is accepted, 9223372036854775807 is refused, a delegation capability is refused, a sibling scope is refused, and the reserved total survives a checkpoint restart.",
+    "Grant expiry and occurrence 'missed' state stay closed after a wall-clock rewind in-process and after a checkpoint restart with an earlier clock. A duplicate occurrence run does not call the transport again, and a prior epoch or prior owner key is refused on both armed and recorded occurrences in the single-workspace case.",
+    "Rollback disables bridge access for retrieve, dispatch, message, delegate and keyReference, and the disabled state survives a checkpoint restart.",
+    "Strict parity fails (exit 1) for W04 when the OC checkout path is invalid. Parity for W01, W02 and W03 still passes, so earlier orders are intact."
+  ],
+  "commands": [
+    {"command": "PATH set to the pinned Node 26.12.1 and pnpm package directories, deduplicated to 2,565 characters; strict parity environment set (ZEBOT_SOURCE_ZB, _AD, _OC, _R074, ZEBOT_FILES_R023, _R191, ZEBOT_REQUIRE_SOURCE=1)", "result": "node v26.12.1, pnpm 12.14.0"},
+    {"command": "node tools/intake/index.ts check --offline", "result": "pass: {\"profile\":\"synthetic\",\"packages\":[\"@zebot/contracts\",\"@zebot/intake\",\"@zebot/owner-spike\",\"@zebot/policy\"],\"closure\":4}"},
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "result": "pass: lockfile up to date, 5 workspace projects"},
+    {"command": "node node_modules/typescript/bin/tsc --noEmit", "result": "pass: exit 0"},
+    {"command": "pnpm exec tsc --noEmit (work-order form)", "result": "pass: exit 0"},
+    {"command": "node --test acceptance/W04.test.mjs", "result": "pass: 11/11"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "result": "pass: 67/67"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline", "result": "pass: {\"order\":\"W04\",\"sourcePins\":[\"C19\",\"C23\",\"C26\"],\"localBlobMatches\":[\"C19\",\"C23\",\"C26\",\"AD\"],\"unavailable\":[],\"imports\":7}"},
+    {"command": "node tools/intake/parity.ts --order W01 / W02 / W03 --offline", "result": "pass for all three; all pins and AD matched, none unavailable"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline with ZEBOT_SOURCE_OC set to a nonexistent path", "result": "fails closed: exit 1"},
+    {"command": "python -I docs/zebot/execution/check-recovery.py", "result": "pass: 1080 current cases across 6 runs. Physical P1 pending."},
+    {"command": "node packages/contracts/codegen.ts --check", "result": "pass: no drift, 9 generated files"},
+    {"command": "git diff; git status --untracked-files=all", "result": "tracked changes only in tools/intake/parity.ts (adds W04 to the parity scope and strict mode) and tools/intake/profile.json (pins packages/policy/package.json); package.json, pnpm-lock.yaml and rights.json unchanged"},
+    {"command": "reviewer probe outside the repository: %TEMP%/w04-review-probes/probe.mjs", "result": "self-delegation escalation reproduced (W04-R01); cross-workspace epoch occurrence run reproduced (W04-R02); occurrence run and arm after rollback (W04-R03); redaction gaps (W04-R05); forged authenticatedPrincipal accepted (W04-R06); restart without checkpoint revives grant (W04-R10); null request throws (W04-R11); budget, clock-rewind and leak checks pass"},
+    {"command": "reviewer probe outside the repository: %TEMP%/w04-review-probes/regex-and-traces.mjs", "result": "URL_CREDENTIALS 1,646 ms on 40,000 characters, other patterns 0 to 1 ms (W04-R04); observer-traces.json decisions, transport calls and audit log reproduced exactly"},
+    {"command": "reviewer overlap check outside the repository: %TEMP%/w04-review-probes/overlap.mjs", "result": "all three donor blobs match pins; zero 40-character shared runs; one generic 24-character overlap with C19"},
+    {"command": "git -C <donor> show <pin>:<path> for C19, C23 and C26 (read in place)", "result": "read for comparison only; nothing written to the repository"}
+  ],
+  "reviewedFiles": [
+    {"path": "packages/policy/index.ts", "sha256": "0b3cdf99adcf273cc1aa4de114db23805f657f658bda658324601f3b12dc9a63"},
+    {"path": "packages/policy/session.ts", "sha256": "62e613736565eca44d5fa2546477882921d7a73d8bece1d099f2ababcee34281"},
+    {"path": "packages/policy/grants.ts", "sha256": "6861636a99504f419cfc9b0337c0bb5bde8e9c1630179e80975d996aef666157"},
+    {"path": "packages/policy/keyring.ts", "sha256": "e1ffeb2a138afc438f42512b8ab012c51d324d79c6cdd2c30ae462637e820536"},
+    {"path": "packages/policy/package.json", "sha256": "fe9ad0279779cfb26a33f9039326ba0a0c9084a3b40c774fbb93845830b35d44"},
+    {"path": "acceptance/W04.test.mjs", "sha256": "f7938d6dfe748a8347427bcc993a2842b01e1c9a85ba30d2b46c7ad1e8efbfbb"},
+    {"path": "fixtures/W04.json", "sha256": "bc82410f68924897119788ab1f16630c4bf44c839e89d22b70fbb1a6d7fa04b6"},
+    {"path": "tools/intake/parity.ts", "sha256": "134b47668e6bd60d96f33b9ff3fb45c5da1e3554ce0e85ce498ebc0442d8f61c"},
+    {"path": "tools/intake/profile.json", "sha256": "da674dc4d7581374476895f174e7cd7ac29c066f39e4f89fd11844fee95fe67f"},
+    {"path": "docs/zebot/execution/W04.md", "sha256": "8634ab4b3b14ece3c0ed26142578687fdab8d103280e3d9c21fe66d51adec7b6"},
+    {"path": "docs/zebot/execution/W04-review/REVIEW-REQUEST.md", "sha256": "f99b563d91f46a35030d3ce9e3e1725b0540e05911a9b52a806b23d48a5f255e"},
+    {"path": "docs/zebot/execution/W04-evidence/acceptance.txt", "sha256": "c468de1d87205592eb46e5d28fa0bdf0c8bb66068aed0525c34f95f9bf7a0a2c"},
+    {"path": "docs/zebot/execution/W04-evidence/authorization-timing.json", "sha256": "6e9b3d4b7667cd78ed7526c3d684469712f9103524b7174ec8487004da3de021"},
+    {"path": "docs/zebot/execution/W04-evidence/codegen-check.txt", "sha256": "95373f5a581782213d0726fc7b185683b61b58304a43ace3ad5e7533cf7fd479"},
+    {"path": "docs/zebot/execution/W04-evidence/frozen-install.txt", "sha256": "eed776acef5daef49ee1457d4254f7dc93b53a7c43908833c001334edde85f3d"},
+    {"path": "docs/zebot/execution/W04-evidence/intake.txt", "sha256": "43922ad37f1e40237a6384bc6276a0a1db36dc3d29a6a427c4d3f327d6cdbf52"},
+    {"path": "docs/zebot/execution/W04-evidence/observer-traces.json", "sha256": "c90903df0fc4d29031e23c31412f7d9863146675251019e18aaa462d2e7e77a6"},
+    {"path": "docs/zebot/execution/W04-evidence/overlap-check.txt", "sha256": "ce13b36c41f894957e377a38934e3b8abed2d2df82b445169acb260b80677db5"},
+    {"path": "docs/zebot/execution/W04-evidence/parity-W03.txt", "sha256": "fa5c7d0eca0c766a37fdc955d5e8301c52a04de64af803c2a173f972931898b9"},
+    {"path": "docs/zebot/execution/W04-evidence/parity-W04.txt", "sha256": "71170c334d48ec653cdd49907ae2f06c708c484581e1adae61960db41bfa93f9"},
+    {"path": "docs/zebot/execution/W04-evidence/recovery.txt", "sha256": "4cb9098b4507a32aa1cf5ff060ccca691ad8772fd34e78340b58e5871fb18224"},
+    {"path": "docs/zebot/execution/W04-evidence/red.txt", "sha256": "9c7833d4353f404f97c6984a78b57db596c4dfa01afe9df85c2781c7121d633c"},
+    {"path": "docs/zebot/execution/W04-evidence/rollback.txt", "sha256": "b64bb14510d1c11c9663a77c597aa24a8fac51afbbc049123e8838a74641909c"},
+    {"path": "docs/zebot/execution/W04-evidence/typecheck.txt", "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320"},
+    {"path": "docs/zebot/execution/W04-evidence/w04-test.txt", "sha256": "91f373a2f5646491f620071bcb9547bfdc70cee1a501bff72a5c1f308e3ac100"}
+  ]
+}

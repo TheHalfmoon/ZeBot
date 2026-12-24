@@ -1,0 +1,7 @@
+# Windows package at 48892d16
+
+[CI](https://github.com/TheHalfmoon/ZeBot/actions/runs/51580415602) passed. Build using python -I tools/portable/build.py then run python -I tools/portable/chat.py PACKAGE --actions and again with --connections. Each launch verified 2,436 files. See [the bilingual controls](chat-actions.json) and [the private connection](chat-connections.json).
+
+- The provided Windows recognizer list identified en-US. English and Arabic screens displayed installed choices. [English](chat-actions-voice-en.png) and [Arabic](chat-actions-voice-ar.png). No microphone or speech recording was used. Native consent defaults to Cancel and is disabled in smoke mode. Review found focus polling insufficient. Native window blur now cancels immediately, and authenticated cancellation remains available when other requests saturate the queue.
+- [Single-file access](chat-connections-scoped.png) survived panel reopen. Switching files [revoked it](chat-connections-file-revoked.png). Explicit broader review, row preview, calculation, insertion without send, revoke and new-chat isolation passed. Hosted connections are still unqualified.
+- Follow-up [schedule tests](schedule.txt) retain elapsed time on failed transactions, preserve fixed occurrences when changing a series and allow fresh preparation after a lost lock expires. [Local samples](budget.txt) measure discovery through re-probe and reopening a sealed local repair. The fixture does not test network conditions or abrupt physical power loss.

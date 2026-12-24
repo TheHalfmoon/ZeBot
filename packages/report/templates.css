@@ -1,0 +1,19 @@
+/* Extend the bilingual chat dialog without changing other setup flows. */
+#chatDialog:has(#chatTemplate){width:min(550px,94vw)}
+#chatDialog #chatTemplate{font-size:15px}
+#chatDialog #templatePane small{margin-top:7px;font-size:13px}
+#templatePane details{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--result);padding:10px 13px}
+#templatePane summary{font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
+#templatePane summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#templatePane summary::marker{font-size:12px}
+#templatePane dl{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:10px;margin-block:14px 4px;padding:0;line-height:1.6}
+#templatePane dt{font-size:13px;color:var(--muted);font-weight:600}
+#templatePane dd{font-weight:400;font-size:14px}
+#templatePane button{margin-top:10px;border-color:var(--line);background:var(--paper)}
+#templatePane #templateUse{background:var(--accent)}
+#templateMatch:not(:empty){margin-top:12px;font-weight:600}
+#chatDialog:has(#chatTemplate) #chatInstructions{min-height:170px;line-height:1.65}
+@media(max-width:440px){
+  #templatePane dl{display:block}
+  #templatePane dt{margin-top:10px}
+}

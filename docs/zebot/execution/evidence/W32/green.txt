@@ -1,0 +1,11 @@
+✔ AW32 T13 PI18 X11 AV3-12 sealed offline recovery, reauthorization, missing history and rollback (2750.0521ms)
+ℹ local repair ms 24.47
+✔ Q12 restart after tombstone before replica cleanup denies stale projections and paired rollback (2208.252ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7331.3088

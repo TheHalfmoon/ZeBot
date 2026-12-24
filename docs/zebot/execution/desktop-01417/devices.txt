@@ -1,0 +1,28 @@
+✔ W19 a grant belongs to one registration and consent is still required (25.8537ms)
+✔ W19 deferred requests recheck consent, session, owner, grant and continuity (25.3559ms)
+✔ W19 restart cannot inherit a prior device grant or session generation (4.5767ms)
+✔ W19 changed grant contents withdraw active consent and invalidate pending probes (22.4878ms)
+✔ W19 inventory drops expired grants and refuses indirect initial approval (2.528ms)
+✔ W19 transient owner loss during inventory withdraws all pending approvals (3.2105ms)
+✔ Revocation fences pending work even after same-name replacement (2.986ms)
+✔ AW19 pin identity, verify live peer and fence same-name replacement across restart (44.7054ms)
+✔ Dispatch captures immutable operation, consumes once and checks current policy (20.6937ms)
+✔ Concurrent pairing attempts cannot survive a revoke cycle or cross workspace scope (27.3812ms)
+✔ A signature cannot cross operation boundaries and simultaneous proofs consume once (16.2707ms)
+✔ Consent is scoped to operation and installation. Replacement has no grants. (22.6955ms)
+✔ Bilingual terminal flow lists and revokes permissions without network or file grants (222.2547ms)
+✔ Signed local preview rejects pending work after grant rotation or replacement (19.7724ms)
+✔ CLI local report requires explicit mode and scope under read-only permission (416.1695ms)
+✔ W19 single test removes temporary consent after success and refusal without changing sibling permissions (4.3892ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (791.9945ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (455.8068ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (724.3448ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5395.7086ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9046.4277

@@ -1,0 +1,11 @@
+packages:
+  - 'apps/*'
+  - '!apps/mobile'
+  - 'labs/*'
+  - 'packages/*'
+  - 'tools/*'
+
+ignoreScripts: true
+strictDepBuilds: true
+verifyStoreIntegrity: true
+engineStrict: true

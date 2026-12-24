@@ -1,0 +1,59 @@
+✔ W19 a grant belongs to one registration and consent is still required (15.343ms)
+✔ W19 deferred requests recheck consent, session, owner, grant and continuity (16.1791ms)
+✔ W19 restart cannot inherit a prior device grant or session generation (3.4896ms)
+✔ W19 changed grant contents withdraw active consent and invalidate pending probes (14.6815ms)
+✔ W19 inventory drops expired grants and refuses indirect initial approval (1.5989ms)
+✔ W19 transient owner loss during inventory withdraws all pending approvals (2.072ms)
+✔ PD27 interrupted handoff isolates the other seat and requires proof and fresh consent on reconnect (6.4816ms)
+✔ W19 P5 local simulated seats observe action and inhibit on consent withdrawal (285.971ms)
+ℹ {"label":"single","p95":0.6166,"ms":[0.6045,0.57,0.4931,0.6278,0.6246,0.5527,0.5586,0.5815,0.5772,0.5631,0.3512,0.3594,0.4777,0.336,0.3637,0.3656,0.4229,0.4403,0.3547,0.4147,0.3724,0.3271,0.337,0.3434,0.5265,0.324,0.4161,0.3369,0.3401,0.3159,0.3051,0.3037,0.5606,0.3709,0.3325,0.4363,0.5144,0.4382,0.7346,0.4269,0.3206,0.3116,0.4211,0.3487,0.3414,0.3328,0.3118,0.3161,0.3055,0.3072,0.295,0.3124,0.3332,0.3174,0.3036,0.6457,0.3824,0.3484,0.3191,0.3952,0.3136,0.4391,0.3138,0.3174,0.3003,0.397,0.3003,0.3397,0.3124,0.3774,0.3078,0.3004,0.298,0.3126,0.3007,0.5096,0.6166,0.5626,0.3155,0.288,0.3002,0.3171,0.3236,0.3007,0.3887,0.4056,0.6603,0.6152,0.5669,0.404,0.4187,0.3399,0.3164,0.3099,0.2828,0.3115,0.3774,0.386,0.3625,0.3054]}
+ℹ {"label":"paired","p95":0.6805,"ms":[0.6182,0.7177,0.6805,0.6839,0.6639,0.6477,0.5877,0.6347,0.7402,0.641,0.5283,0.5158,0.3525,0.3839,0.3385,0.6301,0.6576,0.6035,0.5967,0.6155,0.5856,0.4726,0.3305,0.3241,0.5648,0.5486,0.424,0.4748,0.3598,0.3501,0.3921,0.3611,0.3743,0.3553,0.3592,0.3353,0.3698,0.3277,0.4514,0.3513,0.3569,0.3511,0.3267,0.3754,0.3446,0.3334,0.3795,0.3722,0.5842,0.4993,0.3732,0.3311,0.8414,0.6788,0.3403,0.4015,0.3441,0.3008,0.3035,0.3009,0.2994,0.2934,0.5598,0.6666,0.6187,0.3915,0.3432,0.3315,0.3411,0.3142,0.3245,0.3538,0.4453,0.4799,0.4338,0.4398,0.3099,0.3387,0.6754,0.9209,0.4917,0.3535,0.4598,0.3396,0.3405,0.319,0.3219,0.3149,0.328,0.3652,0.3402,0.3462,0.3601,0.3436,0.3714,0.3374,0.3163,0.3101,0.3432,0.3079,0.3312,0.3297,0.3202,0.3163,0.3009,0.367,0.3244,0.3043,0.5287,0.5634,0.5675,0.3692,0.3446,0.3201,0.3275,0.3203,0.3245,0.3444,0.3201,0.4443,0.3452,0.3724,0.3203,0.5784,0.34,0.3385,0.3266,0.3431,0.3167,0.3237,0.3035,0.3026,0.3154,0.3165,0.3218,0.3029,0.308,0.3509,0.3101,0.5106,0.351,0.3159,0.3222,0.3181,0.3138,0.3343,0.3347,0.3115,0.3281,0.3615,0.319,0.3242,0.7613,0.696,0.3739,0.3095,0.3054,0.3114,0.3263,0.2903,0.2867,0.2918,0.3224,0.3006,0.2916,0.2867,0.3137,0.3185,0.305,0.466,0.383,0.376,0.7556,0.6467,0.5673,0.5899,0.6167,0.5988,0.7411,0.4415,0.3467,0.4337,0.3139,0.424,0.2933,0.2856,0.288,0.2847,0.2919,0.2782,0.2871,0.34,0.2928,0.342,0.3624,0.8511,0.3597,0.3223,0.3026,0.3358]}
+ℹ {"label":"inhibition","p95":0.274,"ms":[0.3197,0.2637,0.2585,0.2504,0.2505,0.2435,0.1752,0.287,0.2741,0.247,0.2349,0.2384,0.2646,0.2458,0.2353,0.2479,0.2479,0.2483,0.1668,0.1754,0.1564,0.3098,0.2856,0.241,0.2473,0.2552,0.2418,0.2482,0.2402,0.2696,0.2129,0.1695,0.1556,0.158,0.1489,0.1531,0.2609,0.194,0.179,0.1674,0.16,0.1516,0.1502,0.1761,0.1588,0.1678,0.1711,0.1484,0.1606,0.1573,0.1808,0.1555,0.1578,0.1515,0.152,0.1565,0.1868,0.3371,0.1763,0.1795,0.1537,0.1847,0.1553,0.1482,0.1477,0.1543,0.1503,0.1484,0.1871,0.1519,0.1544,0.2136,0.279,0.7494,0.1652,0.1586,0.1559,0.1484,0.2532,0.1823,0.1666,0.1528,0.1844,0.1509,0.1893,0.1503,0.1436,0.1459,0.1502,0.1442,0.1459,0.1591,0.1528,0.1428,0.2733,0.2206,0.2558,0.2157,0.162,0.1639,0.156,0.1519,0.1548,0.1465,0.1507,0.1481,0.1736,0.2023,0.213,0.1973,0.2034,0.1991,0.2112,0.1487,0.1741,0.1486,0.2498,0.2712,0.2043,0.168,0.1762,0.1508,0.1494,0.1696,0.1509,0.147,0.1709,0.1523,0.1538,0.1539,0.1488,0.1432,0.1522,0.1514,0.1656,0.1536,0.1497,0.1622,0.188,0.1517,0.1828,0.1498,0.1493,0.1469,0.1444,0.1523,0.1454,0.1516,0.1484,0.1469,0.151,0.1617,0.1452,0.1454,0.1606,0.1434,0.1468,0.1721,0.1813,0.1528,0.1628,0.1474,0.2057,0.2391,0.2202,0.2578,0.1617,0.1627,0.151,0.1438,0.153,0.1712,0.1589,0.1455,0.143,0.1659,0.1512,0.1846,0.1572,0.1853,0.1633,0.1516,0.1512,0.3086,0.1811,0.1727,0.1666,0.1488,0.1519,0.164,0.1503,0.1523,0.1624,0.147,0.1437,0.1566,0.1472,0.1555,0.1597,0.144,0.1742,0.1602,0.1506,0.1433,0.1498,0.1462,0.1484,0.6118,0.1768,0.1559,0.1754,0.1674,0.1467,0.1498,0.1603,0.1568,0.162,0.1494,0.1528,0.1667,0.1517,0.147,0.1467,0.1473,0.1511,0.1714,0.2426,0.1664,0.2528,0.2677,0.2459,0.2328,0.1518,0.1467,0.1464,0.1452,0.1447,0.1427,0.1453,0.1422,0.1409,0.1565,0.1715,0.1453,0.1695,0.1475,0.1449,0.1428,0.1484,0.1485,0.1455,0.1489,0.3381,0.1772,0.1753,0.1789,0.1571,0.3016,0.2928,0.274,0.2711,0.2758,0.2507,0.2508,0.2378,0.2428,0.2662,0.2342,0.1983,0.1651,0.1601,0.1747,0.1664,0.15,0.1494,0.1611,0.1488,0.1425,0.1438,0.1485,0.1419,0.1439,0.1493,0.1441,0.1463,0.145,0.1665,0.1473,0.1557,0.1523,0.1653,0.2808,0.1691,0.1578,0.1566,0.1673,0.1518,0.1462,0.1451,0.1476]}
+✔ W19 a frozen counter selection requires every proof and original grant before mutating any counter (19.4266ms)
+✔ W19 a delayed final proof cannot extend a frozen counter review (3.4529ms)
+✔ W19 desktop requires explicit frozen order, cancellation and one authenticated confirmation (576.0996ms)
+✔ W19 separate process replacement binds the new epoch and quarantines pre-send and pre-revoke copies (386.7482ms)
+✔ W19 lost witness acknowledgment quarantines the local reservation before dispatch (28.316ms)
+✔ Revocation fences pending work even after same-name replacement (2.2342ms)
+✔ AW19 pin identity, verify live peer and fence same-name replacement across restart (24.171ms)
+✔ Dispatch captures immutable operation, consumes once and checks current policy (12.2081ms)
+✔ Concurrent pairing attempts cannot survive a revoke cycle or cross workspace scope (8.5019ms)
+✔ A signature cannot cross operation boundaries and simultaneous proofs consume once (11.4162ms)
+✔ Consent is scoped to operation and installation. Replacement has no grants. (17.0517ms)
+✔ Bilingual terminal flow lists and revokes permissions without network or file grants (148.2056ms)
+✔ Signed local preview rejects pending work after grant rotation or replacement (13.7099ms)
+✔ CLI local report requires explicit mode and scope under read-only permission (276.4029ms)
+✔ W19 single test removes temporary consent after success and refusal without changing sibling permissions (2.9209ms)
+✔ Lease expiry includes uncertainty and requires fresh admission (1.316ms)
+✔ Revoke and clock regression permanently fence admitted sessions (0.2932ms)
+✔ AW46 freeze, irreversible release and lost replies fence old snapshots (42.7494ms)
+✔ A late correction supersedes frozen handoff and corrupt storage fails closed (28.8384ms)
+✔ Shared witness serializes competing snapshots and isolates workspaces (39.147ms)
+✔ AW46 whole W05 rollback cannot sign over a newer image at any transfer cut (678.8576ms)
+✔ W46 independent anchor rejects a complete old witness, concurrent restoration and unanchored access (46.5464ms)
+✔ W46 anchor loss, refusal and lost acknowledgement never silently re-provision (26.6449ms)
+✔ W46 anchored W05 dispatch holds an uncertain send across complete local restoration (474.9747ms)
+✔ W46 an approved but missing reservation cannot consume a receipt (462.8507ms)
+✔ W46 late external head check cannot extend the W05 executor permit (397.0387ms)
+✔ W46 clock rollback during final authority read refuses executor entry (399.047ms)
+✔ W46 signed image survives normal elapsed time but refuses pre-entry clock rollback (496.5602ms)
+✔ W46 only independently reconciled W05 state can clear the signed effect hold (753.1455ms)
+✔ W46 admitted report session reuses its W05 locks and requires signed recovery before a single write (589.8294ms)
+✔ W46 private inbox through the admitted report owner · approved (617.5264ms)
+✔ W46 private inbox through the admitted report owner · revoke (537.3186ms)
+✔ W46 private inbox through the admitted report owner · cancel (440.2731ms)
+✔ W46 private inbox through the admitted report owner · abort (450.7722ms)
+✔ W46 private inbox through the admitted report owner · bad signature (447.9606ms)
+✔ Q27 W46 same-epoch rollback after stop cannot revive queued effect (452.109ms)
+✔ Q27 W46 same-epoch rollback after correction cannot revive queued effect (563.8329ms)
+✔ Q27 W46 same-epoch rollback after disable cannot revive queued effect (525.8001ms)
+✔ Q27 W46 same-epoch rollback after freeze cannot revive queued effect (601.5549ms)
+✔ Q01 W46 erasing a fact invalidates the passive copy before release (101.7749ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12020.4698

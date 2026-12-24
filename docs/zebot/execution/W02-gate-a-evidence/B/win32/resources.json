@@ -1,0 +1,5 @@
+{
+  "includesDescendants": true,
+  "memoryMetric": "private-working-set",
+  "series": []
+}

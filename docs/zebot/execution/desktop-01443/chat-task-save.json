@@ -1,0 +1,18 @@
+{
+  "phase": "task-save",
+  "started": "2026-12-24T10:49:01.714Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T10:49:02.507Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "five revisions",
+      "at": "2026-12-24T10:49:04.811Z",
+      "image": "chat-task-save-open.png"
+    }
+  ],
+  "completed": true
+}

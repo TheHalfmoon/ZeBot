@@ -1,0 +1,18 @@
+{
+  "context": {
+    "image": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "imageTokens": 10,
+    "textTokens": 20,
+    "outputTokens": 10,
+    "invoice": "A",
+    "total": 42
+  },
+  "expected": {
+    "name": "review",
+    "arguments": {
+      "invoice": "A",
+      "total": 42
+    },
+    "image": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

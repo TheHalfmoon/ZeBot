@@ -1,0 +1,14 @@
+﻿{
+ "submit": true,
+ "pendingRecordDigestEqualsPrevious": true,
+ "pendingAuthoritySeqEqualsPrevious": true,
+ "s0Digest": true,
+ "continuityAfterRestart": {
+  "state": "reconciliation-required",
+  "reason": "pending protected transition does not match the database",
+  "dispatchAllowed": false,
+  "reconciliationRequired": true,
+  "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+ },
+ "committedRequestKept": 1
+}

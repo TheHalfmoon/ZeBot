@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "development",
+  "candidate": "B",
+  "producer": "ZeBot engineering implementation session",
+  "createdAt": "2026-12-21T11:08:44.026Z",
+  "source": "evidence/W02/B/win32",
+  "files": {
+    "candidate-inventory.json": "807ab694894e81a9fa6f7bc9ba689b528ffb34b5527a94990dafd752b3afb15a",
+    "effects.json": "dd87fe35807c1223ad35009c923610ceb2d20534dbfeb0680e89d73410f6b2d8",
+    "fault-ledger.json": "373127a7dd53e18c109a5aee4d77877141ef02800c178b4cee94998d773b51f8",
+    "installed-bytes.json": "58a1f669413dc24d22f5ad70d53e1079b5755a5f2f4a0d31ee5da5c010d79628",
+    "machine-manifest.json": "45511c2d0ef63c3c414b5c13642611d1a5a9aee7623a5fe0f24a5a020ad1b891",
+    "power.json": "d72b80a692f85272c2e2dadec494332b5c4ee790ab3dbf2a9d400bb800f357cd",
+    "process-tree.json": "034a225926e654a526a94e00ca5e8baa504a0c537cfb6cff5782abed5b1ded8b",
+    "renderer-inventory.json": "2ec54fd5b082576ceccfb52f37e9b89b2501a5a8be745a3b803e2ee3fb4af1e3",
+    "resources.json": "865afff323795e52aae2814afd07ec1404b3b62ff600c7f5ddad85fa842dfe8e",
+    "samples.json": "9bc94426afacd19613e54a81fd2034106c706b35a69007fdbff541420e6deb46"
+  },
+  "corrections": [
+    "renderer-inventory.json electron version corrected from the embedded Node version to the release archive version 44.10.1; manifest digest updated",
+    "candidate-inventory.json wrapper digest recomputed under the definition that excludes measurement tools; original value retained as wrapperAtCollection",
+    "line endings normalized to LF and manifest digests recomputed from the normalized bytes"
+  ]
+}

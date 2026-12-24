@@ -1,0 +1,119 @@
+{
+  "scope": "All candidate configurations, including test and debug inputs. No manifest merge or app build.",
+  "inspected": 140,
+  "absent": [],
+  "permissions": {
+    "android.permission.USE_BIOMETRIC": [
+      "biometric-1.1.0.aar"
+    ],
+    "android.permission.USE_FINGERPRINT": [
+      "biometric-1.1.0.aar"
+    ],
+    "${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION": [
+      "core-1.13.0.aar",
+      "core-1.13.1.aar",
+      "core-1.17.0.aar"
+    ],
+    "android.permission.REORDER_TASKS": [
+      "core-1.7.0.aar"
+    ],
+    "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE": [
+      "installreferrer-2.2.aar"
+    ],
+    "android.permission.SYSTEM_ALERT_WINDOW": [
+      "react-android-0.88.2-debug.aar",
+      "react-android-0.88.2-debugOptimized.aar"
+    ],
+    "android.permission.ACCESS_LOCAL_NETWORK": [
+      "react-android-0.88.2-debug.aar",
+      "react-android-0.88.2-debugOptimized.aar"
+    ],
+    "android.permission.ACCESS_NETWORK_STATE": [
+      "transport-backend-cct-3.1.9.aar",
+      "transport-runtime-3.1.9.aar",
+      "play-services-cloud-messaging-17.2.0.aar",
+      "firebase-installations-18.0.0.aar",
+      "firebase-messaging-25.0.1.aar"
+    ],
+    "android.permission.INTERNET": [
+      "transport-backend-cct-3.1.9.aar",
+      "play-services-cloud-messaging-17.2.0.aar",
+      "firebase-installations-18.0.0.aar",
+      "expo.modules.filesystem-58.0.18.aar",
+      "expo-file-system"
+    ],
+    "android.permission.WAKE_LOCK": [
+      "play-services-cloud-messaging-17.2.0.aar",
+      "firebase-messaging-25.0.1.aar"
+    ],
+    "com.google.android.c2dm.permission.RECEIVE": [
+      "play-services-cloud-messaging-17.2.0.aar",
+      "firebase-messaging-25.0.1.aar"
+    ],
+    "android.permission.POST_NOTIFICATIONS": [
+      "firebase-messaging-25.0.1.aar",
+      "expo.modules.notifications-58.1.11.aar",
+      "expo-notifications"
+    ],
+    "android.permission.WRITE_EXTERNAL_STORAGE": [
+      "expo.modules.filesystem-58.0.18.aar",
+      "expo-file-system"
+    ],
+    "android.permission.READ_EXTERNAL_STORAGE": [
+      "expo.modules.filesystem-58.0.18.aar",
+      "expo-file-system"
+    ],
+    "android.permission.RECEIVE_BOOT_COMPLETED": [
+      "expo.modules.notifications-58.1.11.aar",
+      "expo-notifications"
+    ],
+    "com.sec.android.provider.badge.permission.READ": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.sec.android.provider.badge.permission.WRITE": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.htc.launcher.permission.READ_SETTINGS": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.htc.launcher.permission.UPDATE_SHORTCUT": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.sonyericsson.home.permission.BROADCAST_BADGE": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.anddoes.launcher.permission.UPDATE_COUNT": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.majeur.launcher.permission.UPDATE_BADGE": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.huawei.android.launcher.permission.CHANGE_BADGE": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.huawei.android.launcher.permission.READ_SETTINGS": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.huawei.android.launcher.permission.WRITE_SETTINGS": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "android.permission.READ_APP_BADGE": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.oppo.launcher.permission.READ_SETTINGS": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "com.oppo.launcher.permission.WRITE_SETTINGS": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "me.everything.badger.permission.BADGE_COUNT_READ": [
+      "ShortcutBadger-1.1.22.aar"
+    ],
+    "me.everything.badger.permission.BADGE_COUNT_WRITE": [
+      "ShortcutBadger-1.1.22.aar"
+    ]
+  }
+}

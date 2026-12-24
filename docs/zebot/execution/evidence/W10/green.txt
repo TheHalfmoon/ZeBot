@@ -1,0 +1,55 @@
+✔ T01 L05 V01 V03 two controllers and one independently reopened report en (1224.556ms)
+ℹ {"mode":"normal","state":"verified","connections":0,"reads":11,"writes":1,"deliveries":0}
+✔ T01 L05 V01 V03 two controllers and one independently reopened report ar (1251.2468ms)
+ℹ {"mode":"normal","state":"verified","connections":0,"reads":11,"writes":1,"deliveries":0}
+✔ AW10 T12 V02 cut before-decision (1659.7506ms)
+ℹ {"mode":"before-decision","state":"before-decision","connections":0,"reads":2,"writes":0,"deliveries":0}
+ℹ {"mode":"pending","state":"pending","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut reserved (2611.3287ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"verified","connections":0,"reads":102,"writes":1,"deliveries":100}
+✔ AW10 T12 V02 cut consumed (1609.5691ms)
+ℹ {"mode":"consumed","state":"consumed","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"hold","state":"unknown","connections":0,"reads":1,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut written (2620.5192ms)
+ℹ {"mode":"written","state":"written","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut receipt (3246.759ms)
+ℹ {"mode":"receipt","state":"receipt","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ AW10 T12 V02 cut verified (2551.8952ms)
+ℹ {"mode":"verified","state":"verified","connections":0,"reads":7,"writes":1,"deliveries":0}
+ℹ {"mode":"recover","state":"verified","connections":0,"reads":102,"writes":0,"deliveries":100}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal drift (404.939ms)
+ℹ {"mode":"drift","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal revoked (937.2268ms)
+ℹ {"mode":"revoked","state":"refused","connections":0,"reads":6,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal old (917.1165ms)
+ℹ {"mode":"old","state":"refused","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal offline (829.4105ms)
+ℹ {"mode":"offline","state":"deferred","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal expired (933.9376ms)
+ℹ {"mode":"expired","state":"expired","connections":0,"reads":1,"writes":0,"deliveries":0}
+✔ T04 V04 V05 V06 V07 V08 PA11 refusal stop (1013.7189ms)
+ℹ {"mode":"stop","state":"stopped","connections":0,"reads":5,"writes":0,"deliveries":0}
+✔ PA11 unsent claim remains stopped after resume-revoked (2221.3509ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume-revoked","state":"refused","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ PA11 unsent claim remains stopped after resume-expired (1972.7111ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume-expired","state":"refused","connections":0,"reads":100,"writes":0,"deliveries":100}
+✔ T04 PA11 reserved teaching drift blocks unsent recovery (1417.2635ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ T04 PA11 reserved teaching replacement blocks unsent recovery (1639.8235ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ T04 PA11 reserved teaching reapproval blocks unsent recovery (1530.975ms)
+ℹ {"mode":"reserved","state":"reserved","connections":0,"reads":6,"writes":0,"deliveries":0}
+ℹ {"mode":"resume","state":"repair","connections":0,"reads":0,"writes":0,"deliveries":0}
+✔ V09 missing independent lookup keeps the original target held without retry (1671.398ms)
+ℹ {"mode":"written","state":"written","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"hold","state":"unknown","connections":0,"reads":1,"writes":0,"deliveries":100}
+✔ V10 PN10 successful receipt cannot prove a forged 9501 total (1673.0466ms)
+ℹ {"mode":"receipt","state":"receipt","connections":0,"reads":6,"writes":1,"deliveries":0}
+ℹ {"mode":"forged","state":"failed","connections":0,"reads":2,"writes":0,"deliveries":100}

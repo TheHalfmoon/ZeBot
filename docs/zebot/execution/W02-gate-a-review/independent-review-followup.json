@@ -1,0 +1,106 @@
+{
+  "independent": true,
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "decision": "pass",
+  "candidatesReviewed": ["A", "B"],
+  "harness": "a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490",
+  "evidenceManifests": {
+    "A": "0a35f3c4968fcb7f5dfb34ac3dcbbd72bf9340558959cee3af9c7fb4a67c2183",
+    "B": "cd17f601996f9e01a8974a1bef50b2075bcd5d697c514b876020a31d10b14782"
+  },
+  "packageManifestSha256": "cab51606cff036e7fabd2d9d61e8b6fc57982cf1f30ba7892beca623d7aebcf4",
+  "initialPackageManifestSha256": "e4e7fa1bc56c4554e44aedded37204cc1180ece05647f48337b81b4d3ebf9ba7",
+  "followUpOf": "docs/zebot/execution/W02-gate-a-review/independent-review.json",
+  "wrapper": "e9bb1739d70dd95a258b7a34f84d53a887be704ff45dafbc0486eb4fc828ba19",
+  "reviewedAt": "2026-12-21",
+  "unresolvedCriticalFindings": [],
+  "initialFindingStatus": {
+    "F1": "fixed as specified; a related path that predates the change remains (N1)",
+    "F2": "fixed; the change adds a fail-open path for unrecognized candidate labels (N2)",
+    "F12": "corrected",
+    "F3-F11, F13, F14": "not part of this change; remain open as recorded in the initial review"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "resolved",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "An incomplete competitor's inventory or installed bytes no longer block selection",
+      "detail": "The command-line path now reads candidate-inventory.json and installed-bytes.json with a guarded strict parse, so missing or malformed content becomes NaN comparison values while gateA records the reasons. Probed on copies of the real evidence: B's inventory malformed together with an installed-bytes file containing a duplicate key, B's inventory missing, B's installed-bytes as an array, and B's evidence manifest malformed. In every case the command exited 0, selected A and preserved B's failed result with specific reasons. With A's inventory missing, A failed and nothing was selected. The new acceptance test covers the missing-file case on the command line.",
+      "recommendation": "None for the specified case; see N1."
+    },
+    {
+      "id": "F2",
+      "severity": "resolved, with N2 introduced",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "Review findings and decisions can be scoped per candidate",
+      "detail": "A finding scoped to B no longer fails A. A finding scoped to A fails A. Unscoped string findings, object findings without candidates, and a candidates value given as a string still fail every candidate. candidateDecisions with A fail and B pass selects nothing, because B remains rejected for safety.",
+      "recommendation": "Fix N2."
+    },
+    {
+      "id": "F12",
+      "severity": "resolved",
+      "scope": [13],
+      "candidates": ["B"],
+      "title": "W02-CANDIDATE-A.md now records B's 5 surviving processes",
+      "detail": "A paragraph below the comparison table states that the Gate A evidence records 0 survivors for A and 5 for B, that the rechecks found 0, and that B stays rejected. The table itself still shows 0 and 0 from the development evidence.",
+      "recommendation": "Optionally label the table as development evidence."
+    },
+    {
+      "id": "N1",
+      "severity": "major, noncritical, fails closed; predates the change",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "A null entry in a competitor's fault ledger still crashes selection",
+      "detail": "With B's fault-ledger rows set to [null], the command fails with TypeError: Cannot read properties of null (reading 'writers'). With a null entry in graphical, it fails reading 'pass'. Either way it exits 1 with no selection and no preserved results, although A passes. checkFaults tolerates these entries, but the requirement checks in gateA (rows.every, cutOk, graphicalOk, graphical.every) dereference them without an isObject guard.",
+      "recommendation": "Filter rows and graphical entries with isObject in gateA, or catch per-candidate evaluation errors and record them as that candidate's failure reasons. Add a test."
+    },
+    {
+      "id": "N2",
+      "severity": "major, noncritical; weakens the review check",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "A critical finding with an unrecognized candidate label is ignored for every candidate",
+      "detail": "A finding whose candidates array names no real candidate, for example [\"a\"] or [\"Candidate A\"], applies to neither A nor B. Reproduced: A passed and was selected despite that unresolved critical finding. Before the change, every listed finding blocked. This does not affect the current reviews, which list no unresolved critical findings, and it cannot override an evidence-based safety rejection.",
+      "recommendation": "Count a finding against every candidate when its candidates array contains no recognized candidate, or reject the review as malformed. Add a test."
+    },
+    {
+      "id": "N3",
+      "severity": "minor",
+      "scope": [11],
+      "candidates": ["A", "B"],
+      "title": "Precedence of candidateDecisions is undocumented",
+      "detail": "A top-level decision of fail with candidateDecisions {A: pass} passes A. This is the intended per-candidate mechanism, but REVIEW-REQUEST.md still describes a single decision, and candidateDecisions keys and values are not validated.",
+      "recommendation": "Document that candidateDecisions overrides decision, and accept only the keys A and B with the values pass and fail."
+    }
+  ],
+  "commandsRun": [
+    {
+      "command": "node script: SHA-256 and byte count of every file in the updated package-manifest.json, both package manifests, both evidence manifests, and a file-by-file comparison with package-manifest-initial.json",
+      "result": "278 of 278 files match. Updated manifest cab51606cff036e7fabd2d9d61e8b6fc57982cf1f30ba7892beca623d7aebcf4, initial e4e7fa1bc56c4554e44aedded37204cc1180ece05647f48337b81b4d3ebf9ba7. Evidence manifests unchanged. Changed: qualify.ts, W02.ui.test.mjs, W02-CANDIDATE-A.md. Added: the two initial review files and package-manifest-initial.json."
+    },
+    {
+      "command": "Probe script in %TEMP% (deleted afterwards): 18 runs of qualify.ts --scope gate-a --select on temporary copies of the evidence with temporary reviews",
+      "result": "F1 cases select A and preserve B's reasons. Null fault-ledger entries crash with exit 1 (N1). F2 scoping behaves correctly except for unrecognized labels, which are ignored (N2). B is never selected."
+    },
+    {
+      "command": "node --test \"acceptance/*.test.mjs\"",
+      "result": "43 of 43 pass"
+    },
+    {
+      "command": "node labs/owner-spike/ui/qualify.ts --scope gate-a --evidence-root docs/zebot/execution/W02-gate-a-evidence --performance docs/zebot/execution/W02-gate-a-evidence/performance-assessment.json --source-parity docs/zebot/execution/W02-gate-a-evidence/source-parity-W02.json --review docs/zebot/execution/W02-gate-a-review/independent-review.json --select",
+      "result": "Exit 0, A selected (complexity 0, 385641661 bytes, p95 582.52 ms). A passes with no reasons. B fails on the process leak and the reversible runtime boundary."
+    },
+    {
+      "command": "node labs/owner-spike/ui/qualify.ts --scope gate-a --evidence-root docs/zebot/execution/W02-gate-a-evidence --performance docs/zebot/execution/W02-gate-a-evidence/performance-assessment.json --source-parity docs/zebot/execution/W02-gate-a-evidence/source-parity-W02.json --review docs/zebot/execution/W02-gate-a-review/independent-review-followup.json --select",
+      "result": "Exit 0, A selected. A passes with no reasons and the review verified. B fails on the process leak and the reversible runtime boundary."
+    },
+    {
+      "command": "wrapperDigest() and digest()",
+      "result": "Wrapper e9bb1739d70dd95a258b7a34f84d53a887be704ff45dafbc0486eb4fc828ba19 and harness a539d0a60db5966a86720b2bec9b1cce9e6d58483276c08b7d7aaa2e512b7490, both unchanged"
+    }
+  ],
+  "report": "Decision: pass. There are still no unresolved critical correctness findings for A and B. The updated package manifest (cab51606...ebcf4) matches all 278 files, and the evidence manifests, harness and wrapper are unchanged. F1 is fixed: when a competitor's candidate-inventory.json or installed-bytes.json is missing or malformed, the command line selects A and preserves the competitor's failed result with reasons. A null entry in a competitor's fault ledger still crashes selection (N1). That predates the change and fails closed. F2 is fixed: findings scoped to B no longer fail A, and unscoped findings still fail every candidate. However, a finding labelled with an unrecognized candidate such as \"a\" is now ignored by every candidate (N2), which weakens the review check and should be fixed. The precedence of candidateDecisions should be documented and validated (N3). F12 is corrected. No change lets a candidate with a safety failure be selected, and the evidence checks are unchanged. The acceptance suite passes 43 of 43, and the Gate A command with the review selects A, with B rejected for its recorded process leak. Full report: independent-review-followup.md."
+}

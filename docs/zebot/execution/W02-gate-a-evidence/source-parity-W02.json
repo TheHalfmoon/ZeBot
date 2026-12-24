@@ -1,0 +1,43 @@
+{
+    "order":  "W02",
+    "strict":  true,
+    "command":  "node tools/intake/parity.ts --order W02 --offline",
+    "environment":  "ZEBOT_REQUIRE_SOURCE=1 with the recovered roots listed in SOURCE-RECOVERY.md",
+    "recordedAt":  "2026-12-21T12:35:22Z",
+    "sourcePins":  [
+                       "C11",
+                       "C12",
+                       "C13",
+                       "C14",
+                       "C15",
+                       "C16",
+                       "C17",
+                       "C18",
+                       "C68",
+                       "C73",
+                       "C74",
+                       "C75",
+                       "C76"
+                   ],
+    "localBlobMatches":  [
+                             "C11",
+                             "C12",
+                             "C13",
+                             "C14",
+                             "C15",
+                             "C16",
+                             "C17",
+                             "C18",
+                             "C68",
+                             "C73",
+                             "C74",
+                             "C75",
+                             "C76",
+                             "AD"
+                         ],
+    "unavailable":  [
+
+                    ],
+    "imports":  7,
+    "sourceRecovery":  "SOURCE-RECOVERY.md"
+}

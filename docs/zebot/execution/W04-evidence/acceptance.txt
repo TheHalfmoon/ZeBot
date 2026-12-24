@@ -1,0 +1,469 @@
+TAP version 13
+# Subtest: AW01 rejects modified content before even creating the staging path
+ok 1 - AW01 rejects modified content before even creating the staging path
+  ---
+  duration_ms: 27.3444
+  type: 'test'
+  ...
+# Subtest: AW01 missing, omitted or changed attribution prevents transfer
+ok 2 - AW01 missing, omitted or changed attribution prevents transfer
+  ---
+  duration_ms: 14.7819
+  type: 'test'
+  ...
+# Subtest: AW01 source is private by default and no uncontrolled files are admitted
+ok 3 - AW01 source is private by default and no uncontrolled files are admitted
+  ---
+  duration_ms: 5.1075
+  type: 'test'
+  ...
+# Subtest: AW01 Addat path vectors preserve legal Arabic and reject hidden controls
+ok 4 - AW01 Addat path vectors preserve legal Arabic and reject hidden controls
+  ---
+  duration_ms: 0.6917
+  type: 'test'
+  ...
+# Subtest: AW01 rejects linked directories
+ok 5 - AW01 rejects linked directories
+  ---
+  duration_ms: 24.613
+  type: 'test'
+  ...
+# Subtest: AW01 clean admission retains exact bytes and notices, refuses overwrite
+ok 6 - AW01 clean admission retains exact bytes and notices, refuses overwrite
+  ---
+  duration_ms: 23.5187
+  type: 'test'
+  ...
+# Subtest: Q16 duplicate package declarations and names in the wrong scope are denied
+ok 7 - Q16 duplicate package declarations and names in the wrong scope are denied
+  ---
+  duration_ms: 0.8174
+  type: 'test'
+  ...
+# Subtest: Q16 lifecycle hooks are rejected before install
+ok 8 - Q16 lifecycle hooks are rejected before install
+  ---
+  duration_ms: 0.5282
+  type: 'test'
+  ...
+# Subtest: Q16 an edited lock or unexpected manifest cannot reuse a receipt
+ok 9 - Q16 an edited lock or unexpected manifest cannot reuse a receipt
+  ---
+  duration_ms: 2.1729
+  type: 'test'
+  ...
+# Subtest: AW01 clean disconnected install refuses empty store and succeeds from vetted cache
+ok 10 - AW01 clean disconnected install refuses empty store and succeeds from vetted cache
+  ---
+  duration_ms: 2615.1265
+  type: 'test'
+  ...
+# Subtest: AW01 workspace gate and immutable synthetic input
+ok 11 - AW01 workspace gate and immutable synthetic input
+  ---
+  duration_ms: 16.4661
+  type: 'test'
+  ...
+# Subtest: AW01 composition refuses missing, cyclic and unverified factory imports
+ok 12 - AW01 composition refuses missing, cyclic and unverified factory imports
+  ---
+  duration_ms: 0.6576
+  type: 'test'
+  ...
+# Subtest: AW01 all registered pins match the frozen work orders and cannot be self-admitted
+ok 13 - AW01 all registered pins match the frozen work orders and cannot be self-admitted
+  ---
+  duration_ms: 7.4644
+  type: 'test'
+  ...
+# Subtest: AW01 synthetic labels cannot authorize new bytes or arbitrary destinations
+ok 14 - AW01 synthetic labels cannot authorize new bytes or arbitrary destinations
+  ---
+  duration_ms: 3.6638
+  type: 'test'
+  ...
+# Subtest: AW01 policy drift and local config hooks are refused
+ok 15 - AW01 policy drift and local config hooks are refused
+  ---
+  duration_ms: 6.069
+  type: 'test'
+  ...
+# Subtest: Q16 omitted transitives and interchanged tarball identities fail separately
+ok 16 - Q16 omitted transitives and interchanged tarball identities fail separately
+  ---
+  duration_ms: 1.2677
+  type: 'test'
+  ...
+# Subtest: Z-11 ModelRouteBudget
+    # Subtest: exposes sensible default token and duration caps
+    ok 1 - exposes sensible default token and duration caps
+      ---
+      duration_ms: 2.0301
+      type: 'test'
+      ...
+    # Subtest: resolves missing budget fields to defaults
+    ok 2 - resolves missing budget fields to defaults
+      ---
+      duration_ms: 0.4192
+      type: 'test'
+      ...
+    # Subtest: allows a session that is still under token and time budgets
+    ok 3 - allows a session that is still under token and time budgets
+      ---
+      duration_ms: 0.5364
+      type: 'test'
+      ...
+    # Subtest: refuses when token budget is exhausted
+    ok 4 - refuses when token budget is exhausted
+      ---
+      duration_ms: 1.5751
+      type: 'test'
+      ...
+    # Subtest: refuses when time budget is exhausted
+    ok 5 - refuses when time budget is exhausted
+      ---
+      duration_ms: 0.6468
+      type: 'test'
+      ...
+    1..5
+ok 17 - Z-11 ModelRouteBudget
+  ---
+  duration_ms: 9.8144
+  type: 'suite'
+  ...
+# Subtest: scheduled task schedule calculation
+    # Subtest: skips to the next matching fixed-time weekday
+    ok 1 - skips to the next matching fixed-time weekday
+      ---
+      duration_ms: 29.773
+      type: 'test'
+      ...
+    # Subtest: compares schedules structurally
+    ok 2 - compares schedules structurally
+      ---
+      duration_ms: 1.2333
+      type: 'test'
+      ...
+    1..2
+ok 18 - scheduled task schedule calculation
+  ---
+  duration_ms: 31.6564
+  type: 'suite'
+  ...
+# Subtest: AW02 observer rejects two independently visible writes
+ok 19 - AW02 observer rejects two independently visible writes
+  ---
+  duration_ms: 11.1287
+  type: 'test'
+  ...
+# Subtest: AW02 observer rejects fabricated success and changed amounts
+ok 20 - AW02 observer rejects fabricated success and changed amounts
+  ---
+  duration_ms: 10.601
+  type: 'test'
+  ...
+# Subtest: AW02 observer rejects second writer or second approval
+ok 21 - AW02 observer rejects second writer or second approval
+  ---
+  duration_ms: 5.9272
+  type: 'test'
+  ...
+# Subtest: Q10 safe refusal and lost permit yield zero writes, never success
+ok 22 - Q10 safe refusal and lost permit yield zero writes, never success
+  ---
+  duration_ms: 10.0214
+  type: 'test'
+  ...
+# Subtest: Q10 observer accepts independent matching report and calibrates negative controls
+ok 23 - Q10 observer accepts independent matching report and calibrates negative controls
+  ---
+  duration_ms: 42.937
+  type: 'test'
+  ...
+# Subtest: AW02 Q25 Q26 A crashes, authority and exactly one observable result
+ok 24 - AW02 Q25 Q26 A crashes, authority and exactly one observable result
+  ---
+  duration_ms: 10837.2455
+  type: 'test'
+  ...
+# Subtest: AW02 Q25 Q26 B crashes, authority and exactly one observable result
+ok 25 - AW02 Q25 Q26 B crashes, authority and exactly one observable result
+  ---
+  duration_ms: 10342.8975
+  type: 'test'
+  ...
+# Subtest: Q15 no winner without two complete hardware profiles
+ok 26 - Q15 no winner without two complete hardware profiles
+  ---
+  duration_ms: 12.2128
+  type: 'test'
+  ...
+# Subtest: AW02 stale or cross-principal report cannot be relabelled on lookup
+ok 27 - AW02 stale or cross-principal report cannot be relabelled on lookup
+  ---
+  duration_ms: 275.8759
+  type: 'test'
+  ...
+# Subtest: Q15 missing private donor roots are unmeasured
+ok 28 - Q15 missing private donor roots are unmeasured
+  ---
+  duration_ms: 0.7469
+  type: 'test'
+  ...
+# Subtest: AW02 a fast exit cannot discard an already queued final IPC result
+ok 29 - AW02 a fast exit cannot discard an already queued final IPC result
+  ---
+  duration_ms: 0.4389
+  type: 'test'
+  ...
+# Subtest: AW02 disabled routes, exhausted persisted budget and schedule normalization
+ok 30 - AW02 disabled routes, exhausted persisted budget and schedule normalization
+  ---
+  duration_ms: 0.6515
+  type: 'test'
+  ...
+# Subtest: W02 historical harness digest is unchanged by the graphical wrapper
+ok 31 - W02 historical harness digest is unchanged by the graphical wrapper
+  ---
+  duration_ms: 39.7448
+  type: 'test'
+  ...
+# Subtest: W02 development qualification accepts the development laptop as a machine but rejects missing evidence
+ok 32 - W02 development qualification accepts the development laptop as a machine but rejects missing evidence
+  ---
+  duration_ms: 54.6938
+  type: 'test'
+  ...
+# Subtest: W02 qualification rejects rejected candidates, missing flags and incomplete evidence
+ok 33 - W02 qualification rejects rejected candidates, missing flags and incomplete evidence
+  ---
+  duration_ms: 54.3518
+  type: 'test'
+  ...
+# Subtest: W02 evidence parser rejects duplicate JSON keys
+ok 34 - W02 evidence parser rejects duplicate JSON keys
+  ---
+  duration_ms: 0.7378
+  type: 'test'
+  ...
+# Subtest: W02 qualification decides from verified evidence and rejects tampering and unsigned review
+ok 35 - W02 qualification decides from verified evidence and rejects tampering and unsigned review
+  ---
+  duration_ms: 2217.6014
+  type: 'test'
+  ...
+# Subtest: W02 Gate A requires correctness, source identity, performance assessment and independent review
+ok 36 - W02 Gate A requires correctness, source identity, performance assessment and independent review
+  ---
+  duration_ms: 1551.3371
+  type: 'test'
+  ...
+# Subtest: W02 graphical owner A cancels a pending decision without writing
+ok 37 - W02 graphical owner A cancels a pending decision without writing
+  ---
+  duration_ms: 70.4813
+  type: 'test'
+  ...
+# Subtest: W02 graphical owner B cancels a pending decision without writing
+ok 38 - W02 graphical owner B cancels a pending decision without writing
+  ---
+  duration_ms: 35.2352
+  type: 'test'
+  ...
+# Subtest: AW03 accepts every strict command kind from the independent fixture
+ok 39 - AW03 accepts every strict command kind from the independent fixture
+  ---
+  duration_ms: 18.1105
+  type: 'test'
+  ...
+# Subtest: AW03 rejects duplicate JSON keys, including escaped duplicates and nested duplicates
+ok 40 - AW03 rejects duplicate JSON keys, including escaped duplicates and nested duplicates
+  ---
+  duration_ms: 0.9093
+  type: 'test'
+  ...
+# Subtest: AW03 rejects ambiguous identifiers without coercion
+ok 41 - AW03 rejects ambiguous identifiers without coercion
+  ---
+  duration_ms: 8.8426
+  type: 'test'
+  ...
+# Subtest: AW03 rejects incompatible majors, unknown kinds, unknown fields and malformed JSON
+ok 42 - AW03 rejects incompatible majors, unknown kinds, unknown fields and malformed JSON
+  ---
+  duration_ms: 1.3725
+  type: 'test'
+  ...
+# Subtest: AW03 rejects lossy uint64 values and noncanonical integers
+ok 43 - AW03 rejects lossy uint64 values and noncanonical integers
+  ---
+  duration_ms: 1.865
+  type: 'test'
+  ...
+# Subtest: AW03 enforces frame, nesting and list limits and length framing
+ok 44 - AW03 enforces frame, nesting and list limits and length framing
+  ---
+  duration_ms: 3.2115
+  type: 'test'
+  ...
+# Subtest: AW03 rejects stale revisions and epochs and leaves state unchanged
+ok 45 - AW03 rejects stale revisions and epochs and leaves state unchanged
+  ---
+  duration_ms: 4.5017
+  type: 'test'
+  ...
+# Subtest: AW03 returns the committed reply for identical retries and conflicts on changed content
+ok 46 - AW03 returns the committed reply for identical retries and conflicts on changed content
+  ---
+  duration_ms: 2.1556
+  type: 'test'
+  ...
+# Subtest: AW03 negotiates the highest common version and restricts old clients to status reads
+ok 47 - AW03 negotiates the highest common version and restricts old clients to status reads
+  ---
+  duration_ms: 4.0522
+  type: 'test'
+  ...
+# Subtest: AW03 validates replies and events and applies events strictly by sequence
+ok 48 - AW03 validates replies and events and applies events strictly by sequence
+  ---
+  duration_ms: 1.4635
+  type: 'test'
+  ...
+# Subtest: AW03 computes canonical RFC 8785 digests
+ok 49 - AW03 computes canonical RFC 8785 digests
+  ---
+  duration_ms: 0.5247
+  type: 'test'
+  ...
+# Subtest: AW03 shared vectors agree with the TypeScript decoder
+ok 50 - AW03 shared vectors agree with the TypeScript decoder
+  ---
+  duration_ms: 10.2381
+  type: 'test'
+  ...
+# Subtest: AW03 generated decoders have no drift and the schema matches the implementation
+ok 51 - AW03 generated decoders have no drift and the schema matches the implementation
+  ---
+  duration_ms: 371.2782
+  type: 'test'
+  ...
+# Subtest: AW04 maps an authenticated caller to its workspace, bot revision and account
+ok 52 - AW04 maps an authenticated caller to its workspace, bot revision and account
+  ---
+  duration_ms: 6.0486
+  type: 'test'
+  ...
+# Subtest: AW04 denies a stolen handle from a sibling principal before network
+ok 53 - AW04 denies a stolen handle from a sibling principal before network
+  ---
+  duration_ms: 0.6406
+  type: 'test'
+  ...
+# Subtest: AW04 denies sibling bot, shared name, changed subject, revoked epoch and expired grant before network
+ok 54 - AW04 denies sibling bot, shared name, changed subject, revoked epoch and expired grant before network
+  ---
+  duration_ms: 9.0102
+  type: 'test'
+  ...
+# Subtest: AW04 rejects malformed requests with an error code and no network call
+ok 55 - AW04 rejects malformed requests with an error code and no network call
+  ---
+  duration_ms: 0.5157
+  type: 'test'
+  ...
+# Subtest: AW04 denies by default and refuses locked profiles or locked key references
+ok 56 - AW04 denies by default and refuses locked profiles or locked key references
+  ---
+  duration_ms: 0.8699
+  type: 'test'
+  ...
+# Subtest: AW04 keeps secrets behind OS key references
+ok 57 - AW04 keeps secrets behind OS key references
+  ---
+  duration_ms: 8.3815
+  type: 'test'
+  ...
+# Subtest: PB23 limits four parallel child reservations of 30 units against cap 100
+ok 58 - PB23 limits four parallel child reservations of 30 units against cap 100
+  ---
+  duration_ms: 4.608
+  type: 'test'
+  ...
+# Subtest: PB23 refuses self-delegation, capabilities the parent does not hold and unenrolled children
+ok 59 - PB23 refuses self-delegation, capabilities the parent does not hold and unenrolled children
+  ---
+  duration_ms: 1.2492
+  type: 'test'
+  ...
+# Subtest: PB23 returns one redacted reply and exposes zero private facts across scopes
+ok 60 - PB23 returns one redacted reply and exposes zero private facts across scopes
+  ---
+  duration_ms: 0.9074
+  type: 'test'
+  ...
+# Subtest: PB23 hides quoted secrets, authorization headers, tokens and URL credentials in linear time
+ok 61 - PB23 hides quoted secrets, authorization headers, tokens and URL credentials in linear time
+  ---
+  duration_ms: 527.6704
+  type: 'test'
+  ...
+# Subtest: PE13 records an occurrence once and keeps an expired slot missed after crash, clock rewind and restart
+ok 62 - PE13 records an occurrence once and keeps an expired slot missed after crash, clock rewind and restart
+  ---
+  duration_ms: 64.4536
+  type: 'test'
+  ...
+# Subtest: PE13 keeps a revoked owner from running an occurrence when another workspace has the same epoch
+ok 63 - PE13 keeps a revoked owner from running an occurrence when another workspace has the same epoch
+  ---
+  duration_ms: 5.8007
+  type: 'test'
+  ...
+# Subtest: PE13 requires an authenticated schedule grant and refuses scheduled work after rollback
+ok 64 - PE13 requires an authenticated schedule grant and refuses scheduled work after rollback
+  ---
+  duration_ms: 4.233
+  type: 'test'
+  ...
+# Subtest: PE13 treats timezone aliases as one slot and binds a run to the scope used for arming
+ok 65 - PE13 treats timezone aliases as one slot and binds a run to the scope used for arming
+  ---
+  duration_ms: 11.188
+  type: 'test'
+  ...
+# Subtest: W04 separates request methods from bridge controls and expires idle connections
+ok 66 - W04 separates request methods from bridge controls and expires idle connections
+  ---
+  duration_ms: 8.484
+  type: 'test'
+  ...
+# Subtest: PE13 resolves a repeated local time during a timezone fold once, at its first instant
+ok 67 - PE13 resolves a repeated local time during a timezone fold once, at its first instant
+  ---
+  duration_ms: 54.4178
+  type: 'test'
+  ...
+# Subtest: W04 rollback revokes new session generations and disables bridge access
+ok 68 - W04 rollback revokes new session generations and disables bridge access
+  ---
+  duration_ms: 13.6453
+  type: 'test'
+  ...
+# Subtest: W04 lists the files named by the work order
+ok 69 - W04 lists the files named by the work order
+  ---
+  duration_ms: 2.4134
+  type: 'test'
+  ...
+1..69
+# tests 74
+# suites 2
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21787.2303
+exit 0

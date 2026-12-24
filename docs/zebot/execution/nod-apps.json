@@ -1,0 +1,42 @@
+[
+  {
+    "app": "linear",
+    "endpoint": "https://mcp.linear.app/mcp",
+    "auth": "oauth2",
+    "contract": "list_issues",
+    "contractDigest": "8cf54e86d1def00e7e5357091470b71649edbe20a6ae793c8713469744ddb950",
+    "knownTools": 10,
+    "resources": 0,
+    "source": "https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/linear/io.n8n.nod/app.json"
+  },
+  {
+    "app": "n8n",
+    "endpoint": "owner n8n instance/mcp-server/http",
+    "auth": "oauth2 or bearer",
+    "contract": "get_workflow_details",
+    "contractDigest": "ac1cf73039f004459a5d59ab480e3d7dff5288be96c2ed34275300bf223267bb",
+    "knownTools": 68,
+    "resources": 2,
+    "source": "https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/n8n/io.n8n.nod/app.json"
+  },
+  {
+    "app": "notion",
+    "endpoint": "https://mcp.notion.com/mcp",
+    "auth": "oauth2",
+    "contract": "notion-search",
+    "contractDigest": "1dd5035f6001cf4fd16477fc794801318518a2c286bfa18c4888dcdecaec8857",
+    "knownTools": 68,
+    "resources": 0,
+    "source": "https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/notion/io.n8n.nod/app.json"
+  },
+  {
+    "app": "qontext",
+    "endpoint": "https://api.qontext.ai/mcp",
+    "auth": "oauth2",
+    "contract": "retrieval-tool",
+    "contractDigest": "c399691ee82e8d8334a2fd56e32bfdb18e7d5e932b89a99965a1ad1d06b59bf8",
+    "knownTools": 12,
+    "resources": 0,
+    "source": "https://github.com/n8n-io/nod/blob/0e04b9c609823b5c6092ea695623b1bbf8008700/src/apps/qontext/io.n8n.nod/app.json"
+  }
+]

@@ -1,0 +1,1 @@
+[{"runs":500,"submitP95Ms":10.9,"submitMedianMs":5.8},{"runs":1000,"submitP95Ms":9.4,"submitMedianMs":5.5},{"runs":1500,"submitP95Ms":9,"submitMedianMs":4.7},{"runs":2000,"submitP95Ms":7.8,"submitMedianMs":4.4},{"runs":2500,"submitP95Ms":8.2,"submitMedianMs":4.6},{"runs":3000,"submitP95Ms":7.6,"submitMedianMs":4.6}]

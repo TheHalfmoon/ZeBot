@@ -1,0 +1,174 @@
+[
+  {
+    "order": "W11",
+    "sourcePins": [
+      "C02",
+      "C11",
+      "C12",
+      "C34",
+      "C47",
+      "C54"
+    ],
+    "localBlobMatches": [
+      "C02",
+      "C11",
+      "C12",
+      "C34",
+      "C47",
+      "C54",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": [],
+    "imports": 7
+  },
+  {
+    "order": "W12",
+    "sourcePins": [
+      "C23",
+      "C31",
+      "C32",
+      "C53"
+    ],
+    "localBlobMatches": [
+      "C23",
+      "C31",
+      "C32",
+      "C53",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": [],
+    "imports": 7
+  },
+  {
+    "order": "W13",
+    "sourcePins": [
+      "C24",
+      "C58",
+      "C59",
+      "C62",
+      "C70"
+    ],
+    "localBlobMatches": [
+      "C24",
+      "C58",
+      "C59",
+      "C62",
+      "C70",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": [],
+    "imports": 7
+  },
+  {
+    "order": "W19",
+    "sourcePins": [
+      "C03",
+      "C19",
+      "C24",
+      "C25",
+      "C26",
+      "C27"
+    ],
+    "localBlobMatches": [
+      "C03",
+      "C19",
+      "C24",
+      "C25",
+      "C26",
+      "C27",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": [],
+    "imports": 7
+  },
+  {
+    "order": "W30",
+    "sourcePins": [
+      "C08",
+      "C09"
+    ],
+    "localBlobMatches": [
+      "C08",
+      "C09",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": [],
+    "imports": 7
+  },
+  {
+    "order": "W46",
+    "sourcePins": [
+      "C14",
+      "C18",
+      "C26"
+    ],
+    "localBlobMatches": [
+      "C14",
+      "C18",
+      "C26",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB",
+      "AD",
+      "AD",
+      "ZB",
+      "ZB",
+      "ZB",
+      "ZB"
+    ],
+    "unavailable": [],
+    "imports": 7
+  }
+]

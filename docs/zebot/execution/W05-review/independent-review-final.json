@@ -1,0 +1,239 @@
+{
+  "order": "W05",
+  "title": "Durable owner and journal",
+  "gate": "recovery",
+  "review": "final",
+  "decision": "fail",
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "independent": true,
+  "date": "2026-12-21",
+  "branch": "codex/zebot-engineering",
+  "baseCommit": "6c076a06075228f577417c524099b4ef3f4d1744",
+  "treeState": "uncommitted W05 changes",
+  "authorities": [
+    "origin/codex/zebot-final-plan:docs/zebot/final-plan/ORDERS.json (W05)",
+    "origin/codex/zebot-final-plan:docs/zebot/final-plan/DELIVERY.md",
+    "origin/codex/zebot-final-plan:docs/zebot/final-plan/REQUIREMENTS.csv (control/COMPOSE)",
+    "origin/codex/zebot-final-plan:docs/zebot/final-plan/READINESS.md",
+    "docs/zebot/execution/W05.md",
+    "docs/zebot/execution/GATE-AMENDMENT.md",
+    "docs/zebot/execution/GATE-CORRECTION.md"
+  ],
+  "decisionReasons": [
+    "W05-R26 (high): a crash before commit, after the intended pending witness write, permanently quarantines the owner. This is the required 'crash before transaction commit' case, and the acceptance test does not check continuity.",
+    "W05-R27 (high): the COMPOSE acceptance case and the final-plan verification command 'node tools/intake/compose.ts --check' are a no-op success, which READINESS.md classifies as a blocker.",
+    "W05.md states that a pending transition is completed when the database matches the previous state exactly. That claim does not hold (W05-R26)."
+  ],
+  "toolchain": {
+    "node": "v26.12.1",
+    "pnpm": "12.14.0",
+    "python": "3.14.7",
+    "strictSourceEnvironment": true,
+    "ZEBOT_REQUIRE_SOURCE": "1"
+  },
+  "commands": [
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "exit": 0, "result": "lockfile up to date"},
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile", "exit": 0, "result": "final-plan form, lockfile up to date"},
+    {"command": "pnpm exec tsc --noEmit", "exit": 0, "result": "no errors"},
+    {"command": "node --test acceptance/W05.test.mjs", "exit": 0, "result": "34 tests, 34 pass, 0 fail, 0 skipped"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "exit": 0, "result": "108 tests, 108 pass, 0 fail, 0 skipped"},
+    {"command": "node tools/intake/parity.ts --order W01..W05 --offline", "exit": 1, "result": "unsupported parity scope; the literal range is not a supported argument, so each order was run separately"},
+    {"command": "node tools/intake/parity.ts --order W01 --offline", "exit": 0, "result": "C17, C58, C59 matched; nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W02 --offline", "exit": 0, "result": "13 units matched; nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W03 --offline", "exit": 0, "result": "C15, C24, C58, C59 matched; nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline", "exit": 0, "result": "C19, C23, C26 matched; nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W05 --offline", "exit": 0, "result": "C14, C15, C16, C18, C35, C75 matched with AD and ZB pins; nothing unavailable"},
+    {"command": "node tools/intake/index.ts check --offline", "exit": 0, "result": "synthetic profile, 5 packages, closure 4"},
+    {"command": "python -I docs/zebot/execution/check-recovery.py", "exit": 0, "result": "1080 current cases across 6 runs. Physical P1 pending."},
+    {"command": "node tools/intake/compose.ts --check", "exit": 0, "result": "no-op: no output, no assertions; also exits 0 with an unknown argument (W05-R27)"}
+  ],
+  "probes": {
+    "directory": "docs/zebot/execution/W05-review/probes-final/",
+    "earlierUnchanged": {
+      "probes/probes.mjs": "P7 and P17 threw 'no such function: zebot_acc'; P9 threw because Store requires accumulatorKey; the other probes confirm the R01-R16 fixes",
+      "probes-followup/probes-acc.mjs": "P9 threw because Store requires accumulatorKey; P7 quarantined; P17 foreign snapshot refused",
+      "probes-followup/followup.mjs": "F1 and F1-control threw because Store requires accumulatorKey; F2 could not compensate because no approvers are configured; F3 to F8 confirm R20, R21, R23 and R24",
+      "probes/commit-window.mjs": "a lost intended pending write leads to reconciliation-required (fail-closed)",
+      "probes/scale.mjs 3000": "submit p95 between 27.7 and 37.0 ms from 500 to 3,000 runs",
+      "probes/lockprobe.ps1": "W02 historical digest preserved; four drift variants rejected by Python and TypeScript"
+    },
+    "keyedCopies": {
+      "probes-keyed.mjs": "P7 quarantined by the accumulator; P7-keyed quarantined by the hash chain; P9-keyed adjacent-key forgery accepted (W05-R12); P17-keyed foreign snapshot refused",
+      "followup-keyed.mjs": "F1 quarantined with 1 send (R19 forward branch fixed); F1-control quarantined; F2 permit equals grant expiry (R22 fixed)"
+    },
+    "new": {
+      "crash-matrix.mjs + crash-child.mjs": "54 crash points before and after every witness write for dispatch, dispatch with receipt, compensation and revocation, plus 3 commit-window database swaps. 0 duplicate sends; maximum 1 send per effect. 9 points quarantined, all right after the intended pending write and before commit (W05-R26).",
+      "final.mjs Q1": "the acceptance fault 'submit --fault before-commit' leads to permanent reconciliation-required (W05-R26)",
+      "final.mjs Q2": "control: a crash before the intended pending write leads to established",
+      "final.mjs Q3": "business key reuse while an effect is received throws UNIQUE constraint failed (W05-R29)",
+      "final.mjs Q4": "two policy gates: the epoch revocation 7 to 8 is overwritten back to 7 and lost after restart (W05-R28)",
+      "final.mjs Q5": "deleted, invalid or runtime-deleted key, removed witness and orphan key all quarantine; restoring the original key leads to established",
+      "final.mjs Q6": "a lost witness rename quarantines; 1 send total",
+      "final.mjs Q7": "crafted restore, old backup with witness and key deleted, and witness deleted after restore all stay quarantined; backup checkpoint holds only revoked grants",
+      "final.mjs Q8": "different profile, upper-case path and junction path are all refused while the first owner runs",
+      "final.mjs Q9": "100 replays with restarts every 10: 1 run, 100 duplicate replies, 1 send",
+      "final.mjs Q10": "an unkeyed accumulator forgery is detected; zebot_acc is non-deterministic and uses HMAC-SHA-256",
+      "final.mjs Q11": "received state: not resent, listed as uncertain, mismatched digest stays unknown, matching digest settles",
+      "final.mjs Q12": "after the clock moves forward a year and back, the grant stays unusable (fail-closed)",
+      "final.mjs Q13": "approveCompensation accepts the configured approver identity from any caller (W05-R32)",
+      "final.mjs Q14": "compose.ts --check and an unknown argument both exit 0; argv is not read; the generated file is not pinned in profile.json (W05-R27)",
+      "midsession-quarantine.mjs Q15": "witness damage during dispatch cancels the reserved effect and releases its budget (W05-R30)",
+      "p2-reconstruct.mjs": "1,000 armed occurrences and 256 queued runs: reopen and recover in 148.9 ms against a 30 s budget (synthetic, this machine)"
+    }
+  },
+  "findings": [
+    {
+      "id": "W05-R26",
+      "severity": "high",
+      "status": "open",
+      "title": "A crash after the intended pending witness write and before commit permanently quarantines the owner",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-final/final-out.json Q1", "probes-final/crash-matrix-out.json"],
+      "detail": "checkContinuity's previous-state branch finalizes {...record}, which after the R19 change carries the intended digest and authority sequence rather than the previous ones. The next check quarantines, and no API exits reconciliation-required. The AW05 crash-before-commit test does not assert continuity. Fail-closed: no duplicate effect.",
+      "fix": "Finalize with previousDigest and previousSeq, or use witnessSnapshot('final'), in the previous-state branch. Assert established continuity after crash-before-commit and in the window between the intended pending write and the commit."
+    },
+    {
+      "id": "W05-R27",
+      "severity": "high",
+      "status": "open",
+      "title": "The COMPOSE check path required by the final plan is a no-op",
+      "files": ["tools/intake/compose.ts", "tools/intake/profile.json", "acceptance/W05.test.mjs"],
+      "evidence": ["probes-final/final-out.json Q14", "probes-final/verification.txt"],
+      "detail": "The final-plan W05 verification includes 'node tools/intake/compose.ts --check', and the acceptance IDs include COMPOSE. DELIVERY.md requires W05 to expose the check path, compare generated bytes to the signed profile, reject stale, cyclic and unauthorized input and prove no service starts during import. READINESS.md calls a zero exit without assertions a blocker. The command exits 0 with no checks, features.generated.ts is not pinned in profile.json, and the absence of import side effects is not proven.",
+      "fix": "Implement --check: regenerate the imports, compare them with a pinned digest, reject a changed allowlist, cycles and stale output with a non-zero exit, assert no service start in a child process, and record the seeded rejections in the evidence."
+    },
+    {
+      "id": "W05-R28",
+      "severity": "medium",
+      "status": "open",
+      "title": "Several W04 policy gates on one owner overwrite each other's checkpoint, so a revocation is lost on restart",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-final/final-out.json Q4"],
+      "detail": "Each createPolicyGate call has independent in-memory state and persists its full checkpoint, so the last writer wins. An epoch revocation from 7 to 8 was overwritten back to 7 by the other gate and lost after restart.",
+      "fix": "Return a single gate per owner, or reload and merge under the write lock before persisting."
+    },
+    {
+      "id": "W05-R29",
+      "severity": "low",
+      "status": "open",
+      "title": "Reusing a business key while an effect is received throws instead of returning CONFLICT",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-final/final-out.json Q3"],
+      "detail": "The reserveEffect precheck omits 'received', so the unique index raises an exception. No duplicate is created. The W05.md index list also omits received."
+    },
+    {
+      "id": "W05-R30",
+      "severity": "low",
+      "status": "open",
+      "title": "Quarantine detected inside dispatch cancels the reserved effect instead of refusing it",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-final/midsession-quarantine-out.json"],
+      "detail": "The consume body runs through the quarantine path, grantUsable returns false and cancelUnsent releases the reservation. The user's pending action is lost, contrary to the plan's rule against automatically destructive cleanup."
+    },
+    {
+      "id": "W05-R31",
+      "severity": "low",
+      "status": "open",
+      "title": "The witness rename is not flushed to the directory, so power loss can lead to permanent quarantine",
+      "files": ["apps/owner/store.ts"],
+      "evidence": ["probes-final/final-out.json Q6", "probes-final/commit-window-original-out.json"],
+      "detail": "writeDurable fsyncs the temporary file only. A reverted witness after power loss fails closed, but no API exits reconciliation-required."
+    },
+    {
+      "id": "W05-R32",
+      "severity": "low",
+      "status": "open",
+      "title": "The approver identity in approveCompensation is asserted by the caller",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-final/final-out.json Q13"],
+      "detail": "Enrollment is restricted (W05-R21 resolved), but any caller can approve as a configured approver. The approval must be bound to an authenticated W04 identity before personal or live use."
+    }
+  ],
+  "earlierFindings": {
+    "W05-R01": {"severity": "high", "status": "resolved", "evidence": "P6, F7 and Q8 refuse the second owner; a copied witness is quarantined"},
+    "W05-R02": {"severity": "high", "status": "resolved", "evidence": "P3: DENIED with 0 sends"},
+    "W05-R03": {"severity": "high", "status": "resolved", "residual": "W05-R32", "evidence": "P4, F3-keyed"},
+    "W05-R04": {"severity": "high", "status": "resolved", "evidence": "P5, P15"},
+    "W05-R05": {"severity": "medium", "status": "resolved for the window after commit", "residual": "W05-R26 covers the window before commit", "evidence": "crash matrix 'before final write' points end established, effect held, 0 sends"},
+    "W05-R06": {"severity": "medium", "status": "resolved", "evidence": "P1"},
+    "W05-R07": {"severity": "medium", "status": "resolved", "evidence": "P2, F2-keyed"},
+    "W05-R08": {"severity": "medium", "status": "resolved", "evidence": "P7, P7-keyed"},
+    "W05-R09": {"severity": "medium", "status": "resolved for runtime composition", "residual": "W05-R27 covers the COMPOSE check path", "evidence": "tests 26 and 31, F5"},
+    "W05-R10": {"severity": "medium", "status": "resolved", "evidence": "scale p95 at most 37 ms; P2 reconstruct 149 ms"},
+    "W05-R11": {"severity": "medium", "status": "resolved", "evidence": "P10"},
+    "W05-R12": {"severity": "medium", "status": "open, assigned to W46", "evidence": "P8: 2 sends after whole restore; P9-keyed: forgery accepted"},
+    "W05-R13": {"severity": "medium", "status": "resolved", "evidence": "P13"},
+    "W05-R14": {"severity": "low", "status": "resolved", "evidence": "P12"},
+    "W05-R15": {"severity": "low", "status": "resolved", "evidence": "P11, F6"},
+    "W05-R16": {"severity": "low", "status": "resolved", "evidence": "P16, P17-keyed, F4"},
+    "W05-R17": {"severity": "low", "status": "resolved by documentation", "evidence": "W05.md"},
+    "W05-R18": {"severity": "low", "status": "resolved by documentation", "evidence": "W05.md"},
+    "W05-R19": {"severity": "medium", "status": "resolved", "residual": "the fix introduced W05-R26", "evidence": "F1-keyed quarantined with 1 send"},
+    "W05-R20": {"severity": "medium", "status": "resolved for a single gate", "residual": "W05-R28", "evidence": "F5: 7 to 8 persisted in quarantine"},
+    "W05-R21": {"severity": "medium", "status": "resolved", "residual": "W05-R32", "evidence": "F3-keyed, acceptance test"},
+    "W05-R22": {"severity": "medium", "status": "resolved", "evidence": "F2-keyed: excess 0 ms"},
+    "W05-R23": {"severity": "low", "status": "resolved", "residual": "W05-R29", "evidence": "F6, Q11"},
+    "W05-R24": {"severity": "low", "status": "resolved", "note": "removes every grant that is not revoked, which is broader than 'active' and fails closed", "evidence": "F4, Q7c"},
+    "W05-R25": {"severity": "low", "status": "resolved", "evidence": "Q10, source"}
+  },
+  "requiredCases": {
+    "crashBeforeCommit": "data correct, but the owner is permanently quarantined (W05-R26)",
+    "crashAfterCommit": "pass",
+    "crashAfterDispatch": "pass, held, no resend",
+    "lostAcknowledgement": "pass",
+    "missingReceipt": "pass",
+    "concurrentOwnership": "pass",
+    "repeatedDelivery100": "pass, including across restarts",
+    "clockRollback": "pass",
+    "expiredGrants": "pass",
+    "corruptedCheckpoints": "pass, fail-closed",
+    "revokedSessions": "pass",
+    "incompatibleDatabaseVersions": "pass",
+    "interruptedMigrations": "pass",
+    "restorationFromOldBackups": "pass, quarantined",
+    "compose": "fail (W05-R27)",
+    "personalDataDisabled": "pass"
+  },
+  "documentation": {
+    "overstated": [
+      "The previous-state branch of pending recovery is said to complete; it quarantines (W05-R26)"
+    ],
+    "incomplete": [
+      "R20 holds for a single gate only (W05-R28)",
+      "Dispatch is said to be refused in quarantine, but mid-dispatch detection cancels the effect (W05-R30)",
+      "The partial unique index list omits received (W05-R29)",
+      "R24 says active grants are removed, but every non-revoked grant is removed"
+    ],
+    "missing": ["COMPOSE check path (W05-R27)"]
+  },
+  "provenance": {
+    "parityW05": "C14, C15, C16, C18, C35, C75 blobs matched under strict sources",
+    "zainBlobsRevParsed": true,
+    "t3NoticeIdentical": true,
+    "rightsAdaptationsRecorded": ["C14", "C15", "C16", "C75"],
+    "referenceOnly": ["C18", "C35"],
+    "notAdmitted": ["C19", "C23", "C26"]
+  },
+  "W04-R10": {
+    "status": "open, not fully resolved",
+    "holds": [
+      "expired grants stay expired after restart, missing checkpoint and clock rollback in the owner and the composed W04 gate",
+      "a missing, damaged or invalid witness or key fails closed",
+      "old backups are quarantined",
+      "a single-gate revocation made in quarantine persists"
+    ],
+    "open": [
+      "W05-R12 whole-machine restore and adjacent-key forgery (W46)",
+      "W05-R28 revocation loss with several gates",
+      "W05-R26 and W05-R31 fail-closed continuity defects that W46 will reuse"
+    ],
+    "closeCondition": "W46 protected monotonic witness, independently verified"
+  },
+  "W05-R12": {"status": "open", "assignedTo": "W46"},
+  "artifacts": [
+    "docs/zebot/execution/W05-review/independent-review-final.md",
+    "docs/zebot/execution/W05-review/independent-review-final.json",
+    "docs/zebot/execution/W05-review/probes-final/"
+  ],
+  "modifiedByReview": "only the review files and probes-final/; no implementation, test, fixture, lockfile, intake, documentation or earlier review file was changed"
+}

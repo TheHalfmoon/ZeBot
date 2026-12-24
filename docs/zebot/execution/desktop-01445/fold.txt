@@ -1,0 +1,10 @@
+✔ PE09 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1002.3501ms)
+✔ PE15 records an occurrence once and keeps an expired slot missed after crash, restart and clock rewind (1626.1643ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2846.8219

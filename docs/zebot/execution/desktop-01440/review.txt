@@ -1,0 +1,36 @@
+✔ PN19 desktop UUID intent bindings survive same-role siblings without permitting path substitution (161.7283ms)
+✔ W11 saved desktop identities route Ze and a custom agent independently through W04 (105.4869ms)
+✔ W11 desktop refuses stale release during disconnect (71.441ms)
+✔ W11 desktop refuses stale release during close (80.9144ms)
+✔ W11 desktop refuses stale release during revoke (83.1484ms)
+✔ W11 removal during prompt assembly prevents the first send and any provider charge (80.5682ms)
+✔ W11 removed model holds the active attempt and requires explicit editor recovery without fallback (90.1171ms)
+✔ W11 sibling dispatches compete for the same parent ceiling across desktop team handles (110.2667ms)
+✔ W11 an exhausted child cannot borrow a sibling route or charge a refused request (78.5615ms)
+✔ W11 W12 private notes follow the selected desktop subject to its receiver only (180.4479ms)
+✔ W11 desktop queued work can be stopped before the provider sees it (76.7738ms)
+✔ W11 P6 four active bots and 100 waiting jobs preserve stop priority and FIFO dispatch (62.4164ms)
+ℹ Provisional in-memory SQLite, synthetic adapter, 100 enqueue-to-dispatch samples, p95 47.22 ms
+✔ PB18–22 four 30-unit children share 100, release one redacted reply and deny sibling facts (64.9508ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · en (7.6379ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · ar (1.9336ms)
+✔ W30 PN05 shortcut scope and modifiers en (4.7414ms)
+✔ W30 PN05 shortcut scope and modifiers ar (0.8926ms)
+✔ AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12 (707.9312ms)
+✔ PA01-05 a second view preserves ar-SA, directional turns and exact context through locale changes (456.2245ms)
+✔ PA06-07 PN09 stale approvals stay invalid after reconnect and correction (420.4484ms)
+✔ PA06 PA07 PN03 PN04 PN09 two views follow revision four and resume only the selected artifact (405.2955ms)
+✔ A delayed waiting phase cannot re-enable an approval after checking (328.7474ms)
+✔ The waiting check holds the conversation writer through W08 authorization (677.267ms)
+✔ W30 indexed last 50 of 100k turns, exclusive pagination and stale scope (1056.47ms)
+ℹ 100 page reads in ms [2.443,1.639,1.917,1.308,1.088,1.605,1.357,0.991,2.37,1.299,1.685,1.337,1.28,1.246,1.932,1.18,1.517,1.132,1.561,2.013,1.263,1.77,1.468,1.298,1.192,1.035,1.162,1.231,1.538,1.184,1.008,1.024,1.135,0.928,1.052,1.06,0.972,0.893,1.315,1.024,1.085,1.773,1.262,2.429,1.404,0.927,1.521,1.269,1.335,1.524,1.601,0.984,1.293,2.377,1.401,1.076,1.187,1.267,1.458,1.4,1.148,1.335,1.048,1.966,1.559,1.677,1.681,1.263,1.115,1.043,1.172,1.255,1.193,1.066,1.473,1.293,0.866,0.967,1.105,1.568,1.535,1.592,1.857,1.809,1.123,1.945,1.048,0.958,0.928,0.789,0.936,0.944,2.133,1.188,1.576,1.563,0.958,0.866,0.957,1.156]
+ℹ nearest rank p95 ms 2.0132000000003245
+✔ W30 overdue and history bound tied deadlines and revisions to exclusive pages (958.0629ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7417.8283

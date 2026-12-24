@@ -1,0 +1,46 @@
+✔ W26 local sheet persists independent versions and conflicts, stays out of transfers and disappears with its thread (100.1658ms)
+✔ W26 only direct SAR rows, private active focus and exact operations (85.9335ms)
+✔ W26 fork checks authority twice and retains focus revision across sheet saves (609.2137ms)
+✔ W26 exclusive workbook export binds an exact saved version and escapes labels (64.9313ms)
+✔ AW26 local links pin one viewer, account and revision across restart and rollback (59.5739ms)
+✔ X15 AV3-25 preserve both edits and require explicit author choice against current revision (37.8849ms)
+✔ PA12 X05 cited amounts recheck W23 source access, generation and correction before release (30.4194ms)
+✔ AV3-24 AV3-28 scoped dependency walk flags cycles and skips completed and independent tasks (0.926ms)
+✔ AV3-07 AV3-08 editable chart and worksheet preserve notes, links and annotations on correction (25.239ms)
+✔ AW26 changed consent or tampered manifest blocks release and transaction rollback keeps the head (29.3854ms)
+✔ W26 P3 local save and independent version read (445.3335ms)
+ℹ {"order":"W26","cost":0,"p50":4.178700000000049,"p95":5.722300000000018,"samples":[3.1200000000000045,3.1987000000000307,3.2386000000000195,3.2761999999999603,3.2946999999999775,3.309699999999907,3.317099999999982,3.345100000000002,3.4488000000000056,3.455600000000004,3.484499999999912,3.4916999999999234,3.50100000000009,3.5277000000000953,3.538099999999986,3.539800000000014,3.54079999999999,3.5570999999999913,3.5926999999999794,3.609300000000019,3.6170999999999367,3.6217000000000326,3.6294000000000324,3.66700000000003,3.704900000000009,3.739400000000046,3.7445999999999913,3.7607999999999038,3.7650999999999613,3.770500000000027,3.7853999999999814,3.796100000000024,3.8519999999999754,3.862700000000018,3.937999999999988,3.9470000000000027,3.9722000000000435,4.008000000000038,4.0301000000000045,4.038900000000012,4.048800000000028,4.073200000000043,4.078300000000013,4.080700000000036,4.101099999999974,4.103000000000009,4.112599999999929,4.125,4.140100000000075,4.178700000000049,4.187399999999911,4.193399999999997,4.20189999999991,4.211400000000026,4.216099999999983,4.220100000000002,4.2280999999999835,4.246299999999906,4.274300000000039,4.283700000000067,4.314999999999998,4.3215999999999894,4.374899999999968,4.380500000000097,4.400900000000036,4.424000000000092,4.426600000000008,4.427500000000009,4.453300000000013,4.468500000000006,4.470399999999984,4.473899999999958,4.485599999999977,4.489000000000033,4.594600000000014,4.615199999999959,4.635600000000011,4.636899999999969,4.647699999999986,4.682099999999991,4.8980999999999995,4.941599999999994,4.949499999999944,4.966000000000008,5.038300000000049,5.0919999999999845,5.216199999999958,5.229799999999955,5.300399999999968,5.316599999999994,5.396799999999985,5.406199999999956,5.489000000000033,5.639099999999985,5.722300000000018,5.758299999999963,5.9015000000000555,6.183499999999981,6.4103999999999814,6.468500000000006]}
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (647.3693ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (334.4866ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (667.9091ms)
+✔ W19 reviewed counter targets only its original installation and exact active grant (379.8098ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5402.9222ms)
+✔ W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy (1294.5889ms)
+✔ W12 memory file authority stays outside renderer commands and expires before owner access (5331.749ms)
+✔ W30 a correction survives loss of the controller without sending or overwriting either original draft (1053.3756ms)
+✔ W23 compare only complete reviewed bytes, preserve draft and retire removed sources (360.2305ms)
+✔ W30 PN03 PN09 follow-ups persist across archives without entering inference, transfer or branches (125.7344ms)
+✔ W30 dashboard and history paginate separately and reject invalid revisions, fields and cursors (269.6481ms)
+✔ Standalone Ollama remains a distinct pinned local route across restart and abort (70.6128ms)
+✔ W30 one writer, per-thread draft, Arabic turns, title, pins, archiving and deletion survive restart (94.6676ms)
+✔ W30 changing a bot or provider never hands off history or drafts to the new route (75.6637ms)
+✔ W30 stopped or interrupted generations never replay and retries branch at a user turn (96.6394ms)
+✔ Model disconnection follows a pinned bot route across restart without affecting other bots (76.002ms)
+✔ Scoped text search includes persisted replies, excludes unsent drafts and deleted threads (75.7806ms)
+✔ W30 locally checked sample is scoped to unchanged rows, never an assistant claim (81.5446ms)
+✔ W30 persistent transcript metadata cannot forge a verified invoice (76.3401ms)
+✔ W30 bounded chat pages and absolute retry across page boundaries (514.2149ms)
+✔ chat transfer copies text into a fresh thread only, denies role and metadata injection atomically (54.8887ms)
+✔ source warning survives an assistant at the start of a page (201.6877ms)
+✔ version restore remains scoped, keeps old chats and cannot resume a disabled assistant (59.853ms)
+✔ W30 finds earlier messages by exact thread and bounds excerpts with exclusive pagination (51.1138ms)
+✔ W16 task brief reads the current page without moving task content into chat (55.5906ms)
+✔ W41 previewing a corrected target stays scoped and changes no draft or route (29.6649ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19685.2726

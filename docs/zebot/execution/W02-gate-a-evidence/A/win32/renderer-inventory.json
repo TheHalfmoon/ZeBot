@@ -1,0 +1,33 @@
+{
+  "electron": "44.10.1",
+  "electronVersionSource": "release archive version file",
+  "embeddedNode": "v24.22.1",
+  "bundler": "@voidzero-dev/vite-plus-core@1.4.0",
+  "files": [
+    {
+      "path": "ui/index.html",
+      "bytes": 573,
+      "sha256": "07786e22758ef9cae212b48a4a8ee2acb9dfdd7b30ac1e69bca410cb5e9e2d98"
+    },
+    {
+      "path": "ui/main.mjs",
+      "bytes": 190126,
+      "sha256": "a5057793a3c8780f241ddb873f6f6eec4fce4556fe196594660d5f28458c60d2"
+    },
+    {
+      "path": "ui/preload.cjs",
+      "bytes": 524,
+      "sha256": "ff1308cb45939ca6b492e88e2e6228869af98bf489960dbc377e0c5ef6ac98ff"
+    },
+    {
+      "path": "ui/view.css",
+      "bytes": 1185,
+      "sha256": "528a00e24177770a65063f8666675b2721a4b058bd51d333b2fa07704034b18f"
+    },
+    {
+      "path": "ui/view.js",
+      "bytes": 226175,
+      "sha256": "049b1e7a67cb0da1534b620d61c61670a3416f89bd901e9bf7d0e1d4666178fb"
+    }
+  ]
+}

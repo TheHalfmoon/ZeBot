@@ -1,0 +1,9 @@
+✔ W13 connection consent stays with the focused chat, rejects stale commands and does not follow a bot switch (6350.3951ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7066.8072

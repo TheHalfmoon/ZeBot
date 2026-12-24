@@ -1,0 +1,109 @@
+{
+  "phase": "connections",
+  "started": "2026-12-23T18:33:13.181Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T18:33:13.547Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "edited memory duration",
+      "at": "2026-12-23T18:33:17.445Z",
+      "image": "chat-connections-duration.png"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-23T18:33:18.662Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:19.993Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:20.103Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:20.213Z"
+    },
+    {
+      "step": "invoice resource",
+      "at": "2026-12-23T18:33:21.825Z",
+      "rows": [
+        [
+          "C",
+          "110.10",
+          "10.05"
+        ],
+        [
+          "D",
+          "22.00",
+          "2.00"
+        ],
+        [
+          "E",
+          "5.00",
+          "5.00"
+        ]
+      ],
+      "image": "chat-connections-source.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:21.942Z"
+    },
+    {
+      "step": "verified prompt preview",
+      "at": "2026-12-23T18:33:22.217Z",
+      "image": "chat-connections-prompt.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:22.326Z"
+    },
+    {
+      "step": "report_net",
+      "at": "2026-12-23T18:33:22.595Z",
+      "total": "report-02SAR 120.05",
+      "image": "chat-connections-result.png"
+    },
+    {
+      "step": "cancelled",
+      "at": "2026-12-23T18:33:22.708Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-23T18:33:22.824Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:23.692Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:23.795Z"
+    },
+    {
+      "step": "appended without sending",
+      "at": "2026-12-23T18:33:26.061Z",
+      "image": "chat-connections-draft.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-23T18:33:26.191Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-23T18:33:26.305Z"
+    },
+    {
+      "step": "reconnected and revoked",
+      "at": "2026-12-23T18:33:28.482Z",
+      "image": "chat-connections-revoked.png"
+    }
+  ],
+  "completed": true
+}

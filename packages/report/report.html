@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ZeBot</title><link rel="stylesheet" href="report.css"><script src="report.js" defer></script><link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="templates.css"><script src="templates.js" defer></script><script src="calculate.js" defer></script><script src="verify.js" defer></script><script src="planner.js" defer></script><script src="studio.js" defer></script><script src="documents.js" defer></script><script src="chat.js" defer></script></head>
+<body>
+<header>
+<strong dir="ltr"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 5h29L18 20H6L15 11H4zM32 31H3l15-15h12l-9 9h11z"/></svg>ZeBot</strong>
+<nav><button id="commands" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"></button><button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button id="locale"></button></nav>
+</header>
+<main>
+<p class="tag"><i></i><span id="tag"></span></p>
+<h1 id="heading"></h1><p id="intro"></p>
+<div class="workspace">
+<section aria-labelledby="details">
+<h2 id="details"></h2>
+<div class="file">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v14H5V2h1ZM13 2v6h6M8 12h8M8 16h5"/></svg>
+<div><strong dir="ltr" id="filename">report-01.json</strong><small id="fixture"></small></div>
+<button id="choose"></button></div>
+<button id="reset" hidden></button>
+<p id="consent"></p>
+<div class="fields"><label><span id="dateLabel"></span><input type="date" required id="date"></label>
+<label><span id="slotLabel"></span><input id="slot" type="number" value="1" min="1" max="999" required></label></div>
+<button id="prepare" class="primary"></button>
+<div class="actions"><button id="pendingList" aria-haspopup="dialog"></button><button id="activity" aria-haspopup="dialog"></button></div><div class="actions"><button id="open"></button><button id="recover"></button></div>
+<p id="hint"></p>
+</section>
+<section id="result" aria-labelledby="resultLabel">
+<h2 id="resultLabel"></h2>
+<div id="emptyArt" aria-hidden="true">
+<svg viewBox="0 0 184 142"><g transform="rotate(-10 85 70)"><rect x="40" y="16" width="92" height="113" rx="9" fill="var(--wash)"/></g>
+<g transform="rotate(8 95 72)"><path d="M57 10h83v117l-10-6-10 6-10-6-10 6-10-6-10 6-10-6-13 6Z" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+<path d="M71 31h23M71 58h30M116 58h10M71 71h30M116 71h10M71 95h55" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></g>
+<circle cx="136" cy="103" r="22" fill="var(--accent)"/><path d="m126 103 7 7 13-15" stroke="var(--paper)" stroke-width="4" fill="none"/></svg>
+</div>
+<output role="status" aria-live="polite" aria-atomic="true"></output>
+<div id="breakdown" hidden>
+<table><thead><tr><th id="invoice"></th><th id="gross"></th><th id="discount"></th><th id="net"></th></tr></thead><tbody></tbody></table>
+<p id="receipt"></p>
+</div>
+<div class="actions" id="confirm" hidden><button id="save" class="primary"></button><button id="review"></button><button id="cancel"></button></div>
+</section>
+</div>
+<footer id="restriction"></footer>
+</main>
+<dialog aria-labelledby="decisionTitle" id="inbox">
+<div class="dialogHead"><h2 id="decisionTitle"></h2><button id="closeReview"></button></div>
+<p id="decisionStatus" role="status"></p>
+<dl id="ticket"></dl>
+<div class="actions"><button id="approve" class="primary"></button><button id="pause"></button><button id="resume"></button></div>
+</dialog>
+<dialog id="palette" aria-labelledby="commands">
+<div class="dialogHead"><input type="search" id="query" autocomplete="off" maxlength="80" autofocus><button id="dismiss"></button></div>
+<div id="matches"></div><p id="noMatch" role="status" hidden></p>
+</dialog>
+<dialog id="tasks" aria-labelledby="pendingList">
+<div class="dialogHead"><h2 id="tasksTitle"></h2><button id="exitTasks"></button></div>
+<p id="taskInfo" role="status"></p>
+<div id="taskRows"></div>
+</dialog>
+<dialog id="timeline" aria-labelledby="activity">
+<div class="dialogHead"><h2 id="activityTitle"></h2><button id="exitHistory"></button></div>
+<input id="filterHistory" type="search" maxlength="80" autocomplete="off" autofocus>
+<p id="activityInfo" role="status"></p>
+<ol id="events"></ol>
+</dialog></body></html>

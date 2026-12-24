@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "amendment": "GATE-AMENDMENT.md",
+  "authority": "Founder engineering decision: FOUNDER ENGINEERING DECISION — RESUME ZEBOT, 21 December 2026",
+  "preservedCommit": "481ee7f759ec04b020f650d6c012308b14519aec",
+  "historicalPlan": "1081db05ec18b636fd1541f176468c13dd113215",
+  "historicalEvidencePreserved": [
+    "base-decision.json",
+    "BASE-DECISION.md",
+    "W02.json",
+    "W02-observations.csv",
+    "W02-UI.md",
+    "decision.json"
+  ],
+  "tenEngineerDayLimit": {
+    "status": "removed",
+    "historicalReconstruction": "not performed, as instructed",
+    "additionalExpensesAuthorized": false
+  },
+  "hardware": {
+    "development": [
+      "founder's available physical Windows PC",
+      "founder's available physical MacBook"
+    ],
+    "reference": [
+      "Windows 11 i5-1135G7 8 GiB",
+      "MacBook Air M1 8 GiB"
+    ],
+    "referenceRequiredFor": [
+      "final performance claims",
+      "reference hardware qualification",
+      "production qualification"
+    ],
+    "equivalenceClaimed": false
+  },
+  "states": [
+    "development-unqualified",
+    "development-qualified",
+    "provisionally-selected",
+    "reference-hardware-qualified",
+    "production-eligible"
+  ],
+  "w02": {
+    "developmentState": "provisionally-selected",
+    "provisionalSelection": "A",
+    "referenceHardwareQualification": "pending",
+    "productionEligible": false,
+    "qualificationRecords": [
+      {
+        "candidate": "A",
+        "result": "W02-gate-a-selection.json",
+        "sha256": "057e47eab2689c59d9c150830f5b870bed6123c1f5612dac304550b363501159",
+        "gateAPassed": true,
+        "rejectedForSafety": false,
+        "reasons": [],
+        "evidence": "W02-gate-a-evidence/A/win32"
+      },
+      {
+        "candidate": "B",
+        "result": "W02-gate-a-selection.json",
+        "sha256": "057e47eab2689c59d9c150830f5b870bed6123c1f5612dac304550b363501159",
+        "gateAPassed": false,
+        "rejectedForSafety": true,
+        "reasons": [
+          "process leak: 5 processes survived exit",
+          "Gate A requirement failed: reversible runtime boundary"
+        ],
+        "evidence": "W02-gate-a-evidence/B/win32"
+      }
+    ],
+    "selectionBasis": "Gate A",
+    "developmentQualification": "not passed; full development qualification measurements remain outstanding for Gate B",
+    "previousDevelopmentResults": [
+      "W02-development-qualify-A.json",
+      "W02-development-qualify-B.json",
+      "W02-reference-qualify-A.json",
+      "W02-reference-qualify-B.json",
+      "W02-development-selection.json"
+    ]
+  },
+  "graph": {
+    "W02": {
+      "requires": [
+        "W01"
+      ],
+      "developmentGate": "Gate A passed and provisionally-selected",
+      "unlocks": [
+        "W03"
+      ]
+    },
+    "W03": {
+      "requires": [
+        "W02 Gate A passed and provisional engineering foundation selected"
+      ],
+      "state": "verified-synthetic",
+      "independentReview": "W03-review/independent-review-final.json",
+      "evidence": "W03-evidence",
+      "unlocks": [
+        "W04"
+      ],
+      "alsoRequiredBy": [
+        "W05"
+      ]
+    },
+    "W04": {
+      "requires": [
+        "W03"
+      ],
+      "state": "verified-synthetic",
+      "independentReview": "W04-review/independent-review-recheck.json",
+      "evidence": "W04-evidence",
+      "unlocks": [
+        "W05"
+      ]
+    },
+    "W05": {
+      "requires": [
+        "W03",
+        "W04"
+      ],
+      "state": "verified-synthetic",
+      "independentReview": "W05-review/independent-review-identity.json",
+      "evidence": "W05-evidence",
+      "unlocks": [
+        "W06",
+        "W11",
+        "W12",
+        "W13",
+        "W19",
+        "W46"
+      ],
+      "openIssues": [
+        "W04-R10 remains open until W46 is independently verified",
+        "W05-R12 is assigned to W46"
+      ]
+    },
+    "release": {
+      "requires": [
+        "reference hardware qualification on Windows 11 i5-1135G7 8 GiB",
+        "reference hardware qualification on MacBook Air M1 8 GiB",
+        "W27",
+        "W28",
+        "W29",
+        "separate founder release approval"
+      ],
+      "referenceHardwareReleaseBlocking": true
+    },
+    "platformIndependentEngineering": "not blocked by pending macOS qualification"
+  },
+  "unchangedRequirements": [
+    "authorization",
+    "device ownership",
+    "duplicate prevention",
+    "credential isolation",
+    "transaction integrity",
+    "financial safeguards",
+    "recovery verification",
+    "independent review"
+  ],
+  "nubobot": {
+    "documents": [
+      "NUBOBOT-GAP-ANALYSIS.md",
+      "NUBOBOT-PARITY.csv"
+    ],
+    "rows": {
+      "NB01": "unverified",
+      "NB02": "unverified",
+      "NB03": "unverified",
+      "NB04": "unverified",
+      "NB05": "unverified",
+      "NB06": "unverified",
+      "NB07": "unverified",
+      "NB08": "unverified",
+      "NB09": "unverified",
+      "NB10": "unverified",
+      "NB11": "unverified",
+      "NB12": "deferred-owner-decision"
+    },
+    "delivered": []
+  },
+  "reversal": "Set w02.provisionalSelection to null, return W03 to blocked, revert commits that depend on the provisional host, and retain all evidence.",
+  "gateCorrection": {
+    "document": "GATE-CORRECTION.md",
+    "authority": "Founder decision: FOUNDER DECISION — ZEBOT ENGINEERING GATE CORRECTION, 21 December 2026",
+    "continuedFrom": "3820fde267309e1b75724ef08093b3b4b7b981da",
+    "selectionRule": "Both candidates are compared. Only the selected candidate must pass the applicable requirements. A failed competitor does not block selection, and every failed result is preserved.",
+    "candidateBPreference": "no longer a requirement"
+  },
+  "gates": {
+    "A": {
+      "name": "Provisional engineering foundation",
+      "requiredBefore": "downstream development",
+      "requirements": [
+        "verified execution ownership",
+        "verified transaction integrity",
+        "verified authorization",
+        "verified cancellation",
+        "verified duplicate prevention",
+        "verified recovery",
+        "verified revocation",
+        "working graphical interaction",
+        "reversible runtime boundary",
+        "verified source identity",
+        "documented provisional performance assessment",
+        "independent review of critical correctness"
+      ],
+      "status": "passed",
+      "result": "W02-gate-a-selection.json",
+      "resultSha256": "057e47eab2689c59d9c150830f5b870bed6123c1f5612dac304550b363501159",
+      "selectedCandidate": "A",
+      "independentReview": "W02-gate-a-review/independent-review-final.json",
+      "independentReviewSha256": "bbc328e83fe0c7c53d1ac46e8a0aa7b375b92c69753dc6bddd5e050e2dd0b320",
+      "independentReviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+      "signedFormalVerdict": "not required for Gate A; required for later qualification stages"
+    },
+    "B": {
+      "name": "Full platform qualification",
+      "requiredBefore": "claiming a platform is qualified",
+      "requirements": [
+        "physical platform testing",
+        "complete launch measurements",
+        "CPU and memory measurements",
+        "battery measurements",
+        "installed-package measurements",
+        "platform-specific compatibility",
+        "formal performance budgets"
+      ],
+      "status": "pending",
+      "macos": "macOS qualification remains mandatory before claiming macOS support"
+    },
+    "C": {
+      "name": "Production qualification",
+      "requiredBefore": "production release",
+      "requirements": [
+        "original reference hardware requirements",
+        "complete security and privacy verification",
+        "full release gates",
+        "independent qualification",
+        "owner release approval"
+      ],
+      "status": "pending",
+      "releaseBlocking": true
+    }
+  },
+  "formalPerformanceObligations": {
+    "preserved": true,
+    "thresholds": {
+      "coldLaunchP95Ms": 3000,
+      "warmLaunchP95Ms": 600,
+      "idleMemoryMiB": 200,
+      "idleCpuPercent": 1,
+      "batteryIncreasePoints": 2
+    },
+    "counts": {
+      "rebootedColdLaunches": 30,
+      "warmLaunches": 100,
+      "idleIntervals": 3,
+      "idleMinutes": 30,
+      "batteryRuns": 3,
+      "batteryHours": 8,
+      "latencyEvents": 100,
+      "cuts": 18,
+      "repeatsPerCut": 10,
+      "deliveries": 100
+    },
+    "originalWarmLaunchP95Ms": {
+      "A": 655.39,
+      "B": 1532.25,
+      "result": "failed the 600 ms budget; preserved"
+    },
+    "repeatedWarmLaunchP95Ms": {
+      "A": 594.09,
+      "B": 1084.23
+    },
+    "assignedTo": [
+      "Gate B",
+      "Gate C"
+    ]
+  }
+}

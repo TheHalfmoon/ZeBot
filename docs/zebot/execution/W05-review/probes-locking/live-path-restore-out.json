@@ -1,0 +1,47 @@
+﻿{
+  "uncheckpointed": {
+    "restored": {
+      "threw": "snapshot belongs to a different workspace"
+    },
+    "after": {
+      "continuity": "established",
+      "inbox": 1
+    },
+    "files": [
+      "owner-profile-synthetic.lock",
+      "owner-profile-synthetic.lock-journal",
+      "owner.sqlite",
+      "owner.sqlite-shm",
+      "owner.sqlite-wal"
+    ],
+    "reopen": {
+      "continuity": "established",
+      "reason": "",
+      "inbox": 1
+    }
+  },
+  "checkpointedThenWalWrite": {
+    "restored": {
+      "ok": true,
+      "retainedUncertainKeys": [],
+      "continuity": "reconciliation-required"
+    },
+    "after": {
+      "continuity": "reconciliation-required",
+      "reason": "snapshot restored; forward reconciliation required",
+      "inbox": 1
+    },
+    "files": [
+      "owner-profile-synthetic.lock",
+      "owner-profile-synthetic.lock-journal",
+      "owner.sqlite",
+      "owner.sqlite-shm",
+      "owner.sqlite-wal"
+    ],
+    "reopen": {
+      "continuity": "reconciliation-required",
+      "reason": "database was restored from an older snapshot",
+      "inbox": 1
+    }
+  }
+}

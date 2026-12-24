@@ -1,0 +1,98 @@
+✔ PC01 scoped openai synthetic dialect (51.5107ms)
+✔ PC02 scoped anthropic synthetic dialect (23.8374ms)
+✔ PC03 scoped gemini synthetic dialect (15.4453ms)
+✔ PC04 scoped deepseek synthetic dialect (10.5799ms)
+✔ PC05 scoped xai synthetic dialect (12.7465ms)
+✔ PC06 scoped openrouter synthetic dialect (11.9293ms)
+✔ PC07 scoped ollama synthetic dialect (10.5079ms)
+✔ PC08 scoped lmstudio synthetic dialect (14.7134ms)
+✔ PC09 scoped openai-compatible synthetic dialect (14.3167ms)
+✔ PC10 scoped llama.cpp synthetic dialect (12.0874ms)
+✔ PN21 explicit endpoint switch preserves checked structure and never retries an uncertain probe (13.241ms)
+✔ W31 router requires the named responder, coherent usage and active release permission (11.7687ms)
+✖ W31 probe will not send credential aliases (5.342ms)
+✔ PB13–16 changing A leaves B pinned to its own offline model, persona and reference (23.427ms)
+✔ PC11–15 restricted routes exclude hosted and unauthorized fallbacks, removed pins stay unavailable (12.3885ms)
+✔ PN21 explicit portable selection preserves structured output and rejects stale responses (15.2837ms)
+✔ PC11–15 disconnection fences outstanding work and ambiguous labels cannot cross destinations (11.5962ms)
+✖ W31 W04 profile pins the streamed proposal and denies late release after retiring and rolling back a replacement (12.4426ms)
+✔ PB13–16 Arabic reconfiguration cannot redirect English wire, profile or settlement (13.9143ms)
+✔ AW31 equal labels remain pinned across interleaved calls and charged once (11.3649ms)
+✔ AW31 route removal before release retains one hold and forbids fallback (2.7828ms)
+✔ PC16–20 incomplete calls never parse, new turns retain explicit image and constraints (2.7228ms)
+✔ W31 refuse id without releasing a proposal (2.1637ms)
+✔ W31 refuse model without releasing a proposal (1.902ms)
+✔ W31 refuse limit without releasing a proposal (1.9007ms)
+✔ W31 refuse extra without releasing a proposal (1.851ms)
+✔ W31 refuse constraint without releasing a proposal (2.0701ms)
+✔ W31 refuse schema without releasing a proposal (1.9615ms)
+✔ W31 refuse usage without releasing a proposal (1.8165ms)
+✔ W31 refuse cancel without releasing a proposal (1.5796ms)
+✔ W31 refuse denied without releasing a proposal (1.5319ms)
+✔ PC21–24 a 70-unit unknown outcome blocks a second worker under shared cap 100 (2.9875ms)
+✔ W31 byte-stream normalizer waits for terminal marker, rejects trailing data and bad UTF-8 (5.848ms)
+✔ W31 incomplete and malformed wire text cannot create a tool call (4.3387ms)
+✔ W31 release rejects joined SSE payload (1.7786ms)
+✔ W31 release rejects unfinished SSE payload (1.2024ms)
+✔ W31 release rejects fraction SSE payload (1.1953ms)
+✖ W31 trace refuses reference and URL aliases before a hold (1.6898ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 35
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.3998
+
+✖ failing tests:
+
+test at acceptance\W31.probe.test.mjs:120:1
+✖ W31 probe will not send credential aliases (5.342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W31.probe.test.mjs:123:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance\W31.routes.test.mjs:132:1
+✖ W31 W04 profile pins the streamed proposal and denies late release after retiring and rolling back a replacement (12.4426ms)
+  Error: Provider selection unavailable
+      at deny (file:///<checkout>/packages/providers/routes.ts:19:29)
+      at resolve (file:///<checkout>/packages/providers/routes.ts:103:47)
+      at Object.prepare (file:///<checkout>/packages/providers/routes.ts:144:17)
+      at pinnedReview (file:///<checkout>/packages/providers/index.ts:87:22)
+      at job (file:///<checkout>/acceptance/W31.routes.test.mjs:138:22)
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W31.routes.test.mjs:150:11)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+
+test at acceptance\W31.test.mjs:150:1
+✖ W31 trace refuses reference and URL aliases before a hold (1.6898ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W31.test.mjs:154:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "scope": "Gate A provisional performance assessment",
+  "recordedAt": "2026-12-21T12:49:22.924Z",
+  "machine": "HUAWEI MCLG-XX, 13th Gen Intel Core i5-13420H, Windows 11 Home 10.0.26300, development machine",
+  "measurement": "External time from process start until the input-ready result file appears. Readiness requires the owner state to be loaded, focus, an accepted native keystroke and the matching paint.",
+  "optimizations": [
+    "Minified the main process, renderer and preload bundles: main.mjs from 689,494 to about 190,000 bytes and view.js from 574,106 to 226,175 bytes.",
+    "Started owner initialization and window loading concurrently. View requests wait for the owner, and the input is rendered only after the owner state is loaded."
+  ],
+  "bottlenecks": [
+    "Before optimization, candidate A spent about 210 ms between window creation and page load, and the unminified bundles increased parse time.",
+    "Candidate B waits for a separate Node service process to start and initialize the owner; its returning-user ownerReady median was about 671 ms.",
+    "Candidate B loads its service as separate module files, including the Effect modules.",
+    "An unrelated 7-Zip compression of another project kept CPU load high during parts of the measurement. Unrelated applications were not terminated."
+  ],
+  "candidates": {
+    "A": {
+      "source": "docs/zebot/execution/W02-startup-evidence/startup-A.json",
+      "sourceSha256": "300bbe04b25a33d6b66e657018d3460da52bb6e8a80fec0843228312547727f2",
+      "conditions": {
+        "startedAt": "2026-12-21T12:18:37.024Z",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+        "memoryBytes": 16888094720,
+        "cpuLoadPercentAtStart": 40,
+        "unrelatedApplicationsTerminated": false,
+        "rebooted": false,
+        "finishedAt": "2026-12-21T12:29:19.805Z",
+        "cpuLoadPercentAtEnd": 62
+      },
+      "categories": {
+        "first-installation": {
+          "n": 10,
+          "min": 577.02,
+          "median": 647.59,
+          "p95": 742.01,
+          "max": 742.01,
+          "notReady": 0,
+          "failures": []
+        },
+        "first-profile": {
+          "n": 100,
+          "min": 431.01,
+          "median": 514.07,
+          "p95": 592.34,
+          "max": 638.49,
+          "notReady": 0,
+          "failures": []
+        },
+        "returning-user": {
+          "n": 100,
+          "min": 412.41,
+          "median": 481.13,
+          "p95": 582.52,
+          "max": 694.31,
+          "notReady": 0,
+          "failures": []
+        }
+      },
+      "returningUserStagesMedianMs": {
+        "moduleEvaluated": {
+          "n": 100,
+          "min": 55.42,
+          "median": 77.9,
+          "p95": 113.9,
+          "max": 133.97
+        },
+        "electronReady": {
+          "n": 100,
+          "min": 87.7,
+          "median": 120.71,
+          "p95": 175.17,
+          "max": 195.09
+        },
+        "ownerReady": {
+          "n": 100,
+          "min": 175.71,
+          "median": 217.08,
+          "p95": 279.64,
+          "max": 305.24
+        },
+        "windowCreated": {
+          "n": 100,
+          "min": 175.48,
+          "median": 216.86,
+          "p95": 279.42,
+          "max": 304.99
+        },
+        "pageLoaded": {
+          "n": 100,
+          "min": 227.67,
+          "median": 275.88,
+          "p95": 339.61,
+          "max": 424.3
+        },
+        "inputRendered": {
+          "n": 100,
+          "min": 294.3,
+          "median": 357.33,
+          "p95": 425.05,
+          "max": 507.69
+        },
+        "focused": {
+          "n": 100,
+          "min": 322.36,
+          "median": 380.01,
+          "p95": 477.34,
+          "max": 554.06
+        },
+        "inputReady": {
+          "n": 100,
+          "min": 340.27,
+          "median": 395.22,
+          "p95": 488.64,
+          "max": 574.32
+        }
+      },
+      "backgroundOwnerReopen": {
+        "runs": 10,
+        "passed": 10
+      },
+      "backgroundOwnerReopenPassed": true,
+      "typing": {
+        "runs": 5,
+        "charactersAccepted": 100,
+        "charactersExpected": 100,
+        "medianMs": 33.35,
+        "p95Ms": 49.9,
+        "maxMs": 217.15
+      },
+      "typingResponsive": true,
+      "coldSystem": {
+        "performed": false,
+        "reason": "requires a system reboot, which needs explicit permission"
+      },
+      "repeatedFormalWarmLaunch": {
+        "source": "docs/zebot/execution/W02-gate-a-evidence/A/win32/samples.json",
+        "method": "collect.ts, fresh profile for every launch",
+        "n": 100,
+        "p95": 594.09,
+        "budgetMs": 600,
+        "withinBudget": true
+      },
+      "originalFormalWarmLaunch": {
+        "source": "docs/zebot/execution/W02-development-evidence/A/win32/samples.json",
+        "method": "collect.ts, fresh profile for every launch, before startup optimization",
+        "n": 100,
+        "p95": 655.39,
+        "budgetMs": 600,
+        "withinBudget": false,
+        "preserved": true
+      }
+    },
+    "B": {
+      "source": "docs/zebot/execution/W02-startup-evidence/startup-B.json",
+      "sourceSha256": "fe77b4d1dbba730ffeb9fd3bd3790b65ef2f2c7e359e2d30ab3a9cc05e2b113d",
+      "conditions": {
+        "startedAt": "2026-12-21T12:29:26.222Z",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+        "memoryBytes": 16888094720,
+        "cpuLoadPercentAtStart": 53,
+        "unrelatedApplicationsTerminated": false,
+        "rebooted": false,
+        "finishedAt": "2026-12-21T12:45:20.280Z",
+        "cpuLoadPercentAtEnd": 57
+      },
+      "categories": {
+        "first-installation": {
+          "n": 10,
+          "min": 1396.58,
+          "median": 3657.23,
+          "p95": 16606.56,
+          "max": 16606.56,
+          "notReady": 2,
+          "failures": [
+            {
+              "id": "B-install-6",
+              "exitCode": 1,
+              "durationMs": 16606.56,
+              "error": "Error: timed out: document.querySelector('[data-testid=\"request\"]')"
+            },
+            {
+              "id": "B-install-7",
+              "exitCode": 1,
+              "durationMs": 16524.58,
+              "error": "Error: timed out: document.querySelector('[data-testid=\"request\"]')"
+            }
+          ]
+        },
+        "first-profile": {
+          "n": 100,
+          "min": 687.84,
+          "median": 871.25,
+          "p95": 1143.82,
+          "max": 1513.28,
+          "notReady": 0,
+          "failures": []
+        },
+        "returning-user": {
+          "n": 100,
+          "min": 676.05,
+          "median": 819.95,
+          "p95": 1032.58,
+          "max": 1533.03,
+          "notReady": 0,
+          "failures": []
+        }
+      },
+      "returningUserStagesMedianMs": {
+        "moduleEvaluated": {
+          "n": 100,
+          "min": 55.85,
+          "median": 77.87,
+          "p95": 112.14,
+          "max": 126.66
+        },
+        "electronReady": {
+          "n": 100,
+          "min": 90.63,
+          "median": 119.75,
+          "p95": 164.74,
+          "max": 187.71
+        },
+        "ownerReady": {
+          "n": 100,
+          "min": 529.12,
+          "median": 671.49,
+          "p95": 858.81,
+          "max": 1350.03
+        },
+        "windowCreated": {
+          "n": 100,
+          "min": 162.94,
+          "median": 197.61,
+          "p95": 245.61,
+          "max": 266.9
+        },
+        "pageLoaded": {
+          "n": 100,
+          "min": 221.38,
+          "median": 256.32,
+          "p95": 308.01,
+          "max": 330.9
+        },
+        "inputRendered": {
+          "n": 100,
+          "min": 581.29,
+          "median": 722.91,
+          "p95": 919.44,
+          "max": 1411.78
+        },
+        "focused": {
+          "n": 100,
+          "min": 582.38,
+          "median": 729.06,
+          "p95": 924.11,
+          "max": 1412.91
+        },
+        "inputReady": {
+          "n": 100,
+          "min": 596.91,
+          "median": 744.71,
+          "p95": 939.25,
+          "max": 1426.89
+        }
+      },
+      "backgroundOwnerReopen": {
+        "runs": 10,
+        "passed": 10
+      },
+      "backgroundOwnerReopenPassed": true,
+      "typing": {
+        "runs": 5,
+        "charactersAccepted": 100,
+        "charactersExpected": 100,
+        "medianMs": 33.34,
+        "p95Ms": 50.25,
+        "maxMs": 118.59
+      },
+      "typingResponsive": true,
+      "coldSystem": {
+        "performed": false,
+        "reason": "requires a system reboot, which needs explicit permission"
+      },
+      "repeatedFormalWarmLaunch": {
+        "source": "docs/zebot/execution/W02-gate-a-evidence/B/win32/samples.json",
+        "method": "collect.ts, fresh profile for every launch",
+        "n": 100,
+        "p95": 1084.23,
+        "budgetMs": 600,
+        "withinBudget": false
+      },
+      "originalFormalWarmLaunch": {
+        "source": "docs/zebot/execution/W02-development-evidence/B/win32/samples.json",
+        "method": "collect.ts, fresh profile for every launch, before startup optimization",
+        "n": 100,
+        "p95": 1532.25,
+        "budgetMs": 600,
+        "withinBudget": false,
+        "preserved": true
+      }
+    }
+  },
+  "formalBudgetsOutstanding": {
+    "cold launch p95 <= 3000 ms, 30 rebooted launches": "not performed; reboot requires explicit permission; Gate B and Gate C",
+    "warm launch p95 <= 600 ms, 100 launches": "original series failed for A (655.39 ms) and B (1532.25 ms); preserved. Repeated series after optimization is recorded per candidate.",
+    "idle memory under 200 MiB and idle CPU under 1%, three 30-minute intervals": "not performed; Gate B",
+    "battery increase <= 2 points, three eight-hour runs": "not performed; Gate B",
+    "reference hardware i5-1135G7 Windows 11 8 GiB and M1 MacBook Air 8 GiB": "not performed; Gate C",
+    "macOS qualification": "pending; mandatory before claiming macOS support"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Hermes export only. No device execution.",
+  "matches": {
+    "App.tsx": "b13a92cc5bd517029af2b5acd216540cb27d6698bca2d0b467f5302b507988fd",
+    "index.ts": "a4247c565965cc71738d72b072e6a0c67fce7351ad852a1c1459f330614f8ee6",
+    "main.tsx": "376172167620b812fa9b6a836a97151ee5a31ba0f9c021c468da158f914b8e87",
+    "pnpm-lock.yaml": "ba7912d3b2970dc5e1a0fbdc7d16b6f04d02c920061819addab881b3306e9190",
+    "package.json": "5c372fabe3f8cb0613d58cd1dbac4eea4b294f88684dd964bf18016471bc882e",
+    "app.json": "6bc9e04f42a8c508d8c53b767915dc4c131967f674881aa023e62d1d9c17abfd"
+  },
+  "bundles": {
+    "ios": {
+      "bundle": "_expo/static/js/ios/main-e4fad8f212686bc092662728d551937d.hbc",
+      "bytes": 1667582,
+      "sha256": "90f18cc24b0b442a2a70f7a6b7c4e376c87e8b7fd0fdd7480ff41aa9be9db78a"
+    },
+    "android": {
+      "bundle": "_expo/static/js/android/main-c7d553b431e2a7b1146374dbce885845.hbc",
+      "bytes": 1672592,
+      "sha256": "cdfd0350350b66554c1d1b8944cbb8fae4a042e9c3c6f4f6155c7943dfb54c11"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+✔ W11 discovery never silently replaces a missing saved model or a missing draft selection (6.3912ms)
+✔ W11 stale provider responses and same-name models on another server cannot overwrite a route (2.1775ms)
+✔ W11 model discovery explains recoverable errors without changing the saved route (13.5246ms)
+✔ W12 failed profile verification blocks writes and false empty results until refresh (8.0246ms)
+✔ W12 resumed panel rejects a delayed stale read after deletion and checks the owner again (28.0773ms)
+✔ W12 resume refreshes a confirmed add exactly once and disables clear on a partial restore (3.7688ms)
+✔ W13 paginated template metadata does not confer access to expanded URIs (352.8384ms)
+✔ W13 duplicate templates and mismatched acknowledgements fail closed (43.8117ms)
+✔ W13 one scoped SDK subscription change (23.9655ms)
+✔ W13 one scoped SDK subscription revoke (21.0702ms)
+✔ W13 one scoped SDK subscription cancel (14.6362ms)
+✔ W30 stale focus, duplicate requests and silent worker restarts cannot mutate a thread (496.2727ms)
+✔ W30 immediate adapter refusal cannot publish a later stale running state (275.4613ms)
+✔ W19 simulated device grants expire on worker restart even when the device ID is reused (518.137ms)
+✔ W19 reviewed counter targets only its original installation and exact active grant (257.9447ms)
+✔ W30 renderer payloads cannot authorize local discovery or block unrelated state reads (5250.0147ms)
+✔ W30 desktop resumes verified blocks at sequence 12 after worker loss and inserts one copy (1083.9772ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8821.1248

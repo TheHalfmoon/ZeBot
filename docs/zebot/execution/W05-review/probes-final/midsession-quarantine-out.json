@@ -1,0 +1,1 @@
+﻿{"dispatch":{"sent":false,"outcome":"denied","error":{"code":"DENIED"}},"sends":0,"effectState":"cancelled","reservation":"released","outboxRows":0,"afterWitnessRestored":{"continuity":"reconciliation-required","reason":"protected authority state does not match the database","effect":"cancelled"}}

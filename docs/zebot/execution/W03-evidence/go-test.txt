@@ -1,0 +1,7 @@
+=== RUN   TestSharedVectors
+--- PASS: TestSharedVectors (0.06s)
+=== RUN   TestLosslessIntegerStrings
+--- PASS: TestLosslessIntegerStrings (0.00s)
+PASS
+ok  	zebot/native/binding	1.302s
+exit code: 0

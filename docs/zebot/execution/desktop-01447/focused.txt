@@ -1,0 +1,49 @@
+✔ PE01 PE02 PE03 Q02 lost preparation leaves both authenticated controllers disabled on the selected device (412.8661ms)
+✔ PE02 explicit personal server retains authority across a coverage gap (475.6184ms)
+✔ PA09 Q03 second controller corrects revision 3 while the first observes progress and resolves a lost commit (418.6627ms)
+✔ PE11 independent generic warnings survive both controllers and owner going offline (616.511ms)
+✔ W09 follow-up shortcuts edit the displayed civil date and commit only on Save · en (56.4838ms)
+✔ W09 follow-up shortcuts edit the displayed civil date and commit only on Save · ar (16.1283ms)
+✔ AW09 first fold, skipped gap and weekly civil recurrence (44.9357ms)
+✔ Q02 PE01 PE02 PE03 lost preparation, independent warning, selected device, no hosted fallback (406.6361ms)
+✔ Q03 R20-Overnight PE10 PE11 PE12 signed commit, lost reply, lookup, stale owner and restart (389.4347ms)
+ℹ local consume ms 4.68
+✔ AW09 PE14 PE18 overnight sleep misses purchase permanently, pause preserves slot keys (373.9614ms)
+✔ PA09 AV3-27 revision history and locked occurrence retain reason (582.8121ms)
+✔ AW09 rejected commit fences expired purchase across restart (598.6602ms)
+✔ AW09 rejected late preflight fences expired purchase across restart (582.4214ms)
+✔ AV3-27 lost or expired locked preparation can be refreshed without changing the exception (495.9338ms)
+✔ AV3-27 missed unarmed lock advances only on fresh preparation (484.6195ms)
+✔ AV3-27 missed unarmed lock advances only on fresh revision (428.5714ms)
+✔ AW09 failed expiry publication fences the local copy across restart (375.3394ms)
+✔ PE11 stale preparation requires fresh proof and preflight cannot extend a window (388.2178ms)
+✔ AV3-27 paused schedule retains the missed lock on fresh preparation without rearming (431.8188ms)
+✔ W20 installed dictation cultures require no recording and cannot imply consent (2.9862ms)
+✔ W20 denied or cancelled capture never publishes a late result (1.1775ms)
+✔ W20 rejects substituted languages, directional controls and excess length (0.6889ms)
+✔ W20 immediate focus interruption invalidates results before periodic checks (0.4699ms)
+✔ PD25 local stop precedes lost remote reply, unrelated seat continues and dependent input waits for signed proof (40.1268ms)
+✔ PD25 readback is scoped to one installation and stop, including identical names, IDs and counters (13.1078ms)
+✔ PD25 interruption before delivery or an intervening operation never supplies positive readback (9.2119ms)
+✔ PD25 a stop that never reached the peer remains unconfirmed even with one observed input (8.4815ms)
+✔ PD25 consent, session, key, lease and second takeover rechecked after readback (62.6385ms)
+✔ PD25 a direct Stop retires prepared input even after handback (5.8169ms)
+✔ PD25 partial Stop All retires every outstanding dispatch, including one first tried after release (6.5502ms)
+✔ AW20 PH05–08 interrupt playback, correct in Arabic, preview only the final target (8.454ms)
+✔ AW20 echo, microphone replacement, cancellation and permission loss discard callbacks (0.8618ms)
+✔ PD25 partial Stop and hardware interruption inhibit first, isolate siblings and require handback (5.2564ms)
+✔ W20 timer expiry or clock rollback cannot reactivate a prior capture (0.4205ms)
+✔ W20 every final releases input and synchronous takeover wins (0.5093ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · en (12.795ms)
+✔ W30 quick actions respect keyboard, IME, scope and disabled controls · ar (1.6305ms)
+✔ W30 PN05 shortcut scope and modifiers en (3.9592ms)
+✔ W30 PN05 shortcut scope and modifiers ar (1.4458ms)
+✔ W30 local follow-ups reject missing wall minutes and retain a saved repeated hour (2.5536ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5959.9106

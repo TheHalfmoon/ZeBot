@@ -1,0 +1,147 @@
+{
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "order": "W03",
+  "base": "fa63aeff905cc8471463f5ec481f7548ffe15f08",
+  "branch": "codex/zebot-engineering",
+  "reviewedAt": "2026-12-21",
+  "decision": "fail",
+  "summary": "All nine verification commands pass, and the TypeScript, Rust and Go decoders agree on the 109 shared vectors and on 174 of 175 reviewer-written adversarial inputs. The one difference is in the internal admission context, not the wire format. The acceptance conditions hold at the decoder and admission layer, and rejection leaves owner state unchanged. The order fails on provenance: the Rust canonical JSON writer is a close, partly verbatim derivative of Orcel canonical.rs (C24). C24 is recorded as not admitted and no source shipment, yet W03.md states that no source text was copied.",
+  "unresolvedCriticalFindings": [
+    {
+      "id": "W03-R01",
+      "severity": "critical",
+      "file": "packages/contracts/templates/codec.rs.txt (generated into native/codec/src/lib.rs); packages/contracts/templates/wire.ts.txt (generated into packages/contracts/wire.ts); docs/zebot/execution/W03.md",
+      "description": "COPY-FIRST provenance is inaccurate, and the C24 restriction on source shipment is not respected. The functions write_value and write_string in the generated Rust decoder share about 892 characters across 10 verbatim runs with Orcel crates/orcel-contracts/src/canonical.rs at de38c940 (blob d3f7df48, verified). The shared text includes the same function names and signatures, the same match arms in the same order, the same UTF-16 key sort expression and the same \\u{:04x} control escape. wire.ts repeats the donor's error strings 'canonical JSON refuses non-integer numbers' and 'canonical JSON refuses integers beyond 2^53 - 1'. tools/intake/rights.json records C24 as disposition 'not admitted', and COPY-FIRST-MATRIX.csv records 'Apache-text / no source shipment'. No source header, license, NOTICE or modification log is retained. W03.md states 'No source text from those units is copied into this repository', which is not accurate. Remedy: rewrite the canonical writer clean-room in the templates and regenerate, or obtain and record admission for the C24 text with attribution. In either case, correct W03.md."
+    }
+  ],
+  "noncriticalFindings": [
+    {
+      "id": "W03-R02",
+      "severity": "medium",
+      "file": "packages/contracts/v1.schema.json; packages/contracts/wire.ts",
+      "description": "Status-only access is enforced by command kind only. A status-only session can admit Inspect with projection 'events', afterSeq '0' and limit '500' (reproduced). contracts.md defines the Inspect reply as 'events plus next cursor or filtered snapshot', so the rule that an old client reads status only depends on a future owner interpreting the free-text projection field. Consider an enumerated projection, with only the status projection allowed in status-only sessions."
+    },
+    {
+      "id": "W03-R03",
+      "severity": "medium",
+      "file": "packages/contracts/v1.schema.json (readKinds)",
+      "description": "Verify is classified as a read kind. It therefore admits a null expectedRev even though it carries result fields (observedHash, evidenceRef, disposition). contracts.md places those result fields on 'the submitting side of Receipt or Verify' and says other mutations require an exact revision. Receipt, which carries the same fields, requires an exact revision. Confirm that Verify submissions are reads, or move Verify to the exact-revision path."
+    },
+    {
+      "id": "W03-R04",
+      "severity": "medium",
+      "file": "packages/contracts/codegen.ts; packages/contracts/templates/codec.rs.txt; packages/contracts/templates/codec.go.txt",
+      "description": "The generated Rust and Go decoders are only partly tied to the schema. The frame, nesting, list, safe-integer and signed-64 limits, and the list of window-bearing kinds, are hard-coded constants in the templates. TypeScript reads them from the schema. In a temporary copy, changing maxNesting to 16 and regenerating made TypeScript reject depth 20, while Rust and Go kept 32 and codegen --check still reported no drift. The drift check does detect hand edits to wire.ts, lib.rs and codec.go (verified). Derive the native constants from the schema, or assert them against the schema in codegen."
+    },
+    {
+      "id": "W03-R05",
+      "severity": "low",
+      "file": "packages/contracts/wire.ts; native/codec/src/lib.rs; native/binding/codec.go (admit)",
+      "description": "Admission is fail-open on its context. All three languages grant full access when context.access is missing or misspelled (for example 'status_only'), because only the exact string 'status-only' restricts. TypeScript treats any truthy readPermission, such as the string 'true', as granted, while Rust and Go require boolean true. This was the only cross-language difference among 175 adversarial cases. Allow-list 'full' and require readPermission === true."
+    },
+    {
+      "id": "W03-R06",
+      "severity": "low",
+      "file": "tools/intake/parity.ts",
+      "description": "With ZEBOT_REQUIRE_SOURCE=1, a missing checkout throws only for order W02 or keys ZB and AD. For W03, a missing OC (C24) or R074 (C58, C59) checkout would be reported under 'unavailable' with exit code 0 rather than failing. The reviewed run did match all four pins and AD."
+    },
+    {
+      "id": "W03-R07",
+      "severity": "low",
+      "file": "docs/zebot/execution/W03.md",
+      "description": "There are smaller provenance and scope inaccuracies. W03.md calls C58 and C59 interfaces, but the matrix strategy is 'SDK'. C15 has strategy 'extract', staging path vendor/ZB/..., and rights disposition 'reviewed for W02 synthetic host only'. W03 adapts its behaviour without extraction or a disposition update; no C15 text was found copied. The work order lists package.json, pnpm-lock.yaml and tools/intake/rights.json under modify. None changed, and only the lockfile is explained."
+    },
+    {
+      "id": "W03-R08",
+      "severity": "low",
+      "file": "docs/zebot/execution/W03-evidence/",
+      "description": "Evidence is incomplete against the work order. There is no measured budget, and no statement that qualification.md P2 (a durability budget) does not apply. There are no redacted observer traces. Evidence sits in docs/zebot/execution/W03-evidence rather than evidence/W03/. The red baseline shows only a module-not-found failure, not failing assertions."
+    },
+    {
+      "id": "W03-R09",
+      "severity": "low",
+      "file": "packages/contracts/build-vectors.mjs; packages/contracts/vectors.json",
+      "description": "vectors.json is not covered by the drift check. The reviewer regenerated it byte-identically from build-vectors.mjs and fixtures/W03.json, but no automated check enforces this."
+    },
+    {
+      "id": "W03-R10",
+      "severity": "low",
+      "file": "packages/contracts/wire.ts (negotiate, rollbackVersion)",
+      "description": "Negotiation and rollback are not bounded by schema.supportedVersions, which lists only 1.0. Any 1.x minor is accepted on commands and replies. Rolling back from the actual current version 1.0 returns UNSUPPORTED, and the rehearsal relies on synthetic 1.1 hellos. negotiate and EventStream.apply also accept pre-parsed JavaScript objects without integer checks; for example, minor 0.5 was negotiated."
+    },
+    {
+      "id": "W03-R11",
+      "severity": "low",
+      "file": "packages/contracts/wire.ts (admit)",
+      "description": "Stop, Revoke and TakeOver admit a null expectedRev. contracts.md says these monotone operations ignore a stale revision on the current epoch; it does not say the revision may be omitted. A hello that omits optionalFeatures, which is how an older client might look, is rejected as INVALID instead of being given status-only access."
+    }
+  ],
+  "commands": [
+    {"command": "node tools/intake/index.ts check --offline", "result": "pass: {\"profile\":\"synthetic\",\"packages\":[\"@zebot/contracts\",\"@zebot/intake\",\"@zebot/owner-spike\"],\"closure\":4}"},
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "result": "pass: lockfile up to date, pnpm 12.14.0"},
+    {"command": "node node_modules/typescript/bin/tsc --noEmit", "result": "pass: exit 0"},
+    {"command": "node --test acceptance/W03.test.mjs", "result": "pass: 13/13"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "result": "pass: 56/56 (PATH deduplicated to 2,505 characters in the reviewer session only)"},
+    {"command": "go -C native/binding test -mod=readonly ./...", "result": "pass (cached); re-run with -count=1 also passed in 1.884s, Go 1.27.4"},
+    {"command": "cargo test --locked --offline --manifest-path native/codec/Cargo.toml", "result": "pass: 2/2 vector tests, Rust 1.97.1"},
+    {"command": "node packages/contracts/codegen.ts --check", "result": "pass: no drift, 9 generated files"},
+    {"command": "node tools/intake/parity.ts --order W03 --offline (ZEBOT_REQUIRE_SOURCE=1 with all source variables set)", "result": "pass: C15, C24, C58, C59 and AD matched, none unavailable"},
+    {"command": "node packages/contracts/build-vectors.mjs in a temporary copy", "result": "109 vectors, byte-identical to packages/contracts/vectors.json"},
+    {"command": "codegen tamper test in a temporary copy (edit wire.ts, lib.rs, codec.go)", "result": "drift detected for every edited generated file, exit 1"},
+    {"command": "codegen schema test in a temporary copy (maxNesting 32 to 16, regenerate, check)", "result": "no drift reported; Rust and Go constants stayed 32 while TypeScript rejected depth 20 (finding W03-R04)"},
+    {"command": "differential harness, 175 adversarial cases through the TypeScript, Rust and Go decoders (temporary directory outside the repository)", "result": "174/175 identical outcomes, codes, digests and canonical output; one difference in admission readPermission typing (finding W03-R05)"},
+    {"command": "TypeScript ledger, event stream, rollback and immutability probes (temporary script)", "result": "frozen state unchanged by admit; identical retry returns stored reply; changed content gives CONFLICT; events apply strictly by sequence"},
+    {"command": "status-only Inspect with projection events (temporary script)", "result": "admitted (finding W03-R02)"},
+    {"command": "donor blob and text-overlap check against C15, C24 (lib.rs, lossless_u64.rs, canonical.rs) and C58/C59 (client.ts, versionNegotiation.ts, server.ts)", "result": "all blobs match pins; about 892 characters in 10 verbatim runs from canonical.rs in native/codec/src/lib.rs, plus 2 donor error strings in wire.ts (finding W03-R01); no copying found from other donors"},
+    {"command": "intake protection test on a temporary repository copy (add dependency to packages/contracts/package.json; add packages/extra/package.json)", "result": "both rejected: 'manifest digest mismatch' and 'workspace manifest set changed'"}
+  ],
+  "reviewedFiles": [
+    {"path": ".gitignore", "sha256": "ca17be0843f57c90bd81e5d99edc63811a1d9e18dce8d7d2c8193b7ec176742d"},
+    {"path": "tools/intake/parity.ts", "sha256": "52179102dd8e675489d81e277404b490ab07ddcd7ac77fcd97c13376ad346936"},
+    {"path": "tools/intake/profile.json", "sha256": "5d430aed8af5ea0e5d5b3d21ab2df4267e7115fd5f413483117ca85447d8c02f"},
+    {"path": "acceptance/W03.test.mjs", "sha256": "d81b141ecf54ca28967b68a1dcb6abdf1c2b6f4f4466b448c34661f3394f282d"},
+    {"path": "docs/zebot/execution/W03-evidence/acceptance.txt", "sha256": "360e434aa8c07bb54927292df6fcd796b78c903856ac6f8f66198e1896324cc2"},
+    {"path": "docs/zebot/execution/W03-evidence/cargo-test.txt", "sha256": "2b21eae84c64523353ec8347e560d7efd4b4f520d419e20c3395b345ea51b2bf"},
+    {"path": "docs/zebot/execution/W03-evidence/codegen-check.txt", "sha256": "f0fcc9404a4b4fb6defe8e4d140c031a634d93bb0bf73f53cac1019ed1341238"},
+    {"path": "docs/zebot/execution/W03-evidence/frozen-install.txt", "sha256": "3eb7a40f35edf7e29582e311b91d93bd33a6cfb3e1264aeec0899974adeb0449"},
+    {"path": "docs/zebot/execution/W03-evidence/go-test.txt", "sha256": "90b417e72f1354adedbad51594d36ad828699db7b41e9bb0bf9d8749c509526b"},
+    {"path": "docs/zebot/execution/W03-evidence/intake.txt", "sha256": "5f2137f3335b6b095dae31c92da72ba330ce97b937b55f697485bea61f7b5ef6"},
+    {"path": "docs/zebot/execution/W03-evidence/parity-W01.txt", "sha256": "ee243f44ee7041e510291b4f00c8475350653842645ba950d6daf6b98348fa66"},
+    {"path": "docs/zebot/execution/W03-evidence/parity-W02.txt", "sha256": "055e221d70a363b41577fd7ad08ad7bd2a9de7f3e59c7813008220a996646642"},
+    {"path": "docs/zebot/execution/W03-evidence/parity-W03.txt", "sha256": "6abe1722eb4ef06f1938ec74c970e5960d81e0a7d3bf86c0f5c234242d00b38e"},
+    {"path": "docs/zebot/execution/W03-evidence/red.txt", "sha256": "f4ab32c48642576c54155de116e0ce54a895df9fc6aed0214ea1540a3b043cc7"},
+    {"path": "docs/zebot/execution/W03-evidence/rollback.txt", "sha256": "06966960ee83111dee9a9296bdd9cbda0ab5c01d4424fd5b05472b90754b5dce"},
+    {"path": "docs/zebot/execution/W03-evidence/typecheck.txt", "sha256": "8356557cafd53ae41ba4cf6027c83cf964d18b0e2468fadd004a59d71faf5fc5"},
+    {"path": "docs/zebot/execution/W03-evidence/w03-test.txt", "sha256": "24ef521dd21218c3074bc5406f11a8e7cf4900c0b4f200a91d0c0fc8e7583f21"},
+    {"path": "docs/zebot/execution/W03-review/REVIEW-REQUEST.md", "sha256": "bfd48ac4b9385f1d66bbc66193e6e666d99651177b384b3d4c17b0bafe21e2c8"},
+    {"path": "docs/zebot/execution/W03.md", "sha256": "bf6d36caa6f11219fddc11286c3c3f4a44c413559d7abc6bebf13a5e5e5811d6"},
+    {"path": "fixtures/W03.json", "sha256": "502ad65adb791deca344a5ccf4d5835d080e15b7ffec3e472fd83d2e4d77954a"},
+    {"path": "native/binding/codec.go", "sha256": "75ee5159e2d363570d9e0aae8323fdf22966b98fd3c519eda925732585d53c22"},
+    {"path": "native/binding/codec_test.go", "sha256": "1b87d2168db10d9afc8eeab817a1563007d0cf5085afa175cc479e4062ea6939"},
+    {"path": "native/binding/go.mod", "sha256": "c96945e4c2e939a752e6b3bca643f00c9cd53ccf939e017bd9d3ac9d1669cba2"},
+    {"path": "native/binding/go.sum", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"path": "native/codec/Cargo.lock", "sha256": "77c5637c7e4daf430562e5f263f5b57836e4e0a48d0f09d138c9d673561b0ec8"},
+    {"path": "native/codec/Cargo.toml", "sha256": "633f8faf3b36bcb7d033003c05abd77e1e5add1889dd9d1ade07d2ca59399f62"},
+    {"path": "native/codec/src/lib.rs", "sha256": "e3201b4982d665e2f4c1df223afb9ba60b7abd93d7ba9141283a347dd7c0af97"},
+    {"path": "native/codec/tests/vectors.rs", "sha256": "35541bc159aa284e5c9dc88a517ecc5122783e4ec3513ec692e3bae846279949"},
+    {"path": "packages/contracts/build-vectors.mjs", "sha256": "1e3465fdddb96dac2554f3ee6ee3b36c19eba9ec6600f2c2b0b6ea376e32b5e8"},
+    {"path": "packages/contracts/codegen.ts", "sha256": "b69deddcaa0afc1e983eb14b65d399c71b9939d09874a90759af9b3c2f20e3b2"},
+    {"path": "packages/contracts/index.ts", "sha256": "a0459e651519c9e1e01b5cc48d0505aedf1d4ca8da90e1d2d918b6a3e225e3b4"},
+    {"path": "packages/contracts/package.json", "sha256": "47c2a49f22acad603f44d32649bb6f84893e9ac0abb8d5223b78efd01a4e8913"},
+    {"path": "packages/contracts/templates/codec.go.txt", "sha256": "0f2e956b5c8307f16406118532b841ebada2ac2e4e21347e6813b9e5ca110cb2"},
+    {"path": "packages/contracts/templates/codec.rs.txt", "sha256": "9ebb519f3d069180f855611ab16f02639f98d40ba2dd5b959410c0dd0a669f8d"},
+    {"path": "packages/contracts/templates/codec_test.go.txt", "sha256": "ed65b83e2185ccafeab61353871e90bae79cf2d4c941a57f3dee9b726003cd4e"},
+    {"path": "packages/contracts/templates/vectors.rs.txt", "sha256": "a772881fa253a0948fe2b93689705842273a1f254328b999defa99c2934e0fe8"},
+    {"path": "packages/contracts/templates/wire.ts.txt", "sha256": "5682ea4b31af597ae3bbd93817715a1dcaef4e1ca29e4e8eb846fc2e78191cf1"},
+    {"path": "packages/contracts/v1.schema.json", "sha256": "a7c1cfa2bae0250e6ba787cb2ed1ee598e1072b56e96594d37197990fa212cfc"},
+    {"path": "packages/contracts/vectors.json", "sha256": "a433cb91b53d5a8645f8e8fd0257dec6b13431633eed41414009dcfbcbf56788"},
+    {"path": "packages/contracts/wire.ts", "sha256": "5b9e1d9962f0c2b469a896f5d3e73d13261cc054673dbbde42ee01800aaf3856"},
+    {"path": "docs/zebot/master-plan-v2/contracts.md", "sha256": "970bc0b6191d069ba28aa4b9a291d8d086e543ca0c8bb756e4faab321acf22e8"},
+    {"path": "docs/zebot/master-plan-v2/WORK-ORDERS.json", "sha256": "2c85ab6b46600f36e0605833df1f7696c82f1a36a60b0fd2dad9e591d2d6cf71"},
+    {"path": "docs/zebot/master-plan-v2/ACCEPTANCE-TESTS.json", "sha256": "69841f4b8f02acd737335e4f9fe7bf6d8e4511fa011cbd5386ed51d610f8bac6"},
+    {"path": "docs/zebot/master-plan-v2/COPY-FIRST-MATRIX.csv", "sha256": "83dce31781ba7ba6e2d3e9f49ddd6ea05f418d4684bd8e5bfbbe3b6777ac722f"},
+    {"path": "tools/intake/rights.json", "sha256": "854db56b5980b264b4d1a0853b4c675c275daa965376a349aba638f8f87d4276"},
+    {"path": "tools/intake/index.ts", "sha256": "ce49736028da9e1b6a5fae32e8579bbf5f09aec452192125e2696d120d390e89"},
+    {"path": "tools/intake/check-lock.ts", "sha256": "ce9f3c95e3fa5140164796d776e445fddbf24154e09933e5f1480d8a603b77e2"}
+  ]
+}

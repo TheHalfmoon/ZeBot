@@ -1,0 +1,20 @@
+✔ PA06 PA07 PN09 two online controllers correct a scheduled draft without duplicating its slot (458.4354ms)
+✔ PN04 a second synthetic application hashes the artifact independently before resuming (1782.6456ms)
+✔ AW30 PA01-05 one thread retains handles through locale change and reconnect at seq 12 (481.5973ms)
+✔ PA01-05 a second view preserves ar-SA, directional turns and exact context through locale changes (364.7295ms)
+✔ PA06-07 PN09 stale approvals stay invalid after reconnect and correction (360.5219ms)
+✔ PA06 PA07 PN03 PN04 PN09 two views follow revision four and resume only the selected artifact (384.649ms)
+✔ A delayed waiting phase cannot re-enable an approval after checking (328.038ms)
+✔ The waiting check holds the conversation writer through W08 authorization (690.3486ms)
+✔ W30 indexed last 50 of 100k turns, exclusive pagination and stale scope (992.91ms)
+ℹ 100 page reads in ms [1.809,1.042,1.506,1.445,1.323,1.28,0.911,0.888,0.83,0.869,1.135,1.264,1.201,1.07,2.484,1.469,1.651,1.715,2.041,1.952,1.948,1.334,1.096,1.911,2.514,1.415,1.369,1.574,1.365,1.185,1.253,1.113,1.736,1.911,1.873,1.826,1.971,2.023,2.328,3.093,1.335,2.659,1.845,1.662,3.498,3.625,2.365,2.3,2.739,2.474,3.809,3.378,1.09,2.189,2.663,2.048,4.02,3.416,1.8,1.655,2.138,3.194,1.8,2.542,2.256,1.008,1.816,1.941,3.961,2.302,3.742,2.169,3.712,4.609,2.14,3.01,1.195,3.558,4.344,3.915,2.965,2.414,3.078,1.791,3.16,2.811,2.05,1.089,2.464,3.347,4.871,1.877,2.601,1.514,1.344,3.544,3.447,3.403,1.987,1.553]
+ℹ nearest rank p95 ms 3.914699999999357
+✔ W30 overdue and history bound tied deadlines and revisions to exclusive pages (989.7004ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7103.2041

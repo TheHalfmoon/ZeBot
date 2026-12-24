@@ -1,0 +1,471 @@
+﻿{
+ "violations": [],
+ "matrix": [
+  {
+   "mode": "before",
+   "crashAt": 1,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 2,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 3,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:reserved:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 4,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:reserved:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 5,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:reserved:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 6,
+   "childSends": 0,
+   "totalSends": 0,
+   "sentIds": [],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 7,
+   "childSends": 1,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 8,
+   "childSends": 1,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 9,
+   "childSends": 1,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "before",
+   "crashAt": 10,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 9,
+   "result": {
+    "ok": true,
+    "executed": true,
+    "duplicate": false,
+    "compensation": "comp-2",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "mode": "after",
+   "crashAt": 1,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 2,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 3,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:reserved:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 4,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:reserved:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 5,
+   "childSends": 0,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:reserved:0"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 1,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 6,
+   "childSends": 0,
+   "totalSends": 0,
+   "sentIds": [],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 7,
+   "childSends": 1,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 8,
+   "childSends": 1,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 9,
+   "childSends": 1,
+   "totalSends": 1,
+   "sentIds": [
+    "comp-2"
+   ],
+   "activeRows": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-2"
+   ],
+   "before": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "after": [
+    "comp-1:cancelled:0",
+    "comp-2:held:1"
+   ],
+   "replayExecuted": 0,
+   "replayThrew": 0
+  },
+  {
+   "mode": "after",
+   "crashAt": 10,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 9,
+   "result": {
+    "ok": true,
+    "executed": true,
+    "duplicate": false,
+    "compensation": "comp-2",
+    "outcome": "unknown"
+   }
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+  "order": "W36",
+  "base": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W25",
+      "commit": "a37cd77f9a44a9b661958093ab04535a744d5e28",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "desktop-01451/README.md",
+          "sha256": "f9e12dc2d0b98b39858da8d181f267b9da7a5762e7c7113b6db3f4022f12304c"
+        },
+        {
+          "path": "desktop-01451/final.txt",
+          "sha256": "d2ab71a44e1908c392aa0be53d9ba3a63d94d1bd260d83e61448790badc75ad6"
+        },
+        {
+          "path": "evidence/W25/strict.json",
+          "sha256": "ccf6c9717729a30e0c71ad6972b58601868d31bbe99bff4913bf8c32994ecbda"
+        },
+        {
+          "path": "evidence/W25/additional.json",
+          "sha256": "5d7ff8cd7753c1f9a9c2e5bd93abf130b3187a6c65a29e38a8071ec15e41d809"
+        },
+        {
+          "path": "desktop-01454/README.md",
+          "sha256": "eeeca57663eaaec173a3879853be2638b09824b0438e6d62635f320e7c22dcbd"
+        },
+        {
+          "path": "desktop-01454/qualified.txt",
+          "sha256": "c27e90b7d6bf0d469eeae5f585b4ebdca801330fd78d9e6ee1673a2d1db5d3ef"
+        },
+        {
+          "path": "evidence/W25/green.txt",
+          "sha256": "88224bf12dcd91de7c6ca31bc70d8cad2ab42d183477691ab3680fb52994acb5"
+        },
+        {
+          "path": "evidence/W25/red.txt",
+          "sha256": "22012475b28ccd4751957fe3fc9851a65a4555427e11f2e9188464cf6c8844cb"
+        },
+        {
+          "path": "evidence/W25/sources.json",
+          "sha256": "d5e5eefb67d27f32d5f955b0c83c8c89cd98067099d41bfdfec8ba0de31ecea2"
+        },
+        {
+          "path": "evidence/W25/README.md",
+          "sha256": "e81a85c7c590af5f7fbf949f23c67f00959e634f959893795abed262020b4ec5"
+        }
+      ]
+    },
+    {
+      "id": "W46",
+      "commit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "SESSION.md",
+          "sha256": "1dd85c553b018e9833cb66ab737ba26238ed9ca99fe88f2c94e6c6580fdd8e8d"
+        },
+        {
+          "path": "integration-tests.txt",
+          "sha256": "b4f43eaaad82aa3d0c1de3743e3539a2a6b0b73d8322aab788e4a371a6feec12"
+        },
+        {
+          "path": "DEVICE-STUDIO.md",
+          "sha256": "2ee98bdba7fbe52361e2b742d7fd9759c863a67966e54f2406a06fbd51751957"
+        },
+        {
+          "path": "desktop-012/windows.txt",
+          "sha256": "206709e667de1b6746ff4dadc9066044aa818bd7129110e2d2d34a5084b0c1b1"
+        },
+        {
+          "path": "desktop-012/pins.jsonl",
+          "sha256": "b8b72e97e81c0b5d543b829ae73be4667a665228fb0ad957d3677c723134327a"
+        },
+        {
+          "path": "desktop-014/README.md",
+          "sha256": "491402c5844ae4221ef4844b307a1c347fbe1caaa3c9fa41d8b8889a6ee609dc"
+        },
+        {
+          "path": "desktop-0141/README.md",
+          "sha256": "861666c73ecff34d8d52e602f405f8d2daee77216096ebb53724c164faa77d53"
+        },
+        {
+          "path": "desktop-0141/windows.txt",
+          "sha256": "8b106390c09bcc65304952f58f9f3f20f38649a7389918a36e965d7cf3940799"
+        },
+        {
+          "path": "desktop-0143/windows.txt",
+          "sha256": "45a29024d905d8759e754d56c30db50ef6866f6e5ac1ff7d1dfb53e863b6640e"
+        },
+        {
+          "path": "desktop-0144/windows.txt",
+          "sha256": "275050ec3eb9ad7c7690d1b133a6cc9a18685c1ffa6a4951b8f7fa8e042029b6"
+        },
+        {
+          "path": "desktop-0147/README.md",
+          "sha256": "66029141a142481ea509186ec90fbc7a12b5ccd81b609c183d73584ddf63b9ab"
+        },
+        {
+          "path": "desktop-0146/README.md",
+          "sha256": "b3d99a510741d11791eff76191a0baab1a54777fbd635f8ccbddd5d559381c75"
+        },
+        {
+          "path": "desktop-01413/README.md",
+          "sha256": "9b821b102e5b442be2b3eb0fdeaa3f9bb79eccbe11d45298de7d69485e49a5fb"
+        },
+        {
+          "path": "desktop-01420/witness/README.md",
+          "sha256": "49b38e23444a5868bfeeebb3945bdf041b904da725c9467abce6a620b0c8974c"
+        },
+        {
+          "path": "desktop-01424/README.md",
+          "sha256": "965590e812c69d5887be3340829d5fb76f150589b1d0cc766bd7b5f48f52f790"
+        },
+        {
+          "path": "desktop-01429-fence/README.md",
+          "sha256": "b9874e50ebb034087f85b83e78593041e10c112c982fb3876cff6a2e9f7afb54"
+        },
+        {
+          "path": "desktop-01445/README.md",
+          "sha256": "5a5235439b124e7e87f91659c347fc90cde630f208f54b6b3362c84062127a8e"
+        },
+        {
+          "path": "desktop-01445/gate.txt",
+          "sha256": "da295ee669816ce374778f70f975d34d2e90e14c26ba13bb12157795f1affc3a"
+        },
+        {
+          "path": "desktop-01445/p2.txt",
+          "sha256": "4c62a3c844966717dec071efa9acd7be7d63a9713682dc5f66dfe5b1cf2cc867"
+        },
+        {
+          "path": "desktop-01445/fold.txt",
+          "sha256": "9bc2658edb01b769b7cf018e83b8b8335d1ee99fd8f5c997ba5e7fec3ae2b606"
+        },
+        {
+          "path": "desktop-01445/review.txt",
+          "sha256": "7816bd17c135abed51d77ecbfa8dc3e4b071c4565c4fb48fd9bb874a756055f2"
+        },
+        {
+          "path": "evidence/W46/green.txt",
+          "sha256": "e38fb786dcaa5b364a9ae5a39c3ee98eebd29fc7a3d865e2b7373d52497eeb3d"
+        },
+        {
+          "path": "evidence/W46/red.txt",
+          "sha256": "f59e47380cafca70ffb4e1b214f9db1c346904fb41f72fbc333b17b27cd6de48"
+        },
+        {
+          "path": "evidence/W46/sources.json",
+          "sha256": "6ac052387cd27748b425724f97a2dfd13f3f7ef9f792a164aea795f3bad2ff87"
+        },
+        {
+          "path": "evidence/W46/strict.json",
+          "sha256": "0a33e10b29796066644cac304ce2206e3aeccfdd68ae1f3bf7d9037d65a86b83"
+        },
+        {
+          "path": "evidence/W46/README.md",
+          "sha256": "03a15588865392fabe58c628eec8a345d3852e16bf53aed95aebed2940aae714"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C06",
+      "decision": "COPY",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "symbol": "labWallet",
+      "gitBlob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086"
+    },
+    {
+      "key": "C40",
+      "decision": "DEFER",
+      "pathRole": "reference only",
+      "repo": "google-agentic-commerce/AP2",
+      "commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
+      "path": "code/sdk/python/ap2/models/mandate.py",
+      "symbol": "IntentMandate",
+      "gitBlob": "e3cead0247bc243d0038cd659f0f6b43468ff0ea"
+    },
+    {
+      "key": "M01",
+      "decision": "EXTRACT",
+      "pathRole": "conditional",
+      "repo": "dinerojs/dinero.js",
+      "commit": "76b969e519dc44675d4af898d25629995d0b16f2",
+      "path": "packages/dinero.js/src/api/add.ts",
+      "symbol": "add and sibling subtract.ts",
+      "gitBlob": "8fbdd806eb1ab95ddfb4b48c3d2dc2f506f5cfb7"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01456/qualified.txt",
+      "sha256": "335341a7bedc1210739b093da566a9620b151299024b2043ec92ff0602587f04"
+    },
+    {
+      "path": "desktop-01455/post.txt",
+      "sha256": "d6f55d730264e30a1849e89634d8d28de7be7ecf823da43a22522df15c087629"
+    },
+    {
+      "path": "evidence/W36/red.txt",
+      "sha256": "74ceae8f3331013ac3dfd7e3a4bfde427dc7dab89dced9beba7261dde36b592e"
+    },
+    {
+      "path": "evidence/W36/green.txt",
+      "sha256": "4b18e68b45091c4e439e0ec22042573722f4ec2fe9a833f72bd22c80275f4aae"
+    },
+    {
+      "path": "evidence/W36/strict.json",
+      "sha256": "b71c0b0eb6a34ed623aa23b35ebcda4f46c5c6fcb9ad9a61f75fb3f0ac3c105f"
+    }
+  ]
+}

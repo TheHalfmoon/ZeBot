@@ -1,0 +1,129 @@
+[
+    {
+        "candidate":  "B",
+        "rootPid":  7932,
+        "treeBeforeKill":  [
+                               "7932:electron.exe",
+                               "21148:electron.exe",
+                               "25960:node.exe",
+                               "4128:electron.exe",
+                               "24048:electron.exe"
+                           ],
+        "checks":  [
+                       {
+                           "afterSeconds":  3,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  10,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  30,
+                           "alive":  [
+
+                                     ]
+                       }
+                   ],
+        "method":  "forced termination of the application process, as in collect.ts"
+    },
+    {
+        "candidate":  "B",
+        "rootPid":  15964,
+        "treeBeforeKill":  [
+                               "15964:electron.exe",
+                               "23136:electron.exe",
+                               "11896:electron.exe",
+                               "25408:node.exe",
+                               "24988:electron.exe"
+                           ],
+        "checks":  [
+                       {
+                           "afterSeconds":  3,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  10,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  30,
+                           "alive":  [
+
+                                     ]
+                       }
+                   ],
+        "method":  "forced termination of the application process, as in collect.ts"
+    },
+    {
+        "candidate":  "B",
+        "rootPid":  8112,
+        "treeBeforeKill":  [
+                               "8112:electron.exe",
+                               "15556:electron.exe",
+                               "4672:electron.exe",
+                               "25244:node.exe",
+                               "2036:electron.exe"
+                           ],
+        "checks":  [
+                       {
+                           "afterSeconds":  3,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  10,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  30,
+                           "alive":  [
+
+                                     ]
+                       }
+                   ],
+        "method":  "forced termination of the application process, as in collect.ts"
+    },
+    {
+        "candidate":  "A",
+        "rootPid":  4776,
+        "treeBeforeKill":  [
+                               "4776:electron.exe",
+                               "3144:electron.exe",
+                               "7840:electron.exe",
+                               "9124:electron.exe"
+                           ],
+        "checks":  [
+                       {
+                           "afterSeconds":  3,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  10,
+                           "alive":  [
+
+                                     ]
+                       },
+                       {
+                           "afterSeconds":  30,
+                           "alive":  [
+
+                                     ]
+                       }
+                   ],
+        "method":  "forced termination of the application process, as in collect.ts"
+    }
+]

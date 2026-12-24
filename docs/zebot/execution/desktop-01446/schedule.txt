@@ -1,0 +1,21 @@
+✔ AW09 first fold, skipped gap and weekly civil recurrence (35.0715ms)
+✔ Q02 PE01 PE02 PE03 lost preparation, independent warning, selected device, no hosted fallback (503.449ms)
+✔ Q03 R20-Overnight PE10 PE11 PE12 signed commit, lost reply, lookup, stale owner and restart (696.0403ms)
+ℹ local consume ms 19.72
+✔ AW09 PE14 PE18 overnight sleep misses purchase permanently, pause preserves slot keys (572.4161ms)
+✔ PA09 AV3-27 revision history and locked occurrence retain reason (568.974ms)
+✔ AW09 rejected commit fences expired purchase across restart (351.4517ms)
+✔ AW09 rejected late preflight fences expired purchase across restart (342.936ms)
+✔ AV3-27 lost or expired locked preparation can be refreshed without changing the exception (356.9337ms)
+✔ AV3-27 missed unarmed lock advances only on fresh preparation (397.0023ms)
+✔ AV3-27 missed unarmed lock advances only on fresh revision (430.1834ms)
+✔ AW09 failed expiry publication fences the local copy across restart (350.7196ms)
+✔ PE11 stale preparation requires fresh proof and preflight cannot extend a window (338.8874ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5241.2913

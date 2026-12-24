@@ -1,0 +1,29 @@
+{
+  "order": "W41",
+  "records": [
+    {
+      "id": "P04",
+      "repo": "a-ghorbani/pocketpal-ai",
+      "commit": "d09af07c93bd8af8fba44236ccb39ba0e63be79e",
+      "path": "src/store/VoiceModeStore.ts",
+      "symbol": "VoiceModeStore, voiceEntitlement",
+      "decision": "EXTRACT",
+      "role": "conditional",
+      "expected": "2760a23e7de3287cb8ca0af970162933f7b46a4e",
+      "actual": "2760a23e7de3287cb8ca0af970162933f7b46a4e"
+    },
+    {
+      "id": "V02",
+      "repo": "TheHalfmoon/wisprside",
+      "commit": "b51e8fb8603f4e2f2c1bf1ecc5838549d8f7ad73",
+      "path": "src-tauri/src/managers/transcription.rs",
+      "symbol": "retry_transcribe_gpu, try_start_loading",
+      "decision": "DEFER",
+      "role": "reference only",
+      "expected": "e00c8541a79945aa96cb0cfef77f558b381c20fe",
+      "actual": "e00c8541a79945aa96cb0cfef77f558b381c20fe"
+    }
+  ],
+  "unavailable": [],
+  "scope": "Pin comparison only. See order README for use and exclusions."
+}

@@ -1,0 +1,79 @@
+{
+  "phase": "first",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-24T08:26:55.095Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T08:26:55.570Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "one-time device preview",
+      "at": "2026-12-24T08:26:57.858Z",
+      "image": "chat-first-once.png"
+    },
+    {
+      "step": "signed simulated preview",
+      "at": "2026-12-24T08:26:58.263Z",
+      "receipt": "Signed simulation passed · #1 · 41de63714906ebe6 · Preview sample invoice · SAR 95.00",
+      "image": "chat-first-device.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-24T08:27:02.724Z",
+      "provider": "ollama-local",
+      "info": "Selected · Ollama · 11435 · llama3.2:3b",
+      "available": true,
+      "image": "chat-first-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-24T08:27:02.778Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "knowledge",
+      "at": "2026-12-24T08:27:26.032Z",
+      "prompt": "What is the capital of Spain? Reply with the city followed by the code 224494. One line only.",
+      "answer": "Madrid 224494",
+      "interrupted": false,
+      "firstTextMs": 23249,
+      "elapsedMs": 23252,
+      "observedStreaming": false,
+      "threads": 1
+    },
+    {
+      "step": "failure",
+      "at": "2026-12-24T08:27:28.294Z",
+      "image": "chat-first-failure.png",
+      "state": {
+        "narrow": false,
+        "sideHidden": false,
+        "botNames": "ZZe",
+        "previewReady": false,
+        "ready": true,
+        "title": "What is the capital of Spain? Reply with the city followed by th",
+        "model": "Ollama · 11435 · qwen2.5-coder:1.5b",
+        "lang": "en",
+        "dir": "ltr",
+        "stream": null,
+        "error": "",
+        "count": 2,
+        "threads": 1,
+        "info": "Selected · Ollama · 11435 · qwen2.5-coder:1.5b",
+        "scanned": true,
+        "apply": true,
+        "dialog": false,
+        "recover": false,
+        "canStart": false,
+        "editable": false,
+        "documentReady": false
+      }
+    }
+  ],
+  "completed": false,
+  "failure": "Streaming not observed"
+}

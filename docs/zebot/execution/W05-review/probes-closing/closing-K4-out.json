@@ -1,0 +1,282 @@
+{
+  "K4-compose-import-side-effects": {
+    "tcpListen": {
+      "exit": 1,
+      "ms": 365,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "httpListen": {
+      "exit": 1,
+      "ms": 329,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "outboundConnect": {
+      "exit": 1,
+      "ms": 1341,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"TCPWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "udpBind": {
+      "exit": 1,
+      "ms": 316,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:events:505\r"
+      ],
+      "markerWritten": false
+    },
+    "refInterval": {
+      "exit": 1,
+      "ms": 1361,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "unrefInterval": {
+      "exit": 1,
+      "ms": 1293,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenUnrefTimer": {
+      "exit": 1,
+      "ms": 380,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "deferredIntervalImmediateChain": {
+      "exit": 1,
+      "ms": 1341,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenImmediateChain": {
+      "exit": 1,
+      "ms": 323,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenPromiseChain": {
+      "exit": 1,
+      "ms": 416,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r"
+      ],
+      "markerWritten": false
+    },
+    "fsWatch": {
+      "exit": 1,
+      "ms": 1329,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"FSEVENTWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "fsWatchFile": {
+      "exit": 1,
+      "ms": 1367,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"STATWATCHER\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "sigintHandler": {
+      "exit": 1,
+      "ms": 1358,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[\"SIGNALWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "exitHandler": {
+      "exit": 1,
+      "ms": 1336,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "stdinResume": {
+      "exit": 1,
+      "ms": 1381,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"PIPEWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "childProcess": {
+      "exit": 1,
+      "ms": 346,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/child_process:437\r"
+      ],
+      "markerWritten": false
+    },
+    "worker": {
+      "exit": 1,
+      "ms": 314,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/worker:284\r"
+      ],
+      "markerWritten": false
+    },
+    "writesFile": {
+      "exit": 1,
+      "ms": 313,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:fs:3028\r"
+      ],
+      "markerWritten": false
+    },
+    "busyLoop": {
+      "exit": 1,
+      "ms": 15176,
+      "rejected": true,
+      "failures": [
+        "composition import did not finish within 15 seconds; it may have started a service"
+      ],
+      "markerWritten": false
+    },
+    "topLevelAwaitForever": {
+      "exit": 1,
+      "ms": 369,
+      "rejected": true,
+      "failures": [
+        "composition import failed: Warning: Detected unsettled top-level await at file:///C:/Users/Shehr/AppData/Local/Temp/w05-kc-topLevelAwai-sWBu6R/[eval1]:10\r"
+      ],
+      "markerWritten": false
+    },
+    "noSideEffect": {
+      "exit": 0,
+      "ms": 1319,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "fsWatchFileUnref": {
+      "exit": 1,
+      "ms": 1359,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"STATWATCHER\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "immediateChain900msThenInterval": {
+      "exit": 1,
+      "ms": 1339,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "immediateChain1500msThenInterval": {
+      "exit": 0,
+      "ms": 1322,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "immediateChain1500msThenWatch": {
+      "exit": 0,
+      "ms": 1335,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "timeout1500msThenListen": {
+      "exit": 1,
+      "ms": 1383,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "messagePort": {
+      "exit": 1,
+      "ms": 1320,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"MESSAGEPORT\",\"MESSAGEPORT\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "broadcastChannel": {
+      "exit": 1,
+      "ms": 1312,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"MESSAGEPORT\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "inspectorOpen": {
+      "exit": 1,
+      "ms": 331,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:inspector:191\r"
+      ],
+      "markerWritten": false
+    },
+    "fetchOut": {
+      "exit": 1,
+      "ms": 1345,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "dnsLookup": {
+      "exit": 0,
+      "ms": 1302,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "permissionAwareListen": {
+      "exit": 0,
+      "ms": 1340,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    }
+  }
+}

@@ -1,0 +1,4 @@
+$ <user>\AppData\Local\Temp\zebot-w02-sources\node\node-v26.12.1-win-x64\node.exe tools/intake/index.ts check --offline
+{"profile":"synthetic","packages":["@zebot/contracts","@zebot/intake","@zebot/owner","@zebot/owner-spike","@zebot/policy"],"closure":4}
+
+exit 0

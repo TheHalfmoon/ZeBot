@@ -1,0 +1,17 @@
+✖ AW01 rejects modified content before even creating the staging path
+✖ AW01 missing, omitted or changed attribution prevents transfer
+✖ AW01 source is private by default and no uncontrolled files are admitted
+✖ AW01 rejects linked directories
+✔ AW01 clean admission retains exact bytes and notices, refuses overwrite
+✖ Q16 duplicate package declarations and names in the wrong scope are denied
+✖ Q16 lifecycle hooks are rejected before install
+✖ Q16 an edited lock or unexpected manifest cannot reuse a receipt
+✖ AW01 clean disconnected install refuses empty store and succeeds from vetted cache
+✖ AW01 workspace gate and immutable synthetic input
+ℹ tests 10
+ℹ suites 0
+ℹ pass 1
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0

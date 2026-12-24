@@ -1,0 +1,124 @@
+{
+  "candidate": "B",
+  "profile": "report-01",
+  "qualification": "development-ui-check-only",
+  "checks": [
+    {
+      "name": "both views rendered an editable input",
+      "pass": true
+    },
+    {
+      "name": "Arabic view uses right-to-left layout",
+      "pass": true
+    },
+    {
+      "name": "English view uses left-to-right layout",
+      "pass": true
+    },
+    {
+      "name": "renderer has no Node access",
+      "pass": true
+    },
+    {
+      "name": "input accepts focus after paint",
+      "pass": true,
+      "detail": {
+        "active": "TEXTAREA",
+        "focused": true
+      }
+    },
+    {
+      "name": "a native keystroke changes the editable input",
+      "pass": true,
+      "detail": "x"
+    },
+    {
+      "name": "unsent draft survives closing and reopening the view",
+      "pass": true
+    },
+    {
+      "name": "changed input is refused before any decision",
+      "pass": true
+    },
+    {
+      "name": "two controllers produce one accepted decision",
+      "pass": true
+    },
+    {
+      "name": "owner survives closing every window during a pending decision",
+      "pass": true
+    },
+    {
+      "name": "reattached view shows the same committed pending decision",
+      "pass": true
+    },
+    {
+      "name": "reopened Arabic view shows the independently verified report",
+      "pass": true,
+      "detail": {
+        "text": "95.00 ر.س",
+        "total": "9500"
+      }
+    },
+    {
+      "name": "exactly one artifact and one receipt",
+      "pass": true,
+      "detail": {
+        "state": "verified",
+        "decisions": 1,
+        "receipts": 1,
+        "submitted": true,
+        "lastResult": "run-finished",
+        "report": {
+          "effect": "evt1",
+          "currency": "SAR",
+          "net": [
+            6500,
+            3000
+          ],
+          "total": 9500
+        },
+        "reportVerified": true,
+        "artifacts": 1
+      }
+    },
+    {
+      "name": "repeated approval does not create a second effect",
+      "pass": true,
+      "detail": {
+        "state": "verified",
+        "decisions": 1,
+        "receipts": 1,
+        "submitted": true,
+        "lastResult": "duplicate",
+        "report": {
+          "effect": "evt1",
+          "currency": "SAR",
+          "net": [
+            6500,
+            3000
+          ],
+          "total": 9500
+        },
+        "reportVerified": true,
+        "artifacts": 1
+      }
+    },
+    {
+      "name": "keystroke and paint events reached the main process",
+      "pass": true,
+      "detail": [
+        "en:painted",
+        "ar:painted",
+        "en:keystroke",
+        "en:keystroke",
+        "en:painted",
+        "en:keystroke",
+        "en:keystroke",
+        "ar:keystroke",
+        "en:painted"
+      ]
+    }
+  ],
+  "inputEvents": 9
+}

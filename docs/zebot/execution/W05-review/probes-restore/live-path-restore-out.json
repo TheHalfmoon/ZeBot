@@ -1,0 +1,45 @@
+﻿{
+  "uncheckpointed": {
+    "restored": {
+      "threw": "snapshot is the live database or a restoration working file"
+    },
+    "after": {
+      "continuity": "established",
+      "inbox": 1
+    },
+    "files": [
+      "owner-profile-synthetic.lock",
+      "owner-profile-synthetic.lock-journal",
+      "owner.sqlite",
+      "owner.sqlite-shm",
+      "owner.sqlite-wal"
+    ],
+    "reopen": {
+      "continuity": "established",
+      "reason": "",
+      "inbox": 1
+    }
+  },
+  "checkpointedThenWalWrite": {
+    "restored": {
+      "threw": "snapshot is the live database or a restoration working file"
+    },
+    "after": {
+      "continuity": "established",
+      "reason": "",
+      "inbox": 2
+    },
+    "files": [
+      "owner-profile-synthetic.lock",
+      "owner-profile-synthetic.lock-journal",
+      "owner.sqlite",
+      "owner.sqlite-shm",
+      "owner.sqlite-wal"
+    ],
+    "reopen": {
+      "continuity": "established",
+      "reason": "",
+      "inbox": 2
+    }
+  }
+}

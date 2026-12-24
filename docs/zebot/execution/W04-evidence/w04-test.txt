@@ -1,0 +1,119 @@
+TAP version 13
+# Subtest: AW04 maps an authenticated caller to its workspace, bot revision and account
+ok 1 - AW04 maps an authenticated caller to its workspace, bot revision and account
+  ---
+  duration_ms: 4.7614
+  type: 'test'
+  ...
+# Subtest: AW04 denies a stolen handle from a sibling principal before network
+ok 2 - AW04 denies a stolen handle from a sibling principal before network
+  ---
+  duration_ms: 0.4835
+  type: 'test'
+  ...
+# Subtest: AW04 denies sibling bot, shared name, changed subject, revoked epoch and expired grant before network
+ok 3 - AW04 denies sibling bot, shared name, changed subject, revoked epoch and expired grant before network
+  ---
+  duration_ms: 1.6936
+  type: 'test'
+  ...
+# Subtest: AW04 rejects malformed requests with an error code and no network call
+ok 4 - AW04 rejects malformed requests with an error code and no network call
+  ---
+  duration_ms: 0.2617
+  type: 'test'
+  ...
+# Subtest: AW04 denies by default and refuses locked profiles or locked key references
+ok 5 - AW04 denies by default and refuses locked profiles or locked key references
+  ---
+  duration_ms: 0.5853
+  type: 'test'
+  ...
+# Subtest: AW04 keeps secrets behind OS key references
+ok 6 - AW04 keeps secrets behind OS key references
+  ---
+  duration_ms: 1.3409
+  type: 'test'
+  ...
+# Subtest: PB23 limits four parallel child reservations of 30 units against cap 100
+ok 7 - PB23 limits four parallel child reservations of 30 units against cap 100
+  ---
+  duration_ms: 2.0057
+  type: 'test'
+  ...
+# Subtest: PB23 refuses self-delegation, capabilities the parent does not hold and unenrolled children
+ok 8 - PB23 refuses self-delegation, capabilities the parent does not hold and unenrolled children
+  ---
+  duration_ms: 0.6074
+  type: 'test'
+  ...
+# Subtest: PB23 returns one redacted reply and exposes zero private facts across scopes
+ok 9 - PB23 returns one redacted reply and exposes zero private facts across scopes
+  ---
+  duration_ms: 0.4523
+  type: 'test'
+  ...
+# Subtest: PB23 hides quoted secrets, authorization headers, tokens and URL credentials in linear time
+ok 10 - PB23 hides quoted secrets, authorization headers, tokens and URL credentials in linear time
+  ---
+  duration_ms: 307.6423
+  type: 'test'
+  ...
+# Subtest: PE13 records an occurrence once and keeps an expired slot missed after crash, clock rewind and restart
+ok 11 - PE13 records an occurrence once and keeps an expired slot missed after crash, clock rewind and restart
+  ---
+  duration_ms: 18.5361
+  type: 'test'
+  ...
+# Subtest: PE13 keeps a revoked owner from running an occurrence when another workspace has the same epoch
+ok 12 - PE13 keeps a revoked owner from running an occurrence when another workspace has the same epoch
+  ---
+  duration_ms: 0.7571
+  type: 'test'
+  ...
+# Subtest: PE13 requires an authenticated schedule grant and refuses scheduled work after rollback
+ok 13 - PE13 requires an authenticated schedule grant and refuses scheduled work after rollback
+  ---
+  duration_ms: 0.8025
+  type: 'test'
+  ...
+# Subtest: PE13 treats timezone aliases as one slot and binds a run to the scope used for arming
+ok 14 - PE13 treats timezone aliases as one slot and binds a run to the scope used for arming
+  ---
+  duration_ms: 2.3119
+  type: 'test'
+  ...
+# Subtest: W04 separates request methods from bridge controls and expires idle connections
+ok 15 - W04 separates request methods from bridge controls and expires idle connections
+  ---
+  duration_ms: 0.4227
+  type: 'test'
+  ...
+# Subtest: PE13 resolves a repeated local time during a timezone fold once, at its first instant
+ok 16 - PE13 resolves a repeated local time during a timezone fold once, at its first instant
+  ---
+  duration_ms: 1.6084
+  type: 'test'
+  ...
+# Subtest: W04 rollback revokes new session generations and disables bridge access
+ok 17 - W04 rollback revokes new session generations and disables bridge access
+  ---
+  duration_ms: 0.6422
+  type: 'test'
+  ...
+# Subtest: W04 lists the files named by the work order
+ok 18 - W04 lists the files named by the work order
+  ---
+  duration_ms: 0.7117
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 578.0827
+exit 0

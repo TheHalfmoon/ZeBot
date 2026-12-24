@@ -1,0 +1,331 @@
+{
+  "K1-compensation-after-unsent-cancellation": {
+    "newApprovalNewIdThenReplays": {
+      "cancel": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "sendsDuringCancel": 0,
+      "approval2": {
+        "ok": true
+      },
+      "second": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "approval3": {
+        "ok": true
+      },
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "replays": {
+        "compensateExecuted": 0,
+        "dispatchSent": 0
+      },
+      "reconcileCancelled": {
+        "outcome": "cancelled"
+      },
+      "states": {
+        "comp1": "cancelled",
+        "comp2": "held",
+        "comp3": null
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2",
+        "approval-3": null
+      }
+    },
+    "reuseCancelledId": {
+      "reuse": {
+        "ok": false,
+        "error": {
+          "code": "CONFLICT",
+          "recovery": "compensation ID is already used"
+        },
+        "executed": false
+      },
+      "continuityAfterReuse": "established",
+      "approvalsAfterReuse": {
+        "approval-1": "comp-1",
+        "approval-2": null
+      },
+      "thenNewId": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2"
+      }
+    },
+    "reuseConsumedApproval": {
+      "reuse": {
+        "ok": false,
+        "error": {
+          "code": "DENIED"
+        },
+        "executed": false
+      },
+      "sends": [],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        }
+      ]
+    },
+    "secondReservedThenThird": {
+      "left": {
+        "threw": "simulated crash before the compensation dispatch"
+      },
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "reserved"
+      },
+      "dispatchCancelled": {
+        "sent": false,
+        "outcome": "cancelled",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "resume": {
+        "ok": true,
+        "executed": true,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "thirdAgain": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2",
+        "approval-3": null
+      }
+    },
+    "sentThenRunStopped": {
+      "second": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "stop": true,
+      "stateAfterStop": "held",
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "held",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ]
+    },
+    "receivedThenThird": {
+      "second": {
+        "ok": true,
+        "executed": true,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "received"
+      },
+      "third": {
+        "ok": true,
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-2",
+        "outcome": "unknown"
+      },
+      "sends": [
+        "comp-2:1"
+      ],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "received",
+          "attempt": 1,
+          "approval": "approval-2"
+        }
+      ]
+    },
+    "cancelledByRunStop": {
+      "stop": true,
+      "first": {
+        "sent": false,
+        "outcome": "cancelled",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "second": {
+        "ok": false,
+        "executed": false,
+        "duplicate": false,
+        "compensation": "comp-2",
+        "outcome": "denied"
+      },
+      "third": {
+        "ok": false,
+        "executed": false,
+        "duplicate": false,
+        "compensation": "comp-3",
+        "outcome": "denied"
+      },
+      "sends": [],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        },
+        {
+          "id": "comp-2",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-2"
+        },
+        {
+          "id": "comp-3",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-3"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": "comp-2",
+        "approval-3": "comp-3"
+      }
+    },
+    "cancelledByGrantRevocation": {
+      "first": {
+        "sent": false,
+        "outcome": "denied",
+        "error": {
+          "code": "DENIED"
+        }
+      },
+      "second": {
+        "ok": false,
+        "error": {
+          "code": "DENIED"
+        },
+        "executed": false
+      },
+      "sends": [],
+      "rows": [
+        {
+          "id": "comp-1",
+          "state": "cancelled",
+          "attempt": 0,
+          "approval": "approval-1"
+        }
+      ],
+      "approvals": {
+        "approval-1": "comp-1",
+        "approval-2": null
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"profile":"synthetic","packages":["@zebot/contracts","@zebot/intake","@zebot/owner-spike","@zebot/policy"],"closure":4}
+exit 0

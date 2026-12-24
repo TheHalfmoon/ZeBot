@@ -1,0 +1,159 @@
+{
+  "phase": "reopen",
+  "model": "qwen2.5-coder:1.5b",
+  "started": "2026-12-23T12:16:12.227Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-23T12:16:13.787Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "recovered matching original",
+      "at": "2026-12-23T12:16:16.135Z",
+      "image": "chat-reopen-reopened.png"
+    },
+    {
+      "step": "bot route disconnected",
+      "at": "2026-12-23T12:16:18.568Z",
+      "image": "chat-reopen-disconnected.png"
+    },
+    {
+      "step": "model rediscovered",
+      "at": "2026-12-23T12:16:18.856Z"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:16:21.156Z",
+      "provider": "lmstudio",
+      "info": "Start the selected server and check the port, then try again.",
+      "available": false,
+      "image": "chat-reopen-lmstudio.png"
+    },
+    {
+      "step": "unavailable provider explained",
+      "at": "2026-12-23T12:16:21.157Z",
+      "scope": "Discovery only. The Ollama process remains running."
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:16:21.591Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-reopen-ollama-local.png"
+    },
+    {
+      "step": "configured",
+      "at": "2026-12-23T12:16:21.662Z",
+      "provider": "ollama-local",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "continued",
+      "at": "2026-12-23T12:16:22.294Z",
+      "prompt": "We are back. Please reply with just the name of the country from my first question.",
+      "answer": "Germany",
+      "interrupted": false,
+      "firstTextMs": 530,
+      "elapsedMs": 577,
+      "observedStreaming": true,
+      "threads": 4
+    },
+    {
+      "step": "continued original",
+      "at": "2026-12-23T12:16:23.945Z",
+      "image": "chat-reopen-continued.png"
+    },
+    {
+      "step": "discovery",
+      "at": "2026-12-23T12:16:26.444Z",
+      "provider": "ollama-local",
+      "info": "Connected · 2 available",
+      "available": true,
+      "image": "chat-reopen-ollama-local.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:16:26.551Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "second model",
+      "at": "2026-12-23T12:16:28.007Z",
+      "prompt": "ما لون السماء في يوم صافٍ؟ أجب بجملة عربية قصيرة.",
+      "answer": "السماء صافية، لونها أبيض.",
+      "interrupted": false,
+      "firstTextMs": 746,
+      "elapsedMs": 1454,
+      "observedStreaming": true,
+      "threads": 5
+    },
+    {
+      "step": "Atlas Arabic",
+      "at": "2026-12-23T12:16:29.796Z",
+      "model": "llama3.2:3b",
+      "containsBlue": false,
+      "image": "chat-reopen-atlas.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:16:29.815Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "independent bot selection restored",
+      "at": "2026-12-23T12:16:29.876Z",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "step": "message search after rename",
+      "at": "2026-12-23T12:16:32.177Z",
+      "image": "chat-reopen-search.png"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:16:32.310Z",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    {
+      "step": "language",
+      "at": "2026-12-23T12:16:32.318Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "invoice discussion",
+      "at": "2026-12-23T12:16:32.880Z",
+      "prompt": "report-01.json · SAR\nInvoice | Gross | Discount\nA | 70.00 | 5.00\nB | 30.00 | 0.00\nWhat is the net total after discounts? Give the number only.",
+      "answer": "25",
+      "interrupted": false,
+      "firstTextMs": 458,
+      "elapsedMs": 553,
+      "observedStreaming": true,
+      "threads": 6
+    },
+    {
+      "step": "independent calculation",
+      "at": "2026-12-23T12:16:32.882Z",
+      "amount": "SAR 95.00",
+      "source": "report-01"
+    },
+    {
+      "step": "model arithmetic",
+      "at": "2026-12-23T12:16:34.534Z",
+      "correct": false,
+      "image": "chat-reopen-invoice.png"
+    },
+    {
+      "step": "UI sequence complete",
+      "at": "2026-12-23T12:16:34.535Z"
+    }
+  ],
+  "completed": true,
+  "originalDigest": "cbcdc878a518aaf48a9eae634d3010b80295cd21e6c95d68b050fb3711d4f673"
+}

@@ -1,0 +1,829 @@
+{
+  "seed": 1707405439,
+  "started": "2026-12-24T09:05:11.075Z",
+  "node": "v26.12.1",
+  "os": "win32",
+  "release": "10.0.26300",
+  "arch": "x64",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "memory": 16888094720,
+  "samples": [
+    {
+      "kind": "stdio",
+      "ms": 1961.004
+    },
+    {
+      "kind": "stdio",
+      "ms": 1053.436
+    },
+    {
+      "kind": "stdio",
+      "ms": 1125.476
+    },
+    {
+      "kind": "stdio",
+      "ms": 1063.4
+    },
+    {
+      "kind": "http",
+      "ms": 225.621
+    },
+    {
+      "kind": "stdio",
+      "ms": 1138.039
+    },
+    {
+      "kind": "stdio",
+      "ms": 1156.762
+    },
+    {
+      "kind": "stdio",
+      "ms": 1052.332
+    },
+    {
+      "kind": "stdio",
+      "ms": 1008.875
+    },
+    {
+      "kind": "http",
+      "ms": 75.569
+    },
+    {
+      "kind": "http",
+      "ms": 73.039
+    },
+    {
+      "kind": "stdio",
+      "ms": 1127.468
+    },
+    {
+      "kind": "http",
+      "ms": 66.674
+    },
+    {
+      "kind": "http",
+      "ms": 74.517
+    },
+    {
+      "kind": "http",
+      "ms": 69.748
+    },
+    {
+      "kind": "http",
+      "ms": 74.49
+    },
+    {
+      "kind": "stdio",
+      "ms": 1044.553
+    },
+    {
+      "kind": "http",
+      "ms": 55.583
+    },
+    {
+      "kind": "http",
+      "ms": 61.872
+    },
+    {
+      "kind": "stdio",
+      "ms": 937.276
+    },
+    {
+      "kind": "stdio",
+      "ms": 947.279
+    },
+    {
+      "kind": "stdio",
+      "ms": 999.042
+    },
+    {
+      "kind": "stdio",
+      "ms": 941.736
+    },
+    {
+      "kind": "stdio",
+      "ms": 992.401
+    },
+    {
+      "kind": "stdio",
+      "ms": 953.156
+    },
+    {
+      "kind": "http",
+      "ms": 60.828
+    },
+    {
+      "kind": "http",
+      "ms": 56.086
+    },
+    {
+      "kind": "http",
+      "ms": 56.164
+    },
+    {
+      "kind": "stdio",
+      "ms": 952.801
+    },
+    {
+      "kind": "http",
+      "ms": 55.263
+    },
+    {
+      "kind": "http",
+      "ms": 49.85
+    },
+    {
+      "kind": "stdio",
+      "ms": 974.769
+    },
+    {
+      "kind": "stdio",
+      "ms": 969.399
+    },
+    {
+      "kind": "stdio",
+      "ms": 1026.42
+    },
+    {
+      "kind": "stdio",
+      "ms": 1031.054
+    },
+    {
+      "kind": "stdio",
+      "ms": 1068.994
+    },
+    {
+      "kind": "stdio",
+      "ms": 999.015
+    },
+    {
+      "kind": "stdio",
+      "ms": 980.916
+    },
+    {
+      "kind": "stdio",
+      "ms": 988.356
+    },
+    {
+      "kind": "stdio",
+      "ms": 984.778
+    },
+    {
+      "kind": "http",
+      "ms": 48.698
+    },
+    {
+      "kind": "stdio",
+      "ms": 948.894
+    },
+    {
+      "kind": "http",
+      "ms": 72.512
+    },
+    {
+      "kind": "stdio",
+      "ms": 949.822
+    },
+    {
+      "kind": "stdio",
+      "ms": 993.317
+    },
+    {
+      "kind": "stdio",
+      "ms": 1149.356
+    },
+    {
+      "kind": "http",
+      "ms": 68.35
+    },
+    {
+      "kind": "http",
+      "ms": 66.414
+    },
+    {
+      "kind": "http",
+      "ms": 89.559
+    },
+    {
+      "kind": "stdio",
+      "ms": 1205.043
+    },
+    {
+      "kind": "stdio",
+      "ms": 1230.92
+    },
+    {
+      "kind": "stdio",
+      "ms": 1033.934
+    },
+    {
+      "kind": "stdio",
+      "ms": 973.619
+    },
+    {
+      "kind": "http",
+      "ms": 51.463
+    },
+    {
+      "kind": "http",
+      "ms": 51.341
+    },
+    {
+      "kind": "http",
+      "ms": 57.64
+    },
+    {
+      "kind": "http",
+      "ms": 52.893
+    },
+    {
+      "kind": "stdio",
+      "ms": 1021.03
+    },
+    {
+      "kind": "stdio",
+      "ms": 1082.821
+    },
+    {
+      "kind": "stdio",
+      "ms": 1057.257
+    },
+    {
+      "kind": "stdio",
+      "ms": 1105.442
+    },
+    {
+      "kind": "stdio",
+      "ms": 1081.649
+    },
+    {
+      "kind": "http",
+      "ms": 76.964
+    },
+    {
+      "kind": "stdio",
+      "ms": 982.283
+    },
+    {
+      "kind": "http",
+      "ms": 64.846
+    },
+    {
+      "kind": "stdio",
+      "ms": 966.608
+    },
+    {
+      "kind": "stdio",
+      "ms": 976.592
+    },
+    {
+      "kind": "stdio",
+      "ms": 961.748
+    },
+    {
+      "kind": "stdio",
+      "ms": 1003.914
+    },
+    {
+      "kind": "stdio",
+      "ms": 1029.329
+    },
+    {
+      "kind": "http",
+      "ms": 62.323
+    },
+    {
+      "kind": "stdio",
+      "ms": 990.874
+    },
+    {
+      "kind": "stdio",
+      "ms": 979.16
+    },
+    {
+      "kind": "http",
+      "ms": 64.37
+    },
+    {
+      "kind": "http",
+      "ms": 63.706
+    },
+    {
+      "kind": "http",
+      "ms": 62.998
+    },
+    {
+      "kind": "http",
+      "ms": 62.663
+    },
+    {
+      "kind": "http",
+      "ms": 70.562
+    },
+    {
+      "kind": "http",
+      "ms": 67.179
+    },
+    {
+      "kind": "http",
+      "ms": 62.411
+    },
+    {
+      "kind": "http",
+      "ms": 76.535
+    },
+    {
+      "kind": "stdio",
+      "ms": 1066.39
+    },
+    {
+      "kind": "stdio",
+      "ms": 1081.522
+    },
+    {
+      "kind": "stdio",
+      "ms": 1046.888
+    },
+    {
+      "kind": "http",
+      "ms": 65.414
+    },
+    {
+      "kind": "stdio",
+      "ms": 1186.582
+    },
+    {
+      "kind": "http",
+      "ms": 59.446
+    },
+    {
+      "kind": "stdio",
+      "ms": 1008.015
+    },
+    {
+      "kind": "stdio",
+      "ms": 926.843
+    },
+    {
+      "kind": "stdio",
+      "ms": 974.275
+    },
+    {
+      "kind": "stdio",
+      "ms": 894.344
+    },
+    {
+      "kind": "stdio",
+      "ms": 903.128
+    },
+    {
+      "kind": "http",
+      "ms": 55.36
+    },
+    {
+      "kind": "stdio",
+      "ms": 971.064
+    },
+    {
+      "kind": "http",
+      "ms": 55.81
+    },
+    {
+      "kind": "http",
+      "ms": 59.038
+    },
+    {
+      "kind": "stdio",
+      "ms": 944.926
+    },
+    {
+      "kind": "http",
+      "ms": 53.605
+    },
+    {
+      "kind": "http",
+      "ms": 71.779
+    },
+    {
+      "kind": "http",
+      "ms": 58.647
+    },
+    {
+      "kind": "stdio",
+      "ms": 955.697
+    },
+    {
+      "kind": "stdio",
+      "ms": 981.19
+    },
+    {
+      "kind": "http",
+      "ms": 53.345
+    },
+    {
+      "kind": "stdio",
+      "ms": 1094.429
+    },
+    {
+      "kind": "stdio",
+      "ms": 926.255
+    },
+    {
+      "kind": "http",
+      "ms": 53.706
+    },
+    {
+      "kind": "http",
+      "ms": 56.894
+    },
+    {
+      "kind": "http",
+      "ms": 58.933
+    },
+    {
+      "kind": "http",
+      "ms": 58.092
+    },
+    {
+      "kind": "stdio",
+      "ms": 941.153
+    },
+    {
+      "kind": "stdio",
+      "ms": 994.627
+    },
+    {
+      "kind": "http",
+      "ms": 53.38
+    },
+    {
+      "kind": "stdio",
+      "ms": 1015.374
+    },
+    {
+      "kind": "stdio",
+      "ms": 984.605
+    },
+    {
+      "kind": "http",
+      "ms": 63.672
+    },
+    {
+      "kind": "http",
+      "ms": 50.71
+    },
+    {
+      "kind": "http",
+      "ms": 53.799
+    },
+    {
+      "kind": "http",
+      "ms": 53.962
+    },
+    {
+      "kind": "stdio",
+      "ms": 950.528
+    },
+    {
+      "kind": "http",
+      "ms": 52.844
+    },
+    {
+      "kind": "http",
+      "ms": 53.48
+    },
+    {
+      "kind": "http",
+      "ms": 53.496
+    },
+    {
+      "kind": "http",
+      "ms": 59.656
+    },
+    {
+      "kind": "http",
+      "ms": 55.982
+    },
+    {
+      "kind": "stdio",
+      "ms": 972.744
+    },
+    {
+      "kind": "http",
+      "ms": 50.724
+    },
+    {
+      "kind": "http",
+      "ms": 64.81
+    },
+    {
+      "kind": "http",
+      "ms": 55.57
+    },
+    {
+      "kind": "stdio",
+      "ms": 965.732
+    },
+    {
+      "kind": "http",
+      "ms": 57.565
+    },
+    {
+      "kind": "http",
+      "ms": 58.656
+    },
+    {
+      "kind": "http",
+      "ms": 53.315
+    },
+    {
+      "kind": "http",
+      "ms": 58.042
+    },
+    {
+      "kind": "http",
+      "ms": 62.016
+    },
+    {
+      "kind": "http",
+      "ms": 60.549
+    },
+    {
+      "kind": "http",
+      "ms": 55.351
+    },
+    {
+      "kind": "stdio",
+      "ms": 1055.32
+    },
+    {
+      "kind": "stdio",
+      "ms": 1158.986
+    },
+    {
+      "kind": "stdio",
+      "ms": 1135.375
+    },
+    {
+      "kind": "http",
+      "ms": 65.768
+    },
+    {
+      "kind": "stdio",
+      "ms": 1210.488
+    },
+    {
+      "kind": "http",
+      "ms": 95.983
+    },
+    {
+      "kind": "http",
+      "ms": 81.084
+    },
+    {
+      "kind": "http",
+      "ms": 76.897
+    },
+    {
+      "kind": "http",
+      "ms": 69.902
+    },
+    {
+      "kind": "stdio",
+      "ms": 1182.01
+    },
+    {
+      "kind": "http",
+      "ms": 68.996
+    },
+    {
+      "kind": "http",
+      "ms": 71.699
+    },
+    {
+      "kind": "stdio",
+      "ms": 1126.626
+    },
+    {
+      "kind": "stdio",
+      "ms": 1167.438
+    },
+    {
+      "kind": "stdio",
+      "ms": 1194.044
+    },
+    {
+      "kind": "http",
+      "ms": 61.627
+    },
+    {
+      "kind": "stdio",
+      "ms": 1050.825
+    },
+    {
+      "kind": "http",
+      "ms": 54.95
+    },
+    {
+      "kind": "stdio",
+      "ms": 1043.961
+    },
+    {
+      "kind": "http",
+      "ms": 53.766
+    },
+    {
+      "kind": "stdio",
+      "ms": 1042.702
+    },
+    {
+      "kind": "http",
+      "ms": 56.862
+    },
+    {
+      "kind": "stdio",
+      "ms": 1012.754
+    },
+    {
+      "kind": "http",
+      "ms": 62.221
+    },
+    {
+      "kind": "stdio",
+      "ms": 1241.893
+    },
+    {
+      "kind": "stdio",
+      "ms": 1026.498
+    },
+    {
+      "kind": "http",
+      "ms": 52.755
+    },
+    {
+      "kind": "stdio",
+      "ms": 991.738
+    },
+    {
+      "kind": "http",
+      "ms": 51.518
+    },
+    {
+      "kind": "stdio",
+      "ms": 927.449
+    },
+    {
+      "kind": "stdio",
+      "ms": 983.408
+    },
+    {
+      "kind": "http",
+      "ms": 46.301
+    },
+    {
+      "kind": "stdio",
+      "ms": 980.049
+    },
+    {
+      "kind": "http",
+      "ms": 47.535
+    },
+    {
+      "kind": "http",
+      "ms": 56.407
+    },
+    {
+      "kind": "stdio",
+      "ms": 1068.664
+    },
+    {
+      "kind": "stdio",
+      "ms": 1040.114
+    },
+    {
+      "kind": "http",
+      "ms": 57.035
+    },
+    {
+      "kind": "http",
+      "ms": 60.601
+    },
+    {
+      "kind": "stdio",
+      "ms": 1249.599
+    },
+    {
+      "kind": "http",
+      "ms": 63.039
+    },
+    {
+      "kind": "http",
+      "ms": 60.196
+    },
+    {
+      "kind": "http",
+      "ms": 64.993
+    },
+    {
+      "kind": "http",
+      "ms": 61.051
+    },
+    {
+      "kind": "http",
+      "ms": 76.751
+    },
+    {
+      "kind": "stdio",
+      "ms": 1180.224
+    },
+    {
+      "kind": "stdio",
+      "ms": 1061.448
+    },
+    {
+      "kind": "http",
+      "ms": 57.781
+    },
+    {
+      "kind": "http",
+      "ms": 66.537
+    },
+    {
+      "kind": "http",
+      "ms": 62.208
+    },
+    {
+      "kind": "http",
+      "ms": 50.157
+    },
+    {
+      "kind": "http",
+      "ms": 53.426
+    },
+    {
+      "kind": "stdio",
+      "ms": 1087.347
+    },
+    {
+      "kind": "http",
+      "ms": 58.732
+    },
+    {
+      "kind": "stdio",
+      "ms": 1014.427
+    },
+    {
+      "kind": "stdio",
+      "ms": 1020.542
+    },
+    {
+      "kind": "stdio",
+      "ms": 940.078
+    },
+    {
+      "kind": "http",
+      "ms": 43.6
+    },
+    {
+      "kind": "http",
+      "ms": 45.078
+    },
+    {
+      "kind": "stdio",
+      "ms": 1136.097
+    },
+    {
+      "kind": "http",
+      "ms": 52.987
+    },
+    {
+      "kind": "stdio",
+      "ms": 1082.018
+    },
+    {
+      "kind": "stdio",
+      "ms": 1024.952
+    },
+    {
+      "kind": "stdio",
+      "ms": 1018.606
+    }
+  ],
+  "summary": {
+    "stdio": {
+      "count": 100,
+      "min": 894.344,
+      "median": 1019.5740000000001,
+      "p95": 1205.043,
+      "max": 1961.004
+    },
+    "http": {
+      "count": 100,
+      "min": 43.6,
+      "median": 58.9855,
+      "p95": 76.897,
+      "max": 225.621
+    }
+  },
+  "scope": "Windows development observation. Fresh client to ready probe, local stdio launch included. HTTP peer prestarted on loopback. No network shaping, remote or platform qualification."
+}

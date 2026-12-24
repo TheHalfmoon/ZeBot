@@ -1,0 +1,1487 @@
+﻿{
+ "violations": [],
+ "swaps": [
+  {
+   "label": "consume window, database replaced by its exact pre-transaction state",
+   "childExit": 86,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1
+  },
+  {
+   "label": "held window, database replaced by its exact pre-transaction state (effect sent)",
+   "childExit": 86,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1
+  },
+  {
+   "label": "held window, database replaced by the state before the consume (effect reserved)",
+   "childExit": 86,
+   "continuity": "reconciliation-required",
+   "reason": "pending protected transition does not match the database",
+   "secondRestart": "reconciliation-required",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "reserved",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1
+  }
+ ],
+ "matrix": [
+  {
+   "op": "dispatch",
+   "mode": "before",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch",
+   "mode": "before",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch",
+   "mode": "before",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch",
+   "mode": "before",
+   "crashAt": 4,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch",
+   "mode": "before",
+   "crashAt": 5,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch",
+   "mode": "before",
+   "crashAt": 6,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch",
+   "mode": "before",
+   "crashAt": 7,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 6
+  },
+  {
+   "op": "dispatch",
+   "mode": "after",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch",
+   "mode": "after",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch",
+   "mode": "after",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch",
+   "mode": "after",
+   "crashAt": 4,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch",
+   "mode": "after",
+   "crashAt": 5,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch",
+   "mode": "after",
+   "crashAt": 6,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch",
+   "mode": "after",
+   "crashAt": 7,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 6
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 4,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 5,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 6,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "sent",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "sent",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 7,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "sent",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "sent",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 8,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "sent",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "sent",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 9,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "received",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "received",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "before",
+   "crashAt": 10,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 9
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 4,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 5,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "held",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 6,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "sent",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "sent",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 7,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "sent",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "sent",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 8,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "sent",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "sent",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 9,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "eff-1"
+   ],
+   "before": {
+    "effect": "received",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "received",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "dispatch-receipt",
+   "mode": "after",
+   "crashAt": 10,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 9
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": "reserved",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 4,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": "reserved",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 5,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": "reserved",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 6,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 7,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 8,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 9,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "compensate",
+   "mode": "before",
+   "crashAt": 10,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 9
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": "reserved",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 4,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": "reserved",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 5,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "settled",
+    "compensation": "reserved",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 6,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 7,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 8,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 9,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [
+    "comp-1"
+   ],
+   "before": {
+    "effect": "settled",
+    "compensation": "held",
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "settled",
+    "compensation": "held",
+    "genericDispatch": {
+     "sent": false,
+     "outcome": "unknown",
+     "error": {
+      "code": "UNKNOWN"
+     }
+    }
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 1,
+   "childSends": 1
+  },
+  {
+   "op": "compensate",
+   "mode": "after",
+   "crashAt": 10,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 9
+  },
+  {
+   "op": "revoke",
+   "mode": "before",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "revoke",
+   "mode": "before",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "revoke",
+   "mode": "before",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "cancelled",
+    "compensation": null,
+    "grantRevoked": true
+   },
+   "after": {
+    "effect": "cancelled",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "revoke",
+   "mode": "before",
+   "crashAt": 4,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 3
+  },
+  {
+   "op": "revoke",
+   "mode": "after",
+   "crashAt": 1,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "revoke",
+   "mode": "after",
+   "crashAt": 2,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "reserved",
+    "compensation": null,
+    "grantRevoked": false
+   },
+   "after": {
+    "effect": "held",
+    "compensation": null
+   },
+   "replayReportedExecuted": 1,
+   "replaySends": 1,
+   "totalSends": 1,
+   "childSends": 0
+  },
+  {
+   "op": "revoke",
+   "mode": "after",
+   "crashAt": 3,
+   "continuity": "established",
+   "reason": "",
+   "secondRestart": "established",
+   "unknown": [],
+   "before": {
+    "effect": "cancelled",
+    "compensation": null,
+    "grantRevoked": true
+   },
+   "after": {
+    "effect": "cancelled",
+    "compensation": null
+   },
+   "replayReportedExecuted": 0,
+   "replaySends": 0,
+   "totalSends": 0,
+   "childSends": 0
+  },
+  {
+   "op": "revoke",
+   "mode": "after",
+   "crashAt": 4,
+   "completedWithoutCrash": true,
+   "writesDuringOp": 3
+  }
+ ]
+}

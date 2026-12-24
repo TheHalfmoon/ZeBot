@@ -1,0 +1,12 @@
+{
+ "commit":"99c6e814a2c79cba7fbbb24e6399416b0e97c955",
+ "scope":"W01 synthetic only",
+ "firstFailure":"Entry module absent, then 9 of 10 red against unguarded disposable copy control. W01-red.txt",
+ "localParity":"ZEBOT_REQUIRE_SOURCE=1 with ZB and AD Git roots verified C17 and Addat verifier. SDK entries C58 and C59 not installed. 16 pinned-node safe_path controls matched. Independent supplemental review matched 23 Addat vectors.",
+ "review":"Independent rights review found unchecked caller metadata, workspace hooks, unbound lock edges and ambient cache. Recheck found no remaining blocker for this scope.",
+ "toolchain":"tools/intake/toolchains.json",
+ "windows":"Windows 11 x64, non-administrator, typecheck and 16 passed, 0 failed, 0 skipped. Separate store and cache, offline package flag.",
+ "linux":"Ubuntu WSL x64 clean copy. Before isolation installed reviewed lock in separate seed with --ignore-scripts --frozen-lockfile. Dedicated HOME. Under unshare --user --map-current-user --net, uid 1000, CapEff 0, lo DOWN only, no route, TCP control to 192.0.2.1 failed ENETUNREACH. Offline install reused 3, downloaded 0. Typecheck and 16 passed, 0 failed, 0 skipped.",
+ "rollback":"Disposable tests remove the staged copy, node_modules and profile. Empty cache refused, second clean install reproduced the original lock byte for byte. No prior product workspace to migrate.",
+ "limits":"CI offline flag is separate from local network isolation. P1 launch and idle start with a candidate in W02. No personal-data backend or product claim."
+}

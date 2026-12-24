@@ -1,0 +1,142 @@
+{
+  "description": "Redacted decisions from synthetic W04 cases. The transport list is recorded by the observer callback outside the policy module.",
+  "decisions": {
+    "allowed": {
+      "ok": true
+    },
+    "stolenHandle": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "forgedConnection": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "siblingBot": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "sharedName": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "changedSubject": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "expiredGrant": {
+      "ok": false,
+      "code": "EXPIRED"
+    },
+    "siblingSecret": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "selfDelegation": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "siblingDelegation": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "unheldCapability": {
+      "ok": false,
+      "code": "DENIED"
+    },
+    "message": {
+      "ok": true,
+      "reply": {
+        "runId": "run-alpha",
+        "status": "done",
+        "text": "Scoped result ready. token=[hidden]"
+      }
+    },
+    "malformed": {
+      "ok": false,
+      "code": "INVALID"
+    },
+    "revokedEpoch": {
+      "ok": false,
+      "code": "DENIED"
+    }
+  },
+  "transportCalls": [
+    "retrieve:scope-alpha",
+    "message:scope-alpha"
+  ],
+  "auditLog": [
+    {
+      "event": "retrieve",
+      "decision": "allow"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "EXPIRED"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "delegate",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "delegate",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "delegate",
+      "decision": "deny",
+      "code": "DENIED"
+    },
+    {
+      "event": "message",
+      "decision": "allow"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "INVALID"
+    },
+    {
+      "event": "revokeEpoch",
+      "decision": "allow"
+    },
+    {
+      "event": "retrieve",
+      "decision": "deny",
+      "code": "DENIED"
+    }
+  ]
+}

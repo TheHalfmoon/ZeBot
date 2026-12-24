@@ -1,0 +1,22 @@
+{
+  "order": "W13",
+  "baselineMatched": [
+    "C24",
+    "C58",
+    "C59",
+    "C62",
+    "C70"
+  ],
+  "records": [
+    {
+      "id": "N02",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/providers/discovered/remote.ts",
+      "symbol": "createDiscoveredTransport",
+      "expected": "fe76e355dd57c3829c589ab36b4099d879dc3bd0",
+      "actual": "fe76e355dd57c3829c589ab36b4099d879dc3bd0"
+    }
+  ],
+  "unavailable": [],
+  "live": 0
+}

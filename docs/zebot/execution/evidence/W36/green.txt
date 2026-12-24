@@ -1,0 +1,18 @@
+✔ P8 W36 100 simultaneous synthetic reservations across four issuer sandbox connections (816.0992ms)
+ℹ {"offers":100,"batchSize":25,"p50Ms":42.6105,"p95Ms":72.2272,"budgetMs":150,"withinBudget":true,"batchMs":[42.6105,61.2247,72.2272,13.4935],"holds":35,"charges":0}
+✔ P8 W36 uncertain acknowledgement before issuer receipt survives restart (127.1219ms)
+ℹ {"fault":"before","flagMs":3.6817,"budgetMs":5000,"withinBudget":true}
+✔ P8 W36 uncertain acknowledgement after issuer receipt survives restart (218.6578ms)
+ℹ {"fault":"after","flagMs":36.4285,"budgetMs":5000,"withinBudget":true}
+✔ PL03 PL04 PX03 R08 owner confirmation, seller, fee and reset boundaries (368.2033ms)
+✔ AW36 X13 PL23 settlement and one independently accessible ticket required (258.4376ms)
+✔ AW36 expired challenge and late issuer settlement never permit duplicate purchase (106.7737ms)
+✔ T10 AV3-05 Q05 original 32500 lost reply, late charge without ticket, zero reorders (188.4962ms)
+✔ PL14–23 freeze and revoke, late capture, dispute, partial refund and daily reconciliation (234.0855ms)
+✔ PL18 premature refund cannot be revived by later request, previously observed=true (163.0029ms)
+✔ PL18 premature refund cannot be revived by later request, previously observed=false (160.0215ms)
+✔ Q11 two independent issuers with event e25 each post exactly once (235.5001ms)
+✔ Q28 full overcapture persists through replay and freezes reservations (168.5925ms)
+✔ R08 unmatched issuer charge remains visible without posting to another order (213.9798ms)
+✔ X13 matching witnesses for another order and a substituted seller never prove booking (313.2386ms)
+✔ Q29 one instrument across workspaces and aliases permits one competing reservation (390.5773ms)

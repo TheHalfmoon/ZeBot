@@ -1,0 +1,279 @@
+﻿{
+  "R3-double-failure": {
+    "bothReopensFail": {
+      "restored": {
+        "threw": "injected reopen failure 2"
+      },
+      "continuity": {
+        "state": "reconciliation-required",
+        "reason": "restoration failed and the database could not be reopened",
+        "dispatchAllowed": false,
+        "reconciliationRequired": true,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      },
+      "counts": {
+        "threw": "database is not open"
+      },
+      "filesAfterFailure": [
+        "owner.sqlite.previous-ca9685f7-2430-4c79-9c50-e94a5298155a.sqlite",
+        "owner.sqlite.restore-state.json"
+      ],
+      "dispatchAfterFailure": {
+        "threw": "database is not open"
+      },
+      "submitAfterFailure": {
+        "threw": "database is not open"
+      },
+      "sendsAfterFailure": [],
+      "newProcessWhileOpen": "{\"opened\":false,\"threw\":\"another owner already holds this profile\"}",
+      "close": "closed",
+      "newProcessAfterClose": "{\"opened\":true,\"continuity\":\"reconciliation-required\",\"reason\":\"restoration was interrupted; forward reconciliation required\",\"inbox\":2}",
+      "filesAfterNextStart": [],
+      "witnessMarker": true,
+      "sameProcessAfterClose": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "effects": []
+      },
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "effects": []
+      }
+    },
+    "copyBackFailsAfterReopenFailure": {
+      "restored": {
+        "threw": "injected copy-back failure"
+      },
+      "continuity": {
+        "state": "reconciliation-required",
+        "reason": "restoration failed and the database could not be reopened",
+        "dispatchAllowed": false,
+        "reconciliationRequired": true,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      },
+      "counts": {
+        "threw": "database is not open"
+      },
+      "filesAfterFailure": [
+        "owner.sqlite.previous-6554646b-61bc-4e7c-b912-6b5271b403eb.sqlite",
+        "owner.sqlite.restore-state.json"
+      ],
+      "dispatchAfterFailure": {
+        "threw": "database is not open"
+      },
+      "submitAfterFailure": {
+        "threw": "database is not open"
+      },
+      "sendsAfterFailure": [],
+      "newProcessWhileOpen": "{\"opened\":false,\"threw\":\"another owner already holds this profile\"}",
+      "close": "closed",
+      "newProcessAfterClose": "{\"opened\":true,\"continuity\":\"reconciliation-required\",\"reason\":\"restoration was interrupted; forward reconciliation required\",\"inbox\":1}",
+      "filesAfterNextStart": [],
+      "witnessMarker": true,
+      "sameProcessAfterClose": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "effects": []
+      },
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 1,
+        "effects": []
+      }
+    },
+    "tornReplacementThenCopyBackFails": {
+      "restored": {
+        "threw": "injected copy-back failure"
+      },
+      "continuity": {
+        "state": "reconciliation-required",
+        "reason": "restoration failed and the database could not be reopened",
+        "dispatchAllowed": false,
+        "reconciliationRequired": true,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      },
+      "counts": {
+        "threw": "database is not open"
+      },
+      "filesAfterFailure": [
+        "owner.sqlite.previous-43b0b5cc-3bb1-4444-aa48-2e35c1b544df.sqlite",
+        "owner.sqlite.restore-state.json"
+      ],
+      "dispatchAfterFailure": {
+        "threw": "database is not open"
+      },
+      "submitAfterFailure": {
+        "threw": "database is not open"
+      },
+      "sendsAfterFailure": [],
+      "newProcessWhileOpen": "{\"opened\":false,\"threw\":\"another owner already holds this profile\"}",
+      "close": "closed",
+      "newProcessAfterClose": "{\"opened\":true,\"continuity\":\"reconciliation-required\",\"reason\":\"restoration was interrupted; forward reconciliation required\",\"inbox\":2}",
+      "filesAfterNextStart": [],
+      "witnessMarker": true,
+      "sameProcessAfterClose": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "effects": []
+      },
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "restoration was interrupted; forward reconciliation required",
+        "inbox": 2,
+        "effects": []
+      }
+    },
+    "previousCopyFailsThenReopenFails": {
+      "restored": {
+        "threw": "injected reopen failure 1"
+      },
+      "continuity": {
+        "state": "reconciliation-required",
+        "reason": "restoration failed and the database could not be reopened",
+        "dispatchAllowed": false,
+        "reconciliationRequired": true,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      },
+      "counts": {
+        "threw": "database is not open"
+      },
+      "filesAfterFailure": [],
+      "dispatchAfterFailure": {
+        "threw": "database is not open"
+      },
+      "submitAfterFailure": {
+        "threw": "database is not open"
+      },
+      "sendsAfterFailure": [],
+      "newProcessWhileOpen": "{\"opened\":false,\"threw\":\"another owner already holds this profile\"}",
+      "close": "closed",
+      "newProcessAfterClose": "{\"opened\":true,\"continuity\":\"established\",\"reason\":\"\",\"inbox\":2}",
+      "filesAfterNextStart": [],
+      "witnessMarker": false,
+      "sameProcessAfterClose": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "laterRestart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      }
+    },
+    "previousCopyFailsReopenSucceeds": {
+      "restored": {
+        "threw": "injected previous copy failure"
+      },
+      "continuity": {
+        "state": "established",
+        "reason": "",
+        "dispatchAllowed": true,
+        "reconciliationRequired": false,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      },
+      "counts": {
+        "inbox": 2,
+        "runs": 2,
+        "events": 2,
+        "commands": 2,
+        "effects": 0,
+        "outbox": 0,
+        "receipts": 0
+      },
+      "filesAfterFailure": [],
+      "dispatchAfterFailure": {
+        "sent": false,
+        "outcome": "missing",
+        "error": {
+          "code": "INVALID"
+        }
+      },
+      "submitAfterFailure": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "admission stopped"
+        }
+      },
+      "sendsAfterFailure": [],
+      "newProcessWhileOpen": "{\"opened\":false,\"threw\":\"another owner already holds this profile\"}",
+      "close": "closed",
+      "newProcessAfterClose": "{\"opened\":true,\"continuity\":\"established\",\"reason\":\"\",\"inbox\":2}",
+      "filesAfterNextStart": [],
+      "witnessMarker": false,
+      "sameProcessAfterClose": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "laterRestart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      }
+    },
+    "previousCopyTornThenReopenFails": {
+      "restored": {
+        "threw": "injected reopen failure 1"
+      },
+      "continuity": {
+        "state": "reconciliation-required",
+        "reason": "restoration failed and the database could not be reopened",
+        "dispatchAllowed": false,
+        "reconciliationRequired": true,
+        "protectedBy": "synthetic witness outside the database directory; W46 rollback-resistant witness pending"
+      },
+      "counts": {
+        "threw": "database is not open"
+      },
+      "filesAfterFailure": [],
+      "dispatchAfterFailure": {
+        "threw": "database is not open"
+      },
+      "submitAfterFailure": {
+        "threw": "database is not open"
+      },
+      "sendsAfterFailure": [],
+      "newProcessWhileOpen": "{\"opened\":false,\"threw\":\"another owner already holds this profile\"}",
+      "close": "closed",
+      "newProcessAfterClose": "{\"opened\":true,\"continuity\":\"established\",\"reason\":\"\",\"inbox\":2}",
+      "filesAfterNextStart": [],
+      "witnessMarker": false,
+      "sameProcessAfterClose": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      },
+      "laterRestart": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 2,
+        "effects": []
+      }
+    }
+  }
+}

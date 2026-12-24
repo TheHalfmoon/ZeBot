@@ -1,0 +1,5 @@
+# Windows 0.14.44-dev
+
+Detached a36a509a on Node 26.12.1, pnpm 12.14.0. Restore the pinned SDK stage and source variables per [source recovery](../SOURCE-RECOVERY.md). Run pnpm install --offline --frozen-lockfile --ignore-scripts, node tools/intake/index.ts check --offline, node node_modules/typescript/bin/tsc --noEmit, node tools/intake/compose.ts --check and node --test --test-concurrency=1 "acceptance/*.test.mjs". [549 passed](windows.txt) with no skips. [CI](https://github.com/TheHalfmoon/ZeBot/actions/runs/51573577288) succeeded. Three W02 failures at d7ea0346 led to the exact two empty importer exclusions. Original historical digest unchanged.
+
+Run python -I tools/portable/build.py then python -I tools/portable/chat.py PACKAGE with --accounts and again with --follow-ups. Verified 2,433 files. The [isolated account journey](chat-accounts.json) retained 30 held and 32 settled units after disconnect. [Task save](chat-task-save.json) and [restart](chat-task-resume.json) passed. The package includes the W11 reservation change. W18 and W31 are separate synthetic services. Their tests do not establish shipping UI or live access.

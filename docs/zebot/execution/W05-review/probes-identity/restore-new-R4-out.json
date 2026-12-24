@@ -1,0 +1,53 @@
+﻿{
+  "R4-success": {
+    "olderSnapshot": {
+      "restored": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "inProcess": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 1
+      },
+      "files": [],
+      "witnessMarker": false,
+      "reopen": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 1,
+        "effects": []
+      },
+      "reopenAgain": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 1,
+        "effects": []
+      }
+    },
+    "sameAuthoritySnapshot": {
+      "restored": {
+        "ok": true,
+        "retainedUncertainKeys": [],
+        "continuity": "reconciliation-required"
+      },
+      "inProcess": {
+        "continuity": "reconciliation-required",
+        "reason": "snapshot restored; forward reconciliation required",
+        "inbox": 1
+      },
+      "files": [],
+      "witnessMarker": false,
+      "reopen": {
+        "opened": true,
+        "continuity": "established",
+        "reason": "",
+        "inbox": 1,
+        "effects": []
+      }
+    }
+  }
+}

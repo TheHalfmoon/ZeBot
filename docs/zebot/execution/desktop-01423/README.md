@@ -1,0 +1,7 @@
+# Windows 0.14.23 development evidence
+
+Revision c9b10ae05cbf1017311a5b99da78c469dd4c0bd0 passed the packaged local report workflow, verification of 2,424 files and five chat launches under a disposable profile. See the [first launch](chat-first.json), [reopen](chat-reopen.json), [connections](chat-connections.json), [deletion](chat-deleted.json) and [resumption](chat-resume.json). Reproduce with the [portable tools](../../../../tools/portable/README.md). [GitHub intake](https://github.com/TheHalfmoon/ZeBot/actions/runs/51547636440) passed.
+
+The [prior answer](../desktop-01422/chat-reopen-answer.png) lost a digit. The [new answer](chat-reopen-answer.png) and its quoted source both contain the fresh code 872703. The packaged test now requires exact agreement. [Nine controller and document checks](quote.txt) include the original 991191 case, leading zeros, Arabic digits, ambiguous labels and context isolation.
+
+The owner reuses W30 document quotes and the W06 local-only response path. A narrowly phrased question about a unique numeric identifier in a single quoted document can be answered without inference. The renderer shows the precise source line from the message. This does not authenticate the file or attest to the truth of that line. More general questions still rely on the selected model. Independent review found whitespace ambiguity and a passage-ranking problem. Exact lookups now normalize label spacing and explicitly retain the matched line.

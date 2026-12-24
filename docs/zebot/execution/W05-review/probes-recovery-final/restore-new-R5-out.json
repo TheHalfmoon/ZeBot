@@ -1,0 +1,94 @@
+﻿{
+  "R5-no-readable-previous": {
+    "olderCompatibleBackup": {
+      "childExit": 86,
+      "filesBeforeStart": [
+        "owner.sqlite.previous-ab9a6c47-12dc-4367-8a71-2a2c5d2847e7.sqlite",
+        "owner.sqlite.restore-b226b5f9-479d-4f18-9c90-467ad3d03ddd.sqlite",
+        "owner.sqlite.restore-b226b5f9-479d-4f18-9c90-467ad3d03ddd.sqlite-shm",
+        "owner.sqlite.restore-b226b5f9-479d-4f18-9c90-467ad3d03ddd.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "start": {
+        "opened": false,
+        "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+      },
+      "filesAfterStart": [
+        "owner.sqlite.previous-ab9a6c47-12dc-4367-8a71-2a2c5d2847e7.sqlite",
+        "owner.sqlite.previous-ab9a6c47-12dc-4367-8a71-2a2c5d2847e7.sqlite-shm",
+        "owner.sqlite.previous-ab9a6c47-12dc-4367-8a71-2a2c5d2847e7.sqlite-wal",
+        "owner.sqlite.restore-b226b5f9-479d-4f18-9c90-467ad3d03ddd.sqlite",
+        "owner.sqlite.restore-b226b5f9-479d-4f18-9c90-467ad3d03ddd.sqlite-shm",
+        "owner.sqlite.restore-b226b5f9-479d-4f18-9c90-467ad3d03ddd.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "witnessMarkerAfterStart": false,
+      "secondStart": {
+        "opened": false,
+        "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+      },
+      "afterDocumentedHandRecovery": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 1,
+        "effects": []
+      },
+      "filesAfterHandRecovery": [],
+      "witnessMarkerAfterHandRecovery": false,
+      "laterRestart": {
+        "opened": true,
+        "continuity": "reconciliation-required",
+        "reason": "database was restored from an older snapshot",
+        "inbox": 1,
+        "effects": []
+      },
+      "sends": [
+        "eff-1:1",
+        "eff-2:1"
+      ]
+    },
+    "otherWorkspaceBackup": {
+      "childExit": 86,
+      "filesBeforeStart": [
+        "owner.sqlite.previous-46fd83c4-f965-407c-a20b-53c673b0eb08.sqlite",
+        "owner.sqlite.restore-f1e3b2ef-bb67-46e7-a324-86479237a25c.sqlite",
+        "owner.sqlite.restore-f1e3b2ef-bb67-46e7-a324-86479237a25c.sqlite-shm",
+        "owner.sqlite.restore-f1e3b2ef-bb67-46e7-a324-86479237a25c.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "start": {
+        "opened": false,
+        "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+      },
+      "filesAfterStart": [
+        "owner.sqlite.previous-46fd83c4-f965-407c-a20b-53c673b0eb08.sqlite",
+        "owner.sqlite.previous-46fd83c4-f965-407c-a20b-53c673b0eb08.sqlite-shm",
+        "owner.sqlite.previous-46fd83c4-f965-407c-a20b-53c673b0eb08.sqlite-wal",
+        "owner.sqlite.restore-f1e3b2ef-bb67-46e7-a324-86479237a25c.sqlite",
+        "owner.sqlite.restore-f1e3b2ef-bb67-46e7-a324-86479237a25c.sqlite-shm",
+        "owner.sqlite.restore-f1e3b2ef-bb67-46e7-a324-86479237a25c.sqlite-wal",
+        "owner.sqlite.restore-state.json"
+      ],
+      "witnessMarkerAfterStart": false,
+      "secondStart": {
+        "opened": false,
+        "threw": "interrupted restoration left the database unreadable and no readable previous copy exists; operator recovery is required"
+      },
+      "afterDocumentedHandRecovery": {
+        "opened": false,
+        "threw": "database belongs to a different workspace"
+      },
+      "filesAfterHandRecovery": [],
+      "witnessMarkerAfterHandRecovery": false,
+      "laterRestart": {
+        "opened": false,
+        "threw": "database belongs to a different workspace"
+      },
+      "sends": [
+        "eff-1:1",
+        "eff-2:1"
+      ]
+    }
+  }
+}

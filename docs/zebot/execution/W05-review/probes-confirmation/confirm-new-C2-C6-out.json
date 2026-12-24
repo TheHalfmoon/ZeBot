@@ -1,0 +1,307 @@
+{
+  "C2-compensate-continuity-lost": {
+    "beforeCompensate": {
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false
+      },
+      "sends": 0,
+      "compensation": null,
+      "approvalUsedBy": null,
+      "decisions": 0,
+      "afterWitnessRestored": {
+        "continuity": "established",
+        "compensate": {
+          "ok": true,
+          "executed": true,
+          "duplicate": false,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        },
+        "sends": 1
+      }
+    },
+    "betweenReservationAndDispatch": {
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false,
+        "duplicate": false,
+        "compensation": "comp-1",
+        "outcome": "reconciliation-required"
+      },
+      "retry": {
+        "ok": false,
+        "error": {
+          "code": "UNAVAILABLE",
+          "recovery": "reconciliation required"
+        },
+        "executed": false,
+        "duplicate": true,
+        "compensation": "comp-1"
+      },
+      "viaDispatch": {
+        "sent": false,
+        "outcome": "reconciliation-required",
+        "error": {
+          "code": "UNAVAILABLE"
+        }
+      },
+      "sends": 0,
+      "compensation": "reserved",
+      "approvalUsedBy": "comp-1",
+      "afterWitnessRestored": {
+        "continuity": "established",
+        "resume": {
+          "ok": true,
+          "executed": true,
+          "duplicate": true,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        },
+        "sends": 1,
+        "replay": {
+          "ok": true,
+          "executed": false,
+          "duplicate": true,
+          "compensation": "comp-1",
+          "outcome": "unknown"
+        },
+        "sendsAfterReplay": 1
+      }
+    }
+  },
+  "C3-compose-import-side-effects": {
+    "tcpListen": {
+      "exit": 1,
+      "ms": 404,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "httpListen": {
+      "exit": 1,
+      "ms": 323,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "outboundConnect": {
+      "exit": 1,
+      "ms": 291,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"TCPWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "udpBind": {
+      "exit": 1,
+      "ms": 298,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:events:505\r\n    throw er; // Unhandled 'error' event\r\n    ^\r\n\r\nError: bind ERR_ACCESS_DENIED Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at node:dgr"
+      ],
+      "markerWritten": false
+    },
+    "refInterval": {
+      "exit": 1,
+      "ms": 319,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "unrefInterval": {
+      "exit": 1,
+      "ms": 364,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredListenUnrefTimer": {
+      "exit": 1,
+      "ms": 260,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"Timeout\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "deferredIntervalImmediateChain": {
+      "exit": 0,
+      "ms": 319,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "deferredListenImmediateChain": {
+      "exit": 0,
+      "ms": 309,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "deferredListenPromiseChain": {
+      "exit": 1,
+      "ms": 378,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:net:2324\r\n      err = handle.bind6(address, port, flags);\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-net to manage permissions.\r\n    at createServe"
+      ],
+      "markerWritten": false
+    },
+    "fsWatch": {
+      "exit": 0,
+      "ms": 320,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "fsWatchFile": {
+      "exit": 0,
+      "ms": 328,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    },
+    "sigintHandler": {
+      "exit": 1,
+      "ms": 296,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[\"SIGNALWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "exitHandler": {
+      "exit": 1,
+      "ms": 268,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":1,\"resources\":[],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "stdinResume": {
+      "exit": 1,
+      "ms": 281,
+      "rejected": true,
+      "failures": [
+        "importing the composition started resources: {\"listeners\":0,\"resources\":[\"PIPEWRAP\",\"PIPEWRAP\"],\"loaded\":[\"feature_contracts\",\"feature_policy\"]}"
+      ],
+      "markerWritten": false
+    },
+    "childProcess": {
+      "exit": 1,
+      "ms": 281,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/child_process:437\r\n  const err = this._handle.spawn(\r\n                           ^\r\n\r\nError: Access to this API has been restricted. Use --allow-child-process to manage permission"
+      ],
+      "markerWritten": false
+    },
+    "worker": {
+      "exit": 1,
+      "ms": 315,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:internal/worker:284\r\n    this[kHandle] = new WorkerImpl(url,\r\n                    ^\r\n\r\nError: Access to this API has been restricted. Use --allow-worker to manage permissions.\r\n    at new "
+      ],
+      "markerWritten": false
+    },
+    "writesFile": {
+      "exit": 1,
+      "ms": 311,
+      "rejected": true,
+      "failures": [
+        "composition import failed: node:fs:3028\r\n    return binding.writeFileUtf8(\r\n                   ^\r\n\r\nError: Access to this API has been restricted. Use --allow-fs-write to manage permissions.\r\n    at writeFileSync (node:f"
+      ],
+      "markerWritten": false
+    },
+    "busyLoop": {
+      "exit": 1,
+      "ms": 15141,
+      "rejected": true,
+      "failures": [
+        "composition import did not finish within 15 seconds; it may have started a service"
+      ],
+      "markerWritten": false
+    },
+    "topLevelAwaitForever": {
+      "exit": 1,
+      "ms": 377,
+      "rejected": true,
+      "failures": [
+        "composition import failed: Warning: Detected unsettled top-level await at file:///C:/Users/Shehr/AppData/Local/Temp/w05-cc-topLevelAwai-jZ3j86/[eval1]:10\r\n    const module = await import(\"file:///C:/Users/Shehr/AppData/L"
+      ],
+      "markerWritten": false
+    },
+    "noSideEffect": {
+      "exit": 0,
+      "ms": 306,
+      "rejected": false,
+      "failures": [],
+      "markerWritten": false
+    }
+  },
+  "C4-witness-wal": {
+    "persistentJournalMode": "wal",
+    "commits": 8,
+    "anyRollbackJournalAtCommit": false,
+    "walPresentAtEveryCommit": true,
+    "filesWhileOpen": [
+      "authority-witness.sqlite",
+      "authority-witness.sqlite-wal",
+      "authority-witness.sqlite-shm",
+      "authority-witness.key"
+    ],
+    "filesAfterClose": [
+      "authority-witness.sqlite",
+      "authority-witness.key"
+    ]
+  },
+  "C5-lost-witness-write-wal": {
+    "continuity": "reconciliation-required",
+    "reason": "protected authority state does not match the database",
+    "redispatch": {
+      "sent": false,
+      "outcome": "unknown",
+      "error": {
+        "code": "UNKNOWN"
+      }
+    },
+    "sends": 1
+  },
+  "C6-refusal-codes": {
+    "first": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "second": {
+      "sent": false,
+      "outcome": "reconciliation-required",
+      "error": {
+        "code": "UNAVAILABLE"
+      }
+    },
+    "sends": 0
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "seed": 1926789844,
+  "started": "2026-12-24T11:19:38.270Z",
+  "node": "v26.12.1",
+  "os": "win32",
+  "release": "10.0.26300",
+  "arch": "x64",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "memory": 16888094720,
+  "samples": [
+    {
+      "kind": "http",
+      "ms": 1175.429
+    },
+    {
+      "kind": "http",
+      "ms": 997.96
+    },
+    {
+      "kind": "http",
+      "ms": 1028.183
+    },
+    {
+      "kind": "http",
+      "ms": 1265.477
+    },
+    {
+      "kind": "http",
+      "ms": 994.014
+    },
+    {
+      "kind": "http",
+      "ms": 1031.825
+    },
+    {
+      "kind": "http",
+      "ms": 996.83
+    },
+    {
+      "kind": "http",
+      "ms": 996.633
+    },
+    {
+      "kind": "http",
+      "ms": 1065.783
+    },
+    {
+      "kind": "http",
+      "ms": 1012.064
+    },
+    {
+      "kind": "http",
+      "ms": 1011.942
+    },
+    {
+      "kind": "http",
+      "ms": 996.436
+    },
+    {
+      "kind": "http",
+      "ms": 982.282
+    },
+    {
+      "kind": "http",
+      "ms": 1031.803
+    },
+    {
+      "kind": "http",
+      "ms": 963.26
+    },
+    {
+      "kind": "http",
+      "ms": 1016.309
+    },
+    {
+      "kind": "http",
+      "ms": 1227.386
+    },
+    {
+      "kind": "http",
+      "ms": 1017.737
+    },
+    {
+      "kind": "http",
+      "ms": 1008.715
+    },
+    {
+      "kind": "http",
+      "ms": 1027.892
+    },
+    {
+      "kind": "http",
+      "ms": 996.062
+    },
+    {
+      "kind": "http",
+      "ms": 993.448
+    },
+    {
+      "kind": "http",
+      "ms": 949.696
+    },
+    {
+      "kind": "http",
+      "ms": 962.914
+    },
+    {
+      "kind": "http",
+      "ms": 1183.627
+    },
+    {
+      "kind": "http",
+      "ms": 1016.015
+    },
+    {
+      "kind": "http",
+      "ms": 993.499
+    },
+    {
+      "kind": "http",
+      "ms": 1148.259
+    },
+    {
+      "kind": "http",
+      "ms": 999.775
+    },
+    {
+      "kind": "http",
+      "ms": 1030.427
+    },
+    {
+      "kind": "http",
+      "ms": 979.378
+    },
+    {
+      "kind": "http",
+      "ms": 980.658
+    },
+    {
+      "kind": "http",
+      "ms": 998.784
+    },
+    {
+      "kind": "http",
+      "ms": 1181.153
+    },
+    {
+      "kind": "http",
+      "ms": 1014.13
+    },
+    {
+      "kind": "http",
+      "ms": 1031.64
+    },
+    {
+      "kind": "http",
+      "ms": 1058.513
+    },
+    {
+      "kind": "http",
+      "ms": 1011.269
+    },
+    {
+      "kind": "http",
+      "ms": 1021.152
+    },
+    {
+      "kind": "http",
+      "ms": 982.319
+    },
+    {
+      "kind": "http",
+      "ms": 1045.29
+    },
+    {
+      "kind": "http",
+      "ms": 979.206
+    },
+    {
+      "kind": "http",
+      "ms": 998.784
+    },
+    {
+      "kind": "http",
+      "ms": 1045.809
+    },
+    {
+      "kind": "http",
+      "ms": 985.546
+    },
+    {
+      "kind": "http",
+      "ms": 1175.65
+    },
+    {
+      "kind": "http",
+      "ms": 1011.535
+    },
+    {
+      "kind": "http",
+      "ms": 951.581
+    },
+    {
+      "kind": "http",
+      "ms": 997.708
+    },
+    {
+      "kind": "http",
+      "ms": 1009.315
+    },
+    {
+      "kind": "http",
+      "ms": 989.502
+    },
+    {
+      "kind": "http",
+      "ms": 1196.279
+    },
+    {
+      "kind": "http",
+      "ms": 963.071
+    },
+    {
+      "kind": "http",
+      "ms": 1013.666
+    },
+    {
+      "kind": "http",
+      "ms": 982.029
+    },
+    {
+      "kind": "http",
+      "ms": 974.069
+    },
+    {
+      "kind": "http",
+      "ms": 983.88
+    },
+    {
+      "kind": "http",
+      "ms": 980.949
+    },
+    {
+      "kind": "http",
+      "ms": 997.834
+    },
+    {
+      "kind": "http",
+      "ms": 982.441
+    },
+    {
+      "kind": "http",
+      "ms": 1030.446
+    },
+    {
+      "kind": "http",
+      "ms": 961.088
+    },
+    {
+      "kind": "http",
+      "ms": 984.979
+    },
+    {
+      "kind": "http",
+      "ms": 980.963
+    },
+    {
+      "kind": "http",
+      "ms": 958.669
+    },
+    {
+      "kind": "http",
+      "ms": 982.019
+    },
+    {
+      "kind": "http",
+      "ms": 1197.759
+    },
+    {
+      "kind": "http",
+      "ms": 980.922
+    },
+    {
+      "kind": "http",
+      "ms": 966.192
+    },
+    {
+      "kind": "http",
+      "ms": 1205.701
+    },
+    {
+      "kind": "http",
+      "ms": 966.284
+    },
+    {
+      "kind": "http",
+      "ms": 995.512
+    },
+    {
+      "kind": "http",
+      "ms": 982.673
+    },
+    {
+      "kind": "http",
+      "ms": 1000.721
+    },
+    {
+      "kind": "http",
+      "ms": 1013.638
+    },
+    {
+      "kind": "http",
+      "ms": 997.408
+    },
+    {
+      "kind": "http",
+      "ms": 996.86
+    },
+    {
+      "kind": "http",
+      "ms": 1014.648
+    },
+    {
+      "kind": "http",
+      "ms": 980.099
+    },
+    {
+      "kind": "http",
+      "ms": 1161.334
+    },
+    {
+      "kind": "http",
+      "ms": 983.857
+    },
+    {
+      "kind": "http",
+      "ms": 1020.423
+    },
+    {
+      "kind": "http",
+      "ms": 1001.654
+    },
+    {
+      "kind": "http",
+      "ms": 1007.424
+    },
+    {
+      "kind": "http",
+      "ms": 966.618
+    },
+    {
+      "kind": "http",
+      "ms": 1031.115
+    },
+    {
+      "kind": "http",
+      "ms": 1017.024
+    },
+    {
+      "kind": "http",
+      "ms": 977.678
+    },
+    {
+      "kind": "http",
+      "ms": 1015.608
+    },
+    {
+      "kind": "http",
+      "ms": 1029.365
+    },
+    {
+      "kind": "http",
+      "ms": 980.215
+    },
+    {
+      "kind": "http",
+      "ms": 993.771
+    },
+    {
+      "kind": "http",
+      "ms": 1006.668
+    },
+    {
+      "kind": "http",
+      "ms": 987.886
+    },
+    {
+      "kind": "http",
+      "ms": 997.532
+    },
+    {
+      "kind": "http",
+      "ms": 1044.701
+    },
+    {
+      "kind": "http",
+      "ms": 1052.747
+    },
+    {
+      "kind": "http",
+      "ms": 1132.435
+    },
+    {
+      "kind": "http",
+      "ms": 1039.755
+    },
+    {
+      "kind": "http",
+      "ms": 1215.982
+    }
+  ],
+  "summary": {
+    "http": {
+      "count": 100,
+      "min": 949.696,
+      "median": 1000.248,
+      "p95": 1196.279,
+      "max": 1265.477
+    }
+  },
+  "network": {
+    "rtt": 80,
+    "retransmit": 200,
+    "requests": 1200,
+    "delayed": 12
+  },
+  "scope": "Loopback synthetic RTT and request retransmission latency only. Excludes physical packet loss and live services."
+}

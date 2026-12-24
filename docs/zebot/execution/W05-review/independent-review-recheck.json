@@ -1,0 +1,194 @@
+{
+  "order": "W05",
+  "title": "Durable owner and journal",
+  "gate": "recovery",
+  "review": "recheck after the final independent review",
+  "decision": "fail",
+  "reviewer": "Separate Cursor review subagent (Claude Opus), independent review session",
+  "independent": true,
+  "date": "2026-12-21",
+  "branch": "codex/zebot-engineering",
+  "baseCommit": "6c076a06075228f577417c524099b4ef3f4d1744",
+  "treeState": "uncommitted W05 changes, including the changes listed in W05.md under 'Changes after the final independent review'",
+  "decisionReasons": [
+    "W05-R33 (high): a compensation left reserved is sent by the generic dispatch() path, which skips the original-grant check and the permit bound; the probe sent it after the original grant was revoked and with a permit 1,500 ms beyond grant expiry.",
+    "W05-R34 (medium): W05.md states that a compensation call is refused when continuity is lost during it, leaving the effect unchanged; compensate() returns ok true and executed true, consumes the approval and leaves the compensation reserved. A documented fix does not hold."
+  ],
+  "toolchain": {
+    "node": "v26.12.1",
+    "pnpm": "12.14.0",
+    "python": "3.14.7",
+    "strictSourceEnvironment": true,
+    "ZEBOT_REQUIRE_SOURCE": "1"
+  },
+  "commands": [
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts", "exit": 0, "result": "lockfile up to date"},
+    {"command": "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile", "exit": 0, "result": "lockfile up to date"},
+    {"command": "pnpm exec tsc --noEmit", "exit": 0, "result": "no errors"},
+    {"command": "node --test acceptance/W05.test.mjs", "exit": 0, "result": "38 tests, 38 pass, 0 fail, 0 skipped"},
+    {"command": "node --test \"acceptance/*.test.mjs\"", "exit": 0, "result": "112 tests, 112 pass, 0 fail, 0 skipped"},
+    {"command": "node tools/intake/parity.ts --order W01..W05 --offline", "exit": 1, "result": "unsupported parity scope; each order run separately"},
+    {"command": "node tools/intake/parity.ts --order W01 --offline", "exit": 0, "result": "matched, nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W02 --offline", "exit": 0, "result": "matched, nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W03 --offline", "exit": 0, "result": "matched, nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W04 --offline", "exit": 0, "result": "matched, nothing unavailable"},
+    {"command": "node tools/intake/parity.ts --order W05 --offline", "exit": 0, "result": "C14, C15, C16, C18, C35, C75 matched with AD and ZB pins; nothing unavailable"},
+    {"command": "node tools/intake/index.ts check --offline", "exit": 0, "result": "synthetic profile, 5 packages, closure 4"},
+    {"command": "python -I docs/zebot/execution/check-recovery.py", "exit": 0, "result": "1080 current cases across 6 runs. Physical P1 pending."},
+    {"command": "node tools/intake/compose.ts --check", "exit": 0, "result": "4 checks: regenerated imports, pinned digest, byte equality, child-process import"},
+    {"command": "node tools/intake/compose.ts --check --seed changed-allowlist", "exit": 1, "result": "ineligible feature @zebot/policy"},
+    {"command": "node tools/intake/compose.ts --check --seed cycle", "exit": 1, "result": "cyclic dependency @zebot/contracts"},
+    {"command": "node tools/intake/compose.ts --check --seed stale-output", "exit": 1, "result": "digest mismatch and regenerated-bytes mismatch"},
+    {"command": "node tools/intake/compose.ts --check --seed unknown-seed", "exit": 1, "result": "unknown seed (exit 1, not 2)"},
+    {"command": "node tools/intake/compose.ts", "exit": 2, "result": "usage"},
+    {"command": "node tools/intake/compose.ts --check --bogus", "exit": 2, "result": "unsupported arguments"},
+    {"command": "node tools/intake/compose.ts --bogus", "exit": 2, "result": "usage"},
+    {"command": "Get-FileHash pnpm-lock.yaml / features.generated.ts", "exit": 0, "result": "c05e5cb9...e9ec matches profile.json; 92c94278...0078 matches composition.sha256"},
+    {"command": "git status --short", "exit": 0, "result": "unchanged apart from the new review files"}
+  ],
+  "probeRuns": [
+    {"command": "node docs/zebot/execution/W05-review/probes-recheck/probes-recheck.mjs .", "exit": 0, "output": "probes-recheck-out.json"},
+    {"command": "node docs/zebot/execution/W05-review/probes-recheck/followup-recheck.mjs .", "exit": 0, "output": "followup-recheck-out.json"},
+    {"command": "node docs/zebot/execution/W05-review/probes-recheck/commit-window-recheck.mjs .", "exit": 0, "output": "commit-window-recheck-out.json"},
+    {"command": "node docs/zebot/execution/W05-review/probes-recheck/midsession-recheck.mjs .", "exit": 0, "output": "midsession-recheck-out.json"},
+    {"command": "node docs/zebot/execution/W05-review/probes-recheck/final-recheck.mjs .", "exit": 0, "output": "final-recheck-out.json"},
+    {"command": "node docs/zebot/execution/W05-review/probes-recheck/recheck-new.mjs .", "exit": 0, "output": "recheck-new-out.json"},
+    {"command": "node docs/zebot/execution/W05-review/probes-recheck/crash-matrix.mjs .", "exit": 0, "output": "crash-matrix-out.json", "result": "54 crash points, 0 quarantined, 0 not established after a second restart, maximum 1 send, 0 violations; 6 compensate points leave comp-1 reserved; window swaps: 2 established, 1 reconciliation-required, 1 send each"}
+  ],
+  "claimedChanges": {
+    "W05-R26": {"status": "resolved", "evidence": "N1 (before-commit, after-database-commit and after-commit all established, also after a second restart), Q1, Q2, crash matrix 0 of 54 quarantined"},
+    "W05-R27": {"status": "resolved for the composition checks", "residual": ["W05-R35", "W05-R36"], "evidence": "commands; N3 rejects a stale generated file, narrowed allowlist, cycle, unverified feature, generated file and digest changed together, missing file and missing composition entry in a temporary tree"},
+    "W05-R28": {"status": "resolved", "evidence": "Q4 epoch 8 kept after restart; N11 repeated calls return one gate"},
+    "W05-R29": {"status": "resolved", "evidence": "Q3, N10: CONFLICT for reserved, held, received and settled keys"},
+    "W05-R30": {"status": "resolved for dispatch; not resolved for compensation", "residual": ["W05-R34", "W05-R33"], "evidence": "midsession-recheck (refused, reserved, held, 0 sends); N5"},
+    "W05-R31": {"status": "partly resolved", "severity": "low", "evidence": "N7: the witness uses journal_mode=DELETE and synchronous FULL, so every witness commit is the unlink of a journal file; SQLite documents that a commit right before power loss may be rolled back without EXTRA, and directory sync is unavailable on Windows. Q6 and commit-window: a reverted witness fails closed.", "fix": "Use journal_mode TRUNCATE, PERSIST or WAL for the witness, or document the remaining window"},
+    "W05-R32": {"status": "resolved for the synthetic layer", "evidence": "Q13, N9: only the configured credential for a listed approver is accepted", "note": "binding to an authenticated W04 identity remains a documented prerequisite for personal or live use"}
+  },
+  "findings": [
+    {
+      "id": "W05-R33",
+      "severity": "high",
+      "status": "open",
+      "title": "A reserved compensation is sent by dispatch() without the compensation checks",
+      "files": ["apps/owner/index.ts"],
+      "evidence": ["probes-recheck/recheck-new-out.json N6", "probes-recheck/crash-matrix-out.json", "probes-recheck/recheck-new-out.json N5"],
+      "detail": "dispatch() does not check effect kind. For a compensation, grantRef is NULL, so the original-grant check is skipped, the permit is not bounded by the original grant expiry, and approval or decision expiry is not checked. compensate() returns duplicate 'reserved' on a later call and recover() leaves reserved compensations alone, so dispatch() is the only way out. A compensation is left reserved by a crash between its reservation and dispatch (6 of 18 compensate crash points) or by continuity loss during compensate(). N6: after restart and revocation of the original grant, dispatch('comp-1') returned sent true with 1 executor call; with the grant expiring 500 ms later the permit exceeded it by 1,500 ms. The path predates this round and was missed in the final review; the W05-R30 change makes it reachable without a crash.",
+      "fix": "Refuse kind 'compensation' in dispatch() or route it through dispatchCompensation; make compensate() resume a reserved compensation through the same checks or cancel it and release the approval; add an acceptance case for a crash between reservation and dispatch."
+    },
+    {
+      "id": "W05-R34",
+      "severity": "medium",
+      "status": "open",
+      "title": "Compensation under continuity loss reports execution and consumes the approval; the W05.md W05-R30 claim does not hold for compensation",
+      "files": ["apps/owner/index.ts", "docs/zebot/execution/W05.md"],
+      "evidence": ["probes-recheck/recheck-new-out.json N5"],
+      "detail": "With the witness damaged before compensate(), the reservation runs on the quarantine path without a witness transition, marks approval-1 used and inserts comp-1 reserved. dispatchCompensation refuses and compensate() returns {ok: true, executed: true, outcome: 'reconciliation-required'}. Damage between reservation and dispatch gives the same result. No send occurred. W05.md says the call is refused.",
+      "fix": "Return ok false and executed false with UNAVAILABLE for reconciliation-required, check continuity before the reservation mutate, and correct W05.md."
+    },
+    {
+      "id": "W05-R35",
+      "severity": "medium",
+      "status": "open",
+      "title": "The compose import side-effect check hangs on a started service and passes unref'd timers, deferred starts and signal listeners",
+      "files": ["tools/intake/compose.ts", "docs/zebot/execution/W05.md"],
+      "evidence": ["probes-recheck/recheck-new-out.json N4"],
+      "detail": "importSideEffects uses spawnSync without a timeout and the child does not exit explicitly. With @zebot/policy replaced in a temporary tree (generated text and digest unchanged): a listening TCP server or a ref'd interval makes compose --check never return (killed by the probe after 60 s); a spawned child process is detected; an unref'd interval, an unref'd timer that later listens and a SIGINT listener pass with exit 0 and the message 'started no service, listener or timer'. The current first-party packages have no side effects.",
+      "fix": "Add a timeout and an explicit child exit, include unref'd handles (for example async_hooks), count all process event listeners, and add a seeded side-effect fixture."
+    },
+    {
+      "id": "W05-R36",
+      "severity": "medium",
+      "status": "open",
+      "title": "The W05 evidence predates the reviewed tree and has no compose transcript",
+      "files": ["docs/zebot/execution/W05-evidence/"],
+      "evidence": ["W05-evidence/w05-test.txt (29 tests)", "W05-evidence/acceptance.txt (103 tests)", "file times 8:03 PM against implementation changes at 9:08 PM"],
+      "detail": "The order's completion requires attached evidence (red/green transcript) and READINESS.md requires seeded rejection and independent positive evidence for the compose check. The current tree runs 38 W05 tests and 112 in total; no compose --check or seeded rejection transcript is recorded.",
+      "fix": "Regenerate the evidence from the tested tree and add the compose check and seed transcripts."
+    }
+  ],
+  "earlierFindings": {
+    "W05-R01": {"status": "resolved"},
+    "W05-R02": {"status": "resolved for compensate()", "residual": "W05-R33 bypass through dispatch()", "evidence": "P3 DENIED with 0 sends; N6"},
+    "W05-R03": {"status": "resolved", "evidence": "P4, F3, W05-R32 resolved"},
+    "W05-R04": {"status": "resolved"},
+    "W05-R05": {"status": "resolved", "evidence": "W05-R26 resolved; crash matrix"},
+    "W05-R06": {"status": "resolved"},
+    "W05-R07": {"status": "resolved", "evidence": "P2 0 ms excess"},
+    "W05-R08": {"status": "resolved", "evidence": "P7, P7-keyed"},
+    "W05-R09": {"status": "resolved", "residual": "W05-R35"},
+    "W05-R10": {"status": "resolved", "evidence": "F8 reopen 351 ms for 3,000 events"},
+    "W05-R11": {"status": "resolved"},
+    "W05-R12": {"status": "open, assigned to W46", "evidence": "P8 2 sends after restoring database and witness together; P9 forged witness accepted"},
+    "W05-R13": {"status": "resolved"},
+    "W05-R14": {"status": "resolved"},
+    "W05-R15": {"status": "resolved"},
+    "W05-R16": {"status": "resolved"},
+    "W05-R17": {"status": "resolved by documentation"},
+    "W05-R18": {"status": "resolved by documentation"},
+    "W05-R19": {"status": "resolved", "evidence": "F1 quarantined with 1 send; W05-R26 resolved"},
+    "W05-R20": {"status": "resolved", "evidence": "F5; W05-R28 resolved"},
+    "W05-R21": {"status": "resolved", "evidence": "F3; W05-R32 resolved"},
+    "W05-R22": {"status": "resolved for compensate()", "residual": "W05-R33: 1,500 ms excess through dispatch()", "evidence": "F2 0 ms excess"},
+    "W05-R23": {"status": "resolved", "evidence": "F6, Q11; W05-R29 resolved"},
+    "W05-R24": {"status": "resolved", "evidence": "F4, Q7"},
+    "W05-R25": {"status": "resolved", "evidence": "Q10"},
+    "W05-R26": {"status": "resolved"},
+    "W05-R27": {"status": "resolved for the composition checks", "residual": ["W05-R35", "W05-R36"]},
+    "W05-R28": {"status": "resolved"},
+    "W05-R29": {"status": "resolved"},
+    "W05-R30": {"status": "resolved for dispatch", "residual": ["W05-R34", "W05-R33"]},
+    "W05-R31": {"status": "partly resolved", "severity": "low"},
+    "W05-R32": {"status": "resolved for the synthetic layer"}
+  },
+  "requiredCases": {
+    "crashBeforeCommit": "pass",
+    "crashAfterCommit": "pass",
+    "crashAfterDispatch": "pass, held, no resend",
+    "lostAcknowledgement": "pass",
+    "missingReceipt": "pass",
+    "concurrentOwnership": "pass",
+    "repeatedDelivery100": "pass: 1 run, 100 duplicate replies, 1 send across restarts",
+    "clockRollback": "pass",
+    "expiredGrants": "pass",
+    "corruptedCheckpoints": "pass, fail-closed",
+    "revokedSessions": "pass",
+    "incompatibleDatabaseVersions": "pass",
+    "interruptedMigrations": "pass",
+    "restorationFromOldBackups": "pass, quarantined",
+    "compose": "pass, side-effect check incomplete (W05-R35)",
+    "personalDataDisabled": "pass"
+  },
+  "documentation": {
+    "doesNotHold": ["W05-R30 statement for compensation (W05-R34)"],
+    "overstated": ["W05-R27 statement that the import check confirms no service, listener or timer (W05-R35)"],
+    "accurate": ["W05-R26", "W05-R28", "W05-R29", "W05-R30 for dispatch", "W05-R32 with its stated limit", "W05-R31 description of the storage change", "W05-R12 and W04-R10 remain open"],
+    "evidence": "stale (W05-R36)"
+  },
+  "provenance": {
+    "parityW05": "C14, C15, C16, C18, C35, C75 blobs matched under strict sources",
+    "unchangedSinceFinalReview": ["tools/intake/rights.json", "apps/owner/notices/T3-Code-LICENSE.txt", "W05.md provenance table"]
+  },
+  "W04-R10": {
+    "status": "open, not fully resolved",
+    "holds": [
+      "expiry survives restart, missing checkpoint and clock rollback",
+      "a missing, damaged or invalid witness or key fails closed",
+      "old backups are quarantined",
+      "revocations persist through the single policy gate (W05-R28 resolved)",
+      "crash-before-commit recovery no longer quarantines (W05-R26 resolved)"
+    ],
+    "open": [
+      "W05-R12 whole-machine restore and adjacent-key forgery (W46)",
+      "W05-R33 reserved compensation sent after the original grant is revoked and past its expiry",
+      "W05-R31 power-loss rollback window of the witness, fail-closed"
+    ],
+    "closeCondition": "W46 protected monotonic witness, independently verified"
+  },
+  "W05-R12": {"status": "open", "assignedTo": "W46"},
+  "artifacts": [
+    "docs/zebot/execution/W05-review/independent-review-recheck.md",
+    "docs/zebot/execution/W05-review/independent-review-recheck.json",
+    "docs/zebot/execution/W05-review/probes-recheck/"
+  ],
+  "modifiedByReview": "only the recheck review files and probes-recheck/; no implementation, test, fixture, lockfile, intake, documentation or earlier review file was changed"
+}

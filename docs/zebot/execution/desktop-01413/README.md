@@ -1,0 +1,5 @@
+# Windows 0.14.13-dev
+
+Revision d3e1ffd800b13b92389dec789f4b45967c5d0aa6. The [Windows build](../../../../tools/portable/README.md) checked 2,424 files. Run python -I tools/portable/chat.py PACKAGE_DIRECTORY --connections. The [receipt](chat-connections.json) covers an explicit [duration change](chat-connections-duration.png), the stale editor, deletion and the narrow MCP flow.
+
+The hidden renderer advanced its local test clock for one focus event. The expired row and editor cleared synchronously. The owner retained real time and returned the current record after revalidation. In a separate Windows test the owner clock itself advanced to the deadline. Reopening the store after clock reversal did not recover the expired record. See acceptance/W12.desktop.test.mjs. This reuses the existing W12 owner, DPAPI, revision and independent deletion checks. The panel also checks visibility and schedules a timer capped at one minute to detect wall clock advances. No external time authority or power interruption was tested.
