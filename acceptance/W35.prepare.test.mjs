@@ -125,3 +125,32 @@ test('W35 accepts the SDK manager 37.0 directory and still refuses an unreviewed
   assert.equal(native.reviewedLocks,false)
   assert.equal(native.android,'unverified')
 })
+
+test('W35 corrects both Expo debug overlays only after all inputs match',async t=>{
+  const {prepareDebug}=await import('../tools/mobile/debug-overlays.ts')
+  const stage=scratch(t)
+  const path=(variant)=>join(stage,'android/app/src',variant,'AndroidManifest.xml')
+  const original=`<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+
+    <application android:usesCleartextTraffic="true" tools:targetApi="28" tools:ignore="GoogleAppIndexingWarning" tools:replace="android:usesCleartextTraffic" />
+</manifest>
+`
+  for(const name of ['main','debug','debugOptimized'])mkdirSync(join(stage,'android/app/src',name),{recursive:true})
+  writeFileSync(path('main'),reviewed)
+  writeFileSync(path('debug'),original)
+  writeFileSync(path('debugOptimized'),original+'<!-- changed -->')
+  assert.throws(()=>prepareDebug(stage,true),/Unexpected generated/)
+  assert.equal(readFileSync(path('debug'),'utf8'),original)
+  writeFileSync(path('debugOptimized'),original)
+  assert.throws(()=>prepareDebug(stage),/Offline overlay required/)
+  assert.equal(prepareDebug(stage,true).changed,2)
+  assert.equal(prepareDebug(stage).changed,0)
+  for(const name of ['debug','debugOptimized']){
+    const output=readFileSync(path(name),'utf8')
+    assert.match(output,/SYSTEM_ALERT_WINDOW" tools:node="remove"/)
+    assert.match(output,/usesCleartextTraffic="false"/)
+  }
+})

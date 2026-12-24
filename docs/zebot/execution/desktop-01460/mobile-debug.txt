@@ -1,0 +1,30 @@
+✔ W35 generated source permission review rejects additions, undoing removals and backup changes (736.335ms)
+✔ W35 isolated mobile graph rejects changed pins, root participation and alternate Expo configuration (418.7939ms)
+✔ W35 offline JS diagnostics never authorize native verification or restoration (2873.0312ms)
+✔ W35 accepts the SDK manager 37.0 directory and still refuses an unreviewed build (608.3209ms)
+✔ W35 corrects both Expo debug overlays only after all inputs match (109.7268ms)
+✔ R20-Standalone pasted W06 invoices reopen under only the chosen role en (336.652ms)
+✔ R20-Standalone pasted W06 invoices reopen under only the chosen role ar (276.9055ms)
+✔ R01 stop survives reopening and fences a stale worker. Forged totals and altered sources fail closed (118.9386ms)
+✔ AV3-19 selected timestamp and permitted crop only, membership change consumes review (1.831ms)
+✔ AW35 explicit Work intent returns a local receipt only after committed pin or unpin (123.0054ms)
+✔ AW35 lost key, stale notification, suspended screen and role switch leave no queued pin (786.3213ms)
+✔ PHONE an abrupt exit after a draft correction retains only the owning profile (758.8169ms)
+✔ R01 local SAR entries survive process loss, accept Arabic digits and preserve discount signs (104.591ms)
+✔ PHONE scoped draft, pinned exception, role isolation and stale writer after erasure (174.0712ms)
+✔ W35 failed save leaves the draft intact and invalid storage is never silently overwritten (60.3651ms)
+✔ PHONE AW35 changed plan survives restart without carrying confirmation or notification authority (207.0458ms)
+✔ Q17 concurrent correction, role switch and erasure invalidate the displayed local review (201.1885ms)
+✔ PHONE changed SAR total is validated and a failed local write consumes only the review (126.3848ms)
+✔ AW35 Q17 notification cannot approve, lost key and offline decisions are never queued (0.7496ms)
+✔ Offline invoice picker retains original bytes and uses the local calendar across UTC midnight (4.624ms)
+✔ Work search is role-local, handles Arabic marks and keeps the chosen language after restart (248.4573ms)
+✔ W35 removal preserves other work, refuses stale confirmation and never removes the active edit (227.9693ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9817.6638

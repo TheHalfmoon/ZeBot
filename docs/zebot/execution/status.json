@@ -2685,7 +2685,7 @@
         "node tools/intake/parity.ts --order W35 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Bilingual local edit review and invalidation passed 11 tests. Both Hermes bundles exported offline. Android x86_64 debug runtime graph resolved and replayed offline under strict verification. Generated metadata remains unreviewed. Single-entry deletion and pinned search passed local checks. Both Hermes exports passed. 140 candidate AAR inputs inspected across configurations.",
+      "results": "Bilingual local edit review and invalidation passed 11 tests. Both Hermes bundles exported offline. Android x86_64 debug runtime graph resolved and replayed offline under strict verification. Generated metadata remains unreviewed. Single-entry deletion and pinned search passed local checks. Both Hermes exports passed. 140 candidate AAR inputs inspected across configurations. Applied the offline overlay correction to both generated debug variants and checked repeatability. Merged grants remain unknown.",
       "failures": [],
       "skipped": [
         "Prepare reviewed native locks, merged permission checks, actual pairing and protected key and intent paths. Native device trials remain open."
@@ -2701,7 +2701,9 @@
         "desktop-01460/android-candidate/review.json",
         "desktop-01460/mobile.json",
         "desktop-01460/mobile-tests.txt",
-        "desktop-01460/android-candidate/inputs.json"
+        "desktop-01460/android-candidate/inputs.json",
+        "desktop-01460/android-candidate/after.json",
+        "desktop-01460/mobile-debug.txt"
       ],
       "rollback": "Revoke device key and drop mobile cache.",
       "blockers": [],

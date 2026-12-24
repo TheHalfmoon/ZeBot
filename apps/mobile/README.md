@@ -1,5 +1,15 @@
 # ZeBot on this phone
 
+## Disposable Android generation
+
+Run from the repository after every offline Android prebuild, using the disposable Expo project root for EXPO_STAGE.
+
+    node tools/mobile/prepare.ts --offline --verify-manifest EXPO_STAGE/android/app/src/main/AndroidManifest.xml
+    node tools/mobile/debug-overlays.ts EXPO_STAGE --apply
+    node tools/mobile/debug-overlays.ts EXPO_STAGE --check
+
+The correction reuses the blocked permission rule in app.json in both Expo debug overlays and disables cleartext. Unrecognized templates stop before replacement. Re-run after regeneration. Local Metro over cleartext is outside this offline configuration. Do not infer installed permissions from these source files. Reviewed locks, merged manifests, native qualification and devices remain required.
+
 ## Managing saved work
 
 In Work, select Pinned only to narrow the current search. Select Delete on one entry, then Keep or Delete entry. This adapts the PocketPal P02 delete flow to the existing role-scoped SQLite revision check. Deletion also removes the pin. Other entries, drafts and invoice results stay in place. Finish or cancel an edit before deleting its entry. Leaving the tab, typing in search or backgrounding the app dismisses confirmation. This removes the live entry from this profile. Copies in backups may remain.

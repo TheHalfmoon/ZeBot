@@ -1,3 +1,7 @@
+# W35 Android overlay correction
+
+[Evidence and restore procedure](desktop-01460/README.md). Reapply after each Expo prebuild. Verify the merged manifests after independent native dependency review. The candidate lock and metadata remain outside active inputs. A macOS host with Xcode and CocoaPods plus authorized iOS and Android test devices remain necessary. Run node tools/mobile/prepare.ts --offline --verify-locks to see the current hold. Do not infer production approval or W21 readiness. Desktop local-modes requires the offline local Ollama service. The automatic review blocked combined server startup and shutdown, and the foreground terminal returned access denied.
+
 # W35 mobile saved work
 
 [Tests, exports, permission inventory and commands](desktop-01460/README.md). The installed mobile product remains unqualified. Resolve the debug overlay and inspect actual merged variants before device trials.
