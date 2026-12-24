@@ -9,7 +9,7 @@ export function parity(order:string){
   const rights=json('tools/intake/rights.json')
   const orders=json('docs/zebot/master-plan-v2/WORK-ORDERS.json')
   const item=orders.find((w:{id:string})=>w.id===order)
-  assert.ok(item && ['W01','W02','W03','W04','W05','W06','W07','W08','W09','W10','W11','W12','W13','W14','W15','W16','W17','W18','W19','W20','W22','W23','W24','W25','W26','W30','W31','W32','W33','W34','W35','W36','W37','W39','W40','W41','W42','W46'].includes(order),'unsupported parity scope')
+  assert.ok(item && ['W01','W02','W03','W04','W05','W06','W07','W08','W09','W10','W11','W12','W13','W14','W15','W16','W17','W18','W19','W20','W22','W23','W24','W25','W26','W30','W31','W32','W33','W34','W35','W36','W37','W38','W39','W40','W41','W42','W43','W46'].includes(order),'unsupported parity scope')
   check(process.cwd())
   const compared:string[]=[]
   const inputs=[...item.inputs,...rights.adaptations.map((pin:{commit:string,path:string,key:string})=>({

@@ -1,0 +1,147 @@
+{
+  "order": "W37",
+  "base": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W17",
+      "commit": "ed5e58ad58a62c20f023c6ef5bca4d9d4e29bf37",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "desktop-01451/README.md",
+          "sha256": "f9e12dc2d0b98b39858da8d181f267b9da7a5762e7c7113b6db3f4022f12304c"
+        },
+        {
+          "path": "desktop-01451/final.txt",
+          "sha256": "d2ab71a44e1908c392aa0be53d9ba3a63d94d1bd260d83e61448790badc75ad6"
+        },
+        {
+          "path": "evidence/W17/strict.json",
+          "sha256": "8f17888a0c10d60c4eb67adb0113bb62fc19ac62d688ae5aaae5248ffd033c50"
+        },
+        {
+          "path": "desktop-01452/README.md",
+          "sha256": "60a378c5c595e58f788eda4fee08541b17306874c54ab9c0031b1ca32e02e11e"
+        },
+        {
+          "path": "desktop-01452/qualified.txt",
+          "sha256": "bac751d4f0593d85055a5451610f94f64c70e38a8a4dadd78f5dbbafa26a6854"
+        },
+        {
+          "path": "desktop-01453/measure.txt",
+          "sha256": "5d8ebdfeb596a26ab69aa3e095af935e3a11e5dc27cf64d4c1a70f06cf1c5cba"
+        },
+        {
+          "path": "evidence/W17/green.txt",
+          "sha256": "d6e5cd477e5fdeb2bdc1145e1516041c10ee7ffda8a7a1fff9cb322c67e0dcc6"
+        },
+        {
+          "path": "evidence/W17/red.txt",
+          "sha256": "d2418b4653e40bff873a6948c65ae8fa82ec8424108019267bc33a6fcec5c628"
+        },
+        {
+          "path": "evidence/W17/sources.json",
+          "sha256": "ea1e9f78b44c555ac48006fe6592115e9db778ea6e33dfcce73fa0428c00e281"
+        },
+        {
+          "path": "evidence/W17/README.md",
+          "sha256": "26acec56bbdec423d1fbcbae2ef350ac3c66dec620c00b06dc29725893181986"
+        }
+      ]
+    },
+    {
+      "id": "W25",
+      "commit": "a37cd77f9a44a9b661958093ab04535a744d5e28",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "desktop-01451/README.md",
+          "sha256": "f9e12dc2d0b98b39858da8d181f267b9da7a5762e7c7113b6db3f4022f12304c"
+        },
+        {
+          "path": "desktop-01451/final.txt",
+          "sha256": "d2ab71a44e1908c392aa0be53d9ba3a63d94d1bd260d83e61448790badc75ad6"
+        },
+        {
+          "path": "evidence/W25/strict.json",
+          "sha256": "ccf6c9717729a30e0c71ad6972b58601868d31bbe99bff4913bf8c32994ecbda"
+        },
+        {
+          "path": "evidence/W25/additional.json",
+          "sha256": "5d7ff8cd7753c1f9a9c2e5bd93abf130b3187a6c65a29e38a8071ec15e41d809"
+        },
+        {
+          "path": "desktop-01454/README.md",
+          "sha256": "eeeca57663eaaec173a3879853be2638b09824b0438e6d62635f320e7c22dcbd"
+        },
+        {
+          "path": "desktop-01454/qualified.txt",
+          "sha256": "c27e90b7d6bf0d469eeae5f585b4ebdca801330fd78d9e6ee1673a2d1db5d3ef"
+        },
+        {
+          "path": "evidence/W25/green.txt",
+          "sha256": "88224bf12dcd91de7c6ca31bc70d8cad2ab42d183477691ab3680fb52994acb5"
+        },
+        {
+          "path": "evidence/W25/red.txt",
+          "sha256": "22012475b28ccd4751957fe3fc9851a65a4555427e11f2e9188464cf6c8844cb"
+        },
+        {
+          "path": "evidence/W25/sources.json",
+          "sha256": "d5e5eefb67d27f32d5f955b0c83c8c89cd98067099d41bfdfec8ba0de31ecea2"
+        },
+        {
+          "path": "evidence/W25/README.md",
+          "sha256": "e81a85c7c590af5f7fbf949f23c67f00959e634f959893795abed262020b4ec5"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C04",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "symbol": "createWatch",
+      "gitBlob": "ee348d80693388905fa212402e22c0c09e868690"
+    },
+    {
+      "key": "C06",
+      "decision": "COPY",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "scripts/zebot-zecard-lab.mjs",
+      "symbol": "labWallet",
+      "gitBlob": "23d9bfbc52d700c5cc4038cde53569dcfb2b7086"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01456/qualified.txt",
+      "sha256": "335341a7bedc1210739b093da566a9620b151299024b2043ec92ff0602587f04"
+    },
+    {
+      "path": "desktop-01455/post.txt",
+      "sha256": "d6f55d730264e30a1849e89634d8d28de7be7ecf823da43a22522df15c087629"
+    },
+    {
+      "path": "evidence/W37/red.txt",
+      "sha256": "40bb7c5887dc35624d5487a90945bb8123f23c4c514af0eb7eeb78777cba4da6"
+    },
+    {
+      "path": "evidence/W37/green.txt",
+      "sha256": "f0c07fe24aadcd8ba4bde74e7f7d898440d1e41f2d8c0ffb787713a2304553a3"
+    },
+    {
+      "path": "evidence/W37/strict.json",
+      "sha256": "efdf13c25fa3dfbc66396130b3d72de3863416f774656b83686bbaab2a5218f5"
+    }
+  ]
+}

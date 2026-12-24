@@ -3398,8 +3398,8 @@
         "C14",
         "C17"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -3410,15 +3410,26 @@
         "node tools/intake/parity.ts --order W40 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "null Independent observation verified synthetic signed slots across ten interrupted migration markers. A writer below the external floor cannot boot after rollback or restart. Windows 845 clean tests.",
+      "failures": [
+        "Initial module missing at a37cd77f. Review found a lower writer could start despite a higher sequence floor. The new checks cover both rollback and restart."
       ],
-      "receipts": [],
+      "skipped": [
+        "Still require native OS installation, release signatures, actual owner migrations and physical P1."
+      ],
+      "receipts": [
+        "desktop-01456/README.md",
+        "desktop-01456/qualified.txt",
+        "desktop-01455/post.txt",
+        "evidence/W40/green.txt",
+        "evidence/W40/red.txt",
+        "evidence/W40/sources.json",
+        "evidence/W40/strict.json",
+        "evidence/W40/README.md"
+      ],
       "rollback": "Boot the compatible previous slot or read-only recovery.",
       "blockers": [],
-      "next": "Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation.",
+      "next": "Still require native OS installation, release signatures, actual owner migrations and physical P1.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3434,17 +3445,13 @@
         "accept": "Corrupt signature and interrupt each migration step. No partial boot, epoch regression or resurfaced hold.",
         "negative": "signed downgrade below floor",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at recovery gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation.",
-        "missingIntegration": "Install the measured application stack. Rehearse interrupted migrations and trusted rollback. Recheck P1 after composition.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W40/",
+        "implemented": "Independent observation verified synthetic signed slots across ten interrupted migration markers. A writer below the external floor cannot boot after rollback or restart.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Still require native OS installation, release signatures, actual owner migrations and physical P1.",
+        "missingVerification": "Still require native OS installation, release signatures, actual owner migrations and physical P1.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no outdated writer.",
         "actions": [
-          "Build signed per-OS packages in a disposable channel, exercise schema N and N-1, drain and stage activation.",
-          "Install the measured application stack. Rehearse interrupted migrations and trusted rollback. Recheck P1 after composition.",
-          "Corrupt signature and interrupt each migration step. No partial boot, epoch regression or resurfaced hold.",
-          "signed downgrade below floor",
-          "Boot the compatible previous slot or read-only recovery."
+          "Still require native OS installation, release signatures, actual owner migrations and physical P1."
         ],
         "downstream": [
           {
@@ -4030,8 +4037,8 @@
         "C06",
         "C40"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -4040,15 +4047,27 @@
         "node tools/intake/parity.ts --order W36 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "null The signed issuer and seller fixtures retain uncertainty holds, require matching ticket evidence, prevent premature refund credit and reconcile duplicate callbacks. The 100-offer batch p95 was 72.2272 ms. Windows 845 clean tests.",
+      "failures": [
+        "Initial module missing at a37cd77f. Independent review reproduced an old confirmation crediting a later request. The corrected sequence check survived reopening."
       ],
-      "receipts": [],
+      "skipped": [
+        "No real purchase, issuer integration, external settlement or network timeout qualification."
+      ],
+      "receipts": [
+        "desktop-01456/README.md",
+        "desktop-01456/qualified.txt",
+        "desktop-01455/post.txt",
+        "evidence/W36/additional.json",
+        "evidence/W36/green.txt",
+        "evidence/W36/red.txt",
+        "evidence/W36/sources.json",
+        "evidence/W36/strict.json",
+        "evidence/W36/README.md"
+      ],
       "rollback": "Freeze simulator and reconcile every hold before resetting seed.",
       "blockers": [],
-      "next": "Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation.",
+      "next": "No real purchase, issuer integration, external settlement or network timeout qualification.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -4062,17 +4081,13 @@
         "accept": "At 20000 halalas accept once, at 20001 reject. Charged without ticket produces escalation and zero reorders.",
         "negative": "challenge expires while issuer settles",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation.",
-        "missingIntegration": "Simulated issuer, merchant and fulfillment evidence. Reconcile challenge, missing result and confirmed refund separately.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W36/",
+        "implemented": "The signed issuer and seller fixtures retain uncertainty holds, require matching ticket evidence, prevent premature refund credit and reconcile duplicate callbacks. The 100-offer batch p95 was 72.2272 ms.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "No real purchase, issuer integration, external settlement or network timeout qualification.",
+        "missingVerification": "No real purchase, issuer integration, external settlement or network timeout qualification.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no duplicate purchase.",
         "actions": [
-          "Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation.",
-          "Simulated issuer, merchant and fulfillment evidence. Reconcile challenge, missing result and confirmed refund separately.",
-          "At 20000 halalas accept once, at 20001 reject. Charged without ticket produces escalation and zero reorders.",
-          "challenge expires while issuer settles",
-          "Freeze simulator and reconcile every hold before resetting seed."
+          "No real purchase, issuer integration, external settlement or network timeout qualification."
         ],
         "downstream": [
           {
@@ -4117,8 +4132,8 @@
         "C04",
         "C06"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "3afa82ae5816202081b9ecb9afc52a29abdca79e",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -4127,15 +4142,26 @@
         "node tools/intake/parity.ts --order W37 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": null,
-      "failures": [],
-      "skipped": [
-        "not run"
+      "results": "null Two signed matching synthetic feeds and distinct scope checks precede an alert or paper fill. Conflict watermarks survive reopening and block stale fills. Windows 845 clean tests.",
+      "failures": [
+        "Initial module missing at a37cd77f. Two independent reproductions showed replay after conflicting feeds or contradictory observations at the same timestamp. Both now require newer quotes."
       ],
-      "receipts": [],
+      "skipped": [
+        "No live market comparison, trading, broker access or production authority."
+      ],
+      "receipts": [
+        "desktop-01456/README.md",
+        "desktop-01456/qualified.txt",
+        "desktop-01455/post.txt",
+        "evidence/W37/green.txt",
+        "evidence/W37/red.txt",
+        "evidence/W37/sources.json",
+        "evidence/W37/strict.json",
+        "evidence/W37/README.md"
+      ],
       "rollback": "Freeze strategy and retain journal for replay.",
       "blockers": [],
-      "next": "Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated.",
+      "next": "No live market comparison, trading, broker access or production authority.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -4149,17 +4175,13 @@
         "accept": "Mismatched instrument or stale feed suppresses entries. Identical replay leaves one paper fill and no broker call.",
         "negative": "conflicting exchange quotes",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
-        "implemented": "Prerequisites verified for isolated synthetic work.",
-        "missingImplementation": "Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated.",
-        "missingIntegration": "Two feed confirmation and synthetic paper ledger only. Reject stale, forwarded and conflicting data.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W37/",
+        "implemented": "Two signed matching synthetic feeds and distinct scope checks precede an alert or paper fill. Conflict watermarks survive reopening and block stale fills.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "No live market comparison, trading, broker access or production authority.",
+        "missingVerification": "No live market comparison, trading, broker access or production authority.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no trade.",
         "actions": [
-          "Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated.",
-          "Two feed confirmation and synthetic paper ledger only. Reject stale, forwarded and conflicting data.",
-          "Mismatched instrument or stale feed suppresses entries. Identical replay leaves one paper fill and no broker call.",
-          "conflicting exchange quotes",
-          "Freeze strategy and retain journal for replay."
+          "No live market comparison, trading, broker access or production authority."
         ],
         "downstream": [
           {
@@ -4478,7 +4500,7 @@
         "C06",
         "C42"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -4495,11 +4517,45 @@
       ],
       "receipts": [],
       "rollback": "Revoke rail and preserve reconciliation-only reader.",
-      "blockers": [
-        "W36",
-        "W37"
+      "blockers": [],
+      "next": "Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W45.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W45 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W36, W37"
+      "closure": {
+        "accept": "Each missing or expired approval disables only its matching rail. All other functionality continues offline.",
+        "negative": "expired issuer authorization",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI.",
+        "missingIntegration": "Evidence by issuer, merchant and broker remains separate. No live execution, release or personal credentials.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W45/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no live checkout.",
+        "actions": [
+          "Separate issuer, merchant, region and broker eligibility. Add disabled-by-default access profiles and independent evidence checks. No live traffic in CI.",
+          "Evidence by issuer, merchant and broker remains separate. No live execution, release or personal credentials.",
+          "Each missing or expired approval disables only its matching rail. All other functionality continues offline.",
+          "expired issuer authorization",
+          "Revoke rail and preserve reconciliation-only reader."
+        ],
+        "downstream": [
+          {
+            "order": "W28",
+            "otherPrerequisites": [
+              "W21",
+              "W24",
+              "W25",
+              "W27"
+            ]
+          }
+        ]
+      }
     },
     "W44": {
       "order": "W44",
@@ -4545,11 +4601,9 @@
         "W38",
         "W43",
         "W35",
-        "W21",
-        "W36",
-        "W40"
+        "W21"
       ],
-      "next": "Verify W38, W43, W35, W21, W36, W40"
+      "next": "Verify W38, W43, W35, W21"
     },
     "W27": {
       "order": "W27",
@@ -4595,10 +4649,9 @@
       "receipts": [],
       "rollback": "Stop rollout, retain journal compatibility and revert to prior package.",
       "blockers": [
-        "W40",
         "W44"
       ],
-      "next": "Verify W40, W44"
+      "next": "Verify W44"
     },
     "W28": {
       "order": "W28",
@@ -4705,11 +4758,9 @@
     ],
     "inProgress": [
       "W35",
-      "W40",
-      "W36",
-      "W37",
       "W38",
-      "W43"
+      "W43",
+      "W45"
     ],
     "releaseQualified": false
   }

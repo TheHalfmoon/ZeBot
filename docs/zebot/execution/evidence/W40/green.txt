@@ -1,0 +1,8 @@
+✔ AW40 independent observer checks abrupt exits at all migration markers (7074.0194ms)
+✔ AW40 signed N and N-1 slots, rollback keeps watermarks and blocks replay (234.406ms)
+✔ AW40 external sequence floor applies to the selected writer during rollback and restart (360.7128ms)
+✔ AW40 incompatible reader enters recovery and needs forward repair (217.2267ms)
+✔ AW40 signature, content, wrong platform, issuer, reader, expiry, disk and outstanding permits (210.1381ms)
+✔ AW40 witness divergence, lost holds, schema log drift and corrupt slot never boot (660.1284ms)
+✔ AW40 external floors, dispatch barrier and clock expiry on restart (217.2971ms)
+✔ AW40 final authority and expiry checks, exclusive migration lock (267.7179ms)

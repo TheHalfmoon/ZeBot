@@ -1,0 +1,37 @@
+✔ AW38 PN11 PB25–27 export projects all roles, no grants, IDs, prompts, keys or memories (169.6645ms)
+✔ T19 PN16 PB28 named version three, conflicting annotations and revoked open edits survive restart privately (295.5026ms)
+✔ AW38 audience preview is explicit, single-use, expiring and fenced by live membership (122.3735ms)
+✔ AW38 expiry inside reopen rollback survives restart and clock rewind (499.614ms)
+✔ AW38 expiry inside edit rollback survives restart and clock rewind (116.5048ms)
+✔ AW38 expiry inside confirm rollback survives restart and clock rewind (96.5202ms)
+✔ X04 AV3-03 AV3-06 selected facts and missing references return as inert text only (58.0577ms)
+✔ T14 X06 removed provider cannot release a sibling reply, child cap and independent result survive (33.0909ms)
+✔ PB24 four children of 30 against 100 retain three reservations and return no private facts (29.2934ms)
+✔ PN16 peer revocation clears both link records and fences pending reviews and late release (115.1699ms)
+✔ PM02 telegram replay and signed edit deliver only the current private delta (163.1195ms)
+✔ PM03 whatsapp replay and signed edit deliver only the current private delta (185.2307ms)
+✔ PM04 email replay and signed edit deliver only the current private delta (158.8574ms)
+✔ PM05 slack replay and signed edit deliver only the current private delta (157.5466ms)
+✔ PM06 teams replay and signed edit deliver only the current private delta (154.0635ms)
+✔ PM07 calendar replay and signed edit deliver only the current private delta (189.0684ms)
+✔ PM08 notifications replay and signed edit deliver only the current private delta (260.8473ms)
+✔ PM09 messaging replay and signed edit deliver only the current private delta (199.5695ms)
+✔ PM10 feed replay and signed edit deliver only the current private delta (221.9757ms)
+✔ AW43 discord replay and signed edit deliver only the current private delta (211.7697ms)
+✔ AW43 PE04 PE05 false author, substituted account, changed watch and stale timestamps (1118.7839ms)
+✔ AW43 delayed cancellation after a later heartbeat suppresses the old pending notice (673.2019ms)
+✔ AW43 delayed cancellation of an unseen item survives restart and fences stale revisions (92.4147ms)
+✔ AW43 losing listen permission inside the private check prevents release and persists revocation (70.3868ms)
+✔ AW43 delayed delivery checks time after permission and retains the clock across restart (48.4862ms)
+✔ AW43 permission loss and unsubscribe purge private data while retaining the cursor (612.5882ms)
+✔ X03 AV3-02 quiet intervals, missed window, recovery, independent rescue and cutoff (542.6612ms)
+✔ P4 local enqueue observations for 100 signed feed deltas (997.7698ms)
+ℹ {"n":100,"p50Ms":5.937400000000707,"p95Ms":8.108999999999469,"maxMs":29.579600000000028,"budgetMs":250}
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8622.8862

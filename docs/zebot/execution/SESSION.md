@@ -1,3 +1,7 @@
+# Windows synthetic qualification · 845 passes
+
+3afa82ae5816202081b9ecb9afc52a29abdca79e · [Clean tests, later packaged XML export and targeted checks](desktop-01456/README.md). W36, W37 and W40 passed bounded independent review. W35 needs native qualification. Verify the W38 and W43 fixes and continue the independent W45 evidence checks. Active orders include W35, W38, W43, W45. Reproduce with desktop-01444/README.md and status.json. Keep physical P1, W04-R10, W05-R12 and production holds.
+
 # Desktop worksheet export · 0.14.56-dev
 
 [Checks and packaged reproduction](desktop-01456/README.md). Verify the committed package and finish 3afa82ae qualification separately. W38 and W43 in progress. Preserve W35 native holds.

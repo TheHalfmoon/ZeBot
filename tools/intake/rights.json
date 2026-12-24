@@ -1858,6 +1858,60 @@
       "tests": [
         "W37.test.mjs"
       ]
+    },
+    {
+      "unit": "C02",
+      "key": "ZB",
+      "order": "W38",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/BotTeam.ts",
+      "blob": "e916bdb02b99d73f0a0c581a411cce4ef8705a9f",
+      "symbols": [
+        "createTeam"
+      ],
+      "destination": "packages/shares/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse role graph validation and tenant membership for inert cross-room drafts.",
+      "notice": "packages/shares/README.md",
+      "tests": [
+        "W38.test.mjs"
+      ]
+    },
+    {
+      "unit": "C25",
+      "key": "AD",
+      "order": "W38",
+      "commit": "0b4aef79e66d0433f2479ca5dbef3eeea121d561",
+      "path": "core/contract/registry.go",
+      "blob": "60438a6b82eaf2bc0c58f92b79ddea83007b883f",
+      "symbols": [
+        "Registry"
+      ],
+      "destination": "packages/shares/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Reuse role graph validation and tenant membership for inert cross-room drafts.",
+      "notice": "packages/shares/README.md",
+      "tests": [
+        "W38.test.mjs"
+      ]
+    },
+    {
+      "unit": "C04",
+      "key": "ZB",
+      "order": "W43",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DiscordWatch.ts",
+      "blob": "ee348d80693388905fa212402e22c0c09e868690",
+      "symbols": [
+        "createWatch"
+      ],
+      "destination": "packages/notifications/index.ts",
+      "disposition": "AUTH-1 synthetic only",
+      "changes": "Adapt W17 watches to local signed notices with durable cancellation and permission checks.",
+      "notice": "packages/notifications/README.md",
+      "tests": [
+        "W43.test.mjs"
+      ]
     }
   ],
   "dependencyNotices": [
