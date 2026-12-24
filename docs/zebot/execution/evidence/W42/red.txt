@@ -1,0 +1,71 @@
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix windows (42.1305ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix macos (8.4ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix wayland (8.2891ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix x11 (7.312ms)
+✔ PD01 PD02 PD03 PD06 PD13–18 synthetic matrix browser (6.6041ms)
+✔ AW42 exact foreground and origin rechecked at use, protected fields never requested (46.8084ms)
+✔ PD16 PD17 PD18 Guide on stale files, unavailable portals and unsupported fallback (4.5097ms)
+✔ AW42 pointer motion inside grant recheck inhibits outstanding dispatch before the counter changes (11.081ms)
+ℹ synthetic veto ms 0.033
+✔ PA13 PD23 PD24 pointer veto, lost response and independent handback without stale input (17.7403ms)
+✔ AW42 expired preview, key loss, epoch change, revocation and copied proof fail closed (19.5863ms)
+✖ PA13 takeover cancels pending report and stale approval cannot recreate it (4.2972ms)
+✖ PD23 PD24 lost acknowledgement holds report dependency through reconnect and independent background verification (3.9623ms)
+✖ PD24 background report refuses lost consent, target replacement and stale grant (2.56ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 600.3022
+
+✖ failing tests:
+
+test at acceptance\W42.test.mjs:144:1
+✖ PA13 takeover cancels pending report and stale approval cannot recreate it (4.2972ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'guide' !== 'preview'
+
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W42.test.mjs:147:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'guide',
+    expected: 'preview',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance\W42.test.mjs:156:1
+✖ PD23 PD24 lost acknowledgement holds report dependency through reconnect and independent background verification (3.9623ms)
+  Error: Synthetic seat inhibited
+      at deny (file:///<checkout>/apps/executor/index.ts:21:29)
+      at Object.commit (file:///<checkout>/apps/executor/index.ts:119:51)
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W42.test.mjs:159:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at acceptance\W42.test.mjs:191:1
+✖ PD24 background report refuses lost consent, target replacement and stale grant (2.56ms)
+  Error: Synthetic seat inhibited
+      at deny (file:///<checkout>/apps/executor/index.ts:21:29)
+      at Object.commit (file:///<checkout>/apps/executor/index.ts:119:51)
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/W42.test.mjs:194:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

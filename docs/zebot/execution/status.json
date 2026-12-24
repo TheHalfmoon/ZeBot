@@ -1970,8 +1970,8 @@
         "C21",
         "C22"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "a37cd77f9a44a9b661958093ab04535a744d5e28",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -1983,19 +1983,27 @@
         "node tools/intake/parity.ts --order W42 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Simulated foreground checks, input veto, signed device readback and independent report verification.",
-      "failures": [],
+      "results": "Simulated foreground checks, input veto, signed device readback and independent report verification. Simulated seats veto stale foreground and expiry at the last observation. Lost receipts require independent confirmation. Local interruption p95 was 3.272 ms. Windows 775 clean tests.",
+      "failures": [
+        "Takeover and missing acknowledgement tests failed before the report dependency was protected."
+      ],
       "skipped": [
-        "not run"
+        "Physical input seats, platform consent and accessibility interfaces remain unqualified."
       ],
       "receipts": [
         "desktop-01451/README.md",
         "desktop-01451/final.txt",
-        "evidence/W42/strict.json"
+        "evidence/W42/strict.json",
+        "desktop-01454/README.md",
+        "desktop-01454/qualified.txt",
+        "evidence/W42/green.txt",
+        "evidence/W42/red.txt",
+        "evidence/W42/sources.json",
+        "evidence/W42/README.md"
       ],
       "rollback": "Revoke executor capability and fall back to Guide.",
       "blockers": [],
-      "next": "Recheck dependent step denial, physical input and P5. No native execution.",
+      "next": "Physical input seats, platform consent and accessibility interfaces remain unqualified.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -2012,17 +2020,13 @@
         "accept": "Change focus after preview and move pointer during execution. Block stale target and halt further input locally.",
         "negative": "focus changes before input",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at devices gate.",
-        "implemented": "Simulated foreground checks, input veto, signed device readback and independent report verification.",
-        "missingImplementation": "Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix.",
-        "missingIntegration": "Official actions first, supported input on a consenting isolated seat only. Inhibit before resumption and recheck foreground identity.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W42/",
+        "implemented": "Simulated seats veto stale foreground and expiry at the last observation. Lost receipts require independent confirmation. Local interruption p95 was 3.272 ms.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Physical input seats, platform consent and accessibility interfaces remain unqualified.",
+        "missingVerification": "Physical input seats, platform consent and accessibility interfaces remain unqualified.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no action to wrong target.",
         "actions": [
-          "Bind native seat, origin and foreground. Implement allowlisted actions and physical input veto per matrix.",
-          "Official actions first, supported input on a consenting isolated seat only. Inhibit before resumption and recheck foreground identity.",
-          "Change focus after preview and move pointer during execution. Block stale target and halt further input locally.",
-          "focus changes before input",
-          "Revoke executor capability and fall back to Guide."
+          "Physical input seats, platform consent and accessibility interfaces remain unqualified."
         ],
         "downstream": [
           {
@@ -3107,8 +3111,8 @@
         "C48",
         "C49"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "a37cd77f9a44a9b661958093ab04535a744d5e28",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -3117,21 +3121,29 @@
         "node tools/intake/parity.ts --order W23 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Owner generation and UTF-8 span checks reject erased or changed evidence during final export.",
-      "failures": [],
+      "results": "Owner generation and UTF-8 span checks reject erased or changed evidence during final export. The frozen scorer requires every conflicting citation. Protected input, export and independent readback checks passed. Local score reconstruction p95 was 0.6332 ms. Windows 775 clean tests.",
+      "failures": [
+        "Omitting a conflicting quote earned credit before the fix."
+      ],
       "skipped": [
-        "not run"
+        "Keep public research, real external sources and production export qualification separate."
       ],
       "receipts": [
         "desktop-01448/reviewed.txt",
         "evidence/W23/strict.json",
         "desktop-01451/README.md",
         "desktop-01451/final.txt",
-        "evidence/W23/additional.json"
+        "evidence/W23/additional.json",
+        "desktop-01454/README.md",
+        "desktop-01454/qualified.txt",
+        "evidence/W23/green.txt",
+        "evidence/W23/red.txt",
+        "evidence/W23/sources.json",
+        "evidence/W23/README.md"
       ],
       "rollback": "Withdraw derived artifact links and rebuild from immutable permitted input.",
       "blockers": [],
-      "next": "Verify protected-memory handoff, reproducible scoring and P7.",
+      "next": "Keep public research, real external sources and production export qualification separate.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3145,17 +3157,13 @@
         "accept": "Reopen outputs independently. Check totals, reading order and unknown cells. Missing sources must stay missing.",
         "negative": "malformed document and missing page",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at research gate.",
-        "implemented": "Owner generation and UTF-8 span checks reject erased or changed evidence during final export.",
-        "missingImplementation": "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
-        "missingIntegration": "Admit citation locators, broken references and evidence bundles. Preserve conflicting sources and user edits.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W23/",
+        "implemented": "The frozen scorer requires every conflicting citation. Protected input, export and independent readback checks passed. Local score reconstruction p95 was 0.6332 ms.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Keep public research, real external sources and production export qualification separate.",
+        "missingVerification": "Keep public research, real external sources and production export qualification separate.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no invented citation.",
         "actions": [
-          "Decompose questions into bounded workers, deduplicate sources, preserve conflicting claims and map exported cells and slides back to original spans.",
-          "Admit citation locators, broken references and evidence bundles. Preserve conflicting sources and user edits.",
-          "Reopen outputs independently. Check totals, reading order and unknown cells. Missing sources must stay missing.",
-          "malformed document and missing page",
-          "Withdraw derived artifact links and rebuild from immutable permitted input."
+          "Keep public research, real external sources and production export qualification separate."
         ],
         "downstream": [
           {
@@ -3205,8 +3213,8 @@
         "C11",
         "C39"
       ],
-      "state": "in-progress",
-      "testedCommit": null,
+      "state": "verified-synthetic",
+      "testedCommit": "a37cd77f9a44a9b661958093ab04535a744d5e28",
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -3215,20 +3223,28 @@
         "node tools/intake/parity.ts --order W25 --offline",
         "node tools/intake/compose.ts --check"
       ],
-      "results": "Private frozen C06 and local ledger. Two SQLite workers compete for synthetic mandates. Actor and quote scopes must agree.",
-      "failures": [],
+      "results": "Private frozen C06 and local ledger. Two SQLite workers compete for synthetic mandates. Actor and quote scopes must agree. The synthetic handoff binds the actor and quote. Four concurrent queues reserved 100 offers with batches of 25 at p95 48.7928 ms against the 150 ms budget. The single-submit baseline missed at 180.1623 ms. Windows 775 clean tests.",
+      "failures": [
+        "The bounded reservation API was absent in ed5e58ad. Earlier single-submit bursts also exceeded the budget."
+      ],
       "skipped": [
-        "not run"
+        "Retain the single-submit performance gap. Continue only with isolated issuer and paper-trading fixtures. No financial authority."
       ],
       "receipts": [
         "desktop-01451/README.md",
         "desktop-01451/final.txt",
         "evidence/W25/strict.json",
-        "evidence/W25/additional.json"
+        "evidence/W25/additional.json",
+        "desktop-01454/README.md",
+        "desktop-01454/qualified.txt",
+        "evidence/W25/green.txt",
+        "evidence/W25/red.txt",
+        "evidence/W25/sources.json",
+        "evidence/W25/README.md"
       ],
       "rollback": "Freeze all mandates, preserve reservations under uncertainty and audit recovery.",
       "blockers": [],
-      "next": "Verify unknown charge handling, races, ledger reconciliation and P8. No real payments.",
+      "next": "Retain the single-submit performance gap. Continue only with isolated issuer and paper-trading fixtures. No financial authority.",
       "requiredVerification": [
         "node tools/intake/index.ts check --offline",
         "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
@@ -3242,17 +3258,13 @@
         "accept": "Replay offers from two workers and remove ticket after a confirmed charge. Keep travel balance unchanged, block repeats and wait for reconciliation.",
         "negative": "double offer while charge unknown",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
-        "implemented": "Private frozen C06 and local ledger. Two SQLite workers compete for synthetic mandates. Actor and quote scopes must agree.",
-        "missingImplementation": "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
-        "missingIntegration": "Synthetic multi-card reservations only. Aggregate authority across card aliases, inclusive prices and concurrent bots.",
-        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W25/",
+        "implemented": "The synthetic handoff binds the actor and quote. Four concurrent queues reserved 100 offers with batches of 25 at p95 48.7928 ms against the 150 ms budget. The single-submit baseline missed at 180.1623 ms.",
+        "missingImplementation": "No blocker remaining in the independently reviewed synthetic scope.",
+        "missingIntegration": "Retain the single-submit performance gap. Continue only with isolated issuer and paper-trading fixtures. No financial authority.",
+        "missingVerification": "Retain the single-submit performance gap. Continue only with isolated issuer and paper-trading fixtures. No financial authority.",
         "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no repeat authorization.",
         "actions": [
-          "Extend the offline ledger with per-card mandates, challenge, capture, settlement, fulfillment and refund evidence. No live payment adapter.",
-          "Synthetic multi-card reservations only. Aggregate authority across card aliases, inclusive prices and concurrent bots.",
-          "Replay offers from two workers and remove ticket after a confirmed charge. Keep travel balance unchanged, block repeats and wait for reconciliation.",
-          "double offer while charge unknown",
-          "Freeze all mandates, preserve reservations under uncertainty and audit recovery."
+          "Retain the single-submit performance gap. Continue only with isolated issuer and paper-trading fixtures. No financial authority."
         ],
         "downstream": [
           {
@@ -3639,10 +3651,9 @@
       "receipts": [],
       "rollback": "Freeze dispatch, request per-host stop and flag unreachable sessions.",
       "blockers": [
-        "W35",
-        "W42"
+        "W35"
       ],
-      "next": "Verify W35, W42"
+      "next": "Verify W35"
     },
     "W24": {
       "order": "W24",
@@ -3666,7 +3677,8 @@
         "PK12",
         "PK13",
         "PK14",
-        "PX06"
+        "PX06",
+        "X19"
       ],
       "units": [
         "C07",
@@ -3675,7 +3687,7 @@
         "C71",
         "C72"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -3692,10 +3704,60 @@
       ],
       "receipts": [],
       "rollback": "Stop runner and remove only its disposable artifacts.",
-      "blockers": [
-        "W23"
+      "blockers": [],
+      "next": "Isolate candidate worktrees from evaluator, hidden inputs and policy. Use fixed time, energy and recall floors. Log invalid runs and repeat winners independently.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W24.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W24 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W23"
+      "closure": {
+        "accept": "Reject evaluator mutation, timeout or degraded Arabic recall. Allow a no-improvement report. No production promotion.",
+        "negative": "candidate edits evaluation or exceeds CPU",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at research gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Isolate candidate worktrees from evaluator, hidden inputs and policy. Use fixed time, energy and recall floors. Log invalid runs and repeat winners independently.",
+        "missingIntegration": "Immutable grader, hidden holdout, independent seeds and hard budgets. No promotion authority.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W24/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no promotion.",
+        "actions": [
+          "Isolate candidate worktrees from evaluator, hidden inputs and policy. Use fixed time, energy and recall floors. Log invalid runs and repeat winners independently.",
+          "Immutable grader, hidden holdout, independent seeds and hard budgets. No promotion authority.",
+          "Reject evaluator mutation, timeout or degraded Arabic recall. Allow a no-improvement report. No production promotion.",
+          "candidate edits evaluation or exceeds CPU",
+          "Stop runner and remove only its disposable artifacts."
+        ],
+        "downstream": [
+          {
+            "order": "W44",
+            "otherPrerequisites": [
+              "W30",
+              "W31",
+              "W38",
+              "W39",
+              "W41",
+              "W43",
+              "W35",
+              "W21",
+              "W36",
+              "W40"
+            ]
+          },
+          {
+            "order": "W28",
+            "otherPrerequisites": [
+              "W21",
+              "W25",
+              "W27",
+              "W45"
+            ]
+          }
+        ]
+      }
     },
     "W26": {
       "order": "W26",
@@ -3708,14 +3770,21 @@
       ],
       "tests": [
         "AW26",
-        "PA12"
+        "PA12",
+        "X05",
+        "X15",
+        "AV3-07",
+        "AV3-08",
+        "AV3-24",
+        "AV3-25",
+        "AV3-28"
       ],
       "units": [
         "C23",
         "C30",
         "C42"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -3732,10 +3801,60 @@
       ],
       "receipts": [],
       "rollback": "Invalidate sharing links and keep private revisions.",
-      "blockers": [
-        "W23"
+      "blockers": [],
+      "next": "Bind shares to immutable artifact revisions and subjects. Show changes and preserve conflicting edits. Verify keyboard, captions, RTL and reduced motion.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W26.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W26 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W23"
+      "closure": {
+        "accept": "Revoke one viewer before reopening an old URL. No later revision, bot conversation or cross-account evidence escapes.",
+        "negative": "old viewer URL after revocation",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Bind shares to immutable artifact revisions and subjects. Show changes and preserve conflicting edits. Verify keyboard, captions, RTL and reduced motion.",
+        "missingIntegration": "Evaluate built-in linked fields first. Use Grist relations and Gomri provenance for impact previews where viable. Preserve editable exports.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W26/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no reopen.",
+        "actions": [
+          "Bind shares to immutable artifact revisions and subjects. Show changes and preserve conflicting edits. Verify keyboard, captions, RTL and reduced motion.",
+          "Evaluate built-in linked fields first. Use Grist relations and Gomri provenance for impact previews where viable. Preserve editable exports.",
+          "Revoke one viewer before reopening an old URL. No later revision, bot conversation or cross-account evidence escapes.",
+          "old viewer URL after revocation",
+          "Invalidate sharing links and keep private revisions."
+        ],
+        "downstream": [
+          {
+            "order": "W38",
+            "otherPrerequisites": [
+              "W11",
+              "W12",
+              "W31"
+            ]
+          },
+          {
+            "order": "W27",
+            "otherPrerequisites": [
+              "W10",
+              "W15",
+              "W16",
+              "W17",
+              "W18",
+              "W20",
+              "W22",
+              "W40",
+              "W44",
+              "W34",
+              "W32"
+            ]
+          }
+        ]
+      }
     },
     "W34": {
       "order": "W34",
@@ -3880,13 +3999,16 @@
         "Q05",
         "Q11",
         "Q28",
-        "Q29"
+        "Q29",
+        "R08",
+        "X13",
+        "AV3-05"
       ],
       "units": [
         "C06",
         "C40"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -3903,10 +4025,58 @@
       ],
       "receipts": [],
       "rollback": "Freeze simulator and reconcile every hold before resetting seed.",
-      "blockers": [
-        "W25"
+      "blockers": [],
+      "next": "Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W36.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W36 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W25"
+      "closure": {
+        "accept": "At 20000 halalas accept once, at 20001 reject. Charged without ticket produces escalation and zero reorders.",
+        "negative": "challenge expires while issuer settles",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation.",
+        "missingIntegration": "Simulated issuer, merchant and fulfillment evidence. Reconcile challenge, missing result and confirmed refund separately.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W36/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no duplicate purchase.",
+        "actions": [
+          "Use isolated issuer and seller doubles. Bind offer, challenge, fulfillment, refund, freeze and event reconciliation.",
+          "Simulated issuer, merchant and fulfillment evidence. Reconcile challenge, missing result and confirmed refund separately.",
+          "At 20000 halalas accept once, at 20001 reject. Charged without ticket produces escalation and zero reorders.",
+          "challenge expires while issuer settles",
+          "Freeze simulator and reconcile every hold before resetting seed."
+        ],
+        "downstream": [
+          {
+            "order": "W45",
+            "otherPrerequisites": [
+              "W37",
+              "W34"
+            ]
+          },
+          {
+            "order": "W44",
+            "otherPrerequisites": [
+              "W30",
+              "W31",
+              "W38",
+              "W39",
+              "W41",
+              "W43",
+              "W35",
+              "W21",
+              "W24",
+              "W40"
+            ]
+          }
+        ]
+      }
     },
     "W37": {
       "order": "W37",
@@ -3917,13 +4087,15 @@
       ],
       "tests": [
         "AW37",
-        "PX01"
+        "PX01",
+        "R09",
+        "X14"
       ],
       "units": [
         "C04",
         "C06"
       ],
-      "state": "blocked",
+      "state": "in-progress",
       "testedCommit": null,
       "commands": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
@@ -3940,10 +4112,43 @@
       ],
       "receipts": [],
       "rollback": "Freeze strategy and retain journal for replay.",
-      "blockers": [
-        "W25"
+      "blockers": [],
+      "next": "Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated.",
+      "requiredVerification": [
+        "node tools/intake/index.ts check --offline",
+        "pnpm install --offline --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+        "pnpm exec tsc --noEmit",
+        "node --test acceptance/W37.test.mjs",
+        "node --test \"acceptance/*.test.mjs\"",
+        "node tools/intake/parity.ts --order W37 --offline",
+        "node tools/intake/compose.ts --check"
       ],
-      "next": "Verify W25"
+      "closure": {
+        "accept": "Mismatched instrument or stale feed suppresses entries. Identical replay leaves one paper fill and no broker call.",
+        "negative": "conflicting exchange quotes",
+        "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at finance gate.",
+        "implemented": "Prerequisites verified for isolated synthetic work.",
+        "missingImplementation": "Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated.",
+        "missingIntegration": "Two feed confirmation and synthetic paper ledger only. Reject stale, forwarded and conflicting data.",
+        "missingVerification": "red/green transcript, unit provenance, redacted observer traces and measured budget in evidence/W37/",
+        "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no trade.",
+        "actions": [
+          "Join two timestamped quote feeds, strategy version and loss stop. Keep synthetic fills isolated.",
+          "Two feed confirmation and synthetic paper ledger only. Reject stale, forwarded and conflicting data.",
+          "Mismatched instrument or stale feed suppresses entries. Identical replay leaves one paper fill and no broker call.",
+          "conflicting exchange quotes",
+          "Freeze strategy and retain journal for replay."
+        ],
+        "downstream": [
+          {
+            "order": "W45",
+            "otherPrerequisites": [
+              "W36",
+              "W34"
+            ]
+          }
+        ]
+      }
     },
     "W39": {
       "order": "W39",
@@ -4321,11 +4526,10 @@
       "blockers": [
         "W21",
         "W24",
-        "W25",
         "W27",
         "W45"
       ],
-      "next": "Verify W21, W24, W25, W27, W45"
+      "next": "Verify W21, W24, W27, W45"
     },
     "W29": {
       "order": "W29",
@@ -4389,12 +4593,13 @@
       "S04"
     ],
     "inProgress": [
-      "W42",
       "W35",
-      "W23",
-      "W25",
       "W40",
+      "W24",
+      "W26",
       "W34",
+      "W36",
+      "W37",
       "W39"
     ],
     "releaseQualified": false

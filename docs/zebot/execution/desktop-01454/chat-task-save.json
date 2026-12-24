@@ -1,0 +1,28 @@
+{
+  "phase": "task-save",
+  "started": "2026-12-24T13:08:46.133Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T13:08:46.522Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "Reordered fields with submission held",
+      "at": "2026-12-24T13:08:48.782Z",
+      "order": [
+        "City",
+        "Name",
+        "Review submission"
+      ],
+      "image": "chat-task-save-workflow.png"
+    },
+    {
+      "step": "five revisions",
+      "at": "2026-12-24T13:08:51.124Z",
+      "image": "chat-task-save-open.png"
+    }
+  ],
+  "completed": true
+}

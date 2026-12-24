@@ -1,0 +1,364 @@
+{
+  "order": "W42",
+  "base": "a37cd77f9a44a9b661958093ab04535a744d5e28",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 over UTF-8 text with LF",
+  "dependencies": [
+    {
+      "id": "W19",
+      "commit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "SESSION.md",
+          "sha256": "954ef2a250a7a8b7b8f501a1e3094208b41868021d09a42e387cebd3de044322"
+        },
+        {
+          "path": "integration-tests.txt",
+          "sha256": "b4f43eaaad82aa3d0c1de3743e3539a2a6b0b73d8322aab788e4a371a6feec12"
+        },
+        {
+          "path": "W08-evidence/windows.txt",
+          "sha256": "8ead5009061130769145f4b79b67ca6c4a65c95a86352358492d7d77d145a413"
+        },
+        {
+          "path": "DEVICE-STUDIO.md",
+          "sha256": "2ee98bdba7fbe52361e2b742d7fd9759c863a67966e54f2406a06fbd51751957"
+        },
+        {
+          "path": "desktop-012/windows.txt",
+          "sha256": "206709e667de1b6746ff4dadc9066044aa818bd7129110e2d2d34a5084b0c1b1"
+        },
+        {
+          "path": "desktop-012/pins.jsonl",
+          "sha256": "b8b72e97e81c0b5d543b829ae73be4667a665228fb0ad957d3677c723134327a"
+        },
+        {
+          "path": "desktop-012/chat-first.json",
+          "sha256": "111f4eee81478e16640972609f9e79a3a401230c760a25236a7ebadcf8ad48aa"
+        },
+        {
+          "path": "desktop-012/chat-reopen.json",
+          "sha256": "b636f732f3f199bdae820ecdd8d2d7f2b388c0a67658b2e1fcf43009570701d1"
+        },
+        {
+          "path": "desktop-012/chat-connections.json",
+          "sha256": "31585240d936f8efe6d0a41d58ce3639063f1dfbfcee28cbfe57bd5ef22c5793"
+        },
+        {
+          "path": "desktop-012/chat-deleted.json",
+          "sha256": "b0c6a8d1c7e7e866eceaaf112b05e7e60ba200ad8365142ba4ada5af3a29fe98"
+        },
+        {
+          "path": "desktop-014/README.md",
+          "sha256": "491402c5844ae4221ef4844b307a1c347fbe1caaa3c9fa41d8b8889a6ee609dc"
+        },
+        {
+          "path": "desktop-0141/README.md",
+          "sha256": "861666c73ecff34d8d52e602f405f8d2daee77216096ebb53724c164faa77d53"
+        },
+        {
+          "path": "desktop-0141/windows.txt",
+          "sha256": "8b106390c09bcc65304952f58f9f3f20f38649a7389918a36e965d7cf3940799"
+        },
+        {
+          "path": "desktop-0143/windows.txt",
+          "sha256": "45a29024d905d8759e754d56c30db50ef6866f6e5ac1ff7d1dfb53e863b6640e"
+        },
+        {
+          "path": "desktop-0144/windows.txt",
+          "sha256": "275050ec3eb9ad7c7690d1b133a6cc9a18685c1ffa6a4951b8f7fa8e042029b6"
+        },
+        {
+          "path": "desktop-0147/README.md",
+          "sha256": "66029141a142481ea509186ec90fbc7a12b5ccd81b609c183d73584ddf63b9ab"
+        },
+        {
+          "path": "desktop-01417/README.md",
+          "sha256": "1a3b6b937b34afecab7d664f326586fe4a4fc80a4e7b1ad7375a25ead9da8f05"
+        },
+        {
+          "path": "desktop-01420/README.md",
+          "sha256": "db54c64d82e6be4e61d193dd27dd4739ffbd81d24cb120777e45edab34b6ea57"
+        },
+        {
+          "path": "desktop-01422/README.md",
+          "sha256": "2c94a236a331c9b6baeba7895d34730acf6dcab1fe7573862f2a2fc62001b0b9"
+        },
+        {
+          "path": "desktop-01429/README.md",
+          "sha256": "b42335882f23fdf2df38a3ab1687761a2fa9e38971d5aa293ac479863f8bc295"
+        },
+        {
+          "path": "desktop-01432/README.md",
+          "sha256": "bbae943dfe00b6321ffa2222f591f246d20a076a45b3e2880943c079ce2d41a4"
+        },
+        {
+          "path": "desktop-01445/README.md",
+          "sha256": "5a5235439b124e7e87f91659c347fc90cde630f208f54b6b3362c84062127a8e"
+        },
+        {
+          "path": "desktop-01445/gate.txt",
+          "sha256": "da295ee669816ce374778f70f975d34d2e90e14c26ba13bb12157795f1affc3a"
+        },
+        {
+          "path": "desktop-01445/p5.txt",
+          "sha256": "9d055ac8a9b19aa71b32b3c9be8631c2a4948f194ae60c13906c9e4fcad9fc59"
+        },
+        {
+          "path": "desktop-01445/review.txt",
+          "sha256": "7816bd17c135abed51d77ecbfa8dc3e4b071c4565c4fb48fd9bb874a756055f2"
+        },
+        {
+          "path": "evidence/W19/green.txt",
+          "sha256": "e67dea3f34aeca77002d739bde34423b1998d8120c115e3566b1d724ece2d962"
+        },
+        {
+          "path": "evidence/W19/red.txt",
+          "sha256": "ec27d9e5659e4eb3fe58e5d598ec6015600264bd8cea460a176533e46c18b2db"
+        },
+        {
+          "path": "evidence/W19/sources.json",
+          "sha256": "2754eefac405585bdfad2b509cab1223535a38949cc860da9d00c9e4114b41c2"
+        },
+        {
+          "path": "evidence/W19/strict.json",
+          "sha256": "01deba894cbc5ea9c5ef4a9ed7f836c0489240dd65145730c890c47eb26edaeb"
+        },
+        {
+          "path": "evidence/W19/README.md",
+          "sha256": "257543a364d45d2c926881ae54a4f48f68029a61dcd5ff4415e526b5d02d8b69"
+        }
+      ]
+    },
+    {
+      "id": "W20",
+      "commit": "6923c91a76c2750919999191efd957ec67cfd767",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "windows-045-orders/orders.txt",
+          "sha256": "4944404c8362348003153df1e3bf6290dafb852cf80dfe9eb5ee86a2ee143e82"
+        },
+        {
+          "path": "desktop-01446/windows.txt",
+          "sha256": "0dcc9cfd4a963b175bc2456236600d995187897470a686eec162aeebe4a6e69e"
+        },
+        {
+          "path": "evidence/W20/strict.json",
+          "sha256": "6e2f832b70ac2c1ee85e221c2aa7801e65618e62dd8a85d675e2fea1e3b78f4f"
+        },
+        {
+          "path": "desktop-01447/README.md",
+          "sha256": "c0a1bc17ca554daa9d66834aea3b21a965020f425407bfdfa7afec1972754225"
+        },
+        {
+          "path": "desktop-01447/qualified.txt",
+          "sha256": "fa3741841248e94ac8d12ad91744383ae12a206dbb40473cd8044c6d4feafebd"
+        },
+        {
+          "path": "desktop-01447/budget.txt",
+          "sha256": "0c8d47566f9c2569ae29bf8861b602343f7e83daadb562028df1132b42a337f4"
+        },
+        {
+          "path": "evidence/W20/green.txt",
+          "sha256": "1533a9dc01ed2b478fa5c7c09137decaaccf24c8e44f9aa02ab879da0bdcb4ba"
+        },
+        {
+          "path": "evidence/W20/red.txt",
+          "sha256": "373f5a630bc9b14685aba292c91120f0f4f1802dee52dcbcacf765851d049a58"
+        },
+        {
+          "path": "evidence/W20/sources.json",
+          "sha256": "6aa70b33626cd3f19fd52d1e0d1908b8a20eca608e3611fd9246d6ded44acda1"
+        },
+        {
+          "path": "evidence/W20/README.md",
+          "sha256": "cb86b37f7e00bd34dc38ae577c0f9ddf8548ec4e4d457a37d9e07735fc3e1e82"
+        }
+      ]
+    },
+    {
+      "id": "W46",
+      "commit": "6f3b17f3a16a5ea7479af217dd7fc80848b673d4",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "SESSION.md",
+          "sha256": "954ef2a250a7a8b7b8f501a1e3094208b41868021d09a42e387cebd3de044322"
+        },
+        {
+          "path": "integration-tests.txt",
+          "sha256": "b4f43eaaad82aa3d0c1de3743e3539a2a6b0b73d8322aab788e4a371a6feec12"
+        },
+        {
+          "path": "DEVICE-STUDIO.md",
+          "sha256": "2ee98bdba7fbe52361e2b742d7fd9759c863a67966e54f2406a06fbd51751957"
+        },
+        {
+          "path": "desktop-012/windows.txt",
+          "sha256": "206709e667de1b6746ff4dadc9066044aa818bd7129110e2d2d34a5084b0c1b1"
+        },
+        {
+          "path": "desktop-012/pins.jsonl",
+          "sha256": "b8b72e97e81c0b5d543b829ae73be4667a665228fb0ad957d3677c723134327a"
+        },
+        {
+          "path": "desktop-014/README.md",
+          "sha256": "491402c5844ae4221ef4844b307a1c347fbe1caaa3c9fa41d8b8889a6ee609dc"
+        },
+        {
+          "path": "desktop-0141/README.md",
+          "sha256": "861666c73ecff34d8d52e602f405f8d2daee77216096ebb53724c164faa77d53"
+        },
+        {
+          "path": "desktop-0141/windows.txt",
+          "sha256": "8b106390c09bcc65304952f58f9f3f20f38649a7389918a36e965d7cf3940799"
+        },
+        {
+          "path": "desktop-0143/windows.txt",
+          "sha256": "45a29024d905d8759e754d56c30db50ef6866f6e5ac1ff7d1dfb53e863b6640e"
+        },
+        {
+          "path": "desktop-0144/windows.txt",
+          "sha256": "275050ec3eb9ad7c7690d1b133a6cc9a18685c1ffa6a4951b8f7fa8e042029b6"
+        },
+        {
+          "path": "desktop-0147/README.md",
+          "sha256": "66029141a142481ea509186ec90fbc7a12b5ccd81b609c183d73584ddf63b9ab"
+        },
+        {
+          "path": "desktop-0146/README.md",
+          "sha256": "b3d99a510741d11791eff76191a0baab1a54777fbd635f8ccbddd5d559381c75"
+        },
+        {
+          "path": "desktop-01413/README.md",
+          "sha256": "9b821b102e5b442be2b3eb0fdeaa3f9bb79eccbe11d45298de7d69485e49a5fb"
+        },
+        {
+          "path": "desktop-01420/witness/README.md",
+          "sha256": "49b38e23444a5868bfeeebb3945bdf041b904da725c9467abce6a620b0c8974c"
+        },
+        {
+          "path": "desktop-01424/README.md",
+          "sha256": "965590e812c69d5887be3340829d5fb76f150589b1d0cc766bd7b5f48f52f790"
+        },
+        {
+          "path": "desktop-01429-fence/README.md",
+          "sha256": "b9874e50ebb034087f85b83e78593041e10c112c982fb3876cff6a2e9f7afb54"
+        },
+        {
+          "path": "desktop-01445/README.md",
+          "sha256": "5a5235439b124e7e87f91659c347fc90cde630f208f54b6b3362c84062127a8e"
+        },
+        {
+          "path": "desktop-01445/gate.txt",
+          "sha256": "da295ee669816ce374778f70f975d34d2e90e14c26ba13bb12157795f1affc3a"
+        },
+        {
+          "path": "desktop-01445/p2.txt",
+          "sha256": "4c62a3c844966717dec071efa9acd7be7d63a9713682dc5f66dfe5b1cf2cc867"
+        },
+        {
+          "path": "desktop-01445/fold.txt",
+          "sha256": "9bc2658edb01b769b7cf018e83b8b8335d1ee99fd8f5c997ba5e7fec3ae2b606"
+        },
+        {
+          "path": "desktop-01445/review.txt",
+          "sha256": "7816bd17c135abed51d77ecbfa8dc3e4b071c4565c4fb48fd9bb874a756055f2"
+        },
+        {
+          "path": "evidence/W46/green.txt",
+          "sha256": "e38fb786dcaa5b364a9ae5a39c3ee98eebd29fc7a3d865e2b7373d52497eeb3d"
+        },
+        {
+          "path": "evidence/W46/red.txt",
+          "sha256": "f59e47380cafca70ffb4e1b214f9db1c346904fb41f72fbc333b17b27cd6de48"
+        },
+        {
+          "path": "evidence/W46/sources.json",
+          "sha256": "6ac052387cd27748b425724f97a2dfd13f3f7ef9f792a164aea795f3bad2ff87"
+        },
+        {
+          "path": "evidence/W46/strict.json",
+          "sha256": "0a33e10b29796066644cac304ce2206e3aeccfdd68ae1f3bf7d9037d65a86b83"
+        },
+        {
+          "path": "evidence/W46/README.md",
+          "sha256": "03a15588865392fabe58c628eec8a345d3852e16bf53aed95aebed2940aae714"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C03",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/server/src/zebot/DevicePlanner.ts",
+      "symbol": "DevicePlanner",
+      "gitBlob": "cdf87bd86a0e823af50bd0641771f3d207ef2c45"
+    },
+    {
+      "key": "C19",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "TheHalfmoon/Orcel",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-policy/src/lib.rs",
+      "symbol": "PolicyEngine",
+      "gitBlob": "0a46edf29c2efbf87c7a9053c4bf91f8cbb48eca"
+    },
+    {
+      "key": "C20",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "TheHalfmoon/Orcel",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-provider-browser/src/lib.rs",
+      "symbol": "ValidatedDestination",
+      "gitBlob": "247dbe6f9cd9a3f31e2f66029b3d4f6ff418f9cb"
+    },
+    {
+      "key": "C21",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "TheHalfmoon/Orcel",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-provider-uia/src/lib.rs",
+      "symbol": "DesktopShapeQualification",
+      "gitBlob": "ddbc4a57d0d66838424a183735e06b6c2f145003"
+    },
+    {
+      "key": "C22",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "TheHalfmoon/Orcel",
+      "commit": "de38c940dab9c067828168f4408f14f3dda63654",
+      "path": "crates/orcel-provider-fs/src/lib.rs",
+      "symbol": "WritePreview",
+      "gitBlob": "282c48458b612a6a55c5c69f832e54b580ad3969"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01454/qualified.txt",
+      "sha256": "c27e90b7d6bf0d469eeae5f585b4ebdca801330fd78d9e6ee1673a2d1db5d3ef"
+    },
+    {
+      "path": "evidence/W42/red.txt",
+      "sha256": "f917d7adc310b96a0a709f137f1cb77d00cfda8991bbd5a24ef8e5e2c2069a97"
+    },
+    {
+      "path": "evidence/W42/green.txt",
+      "sha256": "05965b002433ea7b92474bc4a825a6454628e0cae908afc26a2d36ec0b38e7f1"
+    },
+    {
+      "path": "evidence/W42/strict.json",
+      "sha256": "7be35135ab0f457b3ceee2cd84a34d2e814b2261d076c34ff79dff437099f845"
+    }
+  ]
+}

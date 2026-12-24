@@ -1,3 +1,7 @@
+# Windows synthetic qualification · 775 passes
+
+W23, W25 and W42 passed bounded independent review at a37cd77f9a44a9b661958093ab04535a744d5e28. [Clean run and packaged preview](desktop-01454/README.md). W25 single-submit still exceeds 150 ms. Current work includes W35, W40, W24, W26, W34, W36, W37, W39. Reproduce with desktop-01444/README.md and status.json. Keep physical P1, W04-R10, W05-R12 and production holds.
+
 # Windows 0.14.54-dev · workflow preview
 
 [Checks and reproduction](desktop-01454/README.md). Verify packaged Follow-ups, finish the a37cd77f regression and check W23, W25 and W42 against its results. Keep W34, W39 and W40 in progress pending qualification. Native W35 remains open.
