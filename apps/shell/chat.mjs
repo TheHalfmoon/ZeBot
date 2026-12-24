@@ -210,6 +210,16 @@ export function openChat(root){
     }
     return items.reverse()
   }
+  // Reuse W30 retry branching. Never copy later replies, draft state,
+  // pending document selections or temporary connection permissions.
+  function branch(id,bot,index,last,expected){
+    if(!Number.isSafeInteger(index)||index<0||index>=last)throw Error('Invalid turn')
+    const original=JSON.parse(db.prepare('SELECT payload FROM turns WHERE scope=? AND seq=?').get(id,index+1).payload)
+    if(original.role!=='user'||(expected!==undefined&&original.content!==expected))throw Error('Select a user message')
+    const target=create(bot)
+    db.prepare('INSERT INTO turns SELECT ?,seq,payload FROM turns WHERE scope=? AND seq<=?').run(target,id,index)
+    return {target,original}
+  }
   function saveDraft(id,draft){
       if(draft)db.prepare('INSERT OR REPLACE INTO drafts VALUES(?,(SELECT coalesce(max(seq),0) FROM turns WHERE scope=?),?)').run(key(id),id,draft)
       else db.prepare('DELETE FROM drafts WHERE scope=?').run(key(id))
@@ -425,6 +435,15 @@ export function openChat(root){
           else db.prepare('UPDATE threads SET bot=? WHERE id=?').run(JSON.stringify(chosen),id)
           break
         }
+        case 'branchDraft':{
+          if(command.id!==id||typeof command.expected!=='string'||cursor(id).pending)throw Error('Stale correction')
+          const value=text(command.text,32768)
+          const {target}=branch(id,bot,command.index,offset+messages.length,command.expected)
+          saveDraft(target,value)
+          const title=Array.from(value.trim().replace(/\s+/g,' ')).slice(0,64).join('')
+          db.prepare('UPDATE threads SET title=? WHERE id=?').run(title,target)
+          break
+        }
         case 'start':
         case 'retry':{
           if(cursor(id).pending)throw Error('Finish document review first')
@@ -435,12 +454,9 @@ export function openChat(root){
           let target=id,index=offset+messages.length,value=command.text
           if(op==='retry'){
             index=command.index??(offset+messages.findLastIndex(m=>m.role==='user'))
-            if(!Number.isSafeInteger(index)||index<0||index>=offset+messages.length)throw Error('Invalid turn')
-            const original=JSON.parse(db.prepare('SELECT payload FROM turns WHERE scope=? AND seq=?').get(id,index+1).payload)
-            if(original.role!=='user')throw Error('Select a user message')
-            value??=original.content
-            target=create(bot)
-            db.prepare('INSERT INTO turns SELECT ?,seq,payload FROM turns WHERE scope=? AND seq<=?').run(target,id,index)
+            const fork=branch(id,bot,index,offset+messages.length)
+            target=fork.target
+            value??=fork.original.content
           }
           const content=text(value,32768)
           append(target,index+1,{role:'user',content})

@@ -492,6 +492,14 @@ module.exports=async function(view,folder,phase){
       const verified=await turn('local arithmetic','17 + 25')
       if(!verified.startsWith('42')||!verified.includes('Ze Verify'))throw Error('Calculator failed')
       record('verified chat result',{image:await capture('calculator')})
+      const prior=await state()
+      await dom(()=>[...document.querySelectorAll('#chatMessages .z-edit')].at(-1).click())
+      if(!await dom(()=>document.querySelector('#chatEdit').value==='17 + 25'))throw Error('Unexpected edit target')
+      await fill('chatEdit','17 + 26')
+      await click('#chatSaveEdit')
+      await wait('correction saved without send',s=>!s.dialog&&s.ready&&s.threads===prior.threads+1&&s.count===prior.count-2)
+      if(!await dom(()=>document.querySelector('#chatPrompt').value==='17 + 26'))throw Error('Correction lost')
+      record('saved correction for review',{image:await capture('correction')})
       report.completed=true
       save()
       return

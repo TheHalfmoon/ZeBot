@@ -280,3 +280,39 @@ test('W12 memory file authority stays outside renderer commands and expires befo
   assert.equal(result.repairData,undefined)
   assert.equal(result.value,undefined)
 })
+
+test('W30 a correction survives loss of the controller without sending or overwriting either original draft',async t=>{
+  const {launch,send,kill}=fixture(t)
+  await launch()
+  const initial=(await send('state')).value
+  const selected=(await send('configure',initial.revision,{provider:'ollama',model:'synthetic-cloud'})).value
+  const first=(await send('start',selected.revision,{text:'12 + 5'})).value
+  const second=(await send('start',first.revision,{text:'17 + 25'})).value
+  assert.equal(second.messages.length,4)
+  const id=second.current.id
+  const rev=(await send('draft',second.revision,{text:'Unrelated original draft'})).value.revision
+  const change={id,index:2,expected:'17 + 25',text:'17 + 26'}
+  await kill()
+  await launch()
+  assert.equal((await send('branchDraft',rev,change)).error,'STALE')
+  const fresh=(await send('state')).value
+  assert.equal(fresh.current.id,id)
+  for(const invalid of [{index:3},{id:'wrong'},{expected:'superseded'},{index:0},{text:' '}]){
+    assert.ok((await send('branchDraft',fresh.revision,{...change,...invalid})).error)
+  }
+  const edited=(await send('branchDraft',fresh.revision,change)).value
+  assert.equal(edited.running,false)
+  assert.equal(edited.threads.length,fresh.threads.length+1)
+  assert.deepEqual(edited.messages,first.messages)
+  assert.equal(edited.draft,change.text)
+  await kill()
+  await launch()
+  assert.equal((await send('branchDraft',fresh.revision,change)).error,'STALE')
+  const reopened=(await send('state')).value
+  assert.equal(reopened.current.id,edited.current.id)
+  assert.equal(reopened.draft,change.text)
+  assert.deepEqual(reopened.messages,first.messages)
+  const original=(await send('select',reopened.revision,{id})).value
+  assert.equal(original.draft,'Unrelated original draft')
+  assert.deepEqual(original.messages,second.messages)
+})

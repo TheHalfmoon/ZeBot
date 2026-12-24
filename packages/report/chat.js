@@ -760,13 +760,44 @@
     input.select()
   }
   function edit(index){
-    modal(tr('Edit in a new chat','تعديل في محادثة جديدة'))
-    const text=field(tr('Your original chat will be kept.','ستبقى المحادثة الأصلية محفوظة.'),'textarea','chatEdit',state.messages[index].content,32768)
-    button(dialog,'chatResend',()=>{
-      if(!text.value.trim())return
+    const source=state,turn=source.offset+index,expected=source.messages[index].content
+    modal(tr('Edit in a new chat','تعديل في محادثة جديدة'),'chatEditClose')
+    const text=field(tr('Your original chat will be kept.','ستبقى المحادثة الأصلية محفوظة.'),'textarea','chatEdit',expected,32768)
+    const notice=add(dialog,'p')
+    notice.setAttribute('role','status')
+    const actions=add(dialog,'div','','studio-actions')
+    const save=button(actions,'chatSaveEdit',()=>commit(false),'',tr('Save as draft','حفظ كمسودة'))
+    const resend=button(actions,'chatResend',()=>commit(true),'z-primary',tr('Send edit','إرسال التعديل'),'send')
+    const close=$('chatEditClose')
+    const maySend=!source.current.disabled&&!source.current.disconnected&&!!source.current.bot.model
+    function available(){
+      save.disabled=!text.value.trim()||source!==state
+      resend.disabled=save.disabled||!maySend
+    }
+    text.oninput=available
+    available()
+    async function commit(send){
+      if(save.disabled||(send&&resend.disabled)||source!==state)return
+      const value=text.value
+      const hold=e=>e.preventDefault()
+      dialog.addEventListener('cancel',hold)
+      close.disabled=save.disabled=resend.disabled=text.readOnly=true
+      notice.textContent=tr('Saving the new draft…','جارٍ حفظ المسودة الجديدة…')
+      const ok=await act({op:'branchDraft',id:source.current.id,index:turn,expected,text:value})
+      dialog.removeEventListener('cancel',hold)
+      close.disabled=text.readOnly=false
+      if(!ok){
+        notice.textContent=tr('Save not confirmed. Copy your edit before closing. Reload and check the conversation list before trying again.',
+          'تعذر تأكيد الحفظ. انسخ التعديل قبل الإغلاق. أعد التحميل وتحقق من قائمة المحادثات قبل المحاولة مجددًا.')
+        text.oninput=null
+        text.focus()
+        return
+      }
+      if(!text.isConnected||!dialog.open)return
       dialog.close()
-      act({op:'retry',index:state.offset+index,text:text.value})
-    },'z-primary',tr('Send edit','إرسال التعديل'),'send')
+      prompt.focus()
+      if(send&&state.draft===value&&prompt.value===value)void act({op:'start',text:value})
+    }
     text.focus()
   }
   function copyButton(parent,text){
@@ -873,10 +904,10 @@
       }
       const actions=add(row,'div','','z-actions')
       copyButton(actions,msg.content)
-      if(user)button(actions,'',()=>edit(index),'z-icon z-mutate',tr('Edit in a new chat','تعديل في محادثة جديدة'),'edit',true)
+      if(user)button(actions,'',()=>edit(index),'z-icon z-mutate z-edit',tr('Edit in a new chat','تعديل في محادثة جديدة'),'edit',true)
       if(lastUser>=0&&(!user||index===state.messages.length-1)){
         const target=lastUser
-        button(actions,'',()=>act({op:'retry',index:state.offset+target}),'z-mutate',tr('Retry in new chat','إعادة المحاولة في محادثة جديدة'),'retry')
+        button(actions,'',()=>act({op:'retry',index:state.offset+target}),'z-mutate z-retry',tr('Retry in new chat','إعادة المحاولة في محادثة جديدة'),'retry')
       }
     }
     stream=null
@@ -896,6 +927,7 @@
   function controls(){
     const locked=busy||!state||state.running
     for(const b of [start,botNew,more,model,...chat.querySelectorAll('#chatSetup,#chatBots button,#chatThreads button,.z-mutate,.z-choices button')])b.disabled=locked
+    if(state?.review?.pending)for(const b of messages.querySelectorAll('.z-edit,.z-retry'))b.disabled=true
     connections.disabled=!state?.current
     prompt.disabled=locked
     send.hidden=!!state?.running
@@ -964,6 +996,7 @@
       if(command.op!=='state')search.value=''
       load(next)
       if(narrow.matches)toggleSide(false)
+      return true
     }catch(e){if(token===generation)error(command.op==='import'&&String(e).includes('INVALID_REQUEST')?'TRANSFER':e)}
     finally{
       busy=false
