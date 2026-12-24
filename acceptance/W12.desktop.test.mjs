@@ -21,6 +21,32 @@ function setup(t){
     path:name=>join(root,readFileSync(join(root,'memory.active'),'utf8'),name)}
 }
 
+test('W12 desktop clears only the confirmed audience and exact revisions',windows,t=>{
+  const {run,reopen}=setup(t)
+  const add=(scope,text,bot)=>run({op:'add',scope,text},bot)
+  const [other]=add('bot','Other private note','other')
+  const [first]=add('bot','First private note')
+  const clear=(scope,items)=>({op:'clear',scope,versions:items.map(({id,revision})=>({id,revision}))})
+  const prior=clear('bot',[first])
+  const both=add('bot','Second private note')
+  const stale=clear('bot',both)
+  assert.throws(()=>run(prior))
+  assert.throws(()=>run(stale,'other'))
+  const corrected=run({op:'edit',id:both[1].id,revision:1,text:'Corrected note'})
+  const shared=add('shared','Shared note').find(m=>m.scope==='shared')
+  const all=run({op:'list'})
+  for(const request of [stale,clear('bot',[first,shared]),clear('shared',[other]),clear('shared',[])]){
+    assert.throws(()=>run(request))
+    assert.deepEqual(run({op:'list'}),all)
+  }
+  assert.deepEqual(run(clear('bot',corrected)),[shared])
+  reopen()
+  assert.deepEqual(run({op:'list'}),[shared])
+  assert.deepEqual(run({op:'list'},'other'),[other,shared])
+  assert.deepEqual(run(clear('shared',[shared])),[])
+  reopen()
+  assert.deepEqual(run({op:'list'},'other'),[other])
+})
 test('W12 desktop persists explicit corrections and isolates bot facts on reopen',windows,t=>{
   const {run,reopen,root,path,close}=setup(t)
   const text='Use English for the synthetic briefing.'

@@ -164,6 +164,17 @@ function openProfile(home,create,anchor){
     if(closed||!command||typeof command!=='object'||Array.isArray(command))deny()
     const local=sourceFor(botId)
     const {op,id,revision,scope,text,days}=command
+    if(op==='clear'){
+      // Never expand a stale preview to include newly saved memories.
+      const {versions}=command
+      if(!['bot','shared'].includes(scope)||!Array.isArray(versions)||!versions.length||
+         Object.keys(command).some(k=>!['op','scope','versions'].includes(k)))deny()
+      const selected=list(local).items.filter(item=>item.scope===scope)
+      if(selected.length!==versions.length||selected.some((item,i)=>
+        item.id!==versions[i]?.id||item.revision!==versions[i]?.revision))deny()
+      memory.eraseMany(actor,selected.map(({id,revision})=>({id,rev:revision})))
+      return list(local)
+    }
     if(!['list','add','edit','delete'].includes(op) ||
        Object.keys(command).some(k=>!['op','id','revision','scope','text','days'].includes(k)))deny()
     const visible=list(local)

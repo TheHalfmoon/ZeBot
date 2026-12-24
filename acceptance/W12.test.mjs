@@ -24,6 +24,19 @@ function setup(t) {
   return {store,config,members,file,backup:join(root,'backup'),replica:join(root,'offline')}
 }
 const note = {source:'report',page:1,text:report[0],expires:50,consent:true,kind:'project'}
+test('W12 a rejected batch restores every earlier fact and tombstone',t=>{
+  const {store}=setup(t)
+  const first=store.save(owner,note)
+  const second=store.save(owner,{...note,page:2,text:report[1]})
+  const before=store.export(owner)
+  const versions=[{id:first,rev:1},{id:second,rev:1}]
+  for(const bad of [[],[versions[0],versions[0]],[versions[0],{id:second,rev:2}]]){
+    assert.throws(()=>store.eraseMany(owner,bad))
+    assert.deepEqual(store.export(owner),before)
+  }
+  store.eraseMany(owner,versions)
+  assert.deepEqual(store.export(owner),[])
+})
 test('AW12 stale index, pre-delete data restore and offline reconnect',t=>{
   const {store,file,backup,replica,config} = setup(t)
   const id = store.save(owner,note)

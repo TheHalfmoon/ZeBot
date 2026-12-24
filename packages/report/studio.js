@@ -731,6 +731,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     status.setAttribute('role','status')
     const search=input(panel,tr('Search memories','البحث في الذكريات'),'input','memorySearch',200)
     search.type='search'
+    const clearRow=add(panel,'div','memoryClearActions','studio-actions')
     const list=add(panel,'div','memoryItems')
     let items=[],loading=false,editing=null,confirming=null,expiryTimer
     // Refresh the visible projection after suspension or a clock jump.
@@ -782,6 +783,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
       days.disabled=loading||!setDays
       save.disabled=loading||!text.value.trim()||(setDays&&(!days.value||!days.validity.valid))
       for(const b of list.querySelectorAll('button'))b.disabled=loading
+      for(const b of clearRow.querySelectorAll('button'))b.disabled=loading
     }
     function edit(item){
       editing=item
@@ -796,6 +798,31 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     function draw(){
       list.replaceChildren()
       const term=search.value.trim().toLocaleLowerCase()
+      // Adapt single-note confirmation. Never clear a filtered set or
+      // silently extend a preview to cover new or corrected memories.
+      clearRow.replaceChildren()
+      if(!term&&!editing){
+        for(const audience of ['bot','shared']){
+          const versions=items.filter(m=>m.scope===audience).map(({id,revision})=>({id,revision}))
+          if(!versions.length)continue
+          const label=audience==='bot'?tr('Private to ','خاصة بـ ')+current.bot.name:tr('Shared with all bots','مشتركة مع كل المساعدين')
+          if(confirming===audience){
+            clearRow.replaceChildren()
+            add(clearRow,'strong','','',label+' · '+tr('Delete saved memories? ','حذف الذكريات المحفوظة؟ ')+versions.length)
+            add(clearRow,'small','','',tr('Copies in conversations and drafts will remain.','ستبقى النسخ في المحادثات والمسودات.'))
+            button(clearRow,'memoryClearCancel',()=>{confirming=null;draw();panel.querySelector('#memoryClear-'+audience)?.focus()},'',tr('Cancel','إلغاء'))
+            button(clearRow,'memoryClearConfirm',()=>request({op:'clear',scope:audience,versions}),
+              'z-danger',tr('Confirm deletion','تأكيد الحذف'))
+            break
+          }
+          button(clearRow,'memoryClear-'+audience,()=>{
+            confirming=audience
+            draw()
+            panel.querySelector('#memoryClearCancel').focus()
+          },'z-danger',tr('Delete all · ','حذف الكل · ')+label+' ('+versions.length+')')
+        }
+      }
+      clearRow.hidden=!clearRow.childElementCount
       for(const item of items){
         if(!item.text.toLocaleLowerCase().includes(term))continue
         const card=add(list,'article')
@@ -860,7 +887,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
         confirming=null
         if(command.op==='list')draw()
         else{
-          if(command.op!=='delete'||command.id===editing?.id){
+          if(command.op!=='clear'&&(command.op!=='delete'||command.id===editing?.id)){
             editing=null
             days.value='30'
             text.value=''
@@ -869,12 +896,15 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
           search.value=''
           draw()
         }
-        status.textContent=command.op==='list'?'':command.op==='delete'?tr('Memory deleted.','حُذفت الذكرى.'):tr('Memory saved.','حُفظت الذكرى.')
+        status.textContent=command.op==='clear'?tr('Memories deleted · ','تم حذف الذكريات · ')+command.versions.length:
+          command.op==='list'?'':command.op==='delete'?tr('Memory deleted.','حُذفت الذكرى.'):tr('Memory saved.','حُفظت الذكرى.')
       }catch{
         items=[]
         confirming=null
         if(editing){text.value='';editing=null;scope.value='bot'}
         list.replaceChildren()
+        clearRow.replaceChildren()
+        clearRow.hidden=true
         continuity.textContent=''
         delete continuity.dataset.state
         status.textContent=tr('Could not confirm this memory. Refresh and check the current version.','تعذّر تأكيد الذكرى. حدّث القائمة وتحقّق من الإصدار الحالي.')

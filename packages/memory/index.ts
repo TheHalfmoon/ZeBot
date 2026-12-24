@@ -165,10 +165,20 @@ export class Memory {
     })
   }
   erase(actor:Actor,id:string,rev:number) {
+    this.eraseMany(actor,[{id,rev}])
+  }
+  // Use the same W12 tombstone and operation savepoint for every revision.
+  // A stale record or revoked member must roll back the entire selection.
+  eraseMany(actor:Actor,versions:readonly Version[]) {
     this.#transaction(()=>{
-      if(this.#current(actor,id).rev!==rev) deny()
-      this.#db.prepare('UPDATE guard.head SET digest=NULL WHERE id=?').run(id)
-      this.#db.prepare('DELETE FROM facts WHERE id=?').run(id)
+      if(!Array.isArray(versions)||!versions.length)deny()
+      const forget=this.#db.prepare('UPDATE guard.head SET digest=NULL WHERE id=?')
+      const remove=this.#db.prepare('DELETE FROM facts WHERE id=?')
+      for(const {id,rev} of versions){
+        if(this.#current(actor,id).rev!==rev) deny()
+        forget.run(id)
+        remove.run(id)
+      }
     })
   }
   viewers(actor:Actor,id:string) {

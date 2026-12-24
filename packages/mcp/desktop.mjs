@@ -43,10 +43,10 @@ export function desktopConnection(){
         const job=grant.job
         if(method==='prompts/get')return job?.op==='preview'&&!job.controller.signal.aborted&&
           name===review&&args?.fixture===job.fixture&&args.language===job.language&&Object.keys(args).length===2
-        if(method==='resources/read')return job?.op==='source'&&!job.controller.signal.aborted&&
+        if(method==='resources/read')return (job?.op==='source'||job?.op==='evidence')&&!job.controller.signal.aborted&&
           name===sourceUri(job.fixture)&&args&&Object.keys(args).length===0
         if(method!=='tools/call')return ['connect','ready','discover','tools/list','resources/list','prompts/list','ping'].includes(method)
-        return job?.op==='invoke' && !job.controller.signal.aborted && name===tool &&
+        return (job?.op==='invoke'||job?.op==='evidence') && !job.controller.signal.aborted && name===tool &&
           args?.fixture===job.fixture && args.language===job.language && args.date===date &&
           Object.keys(args).length===3
       }
@@ -80,7 +80,7 @@ export function desktopConnection(){
       return result('cancelled')
     }
     if(!grant?.session || state!=='connected')return status()
-    if(grant.job || !['invoke','source','preview','probe'].includes(op) ||
+    if(grant.job || !['invoke','source','preview','probe','evidence'].includes(op) ||
        (op!=='probe' && (!fixtures.includes(fixture)||!['en','ar'].includes(language))))return result('unavailable')
     const job={op,fixture,language,controller:new AbortController()}
     grant.job=job
@@ -98,13 +98,17 @@ export function desktopConnection(){
         if(grant.session.health().state!=='ready')throw Error('Unavailable')
         return {...result('connected'),fixture,preview:verifyPrompt(args,reply)}
       }
-      if(op==='source'){
+      // Keep both SDK reads on the same cancellable grant. Neither partial
+      // results nor arbitrary peer-provided text can enter the chat draft.
+      let source
+      if(op==='source'||op==='evidence'){
         const uri=sourceUri(fixture)
         const reply=await grant.session.invoke('resources/read',uri,{},signal)
         if(current!==grant)return result(grant.ended)
         signal.throwIfAborted()
         if(grant.session.health().state!=='ready')throw Error('Unavailable')
-        return {...result('connected'),source:verifySource(uri,reply)}
+        source=verifySource(uri,reply)
+        if(op==='source')return {...result('connected'),source}
       }
       const args={fixture,language,date}
       const reply=await grant.session.invoke('tools/call',tool,args,signal)
@@ -115,7 +119,12 @@ export function desktopConnection(){
       const report=JSON.parse(reply.content[0].text)
       const bytes=readInvoice(join(import.meta.dirname,'../../fixtures',fixture+'.json'))
       if(identifyInvoice(bytes).fixture!==fixture || !verifyReport(bytes,report,args))throw Error('Invalid report')
-      return {...result('connected'),fixture,total:report.total}
+      if(source){
+        const sum=source.rows.reduce((acc,[,gross,discount])=>acc+(gross-discount),0)
+        if(source.fixture!==fixture||source.currency!=='SAR'||source.scale!==2||
+           !Number.isSafeInteger(sum)||sum!==report.total)throw Error('Inconsistent source')
+      }
+      return {...result('connected'),fixture,total:report.total,...(source?{source}:{})}
     }catch{
       if(current!==grant)return result(grant.ended)
       if(signal.aborted)return result('cancelled')

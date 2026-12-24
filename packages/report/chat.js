@@ -190,7 +190,7 @@
     else if(state.current.disconnected)note.textContent=tr('Model disconnected. Open model settings to reconnect.','النموذج غير متصل. افتح إعدادات النموذج لإعادة الاتصال.')
     label(attach,tr('Add invoice data','إضافة بيانات فاتورة'),'clip',true)
     label(model,bot.model||tr('Choose model','اختيار نموذج'),'settings')
-    if(bot.model)model.title=providers[bot.provider]+' · '+bot.model
+    if(bot.model)model.title=model.ariaLabel=providers[bot.provider]+' · '+bot.model
     bots.replaceChildren()
     for(const b of state.bots){
       const row=add(bots,'div','','z-row')
@@ -198,6 +198,8 @@
       select.prepend(node('bdi','z-avatar',Array.from(b.name)[0]))
       if(b.disabled)select.append(tr(' · Paused',' · متوقف'))
       select.title=tr('Start a chat with ','بدء محادثة مع ')+b.name
+      if(b.model)select.title+=' · '+providers[b.provider]+' · '+b.model
+      select.ariaLabel=select.title+(b.disabled?tr(' · Paused',' · متوقف'):'')
       select.setAttribute('aria-current',String(current.botId===b.id))
       if(b.id!=='ze')button(row,'',()=>setup('edit',b),'z-icon',tr('Edit ','تعديل ')+b.name,'edit',true)
     }
@@ -282,7 +284,7 @@
     for(const id of ['report-01','report-02','report-03'])fixture.add(new Option(id+'.json',id))
     const source=button(pane,'connectionSource',()=>request('source'),'',tr('Review source rows','مراجعة بنود المصدر'))
     const preview=button(pane,'connectionPreview',()=>request('preview'),'',tr('Preview invoice prompt','معاينة طلب المراجعة'))
-    const invoke=button(pane,'connectionInvoke',()=>request('invoke'),'z-primary',tr('Calculate net total','حساب الإجمالي الصافي'))
+    const invoke=button(pane,'connectionInvoke',()=>request('evidence'),'z-primary',tr('Calculate and check rows','حساب البنود والتحقق منها'))
     const cancel=button(pane,'connectionCancel',()=>request('cancel'),'',tr('Cancel request','إلغاء الطلب'),'close')
     const result=add(pane,'div','connectionResult')
     result.setAttribute('role','status')
@@ -295,7 +297,7 @@
     let sequence=0,connected=false,available=false,mayRevoke=false
     function controls(pending=''){
       const active=!!pending
-      const cancellable=['connect','probe','invoke','source','preview'].includes(pending)
+      const cancellable=['connect','probe','evidence','source','preview'].includes(pending)
       refresh.disabled=connect.disabled=active
       connect.hidden=connected
       row.hidden=!mayRevoke
@@ -311,7 +313,7 @@
       result.replaceChildren()
       controls(op)
       delete status.dataset.state
-      status.textContent=op==='invoke'?tr('Calculating…','جارٍ الحساب…'):tr('Checking connection…','جارٍ التحقق من الاتصال…')
+      status.textContent=op==='evidence'?tr('Checking rows and total…','جارٍ التحقق من البنود والإجمالي…'):tr('Checking connection…','جارٍ التحقق من الاتصال…')
       let reply
       try{reply=await api.connection({op,fixture:sample,language:root.lang})}
       catch{reply=null}
@@ -329,18 +331,21 @@
         tools.append(tr('Read-only tool · ','أداة للقراءة فقط · '))
         add(tools,'code','','','report_net').dir='ltr'
       }else if(connected)tools.textContent=tr('Check tools to find the invoice calculator.','افحص الأدوات للعثور على حاسبة الفواتير.')
+      function offerDraft(id,value){
+        const append=button(result,id,()=>{
+          if(token!==sequence||!dialog.open||!append.isConnected||!connected||sample!==fixture.value||
+             state.current.id!==thread||prompt.disabled||busy)return
+          appendDraft(value,status)
+        },'z-primary',tr('Add to draft','إضافة إلى المسودة'))
+        append.disabled=prompt.disabled||busy
+        result.scrollIntoView({block:'nearest'})
+      }
       if(op==='preview'&&connected&&available&&reply.fixture===sample&&typeof reply.preview==='string'){
         add(result,'strong','','',tr('Preview only · Nothing sent to a model','معاينة فقط · لم يُرسل شيء إلى أي نموذج'))
         const text=add(result,'div','connectionPrompt','studio-content',reply.preview)
         text.dir='auto'
         text.tabIndex=0
-        const append=button(result,'connectionAppend',()=>{
-          if(token!==sequence||!dialog.open||!append.isConnected||!connected||sample!==fixture.value||
-             state.current.id!==thread||prompt.disabled||busy)return
-          appendDraft(reply.preview,status)
-        },'z-primary',tr('Add to draft','إضافة إلى المسودة'))
-        append.disabled=prompt.disabled||busy
-        result.scrollIntoView({block:'nearest'})
+        offerDraft('connectionAppend',reply.preview)
       }
       if(op==='source'&&connected&&available&&reply.source?.fixture===sample){
         const table=add(result,'table','connectionRows')
@@ -357,10 +362,18 @@
           for(const value of [gross,discount])add(row,'td','','',format.format(value/100))
         }
       }
-      if(op==='invoke'&&connected){
-        if(available&&reply.fixture===sample&&Number.isSafeInteger(reply.total)){
-          add(result,'bdi','','',sample).dir='ltr'
-          add(result,'strong','','',new Intl.NumberFormat(root.lang,{style:'currency',currency:'SAR'}).format(reply.total/100))
+      if(op==='evidence'&&connected){
+        if(available&&reply.fixture===sample&&reply.source?.fixture===sample&&Number.isSafeInteger(reply.total)){
+          const format=new Intl.NumberFormat(root.lang,{minimumFractionDigits:2,maximumFractionDigits:2})
+          const amount=value=>format.format(value/100)
+          const lines=[sample+'.json · SAR',tr('Gross − discount = net','الإجمالي − الخصم = الصافي'),
+            ...reply.source.rows.map(([id,gross,discount])=>id+' · '+amount(gross)+' − '+amount(discount)+' = '+amount(gross-discount)),
+            tr('Net total · ','الإجمالي الصافي · ')+amount(reply.total)+' SAR']
+          add(result,'strong','','',tr('Checked against source rows','تم التحقق من بنود المصدر'))
+          const evidence=add(result,'div','connectionEvidence','studio-content',lines.join('\n'))
+          evidence.dir='ltr'
+          evidence.tabIndex=0
+          offerDraft('connectionAddEvidence',lines.join('\n'))
         }else result.textContent=tr('No matching total. Check tools and retry.','لا توجد نتيجة مطابقة. افحص الأدوات ثم أعد المحاولة.')
       }
       controls()
@@ -400,6 +413,62 @@
     return el
   }
   const providers={ollama:'Ollama · 11434','ollama-local':'Ollama · 11435',lmstudio:'LM Studio · 1234'}
+  // Keep W11 discovery scoped to the selected server. As in the C12
+  // provider registry, a model name alone does not identify a route.
+  function localPicker({provider,models,info,refresh,apply,bot}){
+    const choices=new Map()
+    if(bot.model)choices.set(bot.provider,bot.model)
+    let scan=0,server,available=new Set()
+    const valid=()=>server===provider.value&&available.has(models.value)
+    function choose(){
+      apply.disabled=!valid()
+      if(apply.disabled)return
+      choices.set(server,models.value)
+      info.textContent=tr('Selected · ','المحدد · ')+providers[server]+' · '+models.value
+    }
+    async function discover(){
+      const request=++scan,id=provider.value
+      server=undefined
+      available.clear()
+      models.replaceChildren()
+      refresh.disabled=models.disabled=apply.disabled=true
+      info.textContent=tr('Looking for installed models…','جارٍ البحث عن النماذج المثبتة…')
+      try{
+        const list=await api.run({op:'models',provider:id})
+        if(request!==scan||id!==provider.value)return
+        if(!list.length){
+          info.textContent=tr('Load a model in the selected server, then try again.','حمّل نموذجًا على الخادم المحدد ثم أعد البحث.')
+          return
+        }
+        const prior=choices.get(id)
+        const missing=prior&&!list.includes(prior)
+        const confirm=missing||(!prior&&bot.model&&bot.provider!==id)
+        if(confirm){
+          const placeholder=new Option(tr('Choose a model','اختر نموذجًا'),'')
+          placeholder.disabled=true
+          models.add(placeholder)
+        }
+        for(const value of list)models.add(new Option(value,value))
+        server=id
+        available=new Set(list)
+        models.disabled=false
+        if(confirm){
+          models.value=''
+          info.textContent=missing?prior+tr(' is unavailable. Choose a replacement or refresh.',' غير متاح. اختر بديلًا أو أعد البحث.'):
+            tr('Choose a model on ','اختر نموذجًا على ')+providers[id]
+          return
+        }
+        models.value=prior||list[0]
+        choose()
+      }catch{
+        if(request===scan)info.textContent=tr('Start the selected server and check the port, then try again.','شغّل الخادم المحدد وتحقق من المنفذ ثم أعد البحث.')
+      }finally{if(request===scan)refresh.disabled=false}
+    }
+    models.onchange=choose
+    refresh.onclick=provider.onchange=discover
+    void discover()
+    return valid
+  }
   const historyLabel=n=>n===0?tr('Only the current message','الرسالة الحالية فقط'):
     tr('Up to ','حتى ')+(n??255)+tr(' previous exchanges',' من الرسائل والردود السابقة')
   function setup(mode,bot=state.current.bot){
@@ -414,6 +483,15 @@
       instructions=field(tr('Instructions','التعليمات'),'textarea','chatInstructions',mode==='new'?'':bot.instructions,8192)
       if(template)window.installTemplates({dialog,template,name,instructions,tr,add,bots:state.bots,providers})
     }
+    const saved=mode==='new'?null:state.bots.find(item=>item.id===bot.id)
+    if(saved?.model){
+      const current=add(dialog,'small','chatSavedRoute')
+      current.textContent=saved.name+tr(' · Saved model · ',' · النموذج المحفوظ · ')+providers[saved.provider]+' · '+saved.model
+      if(saved.disconnected)current.textContent+=tr(' · Disconnected',' · غير متصل')
+      if(!custom&&(saved.provider!==bot.provider||saved.model!==bot.model))
+        add(dialog,'small','','',tr('This chat uses an earlier model. Saving changes the default for new chats.',
+          'تستخدم هذه المحادثة نموذجًا سابقًا. سيغيّر الحفظ النموذج الافتراضي للمحادثات الجديدة.'))
+    }
     const provider=field(tr('Local server','الخادم المحلي'),'select','chatProvider','')
     for(const [id,title] of Object.entries(providers))provider.add(new Option(title,id))
     provider.value=bot.provider
@@ -425,11 +503,13 @@
       'للمحادثة المباشرة فقط. تظل التعليمات سارية وتحتفظ المحادثات السابقة بإعداداتها.'))
     const info=add(dialog,'small','chatModelInfo')
     info.setAttribute('role','status')
-    const refresh=button(dialog,'chatRefresh',discover,'',tr('Find models','البحث عن النماذج'),'retry')
+    models.setAttribute('aria-describedby',info.id)
+    const refresh=button(dialog,'chatRefresh',null,'',tr('Find models','البحث عن النماذج'),'retry')
     add(dialog,'p','','',custom||state.messages.length||prompt.value?
       tr('Saving opens a new chat. This conversation and its draft stay in history.','سيفتح الحفظ محادثة جديدة. ستبقى المحادثة الحالية ومسودتها في السجل.'):
       tr('Messages go to the selected server on this device.','تُرسل الرسائل إلى الخادم المحدد على هذا الجهاز.'))
     const apply=button(dialog,'chatApply',()=>{
+      if(!valid()){models.focus();return}
       if(custom&&!name.value.trim()){name.focus();return}
       const route={provider:provider.value,model:models.value,historyPairs:Number(history.value)}
       if(!route.model)return
@@ -456,29 +536,7 @@
       dialog.close()
       act({op:state.current.disconnected?'reconnect':'disconnect'})
     },'',state.current.disconnected?tr('Reconnect · ','إعادة الاتصال · ')+bot.model:tr('Disconnect · ','قطع الاتصال · ')+bot.model)
-    let scan=0
-    async function discover(){
-      const request=++scan
-      models.replaceChildren()
-      refresh.disabled=models.disabled=apply.disabled=true
-      info.textContent=tr('Looking for installed models…','جارٍ البحث عن النماذج المثبتة…')
-      try{
-        const list=await api.run({op:'models',provider:provider.value})
-        if(request!==scan)return
-        if(!list.length){
-          info.textContent=tr('Load a model in the selected server, then try again.','حمّل نموذجًا على الخادم المحدد ثم أعد البحث.')
-          return
-        }
-        for(const value of list)models.add(new Option(value,value))
-        if(bot.provider===provider.value&&list.includes(bot.model))models.value=bot.model
-        models.disabled=apply.disabled=false
-        info.textContent=tr('Connected · ','متصل · ')+list.length+tr(' available',' متاح')
-      }catch{
-        if(request===scan)info.textContent=tr('Start the selected server and check the port, then try again.','شغّل الخادم المحدد وتحقق من المنفذ ثم أعد البحث.')
-      }finally{if(request===scan)refresh.disabled=false}
-    }
-    provider.onchange=discover
-    void discover()
+    const valid=localPicker({provider,models,info,refresh,apply,bot})
     ;(name||provider).focus()
   }
   async function versions(bot){

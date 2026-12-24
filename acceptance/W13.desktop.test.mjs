@@ -88,6 +88,31 @@ test('W13 desktop source review reads one fixed resource and rejects supplied UR
   assert.deepEqual(await run(command),denied('revoked'))
 })
 
+test('W13 desktop releases checked source rows and tool totals as one cancellable draft input',stage,async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  const command={...invoke,op:'evidence',fixture:'report-02'}
+  assert.deepEqual(await run(command),denied('disconnected'))
+  assert.deepEqual(await run({op:'connect'}),connected)
+  for(const bad of [{fixture:'../report-02'},{uri:'file:///other'},{language:'fr'},{total:100}])
+    assert.deepEqual(await run({...command,...bad}),denied('unavailable'))
+  const cancelled=run(command)
+  await run({op:'cancel'})
+  assert.deepEqual(await cancelled,denied('cancelled'))
+  const source={fixture:'report-02',currency:'SAR',scale:2,rows:[['C',11010,1005],['D',2200,200],['E',500,500]]}
+  assert.deepEqual(await run(command),{...connected,fixture:'report-02',total:12005,source})
+  const arabic=await run({...command,language:'ar',fixture:'report-03'})
+  assert.equal(arabic.total,4175)
+  assert.deepEqual(arabic.source.rows,[['و',5000,825]])
+  const first=await run({...command,fixture:'report-01'})
+  assert.equal(first.total,9500)
+  assert.deepEqual(Object.keys(first.source).sort(),['currency','fixture','rows','scale'])
+  const pending=run(command)
+  await run({op:'revoke'})
+  assert.deepEqual(await pending,denied('revoked'))
+  assert.deepEqual(await run(command),denied('revoked'))
+})
+
 import {invoicePrompt,verifyPrompt} from '../packages/mcp/sources.mjs'
 
 test('W13 checked prompt rejects additional messages and substituted rows',()=>{
