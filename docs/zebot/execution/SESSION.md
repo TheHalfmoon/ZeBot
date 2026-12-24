@@ -1,3 +1,7 @@
+# Windows 0.14.60-dev · 542f07a3
+
+[Package, mobile evidence and next commands](desktop-01460/README.md). W35 is the sole active order. W21, W44, W27, W28 and W29 remain blocked. Keep acceptance scope synthetic. The packaged local-modes check awaits the loopback service on port 11435. No unattended process remains assigned.
+
 # W35 Android overlay correction
 
 [Evidence and restore procedure](desktop-01460/README.md). Reapply after each Expo prebuild. Verify the merged manifests after independent native dependency review. The candidate lock and metadata remain outside active inputs. A macOS host with Xcode and CocoaPods plus authorized iOS and Android test devices remain necessary. Run node tools/mobile/prepare.ts --offline --verify-locks to see the current hold. Do not infer production approval or W21 readiness. Desktop local-modes requires the offline local Ollama service. The automatic review blocked combined server startup and shutdown, and the foreground terminal returned access denied.

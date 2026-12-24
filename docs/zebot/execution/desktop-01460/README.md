@@ -21,3 +21,9 @@ Run python -I tools/mobile/manifest-inputs.py EXPO_STAGE GRADLE_USER_HOME with t
 ## Corrected disposable Android inputs
 
 [Recovery commands](../../../../apps/mobile/README.md) apply the same offline policy to both generated debug variants. In mobile-work-c5183fa8 the first pass updated two files. The second pass reported zero changes. Both canonical LF digests were e88c60d4d81159fc3c16aecabb48e33add289e0289a6fc32451f1f76133c0140. The [second inventory](android-candidate/after.json) still finds overlay requests in two React Android debug libraries. Verify actual merge results for every variant before claiming the permission absent. This correction is regenerated after prebuild and does not modify upstream Expo. [Mobile checks](mobile-debug.txt) include rejection of unexpected input.
+
+## Windows 0.14.60-dev
+
+Revision 542f07a3127083864a3ed7fbb6f2359dfaf5e16b passed [GitHub intake](https://github.com/TheHalfmoon/ZeBot/actions/runs/51603366966), pnpm exec tsc --noEmit, the 22 W35 tests and disposable Windows packaging. Run python -I tools/portable/build.py then python -I tools/portable/chat.py PACKAGE --role-draft. All 2,463 packaged files verified. The [Arabic role preview](chat-role-draft-roles.png) and [receipt](chat-role-draft.json) cover two inactive roles with prompts and model names excluded. No local model inference ran in this smoke. The 888-test clean sweep belongs to f38d1c29.
+
+The isolated SDK at D:/ZeBot-Astra/android-sdk-w35-3afa82ae reported no missing Android inputs. Set ANDROID_HOME to this directory before running node tools/mobile/prepare.ts --offline --verify-locks. The approved native digest set is missing. Obtain independently reviewed Android locks and iOS Podfile.lock with macOS, Xcode and CocoaPods, then verify restoration, generated permissions, merged variants and pairing on authorized Pixel 7 Android 14 and iPhone 13 iOS 18 hardware. Preserve W04-R10, W05-R12 and physical and production holds.
