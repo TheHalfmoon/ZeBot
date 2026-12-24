@@ -33,6 +33,8 @@ for key in ('NODE_OPTIONS','NODE_PATH','ELECTRON_RUN_AS_NODE','ZEBOT_REPORT_NODE
     env.pop(key, None)
 print('Verified', len(manifest['sha256']), manifest['revision'], evidence, flush=True)
 phases = ('connections',) if '--connections' in sys.argv else ('first','reopen','connections','deleted','resume')
+if '--document-recovery' in sys.argv:
+    phases = ('document-pause', 'document-resume')
 if '--partial-memory' in sys.argv:
     # Adapt W12.desktop's data-only restore in a new disposable profile.
     # Run the exact packaged owner before Electron acquires the profile.

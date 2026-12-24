@@ -8,10 +8,19 @@ window.installDocuments=function({chat,review,prepare,button,add,tr,getState,mod
   choose.setAttribute('aria-haspopup','dialog')
   function refresh(){
     const pending=getState()?.review?.pending
+    if(pending){
+      choose.dataset.reviewSeq=String(getState().review.seq)
+      choose.dataset.reviewLanguage=pending.language
+      choose.dataset.progress=String(Math.floor(100*pending.received/pending.total))
+    }else{
+      delete choose.dataset.reviewSeq
+      delete choose.dataset.reviewLanguage
+      delete choose.dataset.progress
+    }
     choose.classList.toggle('z-primary',!!pending)
     choose.classList.toggle('z-icon',!pending)
     const badge=choose.querySelector('span')
-    if(pending)(badge||add(choose,'span')).textContent=tr('Resume','متابعة')
+    if(pending)(badge||add(choose,'span')).textContent=tr('Resume','متابعة')+(pending.received<pending.total?' · '+choose.dataset.progress+'%':'')
     else badge?.remove()
     choose.title=choose.ariaLabel=pending?tr('Resume document review','متابعة مراجعة المستندات'):tr('Add text documents','إضافة مستندات نصية')
   }

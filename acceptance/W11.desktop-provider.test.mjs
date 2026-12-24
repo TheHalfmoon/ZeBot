@@ -11,8 +11,9 @@ import {DatabaseSync} from 'node:sqlite'
 import {ConnectionRegistry, SessionTable} from '../packages/policy/session.ts'
 import {Keyring} from '../packages/policy/keyring.ts'
 import {desktopProviderEditor,desktopProviderTeam} from '../packages/teams/providers.ts'
+import {Memory} from '../packages/memory/index.ts'
 
-async function setup(t) {
+async function setup(t,{parentCap=500,childCap=500}={}) {
   const db=new DatabaseSync(':memory:')
   t.after(()=>db.close())
   const connections=new ConnectionRegistry(Date.now)
@@ -21,11 +22,11 @@ async function setup(t) {
     bot:'ze',botRevision:'1',account:'acctze',subject:'local',epoch:'1',generation:'1',
     osAccount:'alice',applicationKeyRef:'oskey:app',profileUnlocked:true,displayName:'Alice'}
   const sessions=new SessionTable([identity])
-  const ring=new Keyring(['app','ze','peer'].map(id=>({ref:'oskey:'+id,owner:'alice',locked:false})))
+  const ring=new Keyring(['app','ze','peer','other'].map(id=>({ref:'oskey:'+id,owner:'alice',locked:false})))
   const seen=[], released=[], profiles=[]
   const settings={redirect:false,revoke:false}
-  for (const id of ['ze','peer']) {
-    const peer=id==='peer'
+  for (const id of ['ze','peer','other']) {
+    const peer=id!=='ze'
     const server=createServer(async (req,res)=>{
       let body=''
       for await(const chunk of req) body+=chunk
@@ -42,7 +43,7 @@ async function setup(t) {
     t.after(()=>{server.close();server.closeAllConnections()})
     profiles.push({id,name:id,role:peer?'researcher':'main',persona:'friendly',instructions:'answer',
       language:'en',voice:'default',tools:[],permissions:[],connections:[],revision:1,
-      delegates:peer?[]:['peer'],maxTokensPerSession:500,maxCost:500,fallback:'off',
+      delegates:peer?[]:['peer','other'],maxTokensPerSession:peer?childCap:parentCap,maxCost:500,fallback:'off',
       selection:{instanceId:id,provider:peer?'anthropic':'openai',model:id,account:'acct'+id,
         credential:'oskey:'+id,endpoint:'http://127.0.0.1:'+server.address().port+(peer?'/v1/messages':'/v1/chat/completions'),
         version:'v1',context:200,microUnitsPerToken:1,enabled:true}})
@@ -50,17 +51,19 @@ async function setup(t) {
 
   const root=mkdtempSync(join(tmpdir(),'ze-provider-dispatch-'))
   const chat=openChat(root)
-  t.after(()=>{chat.close();rmSync(root,{recursive:true,force:true})})
+  t.after(()=>{settings.memory?.close();chat.close();rmSync(root,{recursive:true,force:true})})
   const id=chat.run({op:'bot',name:'Research',provider:'ollama',model:'small'}).current.botId
-  const keys=new Map([['ze','ze'],[chat.providerIdentity(id),'peer']])
+  const other=chat.run({op:'bot',name:'Verify',provider:'ollama',model:'small'}).current.botId
+  const ids=['ze',id,other]
+  const keys=new Map(ids.map((bot,i)=>[chat.providerIdentity(bot),profiles[i].id]))
   const routes=profiles.map(p=>p.selection)
-  const bots=profiles.map(({selection,...p},i)=>({...p,id:i?id:'ze',delegates:i?[]:[id]}))
+  const bots=profiles.map(({selection,...p},i)=>({...p,id:ids[i],delegates:i?[]:[id,other]}))
   const access={connections,connection,sessions,identity,ring,currentEpoch:()=>'1',
     available:()=>routes,permit:()=>true,
     configure:(p,b,r)=>p==='alice'&&keys.get(b)===r.instanceId,
     canDisconnect:(p,w,b)=>p==='alice'&&w==='office'&&keys.has(b),
     key:(p,w,b,r)=>p==='alice'&&w==='office'&&r.credential==='oskey:'+keys.get(b)?'synthetic-'+keys.get(b):null,
-    prompt:()=>({text:'Synthetic prompt',reservedInput:100}),
+    prompt:input=>({text:settings.prompt?.(input)??'Synthetic prompt',reservedInput:100}),
     release:(q,text)=>{released.push(text);return 'result'+q.request}}
   const create=()=>desktopProviderTeam(db,'office',access,chat,bots)
   assert.throws(create,/Missing provider/)
@@ -71,9 +74,9 @@ async function setup(t) {
     edit({op:'select',revision:view.revision,choice:view.items[0].id})
   }
   const team=create()
-  const run=(path,request)=>team.run({path,request,dataClass:'synthetic',intent:'preview',
+  const run=(path,request,owner=team)=>owner.run({path,request,dataClass:'synthetic',intent:'preview',
     evidence:[],tokens:120,expires:Date.now()+20000})
-  return {id,seen,released,settings,run,edit:editors[1],chat,db}
+  return {id,other,seen,released,settings,run,edit:editors[1],chat,db,root,keys,routes,create}
 }
 
 test('W11 saved desktop identities route Ze and a custom agent independently through W04',async t=>{
@@ -102,4 +105,92 @@ for(const mode of ['disconnect','close','revoke'])test('W11 desktop refuses stal
   await assert.rejects(run(['ze',id],'stale'))
   assert.equal(seen.length,1)
   assert.deepEqual(released,[])
+})
+
+test('W11 removal during prompt assembly prevents the first send and any provider charge',async t=>{
+  const {id,seen,released,settings,run,routes,db}=await setup(t)
+  settings.prompt=()=>{
+    routes.splice(1,1)
+    return 'Do not deliver'
+  }
+  await assert.rejects(run(['ze',id],'withdrawn'),/held/)
+  assert.equal(seen.length,0)
+  assert.deepEqual(released,[])
+  assert.equal(db.prepare("SELECT count(*) n FROM team_holds WHERE status='settled'").get().n,0)
+  assert.equal(db.prepare("SELECT status FROM team_holds WHERE request='withdrawn'").get().status,'held')
+})
+
+test('W11 removed model holds the active attempt and requires explicit editor recovery without fallback',async t=>{
+  const {id,seen,released,settings,run,edit,db,routes,create}=await setup(t)
+  const path=['ze',id]
+  const original=routes[1]
+  // Same endpoint and account, but a different model. Never inherit approval.
+  settings.onReceive=()=>{routes[1]={...original,model:'replacement'}}
+  await assert.rejects(run(path,'interrupted'),/held/)
+  assert.deepEqual(released,[])
+  assert.equal(db.prepare("SELECT status FROM team_holds WHERE request='interrupted'").get().status,'held')
+  await assert.rejects(run(path,'noFallback'))
+  assert.throws(create)
+  const lost=edit({op:'view'})
+  assert.equal(lost.items.length,1)
+  assert.equal(lost.items[0].selected,false)
+  edit({op:'clear',revision:lost.revision})
+  delete settings.onReceive
+  routes[1]=original
+  assert.throws(create,/Missing provider/)
+  const restored=edit({op:'view'})
+  assert.equal(restored.configured,false)
+  edit({op:'select',revision:restored.revision,choice:restored.items[0].id})
+  await assert.rejects(run(path,'staleTeam'))
+  assert.deepEqual(seen.map(s=>s.body.model),['peer'])
+  const current=create()
+  await assert.rejects(run(path,'interrupted',current))
+  assert.equal(seen.length,1)
+  await run(path,'explicitNewRequest',current)
+  assert.deepEqual(seen.map(s=>s.body.model),['peer','peer'])
+  assert.deepEqual(released,['Research'])
+  assert.equal(db.prepare("SELECT count(*) n FROM team_holds WHERE status='held'").get().n,1)
+})
+
+test('W11 sibling dispatches compete for the same parent ceiling across desktop team handles',async t=>{
+  const {id,other,run,seen,released,db,create}=await setup(t,{parentCap:120})
+  const second=create()
+  const results=await Promise.allSettled([run(['ze',id],'first'),run(['ze',other],'second',second)])
+  assert.equal(results[0].status,'fulfilled')
+  assert.match(results[1].reason.message,/budget exhausted/)
+  assert.deepEqual(seen.map(s=>s.id),['peer'])
+  assert.equal(released.length,1)
+  assert.equal(db.prepare("SELECT count(*) n FROM team_holds").get().n,1)
+  assert.equal(db.prepare("SELECT count(*) n FROM team_scopes WHERE request='second'").get().n,0)
+  assert.equal(db.prepare("SELECT tokens FROM team_holds WHERE request='first'").get().tokens,8)
+})
+
+test('W11 an exhausted child cannot borrow a sibling route or charge a refused request',async t=>{
+  const {id,other,run,seen,released,db}=await setup(t,{childCap:120})
+  await run(['ze',id],'used')
+  await assert.rejects(run(['ze',id],'overCap'),/budget exhausted/)
+  assert.equal(seen.length,1)
+  await run(['ze',other],'independent')
+  assert.deepEqual(seen.map(s=>s.id),['peer','other'])
+  assert.equal(released.length,2)
+  assert.equal(db.prepare("SELECT count(*) n FROM team_holds WHERE request='overCap'").get().n,0)
+})
+
+test('W11 W12 private notes follow the selected desktop subject to its receiver only',async t=>{
+  const {id,other,run,seen,root,keys,settings}=await setup(t)
+  // Adapt W12.test.mjs consent and independent citation checks to W11 scopes.
+  const notes=new Map([...keys].map(([subject,label])=>[subject,'Private note for '+label]))
+  const memory=new Memory({profile:'synthetic',file:join(root,'facts'),ledger:join(root,'ledger'),
+    now:()=>1,active:({workspace,subject})=>workspace==='office'&&notes.has(subject),
+    source:({subject},ref,page)=>ref==='memo'&&page===1?notes.get(subject):undefined})
+  settings.memory=memory
+  for(const [subject,text] of notes)memory.save({workspace:'office',subject},
+    {source:'memo',page:1,text,expires:50,consent:true,kind:'project'})
+  settings.prompt=({memoryScope:[workspace,subject]})=>memory.export({workspace,subject}).map(m=>m.text).join('\n')
+  await Promise.all([run(['ze'],'parent'),run(['ze',id],'child'),run(['ze',other],'sibling')])
+  assert.equal(seen.length,3)
+  for(const {id,body} of seen){
+    assert.equal(body.messages.at(-1).content,'Private note for '+id)
+    for(const label of keys.values())if(label!==id)assert.equal(JSON.stringify(body).includes('Private note for '+label),false)
+  }
 })

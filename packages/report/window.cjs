@@ -7,7 +7,9 @@ const {fork}=require('node:child_process')
 const {reportBridge}=require('./bridge.cjs')
 const smoke=process.argv.includes('--smoke')
 const chatSmoke=process.argv.includes('--chat-smoke')
-const phase=process.argv.includes('--partial-memory')?'partial-memory':process.argv.includes('--resume')?'resume':process.argv.includes('--deleted')?'deleted':process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
+const phase=process.argv.includes('--document-pause')?'document-pause':
+  process.argv.includes('--document-resume')?'document-resume':
+  process.argv.includes('--partial-memory')?'partial-memory':process.argv.includes('--resume')?'resume':process.argv.includes('--deleted')?'deleted':process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
 const testId=process.env.ZEBOT_CHAT_TEST
 if(chatSmoke&&(!/^[a-f0-9]{32}$/.test(testId)||smoke))throw Error('Isolated chat test profile required')
 const testFolder=chatSmoke?join(app.getPath('temp'),'ze-chat-'+testId):null
@@ -90,7 +92,7 @@ app.whenReady().then(async()=>{
       let input
       if(action==='documents'){
         const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")
-        const choice=chatSmoke?{filePaths:[join(testFolder,'example.md'),join(testFolder,'lines.csv')]}:await dialog.showOpenDialog(window,{
+        const choice=chatSmoke?{filePaths:phase.startsWith('document-')?[join(testFolder,'example.md')]:[join(testFolder,'example.md'),join(testFolder,'lines.csv')]}:await dialog.showOpenDialog(window,{
           title:ar?'اختر ملفات تجريبية فقط':'Select disposable test documents only',
           properties:['openFile','multiSelections','dontAddToRecent'],
           filters:[{name:'UTF-8',extensions:require('./extensions.cjs')}]})

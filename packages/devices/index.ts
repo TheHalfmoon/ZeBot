@@ -42,7 +42,9 @@ export class Registry {
 export function factory(){return new Registry()}
 
 import {DatabaseSync} from 'node:sqlite'
-import {createPublicKey, randomUUID, verify} from 'node:crypto'
+import {createHash, createPublicKey, randomUUID, verify} from 'node:crypto'
+import {closeSync,existsSync,openSync} from 'node:fs'
+import type {Anchor} from '../fencing/anchor.ts'
 
 type Peer=Enrollment & Readonly<{workspaceId:string,key:string}>
 type Command=Readonly<{requestId:string,clientSessionId:string,capability:string,operation:string,arguments:string}>
@@ -70,20 +72,39 @@ export class DeviceOwner<Result=void> {
   #registry=new Registry()
   #active=new Map<string,Peer>()
   #closed=false
+  #anchor?:{store:Anchor,scope:string,head:string}
 
   constructor(path:string,workspaceId:string,owner:string,
-    permit:(request:Envelope,target:Peer)=>boolean, send:(request:Envelope,target:Peer)=>Result) {
+    permit:(request:Envelope,target:Peer)=>boolean, send:(request:Envelope,target:Peer)=>Result,
+    continuity?:{store:Anchor,create:boolean}) {
     this.#scope=label(workspaceId)
     this.#owner=label(owner)
     this.#permit=permit
     this.#send=send
+    if(continuity&&(path===':memory:'||path.startsWith('file:')||continuity.create!==!existsSync(path)))
+      throw Error('device continuity unavailable')
+    if(continuity?.create)closeSync(openSync(path,'wx',0o600))
     this.#db=new DatabaseSync(path,{allowExtension:false})
     try {
-      this.#db.exec(`PRAGMA locking_mode=EXCLUSIVE; PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL;
+      this.#db.exec('PRAGMA locking_mode=EXCLUSIVE; PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL')
+      if(!continuity||continuity.create)this.#db.exec(`
         BEGIN EXCLUSIVE;
         CREATE TABLE IF NOT EXISTS enrollment(seq INTEGER PRIMARY KEY, event TEXT NOT NULL) STRICT;
         CREATE TABLE IF NOT EXISTS consumed(id TEXT PRIMARY KEY) STRICT;
         COMMIT;`)
+      if(continuity?.create){
+        this.#db.exec('CREATE TABLE installation(id TEXT PRIMARY KEY) STRICT')
+        this.#db.prepare('INSERT INTO installation VALUES (?)').run(randomUUID())
+      }
+      const marked=this.#db.prepare("SELECT 1 FROM sqlite_schema WHERE name='installation'").get()
+      if(Boolean(marked)!==Boolean(continuity))throw Error('device continuity unavailable')
+      if(continuity){
+        const scope='devices:'+JSON.stringify([this.#scope,this.#owner])
+        const head=this.#digest()
+        this.#anchor={scope,store:continuity.store,head}
+        if(continuity.create&&continuity.store.replace(scope,null,head)!==true)throw Error('device continuity conflict')
+        this.#open()
+      }
       let seq=0
       for(const row of this.#db.prepare('SELECT seq,event FROM enrollment ORDER BY seq').iterate()){
         if(row.seq!==++seq) throw Error('missing enrollment')
@@ -94,7 +115,44 @@ export class DeviceOwner<Result=void> {
     } catch(error){this.close();throw error}
   }
   close(){if(!this.#closed){this.#closed=true;this.#db.close()}}
-  #open(){if(this.#closed) throw Error('owner closed')}
+  // Adapt the W12 ledger and W46 compare-and-swap boundary. The coordinator
+  // owns the independent head. It must survive separately from this file.
+  #digest(){
+    const digest=createHash('sha256')
+    digest.update(JSON.stringify(['ZeBot.devices.v1',this.#scope,this.#owner,
+      this.#db.prepare('SELECT id FROM installation ORDER BY id').all()]))
+    for(const row of this.#db.prepare('SELECT seq,event FROM enrollment ORDER BY seq').iterate())
+      digest.update(JSON.stringify(row))
+    for(const row of this.#db.prepare('SELECT id FROM consumed ORDER BY id').iterate())
+      digest.update(JSON.stringify(row))
+    return digest.digest('hex')
+  }
+  #open(){
+    if(this.#closed) throw Error('owner closed')
+    const anchor=this.#anchor
+    if(!anchor)return
+    try{
+      if(anchor.store.current(anchor.scope)!==anchor.head)throw Error('device continuity mismatch')
+    }catch(error){this.close();throw error}
+  }
+  #write(sql:string,value:string){
+    this.#open()
+    const anchor=this.#anchor
+    if(!anchor){this.#db.prepare(sql).run(value);return}
+    this.#db.exec('BEGIN IMMEDIATE')
+    try{
+      this.#db.prepare(sql).run(value)
+      const next=this.#digest()
+      if(anchor.store.replace(anchor.scope,anchor.head,next)!==true)throw Error('device continuity conflict')
+      this.#db.exec('COMMIT')
+      anchor.head=next
+      this.#open()
+    }catch(error){
+      if(!this.#closed&&this.#db.isTransaction)this.#db.exec('ROLLBACK')
+      this.close()
+      throw error
+    }
+  }
   #current(binding:Peer) {
     this.#open()
     const p=this.#active.get(binding.device)
@@ -115,7 +173,7 @@ export class DeviceOwner<Result=void> {
     }
   }
   #commit(admit:boolean,peer:Peer){
-    this.#db.prepare('INSERT INTO enrollment(event) VALUES (?)').run(JSON.stringify({admit,peer}))
+    this.#write('INSERT INTO enrollment(event) VALUES (?)',JSON.stringify({admit,peer}))
     try{this.#apply(admit,peer)}catch(error){this.close();throw error}
   }
   #proof<T>(peer:Peer,command:Envelope|null,apply:()=>T){
@@ -168,7 +226,7 @@ export class DeviceOwner<Result=void> {
       permit()
       // Reserve durably before the synchronous handoff. Ambiguous outcomes
       // stay consumed, including a crash before delivery. Never auto-retry.
-      this.#db.prepare('INSERT INTO consumed VALUES (?)').run(request.requestId)
+      this.#write('INSERT INTO consumed VALUES (?)',request.requestId)
       permit()
       return this.#send(request,peer)
     })

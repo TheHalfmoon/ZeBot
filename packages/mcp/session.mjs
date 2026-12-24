@@ -275,7 +275,16 @@ export async function connectPeer(peer,permit,signal){
 // A reconnect always closes the old channel and obtains a new owner decision.
 // No failed invocation is resubmitted. The caller must reconcile uncertain effects.
 export function connectionSlot(){
-  let current, generation=0
+  // One slot represents one installed contract. Closing drops all grants
+  // and descriptors, but reconnecting must not bless a changed contract.
+  // A separately reviewed replacement gets its own slot. Ignore object
+  // member order while preserving array order and the full descriptor set.
+  let current, generation=0, installed
+  function fingerprint(catalog){
+    return hash('sha256',JSON.stringify(catalog,(_,value)=>
+      value&&typeof value==='object'&&!Array.isArray(value)?
+        Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]])):value))
+  }
   async function close(){
     generation++
     const entry=current
@@ -300,6 +309,10 @@ export function connectionSlot(){
         throw Error('Superseded')
       }
       entry.session=session
+      const observed=fingerprint(session.discover())
+      if(current!==entry)throw Error('Superseded')
+      if(installed!==undefined&&installed!==observed)throw Error('Schema changed')
+      installed=observed
       return session
     } catch(error){
       if(current===entry) await close()
