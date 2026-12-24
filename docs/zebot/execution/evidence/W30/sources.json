@@ -1,0 +1,177 @@
+{
+  "order": "W30",
+  "base": "e420f1d1b57984b39d03e0f4e6117c0d7a21c06c",
+  "platform": "Windows x64, Node 26.12.1",
+  "scope": "synthetic",
+  "digestEncoding": "SHA-256 of the Node UTF-8 decoded string after removing every carriage return, then encoded as UTF-8. This also applies to the historical UTF-16LE overlap-check.txt.",
+  "dependencies": [
+    {
+      "id": "W06",
+      "commit": "43a9f4dd7b5208dbf1e08f72ae51ce56df6e7d5c",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "W06.md",
+          "sha256": "55d5d21401c036296f9e78aad7a5409bf28f69f459dbbaff9804a5a0289dc454"
+        },
+        {
+          "path": "W06-evidence/windows.txt",
+          "sha256": "de8274c7771e7472acff3622e98abbbfa7fb9c4011120b7c3874a1c560c0c8fc"
+        },
+        {
+          "path": "W06-evidence/desktop.json",
+          "sha256": "10e4782e2e91f0c3568bc6b594924d3e0049a9bc59874d013dabf38b8001c3c0"
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "commit": "8dfbd16a613006f3082b9ba8a03bc1408856bf0d",
+      "state": "verified-synthetic",
+      "receipts": [
+        {
+          "path": "W08.md",
+          "sha256": "dacbd2c7bd83740ee8e4027b62fee28d50993320adc2aa2422f15373fadcf4d6"
+        },
+        {
+          "path": "W08-evidence/windows.txt",
+          "sha256": "8ead5009061130769145f4b79b67ca6c4a65c95a86352358492d7d77d145a413"
+        },
+        {
+          "path": "W08-evidence/p2.json",
+          "sha256": "8c82fa98b99b122bf2e9e28eebc698fe01b0bf1c4e06ed95b2084bbfe46b2016"
+        },
+        {
+          "path": "W08-evidence/desktop.json",
+          "sha256": "213eb200f33b389abdc81d98101e4840a178c0901aea9ef37e98c493e585db29"
+        },
+        {
+          "path": "W30.md",
+          "sha256": "61b8d5e860a396d6f7ffb7b226bc671b317a616b0a9ebb46cc29d9b70d895449"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "key": "C08",
+      "decision": "COPY",
+      "pathRole": "primary",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/zeBot.ts",
+      "symbol": "routeZeBot",
+      "gitBlob": "0e52a2e298bd0743ecdc0d197344629a23be763f"
+    },
+    {
+      "key": "C09",
+      "decision": "INTEGRATE",
+      "pathRole": "interface only",
+      "repo": "TheHalfmoon/Zain",
+      "commit": "dac15f2df131f5e6c1074fd84d999c76ee749e29",
+      "path": "apps/web/src/components/chat/useComposerSend.ts",
+      "symbol": "useComposerSend",
+      "gitBlob": "8cfafb501ad09b253671ce7f3218f6d5acd9606d"
+    },
+    {
+      "key": "O01",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "surfaces/gui/src/components/Composer.tsx",
+      "symbol": "Composer",
+      "gitBlob": "9240b770551bd3fdebe362fdcf30a166654dacbd"
+    },
+    {
+      "key": "O05",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "surfaces/gui/src/components/AuditView.tsx",
+      "symbol": "AuditView",
+      "gitBlob": "c17b82dc4920ec0fd78b044ec75cb4585f384167"
+    },
+    {
+      "key": "O06",
+      "decision": "EXTRACT",
+      "pathRole": "primary",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "surfaces/gui/src/itemsFromMessages.ts",
+      "symbol": "itemsFromMessages, userItemFromContent",
+      "gitBlob": "99a3be0b5f74561ca31cbba60a2f1948f1ac3831"
+    },
+    {
+      "key": "O10",
+      "decision": "ADAPT",
+      "pathRole": "primary",
+      "repo": "andrewyng/openworker",
+      "commit": "5cc16c23c8dd9f196f26d341b825fac956fc9e7a",
+      "path": "surfaces/gui/src/components/composerDraft.ts",
+      "symbol": "ComposerDraft, draftKey, loadDraft, saveDraft, clearDraft",
+      "gitBlob": "e91e831a256a4704431a3c766ab1092b09a6ad70"
+    },
+    {
+      "key": "N01",
+      "decision": "EXTRACT",
+      "pathRole": "fallback",
+      "repo": "n8n-io/nod",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/web/pages/bot-chat.tsx",
+      "symbol": "BotChat, loadedPages",
+      "gitBlob": "3c1b225d32ac1e43498c0d3b5939019e1e34e9a4"
+    },
+    {
+      "key": "E01",
+      "decision": "EXTRACT",
+      "pathRole": "fallback",
+      "repo": "n8n-io/nod",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/web/pages/chat.tsx",
+      "symbol": "Chat",
+      "gitBlob": "e8a5a95dcbe7a514f8539988a4e644d0f1ae33ce"
+    },
+    {
+      "key": "E02",
+      "decision": "EXTRACT",
+      "pathRole": "fallback",
+      "repo": "n8n-io/nod",
+      "commit": "0e04b9c609823b5c6092ea695623b1bbf8008700",
+      "path": "src/web/lib/streams.ts",
+      "symbol": "streamsForChat",
+      "gitBlob": "afc30dfed7e1710f469b93556b9ab0d77cb375b2"
+    }
+  ],
+  "traces": [
+    {
+      "path": "desktop-01443/chat-task-save.json",
+      "sha256": "b1c4dd4844373d3239873c677bfb1448633ed2c1bec5a4ce2e32796d2ce881d6"
+    },
+    {
+      "path": "desktop-01443/chat-task-resume.json",
+      "sha256": "d863e778a5dd032c5435fa5602a5c04538788d7f6f4ba4d694d2c69d081afe68"
+    },
+    {
+      "path": "desktop-01443/vector.txt",
+      "sha256": "1e481dda7931b31b71818da0c759a93c3c90108721ff84bc94c25b52f0fb6db2"
+    },
+    {
+      "path": "desktop-01440/chat-actions.json",
+      "sha256": "350f65b540a46770c6d22b1da7be8bea7cb78b8a90f2870313c5f07c5263ea00"
+    },
+    {
+      "path": "desktop-01438/chat-history.json",
+      "sha256": "8fdfa7c2a3c0d97345fc9e0943dbdad5fe70cb0fb3caa6e7fb3f3cca03c6fd90"
+    },
+    {
+      "path": "desktop-01435/find.txt",
+      "sha256": "8589a07bcc307b6a7d421cf8662f6b4b76fb6236ebcd8434cbe6c54deb017173"
+    },
+    {
+      "path": "desktop-01443/parity.json",
+      "sha256": "465f90befea267dc299d3ef53af64a5b7f198e8a9b7790b87a87d9e63a1de59d"
+    }
+  ]
+}

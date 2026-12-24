@@ -1,0 +1,37 @@
+✖ PN19 configured specialist intents use only their authorized path and one parent budget (9.0045ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.1519
+
+✖ failing tests:
+
+test at [eval1]:116:1
+✖ PN19 configured specialist intents use only their authorized path and one parent budget (9.0045ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Intent denied/. Input:
+
+  'Error: Invalid handoff'
+
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///<checkout>/acceptance/[eval1]:125:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Invalid handoff
+        at resolve (file:///<checkout>/packages/teams/index.ts:77:69)
+        at Object.run (file:///<checkout>/packages/teams/index.ts:106:37)
+        at TestContext.<anonymous> (file:///<checkout>/acceptance/[eval1]:125:29)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at Test.start (node:internal/test_runner/test:1262:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5),
+    expected: /Intent denied/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1,0 +1,25 @@
+✖ W30 PN03 PN09 follow-ups persist across archives without entering inference, transfer or branches (39.1038ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.7298
+
+✖ failing tests:
+
+test at [eval1]:21:1
+✖ W30 PN03 PN09 follow-ups persist across archives without entering inference, transfer or branches (39.1038ms)
+  Error: Unsupported chat command
+      at file:///<checkout>/apps/shell/chat.mjs:495:24
+      at transaction (file:///<checkout>/apps/shell/chat.mjs:105:20)
+      at Object.run (file:///<checkout>/apps/shell/chat.mjs:374:12)
+      at run (file:///<checkout>/acceptance/[eval1]:14:28)
+      at TestContext.<anonymous> (file:///<checkout>/acceptance/[eval1]:27:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
