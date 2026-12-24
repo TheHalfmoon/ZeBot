@@ -553,7 +553,8 @@
         "desktop-01420/draft.txt",
         "desktop-01422/README.md",
         "desktop-01424/README.md",
-        "desktop-01427/README.md"
+        "desktop-01427/README.md",
+        "desktop-01428/README.md"
       ],
       "rollback": "Cancel delegated tasks and preserve single-user local mode.",
       "blockers": [],
@@ -570,7 +571,7 @@
         "accept": "Remove pinned model mid-run and exhaust a child budget. No silent provider switch or outbound charge. Parent cannot read child-private memory.",
         "negative": "two children oversubscribe a shared cap",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at identity gate.",
-        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test.",
+        "implemented": "Per-agent local selection, persistent teams, scoped posts, owner credential and budget APIs Server-specific model discovery, explicit replacement of unavailable selections and bilingual saved-route disclosure. Trusted editor resolves existing desktop bot UUIDs without migration. Two independent choices persisted across chat reopen in the owner test. Bilingual model discovery now distinguishes timeout, denial, malformed responses and unavailable servers without silent fallback.",
         "missingImplementation": "Account lifecycle and authenticated, per-agent billing boundaries",
         "missingIntegration": "Connect W04 authenticated provider references to the desktop picker and dispatch",
         "missingVerification": "Remove the pinned model during a team run, race child budgets, check zero fallback and sibling memory isolation, rehearse rollback",
@@ -720,7 +721,8 @@
         "desktop-01416/README.md",
         "desktop-01422/README.md",
         "desktop-01424/README.md",
-        "desktop-01427/README.md"
+        "desktop-01427/README.md",
+        "desktop-01428/README.md"
       ],
       "rollback": "Disable index, keep deletion watermark and rebuild from surviving records.",
       "blockers": [],
@@ -737,7 +739,7 @@
         "accept": "Restore a pre-delete backup and reconnect an offline replica. No deleted value in search, export, summary or notification.",
         "negative": "deleted fact in stale index",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at privacy gate.",
-        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner.",
+        "implemented": "Consent, scoped editing, expiry, tombstones and separate synthetic rollback head Exact-revision bulk erasure for one audience, Cancel by default, stale-set rejection and one transaction. Desktop data-only restore now shows an incomplete recovery warning in English and Arabic. Bulk deletion stays blocked in the UI and owner. Withdraw memory cards on hide. Recheck the owner before resuming. Failed verification blocks writes and misleading empty results.",
         "missingImplementation": "Protected storage and offline replica erasure across every projection",
         "missingIntegration": "Connect the protected storage path to the desktop memory owner",
         "missingVerification": "Restore pre-delete state and reconnect a stale replica. Check search, export, summaries and notifications, then rehearse interruption and restore",
@@ -876,7 +878,8 @@
         "desktop-01422/README.md",
         "desktop-01425/README.md",
         "desktop-01426/README.md",
-        "desktop-01427/README.md"
+        "desktop-01427/README.md",
+        "desktop-01428/README.md"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
@@ -893,7 +896,7 @@
         "accept": "Exercise stdio and Streamable HTTP fixture peers with expired cursors, session loss, renamed tools and incompatible versions. Assert no recursive call or inherited grant.",
         "negative": "malformed remote frame and reconnect loop",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. Frozen tool definitions, single-send boundary, manual input status, W05 uncertain hold and independent synthetic readback. Single-chat permission and stale release suppression after revocation.",
+        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. Frozen tool definitions, single-send boundary, manual input status, W05 uncertain hold and independent synthetic readback. Single-chat permission and stale release suppression after revocation. Owner SDK lists resource templates and monitors one discovered URI for one notification on the modern profile. Desktop remains invoice-only.",
         "missingImplementation": "Complete operation-level grants and recovery for the approved catalog",
         "missingIntegration": "Bind authenticated desktop account and operation to the owner gateway",
         "missingVerification": "Rehearse inbound disable and changed descriptor quarantine across reconnect. Measure shaped remote boot through probe. Reconcile catalog and alert evidence with responsible downstream orders.",
@@ -1521,7 +1524,8 @@
         "desktop-01421/README.md",
         "desktop-01422/README.md",
         "desktop-01423/README.md",
-        "desktop-01427/README.md"
+        "desktop-01427/README.md",
+        "desktop-01428/README.md"
       ],
       "rollback": "Discard projection cache and reopen CLI.",
       "blockers": [],
@@ -1538,15 +1542,15 @@
         "accept": "Switch from Arabic to English halfway through an upload, resume at seq 12 and retain one attachment and original thread.",
         "negative": "controller offline during correction",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate.",
-        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard.",
-        "missingImplementation": "Recover pending attachment and correction state at a durable cursor",
-        "missingIntegration": "Connect the sequence-aware W30 cursor and document selection to the same shell conversation",
-        "missingVerification": "Switch Arabic to English mid-transfer, interrupt and resume at sequence 12. Verify one attachment, original thread, offline correction, rollback and keyboard behavior",
+        "implemented": "Local conversations, scoped search, persisted drafts, bilingual composer, text document and invoice review Switch review language without reselecting documents, preserving the original thread guard. Desktop SQLite checkpoints selection progress, language and retained indexes by thread. Re-selection requires matching serialized files. Draft insertion and cursor retirement share a transaction.",
+        "missingImplementation": "Recover offline corrections and image attachments. The native selector still returns a bounded whole selection before review blocks.",
+        "missingIntegration": "Connect pending corrections to the desktop recovery flow and qualify multi-view attachment state.",
+        "missingVerification": "Exercise native picker, mid-transfer process interruption in packaged UI, offline correction, rollback and keyboard behavior. Real worker restart at sequence 12 passed.",
         "external": "Human assistive-technology and native picker checks, additional platform and P3 evidence.",
         "actions": [
           "Qualify native picker behavior, pagination and assistive technologies. Extend document evidence checks.",
-          "Connect the sequence-aware W30 cursor and document selection to the same shell conversation",
-          "Switch Arabic to English mid-transfer, interrupt and resume at sequence 12. Verify one attachment, original thread, offline correction, rollback and keyboard behavior",
+          "Connect pending corrections to the desktop recovery flow and qualify multi-view attachment state.",
+          "Exercise native picker, mid-transfer process interruption in packaged UI, offline correction, rollback and keyboard behavior. Real worker restart at sequence 12 passed.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at experience gate."
         ],
         "downstream": [
