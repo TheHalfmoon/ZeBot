@@ -131,3 +131,18 @@ test('AW26 changed consent or tampered manifest blocks release and transaction r
   try{db.exec("UPDATE artifact_revisions SET body='{}'")}finally{db.close()}
   assert.throws(()=>f.a.reopen(url,'bob'))
 })
+
+test('W26 P3 local save and independent version read',t=>{
+  const f=setup(t),samples=[]
+  for(let i=0;i<100;i++){
+    const start=performance.now()
+    const next=f.a.save('sheet',i,{...report,notes:String(i)})
+    const actual=f.a.read('sheet',next.revision)
+    samples.push(performance.now()-start)
+    assert.equal(actual.notes,String(i))
+    assert.equal(actual.digest,next.digest)
+  }
+  assert.equal(f.restart().read('sheet',100).notes,'99')
+  samples.sort((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({order:'W26',cost:0,p50:samples[49],p95:samples[94],samples}))
+})

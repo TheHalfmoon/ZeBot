@@ -8,7 +8,7 @@ import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context'
 import {openDatabaseSync} from 'expo-sqlite'
 import {uuid} from 'expo'
 import * as SecureStore from 'expo-secure-store'
-import {balance,localPhone,invoiceRows,invoiceSamples,invoiceDay,frameReview,type Action} from './index'
+import {balance,localPhone,invoiceRows,invoiceSamples,invoiceDay,workEntries,frameReview,type Action} from './index'
 
 type Phone=ReturnType<typeof localPhone>
 type Tab='chat'|'review'|'work'
@@ -26,7 +26,8 @@ function Button({label,onPress,selected=false,disabled=false,danger=false}:{
 function Desk({phone}:{phone:Phone}){
   const [state,setState]=useState(phone.state)
   const [tab,setTab]=useState<Tab>('chat')
-  const [ar,setArabic]=useState(false)
+  const ar=state.language==='ar'
+  const [search,setSearch]=useState('')
   const [problem,setProblem]=useState('')
   const [editSaved,setEditSaved]=useState(false)
   const [review,setReview]=useState<ReturnType<Phone['openReview']>>(null)
@@ -58,7 +59,7 @@ function Desk({phone}:{phone:Phone}){
   useEffect(()=>{
     const lifecycle=AppState.addEventListener('change',next=>{
       if(next==='active')reload()
-      else{dismiss();setActive(false);setEditSaved(false)}
+      else{dismiss();setSearch('');setActive(false);setEditSaved(false)}
     })
     // Never use notification data to select an entry or accept an edit.
     const notices=addNotificationResponseReceivedListener(()=>{
@@ -95,6 +96,7 @@ function Desk({phone}:{phone:Phone}){
     setEditSaved(false)
     try{
       phone.apply(action)
+      if(['role','erase','edit'].includes(action.kind))setSearch('')
       setState(phone.state())
       setProblem('')
       if(action.kind==='save'){
@@ -195,7 +197,7 @@ function Desk({phone}:{phone:Phone}){
     ])
   }
   const tabs:[Tab,string][]=[['chat',tr('Conversation','المحادثة')],['review',tr('Needs you','بانتظارك')],['work',tr('Work','أعمالي')]]
-  const entries=tab==='work'?[...thread.items].reverse().sort((a,b)=>Number(b.pinned)-Number(a.pinned)):thread.items
+  const entries=tab==='work'?workEntries(state,search):thread.items
   const canEdit=thread.editing===null&&!thread.draft
   if(!active)return <View style={s.page}>
     <Text style={[s.text,align]}>{tr('Open the local copy to continue.','افتح النسخة المحلية للمتابعة.')}</Text>
@@ -204,7 +206,7 @@ function Desk({phone}:{phone:Phone}){
   return <KeyboardAvoidingView style={[s.page,{direction:ar?'rtl':'ltr'}]} behavior={Platform.OS==='ios'?'padding':undefined}>
     <View style={s.row}>
       <Text style={s.title} accessibilityRole="header">ZeBot</Text>
-      <Button label={ar?'English':'العربية'} onPress={()=>setArabic(!ar)}/>
+      <Button label={ar?'English':'العربية'} onPress={()=>act({kind:'language',language:ar?'en':'ar'})}/>
     </View>
     <View style={s.row}>
       <Button label={tr('Ze','زي')} selected={role==='ze'} onPress={()=>act({kind:'role',role:'ze'})}/>
@@ -261,7 +263,14 @@ function Desk({phone}:{phone:Phone}){
           </View>:<Button danger label={tr('Remove invoice and result','حذف الفاتورة والنتيجة')}
             onPress={()=>act({kind:'discard-report',id:job.id})}/>}
         </View>}
-        {!entries.length&&!job&&<View style={s.card}>
+        {tab==='work'&&thread.items.length>0&&<>
+          <TextInput accessibilityLabel={tr('Search saved entries','بحث في السجلات المحفوظة')}
+            placeholder={tr('Search saved entries','بحث في السجلات المحفوظة')} placeholderTextColor="#596965"
+            autoCorrect={false} maxLength={128} value={search} style={[s.input,align]} onChangeText={setSearch}/>
+          {!!search&&<Button label={tr('Clear search','مسح البحث')} onPress={()=>setSearch('')}/>}
+          {!entries.length&&<Text accessibilityLiveRegion="polite" style={[s.muted,align]}>{tr('No matching entries','لا توجد نتائج')}</Text>}
+        </>}
+        {!thread.items.length&&!job&&<View style={s.card}>
           <Text style={[s.heading,align]}>{tab==='work'?tr('No saved work yet','لا توجد أعمال محفوظة'):
             role==='ze'?tr('Start a local conversation','ابدأ محادثة محلية'):tr('Keep a private draft','احتفظ بمسودة محلية')}</Text>
           <Text style={[s.text,align]}>{tr('Save text as a note or enter amounts. Use = for a spending limit.',

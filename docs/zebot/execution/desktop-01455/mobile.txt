@@ -1,0 +1,27 @@
+✔ W35 generated source permission review rejects additions, undoing removals and backup changes (436.5318ms)
+✔ W35 isolated mobile graph rejects changed pins, root participation and alternate Expo configuration (347.7614ms)
+✔ W35 offline JS diagnostics never authorize native verification or restoration (751.3126ms)
+✔ R20-Standalone pasted W06 invoices reopen under only the chosen role en (92.6944ms)
+✔ R20-Standalone pasted W06 invoices reopen under only the chosen role ar (88.5295ms)
+✔ R01 stop survives reopening and fences a stale worker. Forged totals and altered sources fail closed (54.9964ms)
+✔ AV3-19 selected timestamp and permitted crop only, membership change consumes review (1.3942ms)
+✔ AW35 explicit Work intent returns a local receipt only after committed pin or unpin (32.6055ms)
+✔ AW35 lost key, stale notification, suspended screen and role switch leave no queued pin (272.6346ms)
+✔ PHONE an abrupt exit after a draft correction retains only the owning profile (209.0845ms)
+✔ R01 local SAR entries survive process loss, accept Arabic digits and preserve discount signs (41.7816ms)
+✔ PHONE scoped draft, pinned exception, role isolation and stale writer after erasure (71.6815ms)
+✔ W35 failed save leaves the draft intact and invalid storage is never silently overwritten (18.2128ms)
+✔ PHONE AW35 changed plan survives restart without carrying confirmation or notification authority (33.9978ms)
+✔ Q17 concurrent correction, role switch and erasure invalidate the displayed local review (30.9141ms)
+✔ PHONE changed SAR total is validated and a failed local write consumes only the review (27.1448ms)
+✔ AW35 Q17 notification cannot approve, lost key and offline decisions are never queued (0.3786ms)
+✔ Offline invoice picker retains original bytes and uses the local calendar across UTC midnight (0.7515ms)
+✔ Work search is role-local, handles Arabic marks and keeps the chosen language after restart (40.3057ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1729.0627

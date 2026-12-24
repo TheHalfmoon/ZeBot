@@ -48,3 +48,20 @@ test('AW24 hard CPU and elapsed cutoffs never accept late gains',async t=>{
     assert.ok(r.runs.some(x=>x.reason==='budget'))
   }
 })
+
+test('W24 P7 cost and elapsed distribution include rejected trials',async t=>{
+  const owner=options(t),samples=[]
+  let failures=0,units=0,cpu=0
+  for(let i=0;i<100;i++){
+    const start=performance.now()
+    const report=await evaluate(owner,[{id:'drift',method:'all',metric:'tamper'},all])
+    samples.push(performance.now()-start)
+    assert.equal(report.winner,'both')
+    failures+=report.rejected.length
+    units+=report.energyUnits
+    cpu+=report.runs.reduce((n,r)=>n+r.cpu,0)
+  }
+  assert.equal(failures,100)
+  samples.sort((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({order:'W24',cost:0,units,cpuUs:cpu,failures,p50:samples[49],p95:samples[94],samples}))
+})

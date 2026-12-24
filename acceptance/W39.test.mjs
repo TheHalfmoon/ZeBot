@@ -223,3 +223,15 @@ test('AW39 reopen checks signed history, narrowed ceiling and trigger, predicate
   db.exec("UPDATE workflow_history SET signature=zeroblob(64)")
   assert.equal(workflows(options).restore(first.version).state,'disabled')
 })
+
+test('W39 local conditional workflow simulation to submission hold',t=>{
+  const {w}=setup(t),samples=[]
+  for(let i=0;i<100;i++){
+    const start=performance.now()
+    const review=w.visual({...canvas,trigger:manual})
+    assert.equal(w.simulate(review).state,'submit-review')
+    samples.push(performance.now()-start)
+  }
+  samples.sort((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({order:'W39',cost:0,p50:samples[49],p95:samples[94],samples}))
+})

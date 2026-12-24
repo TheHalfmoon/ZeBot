@@ -12,7 +12,8 @@ export function state(db:DatabaseSync){
 export function validate(db:DatabaseSync,witness:Marks){
   const s=state(db)
   check(s.epoch===witness.epoch&&s.deletion===witness.deletion&&s.permits===0)
-  check(Number.isSafeInteger(s.floor)&&s.floor>=(witness.sequenceFloor??1)&&
+  const sequenceFloor=witness.sequenceFloor??1
+  check(Number.isSafeInteger(s.floor)&&s.floor>=sequenceFloor&&
     [1,2].includes(s.minReader)&&s.minReader>=(witness.readerFloor??1)&&[1,2].includes(s.active))
   const held=db.prepare("SELECT id FROM effect WHERE state='held' ORDER BY id").all().map(r=>r.id)
   check(JSON.stringify(held)===JSON.stringify(witness.holds)&&
@@ -21,7 +22,8 @@ export function validate(db:DatabaseSync,witness:Marks){
   if(s.schema===1)check(history.length===0)
   else check(s.schema===2&&history.length===1&&history[0]!.version===2&&history[0]!.checksum===digest(migration)
     &&db.prepare('SELECT compatibility FROM owner').get()?.compatibility===2)
-  return s
+  // Keep this witness's lower bound separate from the installed high-water mark.
+  return {...s,sequenceFloor}
 }
 export function migrate(db:DatabaseSync,schema:number,mark:Marker){
   const before=state(db)

@@ -217,3 +217,27 @@ test('PF39–42 signed scope and two aliases leave one fixture proof, zero live 
   assert.equal(result.fixture,1)
   assert.equal(result.live+result.sandbox+result.implemented,0)
 })
+
+test('W34 P4 cold index and warm authorized top twenty across 250k versions',t=>{
+  const ids=Array.from({length:250000},(_,i)=>'local-'+i)
+  const cold=[],warm=[]
+  for(let i=0;i<100;i++){
+    const prefix='local-'+(100+i)
+    let active=true
+    const start=performance.now()
+    const find=operationIndex(ids,()=>active)
+    const first=find(prefix)
+    cold.push(performance.now()-start)
+    const then=performance.now()
+    const next=find(prefix)
+    warm.push(performance.now()-then)
+    assert.equal(first.length,20)
+    assert.deepEqual(next,first)
+    active=false
+    assert.deepEqual(find(prefix),[])
+  }
+  for(const [path,samples] of Object.entries({cold,warm})){
+    samples.sort((a,b)=>a-b)
+    t.diagnostic(JSON.stringify({order:'W34',path,cost:0,p50:samples[49],p95:samples[94],samples}))
+  }
+})

@@ -1,5 +1,10 @@
 # ZeBot on this phone
 
+## Finding saved work
+
+Work searches saved notes and amount entries in the selected local role. Queries remain in memory and clear on background, role change or erasure. The language choice persists per profile. Existing profiles start in English until changed. Adapted N04 fold from [W12](../../packages/memory/PROVENANCE.md), Nod memory-tree.ts blob 9c931c187a01771808096b44796dd5133262f2b8, copyright 2026 n8n GmbH. Added Arabic mark handling. Preserve [license](NOD-LICENSE.txt) and [notice](NOD-NOTICE.txt).
+
+
 The W35 development client opens a local conversation without pairing, sign-in, model weights or Build. Use synthetic data only. This build has one local profile. Ze and Personal assistant have separate conversations. Choose العربية for Arabic controls.
 
 - **Conversation** saves a draft as you type. Save note keeps the text here. Total SAR accepts signed amounts in Latin or Arabic digits. The optional amount after `=` is the spending limit. Try `70 − 5 + 30 = 100` for SAR 95.00 and 5.00 left. Edit to `٧٠ − ٥ + ٣٠ + ٨ = ١٠٠` for SAR 103.00 and 3.00 over. Inputs have at most two decimal places. This is integer arithmetic on typed amounts. No extraction, exchange rate or inference is implied.

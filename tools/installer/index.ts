@@ -3,7 +3,7 @@ import {DatabaseSync} from 'node:sqlite'
 import {statfsSync,statSync,unlinkSync,existsSync} from 'node:fs'
 import {randomUUID,type KeyObject} from 'node:crypto'
 import {check,inspect,type Release} from './slots.ts'
-import {state,migrate,validate,type Marker,type Marks,type State} from './migrate.ts'
+import {state,migrate,validate,type Marker,type Marks} from './migrate.ts'
 export {channel} from './slots.ts'
 export {cuts} from './migrate.ts'
 export type Environment={path:string,key:KeyObject,now:()=>number,witness:()=>Marks,available?:()=>number}
@@ -19,9 +19,10 @@ function locked<T>(env:Environment,body:(db:DatabaseSync)=>T){
 function slot(db:DatabaseSync,id:number):Release {
   return JSON.parse(String(db.prepare('SELECT package FROM slots WHERE id=?').get(id)?.package))
 }
-function compatible(env:Environment,release:Release,s:State){
+function compatible(env:Environment,release:Release,s:ReturnType<typeof validate>){
   const data=inspect(release,env.key,env.now())
-  check(data.reader>=Math.max(s.schema,s.minReader)&&data.schema<=s.schema&&data.sequence<=s.floor)
+  check(data.reader>=Math.max(s.schema,s.minReader)&&data.schema<=s.schema&&
+    data.sequence>=s.sequenceFloor&&data.sequence<=s.floor)
   return data
 }
 export function createFixture(env:Environment,first:Release){

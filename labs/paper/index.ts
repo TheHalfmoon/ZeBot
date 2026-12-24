@@ -49,7 +49,11 @@ export function paper({path,policy,keys:input,now,permit}:Options){
     const point=prices(pair,keys,symbol,time)
     const prior=s.last
     const end=s.gaps.at(-1)?.to
-    if(point.cents===null){
+    // Agreement between feeds cannot override a signed price from the same
+    // source at the same timestamp. Preserve the newer peer's cursor too.
+    const revised=prior&&prior.cents!==null&&point.cents!==prior.cents&&
+      (point.primary===prior.primary||point.secondary===prior.secondary)
+    if(point.cents===null||revised){
       // A superseded disagreement cannot rewind either feed. No alert or fill.
       if(!prior||point.primary>=prior.primary||point.secondary>=prior.secondary){
         s.last={primary:Math.max(prior?.primary??0,point.primary),

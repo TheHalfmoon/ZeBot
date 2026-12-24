@@ -108,6 +108,26 @@ test('AW37 signed disagreement fences both quote cursors across rejection, reope
     assert.equal(observe().fills.length,1)
   }
 })
+test('AW37 matching pair contradicting one feed at its prior timestamp persists both cursors',t=>{
+  for(const repeated of [1,2]){
+    const {w,open,env,event,pair,quote,observe}=setup(t)
+    const first=pair()
+    assert.equal(w.watch(event(),first),'alert')
+    env.time+=1000
+    const times=[1,2].map(i=>i===repeated?start:env.time)
+    const conflict=times.map((asOf,i)=>quote(i+1,{asOf,cents:550}))
+    assert.throws(()=>w.mark(conflict))
+    w.close()
+    const reopened=open()
+    assert.throws(()=>reopened.fill(id,first))
+    assert.deepEqual(observe().last,{primary:times[0],secondary:times[1],cents:null})
+    assert.throws(()=>reopened.fill(id,pair()))
+    assert.equal(observe().fills.length,0)
+    env.time++
+    assert.equal(reopened.fill(id,pair()),'filled')
+    assert.equal(observe().fills.length,1)
+  }
+})
 test('R09 X14 verified source, denied profile, edits, amendments, gaps and reconnect',t=>{
   const {w,event,pair,env,open,observe}=setup(t)
   for(const change of [{author:scope.guild},{guild:id},{channel:id},{forwarded:true},{original:false},{human:false},

@@ -1,0 +1,33 @@
+{
+  "phase": "task-save",
+  "started": "2026-12-24T13:21:15.551Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T13:21:15.908Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "Reordered fields with submission held",
+      "at": "2026-12-24T13:21:18.198Z",
+      "order": [
+        "City",
+        "Name",
+        "Review submission"
+      ],
+      "image": "chat-task-save-workflow.png"
+    },
+    {
+      "step": "Saved mixed digit amounts",
+      "at": "2026-12-24T13:21:20.573Z",
+      "image": "chat-task-save-sheet.png"
+    },
+    {
+      "step": "five revisions",
+      "at": "2026-12-24T13:21:22.951Z",
+      "image": "chat-task-save-open.png"
+    }
+  ],
+  "completed": true
+}

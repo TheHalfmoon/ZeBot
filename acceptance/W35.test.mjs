@@ -340,3 +340,32 @@ test('Offline invoice picker retains original bytes and uses the local calendar 
     assert.ok(text.length<=2048)
   }
 })
+
+test('Work search is role-local, handles Arabic marks and keeps the chosen language after restart',async t=>{
+  const {workEntries}=await import('../apps/mobile/index.ts')
+  const open=fixture(t),phone=open()
+  phone.apply({kind:'draft',text:'الرِّياض · CAFÉ'})
+  phone.apply({kind:'save',mode:'note'})
+  phone.apply({kind:'draft',text:'Other'})
+  phone.apply({kind:'save',mode:'note'})
+  phone.apply({kind:'draft',text:'keep this draft'})
+  const stale=open()
+  phone.apply({kind:'language',language:'ar'})
+  assert.throws(()=>stale.apply({kind:'language',language:'en'}))
+  const saved=open().state()
+  assert.equal(saved.language,'ar')
+  assert.equal(saved.ze.draft,'keep this draft')
+  assert.equal(workEntries(saved,'cafe')[0].text,'الرِّياض · CAFÉ')
+  assert.deepEqual(workEntries(saved,'الرياض'),workEntries(saved,'cafe'))
+  assert.equal(workEntries(saved,'missing').length,0)
+  assert.equal(workEntries(saved,'')[0].text,'Other')
+  const first=saved.ze.items[0]
+  first.pinned=true
+  assert.equal(workEntries(saved,'')[0].id,first.id)
+  phone.apply({kind:'role',role:'personal'})
+  assert.deepEqual(workEntries(phone.state(),'الرياض'),[])
+  assert.equal(open('other').state().language,undefined)
+  assert.throws(()=>phone.apply({kind:'language',language:'fr'}))
+  phone.apply({kind:'erase'})
+  assert.equal(open().state().language,'ar')
+})

@@ -105,7 +105,7 @@ export function openSandbox({issuer,seller,...config}:Options){
       matched(issuer)&&matched(seller)
     const escalation=t.state==='dispute'||(net>0&&!booked)
     const state=t.state==='fulfilled'&&!booked?'dispute':t.state
-    return {intent,state,submitted,booked,escalation,net,held:t.held,credited:t.credited,
+    return {intent,state,submitted,uncertain:state==='unknown',booked,escalation,net,held:t.held,credited:t.credited,
       discrepancy:t.excess??0,deadline:t.until||t.expiry,disputeUntil:t.disputeUntil,
       ticket:booked?ticket.id:null,postings:events.map(({source,event})=>({
         source,ref:event.id,kind:event.kind,amount:event.amount
@@ -124,13 +124,18 @@ export function openSandbox({issuer,seller,...config}:Options){
       check(prior&&prior===ticket&&config.now()>=prior.at)
       ledger.arm(prior.terms)
     },
-    offer:ledger.offer,balance:ledger.balance,status,
+    offer:ledger.offer,offerBatch:ledger.offerBatch,balance:ledger.balance,status,
     submit(actor:Actor,intent:string){
       // W25 persists unknown before handing out its sole permit. A failure
       // between these stores is a hold, never permission for another attempt.
       if(!ledger.submit(actor,intent))return false
-      const t=ledger.status(intent)!
-      issuer.receive(intent,requestBody(t,t.total))
+      try{
+        const t=ledger.status(intent)!
+        issuer.receive(intent,requestBody(t,t.total))
+      }catch{
+        // The permit is consumed even if the issuer lost its acknowledgement.
+        throw Object.assign(Error('Issuer outcome unknown. Reconcile before continuing.'),{code:'UNCERTAIN'})
+      }
       return true
     },
     reconcile(intent:string){

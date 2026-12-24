@@ -51,6 +51,26 @@ test('AW40 signed N and N-1 slots, rollback keeps watermarks and blocks replay',
   assert.equal(activate(env,issue({sequence:3})).writer,3)
   assert.equal(boot(env).floor,3)
 })
+test('AW40 external sequence floor applies to the selected writer during rollback and restart',t=>{
+  for(const beforeRollback of [true,false]){
+    const {env,issue}=setup(t)
+    activate(env,issue())
+    let sequenceFloor=beforeRollback?2:1
+    const live={...env,witness:()=>({...marks,sequenceFloor})}
+    assert.equal(boot(live).writer,2)
+    assert.equal(rollback(live).writer,beforeRollback?null:1)
+    sequenceFloor=2
+    assert.equal(boot(live).writer,null)
+    const db=new DatabaseSync(env.path,{readOnly:true})
+    try{
+      const row=db.prepare('SELECT active,paused,floor FROM owner').get()
+      assert.equal(row.floor,2)
+      assert.equal(row.active,beforeRollback?2:1)
+      assert.equal(row.paused,beforeRollback?1:0)
+    }finally{db.close()}
+    assert.equal(activate(live,issue({sequence:3})).writer,3)
+  }
+})
 test('AW40 incompatible reader enters recovery and needs forward repair',t=>{
   const {env,issue}=setup(t,1)
   activate(env,issue({minReader:2}))

@@ -4,8 +4,8 @@ export type Role='ze'|'personal'
 type Mode='note'|'sar'
 type Entry={id:number,mode:Mode,text:string,pinned:boolean}
 type Thread={draft:string,editing:number|null,items:Entry[],invoice?:Invoice}
-type Phone={profile:string,revision:number,role:Role,ze:Thread,personal:Thread}
-export type Action={kind:'draft',text:string}|{kind:'role',role:Role}|
+type Phone={language?:'ar'|'en',profile:string,revision:number,role:Role,ze:Thread,personal:Thread}
+export type Action={kind:'language',language:'ar'|'en'}|{kind:'draft',text:string}|{kind:'role',role:Role}|
   {kind:'attach',language:'en'|'ar',date:string}|{kind:'stop'|'calculate'|'discard-report',id:number}|
   {kind:'pin'|'edit',id:number}|{kind:'save',mode:Mode}|{kind:'erase'|'cancel'}
 const empty=():Thread=>({draft:'',editing:null,items:[]})
@@ -98,7 +98,19 @@ export function balance(text:string){
   return {total,left:limit===undefined?null:amount(limit.trim())-total}
 }
 
+// Modified Nod excerpt N04, Copyright 2026 n8n GmbH. See NOD-LICENSE.txt and NOD-NOTICE.txt.
+const fold = (value: string) =>
+  value.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').toLowerCase()
+export function workEntries(s:Phone,query:string){
+  const normalize=(text:string)=>fold(text).replace(/[\u0640\u064b-\u065f\u0670]/g,'').trim()
+  const term=normalize(query)
+  if(query.trim()&&!term)return []
+  return s[s.role].items.filter(item=>!term||normalize(item.text).includes(term))
+    .reverse().sort((a,b)=>Number(b.pinned)-Number(a.pinned))
+}
+
 function validate(s:Phone,profile:string){
+  check(s.language===undefined||s.language==='ar'||s.language==='en')
   check(s.profile===profile&&validRole(s.role)&&Number.isSafeInteger(s.revision)&&s.revision>=0)
   const ids=new Set<number>()
   for(const thread of [s.ze,s.personal]){
@@ -140,6 +152,7 @@ export function reducePhone(s:Phone,a:Action):Phone{
       t.invoice=a.kind==='stop'?{...job,state:'stopped'}:{...job,state:'verified',report:calculate(job)}
       break
     }
+    case 'language':check(a.language==='ar'||a.language==='en');next.language=a.language;break
     case 'role':next.role=a.role;break
     case 'draft':t.draft=a.text;break
     case 'cancel':t.draft='';t.editing=null;break

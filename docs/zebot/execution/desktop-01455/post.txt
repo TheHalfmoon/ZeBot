@@ -1,0 +1,44 @@
+✔ P8 W36 100 simultaneous synthetic reservations across four issuer sandbox connections (594.0295ms)
+ℹ {"offers":100,"batchSize":25,"p50Ms":18.7844,"p95Ms":50.4621,"budgetMs":150,"withinBudget":true,"batchMs":[34.8679,6.315,50.4621,18.7844],"holds":35,"charges":0}
+✔ P8 W36 uncertain acknowledgement before issuer receipt survives restart (81.3915ms)
+ℹ {"fault":"before","flagMs":5.0079,"budgetMs":5000,"withinBudget":true}
+✔ P8 W36 uncertain acknowledgement after issuer receipt survives restart (95.8113ms)
+ℹ {"fault":"after","flagMs":5.7765,"budgetMs":5000,"withinBudget":true}
+✔ PL03 PL04 PX03 R08 owner confirmation, seller, fee and reset boundaries (163.6851ms)
+✔ AW36 X13 PL23 settlement and one independently accessible ticket required (132.4844ms)
+✔ AW36 expired challenge and late issuer settlement never permit duplicate purchase (84.2332ms)
+✔ T10 AV3-05 Q05 original 32500 lost reply, late charge without ticket, zero reorders (119.9744ms)
+✔ PL14–23 freeze and revoke, late capture, dispute, partial refund and daily reconciliation (142.3309ms)
+✔ PL18 premature refund cannot be revived by later request, previously observed=true (113.3246ms)
+✔ PL18 premature refund cannot be revived by later request, previously observed=false (135.2121ms)
+✔ Q11 two independent issuers with event e25 each post exactly once (183.8065ms)
+✔ Q28 full overcapture persists through replay and freezes reservations (113.369ms)
+✔ R08 unmatched issuer charge remains visible without posting to another order (103.5702ms)
+✔ X13 matching witnesses for another order and a substituted seller never prove booking (194.8861ms)
+✔ Q29 one instrument across workspaces and aliases permits one competing reservation (228.9158ms)
+✔ AW37 PX01 signed watch and separate one-lot paper receipt across handles and restart (203.0232ms)
+✔ AW37 conflicting, incomplete, stale, copied or halted feeds fail on both sides of the alert (68.1561ms)
+✔ AW37 signed disagreement fences both quote cursors across rejection, reopen and replay (248.6655ms)
+✔ AW37 matching pair contradicting one feed at its prior timestamp persists both cursors (157.3485ms)
+✔ R09 X14 verified source, denied profile, edits, amendments, gaps and reconnect (111.6991ms)
+✔ R09 threshold crossing, cooldown, position and aggregate notional caps (171.4722ms)
+✔ AW37 mark-to-market loss stop persists and cannot be cleared by reopening (60.0397ms)
+✔ X14 no pre-gap alert can fill on reconnect, late amendments leave existing evidence intact (93.7521ms)
+✔ PX01 delayed quotes, changed source pins and the exclusive closing time fail closed (77.5282ms)
+✔ PX01 freshness checked after permission callback, high water retained on failure (75.1453ms)
+✔ AW40 independent observer checks abrupt exits at all migration markers (3119.4644ms)
+✔ AW40 signed N and N-1 slots, rollback keeps watermarks and blocks replay (85.7389ms)
+✔ AW40 external sequence floor applies to the selected writer during rollback and restart (151.2666ms)
+✔ AW40 incompatible reader enters recovery and needs forward repair (83.8665ms)
+✔ AW40 signature, content, wrong platform, issuer, reader, expiry, disk and outstanding permits (116.3943ms)
+✔ AW40 witness divergence, lost holds, schema log drift and corrupt slot never boot (262.965ms)
+✔ AW40 external floors, dispatch barrier and clock expiry on restart (66.2111ms)
+✔ AW40 final authority and expiry checks, exclusive migration lock (128.9786ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8462.9004

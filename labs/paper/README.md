@@ -4,7 +4,7 @@ Run `node --test acceptance/W37.test.mjs` with Node 26.12.1. The fixture uses di
 
 ## Owner contract
 
-An authenticated price disagreement records both feed timestamps in the journal before returning an error. Watch, mark and fill all require a matching pair strictly newer on both feeds after that conflict, including across restart. Invalid signatures cannot advance those cursors.
+An authenticated price disagreement records both feed timestamps in the journal before returning an error. This includes a feed revising its last agreed price at the same timestamp, even if its peer agrees with the revision. Watch, mark and fill all require a matching pair strictly newer on both feeds after that conflict, including across restart. Invalid signatures cannot advance those cursors.
 
 Open `paper({path,policy,keys,now,permit})` only in the trusted owner. Reserve one synthetic database for the strategy and use that same file from every worker. Never point this at W25 balances or a user profile. Keep the database, clock, direct owner methods and permission callbacks private. Changing any policy field, source identity, account or pinned key requires a separate reviewed fixture.
 
