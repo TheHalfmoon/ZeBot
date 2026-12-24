@@ -821,7 +821,7 @@
         "C70"
       ],
       "state": "in-progress",
-      "testedCommit": "14a3b6c84aa1a50a14aa91fddacd5c36c6edc961",
+      "testedCommit": "5d94aebc1ecc1dc1af0ae6c39f7916b0f53ca54c",
       "commands": [
         "python -I tools/intake/mcp-sdk/check.py <pinned-sdk-repo>",
         "python -I tools/intake/mcp-sdk/stage.py <pinned-sdk-repo> <fresh-stage>",
@@ -835,7 +835,7 @@
         "python -I tools/portable/chat.py <build-folder>",
         "node tools/intake/parity.ts --order W13 --offline"
       ],
-      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests. Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion.",
+      "results": "Pinned SDK source graph, local stdio and Streamable HTTP, tools, resources, prompts and explicit reconnect, schema drift quarantine, connection health and local invoice adapter Windows desktop consent, local stdio discovery, execution, cancellation, revocation and reconnection. Packaged stdio calculation, revocation and reconnection repeated alongside team and memory recovery. Rechecked the fixed local SDK peer and revocation. No catalog expansion claimed. Local SDK fixture binds owner, grant, arguments and expiry to report verification. Portable example remains separate. Verified read-only bundled invoice resources on the SDK and Windows UI. Bilingual prompts/get preview and explicit draft insertion passed on the fixed report peer. Narrow packaged prompt preview preserved earlier text and returned keyboard focus. Lost or malformed responses retire the channel. Local HTTP cap and separate invoice gateway grants passed 43 SDK tests. Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. W13 Q13/Q14 synthetic commit-before-fault tests retained one wire call through restart, refused resubmission after reconnect and required independent observation. 55 staged checks passed. Windows local process through probe p95 1205.043 ms over 100 connections.",
       "failures": [],
       "skipped": [
         "Public inbound server, hosted services and distribution review"
@@ -871,11 +871,12 @@
         "desktop-01412/README.md",
         "desktop-01419/README.md",
         "desktop-01420/README.md",
-        "desktop-01422/README.md"
+        "desktop-01422/README.md",
+        "desktop-01425/README.md"
       ],
       "rollback": "Disable incoming server and quarantine changed descriptors.",
       "blockers": [],
-      "next": "Connect authenticated operations to the desktop and independently qualify additional adapters.",
+      "next": "Verify resource template and subscription policy, PF06 source reconciliation, shaped remote fixture and changed descriptor rollback. Keep W14 account and W15 catalog coverage separate.",
       "requiredVerification": [
         "pnpm install --offline --frozen-lockfile --ignore-scripts",
         "pnpm exec tsc --noEmit",
@@ -888,15 +889,15 @@
         "accept": "Exercise stdio and Streamable HTTP fixture peers with expired cursors, session loss, renamed tools and incompatible versions. Assert no recursive call or inherited grant.",
         "negative": "malformed remote frame and reconnect loop",
         "done": "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate.",
-        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion.",
+        "implemented": "Staged SDK, fixture transports, prompt and resource previews, private invoice gateway Local SDK resource and tool verification on one cancellable request with explicit source row draft insertion. Frozen tool definitions, single-send boundary, manual input status, W05 uncertain hold and independent synthetic readback.",
         "missingImplementation": "Complete operation-level grants and recovery for the approved catalog",
         "missingIntegration": "Bind authenticated desktop account and operation to the owner gateway",
-        "missingVerification": "Repeat cursor, version, rename, disconnect, cancellation and recursive forwarding cases through integrated paths. Rehearse revocation and rollback",
+        "missingVerification": "Rehearse inbound disable and changed descriptor quarantine across reconnect. Measure shaped remote boot through probe. Reconcile catalog and alert evidence with responsible downstream orders.",
         "external": "Remote account tests need approved fixtures and distribution review. Local SDK peers remain available.",
         "actions": [
-          "Connect authenticated operations to the desktop and independently qualify additional adapters.",
+          "Verify resource template and subscription policy, PF06 source reconciliation, shaped remote fixture and changed descriptor rollback. Keep W14 account and W15 catalog coverage separate.",
           "Bind authenticated desktop account and operation to the owner gateway",
-          "Repeat cursor, version, rename, disconnect, cancellation and recursive forwarding cases through integrated paths. Rehearse revocation and rollback",
+          "Rehearse inbound disable and changed descriptor quarantine across reconnect. Measure shaped remote boot through probe. Reconcile catalog and alert evidence with responsible downstream orders.",
           "Meet accept and negative oracle, attach evidence, pass verify and rehearse rollback. Independent review required at connections gate."
         ],
         "downstream": [

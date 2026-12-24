@@ -59,12 +59,12 @@ jobs:
               export TMPDIR="$RUNNER_TEMP" ZEBOT_MCP_STAGE="$RUNNER_TEMP/ze-sdk-ci"
               /usr/bin/python3 -I tools/intake/mcp-sdk/stage.py "$repo" "$ZEBOT_MCP_STAGE"
               node tools/intake/mcp-sdk/emit.mjs "$ZEBOT_MCP_STAGE"
-              node --test acceptance/W13.test.mjs
+              node --test --test-concurrency=1 acceptance/W13*.test.mjs
               ;;
             workspace)
               tests=()
               for file in acceptance/*.test.mjs; do
-                case "$file" in acceptance/W02.test.mjs|acceptance/W13.test.mjs) continue;; esac
+                case "$file" in acceptance/W02.test.mjs|acceptance/W13*.test.mjs) continue;; esac
                 tests+=("$file")
               done
               node --test "${tests[@]}"

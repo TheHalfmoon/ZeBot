@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.25-dev
+
+Branch codex/zebot-engineering, PR 1. [Source 5d94aebc](desktop-01425/README.md) passed the packaged report and connections workflow. [0.14.24](desktop-01424/README.md) has the five-launch run and the separate partial recovery check. Reproduce with python -I tools/portable/build.py and python -I tools/portable/chat.py <package-directory> --connections. For the expanded W13 suite run node --test --test-concurrency=1 acceptance/W13*.test.mjs with the pinned SDK stage. Run node tools/portable/mcp-probe.mjs separately. Continue W13 template and subscription policy, W11 trusted session provisioning and W30 attachment continuity. See [all six checklists](status.json). W04-R10 and W05-R12 remain open. No additional order has met all prerequisites.
+
 # Windows desktop · 0.14.24-dev
 
 [Revision f32b9c31](desktop-01424/README.md) passed the standalone partial-memory recovery test and all five packaged launches. Verify using python -I tools/portable/chat.py <package-directory> --partial-memory and the same command without the flag. [Ledger](status.json) tracks W11, W12, W13, W19, W30 and W46. Preserve W04-R10 and W05-R12, Gate B and C and NB12. The authenticated preference adapter and report fence still require trusted caller provisioning. Continue W13 final transport guard and independent readback tests.

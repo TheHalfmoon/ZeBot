@@ -1,35 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createServer} from 'node:http'
-import {once} from 'node:events'
 import {randomUUID,hash} from 'node:crypto'
 import {connectPeer,connectionSlot} from '../packages/mcp/session.mjs'
-import {fixture} from '../packages/mcp/peer.mjs'
-
-async function httpPeer(t,mutate=()=>{},intercept){
-  const {server,transport}=await fixture()
-  mutate(server)
-  const token=randomUUID()
-  const web=createServer(async(req,res)=>{
-    if(req.headers.authorization!=='Bearer '+token) return res.writeHead(403).end()
-    try{
-      const body=[]
-      for await(const chunk of req) body.push(chunk)
-      if(intercept&&body.length&&intercept(JSON.parse(Buffer.concat(body).toString()),res))return
-      const response=await transport.handleRequest(new Request(endpoint,{
-        method:req.method,headers:req.headers,...(body.length?{body:Buffer.concat(body)}:{})
-      }))
-      res.writeHead(response.status,Object.fromEntries(response.headers))
-      if(response.body) for await(const chunk of response.body)res.write(chunk)
-      res.end()
-    }catch{res.destroy()}
-  })
-  web.listen(0,'127.0.0.1')
-  await once(web,'listening')
-  const endpoint='http://127.0.0.1:'+web.address().port+'/mcp'
-  t.after(async()=>{web.close();web.closeAllConnections();await server.close()})
-  return {kind:'http',endpoint,token}
-}
+import {httpPeer} from './W13-peer.mjs'
 
 for(const kind of ['stdio','http']) test('W13 pinned SDK '+kind,{skip:!process.env.ZEBOT_MCP_STAGE},async t=>{
   const peer=kind==='stdio'?{kind}:await httpPeer(t)
