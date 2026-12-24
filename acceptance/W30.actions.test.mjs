@@ -1,0 +1,60 @@
+// Adapt W11 picker VM tests to the W06 report command palette.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+const source=readFileSync(new URL('../packages/report/chat.js',import.meta.url),'utf8')
+const palette=source.slice(source.indexOf('  function actionList('),source.indexOf('  function appendDraft('))
+
+function mount(ar){
+  const elements=new Map()
+  let focused,clicked
+  function add(parent,tag,id,cls,text){
+    const element={children:[],value:'',textContent:text,isConnected:true,
+      setAttribute(){},focus(){focused=this},click(){clicked=id},
+      get childElementCount(){return this.children.length},
+      get firstElementChild(){return this.children[0]},
+      replaceChildren(){this.children=[]}}
+    parent?.children.push(element)
+    if(id)elements.set(id,element)
+    return element
+  }
+  const context={add,chat:{},narrow:{matches:false},busy:false,state:{review:{pending:true}},
+    button(parent,id,onclick,cls,name){return Object.assign(add(parent,'button',id,cls,name),{click:onclick})},
+    $:id=>elements.get(id),modal(){context.dialog.open=true},dialog:{children:[],close(){this.open=false}},
+    tr:(en,arabic)=>ar?arabic:en,toggleSide(){}}
+  for(const id of ['search','start','botNew','model','connections','reportsButton','more','themeButton','locale',
+    'chatTeams','chatMemory','chatDocuments','chatDevices'])context[id]=add(null,'button',id)
+  context.themeButton.title='Theme'
+  runInNewContext(palette+'\nopenActions()',context)
+  const input=context.$('chatActionQuery'),list=context.$('chatActionList')
+  const enter=(key='Enter',extra={})=>input.onkeydown({key,target:input,preventDefault(){},...extra})
+  const filter=value=>{input.value=value;input.oninput()}
+  return {context,input,list,filter,enter,clicked:()=>clicked,focus:()=>focused}
+}
+
+for(const ar of [false,true])test('W30 quick actions respect keyboard, IME, scope and disabled controls · '+(ar?'ar':'en'),()=>{
+  const ui=mount(ar)
+  assert.equal(ui.focus(),ui.input)
+  ui.filter('xyz-no-action')
+  assert.equal(ui.list.children.length,0)
+  ui.enter()
+  assert.equal(ui.clicked(),undefined)
+  ui.filter('مُراجعة')
+  assert.equal(ui.list.children.length,1)
+  assert.equal(ui.list.firstElementChild.textContent,ar?'متابعة مراجعة المستندات':'Resume document review')
+  ui.enter('ArrowDown')
+  assert.equal(ui.focus(),ui.list.firstElementChild)
+  ui.enter('Enter',{repeat:true})
+  ui.enter('Enter',{isComposing:true})
+  assert.equal(ui.clicked(),undefined)
+  ui.context.chatDocuments.disabled=true
+  ui.enter()
+  assert.equal(ui.clicked(),undefined)
+  ui.filter('review')
+  assert.equal(ui.list.children.length,0)
+  ui.filter('mcp')
+  ui.enter()
+  assert.equal(ui.clicked(),'connections')
+  assert.equal(ui.context.dialog.open,false)
+})

@@ -735,7 +735,30 @@ module.exports=async function(view,folder,phase){
       return
     }
     if(phase==='first'||phase==='reopen'){
-      await click('#chatDevices')
+      if(phase==='first'){
+        await language('ar')
+        await click('#chatActions')
+        await fill('chatActionQuery','model')
+        if(!await dom(()=>document.querySelector('#chatActionList button')?.textContent.includes('النموذج')))
+          throw Error('Cross-language action missing')
+        record('Arabic quick actions',{image:await capture('actions-ar')})
+        await click('#chatActionsClose')
+        await language('en')
+        await dom(()=>window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyP',ctrlKey:true,shiftKey:true})))
+        await fill('chatActionQuery','الأجهزة')
+        if(!await dom(()=>{
+          const query=document.querySelector('#chatActionQuery')
+          const key=key=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}))
+          if(document.activeElement!==query)return false
+          key('ArrowDown')
+          if(document.activeElement.textContent!=='Device simulator')return false
+          key('ArrowUp')
+          if(document.activeElement!==query)return false
+          key('Enter')
+          return true
+        }))throw Error('Quick action keyboard navigation')
+        record('keyboard shortcut and Arabic lookup in English')
+      }else await click('#chatDevices')
       await wait('session-only simulator',s=>s.deviceCount===0&&s.deviceStatus==='No simulated devices')
       if(phase==='first'){
         await fill('deviceName','Test tablet')

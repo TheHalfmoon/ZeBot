@@ -127,3 +127,9 @@
 #connectionRows{width:100%;text-align:start;font-variant-numeric:tabular-nums}
 #connectionRows :is(th,td){padding:6px;text-align:start;border-block-end:1px solid var(--line)}
 #connectionRows caption{text-align:start;margin-block-end:10px}
+
+#chat #chatActions{margin-inline-start:auto}
+#chatDialog #chatActionQuery{margin-block:14px 8px}
+#chatActionList{display:grid;gap:3px;max-height:52vh;overflow:auto;padding:4px}
+#chatActionList button{justify-content:space-between;text-align:start;min-height:42px}
+#chatActionList kbd{font:inherit;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px}

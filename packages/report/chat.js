@@ -33,6 +33,7 @@
     settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',
     back:'M20 12H4m7-7-7 7 7 7',more:'M4 12h1m6 0h1m6 0h1',
     chat:'M4 4h16v13H9l-5 4z',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+    actions:'M4 6h16M4 12h10M4 18h7M18 12v8M14 16h8',
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6'
   }
   function icon(key){
@@ -70,6 +71,9 @@
   const sidebar=add(chat,'aside','chatSide')
   const sideTop=add(sidebar,'div','','z-row')
   sideTop.append(brand.cloneNode(true))
+  const actions=button(sideTop,'chatActions',openActions,'z-icon')
+  actions.setAttribute('aria-keyshortcuts','Control+Shift+P Meta+Shift+P')
+  actions.setAttribute('aria-haspopup','dialog')
   const hide=button(sideTop,'chatHide',()=>toggleSide(false),'z-icon')
   const start=button(sidebar,'chatNew',()=>act({op:'new',botId:state.current.botId}),'z-primary')
   const botsHead=add(sidebar,'div','','z-row')
@@ -165,6 +169,7 @@
   function render(){
     studio?.refresh()
     documents?.refresh()
+    label(actions,tr('Quick actions','إجراءات سريعة'),'actions',true)
     label(hide,tr('Hide sidebar','إخفاء القائمة'),'menu',true)
     label(menu,tr('Toggle sidebar','عرض القائمة أو إخفاؤها'),'menu',true)
     menu.setAttribute('aria-expanded',String(!sidebar.hidden))
@@ -246,6 +251,75 @@
     add(head,'h2','chatDialogTitle','',name)
     button(head,closeId,()=>dialog.close(),'z-icon',tr('Close','إغلاق'),'close',true)
     dialog.showModal()
+  }
+  // Adapt report.js filterCommands and its keyboard navigation. Keep the
+  // list local and fixed. No model output, history or action payloads.
+  function actionList(){
+    return [
+      [search,'Search messages','ابحث في الرسائل','Ctrl K'],
+      [start,'New chat','محادثة جديدة','Ctrl N'],
+      [botNew,'Create bot','إنشاء مساعد'],
+      [model,'Choose model and provider','اختيار النموذج والمزوّد'],
+      [$('chatTeams'),'Teams','الفرق'],
+      [$('chatMemory'),'Memory','الذاكرة'],
+      [connections,'Connections','الاتصالات','MCP'],
+      [$('chatDevices'),'Device simulator','محاكي الأجهزة'],
+      [$('chatDocuments'),state.review?.pending?'Resume document review':'Add text documents',
+        state.review?.pending?'متابعة مراجعة المستندات':'إضافة مستندات نصية'],
+      [reportsButton,'Invoice reports','تقارير الفواتير'],
+      [more,'Chat options','خيارات المحادثة'],
+      [themeButton,themeButton.title,themeButton.title],
+      [locale,'العربية','English']
+    ]
+  }
+  function openActions(){
+    if(chat.hidden||!state||busy||dialog.open)return
+    modal(tr('Quick actions','إجراءات سريعة'),'chatActionsClose')
+    const query=add(dialog,'input','chatActionQuery')
+    query.type='search'
+    query.dir='auto'
+    query.maxLength=90
+    query.placeholder=query.ariaLabel=tr('Find an action','ابحث عن إجراء')
+    const list=add(dialog,'div','chatActionList')
+    const empty=add(dialog,'p','','',tr('No matching actions','لا توجد إجراءات مطابقة'))
+    empty.setAttribute('role','status')
+    function filter(){
+      list.replaceChildren()
+      const normalize=text=>text.normalize('NFKC').toLowerCase().replace(/[\u0640\u064b-\u065f]/g,'')
+      const words=normalize(query.value.trim()).split(/\s+/)
+      for(const [target,en,ar,hint] of actionList()){
+        if(!target||target.disabled||!target.isConnected)continue
+        const text=normalize([en,ar,hint].join(' '))
+        if(!words.every(word=>text.includes(word)))continue
+        const item=button(list,'',()=>{
+          if(!dialog.open||!list.isConnected||target.disabled||busy||!target.isConnected)return
+          dialog.close()
+          if(target===search){toggleSide(true);search.focus()}
+          else{
+            if(narrow.matches&&!sidebar.hidden)toggleSide(false)
+            target.click()
+          }
+        },'',tr(en,ar))
+        if(hint)add(item,'kbd','','',hint).dir='ltr'
+      }
+      empty.hidden=!!list.childElementCount
+      list.scrollTop=0
+    }
+    query.oninput=filter
+    const navigate=e=>{
+      if(e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey)return
+      if(e.key==='Enter'&&e.target===query){
+        e.preventDefault()
+        if(!e.repeat)list.firstElementChild?.click()
+      }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault()
+        const items=[query,...list.children],i=items.indexOf(e.target)
+        items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()
+      }
+    }
+    list.onkeydown=query.onkeydown=navigate
+    filter()
+    query.focus()
   }
   function appendDraft(text,hint){
     const block=(prompt.value?'\n\n':'')+text+'\n'
@@ -914,6 +988,12 @@
   }
   window.addEventListener('keydown',e=>{
     if(chat.hidden||e.isComposing||e.keyCode===229)return
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&!e.altKey&&e.code==='KeyP'){
+      e.preventDefault()
+      e.stopPropagation()
+      if(!e.repeat)openActions()
+      return
+    }
     if((e.ctrlKey||e.metaKey)&&['KeyK','KeyN'].includes(e.code)){
       e.preventDefault()
       e.stopPropagation()
