@@ -6,7 +6,7 @@ const {randomInt,createHash}=require('node:crypto')
 const {setTimeout:pause}=require('node:timers/promises')
 
 module.exports=async function(view,folder,phase){
-  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
+  if(!process.argv.includes('--chat-smoke') || !isAbsolute(folder) || !['accounts','task-save','task-resume','actions','history','first','reopen','connections','deleted','resume','partial-memory','document-pause','document-resume'].includes(phase))
     throw Error('Invalid chat smoke invocation')
   mkdirSync(folder,{recursive:true})
   const model='qwen2.5-coder:1.5b'
@@ -377,6 +377,67 @@ module.exports=async function(view,folder,phase){
   try{
     await wait('chat startup',s=>s.ready)
     await language('en')
+    if(phase==='accounts'){
+      delete report.model
+      async function ready(op){
+        for(let n=0;n<600;n++){
+          const state=await dom(()=>document.getElementById('accountStatus')?.dataset.result)
+          if(state===op)return
+          if(state==='error')throw Error('Account operation failed '+op)
+          await pause(40)
+        }
+        throw Error('Account timeout '+op)
+      }
+      async function open(){
+        await click('#chatModel')
+        await click('#chatAccounts')
+        await ready('view')
+      }
+      async function choose(name){
+        const labels=await dom(name=>{
+          const list=document.getElementById('accountChoice')
+          const labels=Array.from(list.options).slice(1).map(o=>o.textContent.split(' · ')[0])
+          list.selectedIndex=1+labels.indexOf(name)
+          list.dispatchEvent(new Event('change'))
+          return labels.sort().join(',')
+        },name)
+        if(labels!==(name==='North'?'North':'East,West'))throw Error('Wrong provider scope')
+        await click('#accountSave')
+        await ready('select')
+        await click('#accountCheck')
+        await ready('check')
+        if(!await dom(name=>{
+          const list=document.getElementById('accountChoice')
+          return list.selectedOptions[0].textContent.startsWith(name+' · ')&&
+            !/oskey:|synthetic-|127\.0\.0\.1/.test(document.getElementById('chatDialog').innerHTML)
+        },name))throw Error('Unexpected account projection')
+        record('verified local account',{name,image:await capture(name.toLowerCase())})
+      }
+      await open()
+      await choose('North')
+      await click('#accountClose')
+      const count=(await state()).threads
+      await dom(()=>[...document.querySelectorAll('#chatBots .z-item')].find(el=>el.textContent.includes('Research')).click())
+      await wait('custom bot selected',s=>s.threads===count+1)
+      await language('ar')
+      await open()
+      await choose('East')
+      await choose('West')
+      await click('#accountClear')
+      await ready('clear')
+      if(!await dom(()=>!document.getElementById('accountChoice').value&&document.getElementById('accountCheck').disabled))
+        throw Error('Disconnected account remained available')
+      await click('#accountClose')
+      await dom(()=>[...document.querySelectorAll('#chatBots .z-item')].find(el=>el.textContent.includes('Ze')).click())
+      await wait('lead selected',s=>s.threads===count+2)
+      await open()
+      await click('#accountCheck')
+      await ready('check')
+      record('lead selection survives sibling disconnect')
+      report.completed=true
+      save()
+      return
+    }
     if(phase==='task-save'||phase==='task-resume'){
       delete report.model
       const title='Review sample invoice'
@@ -418,6 +479,8 @@ module.exports=async function(view,folder,phase){
         await expectElement('#followOpen')
         if(!await dom(()=>document.querySelectorAll('#followTimeline li').length===5&&!document.getElementById('followChange')))throw Error('Wrong history scope')
         record('five changes after restart',{image:await capture('timeline')})
+        if(await dom(()=>!!document.querySelector('#followTimeline [data-overdue]')||
+          document.activeElement.id!=='followTimeline'))throw Error('Unexpected historical badge or focus')
         await click('#followOpen')
         await wait('return to draft',s=>!s.dialog)
         await expectElement('#chatFollowUps:enabled')

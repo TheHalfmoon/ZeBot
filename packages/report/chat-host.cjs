@@ -1,7 +1,7 @@
 // W06 process boundary, same top-level frame checks and synthetic profile.
 const {fork}=require('node:child_process')
 const {join}=require('node:path')
-exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
+exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,accountSmoke=false}){
   let selecting=false
   let child,serial=0,valid,watch
   const pending=new Map()
@@ -15,7 +15,7 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer}){
     if(old?.connected)old.disconnect()
   }
   function connect(){
-    const worker=fork(join(__dirname,'../../apps/shell/chat-worker.mjs'),[root],{
+    const worker=fork(join(__dirname,'../../apps/shell/chat-worker.mjs'),accountSmoke?[root,'--account-smoke']:[root],{
       execPath:process.env.ZEBOT_REPORT_NODE,execArgv:[],windowsHide:true,
       env:{SystemRoot:process.env.SystemRoot,TMP:root,TEMP:root,
         ZEBOT_MCP_STAGE:require('electron').app.isPackaged?join(process.resourcesPath,'mcp'):process.env.ZEBOT_MCP_STAGE}})

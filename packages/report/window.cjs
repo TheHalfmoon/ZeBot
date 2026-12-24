@@ -7,7 +7,7 @@ const {fork}=require('node:child_process')
 const {reportBridge}=require('./bridge.cjs')
 const smoke=process.argv.includes('--smoke')
 const chatSmoke=process.argv.includes('--chat-smoke')
-const phase=process.argv.includes('--task-save')?'task-save':process.argv.includes('--task-resume')?'task-resume':
+const phase=process.argv.includes('--accounts')?'accounts':process.argv.includes('--task-save')?'task-save':process.argv.includes('--task-resume')?'task-resume':
   process.argv.includes('--actions')?'actions':process.argv.includes('--history')?'history':process.argv.includes('--document-pause')?'document-pause':
   process.argv.includes('--document-resume')?'document-resume':
   process.argv.includes('--partial-memory')?'partial-memory':process.argv.includes('--resume')?'resume':process.argv.includes('--deleted')?'deleted':process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
@@ -67,7 +67,7 @@ app.whenReady().then(async()=>{
     view.startPainting()
   }
   const bridge=reportBridge(view,page)
-  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,
+  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',
     async selectTransfer(save,memory=false){
       if(chatSmoke)return join(testFolder,memory?(save?'memory-saved.json':'memory-repair.json'):'chat-transfer.json')
       const ar=await view.executeJavaScript("document.documentElement.lang==='ar'")

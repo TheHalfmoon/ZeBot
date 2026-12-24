@@ -22,7 +22,7 @@ NODE = Path('D:/zain-build/tools/node-v26.12.1-win-x64/node-v26.12.1-win-x64/nod
 # W02-UI.md release checksum and packages/report/desktop.mjs executable pin.
 ARCHIVE = '5099bdc11c6a78edff35851491c1f8228a1c2e844e1b376eee219402c42c6011'
 EXECUTABLE = '1b351de25beb14676416a83b93a685dc52d2eb1a8f71e8290ebbecdb9e029778'
-VERSION = '0.14.41-dev'
+VERSION = '0.14.42-dev'
 DEPENDENCIES = [
     *('packages/devices/' + name for name in (
         'index.ts', 'simulator.ts', 'preview.ts', 'package.json', 'README.md')),
@@ -33,6 +33,9 @@ DEPENDENCIES = [
     *('packages/memory/' + name for name in (
         'desktop.mjs', 'windows.ts', 'index.ts', 'indexer.ts', 'erase.ts', 'seal.ts',
         'package.json', 'NOD-LICENSE.txt', 'NOD-NOTICE.txt', 'PROVENANCE.md')),
+    *('packages/teams/' + name for name in (
+        'accounts.mjs', 'account-smoke.mjs', 'index.ts', 'providers.ts', 'queue.ts', 'preferences.ts', 'roles.ts',
+        'T3-Code-LICENSE.txt', 'README.md')),
     'packages/teams/desktop.mjs', 'packages/teams/rosters.mjs', 'packages/teams/reserve.ts', 'packages/teams/package.json',
     'packages/report/templates.js', 'packages/report/templates.css', 'packages/report/planner.js',
     'packages/report/calculate.js', 'packages/report/verify.js', 'packages/teams/messages.mjs',

@@ -158,3 +158,5 @@
 #followRows,#followTimeline{max-height:44vh;overflow:auto}
 #chatDialog [data-overdue=true]{color:var(--danger)}
 #followNotice:empty,.follow-bar:empty{display:none}
+
+#chat #followRows .follow-row>span{white-space:normal;overflow-wrap:anywhere;max-width:100%}

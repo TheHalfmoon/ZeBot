@@ -2,6 +2,7 @@
 import {SimulatedDevices} from '../../packages/devices/simulator.ts'
 import {openTeam} from '../../packages/teams/desktop.mjs'
 import {openDesktopMemories} from '../../packages/memory/desktop.mjs'
+import {openChat} from './chat.mjs'
 import {controller} from './controller.mjs'
 import {desktopConnection} from '../../packages/mcp/desktop.mjs'
 import {randomUUID} from 'node:crypto'
@@ -33,10 +34,20 @@ function bindConnection(current){
     !!current.disabled,!!current.disconnected])
   if(scope===connectionScope)return
   const previous=connection
+  accounts?.reset()
   connectionScope=scope
   connection=desktopConnection()
   void previous?.close().catch(()=>{})
 }
+// Only the Electron parent can select the isolated contract receivers.
+const store=openChat(process.argv[2])
+let accounts,fixture
+const ready=process.argv[3]==='--account-smoke'?(async()=>{
+  const {provision}=await import('../../packages/teams/account-smoke.mjs')
+  const {desktopAccounts}=await import('../../packages/teams/accounts.mjs')
+  fixture=await provision(process.argv[2],store)
+  accounts=desktopAccounts(fixture)
+})().then(()=>true,()=>false):true
 let team,memories,devices,deviceRevision,pendingCounter
 let revision=randomUUID(),terminal
 const chat=controller(process.argv[2],event=>{
@@ -47,9 +58,20 @@ const chat=controller(process.argv[2],event=>{
     event={...event,state:terminal}
   }
   process.send?.({event})
-},undefined,authorize)
+},undefined,authorize,store)
 async function execute({id,command,memoryFile}){
   try{
+    if(!await ready)throw Error('Profile unavailable')
+    if(command?.op==='account'){
+      const denied=()=>process.send?.({id,error:'DENIED'})
+      if(!accounts||command.revision!==revision||!await authorize()||command.revision!==revision)return denied()
+      const {current,running}=store.run()
+      if(running||current.disabled||current.disconnected||command.id!==current.id)return denied()
+      const value=await accounts.run(current.botId,command.command)
+      if(!await authorize()||command.revision!==revision)return denied()
+      process.send?.({id,value})
+      return
+    }
     if(command?.op==='connection'){
       const active=connection
       const stale=()=>process.send?.({id,error:'STALE'})
@@ -190,7 +212,7 @@ async function execute({id,command,memoryFile}){
       revision=randomUUID()
       terminal=undefined
     }
-    process.send?.({id,value:{...state,revision}})
+    process.send?.({id,value:{...state,revision,...(accounts&&state.current?{accountTools:true}:{})}})
   }
   catch(e){process.send?.({id,error:e.code||'INVALID_REQUEST'})}
 }
@@ -207,4 +229,5 @@ process.on('message',request=>{
 })
 process.on('disconnect',async()=>{
   for(const settle of challenges.values())settle(false)
+  accounts?.close();fixture?.close()
   devices?.close();team?.close();memories?.close();chat.close(true);await connection?.close();process.exit(0)})

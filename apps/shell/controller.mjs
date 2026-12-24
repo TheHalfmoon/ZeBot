@@ -6,8 +6,7 @@ import {quotedIdentifier} from '../../packages/report/documents.mjs'
 import {reserveLocal} from '../../packages/teams/desktop.mjs'
 import * as local from '../../packages/teams/local.mjs'
 
-export function controller(root,emit,adapter=local,authorize){
-  const store=openChat(root)
+export function controller(root,emit,adapter=local,authorize,store=openChat(root)){
   let active
   function stop(discard=false){
     const job=active

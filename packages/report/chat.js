@@ -358,9 +358,14 @@
     const phases={waiting:tr('Waiting','بانتظار المتابعة'),running:tr('In progress','قيد التنفيذ'),
       checking:tr('In review','قيد المراجعة'),done:tr('Done','مكتملة')}
     const date=new Intl.DateTimeFormat(root.lang,{dateStyle:'medium',timeStyle:'short'})
-    let ticket=0,filter='open',page=0
+    let ticket=0,filter='open',page=0,alarm
+    dialog.addEventListener('close',()=>clearTimeout(alarm),{once:true})
     function panel(title){
+      clearTimeout(alarm)
       modal(title,'followClose')
+      const heading=$('chatDialogTitle')
+      heading.tabIndex=-1
+      heading.focus()
       const note=add(dialog,'p','followNotice','',tr('Loading…','جارٍ التحميل…'))
       note.setAttribute('role','status')
       return note
@@ -382,8 +387,8 @@
     function back(){
       return button(dialog,'followBack',()=>list(),'',tr('Back to tasks','العودة إلى المهام'))
     }
-    function describe(parent,item){
-      const overdue=item.phase!=='done'&&item.dueAt<Date.now()
+    function describe(parent,item,live=true){
+      const overdue=live&&item.phase!=='done'&&item.dueAt<Date.now()
       const meta=add(parent,'small','','',phases[item.phase]+' · '+date.format(item.dueAt))
       if(overdue){
         meta.dataset.overdue='true'
@@ -397,6 +402,7 @@
         const tab=button(bar,'follow-'+key,()=>{filter=key;page=0;list()},'',title)
         tab.setAttribute('aria-pressed',String(key===filter))
       }
+      $('follow-'+filter).focus()
       const result=await query(note,{op:'followUps',filter,page})
       if(!result)return
       const rows=add(dialog,'div','followRows')
@@ -406,6 +412,19 @@
         describe(row,item)
         row.removeAttribute('aria-label')
       }
+      // Refresh badges in place so focused tasks remain reachable.
+      function refresh(){
+        if(!rows.isConnected||!dialog.open||filter!=='open')return
+        let next=Infinity
+        result.items.forEach((item,i)=>{
+          const row=rows.children[i],meta=row.querySelector('small')
+          if(item.dueAt<Date.now()){
+            if(!meta.dataset.overdue){meta.remove();describe(row,item)}
+          }else next=Math.min(next,item.dueAt)
+        })
+        if(Number.isFinite(next))alarm=setTimeout(refresh,Math.min(2147483647,Math.max(10,next-Date.now()+1)))
+      }
+      refresh()
       if(!result.items.length)note.textContent=tr('No tasks here.','لا توجد مهام هنا.')
       const pages=add(dialog,'div','','follow-bar')
       if(page)button(pages,'followPrev',()=>{page--;list()},'',tr('Previous','السابق'))
@@ -417,10 +436,12 @@
       const result=await query(note,{op:'followHistory',task:item.id,version:item.version,before})
       if(!result)return
       const rows=add(dialog,'ol','followTimeline')
+      rows.tabIndex=0
+      rows.focus()
       for(const event of result.items){
         const row=add(rows,'li')
         add(row,'bdi','','',event.title)
-        describe(row,event)
+        describe(row,event,false)
       }
       if(result.more)button(dialog,'followEarlier',()=>history(item,result.items.at(-1).version),'',tr('Earlier changes','التغييرات السابقة'))
       button(dialog,'followOpen',async()=>{
@@ -455,11 +476,17 @@
           note.textContent=tr('Enter a task and a valid date.','أدخل مهمة وتاريخًا صالحًا.')
           return
         }
-        save.disabled=true
+        const inputs=[save,title,time,phase,$('followBack'),$('followClose')]
+        for(const input of inputs)input.disabled=true
         const status=phase.value
         const ok=await act({op:'followUp',id,expected:item?.version??0,title:title.value.trim(),dueAt,phase:status})
         if(!dialog.open||!save.isConnected)return
-        if(!ok){note.textContent=tr('Could not save. Reopen to refresh.','تعذّر الحفظ. أعد الفتح للتحديث.');return}
+        if(!ok){
+          for(const input of inputs)input.disabled=false
+          note.textContent=tr('Could not save. Check your task for sensitive text or reopen to refresh.','تعذّر الحفظ. تحقّق من عدم وجود معلومات حساسة أو أعد الفتح للتحديث.')
+          title.focus()
+          return
+        }
         filter=status==='done'?'done':'open'
         page=0
         list()
@@ -735,9 +762,77 @@
   }
   const historyLabel=n=>n===0?tr('Only the current message','الرسالة الحالية فقط'):
     tr('Up to ','حتى ')+(n??255)+tr(' previous exchanges',' من الرسائل والردود السابقة')
+  // The owner returns labels and one-use handles, never endpoints or keys.
+  function accountMenu(){
+    const source=state
+    if(!source?.accountTools||source.running||source.current.disabled||source.current.disconnected)return
+    modal(tr('Provider account','حساب المزوّد'),'accountClose')
+    add(dialog,'strong','','',source.current.bot.name).dir='auto'
+    add(dialog,'p','','',tr('Local account test only. Check sends a fixed sample, without chat messages. Your chat model stays unchanged.',
+      'اختبار حساب محلي فقط. يرسل الفحص عينة ثابتة دون رسائل المحادثة. لا يتغير نموذج المحادثة.'))
+    const list=field(tr('Account and model','الحساب والنموذج'),'select','accountChoice','')
+    const info=add(dialog,'p','accountInfo')
+    const note=add(dialog,'p','accountStatus')
+    note.setAttribute('role','status')
+    const save=button(dialog,'accountSave',()=>update('select'),'z-primary',tr('Use for this bot','استخدام لهذا المساعد'))
+    const check=button(dialog,'accountCheck',()=>update('check'),'',tr('Check saved connection','فحص الاتصال المحفوظ'))
+    const clear=button(dialog,'accountClear',()=>update('clear'),'z-danger',tr('Disconnect account','فصل الحساب'))
+    const refresh=button(dialog,'accountRefresh',()=>update('view'),'',tr('Refresh choices','تحديث الخيارات'))
+    let projection
+    function show(){
+      const item=projection.items.find(x=>x.id===list.value)
+      save.disabled=!item||item.selected
+      check.disabled=!item?.selected
+      clear.disabled=!projection.configured
+      info.textContent=item?tr('Context limit · ','حدّ السياق · ')+item.context+tr(' tokens',' رمزًا'):''
+    }
+    list.onchange=show
+    async function update(op){
+      const active=()=>dialog.open&&list.isConnected&&state===source
+      const command={op}
+      if(op==='select')command.choice=list.value
+      if(op==='select'||op==='clear')command.revision=projection.revision
+      list.disabled=refresh.disabled=save.disabled=clear.disabled=check.disabled=true
+      note.textContent=tr('Checking…','جارٍ الفحص…')
+      delete note.dataset.result
+      const call=command=>api.run({op:'account',id:source.current.id,revision:source.revision,command})
+      try{
+        await flush()
+        if(!active())return
+        if(op!=='view'){
+          const reply=await call(command)
+          if(!active())return
+          if(op==='check'?!reply.checked:reply.configured!==(op==='select'))throw Error('Unavailable')
+        }
+        const result=await call({op:'view'})
+        if(!active())return
+        projection=result
+        list.replaceChildren(new Option(tr('Choose an account','اختر حسابًا'),''))
+        for(const item of result.items){
+          const option=new Option([item.account,item.provider,item.model].join(' · '),item.id)
+          option.dir='auto'
+          list.add(option)
+          if(item.selected)option.selected=true
+        }
+        list.disabled=false
+        show()
+        note.textContent=op==='check'?tr('Connection verified','تم التحقق من الاتصال'):
+          result.configured?(list.value?tr('Saved for this bot','محفوظ لهذا المساعد'):tr('Saved route unavailable','المسار المحفوظ غير متاح')):
+          tr('No account selected','لم يُحدّد حساب')
+        note.dataset.result=op
+        list.focus()
+      }catch{
+        note.textContent=tr('Account unavailable. Refresh and check the lead bot’s selection.','الحساب غير متاح. حدّث الخيارات وتحقّق من حساب المساعد الرئيسي.')
+        note.dataset.result='error'
+      }finally{refresh.disabled=false}
+    }
+    update('view')
+  }
   function setup(mode,bot=state.current.bot){
     const custom=mode!=='configure'
     modal(mode==='new'?tr('Create bot','إنشاء مساعد'):custom?tr('Edit bot','تعديل المساعد'):tr('Local model','النموذج المحلي'),'chatModelClose')
+    if(!custom&&state.accountTools&&!state.running&&!state.current.disabled&&!state.current.disconnected)
+      button(dialog,'chatAccounts',accountMenu,'',tr('Provider account','حساب المزوّد'))
     let name,instructions,template
     if(custom){
       // C02 role suggestions seed editable instructions only. Never inherit
@@ -1310,7 +1405,7 @@
       load(next)
       if(narrow.matches)toggleSide(false)
       return true
-    }catch(e){if(token===generation)error(command.op==='import'&&String(e).includes('INVALID_REQUEST')?'TRANSFER':e)}
+    }catch(e){if(token===generation&&command.op!=='followUp')error(command.op==='import'&&String(e).includes('INVALID_REQUEST')?'TRANSFER':e)}
     finally{
       busy=false
       controls()
