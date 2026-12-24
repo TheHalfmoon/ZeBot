@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.40-dev
+
+[ec51798d](desktop-01440/README.md) passed all five launches and 20 shortcut actions. Follow-up 8b2fe009 passed CI and 25 focused tests after independent review. Rebuild with python -I tools/portable/build.py then run python -I tools/portable/chat.py <package-directory>. Next verify the bilingual task dashboard across restart and deletion.
+
 # Windows desktop · 0.14.38-dev
 
 [dae5dc3e](desktop-01438/README.md) passed offscreen history and CI. [735ec37a](desktop-01437/README.md) passed scoped Connections, alias and interrupted validation checks, native binding and strict source parity. [5d93f088](desktop-01436/README.md) restored missing protected data. Use python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --history and repeat without flags for the full five launches. Keep physical and foreground gates open.

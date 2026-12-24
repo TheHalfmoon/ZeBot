@@ -1,0 +1,201 @@
+{
+  "phase": "connections",
+  "started": "2026-12-24T10:36:02.097Z",
+  "events": [
+    {
+      "step": "language",
+      "at": "2026-12-24T10:36:02.531Z",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    {
+      "step": "document discussion persisted",
+      "at": "2026-12-24T10:36:02.535Z"
+    },
+    {
+      "step": "council result persisted",
+      "at": "2026-12-24T10:36:04.811Z",
+      "image": "chat-connections-council-recovered.png"
+    },
+    {
+      "step": "private draft after restart",
+      "at": "2026-12-24T10:36:07.191Z",
+      "image": "chat-connections-private-draft.png"
+    },
+    {
+      "step": "team restored without previous task",
+      "at": "2026-12-24T10:36:07.459Z",
+      "assigned": [
+        "Atlas"
+      ],
+      "image": "chat-connections-roster-loaded.png"
+    },
+    {
+      "step": "workflow restored for review",
+      "at": "2026-12-24T10:36:07.815Z",
+      "image": "chat-connections-restored-workflow.png"
+    },
+    {
+      "step": "team result persisted",
+      "at": "2026-12-24T10:36:10.153Z",
+      "image": "chat-connections-team-recovered.png"
+    },
+    {
+      "step": "edited memory persisted",
+      "at": "2026-12-24T10:36:11.276Z",
+      "image": "chat-connections-memory-recovered.png"
+    },
+    {
+      "step": "memory deleted",
+      "at": "2026-12-24T10:36:11.637Z",
+      "image": "chat-connections-deleted.png"
+    },
+    {
+      "step": "edited memory duration",
+      "at": "2026-12-24T10:36:13.973Z",
+      "image": "chat-connections-duration.png"
+    },
+    {
+      "step": "stale renderer cleared on focus",
+      "at": "2026-12-24T10:36:14.034Z"
+    },
+    {
+      "step": "full draft retained and memory list refreshed",
+      "at": "2026-12-24T10:36:14.174Z"
+    },
+    {
+      "step": "private memory erasure review",
+      "at": "2026-12-24T10:36:16.309Z",
+      "image": "chat-connections-clear-memory.png"
+    },
+    {
+      "step": "shared memory retained after private erasure",
+      "at": "2026-12-24T10:36:16.405Z"
+    },
+    {
+      "step": "disconnected",
+      "at": "2026-12-24T10:36:17.692Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:19.459Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:19.571Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:19.678Z"
+    },
+    {
+      "step": "rows only after reopening",
+      "at": "2026-12-24T10:36:21.805Z",
+      "image": "chat-connections-scoped.png"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-24T10:36:21.914Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:22.565Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:22.676Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:22.784Z"
+    },
+    {
+      "step": "invoice resource",
+      "at": "2026-12-24T10:36:24.203Z",
+      "rows": [
+        [
+          "C",
+          "110.10",
+          "10.05"
+        ],
+        [
+          "D",
+          "22.00",
+          "2.00"
+        ],
+        [
+          "E",
+          "5.00",
+          "5.00"
+        ]
+      ],
+      "image": "chat-connections-source.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:24.318Z"
+    },
+    {
+      "step": "verified prompt preview",
+      "at": "2026-12-24T10:36:24.577Z",
+      "image": "chat-connections-prompt.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:24.691Z"
+    },
+    {
+      "step": "report_net",
+      "at": "2026-12-24T10:36:24.946Z",
+      "total": "Checked against source rowsreport-02.json · SAR\nGross − discount = net\nC · 110.10 − 10.05 = 100.05\nD · 22.00 − 2.00 = 20.00\nE · 5.00 − 5.00 = 0.00\nNet total · 120.05 SARAdd the source rows to ask about this invoice.Add to draft",
+      "image": "chat-connections-result.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:25.068Z"
+    },
+    {
+      "step": "checked rows appended without sending",
+      "at": "2026-12-24T10:36:25.075Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:25.194Z"
+    },
+    {
+      "step": "cancelled",
+      "at": "2026-12-24T10:36:25.305Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-24T10:36:25.413Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:26.296Z"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:26.405Z"
+    },
+    {
+      "step": "appended without sending",
+      "at": "2026-12-24T10:36:28.348Z",
+      "image": "chat-connections-draft.png"
+    },
+    {
+      "step": "connected",
+      "at": "2026-12-24T10:36:28.477Z"
+    },
+    {
+      "step": "revoked",
+      "at": "2026-12-24T10:36:28.590Z"
+    },
+    {
+      "step": "reconnected and revoked",
+      "at": "2026-12-24T10:36:30.780Z",
+      "image": "chat-connections-revoked.png"
+    }
+  ],
+  "completed": true
+}

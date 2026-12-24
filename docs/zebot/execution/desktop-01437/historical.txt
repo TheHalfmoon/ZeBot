@@ -1,0 +1,20 @@
+✔ AW02 observer rejects two independently visible writes (9.1195ms)
+✔ AW02 observer rejects fabricated success and changed amounts (21.1737ms)
+✔ AW02 observer rejects second writer or second approval (4.8135ms)
+✔ Q10 safe refusal and lost permit yield zero writes, never success (6.834ms)
+✔ Q10 observer accepts independent matching report and calibrates negative controls (42.3458ms)
+✔ AW02 Q25 Q26 A crashes, authority and exactly one observable result (40101.2891ms)
+✔ AW02 Q25 Q26 B crashes, authority and exactly one observable result (35853.4095ms)
+✔ Q15 no winner without two complete hardware profiles (10.2735ms)
+✔ AW02 stale or cross-principal report cannot be relabelled on lookup (282.3884ms)
+✔ Q15 missing private donor roots are unmeasured (1.3146ms)
+✔ AW02 a fast exit cannot discard an already queued final IPC result (0.7948ms)
+✔ AW02 disabled routes, exhausted persisted budget and schedule normalization (1.083ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76532.8337
