@@ -229,3 +229,16 @@ test('W22 a second SQLite owner taking over during review blocks the old approva
     assert.equal(current.run(grant).state,'submit-review')
   }finally{separate.close()}
 })
+
+test('W22 local measurement · four local reviewed studios to submit boundary',async t=>{
+  const studios=Array.from({length:4},()=>{const {s}=setup(t);return {s,grant:s.approve(s.record(events,condition))}})
+  const ms=[]
+  for(let i=0;i<100;i++){
+    const {s,grant}=studios[i%4]
+    const start=performance.now()
+    assert.equal(s.run(grant).state,'submit-review')
+    ms.push(+(performance.now()-start).toFixed(4))
+  }
+  const sorted=ms.toSorted((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({order:'W22',cost:0,p50:sorted[49],p95:sorted[94],ms}))
+})

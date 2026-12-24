@@ -38,7 +38,7 @@ exports.load=file=>{
 exports.save=(file,data)=>{
   check(file)
   if(typeof data!=='string'||!data.length||Buffer.byteLength(data)>limit)reject()
-  // Only an owner-exported transcript or sealed memory repair file is supplied by chat-host.cjs.
+  // Only an owner-exported transcript, comparison or sealed memory repair file is supplied by chat-host.cjs.
   const staging=require('node:path').join(dirname(file),'ZeBot-'+require('node:crypto').randomUUID()+'.json')
   const fd=fs.openSync(staging,'wx',0o600)
   const identity=fs.fstatSync(fd,{bigint:true})

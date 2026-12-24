@@ -25,7 +25,7 @@ function setup(t,quiet=false){
     sent:clock.now,rescue:clock.now+8*hour,rows,...overrides})
   const submit=(event,signature=sign(null,statement(event),privateKey))=>watch.accept(event,signature)
   const show=(language='en')=>watch.deliver(watch.compose('alice'),'alice',language)
-  return {clock,config,window,submit,show,get watch(){return watch},
+  return {configKey:privateKey,clock,config,window,submit,show,get watch(){return watch},
     reopen(){watch.close();watch=openBriefing(config)}}
 }
 
@@ -204,4 +204,19 @@ test('W16 desktop follow-up brief stays local, chronological and bilingual',()=>
     assert.match(brief.lines[1],/Later/)
     assert.equal(rows[0].title,'Later')
   }
+})
+
+test('W16 local measurement · signed feed receipt to durable local acceptance',async t=>{
+  const f=setup(t)
+  const ms=[]
+  for(let i=0;i<100;i++){
+    f.clock.now+=hour
+    const event=f.window(i+1,[{...request,id:'invite'+i}])
+    const signature=sign(null,statement(event),f.configKey)
+    const start=performance.now()
+    assert.equal(f.submit(event,signature),true)
+    ms.push(+(performance.now()-start).toFixed(4))
+  }
+  const sorted=ms.toSorted((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({order:'W16',cost:0,p50:sorted[49],p95:sorted[94],ms}))
 })

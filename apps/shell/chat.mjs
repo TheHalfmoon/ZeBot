@@ -419,6 +419,11 @@ export function openChat(root){
       const query=text(command.query,256).trim().toLowerCase()
       return db.prepare("SELECT DISTINCT scope FROM turns WHERE instr(lower(json_extract(payload,'$.content')),?)>0").all(query).map(r=>r.scope)
     }
+    if(op==='compareExport')return transaction(()=>{
+      const {comparison}=review({...command,action:'compare'})
+      if(!comparison?.rows.some(row=>row.citation))throw Error('No citation')
+      return {data:JSON.stringify({format:'ZeBot.comparison.v1',evidence:comparison})}
+    })
     if(op==='review')return transaction(()=>review(command))
     if(op==='draft')return transaction(()=>{
       const {id,running}=db.prepare('SELECT id,running FROM focus').get()

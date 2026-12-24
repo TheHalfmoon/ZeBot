@@ -50,13 +50,12 @@ export function openExecutor(access:Access,{seat,platform,observe}:Binding){
   let held:{ticket:string,proof?:Proof}|undefined
   let enabled=false,closed=false,generation=0
   let pending:{preview:Readonly<{target:Target,action:string}>,execute:()=>void}|undefined
-  let guard:((time:number)=>void)|undefined
+  let guard:((time:number)=>number)|undefined
   // W19 calls the authority clock at each grant check, including the final
   // check after consuming the single-use challenge. Bind that check to W42.
   const service=authorizedDevices({...access,now:()=>{
     const time=now()
-    guard?.(time)
-    return time
+    return guard?guard(time):time
   }})
   const peer=service.register('Synthetic report')
   const {scope,id,fingerprint}=peer
@@ -108,8 +107,14 @@ export function openExecutor(access:Access,{seat,platform,observe}:Binding){
         path:input?'isolated-canary':'official-canary',expires:issued+2000})
       function validate(time:number){
         if(!Number.isSafeInteger(time)||time<issued||time>=preview.expires||
-          !isDeepStrictEqual(shape(),target)||epoch!==generation||held||!enabled||closed)deny()
+          !isDeepStrictEqual(shape(),target))deny()
+        // Observation can consume the remaining preview or grant lifetime.
+        // W19 must check its lease and grant at this later instant too.
+        const current=now()
+        if(!Number.isSafeInteger(current)||current<time||current>=preview.expires||
+          epoch!==generation||held||!enabled||closed)deny()
         check()
+        return current
       }
       validate(now())
       pending={preview,execute(){

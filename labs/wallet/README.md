@@ -53,3 +53,5 @@ SOFTWARE.
 ## Local burst measurement
 
 Run node --test --test-name-pattern="P8 local burst" acceptance/W25.test.mjs. Four worker connections queue 25 offers each before one barrier. Wall time includes waiting behind earlier offers. Use the disposable synthetic clock and one local SQLite store with WAL and synchronous FULL. Preserve the database and WAL together for recovery. The observer requires 35 holds of 1,000 halalas, no charges and an untouched travel balance. Read the emitted withinBudget field separately from correctness. This workload does not establish performance on physical targets or under unrelated system load.
+
+PB07 uses financial.ts and the W11 team owner to scope the local reservation to an approved financial profile. Role selection alone carries no spending grant. The handoff has no charge or submission method. Run node --test acceptance/W25.financial.test.mjs.

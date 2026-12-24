@@ -1,6 +1,6 @@
 // Reuse chat.js attachmentMenu and the OpenWorker-derived composer. Local
 // files reach this view only as owner-approved text. Never render source HTML.
-window.installDocuments=function({chat,review,prepare,button,add,tr,getState,modal,dialog}){
+window.installDocuments=function({chat,api,review,prepare,button,add,tr,getState,modal,dialog}){
   const attach=chat.querySelector('#chatAttach')
   const prompt=chat.querySelector('#chatPrompt')
   const choose=button(attach.parentElement,'chatDocuments',open,'z-icon z-mutate','', 'plus',true)
@@ -114,6 +114,31 @@ window.installDocuments=function({chat,review,prepare,button,add,tr,getState,mod
           add(block,'blockquote','','studio-content',row.quote).dir='auto'
           add(block,'small','','',row.citation).dir='ltr'
         }else add(block,'p','','',tr('No citation. Line missing, blank or unsupported.','لا يوجد استشهاد. السطر مفقود أو فارغ أو غير مدعوم.'))
+      }
+      if(evidence.rows.some(row=>row.citation)){
+        const {seq,pending}=source.review
+        const revision=source.revision
+        const preview=JSON.stringify({format:'ZeBot.comparison.v1',evidence})
+        const message=add(result,'p','documentExportStatus','',tr(
+          'A new JSON file will contain the names, line number and results above. Removing a document will not delete this copy.',
+          'سيحفظ ملف JSON جديد الأسماء ورقم السطر والنتائج أعلاه. إزالة المستند لن تحذف هذه النسخة.'))
+        const save=button(result,'documentExport',async()=>{
+          if(!active()||save.disabled||!save.isConnected||!pending)return
+          save.disabled=true
+          try{
+            const answer=await api.run({op:'saveComparisonFile',revision,id:source.current.id,
+              seq,handle:pending.handle,language:tr('en','ar'),preview,line:evidence.line,
+              entries:originalDocs,keep:docs.map(doc=>originalDocs.indexOf(doc))})
+            if(!active()||!save.isConnected)return
+            if(answer?.cancelled){save.disabled=false;return}
+            if(!answer?.saved)throw Error('Unconfirmed')
+            message.dataset.saved='true'
+            message.textContent=tr('Saved the displayed lines.','تم حفظ السطور المعروضة.')
+          }catch{
+            if(!active()||!save.isConnected)return
+            message.textContent=tr('Save unconfirmed. Check the folder and compare again.','تعذّر تأكيد الحفظ. تحقّق من المجلد وأعد المقارنة.')
+          }
+        },'',tr('Save displayed lines','حفظ السطور المعروضة'))
       }
       result.scrollIntoView({block:'nearest'})
     }

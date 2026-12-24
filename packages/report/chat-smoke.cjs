@@ -699,6 +699,16 @@ module.exports=async function(view,folder,phase,observation){
         if(!await dom(()=>document.querySelector('#documentEvidence blockquote')?.textContent==='Synthetic notebook'&&
           document.querySelector('#documentEvidence small')?.textContent.startsWith('cite-')))throw Error('Lost source line')
         record('cited the reviewed bytes without insertion',{image:await capture('citation')})
+        await click('#documentExport')
+        for(let i=0;i<200;i++){
+          if(await dom(()=>document.querySelector('#documentExportStatus')?.dataset.saved==='true'))break
+          await pause(40)
+        }
+        const exported=JSON.parse(readFileSync(join(folder,'comparison.json'),'utf8'))
+        if(exported.format!=='ZeBot.comparison.v1'||exported.evidence.rows.length!==1||
+          exported.evidence.rows[0].quote!=='Synthetic notebook'||JSON.stringify(exported).length>500||
+          !await dom(()=>document.querySelector('#documentExportStatus')?.dataset.saved==='true'))throw Error('Missing comparison')
+        record('reopened selected line only',{image:await capture('export')})
         await fill('documentLine','2')
         await click('#documentCompare')
         await wait('unsupported line',s=>s.documentReady)

@@ -246,3 +246,17 @@ for(const [words,preview] of [
   assert.ok(sibling.signal.aborted)
   assert.equal(speech.state().target,null)
 })
+
+test('W41 local measurement · final transcript to corrected preview',async t=>{
+  const {speech}=fixture(t)
+  const ms=[]
+  for(let i=0;i<100;i++){
+    const turn=speech.start('press')
+    turn.partial('Ze check phones')
+    const start=performance.now()
+    assert.equal(turn.finish('Ze check phones أقصد اللابتوبات',.93).target,'laptops')
+    ms.push(+(performance.now()-start).toFixed(4))
+  }
+  const sorted=ms.toSorted((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({order:'W41',cost:0,p50:sorted[49],p95:sorted[94],ms}))
+})

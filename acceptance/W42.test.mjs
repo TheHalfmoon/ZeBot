@@ -141,6 +141,24 @@ test('AW42 expired preview, key loss, epoch change, revocation and copied proof 
     assert.throws(()=>api.commit(p))
   }
 })
+for(const deadline of ['preview','grant']){
+  test('AW42 final foreground observation crosses '+deadline+' deadline before input',t=>{
+    const {api,clock}=fixture(t)
+    if(deadline==='grant')clock.now=18000
+    const p=api.preview('keyboard')
+    assert.equal(p.mode,'preview')
+    let checks=0
+    // In this W19 fixture the tenth commit observation is the final
+    // post-consumption check before send. Later checks read the result.
+    clock.onObserve=()=>{
+      if(++checks===10)clock.now=deadline==='grant'?19000:p.expires
+    }
+    assert.throws(()=>api.commit(p))
+    assert.equal(checks,10)
+    assert.equal(api.observe(),0)
+    assert.throws(()=>api.commit(p))
+  })
+}
 test('PA13 takeover cancels pending report and stale approval cannot recreate it',t=>{
   const {api,clock}=fixture(t)
   const preview=api.preview('report')
@@ -201,4 +219,17 @@ test('PD24 background report refuses lost consent, target replacement and stale 
   api.consent(false)
   api.consent(true)
   assert.throws(()=>api.finishReport())
+})
+
+test('W42 local measurement · two simulated seats to observed local action',async t=>{
+  const a=fixture(t,'windows','north'),b=fixture(t,'windows','south')
+  const ms=[]
+  for(let i=0;i<100;i++){
+    const {api}=i%2?a:b
+    const start=performance.now()
+    assert.equal(api.commit(api.preview('open-app')).count,Math.floor(i/2)+1)
+    ms.push(+(performance.now()-start).toFixed(4))
+  }
+  const sorted=ms.toSorted((a,b)=>a-b)
+  t.diagnostic(JSON.stringify({order:'W42',cost:0,p50:sorted[49],p95:sorted[94],ms}))
 })

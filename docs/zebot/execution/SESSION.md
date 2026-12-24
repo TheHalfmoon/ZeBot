@@ -1,3 +1,7 @@
+# Windows 0.14.53-dev · selected lines and supervised actions
+
+[104 affected checks](desktop-01453/delta.txt) and [local measurement series](desktop-01453/measure.txt) passed. Test the new exclusive JSON save with python -I tools/portable/build.py then python -I tools/portable/chat.py PACKAGE --document-recovery. Preserve 0.14.51 voice regression and verify the ed5e58ad clean run separately. W23, W25 and W42 have additional code beyond ed5e58ad.
+
 # Mobile pinning and protected research
 
 [Windows delta, offline mobile builds and measured wallet bursts](desktop-01452/README.md) passed after the recorded timing miss. Run the clean suite and independent gate verification at this revision. Preserve all native, financial and production holds.

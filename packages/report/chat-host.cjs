@@ -49,16 +49,17 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       if(typeof op!=='string'||op==='privateMemoryFile')return {error:'DENIED'}
       if(op==='dictation')return {value:await voice.run(envelope.payload,auth.valid)}
       const memory=op==='saveMemoryFile'||op==='openMemoryFile'
-      const save=op==='saveChatFile'||op==='saveMemoryFile'
+      const comparison=op==='saveComparisonFile'
+      const save=comparison||op==='saveChatFile'||op==='saveMemoryFile'
       const files=require('./transfer.cjs')
       let path,command=envelope.payload
       if(memory||save||op==='openChatFile'){
         if(selecting)return {error:'BUSY'}
         selecting=true
-        try{path=await selectTransfer(save,memory)}finally{selecting=false}
+        try{path=await selectTransfer(save,memory,comparison)}finally{selecting=false}
         if(!auth.valid())throw Error()
         if(!path)return {value:{cancelled:true}}
-        command=memory?{op:'privateMemoryFile',save,revision:envelope.payload.revision}:{op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
+        command=comparison?{...envelope.payload,op:'compareExport'}:memory?{op:'privateMemoryFile',save,revision:envelope.payload.revision}:{op:save?'export':'previewTransfer',id:envelope.payload.id,revision:envelope.payload.revision}
         if(!save)command.data=files.load(path)
       }
       if(child&&!valid?.()){clear();return {error:'DENIED'}}
@@ -79,7 +80,8 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
         return {value:files.save(path,result.repairData)}
       }
       if(save&&!result.error){
-        if(memory||!auth.valid()||!result.value?.data||envelope.payload.preview!==result.value.data)throw Error()
+        if(memory||!auth.valid()||!result.value?.data||envelope.payload.preview!==result.value.data||
+          (comparison&&result.value.revision!==envelope.payload.revision))throw Error()
         return {value:files.save(path,result.value.data)}
       }
       if(memory&&!result.error){
