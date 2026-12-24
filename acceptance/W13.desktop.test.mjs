@@ -138,3 +138,30 @@ test('W13 local preview is bilingual, fixture-bound and stops on revoke',stage,a
   await run({op:'revoke'})
   assert.deepEqual(await pending,denied('revoked'))
 })
+
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+import {sampleNet} from '../apps/shell/chat.mjs'
+
+// Adapt W11.picker's isolated renderer extraction. Exercise the actual
+// attachment formatter between SDK evidence and the owner verifier.
+test('W13 English and Arabic checked rows reach W30 exact net verification',stage,async t=>{
+  const {run,close}=desktopConnection()
+  t.after(close)
+  assert.deepEqual(await run({op:'connect'}),connected)
+  const source=readFileSync(new URL('../packages/report/chat.js',import.meta.url),'utf8')
+  const renderer=source.slice(source.indexOf('  function invoiceDraft('),source.indexOf('  function attachmentMenu('))
+  for(const language of ['en','ar']){
+    const tr=(en,ar)=>language==='en'?en:ar
+    const draft=runInNewContext(renderer+';invoiceDraft',{tr})
+    for(const [fixture,total] of [['report-01','95.00'],['report-02','120.05'],['report-03','41.75']]){
+      const result=await run({op:'evidence',fixture,language})
+      const rows=draft(result.source)
+      const question=tr('What is the net total after discounts?','ما هو الصافي بعد الخصومات؟')
+      const input=rows+'\n'+question
+      assert.equal(sampleNet(input),total)
+      assert.equal(sampleNet(input.replace(/\d+\.\d{2}/,'999.99')),undefined)
+      assert.equal(sampleNet(rows+'\n'+input),undefined)
+    }
+  }
+})
