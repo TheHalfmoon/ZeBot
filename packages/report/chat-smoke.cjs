@@ -704,6 +704,20 @@ module.exports=async function(view,folder,phase){
       await click('#connectionRevoke')
       await expect('revoked')
       record('reconnected and revoked',{image:await capture('revoked')})
+      if(!existsSync(reopened)){
+        await click('#connectionConnect')
+        await expect('connected')
+        if(!await dom(()=>document.getElementById('connectionAudience').textContent.includes('Only this chat · Ze')))
+          throw Error('Missing connection audience')
+        await click('#connectionClose')
+        const count=(await state()).threads
+        await click('#chatNew')
+        await wait('new consent scope',s=>s.ready&&s.threads===count+1)
+        await click('#chatConnections')
+        await expect('disconnected')
+        if(!await dom(()=>document.getElementById('connectionInvoke').disabled))throw Error('Inherited connection')
+        record('new chat requires new consent',{image:await capture('scope')})
+      }
       report.completed=true
       save()
       return

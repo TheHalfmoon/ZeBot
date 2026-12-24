@@ -272,8 +272,12 @@
     const scope=add(pane,'p','connectionScope','',tr(
       'Allow read-only access to the three bundled invoice samples. Review source rows, preview a prompt or calculate the net total. Personal files, remote servers and writes are unsupported.',
       'اسمح بقراءة عينات الفواتير الثلاث المرفقة فقط لمراجعة البنود أو معاينة طلب أو حساب الإجمالي الصافي. لا تدعم الأداة الملفات الشخصية أو الخوادم البعيدة أو الكتابة.'))
+    const audience=add(pane,'small','connectionAudience')
+    audience.append(tr('Only this chat · ','هذه المحادثة فقط · '))
+    add(audience,'bdi','','',state.current.bot.name)
+    audience.append(tr(' · Switching chats ends access.',' · ينتهي الإذن عند تبديل المحادثات.'))
     const connect=button(pane,'connectionConnect',()=>request('connect'),'z-primary',tr('Allow and connect','السماح والاتصال'),'link')
-    connect.setAttribute('aria-describedby',scope.id)
+    connect.setAttribute('aria-describedby',scope.id+' '+audience.id)
     const row=add(pane,'div','','z-row')
     const probe=button(row,'connectionProbe',()=>request('probe'),'',tr('Check tools','فحص الأدوات'),'retry')
     const revoke=button(row,'connectionRevoke',()=>request('revoke'),'z-danger',tr('Revoke access','سحب الإذن'))
@@ -315,7 +319,11 @@
       delete status.dataset.state
       status.textContent=op==='evidence'?tr('Checking rows and total…','جارٍ التحقق من البنود والإجمالي…'):tr('Checking connection…','جارٍ التحقق من الاتصال…')
       let reply
-      try{reply=await api.connection({op,fixture:sample,language:root.lang})}
+      try{
+        await flush()
+        if(token!==sequence||!pane.isConnected||!dialog.open||state.current.id!==thread)return
+        reply=await api.connection({op,fixture:sample,language:root.lang},state.revision)
+      }
       catch{reply=null}
       // A late reply cannot undo cancellation or replace a newer result.
       if(token!==sequence||!pane.isConnected||!dialog.open)return

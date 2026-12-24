@@ -24,11 +24,24 @@ function authorize(){
     process.send({authorityCheck:id},error=>{if(error)settle(false)})
   })
 }
-const connection=desktopConnection()
+// Like W19 device revisions, bind consent to owner state. A new chat,
+// bot route or disconnection cannot inherit the previous SDK session.
+let connection,connectionScope
+function bindConnection(current){
+  if(!current)return
+  const scope=JSON.stringify([current.id,current.botId,current.provider,current.model,
+    !!current.disabled,!!current.disconnected])
+  if(scope===connectionScope)return
+  const previous=connection
+  connectionScope=scope
+  connection=desktopConnection()
+  void previous?.close().catch(()=>{})
+}
 let team,memories,devices,deviceRevision,pendingCounter
 let revision=randomUUID(),terminal
 const chat=controller(process.argv[2],event=>{
   if(event.state){
+    bindConnection(event.state.current)
     revision=randomUUID()
     terminal={...event.state,revision}
     event={...event,state:terminal}
@@ -38,7 +51,13 @@ const chat=controller(process.argv[2],event=>{
 async function execute({id,command}){
   try{
     if(command?.op==='connection'){
-      process.send?.({id,value:await connection.run(command.command)})
+      const active=connection
+      if(!active||command.revision!==revision||!await authorize()||active!==connection||command.revision!==revision)
+        return process.send?.({id,error:'STALE'})
+      const value=await active.run(command.command)
+      if(active!==connection||!await authorize()||active!==connection||command.revision!==revision)
+        return process.send?.({id,error:'STALE'})
+      process.send?.({id,value})
       return
     }
     if(['models','search'].includes(command?.op)){
@@ -136,6 +155,7 @@ async function execute({id,command}){
     if(team&&command.op==='pauseBot'&&command.paused&&team.run({op:'status'}).running)throw Object.assign(Error('Stop team first'),{code:'TEAM_ACTIVE'})
     if(team&&command.op==='disconnect')team.disconnect((await chat.run({op:'state'})).current.bot)
     const state=await chat.run(command)
+    bindConnection(state.current)
     // A synchronous stream refusal may have already sent a terminal event.
     // Never attach its revision to the now obsolete start snapshot.
     if(before!==revision){
@@ -163,4 +183,4 @@ process.on('message',request=>{
 })
 process.on('disconnect',async()=>{
   for(const settle of challenges.values())settle(false)
-  devices?.close();team?.close();memories?.close();chat.close(true);await connection.close();process.exit(0)})
+  devices?.close();team?.close();memories?.close();chat.close(true);await connection?.close();process.exit(0)})

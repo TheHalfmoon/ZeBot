@@ -165,3 +165,48 @@ test('W13 English and Arabic checked rows reach W30 exact net verification',stag
     }
   }
 })
+
+import {fork} from 'node:child_process'
+import {once} from 'node:events'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+
+// Adapt W30.channel's private fork and challenge. Use the real approved
+// local report peer. Only the owner chooses the grant scope.
+test('W13 connection consent stays with the focused chat, rejects stale commands and does not follow a bot switch',stage,async t=>{
+  const root=mkdtempSync(join(tmpdir(),'ze-mcp-chat-'))
+  const worker=fork(new URL('../apps/shell/chat-worker.mjs',import.meta.url),[root],{execArgv:[],windowsHide:true})
+  t.after(async()=>{
+    if(worker.connected){
+      const exited=once(worker,'exit')
+      worker.disconnect()
+      await exited
+    }
+    rmSync(root,{recursive:true,force:true,maxRetries:5})
+  })
+  const pending=new Map()
+  let serial=0
+  worker.on('message',message=>{
+    if(message.authorityCheck)return worker.send({authorityReply:message.authorityCheck})
+    pending.get(message.id)?.(message)
+    pending.delete(message.id)
+  })
+  worker.on('exit',()=>{for(const done of pending.values())done({error:'OFFLINE'})})
+  function send(command){
+    const id=++serial
+    return new Promise(resolve=>{pending.set(id,resolve);worker.send({id,command})})
+  }
+  const call=(op,revision)=>send({op:'connection',revision,command:{op}})
+  const first=(await send({op:'state'})).value
+  assert.equal((await call('connect')).error,'STALE')
+  assert.equal((await call('connect',first.revision)).value.state,'connected')
+  const saved=(await send({op:'draft',text:'Review',revision:first.revision})).value
+  assert.equal((await call('status',saved.revision)).value.state,'connected')
+  const second=(await send({op:'new',revision:saved.revision})).value
+  assert.equal((await call('connect',saved.revision)).error,'STALE')
+  assert.equal((await call('status',second.revision)).value.state,'disconnected')
+  assert.equal((await call('connect',second.revision)).value.state,'connected')
+  const next=(await send({op:'bot',name:'Other',provider:'ollama',model:'small',revision:second.revision})).value
+  assert.equal((await call('status',next.revision)).value.state,'disconnected')
+})

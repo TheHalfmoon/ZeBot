@@ -19,9 +19,9 @@ contextBridge.exposeInMainWorld('ze',{
     return files
   },
   reportSmoke:process.argv.includes('--report-verification'),
-  connection:async command=>{
+  connection:async (command,revision)=>{
     const token=await identity
-    const result=await ipcRenderer.invoke('chat',{token,sequence:++sequence,payload:{op:'connection',command}})
+    const result=await ipcRenderer.invoke('chat',{token,sequence:++sequence,payload:{op:'connection',command,revision}})
     if(result.error)throw Error(result.error)
     return result.value
   },
