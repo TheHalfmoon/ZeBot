@@ -1,3 +1,7 @@
+# Windows desktop · 0.14.41-dev
+
+[4de01075](desktop-01441/README.md) passed both task launches, CI and 52 focused tests. Run python -I tools/portable/build.py then python -I tools/portable/chat.py <package-directory> --follow-ups. Next verify review corrections and W04-backed account selection with isolated local protocol receivers.
+
 # Windows desktop · 0.14.40-dev
 
 [ec51798d](desktop-01440/README.md) passed all five launches and 20 shortcut actions. Follow-up 8b2fe009 passed CI and 25 focused tests after independent review. Rebuild with python -I tools/portable/build.py then run python -I tools/portable/chat.py <package-directory>. Next verify the bilingual task dashboard across restart and deletion.
