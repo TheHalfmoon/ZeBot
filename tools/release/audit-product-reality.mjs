@@ -128,8 +128,36 @@ const hasV4Runtime = existsSync(join(ROOT, 'apps/shell/v4-runtime.mjs')) && desk
 const hasRealMobileChat = /createIndependentMobileAssistant/.test(mobileAppSrc) && /sendMessage/.test(mobileAppSrc) && /fetchFn/.test(mobileIndexSrc)
 const e2eResultsPath = join(OUT_DIR, 'e2e-receipt.json')
 const e2eReceipt = existsSync(e2eResultsPath) ? JSON.parse(readFileSync(e2eResultsPath, 'utf8')) : null
-const verifiedJourneys = new Set(e2eReceipt?.passedJourneys ?? [])
-const verifiedOrdersFromE2E = new Set(e2eReceipt?.verifiedOrders ?? [])
+const p1Journeys = e2eReceipt?.phases?.part1?.journeys ?? {}
+const p2Journeys = e2eReceipt?.phases?.part2?.journeys ?? {}
+const restartOk = p2Journeys.RESTART_RECOVERY?.ok === true
+const verifiedJourneys = new Set([
+  ...Object.entries(p1Journeys).filter(([, v]) => v && v.ok === true).map(([k]) => k),
+  ...Object.entries(p2Journeys).filter(([, v]) => v && v.ok === true).map(([k]) => k),
+])
+const verifiedOrdersFromE2E = new Set()
+if (restartOk) {
+  if (p1Journeys.J01_real_chat?.ok && p1Journeys.J02_agent_studio?.ok) {
+    verifiedOrdersFromE2E.add('X01'); verifiedOrdersFromE2E.add('X02'); verifiedOrdersFromE2E.add('X17')
+  }
+  if (p1Journeys.J03_council?.ok && p1Journeys.J04_group_chat?.ok) {
+    verifiedOrdersFromE2E.add('X03'); verifiedOrdersFromE2E.add('X04')
+  }
+  if (p1Journeys.J05_connections?.ok) {
+    verifiedOrdersFromE2E.add('X05'); verifiedOrdersFromE2E.add('X18')
+  }
+  if (p1Journeys.J06_xbrowser?.ok) {
+    verifiedOrdersFromE2E.add('X06'); verifiedOrdersFromE2E.add('X07')
+  }
+  if (p1Journeys.J07_deep_research?.ok) verifiedOrdersFromE2E.add('X08')
+  if (p1Journeys.J12_devices?.ok) verifiedOrdersFromE2E.add('X09')
+  if (p1Journeys.J08_autopilot?.ok) verifiedOrdersFromE2E.add('X11')
+  if (p1Journeys.J09_voice?.ok) verifiedOrdersFromE2E.add('X12')
+  if (p1Journeys.J10_memory?.ok) verifiedOrdersFromE2E.add('X13')
+  if (p1Journeys.J15_wallet_sandbox?.ok) verifiedOrdersFromE2E.add('X14')
+  if (p1Journeys.J14_zain_build?.ok) verifiedOrdersFromE2E.add('X15')
+  if (p1Journeys.brand?.ok) verifiedOrdersFromE2E.add('X16')
+}
 
 const ORDER_TO_RUNTIME = {
   X01: ['packages/providers/routes.ts', 'apps/shell/v4-runtime.mjs'],
@@ -375,24 +403,26 @@ writeFileSync(join(OUT_DIR, 'PACKAGE-REACHABILITY.csv'), pkgRows.join('\n') + '\
 
 // UI-ACTION-MATRIX.csv
 const uiControls = [
-  ['#xbotStopAll', 'packages/report/browser.js', 'Emergency Stop All', hasRealStopAll ? 'window.ze.run({op:"stopAll"})' : 'NONE (status.textContent only)', hasRealStopAll ? 'chat-host.cjs -> xbrowser-host.cjs + chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasRealStopAll ? 'xbot-v4.sqlite stopGeneration' : 'NONE', hasRealStopAll ? 'ACTIVE_VERIFIED' : 'DEFECT_DISPLAY_ONLY'],
-  ['#xbotModes', 'packages/report/browser.js', '6 Execution Modes (Quick/Smart/Team/Council/Deep Research/Autopilot)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"mode.set"})' : 'NONE (static <span>)', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_workspace_prefs' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'DEFECT_DISPLAY_ONLY'],
-  ['#xbotBrowserPartitions', 'packages/report/browser.js', 'XBrowser Partition Switcher & Tabs (Personal/Work/Private)', hasRealXBrowser ? 'window.ze.run({op:"xbrowser",...})' : 'NONE (static <span>)', hasRealXBrowser ? 'chat-host.cjs -> xbrowser-host.cjs (Electron WebContentsView + session.fromPartition)' : 'UNCONNECTED', hasRealXBrowser ? 'xbot-v4.sqlite + Chromium persist: partition (private ephemeral)' : 'NONE', hasRealXBrowser ? 'ACTIVE_INTERACTIVE' : 'DEFECT_DISPLAY_ONLY'],
-  ['#xbotAgentStudio', 'packages/report/browser.js', 'NL Agent Studio (Draft -> Edit -> Model -> Activate)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"agent.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> openChat(root)' : 'UNCONNECTED', hasV4Runtime ? 'conversations.sqlite + xbot-v4.sqlite' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
-  ['#xbotCouncilPanel', 'packages/report/browser.js', 'Multi-Provider Council Launcher & Dissent Board', hasV4Runtime ? 'window.ze.run({op:"v4",action:"council.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> local/protocol routes + zeVerify' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_council_runs' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
-  ['#xbotGroupPanel', 'packages/report/browser.js', 'Persistent Group Chat (@mention / Pause / Replace)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"room.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_rooms / v4_room_messages' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
-  ['#xbotConnectPanel', 'packages/report/browser.js', 'Conversational Account Connect & Official Handoff', hasV4Runtime ? 'window.ze.run({op:"v4",action:"connect.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs + xbrowser-host.cjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_connections (opaque vault refs)' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
-  ['#xbotResearchPanel', 'packages/report/browser.js', 'Deep Research Cited Report & Scope Editor', hasV4Runtime ? 'window.ze.run({op:"v4",action:"research.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_research_*' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
-  ['#xbotAutopilotPanel', 'packages/report/browser.js', 'Autopilot Schedule Creator & Armed Runner', hasV4Runtime ? 'window.ze.run({op:"v4",action:"autopilot.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs ticker' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_schedules / v4_schedule_runs' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
-  ['#chatVoice', 'packages/report/chat.js', 'Voice Capture (STT) & Spoken Response (TTS) + Interrupt', 'window.ze.run({op:"dictation",...})', 'chat-host.cjs -> dictation.cjs -> dictation.ps1', 'Session transcript + amendment state', 'ACTIVE_INTERACTIVE'],
-  ['#chatMemory', 'packages/report/studio.js', 'Personal Memory & Privacy Center', 'window.ze.run({op:"memory",...})', 'chat-worker.mjs -> openDesktopMemories + privacy-center', 'facts.sqlite (DPAPI) + xbot-v4.sqlite', 'ACTIVE_INTERACTIVE'],
+  ['#xbotStopAll', 'packages/report/browser.js', 'Emergency Stop All (Workspace Deck)', hasRealStopAll ? 'window.ze.run({op:"stopAll"})' : 'NONE (status.textContent only)', hasRealStopAll ? 'chat-host.cjs -> xbrowser-host.cjs + chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasRealStopAll ? 'xbot-v4.sqlite v4_owner_state.stopGeneration + v4_operations' : 'NONE', hasRealStopAll ? 'ACTIVE_VERIFIED' : 'DEFECT_DISPLAY_ONLY'],
+  ['#chatStopAll', 'packages/report/chat.js', 'Emergency Stop All (Top Bar + Quick Actions)', hasRealStopAll ? 'window.ze.run({op:"stopAll"})' : 'NONE', hasRealStopAll ? 'chat-host.cjs -> xbrowser-host.cjs + chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasRealStopAll ? 'xbot-v4.sqlite v4_owner_state.stopGeneration + v4_operations' : 'NONE', hasRealStopAll ? 'ACTIVE_VERIFIED' : 'MISSING'],
+  ['#xbotModes', 'packages/report/browser.js', '6 Execution Modes (Quick/Smart/Team/Council/Deep Research/Autopilot)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"mode.set"})' : 'NONE (static <span>)', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_prefs' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'DEFECT_DISPLAY_ONLY'],
+  ['#xbotBrowserPartitions', 'packages/report/browser.js', 'XBrowser Partition Switcher & Tabs (Personal/Work/Private)', hasRealXBrowser ? 'window.ze.run({op:"xbrowser",...})' : 'NONE (static <span>)', hasRealXBrowser ? 'chat-host.cjs -> xbrowser-host.cjs (Electron BrowserWindow + session.fromPartition)' : 'UNCONNECTED', hasRealXBrowser ? 'xbot-v4.sqlite v4_ui_browser_* + Chromium persist: partition (private ephemeral scrubbed on close)' : 'NONE', hasRealXBrowser ? 'ACTIVE_INTERACTIVE' : 'DEFECT_DISPLAY_ONLY'],
+  ['#xbotAgentStudio', 'packages/report/browser.js', 'NL Agent Studio (Draft -> Edit -> Model Probe -> Activate)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"agent.*|models.probe"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> openChat(root)' : 'UNCONNECTED', hasV4Runtime ? 'conversations.sqlite + xbot-v4.sqlite v4_ui_role_drafts / v4_ui_agent_configs' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#xbotCouncilPanel', 'packages/report/browser.js', 'Multi-Provider Council Launcher & Dissent Board', hasV4Runtime ? 'window.ze.run({op:"v4",action:"council.run"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> local models + zeVerify' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_councils' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#xbotGroupPanel', 'packages/report/browser.js', 'Persistent Group Chat (@mention / Private Side / Pause / Replace)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"room.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_rooms' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#xbotConnectPanel', 'packages/report/browser.js', 'Conversational Account Connect, OAuth Handoff, Complete, Test Read & Revoke', hasV4Runtime ? 'window.ze.run({op:"v4",action:"connect.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs + xbrowser-host.cjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_connections (opaque oskey: vault refs)' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#xbotResearchPanel', 'packages/report/browser.js', 'Deep Research Cited Report, Manual Source Add & Selective Scope Editor', hasV4Runtime ? 'window.ze.run({op:"v4",action:"research.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_research_sources / v4_ui_research_reports' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#xbotAutopilotPanel', 'packages/report/browser.js', 'Autopilot Schedule Creator & Armed Runner', hasV4Runtime ? 'window.ze.run({op:"v4",action:"autopilot.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs ticker + evaluateCivilSlot' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_schedules' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#chatVoice / #xbotVoicePanel', 'packages/report/chat.js + browser.js', 'Voice Capture (STT) & Spoken Response (TTS) + EN/AR Amendment + Barge-In', 'window.ze.run({op:"dictation"|op:"v4",action:"voice.*"})', 'chat-host.cjs -> dictation.cjs -> dictation.ps1 + v4-runtime.mjs', 'Session transcript + amendment state', 'ACTIVE_INTERACTIVE'],
+  ['#chatMemory / #xbotPrivacyPanel', 'packages/report/studio.js + browser.js', 'Personal Memory & Privacy Center (Create / Correct / Erase + Tombstone)', 'window.ze.run({op:"memory"|op:"v4",action:"privacy.*"})', 'chat-worker.mjs -> openDesktopMemories + v4-runtime.mjs', 'facts.sqlite (DPAPI) + xbot-v4.sqlite v4_ui_privacy_facts', 'ACTIVE_INTERACTIVE'],
   ['#chatDocuments', 'packages/report/documents.js', 'Files & Documents (PDF/TXT/MD/CSV/JSON/XML)', 'window.ze.documents() + api.run', 'worker.mjs -> documents.mjs + pdf-reader.mjs', 'conversations.sqlite review & export', 'ACTIVE_INTERACTIVE'],
-  ['#chatDevices', 'packages/report/studio.js', 'Device Center (Local Host + Simulation Peers)', 'window.ze.run({op:"devices",...})', 'chat-worker.mjs -> v4-runtime.mjs + SimulatedDevices', 'xbot-v4.sqlite v4_devices', 'ACTIVE_INTERACTIVE'],
-  ['#xbotBuildPanel', 'packages/report/browser.js', 'Zain Build Versioned Handoff', hasV4Runtime ? 'window.ze.run({op:"v4",action:"build.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> build-bridge' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_build_sessions' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
-  ['#xbotWalletPanel', 'packages/report/browser.js', 'Wallet Sandbox (Tokenized Cards / Caps / Receipts)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"wallet.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> issuer-sandbox' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_wallet_*' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#chatDevices', 'packages/report/studio.js', 'Legacy W19 Device Simulator (Session-Only Simulated Counter Lab)', 'window.ze.run({op:"devices",...})', 'chat-worker.mjs -> SimulatedDevices (in-memory only)', 'None (cleared on close by W19 design)', 'ACTIVE_SIMULATION_ONLY'],
+  ['#xbotDevicesPanel', 'packages/report/browser.js', 'V4 Device Center (Real Local Host Telemetry + Labeled Simulation Peers + Enroll/Consent/Revoke)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"devices.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_devices / v4_ui_device_tasks' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#xbotBuildPanel', 'packages/report/browser.js', 'Zain Build Versioned Handoff & Out-of-Scope Quarantine', hasV4Runtime ? 'window.ze.run({op:"v4",action:"build.handoff"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> build-bridge' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_build_sessions' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
+  ['#xbotWalletPanel', 'packages/report/browser.js', 'Wallet Sandbox (Tokenized Cards / Persistent Daily Caps / Receipts / Refund)', hasV4Runtime ? 'window.ze.run({op:"v4",action:"wallet.*"})' : 'NONE', hasV4Runtime ? 'chat-worker.mjs -> v4-runtime.mjs -> issuer-sandbox' : 'UNCONNECTED', hasV4Runtime ? 'xbot-v4.sqlite v4_ui_wallet_cards / v4_ui_wallet_txns' : 'NONE', hasV4Runtime ? 'ACTIVE_INTERACTIVE' : 'MISSING'],
   ['#chatSend', 'packages/report/chat.js', 'Real AI Chat Send & Streaming', 'window.ze.run({op:"start"})', 'chat-worker.mjs -> controller.mjs -> local.mjs (Ollama 11434/11435)', 'conversations.sqlite', 'ACTIVE_INTERACTIVE'],
   ['#chatStop', 'packages/report/chat.js', 'Interrupt Active Generation', 'window.ze.run({op:"stop"})', 'chat-worker.mjs -> controller.mjs AbortController', 'conversations.sqlite (interrupted=1)', 'ACTIVE_INTERACTIVE'],
-  ['Mobile App.tsx', 'apps/mobile/App.tsx', 'Independent Mobile Chat, Agents & Model Selection', hasRealMobileChat ? 'Expo SQLite + local/loopback HTTP fetch' : 'Local SAR invoice calculator only', hasRealMobileChat ? 'apps/mobile/App.tsx -> index.ts' : 'apps/mobile/index.ts (SAR only)', 'Expo SQLite (zebot.sqlite)', hasRealMobileChat ? 'ACTIVE_INTERACTIVE' : 'DEFECT_SAR_ONLY']
+  ['Mobile App.tsx', 'apps/mobile/App.tsx', 'Independent Mobile Chat, Agents, Attachments & Model Selection', hasRealMobileChat ? 'Expo SQLite + local/loopback HTTP fetch' : 'Local SAR invoice calculator only', hasRealMobileChat ? 'apps/mobile/App.tsx -> index.ts' : 'apps/mobile/index.ts (SAR only)', 'Expo SQLite (ze-local-v1.db)', hasRealMobileChat ? 'ACTIVE_INTERACTIVE' : 'DEFECT_SAR_ONLY']
 ]
 const uiCsv = [
   ['control_id','file','capability','ipc_or_handler','backend_execution_path','persistence','status'].join(','),

@@ -12,7 +12,7 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
     const panel=pane(tr('XBot V4 Workspace','مساحة عمل إكس بوت V4'),'xbotV4',tr(
       'Isolated XBrowser partitions, 6 execution modes, Agent Studio, Multi-Provider Council, Connections, Deep Research, Autopilot, Voice, Memory, Devices, Build, Wallet, and authoritative Stop all.',
       'أقسام XBrowser معزولة، و٦ أنماط تنفيذ، واستوديو المساعدين، والمجلس، والاتصالات، والبحث المعمّق، والتشغيل التلقائي، والإيقاف الشامل.'))
-    window.xbotV4Surface.renderV4WorkspaceDeck({panel,add,button,tr,getState})
+    window.xbotV4Surface.renderV4WorkspaceDeck({panel,dialog,add,button,tr,getState})
   }):null
   for(const b of [teams,memory,devices,...(v4deck?[v4deck]:[])])b.setAttribute('aria-haspopup','dialog')
   function refresh(){

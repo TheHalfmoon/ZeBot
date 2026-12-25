@@ -72,7 +72,11 @@ app.whenReady().then(async()=>{
   }
   const bridge=reportBridge(view,page)
   let observed
-  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',hiddenBrowser:smoke||chatSmoke||v4Smoke,observe:data=>{observed=data},
+  const initialPorts=[]
+  if(process.env.XBOT_TEST_WEB_URL){
+    try{const p=Number(new URL(process.env.XBOT_TEST_WEB_URL).port);if(p>=1024)initialPorts.push(p)}catch{}
+  }
+  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',hiddenBrowser:smoke||chatSmoke||v4Smoke,testProbesEnabled:v4Smoke,initialAllowedLoopbackPorts:initialPorts,observe:data=>{observed=data},
     watchBlur(stop){
       window.on('blur',stop)
       return ()=>window.off('blur',stop)
@@ -98,7 +102,13 @@ app.whenReady().then(async()=>{
       if(!choice.canceled)return save?choice.filePath:choice.filePaths[0]
     }
   })
-  app.once('before-quit',closeChat)
+  let quitting=false
+  app.on('before-quit',event=>{
+    if(quitting)return
+    quitting=true
+    event.preventDefault()
+    void Promise.resolve(closeChat()).finally(()=>app.quit())
+  })
   view.setWindowOpenHandler(()=>({action:'deny'}))
   view.on('will-navigate',event=>event.preventDefault())
   view.on('did-start-navigation',()=>bridge.revoke())
@@ -147,7 +157,7 @@ app.whenReady().then(async()=>{
     await Promise.all([painted,ownerReady.promise])
     const v4Phase=process.argv.find(a=>a.startsWith('--v4-phase='))?.slice(11)||'part1'
     await require('./v4-smoke.cjs')(view,testFolder,v4Phase,brandConfig)
-    closeChat()
+    await closeChat()
     if(child.connected)child.disconnect()
     app.exit(0)
     return

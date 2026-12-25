@@ -7,6 +7,8 @@ import {controller} from './controller.mjs'
 import {openV4Runtime} from './v4-runtime.mjs'
 import {desktopConnection} from '../../packages/mcp/desktop.mjs'
 import {randomUUID} from 'node:crypto'
+import {existsSync} from 'node:fs'
+import {join} from 'node:path'
 if(!process.send)throw Error('Private channel required')
 // A revision belongs to this worker and its current focus, never to the profile on disk.
 // The fork parent owns the authenticated frame. No renderer command can
@@ -59,17 +61,26 @@ const v4=openV4Runtime({
 })
 function scopedMemoriesForBot(botId){
   if(!v4.memoryInReplies())return []
+  const st=v4.snapshot()
+  const cfg=(st.agentConfigs||[]).find(a=>a.botId===botId)
+  if(cfg&&cfg.memoryEnabled===false)return []
   const combined=[]
   try{
+    if(!memories&&existsSync(join(process.argv[2],'memory.active'))){
+      memories=openDesktopMemories(process.argv[2])
+    }
     if(memories){
       const desktopRows=memories.run({op:'list'},botId)?.items??[]
       for(const r of desktopRows)combined.push({scope:r.scope,text:r.text})
     }
   }catch{ /* ignore if DPAPI memory not initialized */ }
   try{
-    const st=v4.snapshot()
     for(const f of st.privacyFacts||[]){
-      if(f.audience==='shared'||f.audience===botId)combined.push({scope:f.scope,text:f.content})
+      if(f.scope==='agent_private_notes'){
+        if(f.audience===botId)combined.push({scope:f.scope,text:f.content})
+      }else if(f.audience==='shared'||f.audience===botId){
+        combined.push({scope:f.scope,text:f.content})
+      }
     }
   }catch{ /* ignore */ }
   return combined
@@ -93,11 +104,14 @@ async function execute({id,command,memoryFile}){
         reason:typeof command.reason==='string'?command.reason:'user_stop_all',
         browserReceipt:command.browserReceipt||null,
         abortChat:async()=>{
+          const wasRunning=Boolean(store.run().running)
           const stopped=await chat.run({op:'stop'})
-          revision=randomUUID()
-          terminal={...stopped,revision}
-          process.send?.({event:{state:terminal}})
-          return stopped
+          if(wasRunning){
+            revision=randomUUID()
+            terminal={...stopped,revision}
+            process.send?.({event:{state:terminal}})
+          }
+          return {aborted:wasRunning}
         },
         abortTeam:()=>team?team.run({op:'stop'}):null,
         cancelMcp:()=>connection?connection.run({op:'cancel'}).catch(()=>null):null
@@ -279,7 +293,12 @@ async function execute({id,command,memoryFile}){
     }
     process.send?.({id,value:{...state,revision,...(accounts&&state.current?{accountTools:true}:{})}})
   }
-  catch(e){process.send?.({id,error:e.code||'INVALID_REQUEST'})}
+  catch(e){
+    const msg=command?.op==='v4'&&typeof e?.message==='string'&&e.message.length<200&&!/token|secret|password|key/i.test(e.message)
+      ? (e.code||e.message)
+      : (e.code||'INVALID_REQUEST')
+    process.send?.({id,error:msg})
+  }
 }
 // Serialize validation with mutation. Discovery is independent of conversation
 // state and must not delay a stop request while a local provider is offline.
@@ -289,7 +308,7 @@ process.on('message',request=>{
     challenges.get(request.authorityReply)?.(true)
     return
   }
-  if(['models','search','connection','stopAll'].includes(request?.command?.op))void execute(request)
+  if(['models','search','connection','stopAll'].includes(request?.command?.op)||(request?.command?.op==='v4'&&['browser.recordState','browser.removeTab'].includes(request?.command?.action)))void execute(request)
   else queue=queue.then(()=>execute(request))
 })
 process.on('disconnect',async()=>{

@@ -154,6 +154,9 @@
     add(box,'small','','',tr(
       'Data compatibility: Imports both ZeBot.chat.v1 and XBot.chat.v1 archives. Existing ZeBot installations and profiles stay untouched.',
       'توافق البيانات: يدعم استيراد ملفات ZeBot.chat.v1 و XBot.chat.v1 دون تعديل بيانات ZeBot السابقة.'))
+    add(box,'small','','',tr(
+      'Notices & Provenance: Internal development preview under AUTH-1. Incorporates MIT/Apache-2.0/BSD-licensed components (Electron, Chromium, Node.js, OpenWorker, PocketPal, Zain Build, Golam/Orcel/Arcan/Gomri/Wispral/Nod patterns). External redistribution requires third-party license audit.',
+      'الإشعارات والملكية: معاينة تطويرية داخلية بموجب AUTH-1. تتضمن مكونات مفتوحة المصدر وتتطلب مراجعة التراخيص قبل أي إعادة توزيع خارجية.'))
   },'z-icon')
   const themeButton=button(bar,'chatTheme',()=>{$('theme').click();themeLabel()},'z-icon')
   const locale=button(bar,'chatLocale',()=>{$('locale').click();render()})
@@ -299,6 +302,8 @@
       [$('chatMemory'),'Memory','الذاكرة'],
       [connections,'Connections','الاتصالات','MCP'],
       [$('chatDevices'),'Device simulator','محاكي الأجهزة'],
+      [$('chatXBotV4'),'XBot V4 Workspace & XBrowser','مساحة عمل إكس بوت والمتصفح','browser council research autopilot wallet'],
+      [stopAllTop,'Stop all active operations','إيقاف جميع العمليات النشطة','emergency stop'],
       [$('chatDocuments'),state.review?.pending?'Resume document review':'Add text documents',
         state.review?.pending?'متابعة مراجعة المستندات':'إضافة مستندات نصية'],
       [$('chatFollowUps'),'Follow-ups','المتابعات','tasks'],

@@ -255,12 +255,34 @@ export function createV4WalletReviewSurface(options: {environment: string; now?:
     })
   }
 
-  function registerInstrument(inst: V4SandboxInstrument): void {
+  function registerInstrument(inst: V4SandboxInstrument & {spentDailyMinor?: number}): void {
     // Reject raw 13-19 digit PAN sequences or CVV patterns.
     if (/\b\d{13,19}\b/.test(inst.maskedLabel.replace(/[\s-]/g, '')) || /\bcvv\b/i.test(inst.maskedLabel)) {
       throw Error('Raw PAN or CVV material is forbidden; use tokenized masked sandbox labels only')
     }
-    instruments.set(inst.instrumentRef, {...inst, allowedMerchants: [...inst.allowedMerchants], spentDailyMinor: 0})
+    const spent = Number.isSafeInteger(inst.spentDailyMinor) && (inst.spentDailyMinor ?? 0) >= 0 ? (inst.spentDailyMinor ?? 0) : 0
+    instruments.set(inst.instrumentRef, {...inst, allowedMerchants: [...inst.allowedMerchants], spentDailyMinor: spent})
+  }
+
+  function hydratePreview(rec: {previewId: string; previewDigest: string; basket: V4BasketInput; totalMinor: number}): void {
+    previews.set(rec.previewId, {
+      previewId: rec.previewId,
+      previewDigest: rec.previewDigest,
+      basket: structuredClone(rec.basket),
+      totalMinor: rec.totalMinor,
+      status: 'previewed',
+    })
+  }
+
+  function refund(previewId: string, amountMinor?: number): boolean {
+    const rec = previews.get(previewId)
+    if (rec && rec.status === 'settled') {
+      const inst = instruments.get(rec.basket.sandboxInstrumentRef)
+      if (inst) inst.spentDailyMinor = Math.max(0, inst.spentDailyMinor - (amountMinor ?? rec.totalMinor))
+      rec.status = 'refunded'
+      return true
+    }
+    return false
   }
 
   function preview(basket: V4BasketInput) {
@@ -372,5 +394,5 @@ export function createV4WalletReviewSurface(options: {environment: string; now?:
     return {p95Ms, overAllocated: inst.spentDailyMinor > inst.dailyMinorCap, spentDailyMinor: inst.spentDailyMinor}
   }
 
-  return {registerInstrument, preview, confirm, settlementCount, runP8Benchmark}
+  return {registerInstrument, hydratePreview, refund, preview, confirm, settlementCount, runP8Benchmark}
 }

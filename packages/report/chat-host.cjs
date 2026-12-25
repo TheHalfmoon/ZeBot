@@ -1,7 +1,7 @@
 // W06 process boundary, same top-level frame checks and synthetic profile.
 const {fork}=require('node:child_process')
 const {join}=require('node:path')
-exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoice,watchBlur,accountSmoke=false,observe,hiddenBrowser=false}){
+exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoice,watchBlur,accountSmoke=false,observe,hiddenBrowser=false,testProbesEnabled=false,initialAllowedLoopbackPorts=[]}){
   const voice=require('../voice/dictation.cjs').dictation(confirmVoice,()=>!view.isDestroyed()&&view.isFocused(),undefined,watchBlur)
   const {createXBrowserHost}=require('./xbrowser-host.cjs')
   let selecting=false
@@ -10,6 +10,8 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
   const xbrowser=createXBrowserHost({
     root,
     hiddenByDefault:hiddenBrowser,
+    testProbesEnabled,
+    initialAllowedLoopbackPorts,
     emit:event=>{if(valid?.()&&!view.isDestroyed())view.send('chat:event',event)},
     recordState:payload=>{
       if(child?.connected){
@@ -24,9 +26,9 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       }
     }
   })
-  function clear(){
+  async function clear(){
     voice.cancel()
-    void xbrowser.closeAll().catch(()=>{})
+    await xbrowser.closeAll().catch(()=>{})
     clearInterval(watch)
     valid=null
     for(const settle of pending.values())settle({error:'OFFLINE'})
@@ -51,6 +53,7 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
         return
       }
       if(message.event){
+        if(message.event.allowLoopbackPort)xbrowser.allowLoopbackPort(message.event.allowLoopbackPort)
         if(valid?.())view.send('chat:event',message.event)
         else clear()
       }else pending.get(message.id)?.(message)
@@ -63,12 +66,13 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       const auth=bridge.authenticate(event,envelope,true)
       if(!auth.valid())return {error:'DENIED'}
       if(envelope.payload?.op==='dictation'&&envelope.payload.mode==='cancel')return {value:voice.cancel()}
-      if(envelope.payload?.op==='xbrowser'){
-        return {value:await xbrowser.run(envelope.payload)}
-      }
       if(pending.size>=8&&envelope.payload?.op!=='stopAll')return {error:'DENIED'}
       const {op}=envelope.payload
       if(typeof op!=='string'||op==='privateMemoryFile')return {error:'DENIED'}
+      if(op==='xbrowser'){
+        const val=await xbrowser.run(envelope.payload)
+        return auth.valid()?{value:val}:{error:'DENIED'}
+      }
       if(op==='dictation')return {value:await voice.run(envelope.payload,auth.valid)}
       if(op==='stopAll'){
         voice.cancel()

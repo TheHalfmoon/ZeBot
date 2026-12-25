@@ -241,7 +241,7 @@ export class V4OwnerExtension {
     this.databasePath = join(dir, 'xbot-v4.sqlite')
     this.db = new DatabaseSync(this.databasePath, {allowExtension: false})
     try {
-      this.db.exec('PRAGMA busy_timeout=250; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;')
+      this.db.exec('PRAGMA busy_timeout=250; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA secure_delete=ON;')
       this.db.exec(SCHEMA_SQL)
       const initialEpoch = options.epoch ?? 7
       const existing = this.db.prepare('SELECT workspaceId, epoch, revision, stopGeneration, ownerKey FROM v4_state WHERE workspaceId=?').get(this.workspaceId) as Row | undefined

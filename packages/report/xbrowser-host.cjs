@@ -1,15 +1,39 @@
-// Finding 3 & Journey 6 — Real Electron Partitioned XBrowser Host.
+// Finding 3 & Journey 6 — Real Electron Partitioned XBrowser Host (Hardened).
 // Creates genuine isolated Chromium web surfaces using session.fromPartition()
 // WITHOUT touching session.defaultSession (preserving W06 main-renderer airgap).
 // Enforces sandbox:true, contextIsolation:true, nodeIntegration:false, NO preload,
-// Orcel F10 URL origin checks, GL11 human takeover, download quarantine, and
-// zero-residue private ephemeral partitions.
+// Orcel F10 all-resourceType SSRF/origin checks, explicit loopback port allowlist,
+// GL11 human takeover enforcement, download quarantine, and zero-residue private cleanup.
 const {BrowserWindow, session} = require('electron')
 const {createHash, randomBytes, randomUUID} = require('node:crypto')
-const {mkdirSync, readFileSync, existsSync} = require('node:fs')
+const {mkdirSync, readFileSync, rmSync, existsSync} = require('node:fs')
 const {basename, join} = require('node:path')
 
-function isAllowedUrl(raw) {
+function isBlockedIpOrHost(host) {
+  const h = host.toLowerCase().replace(/^\[|\]$/g, '')
+  if (
+    h === 'localhost' ||
+    h.endsWith('.localhost') ||
+    h === '0.0.0.0' ||
+    h === '::' ||
+    h === '::1' ||
+    h.startsWith('127.') ||
+    h.startsWith('10.') ||
+    h.startsWith('192.168.') ||
+    h.startsWith('169.254.') ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
+    /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(h) ||
+    h.startsWith('fe80:') ||
+    h.startsWith('fc') ||
+    h.startsWith('fd') ||
+    h.startsWith('::ffff:')
+  ) {
+    return true
+  }
+  return false
+}
+
+function isAllowedUrl(raw, allowedLoopbackPorts) {
   let u
   try {
     u = new URL(String(raw || '').trim())
@@ -21,18 +45,18 @@ function isAllowedUrl(raw) {
     return {ok: false, reason: `blocked_protocol:${u.protocol}`}
   }
   const host = u.hostname.toLowerCase()
-  const isLoopback = host === '127.0.0.1' || host === '[::1]'
-  if (u.protocol === 'http:' && !isLoopback) {
+  const port = Number(u.port || (u.protocol === 'https:' ? 443 : 80))
+  // Loopback HTTP is ONLY permitted for explicitly registered test/OAuth ports (never Ollama 11434/11435 or LM Studio 1234!)
+  if (host === '127.0.0.1' || host === '[::1]') {
+    if (allowedLoopbackPorts.has(port)) {
+      return {ok: true, url: u.href, origin: u.origin}
+    }
+    return {ok: false, reason: `blocked_unregistered_loopback_port:${port}`}
+  }
+  if (u.protocol !== 'https:') {
     return {ok: false, reason: 'plaintext_non_loopback_blocked'}
   }
-  // Block cloud metadata and private RFC1918 LAN targets (Orcel F10 SSRF guard)
-  if (
-    host === '169.254.169.254' ||
-    host.startsWith('10.') ||
-    host.startsWith('192.168.') ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
-    host === '0.0.0.0'
-  ) {
+  if (isBlockedIpOrHost(host)) {
     return {ok: false, reason: 'blocked_private_network_target'}
   }
   return {ok: true, url: u.href, origin: u.origin}
@@ -61,16 +85,48 @@ function partitionSpec(kind, privateNonce) {
   return {kind: 'personal', durable: true, partitionName: 'persist:xbrowser-personal'}
 }
 
-exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () => {}, removeSavedTab = () => {}, hiddenByDefault = false}) {
+exports.createXBrowserHost = function ({
+  root,
+  emit = () => {},
+  recordState = () => {},
+  removeSavedTab = () => {},
+  hiddenByDefault = false,
+  testProbesEnabled = false,
+  initialAllowedLoopbackPorts = [],
+}) {
   const privateNonce = randomBytes(8).toString('hex')
   const quarantineDir = join(root, 'xbrowser-quarantine')
   mkdirSync(quarantineDir, {recursive: true, mode: 0o700})
 
+  const allowedLoopbackPorts = new Set(initialAllowedLoopbackPorts.map(Number).filter((p) => p >= 1024 && p <= 65535))
   const configuredSessions = new Set()
   const tabs = new Map()
   const activeDownloads = new Map()
   const downloadHistory = []
   let activeTabId = null
+
+  function allowLoopbackPort(port) {
+    const n = Number(port)
+    if (Number.isSafeInteger(n) && n >= 1024 && n <= 65535 && ![11434, 11435, 1234].includes(n)) {
+      allowedLoopbackPorts.add(n)
+    }
+  }
+
+  async function scrubPrivatePartition(partitionName) {
+    // Delete any private download files on disk and scrub from downloadHistory
+    for (let i = downloadHistory.length - 1; i >= 0; i--) {
+      const rec = downloadHistory[i]
+      if (rec.partition === 'private') {
+        if (rec.savePath && existsSync(rec.savePath)) {
+          try { rmSync(rec.savePath, {force: true}) } catch { /* ignore */ }
+        }
+        downloadHistory.splice(i, 1)
+      }
+    }
+    const ses = session.fromPartition(partitionName)
+    await ses.clearStorageData().catch(() => {})
+    await ses.clearCache().catch(() => {})
+  }
 
   function ensureSession(spec) {
     const ses = session.fromPartition(spec.partitionName)
@@ -80,13 +136,12 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     ses.setPermissionRequestHandler((_wc, _perm, cb) => cb(false))
     ses.setPermissionCheckHandler(() => false)
 
+    // Enforce SSRF & origin policy across ALL resourceTypes (mainFrame, subFrame, xhr, fetch, webSocket, script, image, etc.)
     ses.webRequest.onBeforeRequest((details, cb) => {
-      if (details.resourceType === 'mainFrame') {
-        const verdict = isAllowedUrl(details.url)
-        if (!verdict.ok) {
-          cb({cancel: true})
-          return
-        }
+      const verdict = isAllowedUrl(details.url, allowedLoopbackPorts)
+      if (!verdict.ok) {
+        cb({cancel: true})
+        return
       }
       cb({cancel: false})
     })
@@ -152,6 +207,19 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     }
   }
 
+  function assertLeaseIfAgent(tab, command) {
+    if (command?.actor !== 'agent') return
+    if (tab.takenOverByUser || !tab.agentLease) {
+      throw Object.assign(Error('Agent tab lease revoked by human takeover'), {code: 'LEASE_REVOKED'})
+    }
+    if (command.agentId && tab.agentLease.agentId !== command.agentId) {
+      throw Object.assign(Error('Agent lease belongs to another agent'), {code: 'LEASE_MISMATCH'})
+    }
+    if (command.expectedNavVersion !== undefined && command.expectedNavVersion !== tab.navigationVersion) {
+      throw Object.assign(Error('Stale tab navigation version'), {code: 'STALE_NAVIGATION'})
+    }
+  }
+
   function list() {
     return {
       activeTabId,
@@ -190,7 +258,7 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
   }
 
   async function openTab({partition = 'personal', url = 'about:blank', agentId = null, showWindow = false} = {}) {
-    const check = isAllowedUrl(url)
+    const check = isAllowedUrl(url, allowedLoopbackPorts)
     if (!check.ok) throw Error(`XBrowser policy blocked URL: ${check.reason}`)
     const spec = partitionSpec(partition, privateNonce)
     ensureSession(spec)
@@ -231,14 +299,13 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     activeTabId = tabId
 
     wc.on('will-navigate', (event, nextUrl) => {
-      const verdict = isAllowedUrl(nextUrl)
+      const verdict = isAllowedUrl(nextUrl, allowedLoopbackPorts)
       if (!verdict.ok) {
         event.preventDefault()
         emit({xbrowserBlocked: {tabId, url: nextUrl, reason: verdict.reason}})
       }
     })
 
-    // GL11 — Real user input immediately revokes agent automation lease
     wc.on('before-input-event', (_event, input) => {
       if (tab.agentLease && (input.type === 'keyDown' || input.type === 'mouseDown')) {
         revokeLease(tab, 'human_takeover')
@@ -249,7 +316,6 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
       tab.url = nextUrl
       tab.title = wc.getTitle() || nextUrl
       tab.navigationVersion++
-      // Cross-origin navigation invalidates an existing agent lease
       if (tab.agentLease) {
         try {
           if (new URL(nextUrl).origin !== tab.agentLease.origin) {
@@ -268,6 +334,11 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
 
     win.on('closed', () => {
       tabs.delete(tabId)
+      if (spec.durable) removeSavedTab(tabId)
+      else {
+        const remainingPrivate = [...tabs.values()].some((t) => t.spec.partitionName === spec.partitionName)
+        if (!remainingPrivate) void scrubPrivatePartition(spec.partitionName)
+      }
       if (activeTabId === tabId) activeTabId = [...tabs.keys()][0] || null
       emit({xbrowserUpdate: list()})
     })
@@ -290,10 +361,11 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     return {tab: tabView(tab), state: list()}
   }
 
-  async function navigate({tabId, url}) {
-    const tab = tabs.get(tabId || activeTabId)
+  async function navigate(command) {
+    const tab = tabs.get(command.tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
-    const check = isAllowedUrl(url)
+    assertLeaseIfAgent(tab, command)
+    const check = isAllowedUrl(command.url, allowedLoopbackPorts)
     if (!check.ok) throw Error(`XBrowser policy blocked URL: ${check.reason}`)
     const wc = tab.win.webContents
     const p = waitLoaded(wc)
@@ -307,9 +379,10 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     return {tab: tabView(tab), state: list()}
   }
 
-  async function back({tabId}) {
-    const tab = tabs.get(tabId || activeTabId)
+  async function back(command) {
+    const tab = tabs.get(command.tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
+    assertLeaseIfAgent(tab, command)
     const wc = tab.win.webContents
     if (wc.navigationHistory.canGoBack()) {
       const p = waitLoaded(wc)
@@ -319,9 +392,10 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     return {tab: tabView(tab), state: list()}
   }
 
-  async function forward({tabId}) {
-    const tab = tabs.get(tabId || activeTabId)
+  async function forward(command) {
+    const tab = tabs.get(command.tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
+    assertLeaseIfAgent(tab, command)
     const wc = tab.win.webContents
     if (wc.navigationHistory.canGoForward()) {
       const p = waitLoaded(wc)
@@ -331,9 +405,10 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     return {tab: tabView(tab), state: list()}
   }
 
-  async function reload({tabId}) {
-    const tab = tabs.get(tabId || activeTabId)
+  async function reload(command) {
+    const tab = tabs.get(command.tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
+    assertLeaseIfAgent(tab, command)
     const wc = tab.win.webContents
     const p = waitLoaded(wc)
     wc.reload()
@@ -358,26 +433,25 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     if (!tab.win.isDestroyed()) tab.win.destroy()
     if (!spec.durable) {
       const remainingPrivate = [...tabs.values()].some((t) => t.spec.partitionName === spec.partitionName)
-      if (!remainingPrivate) {
-        const ses = session.fromPartition(spec.partitionName)
-        await ses.clearStorageData().catch(() => {})
-        await ses.clearCache().catch(() => {})
-      }
+      if (!remainingPrivate) await scrubPrivatePartition(spec.partitionName)
     }
     if (activeTabId === tab.tabId) activeTabId = [...tabs.keys()][0] || null
     return {closed: true, state: list()}
   }
 
-  async function extractPage({tabId}) {
-    const tab = tabs.get(tabId || activeTabId)
+  async function extractPage(command) {
+    const tab = tabs.get(command.tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
+    assertLeaseIfAgent(tab, command)
     const wc = tab.win.webContents
     const data = await wc.executeJavaScript(`(() => {
       const title = document.title || location.href;
       const text = (document.body?.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 8000);
-      const cookies = document.cookie || '';
+      const hasCookies = Boolean(document.cookie);
       const hasBridge = typeof window.ze !== 'undefined' || typeof window.localReport !== 'undefined';
-      return { url: location.href, title, text, cookies, hasBridge };
+      const callbackCode = document.getElementById('oauthCallbackCode')?.dataset?.code || null;
+      const callbackState = document.getElementById('oauthCallbackCode')?.dataset?.state || null;
+      return { url: location.href, title, text, hasCookies, hasBridge, callbackCode, callbackState };
     })()`)
     const digest = createHash('sha256').update(data.text || '').digest('hex')
     return {
@@ -387,16 +461,18 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
       url: data.url,
       title: data.title,
       text: data.text,
-      hasCookies: Boolean(data.cookies),
-      cookieSnapshot: data.cookies,
+      hasCookies: Boolean(data.hasCookies),
       hasBridge: Boolean(data.hasBridge),
+      callbackCode: data.callbackCode,
+      callbackState: data.callbackState,
       contentDigest: digest,
     }
   }
 
-  async function clickSelector({tabId, selector}) {
-    const tab = tabs.get(tabId || activeTabId)
+  async function clickSelector(command) {
+    const tab = tabs.get(command.tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
+    assertLeaseIfAgent(tab, command)
     const wc = tab.win.webContents
     const p = waitLoaded(wc, 5000)
     const clicked = await wc.executeJavaScript(`((sel) => {
@@ -404,26 +480,28 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
       if (!el) return false;
       el.click();
       return true;
-    })(${JSON.stringify(String(selector || ''))})`)
+    })(${JSON.stringify(String(command.selector || ''))})`)
     if (clicked) await p
     return {clicked: Boolean(clicked), tab: tabView(tab)}
   }
 
   async function setStorageProbe({tabId, key, value}) {
+    if (!testProbesEnabled) throw Object.assign(Error('Storage probes are disabled outside test mode'), {code: 'DENIED'})
     const tab = tabs.get(tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
     return await tab.win.webContents.executeJavaScript(`((k, v) => {
       localStorage.setItem(k, v);
       document.cookie = k + '=' + encodeURIComponent(v) + '; path=/';
-      return { local: localStorage.getItem(k), cookie: document.cookie };
+      return { local: localStorage.getItem(k), hasCookie: document.cookie.includes(k + '=') };
     })(${JSON.stringify(String(key))}, ${JSON.stringify(String(value))})`)
   }
 
   async function readStorageProbe({tabId, key}) {
+    if (!testProbesEnabled) throw Object.assign(Error('Storage probes are disabled outside test mode'), {code: 'DENIED'})
     const tab = tabs.get(tabId || activeTabId)
     if (!tab || tab.win.isDestroyed()) throw Error('Unknown browser tab')
     return await tab.win.webContents.executeJavaScript(`((k) => {
-      return { local: localStorage.getItem(k), cookie: document.cookie };
+      return { local: localStorage.getItem(k), hasCookie: document.cookie.includes(k + '=') };
     })(${JSON.stringify(String(key))})`)
   }
 
@@ -435,7 +513,6 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
       tabId: tab.tabId,
       empty: img.isEmpty(),
       size: img.getSize(),
-      dataUrl: img.isEmpty() ? null : img.toDataURL(),
     }
   }
 
@@ -502,9 +579,7 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     tabs.clear()
     activeTabId = null
     for (const part of privatePartitions) {
-      const ses = session.fromPartition(part)
-      await ses.clearStorageData().catch(() => {})
-      await ses.clearCache().catch(() => {})
+      await scrubPrivatePartition(part)
     }
   }
 
@@ -548,5 +623,5 @@ exports.createXBrowserHost = function ({root, emit = () => {}, recordState = () 
     throw Error(`Unsupported xbrowser action: ${action}`)
   }
 
-  return {run, list, stopAll, closeAll}
+  return {run, list, allowLoopbackPort, stopAll, closeAll}
 }

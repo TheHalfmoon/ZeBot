@@ -8,7 +8,7 @@ import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context'
 import {openDatabaseSync} from 'expo-sqlite'
 import {uuid} from 'expo'
 import * as SecureStore from 'expo-secure-store'
-import {balance,localPhone,invoiceRows,invoiceSamples,invoiceDay,workEntries,frameReview,createIndependentMobileAssistant,type Action} from './index'
+import {balance,localPhone,invoiceRows,invoiceSamples,invoiceDay,workEntries,frameReview,createIndependentMobileAssistant,createMobileWorkspaceModel,type Action} from './index'
 
 type Phone=ReturnType<typeof localPhone>
 type MobileAI=ReturnType<typeof createIndependentMobileAssistant>
@@ -67,15 +67,25 @@ function Desk({phone,ai}:{phone:Phone,ai:MobileAI}){
     setPin(null)
     setReceipt(null)
   }
+  const workspaceModel=React.useMemo(()=>createMobileWorkspaceModel({
+    workspaceMode:'on_this_phone',pairedWorkspaceId:null,availableRamMb:4096,airplaneMode:false
+  }),[])
   function reload(){
     dismiss()
-    try{setState(phone.reload());setActive(true)}
+    try{
+      setState(phone.reload())
+      const refreshedAi=ai.reload()
+      setAiState(refreshedAi)
+      setAiEndpoint(refreshedAi.endpoint)
+      setAiModel(refreshedAi.model)
+      setActive(true)
+    }
     catch{setActive(false)}
   }
   useEffect(()=>{
     const lifecycle=AppState.addEventListener('change',next=>{
       if(next==='active')reload()
-      else{dismiss();setSearch('');setPinnedOnly(false);setActive(false);setEditSaved(false)}
+      else{ai.stop();setAiBusy(false);dismiss();setSearch('');setPinnedOnly(false);setActive(false);setEditSaved(false)}
     })
     // Never use notification data to select an entry or accept an edit.
     const notices=addNotificationResponseReceivedListener(()=>{
@@ -83,8 +93,8 @@ function Desk({phone,ai}:{phone:Phone,ai:MobileAI}){
       setEditSaved(false)
       setRefused(true)
     })
-    return ()=>{lifecycle.remove();notices.remove();phone.dismissReview();frames.dismiss()}
-  },[phone,frames])
+    return ()=>{lifecycle.remove();notices.remove();ai.stop();phone.dismissReview();frames.dismiss()}
+  },[phone,ai,frames])
   const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null)
   const tr=(en:string,arabic:string)=>ar?arabic:en
   const align=ar?s.right:s.left
@@ -224,7 +234,7 @@ function Desk({phone,ai}:{phone:Phone,ai:MobileAI}){
   </View>
   return <KeyboardAvoidingView style={[s.page,{direction:ar?'rtl':'ltr'}]} behavior={Platform.OS==='ios'?'padding':undefined}>
     <View style={s.row}>
-      <Text style={s.title} accessibilityRole="header">ZeBot</Text>
+      <Text style={s.title} accessibilityRole="header">XBot</Text>
       <Button label={ar?'English':'العربية'} onPress={()=>act({kind:'language',language:ar?'en':'ar'})}/>
     </View>
     <View style={s.row}>
@@ -232,7 +242,7 @@ function Desk({phone,ai}:{phone:Phone,ai:MobileAI}){
       <Button label={tr('Personal assistant','مساعدي')} selected={role==='personal'} onPress={()=>act({kind:'role',role:'personal'})}/>
     </View>
     <ScrollView key={tab+role} ref={scroll} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-      <Text style={[s.muted,align]}>{claims}</Text>
+      {tab!=='ai'&&<Text style={[s.muted,align]}>{claims}</Text>}
       {tab==='work'&&receipt&&receipt.role===role&&receipt.revision===state.revision&&
         <Text accessibilityRole="alert" style={[s.result,align]}>
           {receipt.pinned?tr('Pinned on this phone','تم التثبيت على هذا الهاتف'):tr('Unpinned on this phone','تم إلغاء التثبيت على هذا الهاتف')}
@@ -241,6 +251,7 @@ function Desk({phone,ai}:{phone:Phone,ai:MobileAI}){
       {tab==='ai'?<>
         <View style={s.card}>
           <Text style={[s.heading,align]}>{tr('Independent Mobile AI Chat','محادثة ذكاء اصطناعي مستقلة')}</Text>
+          <Text style={[s.muted,align]}>{tr('Mode: On this phone (unpaired, local-first) · Sections: ','الوضع: على هذا الهاتف (مستقل ومحلي) · الأقسام: ')+workspaceModel.navigationTabs().join(' · ')}</Text>
           <Text style={[s.muted,align]}>{tr('Select an agent, configure a local model endpoint, attach notes, and chat without desktop pairing.','اختر مساعدًا وحدد خادم النموذج المحلي وأرفق الملاحظات للمحادثة دون اقتران.')}</Text>
           <View style={s.row}>
             {aiState.agents.map(ag=><Button key={ag.id} label={ag.name} selected={ag.id===aiState.activeAgentId}
@@ -279,14 +290,21 @@ function Desk({phone,ai}:{phone:Phone,ai:MobileAI}){
         </View>
         <View style={s.card}>
           <Text style={[s.heading,align]}>{tr('Attach Local Note','إرفاق ملاحظة محلية')} ({aiState.attachments.length})</Text>
+          {aiState.attachments.map(att=><Text key={att.id} style={[s.muted,align]}>• {att.name}: {att.excerpt.slice(0,80)}</Text>)}
           <TextInput style={[s.input,align]} value={attTitle} onChangeText={setAttTitle}
             placeholder={tr('Document title','عنوان المستند')} placeholderTextColor="#596965"/>
           <TextInput style={[s.input,align]} value={attBody} onChangeText={setAttBody}
             placeholder={tr('Paste text excerpt','الصق مقتطف النص')} placeholderTextColor="#596965"/>
-          <Button label={tr('Add Attachment','إضافة مرفق')} onPress={()=>{
-            try{ai.addAttachment({name:attTitle,excerpt:attBody});setAttTitle('');setAttBody('');setAiState(ai.state())}
-            catch(e){setAiStatus(e instanceof Error?e.message:'Error')}
-          }}/>
+          <View style={s.row}>
+            <Button label={tr('Add Attachment','إضافة مرفق')} onPress={()=>{
+              try{ai.addAttachment({name:attTitle,excerpt:attBody});setAttTitle('');setAttBody('');setAiState(ai.state())}
+              catch(e){setAiStatus(e instanceof Error?e.message:'Error')}
+            }}/>
+            {aiState.attachments.length>0&&<Button danger label={tr('Clear Attachments','مسح المرفقات')} onPress={()=>{
+              setAiState(ai.clearAttachments())
+              setAiStatus(tr('Cleared attachments.','تم مسح المرفقات.'))
+            }}/>}
+          </View>
         </View>
         {aiState.messages.filter(m=>m.agentId===aiState.activeAgentId).map(m=><View key={m.id} style={s.card}>
           <Text style={[s.muted,align]}>{m.role==='user'?tr('You','أنت'):(m.model||tr('Assistant','المساعد'))}{m.interrupted?tr(' · Stopped',' · متوقف'):''}</Text>

@@ -1,11 +1,25 @@
 // Reuse W06 bounded ordinary-file reader and O01 selection limits.
 // Return plain text for explicit quotation. Never issue a reusable file handle.
 import {basename,extname,isAbsolute} from 'node:path'
-import {readFileSync,statSync} from 'node:fs'
+import {closeSync,constants,fstatSync,lstatSync,openSync,readFileSync,realpathSync} from 'node:fs'
 import {readInvoice,MAX_INPUT} from './reader.ts'
 import {extractPdfText,MAX_PDF_BYTES} from './pdf-reader.mjs'
 import {sensitiveText as unsafe} from '../memory/indexer.ts'
 import extensions from './extensions.cjs'
+
+function readBoundedOrdinaryPdf(path){
+  if(/^\\\\|^\/\/|[\0\r\n]/.test(path)||path.indexOf(':',2)>=0)throw Error('Name')
+  const lst=lstatSync(path)
+  if(!lst.isFile()||lst.isSymbolicLink()||lst.nlink!==1)throw Error('Name')
+  if(realpathSync(path)!==path)throw Error('Name')
+  const flags=constants.O_RDONLY|(constants.O_NOFOLLOW??0)
+  const fd=openSync(path,flags)
+  try{
+    const st=fstatSync(fd)
+    if(!st.isFile()||st.nlink!==1||st.size<16||st.size>MAX_PDF_BYTES)throw Error('Limit')
+    return readFileSync(fd)
+  }finally{closeSync(fd)}
+}
 
 export function documents(paths){
   if(!Array.isArray(paths)||!paths.length||paths.length>3)throw Error('Selection')
@@ -20,9 +34,7 @@ export function documents(paths){
     names.add(key)
     let text
     if(ext==='pdf'){
-      const st=statSync(path)
-      if(!st.isFile()||st.size>MAX_PDF_BYTES)throw Error('Limit')
-      const extracted=extractPdfText(readFileSync(path))
+      const extracted=extractPdfText(readBoundedOrdinaryPdf(path))
       text=extracted.text.replace(/\r\n?/g,'\n')
       remaining-=Buffer.byteLength(text,'utf8')
       if(remaining<0)throw Error('Limit')

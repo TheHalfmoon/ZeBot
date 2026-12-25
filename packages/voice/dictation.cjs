@@ -4,13 +4,13 @@ const {spawn}=require('node:child_process')
 const {join}=require('node:path')
 const valid=id=>typeof id==='string'&&/^(en|ar)-[A-Z]{2}$/.test(id)
 function windows(mode,culture,signal,text){
-  if(process.platform!=='win32'||!['listen','list','speak'].includes(mode)||
-    ((mode==='listen'||mode==='speak')&&!valid(culture)))throw Error('Unavailable')
   const win=process.env.SystemRoot
+  if(process.platform!=='win32'||!win||!['listen','list','speak'].includes(mode)||
+    ((mode==='listen'||mode==='speak')&&!valid(culture)))throw Error('Unavailable')
   const exe=join(win,'System32','WindowsPowerShell','v1.0','powershell.exe')
-  const args=['-NoLogo','-NoProfile','-NonInteractive','-File',join(__dirname,'dictation.ps1'),mode]
-  if(mode==='listen'||mode==='speak')args.push(culture)
-  if(mode==='speak')args.push(String(text||'').slice(0,1024))
+  const args=['-NoLogo','-NoProfile','-NonInteractive','-File',join(__dirname,'dictation.ps1'),'-Mode',mode]
+  if(mode==='listen'||mode==='speak')args.push('-Language',culture)
+  if(mode==='speak')args.push('-TextOrPath',String(text||'').slice(0,1024))
   return new Promise((resolve,reject)=>{
     const worker=spawn(exe,args,{cwd:win,windowsHide:true,signal,stdio:['ignore','pipe','ignore']})
     let raw=''

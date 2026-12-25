@@ -4,6 +4,15 @@
 // Quarantines any returned modified file outside allowedPaths[] (V4-J15) and
 // refuses silent merge, push, or release.
 import {randomUUID} from 'node:crypto'
+import {posix} from 'node:path'
+
+function normalizeRelPath(p: string): string | null {
+  const cleaned = p.replaceAll('\\', '/').trim()
+  if (!cleaned || cleaned.startsWith('/') || /^[a-zA-Z]:/.test(cleaned)) return null
+  const norm = posix.normalize(cleaned)
+  if (norm === '.' || norm === '..' || norm.startsWith('../') || norm.includes('/../')) return null
+  return norm
+}
 
 export const ZAIN_PROTOCOL_VERSION = 1 as const
 export const ZAIN_PROJECT_CONTRACT_VERSION = 1 as const
@@ -33,7 +42,7 @@ export function createBuildHandoffSession(options: {
   allowedPaths: string[]
 }) {
   const handoffId = `build-${randomUUID().slice(0, 12)}`
-  const allowed = new Set(options.allowedPaths.map((p) => p.replaceAll('\\', '/')))
+  const allowed = new Set(options.allowedPaths.map((p) => normalizeRelPath(p)).filter((p): p is string => p !== null))
 
   if (!options.buildInstalled) {
     return {
@@ -59,8 +68,9 @@ export function createBuildHandoffSession(options: {
       return {ok: false as const, quarantined: true as const, outOfScopeFiles: [] as string[], merged: false as const, reason: 'silent_merge_or_push_forbidden'}
     }
     const outOfScopeFiles = result.changedFiles
-      .map((f) => f.replaceAll('\\', '/'))
-      .filter((f) => !allowed.has(f))
+      .map((f) => ({raw: f.replaceAll('\\', '/'), norm: normalizeRelPath(f)}))
+      .filter((entry) => !entry.norm || !allowed.has(entry.norm))
+      .map((entry) => entry.raw)
     if (outOfScopeFiles.length > 0) {
       // V4-J15: quarantine result when Build modifies any file outside allowedPaths[]!
       return {ok: false as const, quarantined: true as const, outOfScopeFiles, merged: false as const, reason: 'out_of_scope_files_modified'}

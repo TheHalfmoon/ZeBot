@@ -35,6 +35,15 @@ export function createVoiceAmendmentController(options?: {now?: () => number; co
   }
 
   function receiveTranscript(input: VoiceTranscriptInput) {
+    if (inhibited) {
+      return {
+        utteranceId: input.utteranceId,
+        status: 'inhibited_by_stop' as const,
+        dispatched: false as const,
+        requiresConfirmation: true as const,
+        lockedExceptions: [] as string[],
+      }
+    }
     const lockedExceptions = extractExceptions(input.text)
     if (!input.isFinal) {
       // Negative control (V4-X12): partial/interim speech NEVER dispatches or mutates runs!
@@ -87,5 +96,11 @@ export function createVoiceAmendmentController(options?: {now?: () => number; co
     return {inhibitedLocallyFirst: true as const, networkCallsMade: 0 as const}
   }
 
-  return {receiveTranscript, prepareSpokenReply, bargeIn, canRearmMic, localStop}
+  function rearm() {
+    inhibited = false
+    quietUntilMs = 0
+    return {rearmed: true as const}
+  }
+
+  return {receiveTranscript, prepareSpokenReply, bargeIn, canRearmMic, localStop, rearm}
 }

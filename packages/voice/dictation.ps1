@@ -16,7 +16,11 @@ if ($Mode -eq 'speak') {
     $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
     try {
         $voice = $synth.GetInstalledVoices() | Where-Object { $_.Enabled -and $_.VoiceInfo.Culture.Name -like ($Language.Substring(0,2) + '*') } | Select-Object -First 1
-        if ($voice) { $synth.SelectVoice($voice.VoiceInfo.Name) }
+        if (-not $voice) {
+            ConvertTo-Json -Compress -InputObject @{ spoken=$false; culture=$Language; reason='voice_unavailable' }
+            exit 0
+        }
+        $synth.SelectVoice($voice.VoiceInfo.Name)
         $synth.Speak($TextOrPath)
         ConvertTo-Json -Compress -InputObject @{ spoken=$true; culture=$Language; voice=($synth.Voice.Name) }
         exit 0

@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -47,7 +48,20 @@ class TestWebHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    folder = Path(sys.argv[1]).resolve(strict=True)
+    args_in = sys.argv[1:]
+    folder = Path(args_in[0]).resolve(strict=True)
+    write_receipt = None
+    copy_screens = None
+    i = 1
+    while i < len(args_in):
+        if args_in[i] == '--write-receipt' and i + 1 < len(args_in):
+            write_receipt = Path(args_in[i + 1]).resolve()
+            i += 2
+        elif args_in[i] == '--copy-screenshots' and i + 1 < len(args_in):
+            copy_screens = Path(args_in[i + 1]).resolve()
+            i += 2
+        else:
+            i += 1
     exe = folder / 'XBot.exe'
     if not exe.exists():
         exe = folder / 'ZeBot.exe'
@@ -75,6 +89,7 @@ def main():
     for key in ('NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE', 'ZEBOT_REPORT_NODE'):
         env.pop(key, None)
 
+    combined = {'executable': exe.name, 'evidenceDir': str(evidence), 'phases': {}}
     try:
         for phase in ('part1', 'part2'):
             args = [str(exe), '--v4-smoke', f'--v4-phase={phase}']
@@ -93,12 +108,22 @@ def main():
                 tail = (evidence / f'v4-{phase}.log').read_text(encoding='utf-8', errors='replace')[-2000:]
                 raise ValueError(f'Failed {phase} (code {run.returncode}) in {evidence}: {tail}')
             data = json.loads(receipt.read_text(encoding='utf-8'))
+            combined['phases'][phase] = data
             print(f'Phase {phase} completed={data["completed"]} evidence={evidence}', flush=True)
             if not data['completed']:
                 raise ValueError(f'Journey assertion failed in {phase}: {json.dumps(data["journeys"], indent=2)}')
+            if copy_screens:
+                copy_screens.mkdir(parents=True, exist_ok=True)
+                for png in data.get('screenshots', []):
+                    src = evidence / png
+                    if src.exists():
+                        shutil.copy2(src, copy_screens / png)
     finally:
         server.shutdown()
 
+    if write_receipt:
+        write_receipt.parent.mkdir(parents=True, exist_ok=True)
+        write_receipt.write_text(json.dumps(combined, indent=2) + '\n', encoding='utf-8')
     print('V4_PACKAGED_JOURNEYS_OK', str(evidence), flush=True)
 
 

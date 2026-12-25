@@ -155,18 +155,26 @@ module.exports = async function (view, folder, phase, brandConfig) {
       const privBefore = await window.ze.run({op: 'xbrowser', action: 'readStorageProbe', tabId: priv.tab.tabId, key: 'xbot_part'})
       await window.ze.run({op: 'xbrowser', action: 'setStorageProbe', tabId: priv.tab.tabId, key: 'xbot_priv', value: 'ephemeral-secret-99'})
       const extPriv = await window.ze.run({op: 'xbrowser', action: 'extractPage', tabId: priv.tab.tabId})
-      // Delegate & Human Takeover on Personal tab
-      await window.ze.run({op: 'xbrowser', action: 'delegateLease', tabId: p1.tab.tabId, agentId: 'research-agent'})
+      // Delegate & Human Takeover on Personal tab + verify GL11 agent lease revocation blocks post-takeover action
+      const leaseRes = await window.ze.run({op: 'xbrowser', action: 'delegateLease', tabId: p1.tab.tabId, agentId: 'research-agent'})
       const taken = await window.ze.run({op: 'xbrowser', action: 'takeover', tabId: p1.tab.tabId})
+      let leaseRevokedBlocked = false
+      try {
+        await window.ze.run({op: 'xbrowser', action: 'navigate', tabId: p1.tab.tabId, url: base + '/page1', agentLeaseId: leaseRes.lease.leaseId})
+      } catch (e) { leaseRevokedBlocked = String(e?.message || e).includes('LEASE_REVOKED') }
       // Capture page 1 as second research source
       const p1Tab = await window.ze.run({op: 'xbrowser', action: 'openTab', partition: 'personal', url: base + '/page1'})
       const extP1 = await window.ze.run({op: 'xbrowser', action: 'extractPage', tabId: p1Tab.tab.tabId})
       await window.ze.run({op: 'v4', action: 'research.addSource', sourceId: 'web-p1', title: extP1.title, urlOrPath: extP1.url, excerpt: extP1.text})
-      // Block forbidden file:// URL
+      // Block forbidden file:// URL and unauthorized local Ollama port SSRF
       let blockedFile = false
       try {
         await window.ze.run({op: 'xbrowser', action: 'openTab', partition: 'personal', url: 'file:///C:/Windows/win.ini'})
       } catch { blockedFile = true }
+      let blockedOllamaSsrf = false
+      try {
+        await window.ze.run({op: 'xbrowser', action: 'openTab', partition: 'personal', url: 'http://127.0.0.1:11435/api/tags'})
+      } catch { blockedOllamaSsrf = true }
 
       return {
         page2Title: nav2.tab.title,
@@ -178,7 +186,9 @@ module.exports = async function (view, folder, phase, brandConfig) {
         previewNonEmpty: !preview.empty && preview.size.width > 0,
         bookmarked: bm.bookmarked,
         takeoverRevoked: taken.revoked && taken.takenOverByUser,
+        leaseRevokedBlocked,
         blockedFile,
+        blockedOllamaSsrf,
       }
     }, webBase)
     let dlList = []
@@ -198,7 +208,9 @@ module.exports = async function (view, folder, phase, brandConfig) {
         j6.previewNonEmpty &&
         j6.bookmarked &&
         j6.takeoverRevoked &&
+        j6.leaseRevokedBlocked &&
         j6.blockedFile &&
+        j6.blockedOllamaSsrf &&
         dlList.some((d) => d.status === 'quarantined_ready' && d.sha256)
       ),
       ...j6,
@@ -294,13 +306,12 @@ module.exports = async function (view, folder, phase, brandConfig) {
       const tab = await window.ze.run({op: 'xbrowser', action: 'openTab', partition: 'work', url: begin.authorizeUrl})
       await window.ze.run({op: 'xbrowser', action: 'clickSelector', tabId: tab.tab.tabId, selector: '#oauthApproveBtn'})
       const approved = await window.ze.run({op: 'xbrowser', action: 'extractPage', tabId: tab.tab.tabId})
-      // Read code & state from approved callback URL
-      const u = new URL(approved.url)
+      // Read code & state from approved POST /approve callback DOM (never leaked in URL query)
       const complete = await window.ze.run({
         op: 'v4', action: 'connect.complete',
         pendingId: begin.pendingId,
-        code: u.searchParams.get('code'),
-        state: u.searchParams.get('state'),
+        code: approved.callbackCode,
+        state: approved.callbackState,
       })
       const rev = await window.ze.run({op: 'v4', action: 'connect.revoke', connectionId: complete.connection.connectionId})
       return {
@@ -312,7 +323,7 @@ module.exports = async function (view, folder, phase, brandConfig) {
       }
     })
     report.journeys.J05_connections = {
-      ok: Boolean(j5.vaultRef?.startsWith('osvault:') && j5.resumedStatus === 'resumed_and_completed' && j5.resumedCount === 2 && j5.revoked),
+      ok: Boolean(j5.vaultRef?.startsWith('oskey:') && j5.resumedStatus === 'resumed_and_completed' && j5.resumedCount === 2 && j5.revoked),
       ...j5,
     }
     save()

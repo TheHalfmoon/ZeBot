@@ -24,7 +24,7 @@
     return await window.ze.run({op:'stopAll',reason})
   }
 
-  function renderV4WorkspaceDeck({panel,add,button,tr,getState}){
+  function renderV4WorkspaceDeck({panel,dialog,add,button,tr,getState}){
     const section=add(panel,'section','xbotV4Deck','studio-panel')
     const headerRow=add(section,'div','xbotHeaderRow','z-row')
     add(headerRow,'h3','','',tr('Workspace Controls','أدوات مساحة العمل'))
@@ -105,10 +105,19 @@
     for(const [key,label] of tabDefs){
       const tb=button(nav,'xbotNav-'+key,()=>selectTab(key),'xbot-tab-btn',label)
       tb.setAttribute('role','tab')
+      tb.setAttribute('aria-controls','xbotPane-'+key)
       tabButtons.set(key,tb)
     }
 
     const body=add(section,'div','xbotTabBody')
+    function registerPane(key,id){
+      const p=add(body,'div',id,'xbot-pane')
+      p.setAttribute('role','tabpanel')
+      p.setAttribute('aria-labelledby','xbotNav-'+key)
+      p.dataset.paneId='xbotPane-'+key
+      tabPanels.set(key,p)
+      return p
+    }
     let v4State=null
     let browserState={activeTabId:null,tabs:[],downloads:[]}
     let activePartition='personal'
@@ -129,8 +138,7 @@
     }
 
     // ==================== 1. XBROWSER TAB (Finding 3 & Journey 6) ====================
-    const browserPane=add(body,'div','xbotBrowserPanel','xbot-pane')
-    tabPanels.set('browser',browserPane)
+    const browserPane=registerPane('browser','xbotBrowserPanel')
     add(browserPane,'h4','','',tr('XBrowser — Isolated Partitioned Chromium Workspace','إكس براوزر — متصفح معزول بالأقسام'))
     const partRow=add(browserPane,'div','xbotBrowserPartitions','z-row')
     const partButtons=new Map()
@@ -180,42 +188,56 @@
     },'',tr('Go','انتقال'))
     button(navActions,'xbotBrowserBack',async()=>{
       if(!browserState.activeTabId)return
-      const res=await window.ze.run({op:'xbrowser',action:'back',tabId:browserState.activeTabId})
-      browserState=res.state;renderBrowser()
+      try{
+        const res=await window.ze.run({op:'xbrowser',action:'back',tabId:browserState.activeTabId})
+        browserState=res.state;renderBrowser()
+      }catch(err){status.textContent=tr('Back navigation failed: ','تعذّر الرجوع: ')+(err?.message||'ERROR')}
     },'',tr('Back','رجوع'))
     button(navActions,'xbotBrowserForward',async()=>{
       if(!browserState.activeTabId)return
-      const res=await window.ze.run({op:'xbrowser',action:'forward',tabId:browserState.activeTabId})
-      browserState=res.state;renderBrowser()
+      try{
+        const res=await window.ze.run({op:'xbrowser',action:'forward',tabId:browserState.activeTabId})
+        browserState=res.state;renderBrowser()
+      }catch(err){status.textContent=tr('Forward navigation failed: ','تعذّر التقدم: ')+(err?.message||'ERROR')}
     },'',tr('Forward','تقدم'))
     button(navActions,'xbotBrowserStopTab',async()=>{
       if(!browserState.activeTabId)return
-      const res=await window.ze.run({op:'xbrowser',action:'stopTab',tabId:browserState.activeTabId})
-      browserState=res.state;renderBrowser()
-      status.textContent=tr('Stopped active browser tab.','تم إيقاف التبويب النشط.')
+      try{
+        const res=await window.ze.run({op:'xbrowser',action:'stopTab',tabId:browserState.activeTabId})
+        browserState=res.state;renderBrowser()
+        status.textContent=tr('Stopped active browser tab.','تم إيقاف التبويب النشط.')
+      }catch(err){status.textContent=tr('Stop tab failed: ','تعذّر إيقاف التبويب: ')+(err?.message||'ERROR')}
     },'',tr('Stop Tab','إيقاف التبويب'))
     button(navActions,'xbotBrowserShowWin',async()=>{
       if(!browserState.activeTabId)return
-      await window.ze.run({op:'xbrowser',action:'showWindow',tabId:browserState.activeTabId,show:true})
-      status.textContent=tr('Opened live interactive Chromium window for active tab.','تم عرض نافذة المتصفح التفاعلية الحية.')
+      try{
+        await window.ze.run({op:'xbrowser',action:'showWindow',tabId:browserState.activeTabId,show:true})
+        status.textContent=tr('Opened live interactive Chromium window for active tab.','تم عرض نافذة المتصفح التفاعلية الحية.')
+      }catch(err){status.textContent=tr('Could not show window: ','تعذّر عرض النافذة: ')+(err?.message||'ERROR')}
     },'',tr('Show Live Window','عرض النافذة الحية'))
     button(navActions,'xbotBrowserDelegate',async()=>{
       if(!browserState.activeTabId)return
-      const res=await window.ze.run({op:'xbrowser',action:'delegateLease',tabId:browserState.activeTabId,agentId:'research-agent'})
-      browserState=res.state;renderBrowser()
-      status.textContent=tr('Delegated tab lease to research-agent.','تم تفويض التبويب لوكيل البحث.')
+      try{
+        const res=await window.ze.run({op:'xbrowser',action:'delegateLease',tabId:browserState.activeTabId,agentId:'research-agent'})
+        browserState=res.state;renderBrowser()
+        status.textContent=tr('Delegated tab lease to research-agent.','تم تفويض التبويب لوكيل البحث.')
+      }catch(err){status.textContent=tr('Delegate failed: ','تعذّر التفويض: ')+(err?.message||'ERROR')}
     },'',tr('Delegate Tab','تفويض التبويب'))
     button(navActions,'xbotBrowserTakeover',async()=>{
       if(!browserState.activeTabId)return
-      const res=await window.ze.run({op:'xbrowser',action:'takeover',tabId:browserState.activeTabId})
-      browserState=res.state;renderBrowser()
-      status.textContent=tr('Human takeover complete: agent lease revoked.','تم استلام التحكم البشري وإلغاء تفويض الوكيل.')
+      try{
+        const res=await window.ze.run({op:'xbrowser',action:'takeover',tabId:browserState.activeTabId})
+        browserState=res.state;renderBrowser()
+        status.textContent=tr('Human takeover complete: agent lease revoked.','تم استلام التحكم البشري وإلغاء تفويض الوكيل.')
+      }catch(err){status.textContent=tr('Takeover failed: ','تعذّر استلام التحكم: ')+(err?.message||'ERROR')}
     },'z-danger',tr('Take Over','استلام التحكم'))
     button(navActions,'xbotBrowserBookmark',async()=>{
       if(!browserState.activeTabId)return
-      const res=await window.ze.run({op:'xbrowser',action:'bookmark',tabId:browserState.activeTabId})
-      status.textContent=res.bookmarked?tr('Bookmark saved to durable SQLite.','تم حفظ الإشارة المرجعية.'):tr('Private tabs do not persist bookmarks.','التبويبات الخاصة لا تحفظ الإشارات المرجعية.')
-      await refreshV4()
+      try{
+        const res=await window.ze.run({op:'xbrowser',action:'bookmark',tabId:browserState.activeTabId})
+        status.textContent=res.bookmarked?tr('Bookmark saved to durable SQLite.','تم حفظ الإشارة المرجعية.'):tr('Private tabs do not persist bookmarks.','التبويبات الخاصة لا تحفظ الإشارات المرجعية.')
+        await refreshV4()
+      }catch(err){status.textContent=tr('Bookmark failed: ','تعذّر حفظ الإشارة: ')+(err?.message||'ERROR')}
     },'',tr('Bookmark','إشارة مرجعية'))
     button(navActions,'xbotBrowserCapture',async()=>{
       if(!browserState.activeTabId)return
@@ -274,8 +296,7 @@
     }
 
     // ==================== 2. AGENT STUDIO TAB (Journey 2 / X01, X02, X17) ====================
-    const studioPane=add(body,'div','xbotAgentStudio','xbot-pane')
-    tabPanels.set('studio',studioPane)
+    const studioPane=registerPane('studio','xbotAgentStudio')
     add(studioPane,'h4','','',tr('Agent Studio — Natural-Language Creation & Independent Model Routes','استوديو المساعدين — إنشاء باللغة الطبيعية وتعيين النماذج'))
     const goalInput=makeInput(studioPane,tr('Describe the agent you want to create','صف المساعد الذي تريد إنشاءه'),'xbotAgentGoal','textarea',tr('e.g. Create a bilingual travel analyst that compares flights and never spends money','مثال: أنشئ محلل سفر ثنائي اللغة لا ينفق المال'))
     const studioActions=add(studioPane,'div','','z-row')
@@ -336,8 +357,7 @@
     const draftsList=add(studioPane,'div','xbotDraftsList','xbot-list')
 
     // ==================== 3. COUNCIL & GROUP CHAT TAB (Journeys 3 & 4) ====================
-    const councilPane=add(body,'div','xbotCouncilPanel','xbot-pane')
-    tabPanels.set('council',councilPane)
+    const councilPane=registerPane('council','xbotCouncilPanel')
     add(councilPane,'h4','','',tr('Multi-Provider Council','مجلس المساعدين متعدد النماذج'))
     const councilQ=makeInput(councilPane,tr('Council Question','سؤال المجلس'),'xbotCouncilQuestion','textarea',tr('e.g. Invoice lines list 17 and 25 units. A memo claims 45. What is the correct total?','مثال: فواتير بها 17 و 25 وحدة ومذكرة تدّعي 45. ما المجموع الصحيح؟'))
     const councilSeatsBox=add(councilPane,'div','xbotCouncilSeats','xbot-list')
@@ -381,17 +401,23 @@
 
     const groupBox=add(councilPane,'section','xbotGroupPanel')
     add(groupBox,'h4','','',tr('Persistent Group Chat (@mentions · Scoped Assignments · Pause/Replace)','محادثة جماعية دائمة'))
+    const roomSelect=makeInput(groupBox,tr('Active Group','المجموعة النشطة'),'xbotRoomSelect','select')
+    roomSelect.onchange=()=>{
+      if(roomSelect.value){activeRoomId=roomSelect.value;if(v4State)applyV4State(v4State)}
+    }
     const roomTitleInput=makeInput(groupBox,tr('Group Name','اسم المجموعة'),'xbotRoomTitle','text',tr('Product Review Group','مجموعة مراجعة المنتج'))
     button(groupBox,'xbotRoomCreateBtn',async()=>{
-      const bots=(getState()?.bots||[]).filter(b=>!b.disabled)
-      const res=await window.ze.run({
-        op:'v4',action:'room.create',
-        title:roomTitleInput.value.trim()||'Product Group',
-        seats:bots.slice(0,3).map(b=>({botId:b.id,name:b.name,provider:b.provider,model:b.model,instructions:b.instructions||''}))
-      })
-      activeRoomId=res.room.roomId
-      applyV4State(res.state)
-      status.textContent=tr(`Created persistent group "${res.room.title}".`,`تم إنشاء المجموعة "${res.room.title}".`)
+      try{
+        const bots=(getState()?.bots||[]).filter(b=>!b.disabled)
+        const res=await window.ze.run({
+          op:'v4',action:'room.create',
+          title:roomTitleInput.value.trim()||'Product Group',
+          seats:bots.slice(0,3).map(b=>({botId:b.id,name:b.name,provider:b.provider,model:b.model,instructions:b.instructions||''}))
+        })
+        activeRoomId=res.room.roomId
+        applyV4State(res.state)
+        status.textContent=tr(`Created persistent group "${res.room.title}".`,`تم إنشاء المجموعة "${res.room.title}".`)
+      }catch(err){status.textContent=tr('Create group failed: ','تعذّر إنشاء المجموعة: ')+(err?.message||'ERROR')}
     },'z-primary',tr('Create Group','إنشاء مجموعة'))
     const roomSeatsList=add(groupBox,'div','xbotRoomSeats','xbot-list')
     const roomMsgInput=makeInput(groupBox,tr('Message (use @AgentName for targeted reply)','رسالة (استخدم @اسم_المساعد)'),'xbotRoomMessage')
@@ -415,8 +441,7 @@
     const roomTranscript=add(groupBox,'div','xbotRoomTranscript','xbot-list')
 
     // ==================== 4. CONNECTIONS TAB (Journey 5 / X05, X18) ====================
-    const connectPane=add(body,'div','xbotConnectPanel','xbot-pane')
-    tabPanels.set('connect',connectPane)
+    const connectPane=registerPane('connect','xbotConnectPanel')
     add(connectPane,'h4','','',tr('Conversational Application Connections (Official Auth Handoff)','اتصالات التطبيقات بالمحادثة'))
     const connectUtterance=makeInput(connectPane,tr('Connection request','طلب الاتصال'),'xbotConnectInput','text',tr('Connect my LinkedIn account and list my items','اربط حساب لينكدإن واعرض عناصري'))
     const fixtureRow=add(connectPane,'label','','z-row')
@@ -436,13 +461,39 @@
         })
         pendingOAuth=res
         connectHandoffBox.replaceChildren()
-        add(connectHandoffBox,'p','','',`${res.serviceId} · ${res.providerKind} · Scopes: ${res.scopes.join(', ')}`)
+        add(connectHandoffBox,'p','','',`${res.serviceId} · ${res.providerKind} · ${tr('Scopes','الأذونات')}: ${res.scopes.join(', ')}`)
         if(res.authorizeUrl){
-          button(connectHandoffBox,'xbotConnectOpenAuthBtn',async()=>{
-            const opened=await window.ze.run({op:'xbrowser',action:'openTab',partition:'work',url:res.authorizeUrl})
-            browserState=opened.state;renderBrowser()
-            status.textContent=tr('Opened official OAuth handoff page in XBrowser Work partition. Approve there, then complete handoff.','تم فتح صفحة المصادقة الرسمية في المتصفح.')
+          const authRow=add(connectHandoffBox,'div','','z-row')
+          let authTabId=null
+          button(authRow,'xbotConnectOpenAuthBtn',async()=>{
+            try{
+              const opened=await window.ze.run({op:'xbrowser',action:'openTab',partition:'work',url:res.authorizeUrl})
+              authTabId=opened.tab.tabId
+              browserState=opened.state;renderBrowser()
+              await window.ze.run({op:'xbrowser',action:'showWindow',tabId:authTabId,show:true})
+              status.textContent=tr('Opened official OAuth handoff page in XBrowser Work partition. Approve there, then click Complete Handoff.','تم فتح صفحة المصادقة الرسمية في المتصفح. وافق ثم اضغط إكمال الربط.')
+            }catch(err){status.textContent=tr('Could not open auth page: ','تعذّر فتح صفحة المصادقة: ')+(err?.message||'ERROR')}
           },'z-primary',tr('Open Official Auth in XBrowser','فتح المصادقة في المتصفح'))
+          button(authRow,'xbotConnectCompleteBtn',async()=>{
+            try{
+              const targetTab=authTabId||browserState.activeTabId
+              if(!targetTab)throw Error(tr('Open the auth tab in XBrowser and approve first.','افتح تبويب المصادقة ووافق أولًا.'))
+              const page=await window.ze.run({op:'xbrowser',action:'extractPage',tabId:targetTab})
+              if(!page.callbackCode||!page.callbackState)throw Error(tr('Approve the connection in the XBrowser window first.','وافق على الاتصال في نافذة المتصفح أولًا.'))
+              const done=await window.ze.run({
+                op:'v4',action:'connect.complete',
+                pendingId:res.pendingId,code:page.callbackCode,state:page.callbackState
+              })
+              pendingOAuth=null
+              applyV4State(done.state)
+              connectHandoffBox.replaceChildren()
+              add(connectHandoffBox,'strong','','',tr(`Connected ${done.connection.serviceId} (${done.connection.accountLabel})`,`تم ربط ${done.connection.serviceId}`))
+              if(done.resumedResult?.items?.length){
+                add(connectHandoffBox,'small','','',tr(`Auto-resumed read task (${done.resumedResult.items.length} item(s)): `,`تم استئناف القراءة تلقائيًا (${done.resumedResult.items.length}): `)+done.resumedResult.items.map(i=>i.title).join(' · '))
+              }
+              status.textContent=tr(`Connection active for ${done.connection.serviceId}.`,`تم تفعيل الاتصال لـ ${done.connection.serviceId}.`)
+            }catch(err){status.textContent=tr('Handoff completion failed: ','تعذّر إكمال الربط: ')+(err?.message||'ERROR')}
+          },'',tr('Complete Handoff & Resume','إكمال الربط والاستئناف'))
         }
         status.textContent=tr(`Prepared authorization handoff for ${res.serviceId}.`,`تم تجهيز طلب المصادقة لـ ${res.serviceId}.`)
       }catch(err){status.textContent=err?.message||'ERROR'}
@@ -450,12 +501,12 @@
     const connectionsList=add(connectPane,'div','xbotConnectionsList','xbot-list')
 
     // ==================== 5. DEEP RESEARCH TAB (Journey 7 / X08) ====================
-    const researchPane=add(body,'div','xbotResearchPanel','xbot-pane')
-    tabPanels.set('research',researchPane)
+    const researchPane=registerPane('research','xbotResearchPanel')
     add(researchPane,'h4','','',tr('Deep Research — Traceable Cited Reports & Scope Control','البحث المعمّق — تقارير موثّقة بالمصادر'))
     const researchQ=makeInput(researchPane,tr('Research Question','سؤال البحث'),'xbotResearchQuestion','text',tr('Compare findings across captured sources','قارن النتائج عبر المصادر الملتقطة'))
     const researchScope=makeInput(researchPane,tr('Research Scope','نطاق البحث'),'xbotResearchScope','text',tr('All verified local and browser sources','جميع المصادر الموثّقة'))
-    const researchRunBtn=button(researchPane,'xbotResearchRunBtn',async()=>{
+    const researchBtns=add(researchPane,'div','','z-row')
+    const researchRunBtn=button(researchBtns,'xbotResearchRunBtn',async()=>{
       researchRunBtn.disabled=true
       try{
         const bot=getState()?.current?.bot
@@ -470,12 +521,44 @@
       }catch(err){status.textContent=err?.message||'ERROR'}
       finally{researchRunBtn.disabled=false}
     },'z-primary',tr('Generate Cited Report','إنشاء تقرير موثّق'))
+    const researchExcludeSelect=makeInput(researchPane,tr('Exclude source on scope edit (optional)','استبعاد مصدر عند تعديل النطاق (اختياري)'),'xbotResearchExclude','select')
+    button(researchBtns,'xbotResearchEditScopeBtn',async()=>{
+      const latest=v4State?.researchReports?.[0]
+      if(!latest){status.textContent=tr('Generate a research report first.','أنشئ تقرير بحث أولًا.');return}
+      try{
+        const excludeIds=researchExcludeSelect.value?[researchExcludeSelect.value]:[]
+        const res=await window.ze.run({
+          op:'v4',action:'research.editScope',
+          reportId:latest.reportId,
+          scopeText:researchScope.value.trim()||latest.scopeText,
+          excludeSourceIds:excludeIds
+        })
+        applyV4State(res.state)
+        status.textContent=tr(`Scope updated: ${res.preserved.length} claim(s) preserved, ${res.invalidated.length} invalidated.`,`تم تحديث النطاق: الإبقاء على ${res.preserved.length} وإبطال ${res.invalidated.length}.`)
+      }catch(err){status.textContent=tr('Scope edit failed: ','تعذّر تعديل النطاق: ')+(err?.message||'ERROR')}
+    },'',tr('Edit Scope (Preserve Unaffected)','تعديل النطاق (حفظ غير المتأثر)'))
+    const addSrcRow=add(researchPane,'div','','z-row')
+    const srcTitleIn=makeInput(addSrcRow,tr('Add Local Source Title','عنوان مصدر محلي'),'xbotResearchSrcTitle','text',tr('Local note or document excerpt','مقتطف مستند محلي'))
+    const srcExcerptIn=makeInput(addSrcRow,tr('Excerpt','المقتطف'),'xbotResearchSrcText','text',tr('Paste verified factual excerpt…','الصق مقتطفًا موثّقًا…'))
+    button(addSrcRow,'xbotResearchAddSrcBtn',async()=>{
+      try{
+        const res=await window.ze.run({
+          op:'v4',action:'research.addSource',
+          title:srcTitleIn.value.trim()||'Local Source',
+          urlOrPath:'local://manual-note',
+          excerpt:srcExcerptIn.value.trim(),
+          audienceScope:'shared'
+        })
+        srcTitleIn.value='';srcExcerptIn.value=''
+        applyV4State(res.state)
+        status.textContent=tr('Added traceable local research source.','تمت إضافة مصدر بحثي محلي موثّق.')
+      }catch(err){status.textContent=err?.message||'ERROR'}
+    },'',tr('Add Local Source','إضافة مصدر محلي'))
     const researchSourcesBox=add(researchPane,'div','xbotResearchSources','xbot-list')
     const researchReportsBox=add(researchPane,'div','xbotResearchReports','xbot-list')
 
     // ==================== 6. AUTOPILOT TAB (Journey 8 / X11) ====================
-    const autoPane=add(body,'div','xbotAutopilotPanel','xbot-pane')
-    tabPanels.set('autopilot',autoPane)
+    const autoPane=registerPane('autopilot','xbotAutopilotPanel')
     add(autoPane,'h4','','',tr('Autopilot — Explicit Local Scheduled Assignments','التشغيل التلقائي — المهام المجدولة محليًا'))
     const schedTitle=makeInput(autoPane,tr('Schedule Title','عنوان المهمة'),'xbotSchedTitle','text',tr('Daily local check-in','متابعة محلية يومية'))
     const schedPrompt=makeInput(autoPane,tr('Assignment Prompt','وصف المهمة'),'xbotSchedPrompt','text',tr('Verify local workspace status and record receipt','تحقق من حالة مساحة العمل المحلية'))
@@ -498,8 +581,7 @@
     const schedulesList=add(autoPane,'div','xbotSchedulesList','xbot-list')
 
     // ==================== 7. VOICE & MEMORY TAB (Journeys 9 & 10) ====================
-    const voicePane=add(body,'div','xbotVoicePanel','xbot-pane')
-    tabPanels.set('voice',voicePane)
+    const voicePane=registerPane('voice','xbotVoicePanel')
     add(voicePane,'h4','','',tr('Voice (STT/TTS + Amendment) & Personal Memory Privacy Center','الصوت والذاكرة الشخصية'))
     const voiceLang=makeInput(voicePane,tr('Voice Language','لغة الصوت'),'xbotVoiceLang','select')
     voiceLang.add(new Option('English (en-US)','en-US'))
@@ -513,18 +595,22 @@
       }catch(err){status.textContent=err?.message||'TTS unavailable'}
     },'z-primary',tr('Speak Aloud (Local TTS)','نطق محلي'))
     button(voiceBtns,'xbotVoiceInterruptBtn',async()=>{
-      await window.ze.run({op:'dictation',mode:'cancel'})
-      const res=await window.ze.run({op:'v4',action:'voice.bargeIn'})
-      status.textContent=tr(`Voice interrupted & silenced (quiet window active).`,`تمت مقاطعة الصوت وإسكاته.`)
-      voiceOut.textContent=JSON.stringify(res)
+      try{
+        await window.ze.run({op:'dictation',mode:'cancel'})
+        const res=await window.ze.run({op:'v4',action:'voice.bargeIn'})
+        status.textContent=tr(`Voice interrupted & silenced (quiet window active).`,`تمت مقاطعة الصوت وإسكاته.`)
+        voiceOut.textContent=JSON.stringify(res)
+      }catch(err){status.textContent=err?.message||'ERROR'}
     },'z-danger',tr('Interrupt / Stop Voice','مقاطعة الصوت'))
     button(voiceBtns,'xbotVoiceCheckBtn',async()=>{
-      const res=await window.ze.run({
-        op:'v4',action:'voice.process',isFinal:true,
-        text:voiceText.value.trim(),
-        locale:voiceLang.value.startsWith('ar')?'ar':'en'
-      })
-      voiceOut.textContent=`Status: ${res.status} · Requires confirmation: ${res.requiresConfirmation} · Locked exceptions: ${(res.lockedExceptions||[]).join(', ')||'none'}`
+      try{
+        const res=await window.ze.run({
+          op:'v4',action:'voice.process',isFinal:true,
+          text:voiceText.value.trim(),
+          locale:voiceLang.value.startsWith('ar')?'ar':'en'
+        })
+        voiceOut.textContent=tr(`Status: ${res.status} · Requires confirmation: ${res.requiresConfirmation} · Locked exceptions: ${(res.lockedExceptions||[]).join(', ')||'none'}`,`الحالة: ${res.status} · يتطلب تأكيدًا: ${res.requiresConfirmation} · الاستثناءات: ${(res.lockedExceptions||[]).join('، ')||'لا يوجد'}`)
+      }catch(err){status.textContent=err?.message||'ERROR'}
     },'',tr('Check Voice Amendment','فحص التعديل الصوتي'))
     const voiceOut=add(voicePane,'div','xbotVoiceOut','studio-status')
 
@@ -534,32 +620,52 @@
     const memToggle=add(memToggleRow,'input','xbotMemoryToggle')
     memToggle.type='checkbox'
     memToggle.onchange=async()=>{
-      const res=await window.ze.run({op:'v4',action:'privacy.setMemoryInReplies',enabled:memToggle.checked})
-      applyV4State(res.state)
+      try{
+        const res=await window.ze.run({op:'v4',action:'privacy.setMemoryInReplies',enabled:memToggle.checked})
+        applyV4State(res.state)
+      }catch(err){status.textContent=err?.message||'ERROR'}
     }
     add(memToggleRow,'span','','',tr('Apply approved scoped memories in AI chat replies','تطبيق الذكريات المعتمدة في ردود المحادثة'))
     const memAudience=makeInput(privSection,tr('Scope / Audience','النطاق'),'xbotMemAudience','select')
     memAudience.add(new Option(tr('Shared across agents','مشترك بين المساعدين'),'shared'))
     memAudience.add(new Option(tr('Active assistant private','خاص بالمساعد النشط'),'bot'))
-    const memFactInput=makeInput(privSection,tr('Memory Fact','معلومة الذاكرة'),'xbotMemFactInput','text',tr('Project codename is Falcon-9','الاسم الرمزي للمشروع هو فالكون-9'))
+    const memFactInput=makeInput(privSection,tr('Memory Fact (or replacement text for Correct)','معلومة الذاكرة (أو النص البديل للتصحيح)'),'xbotMemFactInput','text',tr('Project codename is Falcon-9','الاسم الرمزي للمشروع هو فالكون-9'))
     button(privSection,'xbotMemAddBtn',async()=>{
       if(!memFactInput.value.trim())return
-      const audience=memAudience.value==='bot'?(getState()?.current?.botId||'ze'):'shared'
-      const scope=memAudience.value==='bot'?'agent_private_notes':'shared_team_facts'
-      const res=await window.ze.run({op:'v4',action:'privacy.addFact',scope,audience,content:memFactInput.value.trim()})
-      memFactInput.value=''
-      applyV4State(res.state)
-      status.textContent=tr(`Saved ${scope} memory (${audience}).`,`تم حفظ الذاكرة.`)
+      try{
+        const audience=memAudience.value==='bot'?(getState()?.current?.botId||'ze'):'shared'
+        const scope=memAudience.value==='bot'?'agent_private_notes':'shared_team_facts'
+        const res=await window.ze.run({op:'v4',action:'privacy.addFact',scope,audience,content:memFactInput.value.trim()})
+        memFactInput.value=''
+        applyV4State(res.state)
+        status.textContent=tr(`Saved ${scope} memory (${audience}).`,`تم حفظ الذاكرة.`)
+      }catch(err){status.textContent=tr('Memory rejected: ','تم رفض الذاكرة: ')+(err?.message||'ERROR')}
     },'z-primary',tr('Save Memory','حفظ الذاكرة'))
     const memList=add(privSection,'div','xbotPrivacyFacts','xbot-list')
 
     // ==================== 8. DEVICES · ZAIN BUILD · WALLET TAB (Journeys 12, 14, 15) ====================
-    const ecoPane=add(body,'div','xbotEcosystemPanel','xbot-pane')
-    tabPanels.set('ecosystem',ecoPane)
+    const ecoPane=registerPane('ecosystem','xbotEcosystemPanel')
 
     // Device Center
     const devSec=add(ecoPane,'section','xbotDevicesPanel')
     add(devSec,'h4','','',tr('Device Center (Real Local Host + Labeled Simulations)','مركز الأجهزة'))
+    const devEnrollRow=add(devSec,'div','','z-row')
+    const devLabelIn=makeInput(devEnrollRow,tr('Simulated Peer Label','اسم جهاز المحاكاة'),'xbotDeviceLabelInput','text',tr('Travel Laptop','حاسوب السفر'))
+    const devPlatIn=makeInput(devEnrollRow,tr('Platform','النظام'),'xbotDevicePlatformSelect','select')
+    for(const p of ['windows','macos','linux','android','ios'])devPlatIn.add(new Option(p,p))
+    button(devEnrollRow,'xbotDeviceEnrollBtn',async()=>{
+      try{
+        const res=await window.ze.run({
+          op:'v4',action:'devices.enroll',
+          label:devLabelIn.value.trim()||'Simulated Peer',
+          platform:devPlatIn.value,
+          simulated:true
+        })
+        devLabelIn.value=''
+        applyV4State(res.state)
+        status.textContent=tr(`Enrolled simulated peer ${res.deviceId} (consent off by default).`,`تم تسجيل جهاز محاكاة (الإذن مغلق افتراضيًا).`)
+      }catch(err){status.textContent=err?.message||'ERROR'}
+    },'',tr('Enroll Simulated Peer','تسجيل جهاز محاكاة'))
     const devList=add(devSec,'div','xbotDeviceCards','xbot-list')
     const devTasksList=add(devSec,'div','xbotDeviceTasks','xbot-list')
 
@@ -569,13 +675,15 @@
     const buildReq=makeInput(buildSec,tr('Coding Request','طلب البرمجة'),'xbotBuildRequest','text',tr('Add unit test for date parser','أضف اختبارًا لمحلل التاريخ'))
     const buildPaths=makeInput(buildSec,tr('Allowed File Paths (comma-separated)','المسارات المسموحة'),'xbotBuildPaths','text','src/date-parser.ts,tests/date-parser.test.ts')
     button(buildSec,'xbotBuildRunBtn',async()=>{
-      const res=await window.ze.run({
-        op:'v4',action:'build.handoff',
-        requestText:buildReq.value.trim(),
-        allowedPaths:buildPaths.value.split(',').map(s=>s.trim()).filter(Boolean)
-      })
-      applyV4State(res.state)
-      status.textContent=tr(`Build handoff ${res.handoffId}: ${res.mode}`,`تسليم البناء ${res.handoffId}: ${res.mode}`)
+      try{
+        const res=await window.ze.run({
+          op:'v4',action:'build.handoff',
+          requestText:buildReq.value.trim(),
+          allowedPaths:buildPaths.value.split(',').map(s=>s.trim()).filter(Boolean)
+        })
+        applyV4State(res.state)
+        status.textContent=tr(`Build handoff ${res.handoffId}: ${res.mode}`,`تسليم البناء ${res.handoffId}: ${res.mode}`)
+      }catch(err){status.textContent=err?.message||'ERROR'}
     },'z-primary',tr('Initiate Build Handoff','بدء تسليم البناء'))
     const buildList=add(buildSec,'div','xbotBuildSessions','xbot-list')
 
@@ -588,32 +696,36 @@
     walletAmount.value='4500'
     const walletPreviewBox=add(walletSec,'div','xbotWalletPreviewBox','xbot-list')
     button(walletSec,'xbotWalletPreviewBtn',async()=>{
-      const res=await window.ze.run({
-        op:'v4',action:'wallet.preview',
-        merchantRef:walletMerchant.value,
-        items:[{itemId:'sandbox-item-01',quantity:1,unitPriceMinor:Number(walletAmount.value)||4500}]
-      })
-      if(!res.ok){
-        status.textContent=tr(`Wallet preview rejected: ${res.reason}`,`تم رفض المعاينة: ${res.reason}`)
-        return
-      }
-      activeWalletPreview=res
-      walletPreviewBox.replaceChildren()
-      add(walletPreviewBox,'p','','',`Preview ${res.preview.previewId} · Total: ${(res.preview.totalMinor/100).toFixed(2)} SAR · Digest: ${res.preview.previewDigest.slice(0,16)}`)
-      button(walletPreviewBox,'xbotWalletConfirmBtn',async()=>{
-        const c=await window.ze.run({
-          op:'v4',action:'wallet.confirm',
-          previewId:res.preview.previewId,
-          previewDigest:res.preview.previewDigest,
-          currentBasket:res.basket,
-          triggerSource:'interactive_user'
+      try{
+        const res=await window.ze.run({
+          op:'v4',action:'wallet.preview',
+          merchantRef:walletMerchant.value,
+          items:[{itemId:'sandbox-item-01',quantity:1,unitPriceMinor:Number(walletAmount.value)||4500}]
         })
-        if(!c.ok){status.textContent=`Confirm rejected: ${c.reason}`;return}
+        if(!res.ok){
+          status.textContent=tr(`Wallet preview rejected: ${res.reason}`,`تم رفض المعاينة: ${res.reason}`)
+          return
+        }
+        activeWalletPreview=res
         walletPreviewBox.replaceChildren()
-        applyV4State(c.state)
-        status.textContent=tr(`Sandbox purchase settled · Receipt ${c.receiptId}`,`تم تأكيد الشراء التجريبي · إيصال ${c.receiptId}`)
-      },'z-primary',tr('Confirm Sandbox Purchase','تأكيد الشراء التجريبي'))
-      applyV4State(res.state)
+        add(walletPreviewBox,'p','','',`Preview ${res.preview.previewId} · Total: ${(res.preview.totalMinor/100).toFixed(2)} SAR · Digest: ${res.preview.previewDigest.slice(0,16)}`)
+        button(walletPreviewBox,'xbotWalletConfirmBtn',async()=>{
+          try{
+            const c=await window.ze.run({
+              op:'v4',action:'wallet.confirm',
+              previewId:res.preview.previewId,
+              previewDigest:res.preview.previewDigest,
+              currentBasket:res.basket,
+              triggerSource:'interactive_user'
+            })
+            if(!c.ok){status.textContent=tr(`Confirm rejected: ${c.reason}`,`تم رفض التأكيد: ${c.reason}`);return}
+            walletPreviewBox.replaceChildren()
+            applyV4State(c.state)
+            status.textContent=tr(`Sandbox purchase settled · Receipt ${c.receiptId}`,`تم تأكيد الشراء التجريبي · إيصال ${c.receiptId}`)
+          }catch(err){status.textContent=err?.message||'ERROR'}
+        },'z-primary',tr('Confirm Sandbox Purchase','تأكيد الشراء التجريبي'))
+        applyV4State(res.state)
+      }catch(err){status.textContent=err?.message||'ERROR'}
     },'z-primary',tr('Preview Sandbox Basket','معاينة السلة التجريبية'))
     const walletTxnsBox=add(walletSec,'div','xbotWalletTxns','xbot-list')
 
@@ -652,49 +764,89 @@
       if(st.councils?.length&&!councilResult.childElementCount)renderCouncilResult(st.councils[0])
 
       // Group rooms
+      roomSelect.replaceChildren()
+      for(const r of st.rooms||[]){
+        roomSelect.add(new Option(`${r.title} (${r.seats.length})`,r.roomId))
+      }
       if(!activeRoomId&&st.rooms?.length)activeRoomId=st.rooms[0].roomId
+      if(activeRoomId)roomSelect.value=activeRoomId
       const activeRoom=(st.rooms||[]).find(r=>r.roomId===activeRoomId)
       roomSeatsList.replaceChildren()
       roomTranscript.replaceChildren()
       if(activeRoom){
         add(roomSeatsList,'strong','','',`${activeRoom.title} (rev ${activeRoom.revision})`)
+        const allBots=(getState()?.bots||[]).filter(b=>!b.disabled)
         for(const s of activeRoom.seats){
           const row=add(roomSeatsList,'div','','z-row')
-          add(row,'span','','',`@${s.name} · ${s.model||'unassigned'} · ${s.paused?tr('Paused','متوقف'):tr('Active','نشط')}`)
+          add(row,'span','','',`@${s.name} · ${s.model||tr('unassigned','غير معيّن')} · ${s.paused?tr('Paused','متوقف'):tr('Active','نشط')}`)
           button(row,'',async()=>{
-            const res=await window.ze.run({op:'v4',action:'room.pauseSeat',roomId:activeRoom.roomId,botId:s.botId,paused:!s.paused})
-            applyV4State(res.state)
+            try{
+              const res=await window.ze.run({op:'v4',action:'room.pauseSeat',roomId:activeRoom.roomId,botId:s.botId,paused:!s.paused})
+              applyV4State(res.state)
+            }catch(err){status.textContent=err?.message||'ERROR'}
           },'',s.paused?tr('Resume','استئناف'):tr('Pause','إيقاف مؤقت'))
+          const alt=allBots.find(b=>!activeRoom.seats.some(x=>x.botId===b.id))
+          if(alt){
+            button(row,'',async()=>{
+              try{
+                const res=await window.ze.run({
+                  op:'v4',action:'room.replaceSeat',roomId:activeRoom.roomId,oldBotId:s.botId,
+                  newSeat:{botId:alt.id,name:alt.name,provider:alt.provider,model:alt.model,instructions:alt.instructions||''}
+                })
+                applyV4State(res.state)
+                status.textContent=tr(`Replaced @${s.name} with @${alt.name} (starts fresh from turn ${res.room.messages.length}).`,`تم استبدال @${s.name} بـ @${alt.name}.`)
+              }catch(err){status.textContent=err?.message||'ERROR'}
+            },'',tr(`Replace → ${alt.name}`,`استبدال ← ${alt.name}`))
+          }
         }
         for(const m of activeRoom.messages){
           add(roomTranscript,'article','',m.visibility==='private-side'?'xbot-private-msg':'',`[${m.visibility}] ${m.senderName}${m.model?' ('+m.model+')':''}: ${m.text}`)
         }
+      }else{
+        add(roomSeatsList,'small','','',tr('No persistent groups yet. Create one above.','لا توجد مجموعات دائمة بعد.'))
       }
 
       // Connections
       connectionsList.replaceChildren()
+      if(!(st.connections||[]).length){
+        add(connectionsList,'small','','',tr('No active connections yet.','لا توجد اتصالات نشطة بعد.'))
+      }
       for(const c of st.connections||[]){
         const row=add(connectionsList,'div','','z-row')
         add(row,'span','','',`${c.serviceId} · ${c.accountLabel} · ${c.status} · [${c.providerKind}]`)
         if(c.status==='active'){
           button(row,'',async()=>{
-            const r=await window.ze.run({op:'v4',action:'connect.revoke',connectionId:c.connectionId})
-            applyV4State(r.state)
-            status.textContent=tr(`Revoked connection ${c.serviceId}.`,`تم إلغاء الاتصال.`)
+            try{
+              const r=await window.ze.run({op:'v4',action:'connect.testRead',connectionId:c.connectionId})
+              status.textContent=r.ok?tr(`Read verified (${(r.data?.items||[]).length} item(s)).`,`تم التحقق من القراءة (${(r.data?.items||[]).length}).`):tr(`Connection read status: ${r.error}`,`حالة القراءة: ${r.error}`)
+              if(r.state)applyV4State(r.state)
+            }catch(err){status.textContent=err?.message||'ERROR'}
+          },'',tr('Test Read','اختبار القراءة'))
+          button(row,'',async()=>{
+            try{
+              const r=await window.ze.run({op:'v4',action:'connect.revoke',connectionId:c.connectionId})
+              applyV4State(r.state)
+              status.textContent=tr(`Revoked connection ${c.serviceId}.`,`تم إلغاء الاتصال.`)
+            }catch(err){status.textContent=err?.message||'ERROR'}
           },'z-danger',tr('Revoke','إلغاء الربط'))
         }
       }
 
       // Research sources & reports
+      researchExcludeSelect.replaceChildren(new Option(tr('Keep all sources','إبقاء جميع المصادر'),''))
       researchSourcesBox.replaceChildren()
       add(researchSourcesBox,'strong','','',tr(`Captured Sources (${(st.researchSources||[]).length})`,`المصادر الملتقطة (${(st.researchSources||[]).length})`))
       for(const s of (st.researchSources||[]).slice(0,8)){
-        add(researchSourcesBox,'small','','',`${s.title} (${s.urlOrPath}) · sha256:${s.contentDigest.slice(0,12)}`)
+        add(researchSourcesBox,'small','','',`[${s.audienceScope}] ${s.title} (${s.urlOrPath}) · sha256:${s.contentDigest.slice(0,12)}`)
+        researchExcludeSelect.add(new Option(`${s.title} (${s.sourceId})`,s.sourceId))
       }
       researchReportsBox.replaceChildren()
+      if(!(st.researchReports||[]).length){
+        add(researchReportsBox,'small','','',tr('No research reports generated yet.','لم يتم إنشاء تقارير بحث بعد.'))
+      }
       for(const r of (st.researchReports||[]).slice(0,3)){
         const card=add(researchReportsBox,'article')
-        add(card,'strong','','',`${r.question} · Scope: ${r.scopeText}`)
+        add(card,'strong','','',`${r.question} · ${tr('Scope','النطاق')}: ${r.scopeText}`)
         add(card,'p','','',r.synthesis)
         for(const cl of r.claims||[]){
           add(card,'small','','',`${cl.citationTag} [${cl.status}] ${cl.sourceTitle} (sha256:${cl.contentDigest.slice(0,10)}): "${cl.quote.slice(0,120)}"`)
@@ -707,13 +859,18 @@
         if(d.status==='active')schedDevice.add(new Option(d.label,d.deviceId))
       }
       schedulesList.replaceChildren()
+      if(!(st.schedules||[]).length){
+        add(schedulesList,'small','','',tr('No scheduled assignments yet.','لا توجد مهام مجدولة بعد.'))
+      }
       for(const s of st.schedules||[]){
         const card=add(schedulesList,'article')
-        add(card,'strong','','',`${s.title} · ${s.enabled?tr('ARMED','مفعّلة'):tr('DISABLED','معطّلة')} · Target: ${s.targetDeviceId} · Status: ${s.lastStatus}`)
+        add(card,'strong','','',`${s.title} · ${s.enabled?tr('ARMED','مفعّلة'):tr('DISABLED','معطّلة')} · ${tr('Target','الهدف')}: ${s.targetDeviceId} · ${tr('Status','الحالة')}: ${s.lastStatus}`)
         const actRow=add(card,'div','','z-row')
         button(actRow,'',async()=>{
-          const r=await window.ze.run({op:'v4',action:'autopilot.enable',scheduleId:s.scheduleId,enabled:!s.enabled,runImmediately:!s.enabled})
-          applyV4State(r.state)
+          try{
+            const r=await window.ze.run({op:'v4',action:'autopilot.enable',scheduleId:s.scheduleId,enabled:!s.enabled,runImmediately:!s.enabled})
+            applyV4State(r.state)
+          }catch(err){status.textContent=err?.message||'ERROR'}
         },s.enabled?'z-danger':'z-primary',s.enabled?tr('Disable','تعطيل'):tr('Enable Explicitly','تفعيل صريح'))
         for(const run of (s.runs||[]).slice(0,3)){
           add(card,'small','','',`${run.status} · ${run.summary}`)
@@ -723,12 +880,33 @@
       // Privacy facts
       memToggle.checked=Boolean(st.memoryInReplies)
       memList.replaceChildren()
+      if(!(st.privacyFacts||[]).length){
+        add(memList,'small','','',tr('No personal memories stored yet.','لا توجد ذكريات شخصية محفوظة بعد.'))
+      }
       for(const f of st.privacyFacts||[]){
         const row=add(memList,'div','','z-row')
         add(row,'span','','',`[${f.scope}/${f.audience} v${f.version}] ${f.content}`)
         button(row,'',async()=>{
-          const r=await window.ze.run({op:'v4',action:'privacy.eraseFact',factId:f.factId})
-          applyV4State(r.state)
+          const nextText=memFactInput.value.trim()
+          if(!nextText){
+            memFactInput.value=f.content
+            memFactInput.focus()
+            status.textContent=tr('Edit the text in the Memory Fact box above, then click Correct again.','عدّل النص في مربع الذاكرة أعلاه ثم اضغط تصحيح مجددًا.')
+            return
+          }
+          try{
+            const r=await window.ze.run({op:'v4',action:'privacy.correctFact',factId:f.factId,content:nextText})
+            memFactInput.value=''
+            applyV4State(r.state)
+            status.textContent=tr(`Corrected memory to v${r.version}.`,`تم تصحيح الذاكرة إلى النسخة ${r.version}.`)
+          }catch(err){status.textContent=tr('Correction failed: ','تعذّر التصحيح: ')+(err?.message||'ERROR')}
+        },'',tr('Correct','تصحيح'))
+        button(row,'',async()=>{
+          try{
+            const r=await window.ze.run({op:'v4',action:'privacy.eraseFact',factId:f.factId})
+            applyV4State(r.state)
+            status.textContent=tr('Erased memory and recorded owner tombstone.','تم مسح الذاكرة وتسجيل شاهد الحذف.')
+          }catch(err){status.textContent=err?.message||'ERROR'}
         },'z-danger',tr('Erase','مسح'))
       }
 
@@ -736,16 +914,20 @@
       devList.replaceChildren()
       for(const d of st.devices||[]){
         const card=add(devList,'article')
-        add(card,'strong','','',`${d.label} · ${d.platform} · ${d.simulated?'SIMULATION':'LOCAL HOST'} · ${d.status} · ${d.awake?'Awake':'Asleep'}`)
+        add(card,'strong','','',`${d.label} · ${d.platform} · ${d.simulated?tr('SIMULATION','محاكاة'):tr('LOCAL HOST','الجهاز المحلي')} · ${d.status} · ${d.awake?tr('Awake','نشط'):tr('Asleep','نائم')}`)
         const acts=add(card,'div','','z-row')
         if(d.status==='active'){
           button(acts,'',async()=>{
-            const r=await window.ze.run({op:'v4',action:'devices.consent',deviceId:d.deviceId,consented:!d.consented})
-            applyV4State(r.state)
+            try{
+              const r=await window.ze.run({op:'v4',action:'devices.consent',deviceId:d.deviceId,consented:!d.consented})
+              applyV4State(r.state)
+            }catch(err){status.textContent=err?.message||'ERROR'}
           },d.consented?'z-primary':'',d.consented?tr('Consent Granted','الإذن ممنوح'):tr('Grant Consent','منح الإذن'))
           button(acts,'',async()=>{
-            const r=await window.ze.run({op:'v4',action:'devices.setAwake',deviceId:d.deviceId,awake:!d.awake})
-            applyV4State(r.state)
+            try{
+              const r=await window.ze.run({op:'v4',action:'devices.setAwake',deviceId:d.deviceId,awake:!d.awake})
+              applyV4State(r.state)
+            }catch(err){status.textContent=err?.message||'ERROR'}
           },'',d.awake?tr('Mark Asleep','تعيين كنائم'):tr('Mark Awake','تعيين كنشط'))
           button(acts,'',async()=>{
             try{
@@ -756,8 +938,10 @@
           },'',tr('Assign Check','تعيين فحص'))
           if(d.simulated){
             button(acts,'',async()=>{
-              const r=await window.ze.run({op:'v4',action:'devices.revoke',deviceId:d.deviceId})
-              applyV4State(r.state)
+              try{
+                const r=await window.ze.run({op:'v4',action:'devices.revoke',deviceId:d.deviceId})
+                applyV4State(r.state)
+              }catch(err){status.textContent=err?.message||'ERROR'}
             },'z-danger',tr('Revoke','إلغاء'))
           }
         }
@@ -770,21 +954,23 @@
       // Build sessions
       buildList.replaceChildren()
       for(const b of (st.buildSessions||[]).slice(0,5)){
-        add(buildList,'small','','',`${b.handoffId} · ${b.mode} · ${b.requestText} · ${b.result?.verification?.reason||(b.result?.verification?.ok?'Verified':'Quarantined')}`)
+        add(buildList,'small','','',`${b.handoffId} · ${b.mode} · ${b.requestText} · ${b.result?.verification?.reason||(b.result?.verification?.ok?tr('Verified','موثّق'):tr('Quarantined','معزول'))}`)
       }
 
       // Wallet transactions
       walletTxnsBox.replaceChildren()
       for(const c of st.walletCards||[]){
-        add(walletTxnsBox,'small','','',`${c.maskedLabel} · Spent: ${(c.spentDailyMinor/100).toFixed(2)} / ${(c.dailyMinorCap/100).toFixed(2)} ${c.currency}`)
+        add(walletTxnsBox,'small','','',`${c.maskedLabel} · ${tr('Spent','المصروف')}: ${(c.spentDailyMinor/100).toFixed(2)} / ${(c.dailyMinorCap/100).toFixed(2)} ${c.currency}`)
       }
       for(const t of (st.walletTxns||[]).slice(0,6)){
         const row=add(walletTxnsBox,'div','','z-row')
         add(row,'span','','',`${t.merchantRef} · ${(t.totalMinor/100).toFixed(2)} ${t.currency} · ${t.status} · ${t.receiptId||t.previewId}`)
         if(t.status==='settled'){
           button(row,'',async()=>{
-            const r=await window.ze.run({op:'v4',action:'wallet.void',txnId:t.txnId})
-            if(r.ok)applyV4State(r.state)
+            try{
+              const r=await window.ze.run({op:'v4',action:'wallet.void',txnId:t.txnId})
+              if(r.ok)applyV4State(r.state)
+            }catch(err){status.textContent=err?.message||'ERROR'}
           },'',tr('Refund / Reconcile','استرداد'))
         }
       }
@@ -799,6 +985,16 @@
     async function refreshAll(){
       try{browserState=await window.ze.run({op:'xbrowser',action:'list'})}catch{ /* ignore */ }
       await refreshV4()
+    }
+
+    // Subscribe to live XBrowser & V4 push updates while the workspace dialog is open.
+    const unlisten=typeof window.ze?.listen==='function'?window.ze.listen(ev=>{
+      if(!section.isConnected){unlisten();return}
+      if(ev?.xbrowser){browserState=ev.xbrowser;renderBrowser()}
+      else if(ev?.v4State){applyV4State(ev.v4State)}
+    }):null
+    if(dialog&&unlisten){
+      dialog.addEventListener('close',()=>unlisten(),{once:true})
     }
 
     selectTab('browser')

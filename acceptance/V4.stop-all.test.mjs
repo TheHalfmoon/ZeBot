@@ -46,7 +46,8 @@ test('Finding 1: authoritative Stop All cancels eligible ops, preserves unknown 
   assert.equal(sched.schedule.enabled, false)
   runtime.run({op: 'v4', action: 'autopilot.enable', scheduleId: sched.schedule.scheduleId, enabled: true})
 
-  // Enroll a permitted device operation
+  // Enroll a permitted device operation (explicit consent required)
+  runtime.run({op: 'v4', action: 'devices.consent', deviceId: 'local-host', consented: true})
   const devTask = runtime.run({
     op: 'v4',
     action: 'devices.assign',

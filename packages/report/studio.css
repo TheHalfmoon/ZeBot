@@ -43,7 +43,7 @@
   #chatBar{padding-inline:6px}
 }
 
-#chatDevices{grid-column:1/-1}
+/* #studioLinks now holds 4 buttons (Teams, Memory, Device simulator, XBot V4) in a balanced 2x2 grid */
 #deviceList article{border:1px solid var(--line);padding:16px;border-radius:14px;margin-block:10px}
 #deviceList .z-row{gap:8px;margin-block:10px;flex-wrap:wrap}
 #deviceList .z-row span{flex:1;min-width:105px}
@@ -109,3 +109,4 @@
 .xbot-list article{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:4px}
 .xbot-private-msg{border-inline-start:3px solid var(--accent);background:var(--wash)}
 #chatStopAll{border:1px solid var(--danger, #b91c1c);color:var(--danger, #b91c1c);font-weight:600;padding:4px 10px;border-radius:10px;font-size:13px}
+#chatStopAll:hover:enabled{background:var(--wash);border-color:var(--danger, #b91c1c)}

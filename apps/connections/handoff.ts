@@ -153,9 +153,15 @@ export function openV4ConnectionHandoff(owner: V4OwnerExtension, options?: {now?
     return createHash('sha256').update(value).digest('hex')
   }
 
+  // Strictly ephemeral in-memory map of pendingId -> raw PKCE verifier.
+  // Never written to SQLite (v4_pending_connections or v4_idempotency).
+  const ephemeralVerifiers = new Map<string, string>()
+
   function begin(input: BeginConnectionInput) {
     const state = owner.state()
-    return owner.executeMutation(
+    const ephemeralPkceVerifier = randomBytes(24).toString('base64url')
+    const pkceDigest = sha256(ephemeralPkceVerifier)
+    const result = owner.executeMutation(
       {
         requestId: input.requestId,
         workspaceId: owner.workspaceId,
@@ -177,8 +183,7 @@ export function openV4ConnectionHandoff(owner: V4OwnerExtension, options?: {now?
         }
         const pendingId = `pend-${randomUUID().slice(0, 12)}`
         const stateNonce = randomBytes(16).toString('hex')
-        const pkceVerifier = randomBytes(24).toString('base64url')
-        const pkceDigest = sha256(pkceVerifier)
+        ephemeralVerifiers.set(pendingId, ephemeralPkceVerifier)
 
         db.prepare(
           `INSERT INTO v4_pending_connections(
@@ -213,7 +218,7 @@ export function openV4ConnectionHandoff(owner: V4OwnerExtension, options?: {now?
           data: {
             pendingId,
             stateNonce,
-            pkceVerifier,
+            pkceDigest,
             serviceId: input.serviceId,
             requestedScopes: [...input.scopeIds],
             officialHandoffUrl: `https://auth.${input.serviceId}.example/oauth2/authorize?state=${stateNonce}&code_challenge=${pkceDigest.slice(0, 16)}`,
@@ -221,6 +226,17 @@ export function openV4ConnectionHandoff(owner: V4OwnerExtension, options?: {now?
         }
       },
     )
+    if (result.ok && result.data && typeof result.data === 'object') {
+      const data = result.data as Record<string, unknown>
+      return {
+        ...result,
+        data: {
+          ...data,
+          pkceVerifier: ephemeralVerifiers.get(String(data.pendingId ?? '')) ?? '',
+        },
+      }
+    }
+    return result
   }
 
   function complete(input: CompleteConnectionInput) {

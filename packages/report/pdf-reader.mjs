@@ -114,7 +114,7 @@ export function extractPdfText(buffer) {
     const isFlate = /\/FlateDecode\b/.test(dict)
     let content = ''
     try {
-      const decoded = isFlate ? inflateSync(rawSlice) : rawSlice
+      const decoded = isFlate ? inflateSync(rawSlice, {maxOutputLength: MAX_PDF_BYTES * 2}) : rawSlice
       content = decoded.toString('utf8')
     } catch {
       try {

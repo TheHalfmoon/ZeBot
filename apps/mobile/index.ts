@@ -551,6 +551,7 @@ export interface MobileChatMessage {
   content: string
   model?: string
   interrupted?: boolean
+  isError?: boolean
   attachments?: MobileAttachment[]
   createdAt: number
 }
@@ -635,16 +636,32 @@ export function createIndependentMobileAssistant(
     return state()
   }
 
+  function validateEndpointUrl(raw: string): string {
+    const cleaned = raw.trim().replace(/\/+$/, '')
+    if (!/^https?:\/\/[a-zA-Z0-9._:\-[\]]+(?:\/[^\s]*)?$/.test(cleaned)) {
+      throw Error('Invalid local or remote model endpoint URL')
+    }
+    try {
+      const parsed = new URL(cleaned)
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        throw Error('Endpoint must use http or https')
+      }
+      if (parsed.username || parsed.password) {
+        throw Error('Endpoint URL must not embed credentials')
+      }
+      return cleaned
+    } catch {
+      throw Error('Invalid local or remote model endpoint URL')
+    }
+  }
+
   function configureRoute(input: {endpoint?: string; model?: string}): MobileAssistantState {
     const endpoint = typeof input.endpoint === 'string' && input.endpoint.trim()
-      ? input.endpoint.trim().replace(/\/+$/, '')
+      ? validateEndpointUrl(input.endpoint)
       : current.endpoint
     const model = typeof input.model === 'string' && input.model.trim()
       ? input.model.trim()
       : current.model
-    if (!/^https?:\/\/[a-zA-Z0-9._:\-[\]]+(?:\/[^\s]*)?$/.test(endpoint)) {
-      throw Error('Invalid local or remote model endpoint URL')
-    }
     current = {
       ...current,
       endpoint,
@@ -661,12 +678,13 @@ export function createIndependentMobileAssistant(
     const name = input.name.trim().slice(0, 64)
     const instructions = input.instructions.trim().slice(0, 2000)
     if (!name || !instructions) throw Error('Agent name and instructions are required')
+    const endpoint = validateEndpointUrl(input.endpoint || current.endpoint)
     const agent: MobileAgentProfile = {
       id: `agent-${clock()}-${current.agents.length + 1}`,
       name,
       instructions,
       model: (input.model || current.model).trim(),
-      endpoint: (input.endpoint || current.endpoint).trim().replace(/\/+$/, ''),
+      endpoint,
       language: input.language === 'ar' ? 'ar' : 'en',
     }
     current = {
@@ -705,7 +723,12 @@ export function createIndependentMobileAssistant(
   }
 
   async function discoverModels(endpointOverride?: string): Promise<{online: boolean; endpoint: string; models: string[]; error?: string}> {
-    const ep = (endpointOverride || current.endpoint).trim().replace(/\/+$/, '')
+    let ep: string
+    try {
+      ep = validateEndpointUrl(endpointOverride || current.endpoint)
+    } catch (err) {
+      return {online: false, endpoint: String(endpointOverride || current.endpoint), models: [], error: err instanceof Error ? err.message : 'Invalid endpoint URL'}
+    }
     try {
       const res = await fetchFn(`${ep}/api/tags`, {method: 'GET'})
       if (!res.ok) return {online: false, endpoint: ep, models: [], error: `HTTP ${res.status}`}
@@ -727,6 +750,9 @@ export function createIndependentMobileAssistant(
   async function sendMessage(text: string): Promise<{ok: boolean; reply?: MobileChatMessage; error?: string; state: MobileAssistantState}> {
     const prompt = text.trim()
     if (!prompt) return {ok: false, error: 'Empty message', state: state()}
+    if (activeAbort) {
+      return {ok: false, error: 'Generation already in progress; stop or wait before sending again.', state: state()}
+    }
     const agent = current.agents.find((a) => a.id === current.activeAgentId) ?? current.agents[0]!
     const attached = current.attachments.map((a) => ({...a}))
     const userMsg: MobileChatMessage = {
@@ -744,7 +770,7 @@ export function createIndependentMobileAssistant(
       ? '\n\nAttached local documents:\n' + attached.map((a) => `[${a.name}]\n${a.excerpt}`).join('\n---\n')
       : ''
     const history = current.messages
-      .filter((m) => m.agentId === agent.id && !m.interrupted)
+      .filter((m) => m.agentId === agent.id && !m.interrupted && !m.isError)
       .slice(-8)
       .map((m) => ({role: m.role, content: m.content}))
     const payloadMessages = [
@@ -791,6 +817,7 @@ export function createIndependentMobileAssistant(
         content: msg,
         model: agent.model,
         interrupted: aborted,
+        isError: !aborted,
         createdAt: clock(),
       }
       current = {...current, messages: [...current.messages, assistantMsg]}
