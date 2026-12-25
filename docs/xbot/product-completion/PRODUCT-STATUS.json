@@ -1,0 +1,675 @@
+{
+  "schemaVersion": "xbot.product.status.v1",
+  "repository": "https://github.com/TheHalfmoon/ZeBot",
+  "branch": "astra/xbot-v4-product-completion",
+  "snapshots": [
+    {
+      "recordedAt": "2026-12-25T22:11:54.587Z",
+      "commit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "stateCounts": {
+        "UNIT_TESTED": 24,
+        "PACKAGED": 14,
+        "PLANNED": 5,
+        "PARTIALLY_INTEGRATED": 2,
+        "BLOCKED": 6,
+        "SYNTHETIC_ONLY": 18
+      },
+      "runtimeSignals": {
+        "hasRealStopAll": false,
+        "hasRealXBrowser": false,
+        "hasV4Runtime": false,
+        "hasRealMobileChat": false,
+        "verifiedJourneys": []
+      }
+    }
+  ],
+  "latest": {
+    "recordedAt": "2026-12-25T22:11:54.587Z",
+    "commit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+    "branch": "astra/xbot-v4-product-completion",
+    "totals": {
+      "workOrders": 69,
+      "acceptanceScenarios": 547,
+      "requirementLinks": 2266,
+      "historicalCoverageRecords": 10596
+    },
+    "runtimeSignals": {
+      "hasRealStopAll": false,
+      "hasRealXBrowser": false,
+      "hasV4Runtime": false,
+      "hasRealMobileChat": false,
+      "verifiedJourneys": []
+    },
+    "stateCounts": {
+      "UNIT_TESTED": 24,
+      "PACKAGED": 14,
+      "PLANNED": 5,
+      "PARTIALLY_INTEGRATED": 2,
+      "BLOCKED": 6,
+      "SYNTHETIC_ONLY": 18
+    },
+    "orders": {
+      "W01": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W02": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W03": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W04": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W05": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W06": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W11": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W12": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W13": {
+        "state": "PLANNED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": ""
+      },
+      "W19": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W46": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W07": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W08": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W20": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W32": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W09": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W30": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W42": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W10": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W14": {
+        "state": "PLANNED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": ""
+      },
+      "W18": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W22": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W31": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W35": {
+        "state": "PARTIALLY_INTEGRATED",
+        "priorLedgerState": "verified-fixture-pending-external",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": true,
+        "uiConnected": false,
+        "reason": "External hardware/service qualification prerequisite pending (devices)."
+      },
+      "W15": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W16": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W17": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W23": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W25": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W33": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W40": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W41": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W21": {
+        "state": "BLOCKED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "External hardware/service qualification prerequisite pending (devices)."
+      },
+      "W24": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W26": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W34": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W36": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W37": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W39": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W38": {
+        "state": "PACKAGED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": true,
+        "uiConnected": true,
+        "reason": "Integrated into runtime worker/UI and included in packaged build; awaiting packaged E2E journey verification."
+      },
+      "W43": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W45": {
+        "state": "UNIT_TESTED",
+        "priorLedgerState": "preserved-baseline",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Verified by unit/synthetic acceptance tests; standalone or library/CLI surface."
+      },
+      "W44": {
+        "state": "BLOCKED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "External hardware/service qualification prerequisite pending (experience)."
+      },
+      "W27": {
+        "state": "BLOCKED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "External hardware/service qualification prerequisite pending (experience)."
+      },
+      "W28": {
+        "state": "BLOCKED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "External hardware/service qualification prerequisite pending (benchmark)."
+      },
+      "W29": {
+        "state": "BLOCKED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Release readiness conjunction blocked on external physical/hosted/legal/commercial gates (W02 Gate B/C, W04-R10, W05-R12, physical mobile/device qualification)."
+      },
+      "S01": {
+        "state": "PLANNED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": ""
+      },
+      "S02": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-fixture-pending-external",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "External hardware/service qualification prerequisite pending (connections)."
+      },
+      "S03": {
+        "state": "PLANNED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": ""
+      },
+      "S04": {
+        "state": "PLANNED",
+        "priorLedgerState": "blocked-external",
+        "sourcePresent": false,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": ""
+      },
+      "X01": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X02": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X03": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X04": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X05": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X06": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X07": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X08": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X09": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X10": {
+        "state": "PARTIALLY_INTEGRATED",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": true,
+        "uiConnected": false,
+        "reason": "Imported by runtime module; not yet verified end-to-end in packaged build."
+      },
+      "X11": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X12": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X13": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X14": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X15": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X16": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": false,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X17": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X18": {
+        "state": "SYNTHETIC_ONLY",
+        "priorLedgerState": "verified-v4-synthetic",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+      },
+      "X19": {
+        "state": "BLOCKED",
+        "priorLedgerState": "preparatory-harness-verified-blocked-external",
+        "sourcePresent": true,
+        "inPackage": true,
+        "runtimeReachable": false,
+        "uiConnected": false,
+        "reason": "Release readiness conjunction blocked on external physical/hosted/legal/commercial gates (W02 Gate B/C, W04-R10, W05-R12, physical mobile/device qualification)."
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+control_id,file,capability,ipc_or_handler,backend_execution_path,persistence,status
+#xbotStopAll,packages/report/browser.js,Emergency Stop All,NONE (status.textContent only),UNCONNECTED,NONE,DEFECT_DISPLAY_ONLY
+#xbotModes,packages/report/browser.js,6 Execution Modes (Quick/Smart/Team/Council/Deep Research/Autopilot),NONE (static <span>),UNCONNECTED,NONE,DEFECT_DISPLAY_ONLY
+#xbotBrowserPartitions,packages/report/browser.js,XBrowser Partition Switcher & Tabs (Personal/Work/Private),NONE (static <span>),UNCONNECTED,NONE,DEFECT_DISPLAY_ONLY
+#xbotAgentStudio,packages/report/browser.js,NL Agent Studio (Draft -> Edit -> Model -> Activate),NONE,UNCONNECTED,NONE,MISSING
+#xbotCouncilPanel,packages/report/browser.js,Multi-Provider Council Launcher & Dissent Board,NONE,UNCONNECTED,NONE,MISSING
+#xbotGroupPanel,packages/report/browser.js,Persistent Group Chat (@mention / Pause / Replace),NONE,UNCONNECTED,NONE,MISSING
+#xbotConnectPanel,packages/report/browser.js,Conversational Account Connect & Official Handoff,NONE,UNCONNECTED,NONE,MISSING
+#xbotResearchPanel,packages/report/browser.js,Deep Research Cited Report & Scope Editor,NONE,UNCONNECTED,NONE,MISSING
+#xbotAutopilotPanel,packages/report/browser.js,Autopilot Schedule Creator & Armed Runner,NONE,UNCONNECTED,NONE,MISSING
+#chatVoice,packages/report/chat.js,Voice Capture (STT) & Spoken Response (TTS) + Interrupt,"window.ze.run({op:""dictation"",...})",chat-host.cjs -> dictation.cjs -> dictation.ps1,Session transcript + amendment state,ACTIVE_INTERACTIVE
+#chatMemory,packages/report/studio.js,Personal Memory & Privacy Center,"window.ze.run({op:""memory"",...})",chat-worker.mjs -> openDesktopMemories + privacy-center,facts.sqlite (DPAPI) + xbot-v4.sqlite,ACTIVE_INTERACTIVE
+#chatDocuments,packages/report/documents.js,Files & Documents (PDF/TXT/MD/CSV/JSON/XML),window.ze.documents() + api.run,worker.mjs -> documents.mjs + pdf-reader.mjs,conversations.sqlite review & export,ACTIVE_INTERACTIVE
+#chatDevices,packages/report/studio.js,Device Center (Local Host + Simulation Peers),"window.ze.run({op:""devices"",...})",chat-worker.mjs -> v4-runtime.mjs + SimulatedDevices,xbot-v4.sqlite v4_devices,ACTIVE_INTERACTIVE
+#xbotBuildPanel,packages/report/browser.js,Zain Build Versioned Handoff,NONE,UNCONNECTED,NONE,MISSING
+#xbotWalletPanel,packages/report/browser.js,Wallet Sandbox (Tokenized Cards / Caps / Receipts),NONE,UNCONNECTED,NONE,MISSING
+#chatSend,packages/report/chat.js,Real AI Chat Send & Streaming,"window.ze.run({op:""start""})",chat-worker.mjs -> controller.mjs -> local.mjs (Ollama 11434/11435),conversations.sqlite,ACTIVE_INTERACTIVE
+#chatStop,packages/report/chat.js,Interrupt Active Generation,"window.ze.run({op:""stop""})",chat-worker.mjs -> controller.mjs AbortController,conversations.sqlite (interrupted=1),ACTIVE_INTERACTIVE
+Mobile App.tsx,apps/mobile/App.tsx,"Independent Mobile Chat, Agents & Model Selection",Local SAR invoice calculator only,apps/mobile/index.ts (SAR only),Expo SQLite (zebot.sqlite),DEFECT_SAR_ONLY

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "xbot.reopened.orders.v1",
+  "baselineAuditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+  "entries": [
+    {
+      "orderId": "W35",
+      "title": "Independent mobile application and optional pairing",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-fixture-pending-external",
+      "actualBaselineState": "PARTIALLY_INTEGRATED",
+      "defectReason": "External hardware/service qualification prerequisite pending (devices)."
+    },
+    {
+      "orderId": "S02",
+      "title": "Organization connectors, interactive apps and private deployment controls",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-fixture-pending-external",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "External hardware/service qualification prerequisite pending (connections)."
+    },
+    {
+      "orderId": "X01",
+      "title": "Independent AI connections",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X02",
+      "title": "Model discovery and entitlement",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X03",
+      "title": "Mixed-route inference",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X04",
+      "title": "Discussion and adversarial Council",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X05",
+      "title": "Account return to task",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X06",
+      "title": "First-party browser workspace",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X07",
+      "title": "Tab delegation and human control",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X08",
+      "title": "Traceable research and creative workspace",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X09",
+      "title": "Multi-device assignment board",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X10",
+      "title": "Independent phone model client",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "PARTIALLY_INTEGRATED",
+      "defectReason": "Imported by runtime module; not yet verified end-to-end in packaged build."
+    },
+    {
+      "orderId": "X11",
+      "title": "Scheduled work and private briefing",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X12",
+      "title": "Voice correction",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X13",
+      "title": "Protected knowledge and export",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X14",
+      "title": "Wallet review surface",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X15",
+      "title": "Build and skill approvals",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X16",
+      "title": "Identity migration rehearsal",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X17",
+      "title": "Natural language agent setup",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    },
+    {
+      "orderId": "X18",
+      "title": "Connector operations and portable packs",
+      "reopenedAt": "2026-12-25T22:11:54.587Z",
+      "auditedCommit": "8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9",
+      "previousClaimedStatus": "verified-v4-synthetic",
+      "actualBaselineState": "SYNTHETIC_ONLY",
+      "defectReason": "Source and acceptance test exist, but NOT imported by chat-worker.mjs / chat-host.cjs / live UI."
+    }
+  ]
+}

@@ -2,7 +2,7 @@ name: ZeBot engineering gates
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'astra/**']
 permissions:
   contents: read
 jobs:
