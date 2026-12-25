@@ -61,7 +61,7 @@ const transferLimit=4*1024*1024
 function portable(input){
   const exact=(row,keys)=>row&&typeof row==='object'&&!Array.isArray(row)&&
     Object.keys(row).every(key=>keys.includes(key))
-  if(!exact(input,['format','title','draft','turns'])||input.format!=='ZeBot.chat.v1'||
+  if(!exact(input,['format','title','draft','turns'])||!['ZeBot.chat.v1','XBot.chat.v1'].includes(input.format)||
      !Array.isArray(input.turns)||input.turns.length>10000)throw Error('Invalid chat')
   const title=text(input.title,200,true)
   const draft=text(input.draft,32768,true)

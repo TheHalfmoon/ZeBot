@@ -2,24 +2,28 @@
 const {app,BrowserWindow,ipcMain,session,dialog}=require('electron')
 const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
-const {mkdirSync,mkdtempSync,rmSync,writeFileSync}=require('node:fs')
+const {existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync}=require('node:fs')
 const {fork}=require('node:child_process')
 const {reportBridge}=require('./bridge.cjs')
+const brandPath=join(__dirname,'../../brand.json')
+const brandConfig=existsSync(brandPath)?JSON.parse(readFileSync(brandPath,'utf8')):{brand:'ZeBot',title:'ZeBot',appDataDir:'ZeBot'}
+const isXBot=brandConfig.brand==='XBot'
 const smoke=process.argv.includes('--smoke')
 const chatSmoke=process.argv.includes('--chat-smoke')
+const v4Smoke=process.argv.includes('--v4-smoke')
 const phase=process.argv.includes('--local-modes')?'local-modes':process.argv.includes('--role-draft')?'role-draft':process.argv.includes('--accounts')?'accounts':process.argv.includes('--task-save')?'task-save':process.argv.includes('--task-resume')?'task-resume':
   process.argv.includes('--actions')?'actions':process.argv.includes('--history')?'history':process.argv.includes('--document-pause')?'document-pause':
   process.argv.includes('--document-resume')?'document-resume':
   process.argv.includes('--partial-memory')?'partial-memory':process.argv.includes('--resume')?'resume':process.argv.includes('--deleted')?'deleted':process.argv.includes('--connections')?'connections':process.argv.includes('--reopen')?'reopen':'first'
 const testId=process.env.ZEBOT_CHAT_TEST
-if(chatSmoke&&(!/^[a-f0-9]{32}$/.test(testId)||smoke))throw Error('Isolated chat test profile required')
-const testFolder=chatSmoke?join(app.getPath('temp'),'ze-chat-'+testId):null
+if((chatSmoke||v4Smoke)&&(!/^[a-f0-9]{32}$/.test(testId)||smoke))throw Error('Isolated chat test profile required')
+const testFolder=(chatSmoke||v4Smoke)?join(app.getPath('temp'),'ze-chat-'+testId):null
 const evidence=smoke&&process.env.ZEBOT_REPORT_EVIDENCE
 const start=performance.now()
-const root=chatSmoke?join(testFolder,'profile'):smoke?mkdtempSync(join(app.getPath('temp'),'ze-report-smoke-')):join(app.getPath('appData'),'ZeBot','synthetic-reports')
+const root=(chatSmoke||v4Smoke)?join(testFolder,'profile'):smoke?mkdtempSync(join(app.getPath('temp'),'ze-report-smoke-')):join(app.getPath('appData'),brandConfig.appDataDir||'ZeBot','synthetic-reports')
 mkdirSync(root,{recursive:true,mode:0o700})
 app.setPath('userData',join(root,'view'))
-if(!smoke&&!chatSmoke&&!app.requestSingleInstanceLock())app.exit(0)
+if(!smoke&&!chatSmoke&&!v4Smoke&&!app.requestSingleInstanceLock())app.exit(0)
 app.disableHardwareAcceleration()
 app.commandLine.appendSwitch('disable-background-networking')
 const page=pathToFileURL(join(__dirname,'report.html')).href
@@ -51,13 +55,13 @@ app.whenReady().then(async()=>{
   child.on('message',message=>{rss=Math.max(rss,message.rss);release(message.result)})
   child.on('exit',()=>release(null))
   child.on('error',()=>release(null))
-  window=new BrowserWindow({title:'ZeBot',show:!smoke&&!chatSmoke,width:1080,height:830,minWidth:460,minHeight:560,
+  window=new BrowserWindow({title:brandConfig.title||'ZeBot',show:!smoke&&!chatSmoke&&!v4Smoke,width:1080,height:830,minWidth:460,minHeight:560,
     autoHideMenuBar:true,backgroundColor:'#f5f7f4',webPreferences:{
       // A hidden native window can throttle animation frames to 1 Hz.
       // Only the disposable history probe requests a painting surface.
       offscreen:chatSmoke&&phase==='history',
       preload:join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,
-      webSecurity:true,spellcheck:false,devTools:false,additionalArguments:smoke?['--report-verification']:[],backgroundThrottling:!smoke&&!chatSmoke
+      webSecurity:true,spellcheck:false,devTools:false,additionalArguments:[...(smoke?['--report-verification']:[]),...(isXBot?['--xbot-brand']:[])],backgroundThrottling:!smoke&&!chatSmoke&&!v4Smoke
     }})
   const painted=new Promise(resolve=>window.once('ready-to-show',resolve))
   const ownerReady=Promise.withResolvers()
@@ -68,7 +72,7 @@ app.whenReady().then(async()=>{
   }
   const bridge=reportBridge(view,page)
   let observed
-  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',observe:data=>{observed=data},
+  const closeChat=require('./chat-host.cjs').installChat({ipcMain,view,bridge,root,accountSmoke:chatSmoke&&phase==='accounts',hiddenBrowser:smoke||chatSmoke||v4Smoke,observe:data=>{observed=data},
     watchBlur(stop){
       window.on('blur',stop)
       return ()=>window.off('blur',stop)
@@ -139,6 +143,15 @@ app.whenReady().then(async()=>{
     }catch{return null}finally{busy=false}
   })
   await window.loadURL(page)
+  if(v4Smoke){
+    await Promise.all([painted,ownerReady.promise])
+    const v4Phase=process.argv.find(a=>a.startsWith('--v4-phase='))?.slice(11)||'part1'
+    await require('./v4-smoke.cjs')(view,testFolder,v4Phase,brandConfig)
+    closeChat()
+    if(child.connected)child.disconnect()
+    app.exit(0)
+    return
+  }
   if(chatSmoke){
     await Promise.all([painted,ownerReady.promise])
     await require('./chat-smoke.cjs')(view,testFolder,phase,()=>observed)

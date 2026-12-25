@@ -43,8 +43,8 @@ DEPENDENCIES = [
         'index.ts', 'simulator.ts', 'preview.ts', 'board.ts', 'mobile-pairing.ts', 'package.json', 'README.md')),
     'packages/mcp/session.mjs', 'packages/mcp/desktop.mjs', 'packages/mcp/report-peer.mjs', 'packages/mcp/sources.mjs',
     'packages/mcp/README.md', 'tools/intake/mcp-sdk/source-lock.json',
-    'apps/shell/chat.mjs', 'apps/shell/controller.mjs', 'apps/shell/chat-worker.mjs', 'apps/shell/browser.ts',
-    'apps/connections/handoff.ts', 'apps/connections/organization.ts',
+    'apps/shell/chat.mjs', 'apps/shell/controller.mjs', 'apps/shell/chat-worker.mjs', 'apps/shell/v4-runtime.mjs', 'apps/shell/browser.ts',
+    'apps/connections/handoff.ts', 'apps/connections/organization.ts', 'apps/connections/local-oauth-fixture.mjs',
     'packages/providers/routes.ts', 'packages/providers/probe.ts', 'packages/providers/stream.ts',
     'packages/fencing/anchor.ts',
     *('packages/memory/' + name for name in (
@@ -58,8 +58,8 @@ DEPENDENCIES = [
     'packages/report/calculate.js', 'packages/report/verify.js', 'packages/teams/messages.mjs',
     'packages/report/studio.css', 'packages/report/studio.js', 'packages/report/browser.js', 'packages/report/documents.js',
     'packages/release/v4-readiness.ts',
-    'packages/report/documents.mjs', 'packages/report/extensions.cjs',
-    'packages/teams/local.mjs', 'packages/report/chat-host.cjs', 'packages/report/transfer.cjs', 'packages/report/chat-smoke.cjs',
+    'packages/report/documents.mjs', 'packages/report/pdf-reader.mjs', 'packages/report/extensions.cjs',
+    'packages/teams/local.mjs', 'packages/report/chat-host.cjs', 'packages/report/xbrowser-host.cjs', 'packages/report/transfer.cjs', 'packages/report/chat-smoke.cjs', 'packages/report/v4-smoke.cjs',
     'packages/voice/dictation.ps1', 'packages/voice/dictation.cjs', 'packages/voice/README.md',
     'packages/report/chat.css', 'packages/report/chat.js',
     'apps/shell/index.ts', 'apps/shell/README.md', 'packages/report/thread.ts',
@@ -98,7 +98,7 @@ def put(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
 
-def sources(app, revision, preview):
+def sources(app, revision, preview, brand='zebot'):
     # Git's object store supplies committed bytes, including fixture line endings.
     if not preview:
         if git('status', '--porcelain', '--', 'tools/portable/build.py', *DEPENDENCIES):
@@ -127,8 +127,13 @@ def sources(app, revision, preview):
         raise ValueError('Unexpected workspace dependency')
     features.write_text(imports, encoding='utf-8', newline='\n')
     shutil.copyfile(app / 'tools/portable/bootstrap.cjs', app / 'bootstrap.cjs')
-    put(app / 'package.json', dict(name='zebot-dev', productName='ZeBot Development',
-                                   version=VERSION, main='bootstrap.cjs', private=True, type='module'))
+    is_xbot = (brand == 'xbot')
+    put(app / 'package.json', dict(
+        name='xbot-dev' if is_xbot else 'zebot-dev',
+        productName='XBot' if is_xbot else 'ZeBot Development',
+        version=VERSION, main='bootstrap.cjs', private=True, type='module'))
+    if is_xbot:
+        put(app / 'brand.json', dict(brand='XBot', title='XBot', appDataDir='XBot', walletLabel='Wallet', version=VERSION, revision=revision))
 
 
 @contextmanager
@@ -183,28 +188,31 @@ def package_sdk(destination):
         raise ValueError('Unexpected W13 SDK tree')
 
 
-def build(preview):
+def build(preview, brand='zebot'):
     if sys.platform != 'win32':
         raise ValueError('Windows x64 required')
+    if brand not in ('zebot', 'xbot'):
+        raise ValueError('Unsupported brand')
     revision = git('rev-parse', 'HEAD').decode().strip()
     archive = ZIP.read_bytes()
     if hashlib.sha256(archive).hexdigest() != ARCHIVE:
         raise ValueError('W02 ZIP mismatch')
     OUTPUT.mkdir(parents=True, exist_ok=True)
     label = 'preview' if preview else 'portable'
-    folder = Path(tempfile.mkdtemp(prefix=f'ZeBot-{VERSION}-{label}-{revision[:8]}-', dir=OUTPUT))
+    brand_prefix = 'XBot' if brand == 'xbot' else 'ZeBot'
+    folder = Path(tempfile.mkdtemp(prefix=f'{brand_prefix}-{VERSION}-{label}-{revision[:8]}-', dir=OUTPUT))
     print('Assembling', folder, flush=True)
     with zipfile.ZipFile(io.BytesIO(archive)) as electron:
         for entry in electron.infolist():
             if entry.filename != 'resources/default_app.asar':
                 electron.extract(entry, folder)
-    exe = folder / 'ZeBot.exe'
+    exe = folder / f'{brand_prefix}.exe'
     (folder / 'electron.exe').rename(exe)
     if checksum(exe) != EXECUTABLE:
         raise ValueError('W02 executable mismatch')
     app = folder / 'resources/app'
     app.mkdir(parents=True)
-    sources(app, revision, preview)
+    sources(app, revision, preview, brand=brand)
     package_sdk(folder / 'resources/mcp')
     config = json.loads((app / 'tools/intake/toolchains.json').read_text())
     if config['personalData']['enabled'] is not False:
@@ -243,7 +251,7 @@ def build(preview):
     paths = [f for f in sorted(folder.rglob('*')) if f.is_file()]
     with ThreadPoolExecutor(max_workers=8) as workers:
         files = dict(zip((f.relative_to(folder).as_posix() for f in paths), workers.map(checksum, paths), strict=True))
-    put(folder / 'manifest.json', dict(version=VERSION, mode=label, revision=revision, dirtyPreview=preview,
+    put(folder / 'manifest.json', dict(version=VERSION, brand=brand_prefix, mode=label, revision=revision, dirtyPreview=preview,
         smoke='passed', platform='win32-x64', node=config['node']['version'], electron='44.10.1',
         electronZipSha256=ARCHIVE, sha256=files))
     print('Verified', exe, revision, len(files), 'files', flush=True)
@@ -252,4 +260,6 @@ def build(preview):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview', action='store_true', help='Test uncommitted local source, flagged in manifest')
-    build(parser.parse_args().preview)
+    parser.add_argument('--brand', choices=('zebot', 'xbot'), default='zebot', help='Package brand identity (default: zebot)')
+    args = parser.parse_args()
+    build(args.preview, brand=args.brand)

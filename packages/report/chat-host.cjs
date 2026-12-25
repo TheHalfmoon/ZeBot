@@ -1,13 +1,32 @@
 // W06 process boundary, same top-level frame checks and synthetic profile.
 const {fork}=require('node:child_process')
 const {join}=require('node:path')
-exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoice,watchBlur,accountSmoke=false,observe}){
+exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoice,watchBlur,accountSmoke=false,observe,hiddenBrowser=false}){
   const voice=require('../voice/dictation.cjs').dictation(confirmVoice,()=>!view.isDestroyed()&&view.isFocused(),undefined,watchBlur)
+  const {createXBrowserHost}=require('./xbrowser-host.cjs')
   let selecting=false
   let child,serial=0,valid,watch
   const pending=new Map()
+  const xbrowser=createXBrowserHost({
+    root,
+    hiddenByDefault:hiddenBrowser,
+    emit:event=>{if(valid?.()&&!view.isDestroyed())view.send('chat:event',event)},
+    recordState:payload=>{
+      if(child?.connected){
+        const id=++serial
+        child.send({id,command:{op:'v4',action:'browser.recordState',...payload}},()=>{})
+      }
+    },
+    removeSavedTab:tabId=>{
+      if(child?.connected){
+        const id=++serial
+        child.send({id,command:{op:'v4',action:'browser.removeTab',id:tabId}},()=>{})
+      }
+    }
+  })
   function clear(){
     voice.cancel()
+    void xbrowser.closeAll().catch(()=>{})
     clearInterval(watch)
     valid=null
     for(const settle of pending.values())settle({error:'OFFLINE'})
@@ -44,10 +63,30 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       const auth=bridge.authenticate(event,envelope,true)
       if(!auth.valid())return {error:'DENIED'}
       if(envelope.payload?.op==='dictation'&&envelope.payload.mode==='cancel')return {value:voice.cancel()}
-      if(pending.size>=8)return {error:'DENIED'}
+      if(envelope.payload?.op==='xbrowser'){
+        return {value:await xbrowser.run(envelope.payload)}
+      }
+      if(pending.size>=8&&envelope.payload?.op!=='stopAll')return {error:'DENIED'}
       const {op}=envelope.payload
       if(typeof op!=='string'||op==='privateMemoryFile')return {error:'DENIED'}
       if(op==='dictation')return {value:await voice.run(envelope.payload,auth.valid)}
+      if(op==='stopAll'){
+        voice.cancel()
+        const browserReceipt=xbrowser.stopAll()
+        if(child&&!valid?.()){clear();return {error:'DENIED'}}
+        if(!child){connect();valid=auth.valid}
+        const id=++serial
+        const result=await new Promise(resolve=>{
+          const timer=setTimeout(clear,30000)
+          pending.set(id,res=>{
+            clearTimeout(timer)
+            pending.delete(id)
+            resolve(auth.valid()?res:{error:'DENIED'})
+          })
+          child.send({id,command:{op:'stopAll',reason:envelope.payload.reason||'user_stop_all',browserReceipt}},err=>{if(err&&pending.has(id))clear()})
+        })
+        return result
+      }
       const memory=op==='saveMemoryFile'||op==='openMemoryFile'
       const comparison=op==='saveComparisonFile'
       const workbook=op==='saveSheetFile'
@@ -68,7 +107,8 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       if(!child){connect();valid=auth.valid}
       const id=++serial
       const result=await new Promise(resolve=>{
-        const timer=setTimeout(clear,envelope.payload?.op==='connection'?90000:30000)
+        const timeoutMs=envelope.payload?.op==='connection'||(envelope.payload?.op==='v4'&&['council.run','room.send','research.generate'].includes(envelope.payload?.action))?300000:30000
+        const timer=setTimeout(clear,timeoutMs)
         pending.set(id,result=>{
           clearTimeout(timer)
           pending.delete(id)

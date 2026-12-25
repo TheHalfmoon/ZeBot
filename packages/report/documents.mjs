@@ -1,7 +1,9 @@
 // Reuse W06 bounded ordinary-file reader and O01 selection limits.
 // Return plain text for explicit quotation. Never issue a reusable file handle.
 import {basename,extname,isAbsolute} from 'node:path'
+import {readFileSync,statSync} from 'node:fs'
 import {readInvoice,MAX_INPUT} from './reader.ts'
+import {extractPdfText,MAX_PDF_BYTES} from './pdf-reader.mjs'
 import {sensitiveText as unsafe} from '../memory/indexer.ts'
 import extensions from './extensions.cjs'
 
@@ -12,13 +14,24 @@ export function documents(paths){
   return paths.map(path=>{
     const name=basename(path)
     const key=name.normalize('NFC').toLowerCase()
+    const ext=extname(key).slice(1)
     if(!isAbsolute(path)||names.has(key)||name.length>120||name.startsWith('.')||
-       /[\p{Cc}\p{Cf}]/u.test(name)||!extensions.includes(extname(key).slice(1)))throw Error('Name')
+       /[\p{Cc}\p{Cf}]/u.test(name)||!extensions.includes(ext))throw Error('Name')
     names.add(key)
-    const bytes=readInvoice(path)
-    remaining-=bytes.length
-    if(remaining<0)throw Error('Limit')
-    const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/\r\n?/g,'\n')
+    let text
+    if(ext==='pdf'){
+      const st=statSync(path)
+      if(!st.isFile()||st.size>MAX_PDF_BYTES)throw Error('Limit')
+      const extracted=extractPdfText(readFileSync(path))
+      text=extracted.text.replace(/\r\n?/g,'\n')
+      remaining-=Buffer.byteLength(text,'utf8')
+      if(remaining<0)throw Error('Limit')
+    }else{
+      const bytes=readInvoice(path)
+      remaining-=bytes.length
+      if(remaining<0)throw Error('Limit')
+      text=new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/\r\n?/g,'\n')
+    }
     if(unsafe(name,text)||!text.trim()||/[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]|-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(text))
       throw Error('Unsupported content')
     return {name,text}

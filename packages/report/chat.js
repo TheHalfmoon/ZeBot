@@ -48,7 +48,13 @@
   }
   const root=document.documentElement
   const tr=(en,ar)=>root.lang==='ar'?ar:en
+  const brandName=api.brand==='XBot'?'XBot':'ZeBot'
   const brand=document.querySelector('header strong')
+  if(brandName==='XBot'){
+    document.title='XBot'
+    const textNode=[...brand.childNodes].find(n=>n.nodeType===Node.TEXT_NODE)
+    if(textNode)textNode.textContent='XBot'
+  }
   const reports=node('div')
   reports.id='reports'
   reports.hidden=true
@@ -128,6 +134,27 @@
   const menu=button(bar,'chatMenu',()=>toggleSide(sidebar.hidden),'z-icon')
   const title=add(bar,'bdi','chatTitle')
   const more=button(bar,'chatMore',threadOptions,'z-icon')
+  const stopAllTop=button(bar,'chatStopAll',async()=>{
+    stopAllTop.disabled=true
+    status.textContent=tr('Stopping all active operations…','جارٍ إيقاف جميع العمليات…')
+    try{
+      const receipt=await api.run({op:'stopAll',reason:'user_stop_all_header'})
+      status.textContent=window.xbotV4Surface?.formatStopReceipt?window.xbotV4Surface.formatStopReceipt(receipt,tr):`Stop fence #${receipt.stopGeneration}`
+    }catch(e){error(e)}
+    finally{stopAllTop.disabled=false}
+  },'z-danger')
+  const aboutBtn=button(bar,'chatAbout',()=>{
+    modal(tr(`About ${brandName}`,`حول ${brandName}`),'aboutClose')
+    const box=add(dialog,'div','aboutPanel','studio-panel')
+    const h=add(box,'h3')
+    add(h,'bdi','','',brandName)
+    add(box,'p','','',tr(
+      `${brandName} Development Desktop · Local-first multi-agent workspace with isolated XBrowser, deterministic verification, and preserved ZeBot compatibility.`,
+      `تطبيق ${brandName} المحلي · مساحة عمل متعددة الوكلاء مع متصفح معزول وتحقق حتمي وتوافق كامل مع ZeBot.`))
+    add(box,'small','','',tr(
+      'Data compatibility: Imports both ZeBot.chat.v1 and XBot.chat.v1 archives. Existing ZeBot installations and profiles stay untouched.',
+      'توافق البيانات: يدعم استيراد ملفات ZeBot.chat.v1 و XBot.chat.v1 دون تعديل بيانات ZeBot السابقة.'))
+  },'z-icon')
   const themeButton=button(bar,'chatTheme',()=>{$('theme').click();themeLabel()},'z-icon')
   const locale=button(bar,'chatLocale',()=>{$('locale').click();render()})
   const scroll=add(main,'div','chatScroll')
@@ -184,6 +211,8 @@
     label(reportsButton,tr('Invoice reports','تقارير الفواتير'),'report')
     label(back,tr('Chat','المحادثة'),'back')
     label(locale,tr('العربية','English'))
+    label(stopAllTop,tr('Stop all','إيقاف الكل'))
+    label(aboutBtn,tr(`About ${brandName}`,`حول ${brandName}`),'report',true)
     themeLabel()
     label(more,tr('Chat options','خيارات المحادثة'),'more',true)
     label(jump,tr('Latest message','آخر رسالة'),'down',true)

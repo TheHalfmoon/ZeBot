@@ -92,3 +92,19 @@
 #teamScope:not(:empty){display:block;margin-block:10px}
 #documentList .invoice-summary{display:block;margin-block:10px 6px}
 #documentList .invoice-conflict{border-inline-start:3px solid currentColor;padding-inline-start:10px;font-weight:600;margin-block:6px}
+
+/* XBot V4 Workspace & XBrowser responsive interactive controls */
+#chatDialog:has(#xbotV4Deck){width:min(920px,96vw);max-height:92vh}
+#xbotV4Deck .z-row{flex-wrap:wrap;gap:8px;align-items:center}
+#xbotHeaderRow{justify-content:space-between;border-block-end:1px solid var(--line);padding-block-end:10px;margin-block-end:10px}
+#xbotModes,#xbotNavTabs,#xbotBrowserPartitions{margin-block:8px}
+.xbot-mode-btn,.xbot-partition-btn,.xbot-tab-btn{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;background:var(--paper)}
+.xbot-pane{border:1px solid var(--line);border-radius:14px;padding:14px;margin-block-start:12px;display:grid;gap:10px}
+.xbot-pane h4{margin:0;font-size:15px}
+.xbot-field{display:grid;gap:4px;min-width:0;flex:1 1 220px}
+.xbot-field span{font-size:13px;color:var(--muted)}
+.xbot-field input,.xbot-field select,.xbot-field textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.xbot-list{display:grid;gap:8px;max-height:26vh;overflow:auto}
+.xbot-list article{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:4px}
+.xbot-private-msg{border-inline-start:3px solid var(--accent);background:var(--wash)}
+#chatStopAll{border:1px solid var(--danger, #b91c1c);color:var(--danger, #b91c1c);font-weight:600;padding:4px 10px;border-radius:10px;font-size:13px}

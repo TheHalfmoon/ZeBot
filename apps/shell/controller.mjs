@@ -6,7 +6,7 @@ import {quotedIdentifier} from '../../packages/report/documents.mjs'
 import {reserveLocal} from '../../packages/teams/desktop.mjs'
 import * as local from '../../packages/teams/local.mjs'
 
-export function controller(root,emit,adapter=local,authorize,store=openChat(root)){
+export function controller(root,emit,adapter=local,authorize,store=openChat(root),memoryProvider){
   let active
   function stop(discard=false){
     const job=active
@@ -32,7 +32,17 @@ export function controller(root,emit,adapter=local,authorize,store=openChat(root
       if(bytes>900000||reply.content.length>262144)break
       messages.unshift(question,reply)
     }
-    messages.unshift({role:'system',content:instructions?.trim()||'You are Ze, a helpful local assistant. Reply in the language of the question. You cannot perform external actions.'})
+    let systemContent=instructions?.trim()||'You are Ze, a helpful local assistant. Reply in the language of the question. You cannot perform external actions.'
+    if(typeof memoryProvider==='function'){
+      try{
+        const facts=memoryProvider(state.current.botId)
+        if(Array.isArray(facts)&&facts.length){
+          const lines=facts.slice(0,12).map(f=>`- [${f.scope}] ${f.text}`).join('\n').slice(0,2048)
+          if(lines)systemContent+='\n\nApproved local memories for this assistant (apply when relevant):\n'+lines
+        }
+      }catch{ /* Never block chat if protected memory store is unavailable */ }
+    }
+    messages.unshift({role:'system',content:systemContent})
     try{
       let settle
       const beforeDispatch=()=>{settle=reserveLocal(root,state.current.bot,messages)}

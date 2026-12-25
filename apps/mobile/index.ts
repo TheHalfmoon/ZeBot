@@ -518,3 +518,299 @@ export function createMobileWorkspaceModel(options: {
     listDrafts: () => localDrafts.map((d) => ({...d})),
   }
 }
+
+// Journey 13 — Independent Mobile AI Chat, Agent Management, Attachments & Local Inference.
+// Pure React Native TypeScript (zero node:* imports). Persists state in Expo SQLite
+// (or any compatible {execSync, getFirstSync, runSync} handle) across full app restarts.
+export interface MobileKvDb {
+  execSync(sql: string): void
+  getFirstSync<T = Record<string, unknown>>(sql: string, ...params: unknown[]): T | null | undefined
+  runSync(sql: string, ...params: unknown[]): unknown
+}
+
+export interface MobileAgentProfile {
+  id: string
+  name: string
+  instructions: string
+  model: string
+  endpoint: string
+  language: 'en' | 'ar'
+}
+
+export interface MobileAttachment {
+  id: string
+  name: string
+  excerpt: string
+  addedAt: number
+}
+
+export interface MobileChatMessage {
+  id: string
+  agentId: string
+  role: 'user' | 'assistant'
+  content: string
+  model?: string
+  interrupted?: boolean
+  attachments?: MobileAttachment[]
+  createdAt: number
+}
+
+export interface MobileAssistantState {
+  activeAgentId: string
+  endpoint: string
+  model: string
+  agents: MobileAgentProfile[]
+  messages: MobileChatMessage[]
+  attachments: MobileAttachment[]
+}
+
+const DEFAULT_MOBILE_AGENTS: MobileAgentProfile[] = [
+  {
+    id: 'xbot-mobile-ze',
+    name: 'XBot Assistant',
+    instructions: 'You are XBot, a helpful local-first mobile assistant. Answer clearly and concisely.',
+    model: 'qwen2.5-coder:1.5b',
+    endpoint: 'http://10.0.2.2:11435',
+    language: 'en',
+  },
+  {
+    id: 'xbot-mobile-analyst',
+    name: 'Research Helper',
+    instructions: 'Summarize attached notes and answer factual questions accurately without inventing facts.',
+    model: 'llama3.2:3b',
+    endpoint: 'http://10.0.2.2:11435',
+    language: 'en',
+  },
+]
+
+export function createIndependentMobileAssistant(
+  db: MobileKvDb,
+  options?: {fetchImpl?: typeof fetch; now?: () => number},
+) {
+  const fetchFn = options?.fetchImpl ?? globalThis.fetch
+  const clock = options?.now ?? (() => Date.now())
+  db.execSync(
+    'CREATE TABLE IF NOT EXISTS xbot_mobile_kv (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+  )
+
+  function loadState(): MobileAssistantState {
+    const row = db.getFirstSync<{value?: string}>(
+      "SELECT value FROM xbot_mobile_kv WHERE key = 'assistant_state_v1'",
+    )
+    if (row && typeof row.value === 'string') {
+      try {
+        const parsed = JSON.parse(row.value) as MobileAssistantState
+        if (parsed && Array.isArray(parsed.agents) && parsed.agents.length > 0 && Array.isArray(parsed.messages)) {
+          return parsed
+        }
+      } catch { /* fall through to default */ }
+    }
+    return {
+      activeAgentId: DEFAULT_MOBILE_AGENTS[0]!.id,
+      endpoint: DEFAULT_MOBILE_AGENTS[0]!.endpoint,
+      model: DEFAULT_MOBILE_AGENTS[0]!.model,
+      agents: DEFAULT_MOBILE_AGENTS.map((a) => ({...a})),
+      messages: [],
+      attachments: [],
+    }
+  }
+
+  function saveState(next: MobileAssistantState): MobileAssistantState {
+    db.runSync(
+      "INSERT OR REPLACE INTO xbot_mobile_kv (key, value) VALUES ('assistant_state_v1', ?)",
+      JSON.stringify(next),
+    )
+    return next
+  }
+
+  let current = saveState(loadState())
+  let activeAbort: AbortController | null = null
+
+  function state(): MobileAssistantState {
+    return JSON.parse(JSON.stringify(current)) as MobileAssistantState
+  }
+
+  function reload(): MobileAssistantState {
+    current = loadState()
+    return state()
+  }
+
+  function configureRoute(input: {endpoint?: string; model?: string}): MobileAssistantState {
+    const endpoint = typeof input.endpoint === 'string' && input.endpoint.trim()
+      ? input.endpoint.trim().replace(/\/+$/, '')
+      : current.endpoint
+    const model = typeof input.model === 'string' && input.model.trim()
+      ? input.model.trim()
+      : current.model
+    if (!/^https?:\/\/[a-zA-Z0-9._:\-[\]]+(?:\/[^\s]*)?$/.test(endpoint)) {
+      throw Error('Invalid local or remote model endpoint URL')
+    }
+    current = {
+      ...current,
+      endpoint,
+      model,
+      agents: current.agents.map((a) =>
+        a.id === current.activeAgentId ? {...a, endpoint, model} : a,
+      ),
+    }
+    saveState(current)
+    return state()
+  }
+
+  function createAgent(input: {name: string; instructions: string; model?: string; endpoint?: string; language?: 'en' | 'ar'}): MobileAgentProfile {
+    const name = input.name.trim().slice(0, 64)
+    const instructions = input.instructions.trim().slice(0, 2000)
+    if (!name || !instructions) throw Error('Agent name and instructions are required')
+    const agent: MobileAgentProfile = {
+      id: `agent-${clock()}-${current.agents.length + 1}`,
+      name,
+      instructions,
+      model: (input.model || current.model).trim(),
+      endpoint: (input.endpoint || current.endpoint).trim().replace(/\/+$/, ''),
+      language: input.language === 'ar' ? 'ar' : 'en',
+    }
+    current = {
+      ...current,
+      activeAgentId: agent.id,
+      model: agent.model,
+      endpoint: agent.endpoint,
+      agents: [...current.agents, agent],
+    }
+    saveState(current)
+    return {...agent}
+  }
+
+  function selectAgent(agentId: string): MobileAssistantState {
+    const found = current.agents.find((a) => a.id === agentId)
+    if (!found) throw Error('Unknown mobile agent')
+    current = {...current, activeAgentId: found.id, model: found.model, endpoint: found.endpoint}
+    saveState(current)
+    return state()
+  }
+
+  function addAttachment(input: {name: string; excerpt: string}): MobileAttachment {
+    const name = input.name.trim().slice(0, 80)
+    const excerpt = input.excerpt.trim().slice(0, 4000)
+    if (!name || !excerpt) throw Error('Attachment name and text excerpt required')
+    const att: MobileAttachment = {id: `att-${clock()}-${current.attachments.length + 1}`, name, excerpt, addedAt: clock()}
+    current = {...current, attachments: [...current.attachments.slice(-9), att]}
+    saveState(current)
+    return {...att}
+  }
+
+  function clearAttachments(): MobileAssistantState {
+    current = {...current, attachments: []}
+    saveState(current)
+    return state()
+  }
+
+  async function discoverModels(endpointOverride?: string): Promise<{online: boolean; endpoint: string; models: string[]; error?: string}> {
+    const ep = (endpointOverride || current.endpoint).trim().replace(/\/+$/, '')
+    try {
+      const res = await fetchFn(`${ep}/api/tags`, {method: 'GET'})
+      if (!res.ok) return {online: false, endpoint: ep, models: [], error: `HTTP ${res.status}`}
+      const data = (await res.json()) as {models?: Array<{name?: string}>}
+      const models = (data.models ?? []).map((m) => String(m.name || '')).filter(Boolean)
+      return {online: true, endpoint: ep, models}
+    } catch (err) {
+      return {online: false, endpoint: ep, models: [], error: err instanceof Error ? err.message : 'Local model server unreachable'}
+    }
+  }
+
+  function stop(): boolean {
+    if (!activeAbort) return false
+    activeAbort.abort()
+    activeAbort = null
+    return true
+  }
+
+  async function sendMessage(text: string): Promise<{ok: boolean; reply?: MobileChatMessage; error?: string; state: MobileAssistantState}> {
+    const prompt = text.trim()
+    if (!prompt) return {ok: false, error: 'Empty message', state: state()}
+    const agent = current.agents.find((a) => a.id === current.activeAgentId) ?? current.agents[0]!
+    const attached = current.attachments.map((a) => ({...a}))
+    const userMsg: MobileChatMessage = {
+      id: `m-${clock()}-u`,
+      agentId: agent.id,
+      role: 'user',
+      content: prompt,
+      attachments: attached.length ? attached : undefined,
+      createdAt: clock(),
+    }
+    current = {...current, messages: [...current.messages, userMsg], attachments: []}
+    saveState(current)
+
+    const contextBlock = attached.length
+      ? '\n\nAttached local documents:\n' + attached.map((a) => `[${a.name}]\n${a.excerpt}`).join('\n---\n')
+      : ''
+    const history = current.messages
+      .filter((m) => m.agentId === agent.id && !m.interrupted)
+      .slice(-8)
+      .map((m) => ({role: m.role, content: m.content}))
+    const payloadMessages = [
+      {role: 'system', content: agent.instructions},
+      ...history.slice(0, -1),
+      {role: 'user', content: prompt + contextBlock},
+    ]
+
+    const ac = new AbortController()
+    activeAbort = ac
+    try {
+      const res = await fetchFn(`${agent.endpoint}/api/chat`, {
+        method: 'POST',
+        headers: {'content-type': 'application/json'},
+        body: JSON.stringify({model: agent.model, messages: payloadMessages, stream: false}),
+        signal: ac.signal,
+      })
+      if (!res.ok) {
+        throw Error(`Model server returned HTTP ${res.status}`)
+      }
+      const body = (await res.json()) as {message?: {content?: string}; response?: string}
+      const replyText = String(body.message?.content ?? body.response ?? '').trim()
+      if (!replyText) throw Error('Empty model reply')
+      const assistantMsg: MobileChatMessage = {
+        id: `m-${clock()}-a`,
+        agentId: agent.id,
+        role: 'assistant',
+        content: replyText,
+        model: agent.model,
+        createdAt: clock(),
+      }
+      current = {...current, messages: [...current.messages, assistantMsg]}
+      saveState(current)
+      return {ok: true, reply: assistantMsg, state: state()}
+    } catch (err) {
+      const aborted = ac.signal.aborted
+      const msg = aborted
+        ? 'Generation stopped by user.'
+        : `Local model offline (${err instanceof Error ? err.message : 'unreachable'}). Configure an active local Ollama server or on-device runtime.`
+      const assistantMsg: MobileChatMessage = {
+        id: `m-${clock()}-e`,
+        agentId: agent.id,
+        role: 'assistant',
+        content: msg,
+        model: agent.model,
+        interrupted: aborted,
+        createdAt: clock(),
+      }
+      current = {...current, messages: [...current.messages, assistantMsg]}
+      saveState(current)
+      return {ok: false, reply: assistantMsg, error: msg, state: state()}
+    } finally {
+      if (activeAbort === ac) activeAbort = null
+    }
+  }
+
+  return {
+    state,
+    reload,
+    configureRoute,
+    createAgent,
+    selectAgent,
+    addAttachment,
+    clearAttachments,
+    discoverModels,
+    sendMessage,
+    stop,
+  }
+}

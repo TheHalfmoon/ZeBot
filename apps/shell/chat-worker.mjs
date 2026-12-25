@@ -4,6 +4,7 @@ import {openTeam} from '../../packages/teams/desktop.mjs'
 import {openDesktopMemories} from '../../packages/memory/desktop.mjs'
 import {openChat} from './chat.mjs'
 import {controller} from './controller.mjs'
+import {openV4Runtime} from './v4-runtime.mjs'
 import {desktopConnection} from '../../packages/mcp/desktop.mjs'
 import {randomUUID} from 'node:crypto'
 if(!process.send)throw Error('Private channel required')
@@ -50,6 +51,29 @@ const ready=process.argv[3]==='--account-smoke'?(async()=>{
 })().then(()=>true,()=>false):true
 let team,memories,devices,deviceRevision,pendingCounter
 let revision=randomUUID(),terminal
+const v4=openV4Runtime({
+  root:process.argv[2],
+  chatStore:store,
+  emit:event=>process.send?.({event}),
+  authorize
+})
+function scopedMemoriesForBot(botId){
+  if(!v4.memoryInReplies())return []
+  const combined=[]
+  try{
+    if(memories){
+      const desktopRows=memories.run({op:'list'},botId)?.items??[]
+      for(const r of desktopRows)combined.push({scope:r.scope,text:r.text})
+    }
+  }catch{ /* ignore if DPAPI memory not initialized */ }
+  try{
+    const st=v4.snapshot()
+    for(const f of st.privacyFacts||[]){
+      if(f.audience==='shared'||f.audience===botId)combined.push({scope:f.scope,text:f.content})
+    }
+  }catch{ /* ignore */ }
+  return combined
+}
 const chat=controller(process.argv[2],event=>{
   if(event.state){
     bindConnection(event.state.current)
@@ -58,10 +82,42 @@ const chat=controller(process.argv[2],event=>{
     event={...event,state:terminal}
   }
   process.send?.({event})
-},undefined,authorize,store)
+},undefined,authorize,store,scopedMemoriesForBot)
 async function execute({id,command,memoryFile}){
   try{
     if(!await ready)throw Error('Profile unavailable')
+    if(command?.op==='stopAll'){
+      if(!await authorize())return process.send?.({id,error:'DENIED'})
+      pendingCounter=undefined
+      const receipt=await v4.stopAll({
+        reason:typeof command.reason==='string'?command.reason:'user_stop_all',
+        browserReceipt:command.browserReceipt||null,
+        abortChat:async()=>{
+          const stopped=await chat.run({op:'stop'})
+          revision=randomUUID()
+          terminal={...stopped,revision}
+          process.send?.({event:{state:terminal}})
+          return stopped
+        },
+        abortTeam:()=>team?team.run({op:'stop'}):null,
+        cancelMcp:()=>connection?connection.run({op:'cancel'}).catch(()=>null):null
+      })
+      process.send?.({id,value:receipt})
+      return
+    }
+    if(command?.op==='v4'){
+      if(!await authorize())return process.send?.({id,error:'DENIED'})
+      const value=await v4.runAsync(command)
+      // If agent activation added/updated a bot in conversations.sqlite, refresh renderer chat state
+      if(command.action==='agent.activate'){
+        const fresh=await chat.run({op:'state'})
+        revision=randomUUID()
+        terminal={...fresh,revision}
+        process.send?.({event:{state:terminal}})
+      }
+      process.send?.({id,value})
+      return
+    }
     if(command?.op==='account'){
       const denied=()=>process.send?.({id,error:'DENIED'})
       if(!accounts||command.revision!==revision||!await authorize()||command.revision!==revision)return denied()
@@ -233,10 +289,10 @@ process.on('message',request=>{
     challenges.get(request.authorityReply)?.(true)
     return
   }
-  if(['models','search','connection'].includes(request?.command?.op))void execute(request)
+  if(['models','search','connection','stopAll'].includes(request?.command?.op))void execute(request)
   else queue=queue.then(()=>execute(request))
 })
 process.on('disconnect',async()=>{
   for(const settle of challenges.values())settle(false)
-  accounts?.close();fixture?.close()
+  accounts?.close();fixture?.close();v4.close()
   devices?.close();team?.close();memories?.close();chat.close(true);await connection?.close();process.exit(0)})

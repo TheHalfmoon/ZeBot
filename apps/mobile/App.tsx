@@ -8,10 +8,11 @@ import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context'
 import {openDatabaseSync} from 'expo-sqlite'
 import {uuid} from 'expo'
 import * as SecureStore from 'expo-secure-store'
-import {balance,localPhone,invoiceRows,invoiceSamples,invoiceDay,workEntries,frameReview,type Action} from './index'
+import {balance,localPhone,invoiceRows,invoiceSamples,invoiceDay,workEntries,frameReview,createIndependentMobileAssistant,type Action} from './index'
 
 type Phone=ReturnType<typeof localPhone>
-type Tab='chat'|'review'|'work'
+type MobileAI=ReturnType<typeof createIndependentMobileAssistant>
+type Tab='chat'|'ai'|'review'|'work'
 
 function Button({label,onPress,selected=false,disabled=false,danger=false}:{
   label:string,onPress:()=>void,selected?:boolean,disabled?:boolean,danger?:boolean
@@ -23,8 +24,18 @@ function Button({label,onPress,selected=false,disabled=false,danger=false}:{
   </Pressable>
 }
 
-function Desk({phone}:{phone:Phone}){
+function Desk({phone,ai}:{phone:Phone,ai:MobileAI}){
   const [state,setState]=useState(phone.state)
+  const [aiState,setAiState]=useState(ai.state)
+  const [aiPrompt,setAiPrompt]=useState('')
+  const [aiBusy,setAiBusy]=useState(false)
+  const [aiEndpoint,setAiEndpoint]=useState(ai.state().endpoint)
+  const [aiModel,setAiModel]=useState(ai.state().model)
+  const [aiStatus,setAiStatus]=useState('')
+  const [newAgentName,setNewAgentName]=useState('')
+  const [newAgentInst,setNewAgentInst]=useState('')
+  const [attTitle,setAttTitle]=useState('')
+  const [attBody,setAttBody]=useState('')
   const [tab,setTab]=useState<Tab>('chat')
   const ar=state.language==='ar'
   const [pinnedOnly,setPinnedOnly]=useState(false)
@@ -204,7 +215,7 @@ function Desk({phone}:{phone:Phone}){
       }}
     ])
   }
-  const tabs:[Tab,string][]=[['chat',tr('Conversation','المحادثة')],['review',tr('Needs you','بانتظارك')],['work',tr('Work','أعمالي')]]
+  const tabs:[Tab,string][]=[['chat',tr('Conversation','المحادثة')],['ai',tr('AI & Agents','الذكاء والمساعدون')],['review',tr('Needs you','بانتظارك')],['work',tr('Work','أعمالي')]]
   const entries=tab==='work'?workEntries(state,search,pinnedOnly):thread.items
   const canEdit=thread.editing===null&&!thread.draft
   if(!active)return <View style={s.page}>
@@ -227,7 +238,61 @@ function Desk({phone}:{phone:Phone}){
           {receipt.pinned?tr('Pinned on this phone','تم التثبيت على هذا الهاتف'):tr('Unpinned on this phone','تم إلغاء التثبيت على هذا الهاتف')}
           {' · '+assistant+' · '+tr('Entry ','السجل ')+receipt.id+' · '+tr('Revision ','الإصدار ')+receipt.revision}
         </Text>}
-      {tab==='review'?<>
+      {tab==='ai'?<>
+        <View style={s.card}>
+          <Text style={[s.heading,align]}>{tr('Independent Mobile AI Chat','محادثة ذكاء اصطناعي مستقلة')}</Text>
+          <Text style={[s.muted,align]}>{tr('Select an agent, configure a local model endpoint, attach notes, and chat without desktop pairing.','اختر مساعدًا وحدد خادم النموذج المحلي وأرفق الملاحظات للمحادثة دون اقتران.')}</Text>
+          <View style={s.row}>
+            {aiState.agents.map(ag=><Button key={ag.id} label={ag.name} selected={ag.id===aiState.activeAgentId}
+              onPress={()=>{const next=ai.selectAgent(ag.id);setAiState(next);setAiModel(next.model);setAiEndpoint(next.endpoint)}}/>)}
+          </View>
+          <TextInput style={[s.input,align]} value={aiEndpoint} onChangeText={setAiEndpoint}
+            placeholder="http://10.0.2.2:11435" placeholderTextColor="#596965" accessibilityLabel={tr('Local model endpoint','رابط النموذج المحلي')}/>
+          <TextInput style={[s.input,align]} value={aiModel} onChangeText={setAiModel}
+            placeholder="qwen2.5-coder:1.5b" placeholderTextColor="#596965" accessibilityLabel={tr('Model name','اسم النموذج')}/>
+          <View style={s.row}>
+            <Button label={tr('Save Route','حفظ المسار')} onPress={()=>{
+              try{setAiState(ai.configureRoute({endpoint:aiEndpoint,model:aiModel}));setAiStatus(tr('Route saved locally.','تم حفظ المسار محليًا.'))}
+              catch(e){setAiStatus(e instanceof Error?e.message:'Invalid route')}
+            }}/>
+            <Button label={tr('Probe Models','فحص النماذج')} onPress={async()=>{
+              setAiStatus(tr('Checking local server…','جارٍ فحص الخادم المحلي…'))
+              const res=await ai.discoverModels(aiEndpoint)
+              setAiStatus(res.online?tr('Models: ','النماذج: ')+(res.models.join(', ')||'none'):tr('Offline: ','غير متصل: ')+(res.error||''))
+            }}/>
+          </View>
+          {!!aiStatus&&<Text style={[s.result,align]}>{aiStatus}</Text>}
+        </View>
+        <View style={s.card}>
+          <Text style={[s.heading,align]}>{tr('Create Custom Agent','إنشاء مساعد مخصص')}</Text>
+          <TextInput style={[s.input,align]} value={newAgentName} onChangeText={setNewAgentName}
+            placeholder={tr('Agent name','اسم المساعد')} placeholderTextColor="#596965"/>
+          <TextInput style={[s.input,align]} value={newAgentInst} onChangeText={setNewAgentInst}
+            placeholder={tr('Agent instructions','تعليمات المساعد')} placeholderTextColor="#596965"/>
+          <Button label={tr('Save Agent','حفظ المساعد')} onPress={()=>{
+            try{
+              ai.createAgent({name:newAgentName,instructions:newAgentInst,model:aiModel,endpoint:aiEndpoint,language:ar?'ar':'en'})
+              setNewAgentName('');setNewAgentInst('');setAiState(ai.state())
+              setAiStatus(tr('Custom agent saved locally.','تم حفظ المساعد المخصص.'))
+            }catch(e){setAiStatus(e instanceof Error?e.message:'Error')}
+          }}/>
+        </View>
+        <View style={s.card}>
+          <Text style={[s.heading,align]}>{tr('Attach Local Note','إرفاق ملاحظة محلية')} ({aiState.attachments.length})</Text>
+          <TextInput style={[s.input,align]} value={attTitle} onChangeText={setAttTitle}
+            placeholder={tr('Document title','عنوان المستند')} placeholderTextColor="#596965"/>
+          <TextInput style={[s.input,align]} value={attBody} onChangeText={setAttBody}
+            placeholder={tr('Paste text excerpt','الصق مقتطف النص')} placeholderTextColor="#596965"/>
+          <Button label={tr('Add Attachment','إضافة مرفق')} onPress={()=>{
+            try{ai.addAttachment({name:attTitle,excerpt:attBody});setAttTitle('');setAttBody('');setAiState(ai.state())}
+            catch(e){setAiStatus(e instanceof Error?e.message:'Error')}
+          }}/>
+        </View>
+        {aiState.messages.filter(m=>m.agentId===aiState.activeAgentId).map(m=><View key={m.id} style={s.card}>
+          <Text style={[s.muted,align]}>{m.role==='user'?tr('You','أنت'):(m.model||tr('Assistant','المساعد'))}{m.interrupted?tr(' · Stopped',' · متوقف'):''}</Text>
+          <Text selectable style={[s.text,align]}>{m.content}</Text>
+        </View>)}
+      </>:tab==='review'?<>
         <View style={s.card}>
           <Text style={[s.heading,align]}>{tr('Local changes','التغييرات المحلية')} · {assistant}</Text>
           {pin?<><Text style={[s.muted,align]}>{tr('Work on this phone · Entry ','أعمالي على هذا الهاتف · السجل ')+pin.id}</Text>
@@ -337,6 +402,20 @@ function Desk({phone}:{phone:Phone}){
     {refused&&<Text accessibilityRole="alert" style={[s.red,align]}>{tr('No change saved. Review the current draft again.',
       'لم يُحفظ أي تغيير. راجع المسودة الحالية مجددًا.')}</Text>}
     {editSaved&&<Text accessibilityRole="alert" style={[s.result,align]}>{tr('Edit saved locally.','حُفظ التعديل محليًا.')}</Text>}
+    {tab==='ai'&&<View style={s.composer}>
+      <TextInput multiline autoCorrect={false} style={[s.input,align]} maxLength={2048} value={aiPrompt}
+        accessibilityLabel={tr('Ask XBot AI','اسأل إكس بوت')} placeholder={tr('Ask your local AI assistant…','اسأل مساعد الذكاء الاصطناعي المحلي…')}
+        placeholderTextColor="#596965" onChangeText={setAiPrompt}/>
+      <View style={s.row}>
+        <Button selected disabled={aiBusy||!aiPrompt.trim()} label={aiBusy?tr('Thinking…','جارٍ التوليد…'):tr('Send','إرسال')} onPress={async()=>{
+          setAiBusy(true)
+          const text=aiPrompt;setAiPrompt('')
+          const res=await ai.sendMessage(text)
+          setAiState(res.state);setAiBusy(false)
+        }}/>
+        {aiBusy&&<Button danger label={tr('Stop','إيقاف')} onPress={()=>{ai.stop()}}/>}
+      </View>
+    </View>}
     {tab==='chat'&&<View style={s.composer}>
       <TextInput key={role} multiline autoCorrect={false} style={[s.input,align]} maxLength={2048} value={thread.draft}
         accessibilityLabel={tr('Local draft','مسودة محلية')} placeholder={tr('Write a note or enter amounts','اكتب ملاحظة أو مبالغ')}
@@ -357,6 +436,7 @@ function Desk({phone}:{phone:Phone}){
 
 export default function App(){
   const [phone,setPhone]=useState<Phone>()
+  const [ai,setAi]=useState<MobileAI>()
   const [failed,setFailed]=useState(false)
   useEffect(()=>{
     let db:ReturnType<typeof openDatabaseSync>|undefined
@@ -369,13 +449,14 @@ export default function App(){
         store:value=>SecureStore.setItem(key,value,{keychainAccessible:SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY}),
         read:()=>SecureStore.getItem(key)
       }))
+      setAi(createIndependentMobileAssistant(db))
     }
     catch{setFailed(true)}
     return ()=>db?.closeSync()
   },[])
   return <SafeAreaProvider><SafeAreaView style={s.surface}>
     <StatusBar barStyle="dark-content"/>
-    {phone?<Desk phone={phone}/>:<Text style={s.text} accessibilityRole="alert">
+    {phone&&ai?<Desk phone={phone} ai={ai}/>:<Text style={s.text} accessibilityRole="alert">
       {failed?'Local storage unavailable · التخزين المحلي غير متاح':'Opening… · جارٍ الفتح'}
     </Text>}
   </SafeAreaView></SafeAreaProvider>

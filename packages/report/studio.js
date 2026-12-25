@@ -10,9 +10,9 @@ window.installStudio=function({chat,appendDraft,sidebar,dialog,modal,button,add,
   const devices=button(links,'chatDevices',showDevices)
   const v4deck=window.xbotV4Surface?button(links,'chatXBotV4',()=>{
     const panel=pane(tr('XBot V4 Workspace','مساحة عمل إكس بوت V4'),'xbotV4',tr(
-      'Review active V4 capabilities, isolated XBrowser partitions, 6 execution modes, and emergency Stop all.',
-      'راجع قدرات V4 النشطة وأقسام XBrowser المعزولة وأنماط التنفيذ الستة والإيقاف الطارئ.'))
-    window.xbotV4Surface.renderV4WorkspaceDeck({panel,add,button,tr})
+      'Isolated XBrowser partitions, 6 execution modes, Agent Studio, Multi-Provider Council, Connections, Deep Research, Autopilot, Voice, Memory, Devices, Build, Wallet, and authoritative Stop all.',
+      'أقسام XBrowser معزولة، و٦ أنماط تنفيذ، واستوديو المساعدين، والمجلس، والاتصالات، والبحث المعمّق، والتشغيل التلقائي، والإيقاف الشامل.'))
+    window.xbotV4Surface.renderV4WorkspaceDeck({panel,add,button,tr,getState})
   }):null
   for(const b of [teams,memory,devices,...(v4deck?[v4deck]:[])])b.setAttribute('aria-haspopup','dialog')
   function refresh(){
