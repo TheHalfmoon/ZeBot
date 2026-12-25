@@ -120,3 +120,157 @@ export async function probeLocal(profile:Profile,permit:(profile:Profile)=>boole
       supports:{text:true,tools:false,stream:false,media:false,hosted:false}}
   }catch{fail()}
 }
+
+// --- X02 V4 Model Discovery, Capabilities, Locality & Entitlement Evidence ---
+// COPY-FIRST: Adapts Gomri F17 (list_available_ollama_models) and Golam GL05
+// (route_profile locality/hardware/privacy precedence).
+
+export type V4ModelCapability = 'text' | 'tools' | 'structured' | 'streaming' | 'vision' | 'audio' | 'reasoning'
+export type V4CapabilityProof = 'supported' | 'unsupported' | 'unknown'
+export type V4PricingStatus = 'zero-local' | 'reviewed-rate' | 'unknown-unpriced'
+
+const ALL_V4_CAPABILITIES: readonly V4ModelCapability[] = [
+  'text',
+  'tools',
+  'structured',
+  'streaming',
+  'vision',
+  'audio',
+  'reasoning',
+]
+
+export interface V4ProbeFixtureItem {
+  providerModelId: string
+  modelRevision?: string
+  installedDigest?: string
+  remoteAlias?: string
+  contextLimit: number
+  pricingStatus: V4PricingStatus
+  verifiedCapabilities: V4ModelCapability[]
+  unsupportedCapabilities?: V4ModelCapability[]
+}
+
+export interface V4ModelDescriptor {
+  connectionId: string
+  accountGrantId: string
+  endpoint: string
+  endpointVersion: string
+  providerModelId: string
+  modelRevision: string
+  installedDigest?: string
+  remoteAlias?: string
+  contextLimit: number
+  locality: string
+  pricingStatus: V4PricingStatus
+  observedAt: number
+  expiresAt: number
+  capabilities: Record<V4ModelCapability, V4CapabilityProof>
+  unknowns: V4ModelCapability[]
+}
+
+export interface V4DiscoveryResult {
+  cacheKey: string
+  fromCache: boolean
+  observedAt: number
+  expiresAt: number
+  descriptors: V4ModelDescriptor[]
+}
+
+export function createProfileDiscoveryService(options?: {now?: () => number; ttlMs?: number}) {
+  const clock = options?.now ?? (() => Date.now())
+  const ttlMs = options?.ttlMs ?? 60_000
+  const cache = new Map<string, V4DiscoveryResult>()
+
+  async function discover(request: {
+    connectionId: string
+    accountGrantId: string
+    endpoint: string
+    endpointVersion: string
+    locality: string
+    forceRefresh?: boolean
+    probeFixture: V4ProbeFixtureItem[]
+  }): Promise<V4DiscoveryResult> {
+    const cacheKey = `${request.endpoint}::${request.accountGrantId}::${request.endpointVersion}`
+    const now = clock()
+    const cached = cache.get(cacheKey)
+    if (!request.forceRefresh && cached && now < cached.expiresAt) {
+      return {...cached, fromCache: true, descriptors: structuredClone(cached.descriptors)}
+    }
+
+    const descriptors: V4ModelDescriptor[] = request.probeFixture.map((item) => {
+      const capabilities = {} as Record<V4ModelCapability, V4CapabilityProof>
+      const unknowns: V4ModelCapability[] = []
+      const verified = new Set(item.verifiedCapabilities)
+      const unsupported = new Set(item.unsupportedCapabilities ?? [])
+      for (const cap of ALL_V4_CAPABILITIES) {
+        // Each capability requires its own explicit proof; never infer tools from text.
+        if (verified.has(cap)) capabilities[cap] = 'supported'
+        else if (unsupported.has(cap)) capabilities[cap] = 'unsupported'
+        else {
+          capabilities[cap] = 'unknown'
+          unknowns.push(cap)
+        }
+      }
+      return {
+        connectionId: request.connectionId,
+        accountGrantId: request.accountGrantId,
+        endpoint: request.endpoint,
+        endpointVersion: request.endpointVersion,
+        providerModelId: item.providerModelId,
+        modelRevision: item.modelRevision ?? item.installedDigest ?? 'unversioned',
+        ...(item.installedDigest ? {installedDigest: item.installedDigest} : {}),
+        ...(item.remoteAlias ? {remoteAlias: item.remoteAlias} : {}),
+        contextLimit: item.contextLimit,
+        locality: request.locality,
+        pricingStatus: item.pricingStatus,
+        observedAt: now,
+        expiresAt: now + ttlMs,
+        capabilities,
+        unknowns,
+      }
+    })
+
+    const result: V4DiscoveryResult = {
+      cacheKey,
+      fromCache: false,
+      observedAt: now,
+      expiresAt: now + ttlMs,
+      descriptors,
+    }
+    cache.set(cacheKey, result)
+    return structuredClone(result)
+  }
+
+  function checkRequiredCapabilities(
+    descriptor: V4ModelDescriptor,
+    required: readonly V4ModelCapability[],
+  ): {ok: boolean; missingOrUnknown: V4ModelCapability[]} {
+    const missingOrUnknown = required.filter((cap) => descriptor.capabilities[cap] !== 'supported')
+    return {ok: missingOrUnknown.length === 0, missingOrUnknown}
+  }
+
+  function evaluateBoundAgents(
+    bindings: ReadonlyArray<{agentId: string; accountGrantId: string; modelId: string; installedDigest?: string}>,
+    discovery: V4DiscoveryResult,
+  ): Array<{agentId: string; status: 'ready' | 'model_missing'; autoFallbackAllowed: false; reason?: string}> {
+    return bindings.map((binding) => {
+      const found = discovery.descriptors.find(
+        (d) =>
+          d.accountGrantId === binding.accountGrantId &&
+          d.providerModelId === binding.modelId &&
+          (!binding.installedDigest || d.installedDigest === binding.installedDigest),
+      )
+      if (!found) {
+        return {
+          agentId: binding.agentId,
+          status: 'model_missing',
+          autoFallbackAllowed: false,
+          reason: `Bound model ${binding.modelId} is missing or changed digest on ${binding.accountGrantId}`,
+        }
+      }
+      return {agentId: binding.agentId, status: 'ready', autoFallbackAllowed: false}
+    })
+  }
+
+  return {discover, checkRequiredCapabilities, evaluateBoundAgents}
+}

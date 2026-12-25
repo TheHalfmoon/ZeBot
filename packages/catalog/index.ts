@@ -116,3 +116,124 @@ export function summarize(records:Evidence[]) {
     variantProofs:Object.fromEntries(levels.map(level=>[level,bindings.get(level)!.size])),
     ...Object.fromEntries(levels.map(level=>[level,proofs.get(level)!.size]))}
 }
+
+// --- X18 V4 Connector Operations Registry & Portable Pack Validator ---
+// COPY-FIRST: Adapts Ecra F21 bounded schema discipline and Nod N02 catalog normalization.
+
+export type V4EvidenceStage =
+  | 'discovery'
+  | 'documented'
+  | 'schema-observed'
+  | 'fixture-tested'
+  | 'sandbox-qualified'
+  | 'platform-qualified'
+
+const EVIDENCE_RANK: Record<V4EvidenceStage, number> = {
+  discovery: 0,
+  documented: 1,
+  'schema-observed': 2,
+  'fixture-tested': 3,
+  'sandbox-qualified': 4,
+  'platform-qualified': 5,
+}
+
+export interface V4ConnectorOperationRecord {
+  serviceNamespace: string
+  operationType: string
+  vendorId: string
+  schemaVersion: string
+  platform: string
+  evidenceStage: V4EvidenceStage
+  accountId?: string
+}
+
+export interface PortableConnectorPack {
+  packId: string
+  schemaVersion: string
+  sha256: string
+  declaredScopes: string[]
+  autoEnablePermissions: boolean
+}
+
+export function createConnectorOperationsRegistry() {
+  const entries = new Map<string, V4ConnectorOperationRecord>()
+
+  function keyOf(r: Pick<V4ConnectorOperationRecord, 'serviceNamespace' | 'operationType' | 'vendorId' | 'schemaVersion'>): string {
+    return `${r.serviceNamespace}::${r.operationType}::${r.vendorId}::${r.schemaVersion}`
+  }
+
+  function register(record: V4ConnectorOperationRecord): void {
+    check(
+      [record.serviceNamespace, record.operationType, record.vendorId, record.schemaVersion, record.platform].every(
+        (v) => typeof v === 'string' && v.trim().length > 0,
+      ),
+      'connector operation identity required',
+    )
+    check(record.evidenceStage in EVIDENCE_RANK, 'invalid evidenceStage')
+    entries.set(keyOf(record), {...record})
+  }
+
+  function remove(serviceNamespace: string, operationType: string, vendorId: string, schemaVersion: string): boolean {
+    return entries.delete(keyOf({serviceNamespace, operationType, vendorId, schemaVersion}))
+  }
+
+  function isOperationDispatchable(
+    serviceNamespace: string,
+    operationType: string,
+    vendorId: string,
+    schemaVersion: string,
+  ): boolean {
+    const rec = entries.get(keyOf({serviceNamespace, operationType, vendorId, schemaVersion}))
+    if (!rec) return false
+    // Discovery/documented/schema-observed/fixture-only entries remain non-qualified for live dispatch.
+    return EVIDENCE_RANK[rec.evidenceStage] >= EVIDENCE_RANK['sandbox-qualified']
+  }
+
+  function platformCoverage(platform: string) {
+    const matching = [...entries.values()].filter((e) => e.platform === platform)
+    const qualifiedNumerator = matching.filter(
+      (e) => EVIDENCE_RANK[e.evidenceStage] >= EVIDENCE_RANK['sandbox-qualified'],
+    ).length
+    const byStage: Record<V4EvidenceStage, number> = {
+      discovery: 0,
+      documented: 0,
+      'schema-observed': 0,
+      'fixture-tested': 0,
+      'sandbox-qualified': 0,
+      'platform-qualified': 0,
+    }
+    for (const item of matching) byStage[item.evidenceStage]++
+    return {
+      platform,
+      discoveredTotal: matching.length,
+      qualifiedNumerator,
+      denominator: matching.length,
+      byStage,
+    }
+  }
+
+  function assertQualifiedClaim(platform: string, claimedQualifiedCount: number): void {
+    const cov = platformCoverage(platform)
+    if (claimedQualifiedCount > cov.qualifiedNumerator) {
+      throw Error(
+        `Discovery total cannot be claimed as qualified support: claimed ${claimedQualifiedCount} > qualified ${cov.qualifiedNumerator}/${cov.denominator}`,
+      )
+    }
+  }
+
+  return {register, remove, isOperationDispatchable, platformCoverage, assertQualifiedClaim}
+}
+
+export function validatePortableConnectorPack(pack: PortableConnectorPack): {ok: boolean; reason?: string} {
+  if (!pack || typeof pack !== 'object') return {ok: false, reason: 'invalid_pack'}
+  if (!/^[a-z0-9][a-z0-9._-]{1,63}$/i.test(pack.packId)) return {ok: false, reason: 'invalid_pack_id'}
+  if (!/^\d+\.\d+\.\d+$/.test(pack.schemaVersion)) return {ok: false, reason: 'invalid_schema_version'}
+  if (!/^[0-9a-f]{64}$/i.test(pack.sha256)) return {ok: false, reason: 'invalid_digest'}
+  if (!Array.isArray(pack.declaredScopes) || pack.declaredScopes.length === 0) {
+    return {ok: false, reason: 'missing_declared_scopes'}
+  }
+  if (pack.autoEnablePermissions !== false) {
+    return {ok: false, reason: 'auto_enable_permissions_forbidden'}
+  }
+  return {ok: true}
+}

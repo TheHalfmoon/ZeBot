@@ -21,3 +21,7 @@
 - Created isolated worktree on branch `astra/xbot-v4-implementation` from `85ae19ed3c205497ad185086beaf1124c8f1fe05`.
 - Verified pinned toolchain (`node v26.12.1`, `pnpm 12.14.0`) offline install, intake check, TypeScript typecheck, compose check, contract codegen check, V2 plan validator, coverage check, and recovery check.
 - Seeded append-only `docs/xbot/execution/v4-ledger.json` without modifying any frozen `docs/zebot/execution/*` or `docs/zebot/master-plan-v2/*` records.
+
+### 2026-12-25T20:30:40Z — Wave 1 Verified (41/41 tests green)
+- Verified `W35` provenance & E03/E04 pairing, `X01`, `X02`, `X17`, `X05`, `X18`, `S02` synthetic fixture, `X06`, `X09`, `X10` plus regressions `W11`, `W15`, `W19`, `W31`, `W34`, `W35.prepare`.
+- `tsc --noEmit`, `intake check --offline`, `compose --check` passed.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "xbot.v4.ledger.v1",
-  "updatedAt": "2026-12-25T20:15:18Z",
+  "updatedAt": "2026-12-25T20:30:40Z",
   "planBranch": "plan/xbot-master-v4",
   "planCommit": "f1ca3ed59e46f913cea61cb836d82682513fedfd",
   "validatorSha256": "7032564190005DC457ECDE33E35F40792879F92419020A22B39CD5B13F9B11E4",
@@ -706,9 +706,12 @@
         "PHONE"
       ],
       "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no approval.",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-fixture-pending-external",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/W35.provenance.test.mjs",
+        "docs/xbot/execution/evidence/W35/README.md"
+      ]
     },
     "W15": {
       "title": "Connector catalog and conformance",
@@ -1423,9 +1426,11 @@
         "AV3-21"
       ],
       "external": "connections",
-      "v4Status": "blocked-external",
+      "v4Status": "verified-fixture-pending-external",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/S02.test.mjs"
+      ]
     },
     "S03": {
       "title": "Personal host continuity, communication and plan differences",
@@ -1490,9 +1495,11 @@
         "V4-X01"
       ],
       "external": "OS vault qualification",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X01.test.mjs"
+      ]
     },
     "X02": {
       "title": "Model discovery and entitlement",
@@ -1509,9 +1516,11 @@
         "V4-X02"
       ],
       "external": "provider inventory permissions and model rights",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X02.test.mjs"
+      ]
     },
     "X03": {
       "title": "Mixed-route inference",
@@ -1582,9 +1591,11 @@
         "V4-J12"
       ],
       "external": "provider registrations and approved scopes",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X05.test.mjs"
+      ]
     },
     "X06": {
       "title": "First-party browser workspace",
@@ -1602,9 +1613,11 @@
         "V4-X06"
       ],
       "external": "runtime updates and platform review",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X06.test.mjs"
+      ]
     },
     "X07": {
       "title": "Tab delegation and human control",
@@ -1678,9 +1691,11 @@
         "V4-DH"
       ],
       "external": "physical qualification stays W21",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X09.test.mjs"
+      ]
     },
     "X10": {
       "title": "Independent phone model client",
@@ -1699,9 +1714,11 @@
         "V4-J24"
       ],
       "external": "native builds and pairing require W35",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X10.test.mjs"
+      ]
     },
     "X11": {
       "title": "Scheduled work and private briefing",
@@ -1851,9 +1868,11 @@
         "V4-J21"
       ],
       "external": "real model extraction optional",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X17.test.mjs"
+      ]
     },
     "X18": {
       "title": "Connector operations and portable packs",
@@ -1872,9 +1891,11 @@
         "V4-X18"
       ],
       "external": "external catalogs and test tenants",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X18.test.mjs"
+      ]
     },
     "X19": {
       "title": "Integrated adoption and release comparison",

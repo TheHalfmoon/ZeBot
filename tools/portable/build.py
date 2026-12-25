@@ -37,16 +37,18 @@ DEPENDENCIES = [
     'packages/research/index.ts', 'packages/research/README.md',
     'packages/research/Gomri-LICENSE.txt', 'packages/research/Gomri-NOTICE.txt', 'packages/build-bridge/Ascout-LICENSE.txt',
     *('packages/devices/' + name for name in (
-        'index.ts', 'simulator.ts', 'preview.ts', 'package.json', 'README.md')),
+        'index.ts', 'simulator.ts', 'preview.ts', 'board.ts', 'mobile-pairing.ts', 'package.json', 'README.md')),
     'packages/mcp/session.mjs', 'packages/mcp/desktop.mjs', 'packages/mcp/report-peer.mjs', 'packages/mcp/sources.mjs',
     'packages/mcp/README.md', 'tools/intake/mcp-sdk/source-lock.json',
-    'apps/shell/chat.mjs', 'apps/shell/controller.mjs', 'apps/shell/chat-worker.mjs',
+    'apps/shell/chat.mjs', 'apps/shell/controller.mjs', 'apps/shell/chat-worker.mjs', 'apps/shell/browser.ts',
+    'apps/connections/handoff.ts', 'apps/connections/organization.ts',
+    'packages/providers/routes.ts', 'packages/providers/probe.ts',
     'packages/fencing/anchor.ts',
     *('packages/memory/' + name for name in (
         'desktop.mjs', 'windows.ts', 'index.ts', 'indexer.ts', 'erase.ts', 'seal.ts',
         'package.json', 'NOD-LICENSE.txt', 'NOD-NOTICE.txt', 'PROVENANCE.md')),
     *('packages/teams/' + name for name in (
-        'accounts.mjs', 'account-smoke.mjs', 'index.ts', 'providers.ts', 'queue.ts', 'preferences.ts', 'roles.ts',
+        'accounts.mjs', 'account-smoke.mjs', 'index.ts', 'providers.ts', 'queue.ts', 'preferences.ts', 'roles.ts', 'role-drafts.ts',
         'T3-Code-LICENSE.txt', 'README.md')),
     'packages/teams/modes.mjs', 'packages/teams/desktop.mjs', 'packages/teams/rosters.mjs', 'packages/teams/reserve.ts', 'packages/teams/package.json',
     'packages/report/templates.js', 'packages/report/templates.css', 'packages/report/planner.js',

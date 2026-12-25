@@ -365,3 +365,156 @@ export function reviewChannel(current:()=>Review|null,consume:(review:Review)=>b
     }
   }
 }
+
+// --- X10 Independent Phone Workspace & Local Model Client ---
+// COPY-FIRST: Adapted from PocketPal P01-P06 (a-ghorbani/pocketpal-ai MIT).
+// Pure TypeScript with zero Node built-ins for Metro & Hermes compatibility.
+
+export type MobileWorkspaceMode = 'on_this_phone' | 'paired_workspace'
+
+export interface MobileLocalModel {
+  modelId: string
+  sizeMb: number
+  requiredRamMb: number
+  license: string
+  sha256: string
+  installed: boolean
+  downloadState?: 'idle' | 'downloading' | 'paused' | 'canceled' | 'installed'
+}
+
+export interface MobileLocalDraft {
+  draftId: string
+  operationId: string
+  payloadDigest: string
+  savedLocally: true
+  sharedCommitted: false
+}
+
+export function createMobileWorkspaceModel(options: {
+  workspaceMode: MobileWorkspaceMode
+  pairedWorkspaceId: string | null
+  availableRamMb: number
+  airplaneMode: boolean
+}) {
+  let mode: MobileWorkspaceMode = options.workspaceMode
+  let pairedWorkspaceId: string | null = options.pairedWorkspaceId
+  let availableRamMb = options.availableRamMb
+  let airplaneMode = options.airplaneMode
+  const models = new Map<string, MobileLocalModel>()
+  const keychainSlots = new Map<string, string>()
+  const localDrafts: MobileLocalDraft[] = []
+
+  const NAV_TABS = Object.freeze(['Chat', 'Agents', 'Tasks', 'Inbox', 'More'] as const)
+  const MORE_ITEMS = Object.freeze(['Browser', 'Connections', 'Devices', 'Projects', 'Research', 'Settings'] as const)
+
+  function navigationTabs() {
+    return [...NAV_TABS]
+  }
+
+  function moreDestinations() {
+    return [...MORE_ITEMS]
+  }
+
+  function switchWorkspaceMode(next: MobileWorkspaceMode, workspaceId: string | null = null) {
+    if (next === 'paired_workspace' && !workspaceId) {
+      return {ok: false as const, reason: 'no_paired_workspace'}
+    }
+    mode = next
+    pairedWorkspaceId = next === 'paired_workspace' ? workspaceId : null
+    return {ok: true as const, mode, pairedWorkspaceId}
+  }
+
+  function registerLocalModel(model: MobileLocalModel) {
+    check(typeof model.modelId === 'string' && model.modelId.trim().length > 0)
+    check(/^[0-9a-f]{64}$/i.test(model.sha256))
+    models.set(model.modelId, {
+      ...model,
+      downloadState: model.installed ? 'installed' : (model.downloadState ?? 'idle'),
+    })
+  }
+
+  function setDownloadState(modelId: string, state: 'downloading' | 'paused' | 'canceled' | 'installed') {
+    const existing = models.get(modelId)
+    check(existing)
+    existing.downloadState = state
+    existing.installed = state === 'installed'
+    return {...existing}
+  }
+
+  function quoteLocalRun(input: {agentId: string; modelId: string}) {
+    const model = models.get(input.modelId)
+    if (!model || !model.installed) {
+      // Missing local weights stay visibly unavailable; NEVER silently upload to cloud.
+      return {
+        ok: false as const,
+        reason: 'model_unavailable_local' as const,
+        silentCloudUpload: false as const,
+      }
+    }
+    if (model.requiredRamMb > availableRamMb) {
+      return {
+        ok: false as const,
+        reason: 'insufficient_device_memory' as const,
+        silentCloudUpload: false as const,
+      }
+    }
+    return {
+      ok: true as const,
+      agentId: input.agentId,
+      modelId: model.modelId,
+      locality: 'on-device' as const,
+      costMicros: 0,
+      silentCloudUpload: false as const,
+    }
+  }
+
+  // P03 ServerStore migration: replace legacy plaintext key with opaque OS keychain slot ref.
+  function migrateLegacyServerKey(input: {serverId: string; plaintextKey: string}) {
+    check(typeof input.serverId === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(input.serverId))
+    check(typeof input.plaintextKey === 'string' && input.plaintextKey.trim().length > 0)
+    const keychainSlotRef = `oskey:mobile-server-${input.serverId}`
+    keychainSlots.set(input.serverId, keychainSlotRef)
+    return Object.freeze({serverId: input.serverId, keychainSlotRef, migrated: true as const})
+  }
+
+  // Negative control (V4-X10): unpaired phone or airplane mode NEVER commits shared workspace effects;
+  // stores visibly local draft only until explicit paired owner reconciliation.
+  function attemptSharedWorkspaceCommit(input: {operationId: string; payloadDigest: string}) {
+    if (mode !== 'paired_workspace' || !pairedWorkspaceId || airplaneMode) {
+      const draft: MobileLocalDraft = {
+        draftId: `draft-${localDrafts.length + 1}`,
+        operationId: input.operationId,
+        payloadDigest: input.payloadDigest,
+        savedLocally: true,
+        sharedCommitted: false,
+      }
+      localDrafts.push(draft)
+      return {
+        ok: false as const,
+        reason: 'unpaired_local_draft_only' as const,
+        savedAsLocalDraft: true as const,
+        draft,
+      }
+    }
+    return {
+      ok: true as const,
+      workspaceId: pairedWorkspaceId,
+      operationId: input.operationId,
+      queuedForOwnerReconciliation: true as const,
+    }
+  }
+
+  return {
+    navigationTabs,
+    moreDestinations,
+    switchWorkspaceMode,
+    registerLocalModel,
+    setDownloadState,
+    quoteLocalRun,
+    migrateLegacyServerKey,
+    attemptSharedWorkspaceCommit,
+    setMemoryHeadroom(mb: number) { availableRamMb = mb },
+    setAirplaneMode(flag: boolean) { airplaneMode = flag },
+    listDrafts: () => localDrafts.map((d) => ({...d})),
+  }
+}

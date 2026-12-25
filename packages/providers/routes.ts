@@ -156,3 +156,320 @@ export function providerRoutes(db:DatabaseSync,workspace:string,access:Access,pr
     }
   }
 }
+
+// --- X01 V4 Independent AI Connections & Per-Agent Route Bindings ---
+import type {V4OwnerExtension} from '../../apps/owner/v4.ts'
+import {isStableV4Id, v4Fail, type V4Failure} from '../contracts/v4.ts'
+
+export type V4Locality =
+  | 'on-device'
+  | 'loopback-default-11434'
+  | 'loopback-isolated-11435'
+  | 'lan-host'
+  | 'remote-vendor'
+  | 'aggregator-pinned'
+
+export interface V4AccountGrantInput {
+  accountGrantId: string
+  provider: string
+  accountLabel: string
+  endpoint: string
+  region: string
+  locality: V4Locality
+  credentialVaultRef: string
+  ceilingMicros: number
+}
+
+export interface V4AccountGrant extends V4AccountGrantInput {
+  generation: number
+  status: 'active' | 'revoked'
+}
+
+export interface V4BindRouteInput {
+  requestId: string
+  idempotencyKey: string
+  expectedRevision: number
+  expiry: number
+  agentId: string
+  expectedAgentVersion: number
+  routeSetVersion: number
+  stage: string
+  profileId: string
+  accountGrantId: string
+  modelId: string
+  modelRevision: string
+  ceiling: number
+}
+
+export interface V4ResolvedRoute {
+  ok: true
+  agentId: string
+  stage: string
+  accountGrantId: string
+  grantGeneration: number
+  provider: string
+  endpoint: string
+  region: string
+  locality: V4Locality
+  modelId: string
+  modelRevision: string
+  ceilingMicros: number
+  ephemeralOverride: boolean
+}
+
+export function openV4RouteRegistry(owner: V4OwnerExtension) {
+  owner.db.exec(`
+    CREATE TABLE IF NOT EXISTS v4_account_grants (
+      workspaceId TEXT NOT NULL,
+      accountGrantId TEXT NOT NULL,
+      provider TEXT NOT NULL,
+      accountLabel TEXT NOT NULL,
+      endpoint TEXT NOT NULL,
+      region TEXT NOT NULL,
+      locality TEXT NOT NULL,
+      credentialVaultRef TEXT NOT NULL,
+      ceilingMicros INTEGER NOT NULL,
+      generation INTEGER NOT NULL,
+      status TEXT NOT NULL,
+      PRIMARY KEY (workspaceId, accountGrantId)
+    ) STRICT;
+  `)
+
+  function getGrant(accountGrantId: string): V4AccountGrant | null {
+    const row = owner.db
+      .prepare('SELECT * FROM v4_account_grants WHERE workspaceId=? AND accountGrantId=?')
+      .get(owner.workspaceId, accountGrantId) as Record<string, unknown> | undefined
+    if (!row) return null
+    return {
+      accountGrantId: String(row.accountGrantId),
+      provider: String(row.provider),
+      accountLabel: String(row.accountLabel),
+      endpoint: String(row.endpoint),
+      region: String(row.region),
+      locality: String(row.locality) as V4Locality,
+      credentialVaultRef: String(row.credentialVaultRef),
+      ceilingMicros: Number(row.ceilingMicros),
+      generation: Number(row.generation),
+      status: String(row.status) as 'active' | 'revoked',
+    }
+  }
+
+  function registerAccountGrant(input: V4AccountGrantInput): V4AccountGrant {
+    if (!isStableV4Id(input.accountGrantId)) throw Error('accountGrantId must be a stable ASCII ID')
+    if (!isKeyReference(input.credentialVaultRef)) {
+      throw Error('credentialVaultRef must be an opaque OS vault key reference (oskey:...)')
+    }
+    if (!Number.isSafeInteger(input.ceilingMicros) || input.ceilingMicros < 0) {
+      throw Error('ceilingMicros must be a non-negative integer')
+    }
+    const existing = getGrant(input.accountGrantId)
+    const generation = existing ? existing.generation + 1 : 1
+    owner.db.exec('BEGIN IMMEDIATE')
+    try {
+      owner.db
+        .prepare(
+          `INSERT INTO v4_account_grants(workspaceId, accountGrantId, provider, accountLabel, endpoint, region, locality, credentialVaultRef, ceilingMicros, generation, status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active')
+           ON CONFLICT(workspaceId, accountGrantId) DO UPDATE SET
+             provider=excluded.provider, accountLabel=excluded.accountLabel, endpoint=excluded.endpoint,
+             region=excluded.region, locality=excluded.locality, credentialVaultRef=excluded.credentialVaultRef,
+             ceilingMicros=excluded.ceilingMicros, generation=excluded.generation, status='active'`,
+        )
+        .run(
+          owner.workspaceId,
+          input.accountGrantId,
+          input.provider,
+          input.accountLabel,
+          input.endpoint,
+          input.region,
+          input.locality,
+          input.credentialVaultRef,
+          input.ceilingMicros,
+          generation,
+        )
+      owner.db.exec('COMMIT')
+    } catch (error) {
+      if (owner.db.isTransaction) owner.db.exec('ROLLBACK')
+      throw error
+    }
+    return {...input, generation, status: 'active'}
+  }
+
+  function rotateOrRevokeGrant(accountGrantId: string, reason: string): V4AccountGrant {
+    const existing = getGrant(accountGrantId)
+    if (!existing) throw Error('unknown accountGrantId')
+    const nextGen = existing.generation + 1
+    owner.db.exec('BEGIN IMMEDIATE')
+    try {
+      owner.db
+        .prepare('UPDATE v4_account_grants SET generation=?, status=? WHERE workspaceId=? AND accountGrantId=?')
+        .run(nextGen, 'revoked', owner.workspaceId, accountGrantId)
+      owner.db.exec('COMMIT')
+    } catch (error) {
+      if (owner.db.isTransaction) owner.db.exec('ROLLBACK')
+      throw error
+    }
+    owner.recordTombstone(`grant:${accountGrantId}`, nextGen, 'account_grant', reason)
+    return {...existing, generation: nextGen, status: 'revoked'}
+  }
+
+  function bindRoute(input: V4BindRouteInput) {
+    const state = owner.state()
+    return owner.executeMutation(
+      {
+        requestId: input.requestId,
+        workspaceId: owner.workspaceId,
+        expectedEpoch: state.epoch,
+        expectedRevision: input.expectedRevision,
+        idempotencyKey: input.idempotencyKey,
+        purpose: `bind ${input.agentId}:${input.stage}`,
+        expiry: input.expiry,
+        method: 'routes.bind',
+        payload: {
+          agentId: input.agentId,
+          expectedAgentVersion: input.expectedAgentVersion,
+          routeSetVersion: input.routeSetVersion,
+          stage: input.stage,
+          profileId: input.profileId,
+          accountGrantId: input.accountGrantId,
+          modelId: input.modelId,
+          modelRevision: input.modelRevision,
+          ceiling: input.ceiling,
+        },
+      },
+      ({db, now}) => {
+        const grant = getGrant(input.accountGrantId)
+        if (!grant || grant.status !== 'active') {
+          return v4Fail('DENIED', 'reauth', 'accountGrantId is missing or revoked')
+        }
+        if (input.ceiling > grant.ceilingMicros) {
+          return v4Fail('DENIED', 'cost_exhausted', 'route ceiling exceeds account grant ceiling')
+        }
+        const bindingId = `bind-${randomUUID().slice(0, 12)}`
+        db.prepare('UPDATE v4_route_bindings SET active=0 WHERE workspaceId=? AND agentId=? AND stage=? AND active=1')
+          .run(owner.workspaceId, input.agentId, input.stage)
+        db.prepare(
+          `INSERT INTO v4_route_bindings(bindingId, workspaceId, agentId, agentVersion, routeSetVersion, stage, profileId, accountGrantId, grantGeneration, modelId, modelRevision, ceilingMicros, active, createdAt)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+        ).run(
+          bindingId,
+          owner.workspaceId,
+          input.agentId,
+          input.expectedAgentVersion,
+          input.routeSetVersion,
+          input.stage,
+          input.profileId,
+          grant.accountGrantId,
+          grant.generation,
+          input.modelId,
+          input.modelRevision,
+          input.ceiling,
+          now,
+        )
+        return {
+          ok: true,
+          operationId: bindingId,
+          status: 'bound',
+          eventType: 'Completed',
+          evidenceRefs: [bindingId],
+          data: {
+            bindingId,
+            agentId: input.agentId,
+            stage: input.stage,
+            accountGrantId: grant.accountGrantId,
+            grantGeneration: grant.generation,
+            modelId: input.modelId,
+          },
+        }
+      },
+    )
+  }
+
+  function resolveForRun(options: {
+    agentId: string
+    stage: string
+    expectedGrantGeneration?: number
+    composerOverride?: {
+      accountGrantId: string
+      modelId: string
+      modelRevision?: string
+      historyTransferConsentDigest?: string
+    }
+  }): V4ResolvedRoute | V4Failure {
+    const row = owner.db
+      .prepare('SELECT * FROM v4_route_bindings WHERE workspaceId=? AND agentId=? AND stage=? AND active=1')
+      .get(owner.workspaceId, options.agentId, options.stage) as Record<string, unknown> | undefined
+    if (!row) {
+      return v4Fail('UNAVAILABLE', 'model_missing', `no active route binding for ${options.agentId}:${options.stage}`)
+    }
+    const baseGrant = getGrant(String(row.accountGrantId))
+    if (!baseGrant) {
+      return v4Fail('DENIED', 'reauth', 'bound account grant not found')
+    }
+
+    if (options.composerOverride) {
+      const targetGrant = getGrant(options.composerOverride.accountGrantId)
+      if (!targetGrant || targetGrant.status !== 'active') {
+        return v4Fail('DENIED', 'reauth', 'override account grant is unavailable or revoked')
+      }
+      const crossesBoundary =
+        targetGrant.accountGrantId !== baseGrant.accountGrantId ||
+        targetGrant.endpoint !== baseGrant.endpoint ||
+        targetGrant.region !== baseGrant.region ||
+        targetGrant.locality !== baseGrant.locality
+      if (crossesBoundary && !options.composerOverride.historyTransferConsentDigest) {
+        return v4Fail(
+          'DENIED',
+          'lost_authority',
+          'crossing account, endpoint, region, or locality boundary requires explicit history-transfer consent',
+        )
+      }
+      return {
+        ok: true,
+        agentId: options.agentId,
+        stage: options.stage,
+        accountGrantId: targetGrant.accountGrantId,
+        grantGeneration: targetGrant.generation,
+        provider: targetGrant.provider,
+        endpoint: targetGrant.endpoint,
+        region: targetGrant.region,
+        locality: targetGrant.locality,
+        modelId: options.composerOverride.modelId,
+        modelRevision: options.composerOverride.modelRevision ?? String(row.modelRevision),
+        ceilingMicros: Math.min(Number(row.ceilingMicros), targetGrant.ceilingMicros),
+        ephemeralOverride: true,
+      }
+    }
+
+    const boundGen = Number(row.grantGeneration)
+    if (
+      baseGrant.status !== 'active' ||
+      baseGrant.generation !== boundGen ||
+      (options.expectedGrantGeneration !== undefined && options.expectedGrantGeneration !== baseGrant.generation)
+    ) {
+      return v4Fail(
+        'DENIED',
+        'reauth',
+        'account grant was rotated or revoked; pause-by-default requires reauthorization with zero silent fallback',
+      )
+    }
+
+    return {
+      ok: true,
+      agentId: options.agentId,
+      stage: options.stage,
+      accountGrantId: baseGrant.accountGrantId,
+      grantGeneration: baseGrant.generation,
+      provider: baseGrant.provider,
+      endpoint: baseGrant.endpoint,
+      region: baseGrant.region,
+      locality: baseGrant.locality,
+      modelId: String(row.modelId),
+      modelRevision: String(row.modelRevision),
+      ceilingMicros: Number(row.ceilingMicros),
+      ephemeralOverride: false,
+    }
+  }
+
+  return {registerAccountGrant, rotateOrRevokeGrant, bindRoute, resolveForRun, getGrant}
+}
