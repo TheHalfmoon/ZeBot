@@ -1,0 +1,1917 @@
+{
+  "schemaVersion": "xbot.v4.ledger.v1",
+  "updatedAt": "2026-12-25T20:15:18Z",
+  "planBranch": "plan/xbot-master-v4",
+  "planCommit": "f1ca3ed59e46f913cea61cb836d82682513fedfd",
+  "validatorSha256": "7032564190005DC457ECDE33E35F40792879F92419020A22B39CD5B13F9B11E4",
+  "engineeringBaseline": "85ae19ed3c205497ad185086beaf1124c8f1fe05",
+  "implementationBranch": "astra/xbot-v4-implementation",
+  "authorization": {
+    "founderApprovedV4": true,
+    "copyFirstAuth1Active": true,
+    "mainMergeAuthorized": false,
+    "repoRenameAuthorized": false,
+    "realPaymentsAuthorized": false,
+    "liveUnauthorizedAccountMutations": false
+  },
+  "activeGates": {
+    "W02_GateA": "provisional-candidate-A",
+    "W02_GateB": "pending-physical-reference",
+    "W02_GateC": "pending-release-evidence",
+    "W04_R10": "open-pending-independent-w46-verification",
+    "W05_R12": "open-pending-independent-w46-verification",
+    "NB12_ManagedCloud": "deferred"
+  },
+  "totals": {
+    "orders": 69,
+    "acceptanceScenarios": 547,
+    "v4Scenarios": 64,
+    "requirementLinks": 2266
+  },
+  "orders": {
+    "W01": {
+      "title": "Source intake and workspace",
+      "owner": "Intake",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [],
+      "target": "tools/intake/index.ts",
+      "test": "acceptance/W01.test.mjs",
+      "scenarioRefs": [
+        "AW01",
+        "Q16"
+      ],
+      "external": "rights",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W02": {
+      "title": "Owner boundary spike",
+      "owner": "Runtime",
+      "state": "provisional-foundation-selected",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W01"
+      ],
+      "target": "labs/owner-spike/index.ts",
+      "test": "acceptance/W02.test.mjs",
+      "scenarioRefs": [
+        "AW02",
+        "Q10",
+        "Q15",
+        "Q25",
+        "Q26",
+        "LAB"
+      ],
+      "external": "recovery",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W03": {
+      "title": "Versioned contracts",
+      "owner": "Contracts",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W02"
+      ],
+      "target": "packages/contracts/index.ts",
+      "test": "acceptance/W03.test.mjs",
+      "scenarioRefs": [
+        "AW03",
+        "PARITY"
+      ],
+      "external": "identity",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W04": {
+      "title": "Identity and capability checks",
+      "owner": "Security",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W03"
+      ],
+      "target": "packages/policy/index.ts",
+      "test": "acceptance/W04.test.mjs",
+      "scenarioRefs": [
+        "AW04",
+        "PB23",
+        "PE13"
+      ],
+      "external": "identity",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W05": {
+      "title": "Durable owner and journal",
+      "owner": "Runtime",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W03",
+        "W04"
+      ],
+      "target": "apps/owner/index.ts",
+      "test": "acceptance/W05.test.mjs",
+      "scenarioRefs": [
+        "AW05",
+        "PE08",
+        "PE16",
+        "PE17",
+        "PN14",
+        "COMPOSE"
+      ],
+      "external": "recovery",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W06": {
+      "title": "Local first-run report",
+      "owner": "Local experience",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W05"
+      ],
+      "target": "packages/report/index.ts",
+      "test": "acceptance/W06.test.mjs",
+      "scenarioRefs": [
+        "AW06"
+      ],
+      "external": "experience",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W11": {
+      "title": "Model routes and bot teams",
+      "owner": "Agents",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W04",
+        "W05"
+      ],
+      "target": "packages/teams/index.ts",
+      "test": "acceptance/W11.test.mjs",
+      "scenarioRefs": [
+        "AW11",
+        "PB01",
+        "PB02",
+        "PB03",
+        "PB05",
+        "PB08",
+        "PB09",
+        "PB10",
+        "PB11",
+        "PB12",
+        "PB18",
+        "PB19",
+        "PB20",
+        "PB21",
+        "PB22",
+        "PN19",
+        "PN22"
+      ],
+      "external": "Hosted account evidence needs authorized test access. Use local protocol peers first.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W12": {
+      "title": "Private memory and erasure",
+      "owner": "Privacy",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W04",
+        "W05"
+      ],
+      "target": "packages/memory/index.ts",
+      "test": "acceptance/W12.test.mjs",
+      "scenarioRefs": [
+        "AW12",
+        "PB17",
+        "PI01",
+        "PI02",
+        "PI03",
+        "PI04",
+        "PI05",
+        "PI06",
+        "PI07",
+        "PI08",
+        "PI10",
+        "PI11",
+        "PI12",
+        "PI13",
+        "PI14",
+        "PI15",
+        "PI16",
+        "PI17",
+        "PN12",
+        "PN17",
+        "PX08",
+        "AV3-22"
+      ],
+      "external": "Platform protected storage qualification and independent privacy review before personal data.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W13": {
+      "title": "MCP client and gateway",
+      "owner": "Protocols",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W04",
+        "W05"
+      ],
+      "target": "packages/mcp/index.ts",
+      "test": "acceptance/W13.test.mjs",
+      "scenarioRefs": [
+        "AW13",
+        "PF06",
+        "PF09",
+        "PF10",
+        "PF11",
+        "PF12",
+        "PF13",
+        "PF14",
+        "PF15",
+        "PF16",
+        "Q13",
+        "Q14",
+        "AV3-16"
+      ],
+      "external": "Remote account tests need approved fixtures and distribution review. Local SDK peers remain available.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W19": {
+      "title": "Device registry and consent",
+      "owner": "Devices",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W04",
+        "W05"
+      ],
+      "target": "packages/devices/index.ts",
+      "test": "acceptance/W19.test.mjs",
+      "scenarioRefs": [
+        "AW19",
+        "PD10",
+        "PD11",
+        "PD12",
+        "PD27"
+      ],
+      "external": "Physical targets and supported platform transport qualification remain separate.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W46": {
+      "title": "Witness and handover",
+      "owner": "Fencing",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W05"
+      ],
+      "target": "packages/fencing/index.ts",
+      "test": "acceptance/W46.test.mjs",
+      "scenarioRefs": [
+        "AW46",
+        "PE09",
+        "PE15",
+        "PN23",
+        "PX05",
+        "Q01",
+        "Q27",
+        "R20-Overnight",
+        "AV3-04",
+        "HANDOFF"
+      ],
+      "external": "Independent platform storage and dual-host evidence. Keep W04-R10 and W05-R12 open.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W07": {
+      "title": "Reviewable teaching draft",
+      "owner": "Skills",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W06"
+      ],
+      "target": "packages/teach/index.ts",
+      "test": "acceptance/W07.test.mjs",
+      "scenarioRefs": [
+        "AW07",
+        "PJ06",
+        "PJ08"
+      ],
+      "external": "skills",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W08": {
+      "title": "Decision inbox and handback",
+      "owner": "Decision UX",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W05",
+        "W06"
+      ],
+      "target": "apps/inbox/index.ts",
+      "test": "acceptance/W08.test.mjs",
+      "scenarioRefs": [
+        "AW08",
+        "PA08",
+        "PA10",
+        "PN07",
+        "Q06",
+        "AV3-17",
+        "AV3-18"
+      ],
+      "external": "experience",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W20": {
+      "title": "Voice and physical arbitration",
+      "owner": "Voice",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W11",
+        "W19"
+      ],
+      "target": "packages/voice/index.ts",
+      "test": "acceptance/W20.test.mjs",
+      "scenarioRefs": [
+        "AW20",
+        "PD25",
+        "PH05",
+        "PH06",
+        "PH07",
+        "PH08"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no later keystroke.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W32": {
+      "title": "Backup and deletion rehearsal",
+      "owner": "Recovery",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W12",
+        "W46"
+      ],
+      "target": "tools/restore/index.ts",
+      "test": "acceptance/W32.test.mjs",
+      "scenarioRefs": [
+        "T13",
+        "AW32",
+        "PI18",
+        "Q12",
+        "X11",
+        "AV3-12"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no stale search.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W09": {
+      "title": "Schedule and offline ownership",
+      "owner": "Scheduling",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W05",
+        "W08",
+        "W46"
+      ],
+      "target": "packages/schedules/index.ts",
+      "test": "acceptance/W09.test.mjs",
+      "scenarioRefs": [
+        "AW09",
+        "PA09",
+        "PE01",
+        "PE02",
+        "PE03",
+        "PE10",
+        "PE11",
+        "PE12",
+        "PE14",
+        "PE18",
+        "Q02",
+        "Q03",
+        "AV3-27"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no expired catch-up.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W30": {
+      "title": "Conversation and command palette",
+      "owner": "Desktop",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W06",
+        "W08"
+      ],
+      "target": "apps/shell/index.ts",
+      "test": "acceptance/W30.test.mjs",
+      "scenarioRefs": [
+        "AW30",
+        "PA01",
+        "PA02",
+        "PA03",
+        "PA04",
+        "PA05",
+        "PA06",
+        "PA07",
+        "PN03",
+        "PN04",
+        "PN05",
+        "PN09"
+      ],
+      "external": "Human assistive-technology and native picker checks, additional platform and P3 evidence.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W42": {
+      "title": "Browser and desktop isolation",
+      "owner": "Native control",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W19",
+        "W20",
+        "W46"
+      ],
+      "target": "apps/executor/index.ts",
+      "test": "acceptance/W42.test.mjs",
+      "scenarioRefs": [
+        "AW42",
+        "PA13",
+        "PD01",
+        "PD02",
+        "PD03",
+        "PD06",
+        "PD13",
+        "PD14",
+        "PD15",
+        "PD16",
+        "PD17",
+        "PD18",
+        "PD23",
+        "PD24",
+        "V4-NB01"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no action to wrong target.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W10": {
+      "title": "First vertical acceptance",
+      "owner": "Verification",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W07",
+        "W08",
+        "W09",
+        "W30"
+      ],
+      "target": "tests/vertical/index.ts",
+      "test": "acceptance/W10.test.mjs",
+      "scenarioRefs": [
+        "T01",
+        "T04",
+        "T12",
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "AW10",
+        "PA11",
+        "PN10",
+        "L05"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no verified success.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W14": {
+      "title": "Connection center and accounts",
+      "owner": "Connections",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W11",
+        "W13",
+        "W30"
+      ],
+      "target": "apps/connections/index.ts",
+      "test": "acceptance/W14.test.mjs",
+      "scenarioRefs": [
+        "AW14",
+        "PF17",
+        "PF18",
+        "PF19",
+        "PF20",
+        "PF21",
+        "PF22",
+        "PF23",
+        "PF24",
+        "PF25",
+        "PF26",
+        "PF27",
+        "Q09"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no account substitution.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W18": {
+      "title": "Build handoff and return",
+      "owner": "Build bridge",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W05",
+        "W11",
+        "W30"
+      ],
+      "target": "packages/build-bridge/index.ts",
+      "test": "acceptance/W18.test.mjs",
+      "scenarioRefs": [
+        "T07",
+        "AW18",
+        "PB06",
+        "PG01",
+        "PG02",
+        "PG03",
+        "PG04",
+        "PG05",
+        "PG06",
+        "PG07",
+        "PG08",
+        "PG09",
+        "PG10",
+        "PG11",
+        "PG12",
+        "PG13",
+        "PG14",
+        "PG15",
+        "PG16",
+        "PX07",
+        "R20-Build",
+        "R07",
+        "X12"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no mutation of user checkout.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W22": {
+      "title": "Skill studio and safe replay",
+      "owner": "Skills",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W07",
+        "W12",
+        "W13",
+        "W09"
+      ],
+      "target": "apps/skills/index.ts",
+      "test": "acceptance/W22.test.mjs",
+      "scenarioRefs": [
+        "AW22",
+        "PJ07",
+        "PJ09",
+        "PJ10",
+        "PJ11",
+        "PJ17",
+        "PN15",
+        "AV3-20"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no inherited consent.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W31": {
+      "title": "Provider profiles and portability",
+      "owner": "Providers",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W11",
+        "W30"
+      ],
+      "target": "packages/providers/index.ts",
+      "test": "acceptance/W31.test.mjs",
+      "scenarioRefs": [
+        "AW31",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PB16",
+        "PC01",
+        "PC02",
+        "PC03",
+        "PC04",
+        "PC05",
+        "PC06",
+        "PC07",
+        "PC08",
+        "PC09",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PC16",
+        "PC17",
+        "PC18",
+        "PC19",
+        "PC20",
+        "PC21",
+        "PC22",
+        "PC23",
+        "PC24",
+        "PN21"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no implicit routing.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W35": {
+      "title": "Independent mobile application and optional pairing",
+      "owner": "Mobile",
+      "state": "in-progress",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W19",
+        "W30",
+        "W46"
+      ],
+      "target": "apps/mobile/index.ts",
+      "test": "acceptance/W35.test.mjs",
+      "scenarioRefs": [
+        "AW35",
+        "PD04",
+        "PD05",
+        "Q04",
+        "Q17",
+        "R20-Standalone",
+        "R01",
+        "AV3-19",
+        "PHONE"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no approval.",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W15": {
+      "title": "Connector catalog and conformance",
+      "owner": "Conformance",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W13",
+        "W14"
+      ],
+      "target": "tools/conformance/index.ts",
+      "test": "acceptance/W15.test.mjs",
+      "scenarioRefs": [
+        "AW15",
+        "PF34",
+        "PF35",
+        "PF36",
+        "PF37",
+        "PF38",
+        "Q18",
+        "Q19",
+        "Q20"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no inflated denominator or silent drop.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W16": {
+      "title": "Change watches and briefing",
+      "owner": "Monitoring",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W09",
+        "W12",
+        "W14"
+      ],
+      "target": "packages/briefing/index.ts",
+      "test": "acceptance/W16.test.mjs",
+      "scenarioRefs": [
+        "T02",
+        "AW16",
+        "PE06",
+        "PE07",
+        "PM11",
+        "PM12",
+        "PM13",
+        "PN01",
+        "PN02",
+        "Q07"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no duplicate alert.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W17": {
+      "title": "Private channels and Discord",
+      "owner": "Channels",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W09",
+        "W11",
+        "W14"
+      ],
+      "target": "packages/channels/index.ts",
+      "test": "acceptance/W17.test.mjs",
+      "scenarioRefs": [
+        "T11",
+        "AW17",
+        "PM01",
+        "PX04",
+        "V4-NB03"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no authority change.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W23": {
+      "title": "Research and accessible exports",
+      "owner": "Research",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W11",
+        "W12",
+        "W14"
+      ],
+      "target": "packages/research/index.ts",
+      "test": "acceptance/W23.test.mjs",
+      "scenarioRefs": [
+        "T06",
+        "T16",
+        "AW23",
+        "PB04",
+        "PI09",
+        "PK04",
+        "PK05"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no invented citation.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W25": {
+      "title": "ZeCard sandbox",
+      "owner": "Wallet",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W05",
+        "W09",
+        "W11",
+        "W14",
+        "W46"
+      ],
+      "target": "labs/wallet/index.ts",
+      "test": "acceptance/W25.test.mjs",
+      "scenarioRefs": [
+        "AW25",
+        "PB07",
+        "PL01",
+        "PL02",
+        "PL05",
+        "PL06",
+        "PL07",
+        "PL08",
+        "PL09",
+        "PL10",
+        "PL11",
+        "PL12",
+        "PL13"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no repeat authorization.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W33": {
+      "title": "Connector kit and marketplace",
+      "owner": "Integrations",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W13",
+        "W14"
+      ],
+      "target": "packages/connector-kit/index.ts",
+      "test": "acceptance/W33.test.mjs",
+      "scenarioRefs": [
+        "AW33",
+        "PF07",
+        "PF28",
+        "PF29",
+        "PF31",
+        "PF32"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no silent upgrade.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W40": {
+      "title": "Install, migration and updater",
+      "owner": "Distribution",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W10",
+        "W32"
+      ],
+      "target": "tools/installer/index.ts",
+      "test": "acceptance/W40.test.mjs",
+      "scenarioRefs": [
+        "AW40"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no outdated writer.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W41": {
+      "title": "Speech, wake and dialects",
+      "owner": "Speech",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W20",
+        "W30",
+        "W31"
+      ],
+      "target": "packages/speech/index.ts",
+      "test": "acceptance/W41.test.mjs",
+      "scenarioRefs": [
+        "T03",
+        "T18",
+        "AW41",
+        "PD19",
+        "PH01",
+        "PH02",
+        "PH03",
+        "PH04",
+        "PH09",
+        "PH10",
+        "PH11",
+        "PH12",
+        "PH13",
+        "PH14",
+        "PH15",
+        "PH16",
+        "AV3-11",
+        "V4-NB04"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no capture.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W21": {
+      "title": "Fleet and device verification",
+      "owner": "Fleet",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W18",
+        "W19",
+        "W20",
+        "W35",
+        "W42",
+        "W41"
+      ],
+      "target": "apps/fleet/index.ts",
+      "test": "acceptance/W21.test.mjs",
+      "scenarioRefs": [
+        "T05",
+        "T17",
+        "AW21",
+        "PD07",
+        "PD08",
+        "PD09",
+        "PD20",
+        "PD21",
+        "PD22",
+        "PD26",
+        "PD28",
+        "PN13",
+        "M01",
+        "M02",
+        "M03",
+        "R05",
+        "X09"
+      ],
+      "external": "devices",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W24": {
+      "title": "Controlled experiments",
+      "owner": "Evaluation",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W18",
+        "W23"
+      ],
+      "target": "labs/experiments/index.ts",
+      "test": "acceptance/W24.test.mjs",
+      "scenarioRefs": [
+        "T15",
+        "AW24",
+        "PK01",
+        "PK02",
+        "PK03",
+        "PK06",
+        "PK07",
+        "PK08",
+        "PK09",
+        "PK10",
+        "PK11",
+        "PK12",
+        "PK13",
+        "PK14",
+        "PX06",
+        "X19"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no promotion.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W26": {
+      "title": "Shared artifacts and accessibility",
+      "owner": "Artifacts",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W08",
+        "W12",
+        "W23",
+        "W30"
+      ],
+      "target": "apps/artifacts/index.ts",
+      "test": "acceptance/W26.test.mjs",
+      "scenarioRefs": [
+        "AW26",
+        "PA12",
+        "X05",
+        "X15",
+        "AV3-07",
+        "AV3-08",
+        "AV3-24",
+        "AV3-25",
+        "AV3-28"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no reopen.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W34": {
+      "title": "Generated compatibility packs",
+      "owner": "Conformance",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W15",
+        "W33"
+      ],
+      "target": "tools/packs/index.ts",
+      "test": "acceptance/W34.test.mjs",
+      "scenarioRefs": [
+        "T08",
+        "T09",
+        "AW34",
+        "PF01",
+        "PF02",
+        "PF03",
+        "PF04",
+        "PF05",
+        "PF08",
+        "PF33",
+        "PF39",
+        "PF40",
+        "PF41",
+        "PF42",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "R04",
+        "X08"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no old grant.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W36": {
+      "title": "Ticket and issuer sandbox",
+      "owner": "Wallet",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W25",
+        "W46"
+      ],
+      "target": "packages/issuer-sandbox/index.ts",
+      "test": "acceptance/W36.test.mjs",
+      "scenarioRefs": [
+        "T10",
+        "AW36",
+        "PL03",
+        "PL04",
+        "PL14",
+        "PL15",
+        "PL16",
+        "PL17",
+        "PL18",
+        "PL19",
+        "PL20",
+        "PL21",
+        "PL22",
+        "PL23",
+        "PX03",
+        "Q05",
+        "Q11",
+        "Q28",
+        "Q29",
+        "R08",
+        "X13",
+        "AV3-05"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no duplicate purchase.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W37": {
+      "title": "Market alerts and paper ledger",
+      "owner": "Markets",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W17",
+        "W25"
+      ],
+      "target": "labs/paper/index.ts",
+      "test": "acceptance/W37.test.mjs",
+      "scenarioRefs": [
+        "AW37",
+        "PX01",
+        "R09",
+        "X14"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no trade.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W39": {
+      "title": "Workflow compiler and repair",
+      "owner": "Automation",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W09",
+        "W22",
+        "W33"
+      ],
+      "target": "packages/workflows/index.ts",
+      "test": "acceptance/W39.test.mjs",
+      "scenarioRefs": [
+        "AW39",
+        "PF30",
+        "PJ01",
+        "PJ02",
+        "PJ03",
+        "PJ04",
+        "PJ05",
+        "PJ12",
+        "PJ13",
+        "PJ14",
+        "PJ15",
+        "PJ16",
+        "PJ18",
+        "PN06",
+        "PN08",
+        "PN20",
+        "R06",
+        "X10",
+        "AV3-23",
+        "AV3-26"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no execution.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W38": {
+      "title": "Portable teams and shared spaces",
+      "owner": "Sharing",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W11",
+        "W12",
+        "W26",
+        "W31"
+      ],
+      "target": "packages/shares/index.ts",
+      "test": "acceptance/W38.test.mjs",
+      "scenarioRefs": [
+        "T14",
+        "T19",
+        "AW38",
+        "PB24",
+        "PB25",
+        "PB26",
+        "PB27",
+        "PB28",
+        "PN11",
+        "PN16",
+        "X04",
+        "X06",
+        "AV3-03",
+        "AV3-06",
+        "V4-NB11"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no export of either.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W43": {
+      "title": "Channel and notification adapters",
+      "owner": "Notifications",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W16",
+        "W17",
+        "W34"
+      ],
+      "target": "packages/notifications/index.ts",
+      "test": "acceptance/W43.test.mjs",
+      "scenarioRefs": [
+        "AW43",
+        "PE04",
+        "PE05",
+        "PM02",
+        "PM03",
+        "PM04",
+        "PM05",
+        "PM06",
+        "PM07",
+        "PM08",
+        "PM09",
+        "PM10",
+        "X03",
+        "AV3-02",
+        "V4-NB05",
+        "V4-NB06"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no second notification.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W45": {
+      "title": "Financial activation dossier",
+      "owner": "Financial review",
+      "state": "verified-synthetic",
+      "executionClass": "preserve and regress",
+      "requires": [
+        "W36",
+        "W37",
+        "W34"
+      ],
+      "target": "tools/financial-gates/index.ts",
+      "test": "acceptance/W45.test.mjs",
+      "scenarioRefs": [
+        "AW45",
+        "PX02"
+      ],
+      "external": "Use isolated synthetic subjects and short grants. Inspect logs for secrets. no live checkout.",
+      "v4Status": "preserved-baseline",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W44": {
+      "title": "Cross-surface and language qualification",
+      "owner": "Quality",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W30",
+        "W31",
+        "W38",
+        "W39",
+        "W41",
+        "W43",
+        "W35",
+        "W21",
+        "W24",
+        "W36",
+        "W40"
+      ],
+      "target": "tests/experience/index.ts",
+      "test": "acceptance/W44.test.mjs",
+      "scenarioRefs": [
+        "AW44",
+        "PN18",
+        "R20-Correction",
+        "ROUTES",
+        "R02",
+        "R03",
+        "R10",
+        "X01",
+        "X02",
+        "X17",
+        "X20",
+        "AV3-01",
+        "AV3-13"
+      ],
+      "external": "experience",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W27": {
+      "title": "Private beta rehearsal",
+      "owner": "Quality",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W10",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W20",
+        "W22",
+        "W26",
+        "W40",
+        "W44",
+        "W34",
+        "W32"
+      ],
+      "target": "tests/beta/index.ts",
+      "test": "acceptance/W27.test.mjs",
+      "scenarioRefs": [
+        "AW27",
+        "Q08"
+      ],
+      "external": "experience",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W28": {
+      "title": "Comparative qualification",
+      "owner": "Evaluation",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W21",
+        "W24",
+        "W25",
+        "W27",
+        "W45"
+      ],
+      "target": "tests/benchmark/index.ts",
+      "test": "acceptance/W28.test.mjs",
+      "scenarioRefs": [
+        "AW28",
+        "X18",
+        "RETURN",
+        "V4-NB12"
+      ],
+      "external": "benchmark",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "W29": {
+      "title": "Release evidence and rollback",
+      "owner": "Release review",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W28"
+      ],
+      "target": "tools/release/index.ts",
+      "test": "acceptance/W29.test.mjs",
+      "scenarioRefs": [
+        "AW29"
+      ],
+      "external": "release",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "S01": {
+      "title": "Provider-specific research, creative work and living pages",
+      "owner": "Creation",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W11",
+        "W23",
+        "W26",
+        "W30",
+        "W31",
+        "W35"
+      ],
+      "target": "apps/artifacts/creation.ts",
+      "test": "acceptance/S01.test.mjs",
+      "scenarioRefs": [
+        "AS01",
+        "X16",
+        "AV3-09",
+        "AV3-10",
+        "AV3-14",
+        "AV3-15"
+      ],
+      "external": "experience",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "S02": {
+      "title": "Organization connectors, interactive apps and private deployment controls",
+      "owner": "Organization connections",
+      "state": "blocked",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W13",
+        "W14",
+        "W15",
+        "W33",
+        "W34",
+        "W38"
+      ],
+      "target": "apps/connections/organization.ts",
+      "test": "acceptance/S02.test.mjs",
+      "scenarioRefs": [
+        "AS02",
+        "AV3-21"
+      ],
+      "external": "connections",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "S03": {
+      "title": "Personal host continuity, communication and plan differences",
+      "owner": "Personal continuity",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W09",
+        "W17",
+        "W20",
+        "W25",
+        "W35",
+        "W43",
+        "W46"
+      ],
+      "target": "packages/notifications/coverage.ts",
+      "test": "acceptance/S03.test.mjs",
+      "scenarioRefs": [
+        "AS03"
+      ],
+      "external": "devices",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "S04": {
+      "title": "Provider-specific agent session portability",
+      "owner": "Session portability",
+      "state": "blocked",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W11",
+        "W30",
+        "W31",
+        "W35",
+        "W38"
+      ],
+      "target": "packages/providers/resume.ts",
+      "test": "acceptance/S04.test.mjs",
+      "scenarioRefs": [
+        "AS04",
+        "X07"
+      ],
+      "external": "identity",
+      "v4Status": "blocked-external",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X01": {
+      "title": "Independent AI connections",
+      "owner": "Profiles",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W11",
+        "W31",
+        "W14"
+      ],
+      "target": "packages/providers/routes.ts packages/teams/accounts.mjs packages/report/studio.js",
+      "test": "acceptance/X01.test.mjs",
+      "scenarioRefs": [
+        "V4-X01"
+      ],
+      "external": "OS vault qualification",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X02": {
+      "title": "Model discovery and entitlement",
+      "owner": "Discovery",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W31",
+        "W13"
+      ],
+      "target": "packages/providers/probe.ts packages/teams/local.mjs",
+      "test": "acceptance/X02.test.mjs",
+      "scenarioRefs": [
+        "V4-X02"
+      ],
+      "external": "provider inventory permissions and model rights",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X03": {
+      "title": "Mixed-route inference",
+      "owner": "Inference",
+      "state": "proposed",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "X01",
+        "X02",
+        "W05",
+        "W46"
+      ],
+      "target": "packages/teams/desktop.mjs packages/providers/stream.ts packages/teams/messages.mjs apps/owner/index.ts packages/fencing/witness.ts",
+      "test": "acceptance/X03.test.mjs",
+      "scenarioRefs": [
+        "V4-X03",
+        "V4-J05",
+        "V4-J18",
+        "V4-NB10"
+      ],
+      "external": "No personal records until W05 driver, WAL, restore and W46 proof. Approved test accounts, rates and local runtime for live routing.",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X04": {
+      "title": "Discussion and adversarial Council",
+      "owner": "Teams",
+      "state": "proposed",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "X03",
+        "W38",
+        "W26"
+      ],
+      "target": "packages/teams/messages.mjs packages/teams/desktop.mjs packages/report/studio.js",
+      "test": "acceptance/X04.test.mjs",
+      "scenarioRefs": [
+        "V4-X04",
+        "V4-J04",
+        "V4-J09",
+        "V4-J10",
+        "V4-J23",
+        "V4-NB07"
+      ],
+      "external": "model quality requires matched benchmark",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X05": {
+      "title": "Account return to task",
+      "owner": "Connect",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W14",
+        "W13",
+        "W08"
+      ],
+      "target": "apps/connections/index.mjs packages/report/studio.js",
+      "test": "acceptance/X05.test.mjs",
+      "scenarioRefs": [
+        "V4-X05",
+        "V4-J01",
+        "V4-J02",
+        "V4-J03",
+        "V4-J12"
+      ],
+      "external": "provider registrations and approved scopes",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X06": {
+      "title": "First-party browser workspace",
+      "owner": "Browser",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W42",
+        "W30",
+        "W04"
+      ],
+      "target": "packages/report/window.cjs apps/shell/browser.ts",
+      "test": "acceptance/X06.test.mjs",
+      "scenarioRefs": [
+        "V4-X06"
+      ],
+      "external": "runtime updates and platform review",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X07": {
+      "title": "Tab delegation and human control",
+      "owner": "Interaction",
+      "state": "proposed",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "X06",
+        "W20",
+        "W19"
+      ],
+      "target": "apps/shell/browser.ts apps/executor/index.ts",
+      "test": "acceptance/X07.test.mjs",
+      "scenarioRefs": [
+        "V4-X07",
+        "V4-NB02"
+      ],
+      "external": "hardware and accessibility testing",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X08": {
+      "title": "Traceable research and creative workspace",
+      "owner": "Research",
+      "state": "proposed",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "X06",
+        "W23",
+        "W24",
+        "W26"
+      ],
+      "target": "packages/research/index.ts packages/report/documents.js",
+      "test": "acceptance/X08.test.mjs",
+      "scenarioRefs": [
+        "V4-X08",
+        "V4-J06"
+      ],
+      "external": "licensed sources and optional media models",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X09": {
+      "title": "Multi-device assignment board",
+      "owner": "Devices",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W19",
+        "W46",
+        "W09",
+        "W05"
+      ],
+      "target": "packages/devices/authorized.ts packages/fencing/witness.ts",
+      "test": "acceptance/X09.test.mjs",
+      "scenarioRefs": [
+        "V4-X09",
+        "V4-J07",
+        "V4-J08",
+        "V4-J19",
+        "V4-J20",
+        "V4-DA",
+        "V4-DB",
+        "V4-DC",
+        "V4-DD",
+        "V4-DE",
+        "V4-DF",
+        "V4-DG",
+        "V4-DH"
+      ],
+      "external": "physical qualification stays W21",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X10": {
+      "title": "Independent phone model client",
+      "owner": "Mobile",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W11",
+        "W31",
+        "W12"
+      ],
+      "target": "apps/mobile/App.tsx apps/mobile/index.ts",
+      "test": "acceptance/X10.test.mjs",
+      "scenarioRefs": [
+        "V4-X10",
+        "V4-J24"
+      ],
+      "external": "native builds and pairing require W35",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X11": {
+      "title": "Scheduled work and private briefing",
+      "owner": "Schedules",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W09",
+        "W16",
+        "W43",
+        "W39"
+      ],
+      "target": "packages/schedules/controller.ts packages/notifications/index.ts",
+      "test": "acceptance/X11.test.mjs",
+      "scenarioRefs": [
+        "V4-X11",
+        "V4-J13",
+        "V4-J14",
+        "V4-NB08",
+        "V4-NB09"
+      ],
+      "external": "platform notification grants and actual sleep tests",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X12": {
+      "title": "Voice correction",
+      "owner": "Voice",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W20",
+        "W41",
+        "W08"
+      ],
+      "target": "packages/voice/handoff.ts packages/speech/index.ts",
+      "test": "acceptance/X12.test.mjs",
+      "scenarioRefs": [
+        "V4-X12",
+        "V4-J17"
+      ],
+      "external": "approved microphones and dialect recordings",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X13": {
+      "title": "Protected knowledge and export",
+      "owner": "Memory",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W12",
+        "W32",
+        "W46"
+      ],
+      "target": "packages/memory/erase.ts packages/memory/desktop.mjs",
+      "test": "acceptance/X13.test.mjs",
+      "scenarioRefs": [
+        "V4-X13",
+        "V4-J11",
+        "V4-J25"
+      ],
+      "external": "OS storage and backup qualification",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X14": {
+      "title": "Wallet review surface",
+      "owner": "Wallet",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W25",
+        "W36",
+        "W45"
+      ],
+      "target": "packages/issuer-sandbox/index.ts packages/report/studio.js",
+      "test": "acceptance/X14.test.mjs",
+      "scenarioRefs": [
+        "V4-X14",
+        "V4-J16"
+      ],
+      "external": "commercial and regulatory activation excluded",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X15": {
+      "title": "Build and skill approvals",
+      "owner": "Build",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W18",
+        "W22",
+        "W39",
+        "W33"
+      ],
+      "target": "packages/build-bridge/intent.ts packages/teach/draft.ts",
+      "test": "acceptance/X15.test.mjs",
+      "scenarioRefs": [
+        "V4-X15",
+        "V4-J15",
+        "V4-J22"
+      ],
+      "external": "optional Build installation and publisher approval",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X16": {
+      "title": "Identity migration rehearsal",
+      "owner": "Distribution",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W40",
+        "W32"
+      ],
+      "target": "tools/portable/build.py apps/mobile/app.json",
+      "test": "acceptance/X16.test.mjs",
+      "scenarioRefs": [
+        "V4-X16"
+      ],
+      "external": "store, signing, domain and trademark review",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X17": {
+      "title": "Natural language agent setup",
+      "owner": "Studio",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W30",
+        "W11",
+        "W38"
+      ],
+      "target": "packages/report/templates.js packages/report/studio.js",
+      "test": "acceptance/X17.test.mjs",
+      "scenarioRefs": [
+        "V4-X17",
+        "V4-J21"
+      ],
+      "external": "real model extraction optional",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X18": {
+      "title": "Connector operations and portable packs",
+      "owner": "MCP",
+      "state": "proposed",
+      "executionClass": "independent scope after authorization",
+      "requires": [
+        "W15",
+        "W34",
+        "W33",
+        "W13"
+      ],
+      "target": "packages/catalog/index.ts packages/mcp/session.mjs",
+      "test": "acceptance/X18.test.mjs",
+      "scenarioRefs": [
+        "V4-X18"
+      ],
+      "external": "external catalogs and test tenants",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    },
+    "X19": {
+      "title": "Integrated adoption and release comparison",
+      "owner": "Qualification",
+      "state": "proposed",
+      "executionClass": "await internal dependencies",
+      "requires": [
+        "W44",
+        "W28",
+        "X04",
+        "X05",
+        "X07",
+        "X08",
+        "X09",
+        "X10",
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "X15",
+        "X16",
+        "X17",
+        "X18",
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "target": "acceptance/X19.test.mjs",
+      "test": "acceptance/X19.test.mjs",
+      "scenarioRefs": [
+        "V4-X19"
+      ],
+      "external": "reference hardware, test tenants and comparison access",
+      "v4Status": "eligible-or-queued",
+      "v4Commit": null,
+      "v4Evidence": []
+    }
+  }
+}

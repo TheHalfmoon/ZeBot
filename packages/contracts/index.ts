@@ -1,5 +1,6 @@
 // ZeBot versioned contracts, W03. Assembly of the wire contract exports.
 export * from './wire.ts'
+export * from './v4.ts'
 import * as wire from './wire.ts'
 
 /** Factory used by the generated composition in apps/owner/features.generated.ts. */

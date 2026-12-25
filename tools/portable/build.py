@@ -60,14 +60,14 @@ DEPENDENCIES = [
     'apps/inbox/index.ts', 'apps/inbox/report.ts',
     *('apps/owner/' + name for name in (
         'consumer.ts', 'features.generated.ts', 'index.ts', 'package.json', 'reader.ts',
-        'store.ts', 'migrations/001.sql', 'migrations/002.sql', 'notices/T3-Code-LICENSE.txt')),
+        'store.ts', 'v4.ts', 'migrations/001.sql', 'migrations/002.sql', 'notices/T3-Code-LICENSE.txt')),
     *('packages/report/' + name for name in (
         'README.md', 'bridge.cjs', 'cli.ts', 'desktop.mjs', 'durable.ts', 'index.ts',
         'intent.cjs', 'package.json', 'preload.cjs', 'reader.ts', 'report.css',
         'report.html', 'report.js', 'select.ts', 'window.cjs', 'worker.mjs')),
     *('packages/policy/' + name for name in (
         'grants.ts', 'index.ts', 'keyring.ts', 'package.json', 'session.ts', 'timezone.ts')),
-    'packages/contracts/index.ts', 'packages/contracts/wire.ts',
+    'packages/contracts/index.ts', 'packages/contracts/wire.ts', 'packages/contracts/v4.ts',
     'packages/contracts/package.json', 'packages/contracts/v1.schema.json',
     'tools/intake/compose.ts', 'tools/intake/closure.ts',
     'tools/intake/notice-check.ts', 'tools/intake/toolchains.json',
