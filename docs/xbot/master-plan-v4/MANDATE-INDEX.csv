@@ -1,0 +1,602 @@
+item,topic,requirement,owner,order,sectionDocument
+M01-0066,All existing working software,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0067,All existing test suites,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0068,All existing engineering evidence,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0069,All existing source registries,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0070,All approved founder mandates,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0071,All historical requirements,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0072,All unresolved engineering defects,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0073,All applicable platform qualification requirements,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0074,All existing work-order dependencies,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0075,All competitive research,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0076,All NuboBot supplemental requirements,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0080,Master Plan V1,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0081,Master Plan V2,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0082,Product Excellence Review,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0083,Master Plan V3,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0084,Final engineering plan,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0085,Engineering execution branch,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0086,Current SESSION.md,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0087,Current status.json,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0088,Current engineering gates,mandate/01,Intake,W01,CURRENT-STATE.md
+M01-0089,Subsequent founder mandates,mandate/01,Intake,W01,CURRENT-STATE.md
+M02-0111,Product identity,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0112,Main assistant naming,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0113,Desktop application,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0114,Mobile applications,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0115,Application icons,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0116,Package names,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0117,Installer names,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0118,Executable names,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0119,GitHub repository naming,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0120,Documentation,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0121,Configuration directories,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0122,Existing user data,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0123,Application identifiers,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0124,Update channels,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0125,Deep links,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0126,Local databases,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0127,Export formats,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0128,Compatibility aliases,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0129,Existing development builds,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M02-0130,Migration and rollback,mandate/02,Distribution,X16,BRAND-MIGRATION.md
+M04-0195,Golam,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0196,Orcel,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0197,Addat,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0198,Arcan,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0199,Zain,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0200,Bostan,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0201,Wispral,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0202,Wispro,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0203,Gomri,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0204,Ascout,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0205,Syag,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0206,Ecra,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0207,Elum,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0208,Montral,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0209,Paperway,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0210,Other relevant founder projects,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0221,Repository,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0222,Branch,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0223,Commit,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0224,File path,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0225,Function or class,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0226,Reusable capability,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0227,Current maturity,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0228,Existing tests,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0229,Dependency requirements,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0230,Platform support,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0231,Applicable obligations,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0232,Adaptation requirements,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0233,Proposed XBot destination,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0234,Reuse decision,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0235,Verification criteria,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M04-0236,Fallback implementation,mandate/04,Intake,W01,FOUNDER-REPOSITORIES.md
+M05-0262,main,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0263,impl/002-kernel-durable-session-spine,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0264,impl/003-identity-policy-secrets-sandbox,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0265,impl/004-harness-local-intelligence,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0266,impl/005-local-tools-context-memory,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0267,impl/006-desktop-computer-control,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0268,impl/006-desktop-computer-control-merge-safety,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0269,plan/phone-channel-access,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0270,plan/source-foundry-wave-002,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0271,plan/golam-agent-kernel-roadmap-v2,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0272,plan/program-superiority-2026-v2,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0273,Relevant subsequent branches,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0277,crates/golam-core,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0278,crates/golam-kernel,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0279,crates/golam-ledger,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0280,crates/golam-effects,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0281,crates/golam-ipc,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0282,crates/golamd,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0283,apps/golam-desktop,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0287,Durable agent sessions,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0288,Local execution architecture,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0289,Execution ownership,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0290,Memory,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0291,Context management,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0292,Local intelligence,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0293,Tool contracts,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0294,Human approval,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0295,Desktop dispatch,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0296,Desktop observations,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0297,Task cancellation,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0298,Execution receipts,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0299,Reconciliation,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0300,Crash recovery,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0301,Native application integration,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0302,Mobile channel planning,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0303,Voice input boundaries,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0304,Agent lifecycle,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M05-0305,Local-first deployment,mandate/05,Runtime,W05,GOLAM-DEEP-REVIEW.md
+M06-0358,Conversational onboarding,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0359,Personal assistant experience,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0360,Connecting existing accounts,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0361,Application discovery,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0362,Sign-in handoff,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0363,Persistent authorized connections,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0364,Account management,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0365,Permission visibility,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0366,Browser-assisted tasks,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0367,Calendar management,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0368,Email workflows,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0369,Shopping workflows,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0370,Travel planning,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0371,Reservations,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0372,Proactive assistance,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0373,Background tasks,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0374,Voice,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0375,Messaging channels,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0376,Cross-device experience,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0377,Notifications,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0378,User intervention,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0379,Task correction,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0380,Connection revocation,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M06-0381,Privacy controls,mandate/06,Connect,X05,INSTINCT-STUDY.md
+M07-0411,Service,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0412,Account,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0413,Requested permissions,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0414,Available capabilities,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0415,Authorized agents,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0416,Data sharing,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0417,Revocation,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0430,OAuth 2.0,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0431,OpenID Connect,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0432,Official provider SDKs,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0433,Supported device authorization flows,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0434,Passkey-compatible user authentication,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0435,Enterprise SSO where available,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0436,User-mediated sign-in,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0437,Secure operating-system credential managers,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0438,Scoped provider authorization,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0439,Connection renewal,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0440,Multiple accounts,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0441,Account switching,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0442,Expiration handling,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0443,Reauthorization,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0444,Explicit disconnect,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0445,Immediate revocation,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0471,Connect an app,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0472,Connected accounts,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0473,Account details,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0474,Available operations,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0475,Authorized agents,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0476,Account permissions,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0477,Connection health,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0478,Reconnect,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0479,Disconnect,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0480,Data removal,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0481,Activity history,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0485,Gmail,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0486,Outlook,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0487,Google Calendar,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0488,Google Drive,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0489,Microsoft 365,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0490,LinkedIn,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0491,GitHub,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0492,Slack,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0493,Discord,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0494,Telegram,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0495,Notion,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0496,Dropbox,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0497,Supported messaging services,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0498,Supported travel applications,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0499,Supported shopping applications,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M07-0500,Approved founder applications,mandate/07,Connect,X05,ACCOUNT-CONNECTIONS.md
+M08-0522,V2 master plan,mandate/08,Browser,X06,XBROWSER.md
+M08-0523,Component acquisition registry,mandate/08,Browser,X06,XBROWSER.md
+M08-0524,Chromium decisions,mandate/08,Browser,X06,XBROWSER.md
+M08-0525,Android architecture,mandate/08,Browser,X06,XBROWSER.md
+M08-0526,WKWebView architecture,mandate/08,Browser,X06,XBROWSER.md
+M08-0527,Browser profiles,mandate/08,Browser,X06,XBROWSER.md
+M08-0528,Search integration,mandate/08,Browser,X06,XBROWSER.md
+M08-0529,Enterprise controls,mandate/08,Browser,X06,XBROWSER.md
+M08-0530,Release qualification,mandate/08,Browser,X06,XBROWSER.md
+M08-0531,Existing reusable components,mandate/08,Browser,X06,XBROWSER.md
+M08-0535,Chromium,mandate/08,Browser,X06,XBROWSER.md
+M08-0536,Arcan,mandate/08,Browser,X06,XBROWSER.md
+M08-0537,BrowserOS,mandate/08,Browser,X06,XBROWSER.md
+M08-0538,Browser-use,mandate/08,Browser,X06,XBROWSER.md
+M08-0539,Playwright,mandate/08,Browser,X06,XBROWSER.md
+M08-0540,Stagehand,mandate/08,Browser,X06,XBROWSER.md
+M08-0541,Helium,mandate/08,Browser,X06,XBROWSER.md
+M08-0542,Other suitable open-source browser foundations,mandate/08,Browser,X06,XBROWSER.md
+M08-0559,Engineering effort,mandate/08,Browser,X06,XBROWSER.md
+M08-0560,Update sustainability,mandate/08,Browser,X06,XBROWSER.md
+M08-0561,Memory consumption,mandate/08,Browser,X06,XBROWSER.md
+M08-0562,Startup time,mandate/08,Browser,X06,XBROWSER.md
+M08-0563,Rendering compatibility,mandate/08,Browser,X06,XBROWSER.md
+M08-0564,Extension requirements,mandate/08,Browser,X06,XBROWSER.md
+M08-0565,Accessibility,mandate/08,Browser,X06,XBROWSER.md
+M08-0566,Mobile compatibility,mandate/08,Browser,X06,XBROWSER.md
+M08-0567,Arabic support,mandate/08,Browser,X06,XBROWSER.md
+M08-0568,Browser maintenance,mandate/08,Browser,X06,XBROWSER.md
+M08-0569,Platform restrictions,mandate/08,Browser,X06,XBROWSER.md
+M08-0570,Privacy,mandate/08,Browser,X06,XBROWSER.md
+M08-0571,Redistribution obligations,mandate/08,Browser,X06,XBROWSER.md
+M08-0575,Tabs,mandate/08,Browser,X06,XBROWSER.md
+M08-0576,Tab groups,mandate/08,Browser,X06,XBROWSER.md
+M08-0577,Browser workspaces,mandate/08,Browser,X06,XBROWSER.md
+M08-0578,User profiles,mandate/08,Browser,X06,XBROWSER.md
+M08-0579,Personal and professional separation,mandate/08,Browser,X06,XBROWSER.md
+M08-0580,Agent-assigned tabs,mandate/08,Browser,X06,XBROWSER.md
+M08-0581,Parallel browsing,mandate/08,Browser,X06,XBROWSER.md
+M08-0582,Visible browser operation,mandate/08,Browser,X06,XBROWSER.md
+M08-0583,Manual takeover,mandate/08,Browser,X06,XBROWSER.md
+M08-0584,Pause and resume,mandate/08,Browser,X06,XBROWSER.md
+M08-0585,Stop all,mandate/08,Browser,X06,XBROWSER.md
+M08-0586,Downloads,mandate/08,Browser,X06,XBROWSER.md
+M08-0587,Uploads,mandate/08,Browser,X06,XBROWSER.md
+M08-0588,Bookmarks,mandate/08,Browser,X06,XBROWSER.md
+M08-0589,History,mandate/08,Browser,X06,XBROWSER.md
+M08-0590,Private browsing,mandate/08,Browser,X06,XBROWSER.md
+M08-0591,PDF viewing,mandate/08,Browser,X06,XBROWSER.md
+M08-0592,Research collections,mandate/08,Browser,X06,XBROWSER.md
+M08-0593,Citation capture,mandate/08,Browser,X06,XBROWSER.md
+M08-0594,Page summarization,mandate/08,Browser,X06,XBROWSER.md
+M08-0595,Side-by-side comparison,mandate/08,Browser,X06,XBROWSER.md
+M08-0596,Translation,mandate/08,Browser,X06,XBROWSER.md
+M08-0597,User-approved form assistance,mandate/08,Browser,X06,XBROWSER.md
+M08-0598,Reading mode,mandate/08,Browser,X06,XBROWSER.md
+M08-0599,Workspace restoration,mandate/08,Browser,X06,XBROWSER.md
+M09-0622,Golam,mandate/09,Devices,X09,XDEVICES.md
+M09-0623,Orcel,mandate/09,Devices,X09,XDEVICES.md
+M09-0624,Addat,mandate/09,Devices,X09,XDEVICES.md
+M09-0625,Bostan,mandate/09,Devices,X09,XDEVICES.md
+M09-0626,Orca,mandate/09,Devices,X09,XDEVICES.md
+M09-0627,Orca Bots,mandate/09,Devices,X09,XDEVICES.md
+M09-0628,OpenWorker,mandate/09,Devices,X09,XDEVICES.md
+M09-0629,Hermes Phone,mandate/09,Devices,X09,XDEVICES.md
+M09-0630,DeskDive,mandate/09,Devices,X09,XDEVICES.md
+M09-0631,Freefall,mandate/09,Devices,X09,XDEVICES.md
+M09-0632,Relevant existing approved sources,mandate/09,Devices,X09,XDEVICES.md
+M09-0636,Windows desktops,mandate/09,Devices,X09,XDEVICES.md
+M09-0637,Windows laptops,mandate/09,Devices,X09,XDEVICES.md
+M09-0638,macOS desktops,mandate/09,Devices,X09,XDEVICES.md
+M09-0639,MacBooks,mandate/09,Devices,X09,XDEVICES.md
+M09-0640,Linux computers,mandate/09,Devices,X09,XDEVICES.md
+M09-0641,Android phones,mandate/09,Devices,X09,XDEVICES.md
+M09-0642,Android tablets,mandate/09,Devices,X09,XDEVICES.md
+M09-0643,iPhones,mandate/09,Devices,X09,XDEVICES.md
+M09-0644,iPads,mandate/09,Devices,X09,XDEVICES.md
+M09-0645,User-selected always-on computers,mandate/09,Devices,X09,XDEVICES.md
+M09-0649,Device enrollment,mandate/09,Devices,X09,XDEVICES.md
+M09-0650,Device naming,mandate/09,Devices,X09,XDEVICES.md
+M09-0651,Device identity,mandate/09,Devices,X09,XDEVICES.md
+M09-0652,User verification,mandate/09,Devices,X09,XDEVICES.md
+M09-0653,Availability,mandate/09,Devices,X09,XDEVICES.md
+M09-0654,Platform capabilities,mandate/09,Devices,X09,XDEVICES.md
+M09-0655,Current assignments,mandate/09,Devices,X09,XDEVICES.md
+M09-0656,Task queues,mandate/09,Devices,X09,XDEVICES.md
+M09-0657,Authorized operations,mandate/09,Devices,X09,XDEVICES.md
+M09-0658,Active sessions,mandate/09,Devices,X09,XDEVICES.md
+M09-0659,User-visible indicators,mandate/09,Devices,X09,XDEVICES.md
+M09-0660,Consent,mandate/09,Devices,X09,XDEVICES.md
+M09-0661,Pause,mandate/09,Devices,X09,XDEVICES.md
+M09-0662,Stop,mandate/09,Devices,X09,XDEVICES.md
+M09-0663,Revocation,mandate/09,Devices,X09,XDEVICES.md
+M09-0664,Removal,mandate/09,Devices,X09,XDEVICES.md
+M09-0665,Activity history,mandate/09,Devices,X09,XDEVICES.md
+M09-0669,Independent assignments,mandate/09,Devices,X09,XDEVICES.md
+M09-0670,Parallel tasks,mandate/09,Devices,X09,XDEVICES.md
+M09-0671,Sequential tasks,mandate/09,Devices,X09,XDEVICES.md
+M09-0672,Cross-device dependencies,mandate/09,Devices,X09,XDEVICES.md
+M09-0673,Task handoff,mandate/09,Devices,X09,XDEVICES.md
+M09-0674,Device selection,mandate/09,Devices,X09,XDEVICES.md
+M09-0675,Device availability tracking,mandate/09,Devices,X09,XDEVICES.md
+M09-0676,Workload balancing,mandate/09,Devices,X09,XDEVICES.md
+M09-0677,Human intervention,mandate/09,Devices,X09,XDEVICES.md
+M09-0678,Local-first execution,mandate/09,Devices,X09,XDEVICES.md
+M09-0687,Fully supported,mandate/09,Devices,X09,XDEVICES.md
+M09-0688,Supported with user interaction,mandate/09,Devices,X09,XDEVICES.md
+M09-0689,Supported through official integration,mandate/09,Devices,X09,XDEVICES.md
+M09-0690,Requires native permission,mandate/09,Devices,X09,XDEVICES.md
+M09-0691,Requires managed-device configuration,mandate/09,Devices,X09,XDEVICES.md
+M09-0692,Unsupported,mandate/09,Devices,X09,XDEVICES.md
+M09-0693,Requires qualification,mandate/09,Devices,X09,XDEVICES.md
+M10-0743,User intent,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0744,Required permissions,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0745,Selected devices,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0746,Selected agents,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0747,Execution dependencies,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0748,Visible progress,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0749,Expected outputs,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0750,Interruption handling,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0751,Cancellation behavior,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0752,Recovery,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0753,Verification,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M10-0754,Acceptance criteria,mandate/10,Devices,X09,MULTI-DEVICE-ORCHESTRATION.md
+M11-0779,Grok,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0780,Grok Bot,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0781,Hermes,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0782,Hermes Phone,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0783,OpenWorker,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0784,OpenBot,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0785,Nod,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0786,Instinct,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0787,NuboBot,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0788,OpenClaw,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0789,NanoClaw,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0790,Dots,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0791,Duet,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0800,Identity,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0801,Personality,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0802,Instructions,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0803,Role,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0804,Provider,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0805,Model,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0806,Authorized account,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0807,Voice,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0808,Language,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0809,Memory,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0810,Knowledge,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0811,Skills,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0812,MCP connections,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0813,Authorized devices,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0814,Browser workspace,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0815,Permissions,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0816,Schedule,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0817,Budget,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0818,Delegation rules,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0822,Persistent personal assistants,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0823,Temporary specialist agents,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0824,Chief of Staff,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0825,Secretary,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0826,Agent teams,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0827,Group chats,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0828,@mentions,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0829,Parallel assignments,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0830,Hierarchical delegation,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0831,Independent review,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0832,Human participation,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0833,Team templates,mandate/11,Teams,X04,AGENT-STUDIO.md
+M11-0834,Cross-device supervision,mandate/11,Teams,X04,AGENT-STUDIO.md
+M12-0860,Push-to-talk,mandate/12,Voice,X12,VOICE.md
+M12-0861,Voice commands,mandate/12,Voice,X12,VOICE.md
+M12-0862,Streaming transcription,mandate/12,Voice,X12,VOICE.md
+M12-0863,Natural spoken responses,mandate/12,Voice,X12,VOICE.md
+M12-0864,Conversation interruption,mandate/12,Voice,X12,VOICE.md
+M12-0865,Voice selection per agent,mandate/12,Voice,X12,VOICE.md
+M12-0866,Arabic,mandate/12,Voice,X12,VOICE.md
+M12-0867,English,mandate/12,Voice,X12,VOICE.md
+M12-0868,Mixed-language speech,mandate/12,Voice,X12,VOICE.md
+M12-0869,Saudi Arabic evaluation,mandate/12,Voice,X12,VOICE.md
+M12-0870,Headset support,mandate/12,Voice,X12,VOICE.md
+M12-0871,Desktop microphones,mandate/12,Voice,X12,VOICE.md
+M12-0872,Mobile microphones,mandate/12,Voice,X12,VOICE.md
+M12-0873,Accessibility,mandate/12,Voice,X12,VOICE.md
+M12-0874,Visible recording indicators,mandate/12,Voice,X12,VOICE.md
+M13-0888,Long-term personal memory,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0889,Temporary memory,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0890,Project memory,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0891,Agent-private memory,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0892,Shared team memory,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0893,User preferences,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0894,Personal knowledge collections,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0895,Relationship between projects and commitments,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0896,Correction propagation,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0897,Retention,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0898,Deletion,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0899,Export,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0900,Recovery,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0901,Portability,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0909,User identity,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0910,Workspace identity,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0911,Device identity,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0912,Agent identity,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0913,Permissions,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0914,Memory,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0915,Task state,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0916,Execution receipts,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0917,Connection metadata,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M13-0918,Recovery decisions,mandate/13,Memory,X13,MEMORY-AND-CONTINUITY.md
+M14-0931,XBot Chat,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0932,XBot Agents,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0933,XBot Teams,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0934,XBot Council,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0935,XBot Connect,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0936,XBrowser,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0937,XDevices,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0938,XBot Voice,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0939,XBot Memory,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0940,XBot Research,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0941,XBot Autopilot,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0942,XBot Skills,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0943,XBot Marketplace,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0944,XBot Inbox,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0945,XBot Calendar,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0946,XBot Briefing,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0947,XBot Radar,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0948,XBot Canvas,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0949,XBot Spaces,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0950,XBot Verify,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0951,XBot Compare,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0952,XBot Timeline,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0953,XBot Handoff,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0954,XBot Teach,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0955,XBot Replay,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0956,XBot Router,mandate/14,Studio,X17,PRODUCT-VISION.md
+M14-0957,XBot Wallet,mandate/14,Studio,X17,PRODUCT-VISION.md
+M15-0985,Multiple payment instruments,mandate/15,Wallet,X14,WALLET.md
+M15-0986,User-assigned spending limits,mandate/15,Wallet,X14,WALLET.md
+M15-0987,Approved merchant restrictions,mandate/15,Wallet,X14,WALLET.md
+M15-0988,Task-specific budgets,mandate/15,Wallet,X14,WALLET.md
+M15-0989,Time-limited authorizations,mandate/15,Wallet,X14,WALLET.md
+M15-0990,Transaction previews,mandate/15,Wallet,X14,WALLET.md
+M15-0991,Receipts,mandate/15,Wallet,X14,WALLET.md
+M15-0992,Reconciliation,mandate/15,Wallet,X14,WALLET.md
+M15-0993,Revocation,mandate/15,Wallet,X14,WALLET.md
+M15-0994,Cancellation,mandate/15,Wallet,X14,WALLET.md
+M15-0995,Duplicate prevention,mandate/15,Wallet,X14,WALLET.md
+M15-0996,Sandbox purchasing,mandate/15,Wallet,X14,WALLET.md
+M16-1017,Instinct,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1018,Grok,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1019,Grok Bot,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1020,Orca,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1021,Orca Bots,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1022,Hermes,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1023,Hermes Phone,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1024,Nod,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1025,Dots,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1026,Duet,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1027,OpenBot,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1028,OpenWorker,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1029,OpenClaw,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1030,NanoClaw,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1031,NuboBot,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1032,ChatGPT,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1033,Claude,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1034,Claude Cowork,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1035,Gemini,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1036,Manus,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1037,Perplexity,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1038,Genspark,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1039,Kimi,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1040,Copilot,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1041,Lindy,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1042,Relevance AI,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1043,BrowserOS,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1044,Comet,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1045,ChatGPT Atlas,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1046,Browser-use,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1047,n8n,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1048,Activepieces,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1049,Composio,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1050,CrewAI,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1051,AutoGen,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1052,LangGraph,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1053,Other relevant emerging products,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1062,Product,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1063,Exact feature,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1064,User problem,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1065,Evidence URL,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1066,Source revision,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1067,Date,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1068,Supported platforms,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1069,Account requirements,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1070,Verified behavior,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1071,Evidence confidence,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1072,XBot equivalent,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1073,Remaining gap,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1074,Reuse opportunity,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1075,Engineering dependency,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1076,Acceptance scenario,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M16-1077,Qualification requirements,mandate/16,Evaluation,W28,COMPETITIVE-INTELLIGENCE.md
+M17-1104,Chat,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1105,Agents,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1106,Tasks,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1107,Browser,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1108,Connections,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1109,Devices,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1110,Projects,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1111,Research,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1112,Inbox,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1113,Settings,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1121,Navigation,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1122,Layout,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1123,Typography,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1124,Light and dark themes,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1125,Arabic RTL,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1126,Mixed-language content,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1127,Responsive behavior,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1128,Keyboard shortcuts,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1129,Touch interaction,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1130,Empty states,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1131,Loading states,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1132,Failure states,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1133,Recovery,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1134,Onboarding,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1135,Accessibility,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1136,Permission explanations,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1137,Human takeover,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1138,Progress monitoring,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M17-1139,Completion receipts,mandate/17,Desktop,W30,DESIGN-SYSTEM.md
+M18-1207,Preconditions,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1208,Exact user interaction,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1209,Required implementation,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1210,Source components,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1211,Expected behavior,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1212,Negative tests,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1213,Failure recovery,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1214,Privacy boundaries,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1215,Performance budget,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M18-1216,Acceptance evidence,mandate/18,Qualification,X19,USER-JOURNEYS.md
+M19-1239,Existing implementation reuse,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1240,Migration effort,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1241,Dependency complexity,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1242,Local performance,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1243,Startup,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1244,Memory,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1245,Battery,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1246,Mobile independence,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1247,Device support,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1248,Offline behavior,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1249,Reliability,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1250,Maintainability,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1251,Extensibility,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1252,Distribution,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M19-1253,Long-term engineering cost,mandate/19,Runtime,W05,ARCHITECTURE-OPTIONS.md
+M20-1275,Product strategy,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1276,Competitive differentiation,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1277,Golam architecture,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1278,Browser architecture,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1279,Desktop integration,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1280,Mobile architecture,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1281,Multi-device coordination,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1282,Account connections,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1283,Privacy engineering,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1284,Agent orchestration,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1285,Memory,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1286,Research,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1287,Financial sandbox,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1288,User experience,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1289,COPY-FIRST source rights,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1290,Engineering feasibility,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1291,Dependency sequencing,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M20-1292,Performance and reliability,mandate/20,Intake,W01,INDEPENDENT-REVIEWS.md
+M21-1324,Unique ID,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1325,Title,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1326,User value,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1327,Current baseline,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1328,Existing implementation,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1329,Exact source donors,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1330,Exact revisions,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1331,Target files,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1332,Required changes,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1333,API contracts,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1334,Dependencies,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1335,Acceptance scenarios,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1336,Negative tests,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1337,Performance budgets,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1338,Privacy requirements,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1339,Platform requirements,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1340,Test commands,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1341,Required evidence,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1342,Rollback procedure,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1343,Definition of done,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1344,Engineering effort estimate,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1345,Parallelization opportunities,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1346,External blockers,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1354,Immediately executable work,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1355,Work awaiting internal dependencies,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1356,Hardware-dependent qualification,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1357,Provider-dependent qualification,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1358,Commercial qualification,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M21-1359,Production-release requirements,mandate/21,Qualification,X19,CRITICAL-PATH.md
+M23-1460,All original requirements preserved.,mandate/23,Qualification,X19,READINESS.md
+M23-1461,All original work orders reconciled.,mandate/23,Qualification,X19,READINESS.md
+M23-1462,All founder mandates represented.,mandate/23,Qualification,X19,READINESS.md
+M23-1463,Every new requirement has an owner and work order.,mandate/23,Qualification,X19,READINESS.md
+M23-1464,Every work order has acceptance criteria.,mandate/23,Qualification,X19,READINESS.md
+M23-1465,Every dependency references a valid work order.,mandate/23,Qualification,X19,READINESS.md
+M23-1466,No dependency cycles.,mandate/23,Qualification,X19,READINESS.md
+M23-1467,No orphaned requirements.,mandate/23,Qualification,X19,READINESS.md
+M23-1468,No orphaned acceptance scenarios.,mandate/23,Qualification,X19,READINESS.md
+M23-1469,No unsupported source claims.,mandate/23,Qualification,X19,READINESS.md
+M23-1470,No contradictory architectural decisions.,mandate/23,Qualification,X19,READINESS.md
+M23-1471,No fabricated implementation status.,mandate/23,Qualification,X19,READINESS.md
+M23-1472,No duplicated authoritative execution ownership.,mandate/23,Qualification,X19,READINESS.md
+M23-1473,All documentation links resolve.,mandate/23,Qualification,X19,READINESS.md
+M23-1474,Every implementation block has a recovery path.,mandate/23,Qualification,X19,READINESS.md
+M23-1475,Every platform limitation is accurately classified.,mandate/23,Qualification,X19,READINESS.md

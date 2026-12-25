@@ -1,0 +1,12 @@
+# Architecture decision under uncertainty
+
+The four paths share the same desktop and mobile user goals. Estimates below are additional integration effort for the owner boundary in engineer-weeks, excluding feature work, native qualification and product rollout. They are planning ranges based on number of boundaries to implement and retest, with no startup, battery or memory advantage claimed.
+
+|Path|Preservation, migration and support|Resource and offline risks|Decision|
+|---|---|---|---|
+|A · retain current shell, extract ad hoc|2–4 weeks for two adapter seams. Minimal immediate disruption, but mobile and desktop can accumulate different semantics.|No new daemon. Existing startup cost still unqualified. Duplicate caches risk divergence.|Use as staging only.|
+|B · Golam-backed service|10–18 weeks for two clients, IPC, packaging, ownership migration, parity and rollback. A new Rust toolchain and process enter distribution.|Cold service, IPC, peak working set and battery unknown. A phone would need a native port or lose independence.|Reject as primary. A larger kernel swap also needs all historical W05/W46 cut tests.|
+|C · shared cross-product services|14–26 weeks for versioning, outages, identity, lifecycle and release coordination across six products.|Shared background services widen failure impact and can force network dependence.|Reject service coupling. Share reviewed libraries and fixtures only.|
+|D · existing client foundations plus versioned local ports|4–8 weeks for the first W03 room-post migration, owner command integration, isolated adapter, projection and rollback. Excludes other stores and native ports. No second authority. Retains all 46 W histories.|One local owner. Lazy browser and inference start. Measure additional projection cost and independent phone limits.|Selected. Golam semantics as bounded extractions. Optional Arcan and Build handoffs remain revocable.|
+
+Compare equivalent packages on V2 reference classes, same assets, grants and paired failure corpus. Golam's 006 dependency lock has more package records than its main branch. Counts do not measure runtime cost. Require at least 20% lower p95 recovery time with a positive paired confidence bound, no worse memory or failure rates, exact outcome parity, native mobile independence and reversible state conversion before reconsidering a host replacement. Never run two authoritative engines for comparison. Feed recorded, sanitized inputs to a read-only observer. Retain failure evidence.

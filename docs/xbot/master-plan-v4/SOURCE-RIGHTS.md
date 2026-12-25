@@ -1,0 +1,12 @@
+# Copy-first packet
+
+Preserve AUTH-1 for supplied and authorized sources. Service entitlements, model rights, dependency notices and distribution obligations remain specific to each unit. No general permission renewal. No donor bodies or private archives in V4.
+
+1. Start with ZE keys in the current app. Resolve sourceRevisions against [locks](SOURCE-LOCK.csv) and [reuse matrix](COPY-FIRST-MATRIX.csv). Inspect the pinned symbol, tests, [founder refs](FOUNDER-REFS.csv), [adaptations](../../../tools/intake/rights.json), dependencies, platform and license at the exact revision. Historical DEFER and reference-only rows stay REFERENCE until their conditions are met. A detached pin does not imply a branch.
+2. Verify ordered blob lists locally using the [intake record](../../zebot/execution/SOURCE-RECOVERY.md). Keep restricted donor builds controlled. Retain headers, LICENSE, NOTICE, attribution and change statements in source and delivered artifacts. Review model, media, SDK, font and store terms separately. Audit checkout and package notices after rebranding. External comparison records carry no general copying entitlement.
+3. COPY an unchanged boundary with verified parity. EXTRACT separable units, ADAPT interfaces or INTEGRATE the working path. Carry original tests, independent negative oracles and rollback. REFERENCE rows are observations. REJECT rows stay out. For REIMPLEMENT GAP attach the failing scenario, closest units, failed adaptation and smallest replacement to [the gap register](GAPS.csv). A backlog row cannot authorize unnecessary original development.
+4. The 118 historical rows include 33 private-only and 85 recoverable as recorded. GL rows use commit, file and line. BR rows are public comparison samples. Review AGPL/GPL candidates separately or use behavior comparisons only. Preserve OpenWorker MIT, PocketPal MIT, T3 Code and Nod licenses and per-unit restrictions. Isolate distribution issues and continue eligible work. A new donor head never supersedes an admitted version without fresh parity evidence.
+
+## Alias rule
+
+Group by canonical repository, exact commit, file and blob. Apply the union of notice and verification obligations and the strictest distribution hold, even if an alternate label has fewer details. F28/F29/F30 and C25/C26/C27 respectively share Addat pins. X09 and W35 use the same clearance ledger. No alternate name releases the historical unit checks. Verify the same rule when combining ZE adaptations with their original source keys.

@@ -1,0 +1,39 @@
+# Signature journeys
+
+The full cases in [the acceptance register](ACCEPTANCE-SCENARIOS.json) include implementation, sources, privacy, timing profiles, failure and observer evidence. V4-J numbers refer to section 18. V4-DA through DH refer to the [device sequence](MULTI-DEVICE-ORCHESTRATION.md). Run against delivered surfaces in English and Arabic, then repeat with the stated fault.
+
+|ID|Start|User interaction|Pass condition|Fault → recovery|Order|
+|---|---|---|---|---|---|
+|V4-J01|Gmail test tenant, draft scope absent|Connect my work Gmail and find Monday's agenda|Show account, read scope and exact agents. Return only the agenda from that subject|decline or select another subject → Keep draft and offer new connection|X05|
+|V4-J02|Task 12 paused with valid intent|Complete official sign-in and return to the draft|Resume the same authorized read once, leave send awaiting review|return callback twice after edit → show changed intent and require re-review|X05|
+|V4-J03|Two Outlook tenants, same display name|Use Work for this calendar, keep Personal out|Display tenant and return only Work intervals|remove Work mid-page → freeze operation and reconnect Work|X05|
+|V4-J04|Three approved specialists|Assign source review, cost and summary in parallel|Show three progress cards and one attributed deliverable|one agent times out → preserve replies and offer targeted retry|X04|
+|V4-J05|Four routes in AGENT-STUDIO|Use Personal A, Work A, B and the local analyst|Four responder receipts, matching account versions and one settled budget|revoke A Work during a stream → pause its stage and maintain other grants|X03|
+|V4-J06|Two public pages and a changed PDF|Research both prices and cite each source in a report|Open every citation at its exact span and label conflict|quote missing or page updated → retain prior capture, recheck changed claims|X08|
+|V4-J07|Two enrolled computers with distinct grants|Review documents here and public pages on my Mac|Independent visible leases and two source receipts|second machine denied file access → continue first and offer file picker|X09|
+|V4-J08|Paired phone at sequence 10|Continue reviewing this draft on my phone|Phone acknowledges matching revision, one owner and one pending review|disconnect before acknowledgement → old view shows waiting, recover by sequence|X09|
+|V4-J09|Council with three submissions pending|Move the appointment to Sunday now|Freeze affected seats and display a new quote and stale replies|prior chair finishes late → exclude old result, keep valid work|X04|
+|V4-J10|Flight and room already accepted|Move the meeting but keep the hotel on Friday|Compare old and new fields and show unchanged hotel version|agent proposes hotel change → block conflicting node and ask for explicit change|X04|
+|V4-J11|Pending outbox item and local notes|Close after dispatch and reopen|Restore pending state and verify existing receipt once|remote answer lost → hold outcome unknown until reconciled|X13|
+|V4-J12|Active scoped read|Disconnect this account now|Deny next call and late release, show provider revocation state|provider offline → revoke locally and queue provider confirmation|X05|
+|V4-J13|Designated machine, explicit weekly grant|Every Monday make a private report|One result per civil occurrence with next run visible|fall-back DST or host restart → deduplicate and apply missed window|X11|
+|V4-J14|Quiet window and two watches|Brief me at eight on unresolved items|One digest with source links, local time and dismiss action|late canceled event → suppress stale item, reopen Inbox|X11|
+|V4-J15|Build installed, approved project snapshot|Ask Zain Build to fix this test and show the diff|One scoped handoff and patch evidence without merge|Build returns unrelated files → quarantine result and review scope|X15|
+|V4-J16|Sandbox, two instruments, SAR 100 cap|Preview SAR 95 from allowed shop and confirm once|One sandbox hold, settlement and reconciliation|double click or change to 101 → deny excess and reconcile unknown before retry|X14|
+|V4-J17|Approved headset, bilingual dates|Dictate a reminder then interrupt and change the time|Stop audio and show corrected date with timezone|low confidence digit or Bluetooth loss → require typed confirmation|X12|
+|V4-J18|Model removed after quote|Resume using my restored local model|Reprobe exact instance, show new cost and require consent to changed route|remote replacement proposed silently → keep partial draft, retry after grant|X03|
+|V4-J19|Selected PC asleep|Finish when my PC returns|Waiting card then fresh grant check and one execution|machine returns past expiry → expire or request fresh approval|X09|
+|V4-J20|Two reachable devices and one partitioned|Stop all assignments everywhere|Fence new effects and show acknowledged versus unreachable targets|old lease tries to resume → on reconnect inhibit before new work and reconcile|X09|
+|V4-J21|No saved custom roles|Create a bilingual travel analyst who cannot spend|Editable disabled role with no purchase grant and explicit account choice|import a template with inherited access → strip grants and offer clean review|X17|
+|V4-J22|Reviewed workflow with three steps|Save as a skill and reuse in another project|Versioned disabled skill with inputs and fresh permission checklist|hidden upload added to next version → withdraw version and keep last approved|X15|
+|V4-J23|Three voters and a chair|Discuss 17 plus 25 against the memo saying 45|Show 42, cited arithmetic and dissent. Extended two-round trace has seven calls|all models endorse 45 → block unsupported answer and show verifier result|X04|
+|V4-J24|Unpaired phone, airplane mode|Reopen my sample invoice and calculate net|Persist SAR 95 and reopen with language and role intact|force quit before save or no weights → recover durable draft, keep structured action|X10|
+|V4-J25|Two devices and a previously exported backup|Export this workspace, then remove it|Verify portable manifest before deletion, revoke and show replica acknowledgements|restore old backup or offline replica → enforce tombstone and show outstanding removal|X13|
+|V4-DA|Mac public research, Windows selected file, phone notifications|Research on my MacBook, analyze local documents on Windows and notify my phone|Researcher and analyst run separately. Join approved summaries, notify once|Windows asleep → show waiting node and retain Mac evidence|X09|
+|V4-DB|Office display and laptop folder grants|Open my presentation in the office and prepare supporting files on my laptop|Presenter confirms selected deck and writer returns documents|wrong active desktop → request foreground confirmation and withhold office step|X09|
+|V4-DC|Two eligible hosts and one running task|Move this assignment to another available device|Checkpoint worker, fence old lease, accept new one with one owner|old effect unknown → hold reassignment until observed|X09|
+|V4-DD|Designated host and expiring schedule|Continue overnight on my chosen computer|Only that host runs within the scheduled window|sleep or expired consent → defer and warn without automatic cloud routing|X09|
+|V4-DE|Three devices, one offline|Stop all activity on every device|Invalidate generation and list outstanding acknowledgements|isolated device → local expiry, reconcile at reconnect|X09|
+|V4-DF|Old phone enrolled|Disconnect my old phone|Revoke future routing and mark pending removal|late phone reconnects → deny queued work and request deletion acknowledgement|X09|
+|V4-DG|Multiple workers with disjoint resources|Run the independent tasks simultaneously|Observe overlapping authorized runs with separate budgets|exclusive resource conflict → serialize contested operation without blocking others|X09|
+|V4-DH|Draft complete, action grant absent|Wait for my approval before the final action|Freeze reviewed preview and wait for user|draft revised after approval → reject prior proof and request fresh confirmation|X09|
