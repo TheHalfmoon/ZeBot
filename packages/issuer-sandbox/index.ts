@@ -269,13 +269,25 @@ export function createV4WalletReviewSurface(options: {environment: string; now?:
     if (clock() >= inst.expiresAt || clock() >= basket.expiry) return {ok: false as const, reason: 'expired'}
     if (inst.currency !== basket.currency) return {ok: false as const, reason: 'currency_mismatch'}
     if (!inst.allowedMerchants.includes(basket.merchantRef)) return {ok: false as const, reason: 'merchant_not_allowed'}
-
-    const totalMinor = basketTotalMinor(basket)
-    if (totalMinor <= 0 || totalMinor > inst.perTaskMinorCap || inst.spentDailyMinor + totalMinor > inst.dailyMinorCap) {
-      return {ok: false as const, reason: 'cap_exceeded'}
+    if (
+      !Array.isArray(basket.items) ||
+      basket.items.length === 0 ||
+      ![basket.discountsMinor, basket.taxMinor, basket.deliveryFeeMinor, basket.otherFeesMinor].every(
+        (v) => Number.isSafeInteger(v) && v >= 0,
+      )
+    ) {
+      return {ok: false as const, reason: 'invalid_basket_amounts'}
     }
     for (const item of basket.items) {
+      if (!Number.isSafeInteger(item.quantity) || item.quantity <= 0 || !Number.isSafeInteger(item.unitPriceMinor) || item.unitPriceMinor < 0) {
+        return {ok: false as const, reason: 'invalid_basket_item'}
+      }
       if (item.unitPriceMinor > inst.perItemMinorCap) return {ok: false as const, reason: 'item_cap_exceeded'}
+    }
+
+    const totalMinor = basketTotalMinor(basket)
+    if (!Number.isSafeInteger(totalMinor) || totalMinor <= 0 || totalMinor > inst.perTaskMinorCap || inst.spentDailyMinor + totalMinor > inst.dailyMinorCap) {
+      return {ok: false as const, reason: 'cap_exceeded'}
     }
     const previewId = `wprev-${randomUUID().slice(0, 12)}`
     const previewDigest = basketDigest(basket)
@@ -301,18 +313,18 @@ export function createV4WalletReviewSurface(options: {environment: string; now?:
     }
     const rec = previews.get(input.previewId)
     if (!rec) return {ok: false as const, reason: 'unknown_preview'}
+
+    // Revalidate EVERY basket field against frozen previewDigest BEFORE idempotent replay or dispatch!
+    const liveDigest = basketDigest(input.currentBasket)
+    if (input.previewDigest !== rec.previewDigest || liveDigest !== rec.previewDigest) {
+      return {ok: false as const, reason: 'basket_digest_mismatch'}
+    }
     // Idempotent double-click guard on identical requestId returns exact original outcome.
     if (rec.status === 'settled' && rec.confirmRequestId === input.requestId && rec.receiptId) {
       return {ok: true as const, receiptId: rec.receiptId, totalMinor: rec.totalMinor}
     }
     if (rec.status !== 'previewed') return {ok: false as const, reason: 'preview_already_consumed'}
     if (clock() >= rec.basket.expiry) return {ok: false as const, reason: 'preview_expired'}
-
-    // Revalidate EVERY basket field against frozen previewDigest at BOTH confirm AND dispatch!
-    const liveDigest = basketDigest(input.currentBasket)
-    if (input.previewDigest !== rec.previewDigest || liveDigest !== rec.previewDigest) {
-      return {ok: false as const, reason: 'basket_digest_mismatch'}
-    }
     const inst = instruments.get(rec.basket.sandboxInstrumentRef)
     if (!inst || inst.spentDailyMinor + rec.totalMinor > inst.dailyMinorCap) {
       return {ok: false as const, reason: 'cap_exceeded_at_dispatch'}

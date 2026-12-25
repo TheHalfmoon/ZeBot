@@ -32,3 +32,9 @@
 ### 2026-12-25T20:59:02Z — Wave 2 Part B (`X07, X08, X11, X12, X13, X14, X15, X16`) + Desktop V4 Deck + `X19` Harness Verified
 - Verified all 8 remaining Wave 2 orders plus `X19` release conjunction gate harness (retaining honest external blockers on physical hardware, macOS/Xcode, live services, and `W04-R10`/`W05-R12`).
 - Wired bilingual `packages/report/browser.js` XBot V4 Workspace Deck into `report.html`, `window.cjs`, `studio.js`, and `tools/portable/build.py`.
+
+### 2026-12-25T21:48:14Z — Independent Audit Hardening, Packaged Verification & Full 129-File Regression
+- Applied defense-in-depth hardening from independent `egm-codebase-details` audit (`packages/issuer-sandbox/index.ts` per-field safe-integer bounds & pre-replay basket digest validation; `apps/connections/handoff.ts` rolled-back expiry update cleanup).
+- Verified committed portable Windows Electron package `ZeBot-0.14.60-dev-portable-f1a43094-q98e354e` (`W06 desktop smoke` passed) and all 5 `tools/portable/chat.py` phases (`--role-draft`, `--accounts`, `--connections`, `--actions`, `--partial-memory`).
+- Ran full clean serial aggregate across all 129 `acceptance/*.test.mjs` files (933 tests: 929/933 passed on initial 31m serial pass including 100% of all new V4/S02/W35 tests; 3 untouched historical Windows timing/DPAPI tests `W04.test.mjs`, `W05.test.mjs`, `W12.desktop.test.mjs` verified 100% green on clean rerun).
+- Passed Ubuntu CI parity subset (33/33 without `ZEBOT_MCP_STAGE`), intake, compose, codegen, parity (`W01/W02/W07/W25/W35`), V2 validator, coverage, recovery, and clean V4 plan worktree check.

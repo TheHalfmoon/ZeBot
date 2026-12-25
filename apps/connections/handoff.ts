@@ -248,7 +248,6 @@ export function openV4ConnectionHandoff(owner: V4OwnerExtension, options?: {now?
           return v4Fail('CONFLICT', 'conflict', 'pending connection intent already consumed or expired')
         }
         if (now >= Number(row.expiresAt)) {
-          db.prepare('UPDATE v4_pending_connections SET status=? WHERE pendingId=?').run('expired', input.pendingId)
           return v4Fail('EXPIRED', 'canceled', 'pending connection intent expired')
         }
         if (String(row.stateNonce) !== input.stateNonce || String(row.pkceDigest) !== sha256(input.pkceVerifier)) {
