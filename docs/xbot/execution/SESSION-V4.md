@@ -28,3 +28,7 @@
 
 ### 2026-12-25T20:35:19Z — Wave 2 Part A Verified (`X03a`, `X03b`, `X04`)
 - Verified W05 room cutover, mixed-route inference with atomic 74-micro-unit cap & P6 100-job fairness trial, and 4-route sealed Council with deterministic 17+25=42 override over unanimous memo 45 (`V4-J23`).
+
+### 2026-12-25T20:59:02Z — Wave 2 Part B (`X07, X08, X11, X12, X13, X14, X15, X16`) + Desktop V4 Deck + `X19` Harness Verified
+- Verified all 8 remaining Wave 2 orders plus `X19` release conjunction gate harness (retaining honest external blockers on physical hardware, macOS/Xcode, live services, and `W04-R10`/`W05-R12`).
+- Wired bilingual `packages/report/browser.js` XBot V4 Workspace Deck into `report.html`, `window.cjs`, `studio.js`, and `tools/portable/build.py`.

@@ -81,12 +81,29 @@ export function sanitizeReadingHtml(html: string): string {
     .trim()
 }
 
-export function createXBrowserWorkspace(options: {workspaceId: string}) {
+export function createXBrowserWorkspace(options: {workspaceId: string; now?: () => number}) {
   if (!isStableV4Id(options.workspaceId)) throw Error('workspaceId must be a stable ASCII ID')
+  const clock = options.now ?? (() => Date.now())
   const partitions = new Map<string, BrowserPartition>()
   const tabs = new Map<string, BrowserTab>()
   const spaces = new Map<string, BrowserSpace>()
   const downloads = new Map<string, QuarantinedDownload>()
+  const authSuspendedTabs = new Set<string>()
+  const tabLeases = new Map<
+    string,
+    {
+      leaseId: string
+      tabId: string
+      agentId: string
+      authorizedOrigin: string
+      navigationVersion: number
+      operationClass: string
+      generation: number
+      expiresAt: number
+      status: 'active' | 'revoked'
+    }
+  >()
+  const tabGenerationCounter = new Map<string, number>()
 
   function openPartition(input: {kind: BrowserPartitionKind; scopeId?: string}): BrowserPartition {
     const partitionId = `part-${randomUUID().slice(0, 12)}`
@@ -143,6 +160,12 @@ export function createXBrowserWorkspace(options: {workspaceId: string}) {
     tab.url = parsed.href
     tab.origin = parsed.origin
     tab.navigationVersion += 1
+    // X07 / GL11: any top-level navigation or origin redirect immediately revokes active tab leases!
+    for (const lease of tabLeases.values()) {
+      if (lease.tabId === tabId && lease.status === 'active') {
+        lease.status = 'revoked'
+      }
+    }
     return {...tab}
   }
 
@@ -243,6 +266,101 @@ export function createXBrowserWorkspace(options: {workspaceId: string}) {
     return tab ? {...tab} : null
   }
 
+  // --- X07 W42 Revocable Tab Leases & Human Takeover (GL11) ---
+  function assignTabLease(input: {tabId: string; agentId: string; operationClass: string; ttlMs: number}) {
+    const tab = tabs.get(input.tabId)
+    if (!tab) throw Error('unknown tabId')
+    for (const existing of tabLeases.values()) {
+      if (existing.tabId === input.tabId && existing.status === 'active') {
+        existing.status = 'revoked'
+      }
+    }
+    const generation = (tabGenerationCounter.get(input.tabId) ?? 0) + 1
+    tabGenerationCounter.set(input.tabId, generation)
+    const lease = {
+      leaseId: `lease-${randomUUID().slice(0, 12)}`,
+      tabId: tab.tabId,
+      agentId: input.agentId,
+      authorizedOrigin: tab.origin,
+      navigationVersion: tab.navigationVersion,
+      operationClass: input.operationClass,
+      generation,
+      expiresAt: clock() + input.ttlMs,
+      status: 'active' as const,
+    }
+    tabLeases.set(lease.leaseId, lease)
+    return {...lease}
+  }
+
+  function isLeaseActive(leaseId: string): boolean {
+    const lease = tabLeases.get(leaseId)
+    if (!lease || lease.status !== 'active') return false
+    const tab = tabs.get(lease.tabId)
+    if (!tab) return false
+    if (clock() >= lease.expiresAt || tab.origin !== lease.authorizedOrigin || tab.navigationVersion !== lease.navigationVersion) {
+      lease.status = 'revoked'
+      return false
+    }
+    return true
+  }
+
+  function enterAuthChallengeMode(tabId: string): void {
+    authSuspendedTabs.add(tabId)
+  }
+
+  function exitAuthChallengeMode(tabId: string): void {
+    authSuspendedTabs.delete(tabId)
+  }
+
+  function isObservationAllowed(tabId: string): boolean {
+    return !authSuspendedTabs.has(tabId)
+  }
+
+  function applyHumanTakeover(input: {tabId: string; source: 'pointer_input' | 'keyboard_input' | 'blur' | 'manual_button'}) {
+    let revokedLeaseId: string | null = null
+    for (const lease of tabLeases.values()) {
+      if (lease.tabId === input.tabId && lease.status === 'active') {
+        lease.status = 'revoked'
+        revokedLeaseId = lease.leaseId
+      }
+    }
+    return {tabId: input.tabId, source: input.source, revokedLeaseId, humanExclusive: true as const}
+  }
+
+  function draftNonSecretForm(input: {tabId: string; leaseId: string; fields: Record<string, string>}) {
+    if (!isLeaseActive(input.leaseId)) {
+      return {ok: false as const, reason: 'lease_revoked_or_stale', autoSubmit: false as const}
+    }
+    if (!isObservationAllowed(input.tabId)) {
+      return {ok: false as const, reason: 'auth_observation_suspended', autoSubmit: false as const}
+    }
+    for (const key of Object.keys(input.fields)) {
+      if (/password|passcode|otp|cvv|pin|secret|token/i.test(key)) {
+        return {ok: false as const, reason: 'secret_field_forbidden', autoSubmit: false as const}
+      }
+    }
+    return {ok: true as const, draftedFields: Object.keys(input.fields), autoSubmit: false as const}
+  }
+
+  function resumeAfterTakeover(input: {
+    tabId: string
+    agentId: string
+    freshObservationDigest: string
+    operationClass: string
+    ttlMs: number
+  }) {
+    if (!input.freshObservationDigest || !input.freshObservationDigest.trim()) {
+      return {ok: false as const, reason: 'fresh_observation_required'}
+    }
+    const lease = assignTabLease({
+      tabId: input.tabId,
+      agentId: input.agentId,
+      operationClass: input.operationClass,
+      ttlMs: input.ttlMs,
+    })
+    return {ok: true as const, lease}
+  }
+
   return {
     workspaceId: options.workspaceId,
     openPartition,
@@ -256,5 +374,13 @@ export function createXBrowserWorkspace(options: {workspaceId: string}) {
     quarantineDownload,
     locatePdfRange,
     getTab,
+    assignTabLease,
+    isLeaseActive,
+    enterAuthChallengeMode,
+    exitAuthChallengeMode,
+    isObservationAllowed,
+    applyHumanTakeover,
+    draftNonSecretForm,
+    resumeAfterTakeover,
   }
 }

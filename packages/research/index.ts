@@ -218,3 +218,178 @@ export async function experiment({baseline,candidates,evaluate,limit,metric,dire
   }
   return {winner,trials,promotion:'human-review-required'}
 }
+
+// --- X08 V4 Traceable Research & Creative Canvas Workspace ---
+// COPY-FIRST: Extends Gomri G01/G02/G03 provenance & Paperway F23 page/span locators.
+import {randomUUID} from 'node:crypto'
+
+export interface CapturedEvidence {
+  captureId: string
+  sourceId: string
+  urlOrPath: string
+  title: string
+  fetchedAt: number
+  pageNumber: number
+  charSpan: [number, number]
+  excerpt: string
+  contentDigest: string
+  sourceLineageId: string
+  audienceScope: 'shared' | 'private'
+  stale: boolean
+}
+
+export function createTraceableResearchWorkspace(options: {workspaceId: string}) {
+  const captures = new Map<string, CapturedEvidence>()
+  const reports = new Map<
+    string,
+    {reportId: string; title: string; claims: Array<{claimId: string; text: string; captureIds: string[]; status: 'valid' | 'stale_evidence'}>}
+  >()
+
+  function normalizeLineage(text: string): string {
+    return hash('sha256', text.trim().replace(/\s+/g, ' ').toLowerCase()).slice(0, 24)
+  }
+
+  function captureEvidence(input: {
+    sourceId: string
+    urlOrPath: string
+    title: string
+    fetchedAt: number
+    pageNumber: number
+    charSpan: [number, number]
+    excerpt: string
+    audienceScope: 'shared' | 'private'
+  }): CapturedEvidence {
+    const captureId = `cap-${randomUUID().slice(0, 12)}`
+    const contentDigest = hash('sha256', input.excerpt)
+    const sourceLineageId = `lin-${normalizeLineage(input.excerpt)}`
+    const rec: CapturedEvidence = {
+      captureId,
+      sourceId: input.sourceId,
+      urlOrPath: input.urlOrPath,
+      title: input.title,
+      fetchedAt: input.fetchedAt,
+      pageNumber: input.pageNumber,
+      charSpan: [input.charSpan[0], input.charSpan[1]],
+      excerpt: input.excerpt,
+      contentDigest,
+      sourceLineageId,
+      audienceScope: input.audienceScope,
+      stale: false,
+    }
+    captures.set(captureId, rec)
+    return structuredClone(rec)
+  }
+
+  function countIndependentLineages(captureIds: readonly string[]): number {
+    const lineages = new Set<string>()
+    for (const id of captureIds) {
+      const cap = captures.get(id)
+      if (cap) lineages.add(cap.sourceLineageId)
+    }
+    return lineages.size
+  }
+
+  function runBoundedResearch(input: {maxIterations: number; steps: ReadonlyArray<{improved: boolean; note: string}>}) {
+    const limit = Math.min(Math.max(1, input.maxIterations), 3)
+    const negativeAttempts: string[] = []
+    let executedIterations = 0
+    let consecutiveNoImprovement = 0
+    let stoppedEarly = false
+
+    for (const step of input.steps) {
+      if (executedIterations >= limit) {
+        stoppedEarly = true
+        break
+      }
+      executedIterations++
+      if (step.improved) {
+        consecutiveNoImprovement = 0
+      } else {
+        consecutiveNoImprovement++
+        negativeAttempts.push(step.note)
+        if (consecutiveNoImprovement >= 2) {
+          stoppedEarly = true
+          break
+        }
+      }
+    }
+    return {executedIterations, stoppedEarly, negativeAttempts}
+  }
+
+  function createCanvasReport(input: {title: string; claims: ReadonlyArray<{claimId: string; text: string; captureIds: string[]}>}) {
+    for (const claim of input.claims) {
+      if (!claim.captureIds.length || claim.captureIds.some((id) => !captures.has(id))) {
+        throw Error(`Unsupported quote in claim ${claim.claimId}: missing verified evidence capture`)
+      }
+    }
+    const reportId = `rep-${randomUUID().slice(0, 12)}`
+    const record = {
+      reportId,
+      title: input.title,
+      claims: input.claims.map((c) => ({claimId: c.claimId, text: c.text, captureIds: [...c.captureIds], status: 'valid' as const})),
+    }
+    reports.set(reportId, record)
+    return structuredClone(record)
+  }
+
+  function updateSourceAndInvalidate(sourceId: string, newContent: string) {
+    const newDigest = hash('sha256', newContent)
+    const affectedCaptureIds = new Set<string>()
+    for (const cap of captures.values()) {
+      if (cap.sourceId === sourceId && cap.contentDigest !== newDigest) {
+        cap.stale = true
+        affectedCaptureIds.add(cap.captureId)
+      }
+    }
+    const invalidatedClaimIds: string[] = []
+    const unaffectedClaimIds: string[] = []
+    for (const rep of reports.values()) {
+      for (const claim of rep.claims) {
+        if (claim.captureIds.some((id) => affectedCaptureIds.has(id))) {
+          claim.status = 'stale_evidence'
+          invalidatedClaimIds.push(claim.claimId)
+        } else {
+          unaffectedClaimIds.push(claim.claimId)
+        }
+      }
+    }
+    return {sourceId, invalidatedClaimIds, unaffectedClaimIds}
+  }
+
+  function exportDetached(reportId: string, opts: {targetAudience: 'shared' | 'private'}) {
+    const rep = reports.get(reportId)
+    if (!rep) throw Error('unknown reportId')
+    const exportedClaims: Array<{claimId: string; text: string; status: string; locators: Array<{sourceId: string; pageNumber: number; charSpan: [number, number]}>}> = []
+    let omittedCount = 0
+    for (const claim of rep.claims) {
+      const caps = claim.captureIds.map((id) => captures.get(id)!).filter(Boolean)
+      if (opts.targetAudience === 'shared' && caps.some((c) => c.audienceScope === 'private')) {
+        omittedCount++
+        continue
+      }
+      exportedClaims.push({
+        claimId: claim.claimId,
+        text: claim.text,
+        status: claim.status,
+        locators: caps.map((c) => ({sourceId: c.sourceId, pageNumber: c.pageNumber, charSpan: c.charSpan})),
+      })
+    }
+    return {
+      workspaceId: options.workspaceId,
+      reportId: rep.reportId,
+      title: rep.title,
+      claims: exportedClaims,
+      omittedCount,
+      autoPublished: false as const,
+    }
+  }
+
+  return {
+    captureEvidence,
+    countIndependentLineages,
+    runBoundedResearch,
+    createCanvasReport,
+    updateSourceAndInvalidate,
+    exportDetached,
+  }
+}

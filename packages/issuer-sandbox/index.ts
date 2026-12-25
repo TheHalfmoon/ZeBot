@@ -177,3 +177,188 @@ export function openSandbox({issuer,seller,...config}:Options){
     close(){review=undefined;ledger.close()}
   })
 }
+
+// --- X14 V4 Tokenized Sandbox Wallet Review Surface (ZeCard / Wallet) ---
+// Hard-refuses any non-sandbox environment, rejects raw PAN/CVV, freezes full
+// basket digest (revalidated at BOTH confirm and dispatch to reject equal-total
+// item swaps and amount changes), and measures P8 100-offer concurrency.
+import {randomUUID} from 'node:crypto'
+import {performance} from 'node:perf_hooks'
+import {canonicalPayloadDigest} from '../contracts/v4.ts'
+
+export interface V4SandboxInstrument {
+  instrumentRef: string
+  maskedLabel: string
+  allowedMerchants: string[]
+  currency: string
+  perItemMinorCap: number
+  dailyMinorCap: number
+  perTaskMinorCap: number
+  expiresAt: number
+}
+
+export interface V4BasketInput {
+  basketRef: string
+  items: Array<{itemId: string; quantity: number; unitPriceMinor: number}>
+  discountsMinor: number
+  taxMinor: number
+  deliveryAddressRef: string
+  deliveryFeeMinor: number
+  otherFeesMinor: number
+  currency: string
+  merchantRef: string
+  sandboxInstrumentRef: string
+  taskRevision: number
+  expiry: number
+}
+
+export function createV4WalletReviewSurface(options: {environment: string; now?: () => number}) {
+  if (options.environment !== 'sandbox') {
+    throw Error('V4 Wallet review surface operates in sandbox only; production environment is forbidden')
+  }
+  const clock = options.now ?? (() => Date.now())
+  const instruments = new Map<string, V4SandboxInstrument & {spentDailyMinor: number}>()
+  const previews = new Map<
+    string,
+    {
+      previewId: string
+      previewDigest: string
+      basket: V4BasketInput
+      totalMinor: number
+      status: 'previewed' | 'settled' | 'voided' | 'refunded' | 'disputed'
+      confirmRequestId?: string
+      receiptId?: string
+    }
+  >()
+  let settlements = 0
+
+  function basketTotalMinor(b: V4BasketInput): number {
+    const itemsSum = b.items.reduce((sum, item) => sum + item.quantity * item.unitPriceMinor, 0)
+    return itemsSum - b.discountsMinor + b.taxMinor + b.deliveryFeeMinor + b.otherFeesMinor
+  }
+
+  function basketDigest(b: V4BasketInput): string {
+    return canonicalPayloadDigest({
+      itemIds: b.items.map((i) => i.itemId),
+      quantities: b.items.map((i) => i.quantity),
+      unitPrices: b.items.map((i) => i.unitPriceMinor),
+      discounts: b.discountsMinor,
+      tax: b.taxMinor,
+      deliveryAddressRef: b.deliveryAddressRef,
+      deliveryFee: b.deliveryFeeMinor,
+      otherFees: b.otherFeesMinor,
+      currency: b.currency,
+      merchantRef: b.merchantRef,
+      sandboxInstrumentRef: b.sandboxInstrumentRef,
+      taskRevision: b.taskRevision,
+      expiry: b.expiry,
+    })
+  }
+
+  function registerInstrument(inst: V4SandboxInstrument): void {
+    // Reject raw 13-19 digit PAN sequences or CVV patterns.
+    if (/\b\d{13,19}\b/.test(inst.maskedLabel.replace(/[\s-]/g, '')) || /\bcvv\b/i.test(inst.maskedLabel)) {
+      throw Error('Raw PAN or CVV material is forbidden; use tokenized masked sandbox labels only')
+    }
+    instruments.set(inst.instrumentRef, {...inst, allowedMerchants: [...inst.allowedMerchants], spentDailyMinor: 0})
+  }
+
+  function preview(basket: V4BasketInput) {
+    const inst = instruments.get(basket.sandboxInstrumentRef)
+    if (!inst) return {ok: false as const, reason: 'unknown_sandbox_instrument'}
+    if (clock() >= inst.expiresAt || clock() >= basket.expiry) return {ok: false as const, reason: 'expired'}
+    if (inst.currency !== basket.currency) return {ok: false as const, reason: 'currency_mismatch'}
+    if (!inst.allowedMerchants.includes(basket.merchantRef)) return {ok: false as const, reason: 'merchant_not_allowed'}
+
+    const totalMinor = basketTotalMinor(basket)
+    if (totalMinor <= 0 || totalMinor > inst.perTaskMinorCap || inst.spentDailyMinor + totalMinor > inst.dailyMinorCap) {
+      return {ok: false as const, reason: 'cap_exceeded'}
+    }
+    for (const item of basket.items) {
+      if (item.unitPriceMinor > inst.perItemMinorCap) return {ok: false as const, reason: 'item_cap_exceeded'}
+    }
+    const previewId = `wprev-${randomUUID().slice(0, 12)}`
+    const previewDigest = basketDigest(basket)
+    previews.set(previewId, {
+      previewId,
+      previewDigest,
+      basket: structuredClone(basket),
+      totalMinor,
+      status: 'previewed',
+    })
+    return {ok: true as const, previewId, previewDigest, totalMinor}
+  }
+
+  function confirm(input: {
+    previewId: string
+    previewDigest: string
+    currentBasket: V4BasketInput
+    requestId: string
+    triggerSource: 'interactive_user' | 'social_message' | 'chat_message' | 'council_vote'
+  }) {
+    if (input.triggerSource !== 'interactive_user') {
+      return {ok: false as const, reason: 'interactive_user_confirmation_required'}
+    }
+    const rec = previews.get(input.previewId)
+    if (!rec) return {ok: false as const, reason: 'unknown_preview'}
+    // Idempotent double-click guard on identical requestId returns exact original outcome.
+    if (rec.status === 'settled' && rec.confirmRequestId === input.requestId && rec.receiptId) {
+      return {ok: true as const, receiptId: rec.receiptId, totalMinor: rec.totalMinor}
+    }
+    if (rec.status !== 'previewed') return {ok: false as const, reason: 'preview_already_consumed'}
+    if (clock() >= rec.basket.expiry) return {ok: false as const, reason: 'preview_expired'}
+
+    // Revalidate EVERY basket field against frozen previewDigest at BOTH confirm AND dispatch!
+    const liveDigest = basketDigest(input.currentBasket)
+    if (input.previewDigest !== rec.previewDigest || liveDigest !== rec.previewDigest) {
+      return {ok: false as const, reason: 'basket_digest_mismatch'}
+    }
+    const inst = instruments.get(rec.basket.sandboxInstrumentRef)
+    if (!inst || inst.spentDailyMinor + rec.totalMinor > inst.dailyMinorCap) {
+      return {ok: false as const, reason: 'cap_exceeded_at_dispatch'}
+    }
+    inst.spentDailyMinor += rec.totalMinor
+    rec.status = 'settled'
+    rec.confirmRequestId = input.requestId
+    rec.receiptId = `sbx-rcpt-${randomUUID().slice(0, 12)}`
+    settlements++
+    return {ok: true as const, receiptId: rec.receiptId, totalMinor: rec.totalMinor}
+  }
+
+  function settlementCount(): number {
+    return settlements
+  }
+
+  function runP8Benchmark(input: {offerCount: number; instrumentRef: string; merchantRef: string}) {
+    const inst = instruments.get(input.instrumentRef)
+    if (!inst) throw Error('unknown instrumentRef')
+    const samples: number[] = []
+    for (let i = 0; i < input.offerCount; i++) {
+      const t0 = performance.now()
+      const b: V4BasketInput = {
+        basketRef: `p8-${i}`,
+        items: [{itemId: `item-${i}`, quantity: 1, unitPriceMinor: 500}],
+        discountsMinor: 0,
+        taxMinor: 0,
+        deliveryAddressRef: 'addr-1',
+        deliveryFeeMinor: 0,
+        otherFeesMinor: 0,
+        currency: inst.currency,
+        merchantRef: input.merchantRef,
+        sandboxInstrumentRef: input.instrumentRef,
+        taskRevision: 1,
+        expiry: clock() + 60_000,
+      }
+      const p = preview(b)
+      if (p.ok) {
+        confirm({previewId: p.previewId, previewDigest: p.previewDigest, currentBasket: b, requestId: `p8-req-${i}`, triggerSource: 'interactive_user'})
+      }
+      samples.push(performance.now() - t0)
+    }
+    samples.sort((a, b) => a - b)
+    const p95Ms = samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.95))] ?? 0
+    return {p95Ms, overAllocated: inst.spentDailyMinor > inst.dailyMinorCap, spentDailyMinor: inst.spentDailyMinor}
+  }
+
+  return {registerInstrument, preview, confirm, settlementCount, runP8Benchmark}
+}

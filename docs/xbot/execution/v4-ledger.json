@@ -1,6 +1,6 @@
 {
   "schemaVersion": "xbot.v4.ledger.v1",
-  "updatedAt": "2026-12-25T20:35:19Z",
+  "updatedAt": "2026-12-25T20:59:02Z",
   "planBranch": "plan/xbot-master-v4",
   "planCommit": "f1ca3ed59e46f913cea61cb836d82682513fedfd",
   "validatorSha256": "7032564190005DC457ECDE33E35F40792879F92419020A22B39CD5B13F9B11E4",
@@ -1641,9 +1641,11 @@
         "V4-NB02"
       ],
       "external": "hardware and accessibility testing",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X07.test.mjs"
+      ]
     },
     "X08": {
       "title": "Traceable research and creative workspace",
@@ -1663,9 +1665,11 @@
         "V4-J06"
       ],
       "external": "licensed sources and optional media models",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X08.test.mjs"
+      ]
     },
     "X09": {
       "title": "Multi-device assignment board",
@@ -1746,9 +1750,11 @@
         "V4-NB09"
       ],
       "external": "platform notification grants and actual sleep tests",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X11.test.mjs"
+      ]
     },
     "X12": {
       "title": "Voice correction",
@@ -1767,9 +1773,11 @@
         "V4-J17"
       ],
       "external": "approved microphones and dialect recordings",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X12.test.mjs"
+      ]
     },
     "X13": {
       "title": "Protected knowledge and export",
@@ -1789,9 +1797,11 @@
         "V4-J25"
       ],
       "external": "OS storage and backup qualification",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X13.test.mjs"
+      ]
     },
     "X14": {
       "title": "Wallet review surface",
@@ -1810,9 +1820,11 @@
         "V4-J16"
       ],
       "external": "commercial and regulatory activation excluded",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X14.test.mjs"
+      ]
     },
     "X15": {
       "title": "Build and skill approvals",
@@ -1833,9 +1845,11 @@
         "V4-J22"
       ],
       "external": "optional Build installation and publisher approval",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X15.test.mjs"
+      ]
     },
     "X16": {
       "title": "Identity migration rehearsal",
@@ -1852,9 +1866,11 @@
         "V4-X16"
       ],
       "external": "store, signing, domain and trademark review",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X16.test.mjs"
+      ]
     },
     "X17": {
       "title": "Natural language agent setup",
@@ -1935,9 +1951,12 @@
         "V4-X19"
       ],
       "external": "reference hardware, test tenants and comparison access",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "preparatory-harness-verified-blocked-external",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X19.test.mjs",
+        "packages/release/v4-readiness.ts"
+      ]
     }
   }
 }
