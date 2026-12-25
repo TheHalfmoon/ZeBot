@@ -303,7 +303,7 @@
       [connections,'Connections','الاتصالات','MCP'],
       [$('chatDevices'),'Device simulator','محاكي الأجهزة'],
       [$('chatXBotV4'),'XBot V4 Workspace & XBrowser','مساحة عمل إكس بوت والمتصفح','browser council research autopilot wallet'],
-      [stopAllTop,'Stop all active operations','إيقاف جميع العمليات النشطة','emergency stop'],
+      [$('chatStopAll'),'Stop all active operations','إيقاف جميع العمليات النشطة','emergency stop'],
       [$('chatDocuments'),state.review?.pending?'Resume document review':'Add text documents',
         state.review?.pending?'متابعة مراجعة المستندات':'إضافة مستندات نصية'],
       [$('chatFollowUps'),'Follow-ups','المتابعات','tasks'],
