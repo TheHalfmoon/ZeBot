@@ -39,6 +39,9 @@ DEPENDENCIES = [
     'packages/build-bridge/handoff.ts',
     'packages/voice/v4-amend.ts',
     'packages/memory/privacy-center.ts',
+    'packages/catalog/index.ts', 'packages/catalog/census.ts',
+    'packages/issuer-sandbox/index.ts',
+    'labs/wallet/index.ts', 'labs/wallet/ledger.ts',
     *('packages/devices/' + name for name in (
         'index.ts', 'simulator.ts', 'preview.ts', 'board.ts', 'mobile-pairing.ts', 'package.json', 'README.md')),
     'packages/mcp/session.mjs', 'packages/mcp/desktop.mjs', 'packages/mcp/report-peer.mjs', 'packages/mcp/sources.mjs',
