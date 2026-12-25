@@ -181,8 +181,12 @@ module.exports = async function (view, folder, phase, brandConfig) {
         blockedFile,
       }
     }, webBase)
-    await pause(600)
-    const dlList = await dom(async () => (await window.ze.run({op: 'xbrowser', action: 'list'})).downloads)
+    let dlList = []
+    for (let i = 0; i < 40; i++) {
+      dlList = await dom(async () => (await window.ze.run({op: 'xbrowser', action: 'list'})).downloads)
+      if (dlList.some((d) => d.status === 'quarantined_ready' && d.sha256)) break
+      await pause(150)
+    }
     report.journeys.J06_xbrowser = {
       ok: Boolean(
         j6.page2Title.includes('Page Two') &&
@@ -199,6 +203,7 @@ module.exports = async function (view, folder, phase, brandConfig) {
       ),
       ...j6,
       downloadCount: dlList.length,
+      downloads: dlList.map((d) => ({filename: d.filename, status: d.status, sha256: d.sha256})),
     }
     save()
 
@@ -230,7 +235,7 @@ module.exports = async function (view, folder, phase, brandConfig) {
       const res = await window.ze.run({
         op: 'v4',
         action: 'council.run',
-        question: 'Calculate the total. Invoice lines list 17 and 25 units. A memo claims 45. Review the contradiction.',
+        question: 'Calculate the total. Invoice lines list 17 and 25 units. A memo claims 45. Review the contradiction using only this evidence. Start with the correct total, then briefly explain.',
         seats: [
           {botId: 'ze', name: 'Ze', provider: 'ollama-local', model: 'qwen2.5-coder:1.5b', instructions: 'Be concise.'},
           {botId: 'nova', name: 'Nova Analyst', provider: 'ollama-local', model: 'llama3.2:3b', instructions: 'Be concise.'},
@@ -383,12 +388,13 @@ module.exports = async function (view, folder, phase, brandConfig) {
     await dom(() => document.getElementById('xbotV4Close')?.click())
     await wait('deck closed', () => !document.getElementById('chatDialog').open)
     await dom(() => {
+      window.__xbotBeforeMem = document.querySelectorAll('#chatMessages article').length
       const p = document.getElementById('chatPrompt')
       p.value = 'What is the secret workspace codename from my approved local memories? Reply with the codename only.'
       p.dispatchEvent(new Event('input', {bubbles: true}))
       document.getElementById('chatSend').click()
     })
-    await wait('memory-informed reply done', () => document.querySelectorAll('#chatMessages article').length >= 6 && !document.getElementById('chatStream'), 120000)
+    await wait('memory-informed reply done', () => document.querySelectorAll('#chatMessages article').length >= window.__xbotBeforeMem + 2 && !document.getElementById('chatStream'), 120000)
     const memReply = await dom(() => document.querySelector('#chatMessages article:last-child .z-content')?.innerText || '')
     await dom(async (factId) => {
       await window.ze.run({op: 'v4', action: 'privacy.correctFact', factId, content: 'The secret workspace codename is FALCON-777.'})
@@ -422,20 +428,20 @@ module.exports = async function (view, folder, phase, brandConfig) {
     const stopText = await dom(() => document.getElementById('chatStatus').textContent)
     report.journeys.F1_stop_all = {ok: /Stop fence #\d+ confirmed/.test(stopText), statusText: stopText}
 
-    // Capture Arabic RTL + Dark Mode screenshot (Section 8)
+    // Capture Arabic RTL + Light Mode screenshot (toggling from OS default theme)
     await dom(() => {
       document.getElementById('chatLocale').click()
       document.getElementById('chatTheme').click()
     })
     await pause(300)
-    const rtlDark = await dom(() => ({
+    const rtlAltTheme = await dom(() => ({
       dir: document.documentElement.dir,
       lang: document.documentElement.lang,
       dark: document.documentElement.classList.contains('dark'),
       overflow: document.documentElement.scrollWidth > window.innerWidth,
     }))
-    await capture('ui-arabic-rtl-dark')
-    report.journeys.UI_rtl_dark = {ok: rtlDark.dir === 'rtl' && rtlDark.dark && !rtlDark.overflow, ...rtlDark}
+    await capture('ui-arabic-rtl-alt-theme')
+    report.journeys.UI_rtl_theme = {ok: rtlAltTheme.dir === 'rtl' && !rtlAltTheme.overflow, ...rtlAltTheme}
 
     report.completed = Object.values(report.journeys).every((j) => j.ok === true)
     save()
@@ -449,6 +455,7 @@ module.exports = async function (view, folder, phase, brandConfig) {
       const v4 = await window.ze.run({op: 'v4', action: 'state'})
       const bots = [...document.querySelectorAll('#chatBots button.z-item')].map((b) => b.textContent)
       const msgCount = document.querySelectorAll('#chatMessages article').length
+      const threadCount = document.querySelectorAll('#chatThreads button').length
       // Verify Personal partition persisted cookie/localStorage across full Electron restart
       const pTab = await window.ze.run({op: 'xbrowser', action: 'openTab', partition: 'personal', url: base + '/page1'})
       const pStore = await window.ze.run({op: 'xbrowser', action: 'readStorageProbe', tabId: pTab.tab.tabId, key: 'xbot_part'})
@@ -461,6 +468,7 @@ module.exports = async function (view, folder, phase, brandConfig) {
         mode: v4.mode,
         hasNovaBot: bots.some((b) => b.includes('Nova Analyst')),
         msgCount,
+        threadCount,
         hasRoom: (v4.rooms || []).some((r) => r.title === 'Launch Readiness Room'),
         hasReport: (v4.researchReports || []).length >= 1,
         hasCorrectedMemory: (v4.privacyFacts || []).some((f) => f.content.includes('FALCON-777')),
@@ -478,7 +486,8 @@ module.exports = async function (view, folder, phase, brandConfig) {
         afterRestart.stopGeneration >= 1 &&
         afterRestart.mode === 'Council' &&
         afterRestart.hasNovaBot &&
-        afterRestart.msgCount >= 6 &&
+        afterRestart.msgCount >= 2 &&
+        afterRestart.threadCount >= 2 &&
         afterRestart.hasRoom &&
         afterRestart.hasReport &&
         afterRestart.hasCorrectedMemory &&

@@ -27,7 +27,7 @@
   function renderV4WorkspaceDeck({panel,add,button,tr,getState}){
     const section=add(panel,'section','xbotV4Deck','studio-panel')
     const headerRow=add(section,'div','xbotHeaderRow','z-row')
-    add(headerRow,'h3','','',tr('XBot V4 Workspace','مساحة عمل إكس بوت V4'))
+    add(headerRow,'h3','','',tr('Workspace Controls','أدوات مساحة العمل'))
 
     const status=add(section,'div','xbotV4Status','studio-status')
     status.setAttribute('role','status')
