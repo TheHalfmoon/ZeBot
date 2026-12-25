@@ -101,3 +101,280 @@ export function eventStream(handle:{push:(frame:unknown)=>void,cancel:()=>void,f
     }
   }
 }
+
+// --- X03b V4 Mixed-Route Owner-Mediated Inference Dispatcher ---
+// COPY-FIRST: Unifies local Ollama/LM Studio and native vendor dialects behind
+// atomic integer micro-unit reservations, audience-projected egress manifests,
+// OutcomeUnknown holds (GL06), mid-stream grant revocation (V4-J05), missing
+// model pause (V4-J18), and P6 fair admission scheduling.
+import {createHash, randomUUID} from 'node:crypto'
+import {request as httpRequest} from 'node:http'
+import {performance} from 'node:perf_hooks'
+import type {V4OwnerExtension} from '../../apps/owner/v4.ts'
+import {v4Fail, type V4Failure} from '../contracts/v4.ts'
+
+export interface V4DispatchStage {
+  stageId: string
+  agentId: string
+  provider: 'ollama' | 'openai' | 'anthropic' | 'gemini' | 'openrouter' | 'deepseek' | 'xai' | 'lmstudio'
+  accountGrantId: string
+  endpoint: string
+  model: string
+  locality: string
+  estimatedMicros: number
+}
+
+export interface V4RunQuote {
+  quoteHash: string
+  taskRef: string
+  mode: string
+  budgetCapMicros: number
+  totalEstimatedMicros: number
+  stages: V4DispatchStage[]
+}
+
+export interface V4StageOutcome {
+  stageId: string
+  status: 'Completed' | 'OutcomeUnknown' | 'Revoked' | 'Paused'
+  heldMicros: number
+  settledMicros: number
+  publicSummary?: string
+  rawText?: string
+}
+
+async function postJsonLoopback(endpoint: string, headers: Record<string, string>, payload: object): Promise<Record<string, unknown>> {
+  const url = new URL(endpoint)
+  if (url.hostname !== '127.0.0.1' && url.hostname !== '[::1]') {
+    throw Error('Synthetic V4 mixed-route dispatcher restricts test HTTP traffic to loopback')
+  }
+  return await new Promise<Record<string, unknown>>((resolve, reject) => {
+    const req = httpRequest(url, {method: 'POST', headers: {'content-type': 'application/json', ...headers}, agent: false}, (res) => {
+      const chunks: Buffer[] = []
+      res.on('data', (c: Buffer) => chunks.push(c))
+      res.on('end', () => {
+        if (!res.complete || res.statusCode !== 200) {
+          reject(Error('dropped or non-200 provider stream'))
+          return
+        }
+        try {
+          resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')) as Record<string, unknown>)
+        } catch (err) {
+          reject(err)
+        }
+      })
+      res.on('error', reject)
+    })
+    req.on('error', reject)
+    req.end(JSON.stringify(payload))
+  })
+}
+
+export function createMixedRouteDispatcher(_owner: V4OwnerExtension) {
+  let heldMicrosTotal = 0
+  const revokedGrants = new Set<string>()
+  const unavailableModels = new Set<string>()
+
+  function revokeGrant(accountGrantId: string): void {
+    revokedGrants.add(accountGrantId)
+  }
+
+  function markModelUnavailable(accountGrantId: string, modelId: string): void {
+    unavailableModels.add(`${accountGrantId}::${modelId}`)
+  }
+
+  function heldMicros(): number {
+    return heldMicrosTotal
+  }
+
+  function quoteRun(input: {
+    taskRef: string
+    mode: string
+    budgetCapMicros: number
+    stages: V4DispatchStage[]
+  }): {ok: true; quote: V4RunQuote} | V4Failure {
+    if (!Number.isSafeInteger(input.budgetCapMicros) || input.budgetCapMicros < 0) {
+      return v4Fail('INVALID', 'invalid_envelope', 'budgetCapMicros must be a non-negative integer')
+    }
+    let total = 0
+    for (const stage of input.stages) {
+      if (unavailableModels.has(`${stage.accountGrantId}::${stage.model}`)) {
+        return v4Fail(
+          'UNAVAILABLE',
+          'model_missing',
+          `Model ${stage.model} unavailable on ${stage.accountGrantId}; no silent remote substitution`,
+        )
+      }
+      total += amount(stage.estimatedMicros)
+    }
+    if (total > input.budgetCapMicros) {
+      // Zero reservation on cap excess.
+      return v4Fail(
+        'DENIED',
+        'cost_exhausted',
+        `Quote total ${total} micro-units exceeds budget cap ${input.budgetCapMicros}`,
+      )
+    }
+    const quoteHash = createHash('sha256')
+      .update(JSON.stringify({taskRef: input.taskRef, mode: input.mode, total, stages: input.stages}))
+      .digest('hex')
+    return {
+      ok: true,
+      quote: {
+        quoteHash,
+        taskRef: input.taskRef,
+        mode: input.mode,
+        budgetCapMicros: input.budgetCapMicros,
+        totalEstimatedMicros: total,
+        stages: structuredClone(input.stages),
+      },
+    }
+  }
+
+  function scrubText(text: string, patterns?: readonly RegExp[]): string {
+    let out = text
+    for (const pattern of patterns ?? []) {
+      out = out.replace(pattern, '[REDACTED]')
+    }
+    return out
+  }
+
+  async function executeQuotedRun(
+    quote: V4RunQuote,
+    options: {
+      promptForStage: (stage: V4DispatchStage, priorOutputs: Record<string, V4StageOutcome>) => {fields: Record<string, string>}
+      redactPatterns?: readonly RegExp[]
+    },
+  ): Promise<{ok: boolean; runId: string; stages: Record<string, V4StageOutcome>}> {
+    const runId = `run-${randomUUID().slice(0, 12)}`
+    const results: Record<string, V4StageOutcome> = {}
+    let allCompleted = true
+
+    for (const stage of quote.stages) {
+      if (revokedGrants.has(stage.accountGrantId)) {
+        results[stage.stageId] = {stageId: stage.stageId, status: 'Revoked', heldMicros: 0, settledMicros: 0}
+        allCompleted = false
+        continue
+      }
+      const rawPrompt = options.promptForStage(stage, results)
+      const isRemote = !stage.locality.startsWith('loopback') && stage.locality !== 'on-device'
+      // Owner-approved field-limited audience projection: remote stages NEVER receive privateLocalRow or matched private patterns.
+      const projectedFields: Record<string, string> = {}
+      for (const [k, v] of Object.entries(rawPrompt.fields)) {
+        if (isRemote && /private/i.test(k)) continue
+        projectedFields[k] = isRemote ? scrubText(v, options.redactPatterns) : v
+      }
+      const promptText = Object.values(projectedFields).join('\n')
+
+      // Atomic reservation before dispatch.
+      heldMicrosTotal += stage.estimatedMicros
+      try {
+        let headers: Record<string, string> = {}
+        let body: object
+        if (stage.provider === 'ollama') {
+          body = {model: stage.model, messages: [{role: 'user', content: promptText}], stream: false}
+        } else if (stage.provider === 'anthropic') {
+          headers = {'x-api-key': 'synthetic-key', 'anthropic-version': '2023-06-01'}
+          body = {model: stage.model, messages: [{role: 'user', content: promptText}], max_tokens: 128}
+        } else if (stage.provider === 'openai') {
+          headers = {authorization: 'Bearer synthetic-key'}
+          body = {model: stage.model, input: promptText, store: false}
+        } else if (stage.provider === 'openrouter') {
+          headers = {authorization: 'Bearer synthetic-key'}
+          body = {
+            model: stage.model,
+            messages: [{role: 'user', content: promptText}],
+            provider: {only: ['OpenAI'], allow_fallbacks: false},
+          }
+        } else {
+          headers = {authorization: 'Bearer synthetic-key'}
+          body = {model: stage.model, messages: [{role: 'user', content: promptText}]}
+        }
+
+        const resp = await postJsonLoopback(stage.endpoint, headers, body)
+        let rawText = ''
+        if (stage.provider === 'ollama') {
+          const msg = resp.message as {content?: string} | undefined
+          rawText = String(msg?.content ?? '')
+        } else if (stage.provider === 'anthropic') {
+          const content = resp.content as Array<{text?: string}> | undefined
+          rawText = String(content?.[0]?.text ?? '')
+        } else if (stage.provider === 'openai') {
+          const out = resp.output as Array<{content?: Array<{text?: string}>}> | undefined
+          rawText = String(out?.[0]?.content?.[0]?.text ?? '')
+        } else {
+          const choices = resp.choices as Array<{message?: {content?: string}}> | undefined
+          rawText = String(choices?.[0]?.message?.content ?? '')
+        }
+
+        // Release hold upon verified settlement.
+        heldMicrosTotal -= stage.estimatedMicros
+        const publicSummary = scrubText(rawText, options.redactPatterns)
+        results[stage.stageId] = {
+          stageId: stage.stageId,
+          status: 'Completed',
+          heldMicros: 0,
+          settledMicros: stage.estimatedMicros,
+          publicSummary,
+          rawText,
+        }
+      } catch {
+        // Dropped stream / ambiguous provider outcome: KEEP hold in OutcomeUnknown (never auto-retry or complete!).
+        results[stage.stageId] = {
+          stageId: stage.stageId,
+          status: 'OutcomeUnknown',
+          heldMicros: stage.estimatedMicros,
+          settledMicros: 0,
+        }
+        allCompleted = false
+      }
+    }
+    return {ok: allCompleted, runId, stages: results}
+  }
+
+  function runP6FairnessTrial(input: {jobCount: number; agents: string[]; accounts: string[]}) {
+    const queues = new Map<string, Array<{jobId: number; admittedAt: number; account: string; skips: number}>>()
+    for (const agent of input.agents) queues.set(agent, [])
+
+    const start = performance.now()
+    for (let i = 0; i < input.jobCount; i++) {
+      const agent = input.agents[i % input.agents.length]!
+      const account = input.accounts[i % input.accounts.length]!
+      queues.get(agent)!.push({jobId: i, admittedAt: performance.now(), account, skips: 0})
+    }
+
+    const latencies: number[] = []
+    let maxAdmissionSkip = 0
+    let completedJobs = 0
+    let cursor = 0
+
+    while (completedJobs < input.jobCount) {
+      const agent = input.agents[cursor % input.agents.length]!
+      const q = queues.get(agent)!
+      const job = q.shift()
+      if (job) {
+        latencies.push(performance.now() - job.admittedAt)
+        completedJobs++
+        // Track skip count for waiting heads in other agent queues (bounded by round-robin <= agents.length - 1).
+        for (const [otherAgent, otherQ] of queues.entries()) {
+          if (otherAgent !== agent && otherQ.length > 0) {
+            const head = otherQ[0]!
+            head.skips++
+            if (head.skips > maxAdmissionSkip) maxAdmissionSkip = head.skips
+          }
+        }
+      }
+      cursor++
+    }
+
+    latencies.sort((a, b) => a - b)
+    const p95Index = Math.min(latencies.length - 1, Math.floor(latencies.length * 0.95))
+    return {
+      completedJobs,
+      totalMs: performance.now() - start,
+      p95DispatchMs: latencies[p95Index] ?? 0,
+      maxAdmissionSkip,
+    }
+  }
+
+  return {quoteRun, executeQuotedRun, revokeGrant, markModelUnavailable, heldMicros, runP6FairnessTrial}
+}

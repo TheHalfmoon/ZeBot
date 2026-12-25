@@ -42,13 +42,13 @@ DEPENDENCIES = [
     'packages/mcp/README.md', 'tools/intake/mcp-sdk/source-lock.json',
     'apps/shell/chat.mjs', 'apps/shell/controller.mjs', 'apps/shell/chat-worker.mjs', 'apps/shell/browser.ts',
     'apps/connections/handoff.ts', 'apps/connections/organization.ts',
-    'packages/providers/routes.ts', 'packages/providers/probe.ts',
+    'packages/providers/routes.ts', 'packages/providers/probe.ts', 'packages/providers/stream.ts',
     'packages/fencing/anchor.ts',
     *('packages/memory/' + name for name in (
         'desktop.mjs', 'windows.ts', 'index.ts', 'indexer.ts', 'erase.ts', 'seal.ts',
         'package.json', 'NOD-LICENSE.txt', 'NOD-NOTICE.txt', 'PROVENANCE.md')),
     *('packages/teams/' + name for name in (
-        'accounts.mjs', 'account-smoke.mjs', 'index.ts', 'providers.ts', 'queue.ts', 'preferences.ts', 'roles.ts', 'role-drafts.ts',
+        'accounts.mjs', 'account-smoke.mjs', 'index.ts', 'providers.ts', 'queue.ts', 'preferences.ts', 'roles.ts', 'role-drafts.ts', 'room-migration.ts', 'council.ts',
         'T3-Code-LICENSE.txt', 'README.md')),
     'packages/teams/modes.mjs', 'packages/teams/desktop.mjs', 'packages/teams/rosters.mjs', 'packages/teams/reserve.ts', 'packages/teams/package.json',
     'packages/report/templates.js', 'packages/report/templates.css', 'packages/report/planner.js',

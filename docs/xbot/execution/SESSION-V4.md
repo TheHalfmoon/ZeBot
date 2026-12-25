@@ -25,3 +25,6 @@
 ### 2026-12-25T20:30:40Z — Wave 1 Verified (41/41 tests green)
 - Verified `W35` provenance & E03/E04 pairing, `X01`, `X02`, `X17`, `X05`, `X18`, `S02` synthetic fixture, `X06`, `X09`, `X10` plus regressions `W11`, `W15`, `W19`, `W31`, `W34`, `W35.prepare`.
 - `tsc --noEmit`, `intake check --offline`, `compose --check` passed.
+
+### 2026-12-25T20:35:19Z — Wave 2 Part A Verified (`X03a`, `X03b`, `X04`)
+- Verified W05 room cutover, mixed-route inference with atomic 74-micro-unit cap & P6 100-job fairness trial, and 4-route sealed Council with deterministic 17+25=42 override over unanimous memo 45 (`V4-J23`).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "xbot.v4.ledger.v1",
-  "updatedAt": "2026-12-25T20:30:40Z",
+  "updatedAt": "2026-12-25T20:35:19Z",
   "planBranch": "plan/xbot-master-v4",
   "planCommit": "f1ca3ed59e46f913cea61cb836d82682513fedfd",
   "validatorSha256": "7032564190005DC457ECDE33E35F40792879F92419020A22B39CD5B13F9B11E4",
@@ -1542,9 +1542,12 @@
         "V4-NB10"
       ],
       "external": "No personal records until W05 driver, WAL, restore and W46 proof. Approved test accounts, rates and local runtime for live routing.",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X03.cutover.test.mjs",
+        "acceptance/X03.test.mjs"
+      ]
     },
     "X04": {
       "title": "Discussion and adversarial Council",
@@ -1567,9 +1570,11 @@
         "V4-NB07"
       ],
       "external": "model quality requires matched benchmark",
-      "v4Status": "eligible-or-queued",
+      "v4Status": "verified-v4-synthetic",
       "v4Commit": null,
-      "v4Evidence": []
+      "v4Evidence": [
+        "acceptance/X04.test.mjs"
+      ]
     },
     "X05": {
       "title": "Account return to task",
