@@ -501,7 +501,22 @@ module.exports = async function (view, folder, phase, brandConfig) {
       ...afterRestart,
     }
     await capture('part2-after-restart')
-    report.completed = report.journeys.RESTART_RECOVERY.ok
+    // Verify narrow responsive layout (460x560) has zero horizontal overflow
+    const {BrowserWindow} = require('electron')
+    const win = BrowserWindow.fromWebContents(view)
+    if (win && !win.isDestroyed()) {
+      win.setSize(480, 620)
+      await pause(250)
+      const narrow = await dom(() => ({
+        width: window.innerWidth,
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        sideHidden: Boolean(document.getElementById('chatSide')?.hidden),
+      }))
+      report.journeys.UI_narrow_responsive = {ok: !narrow.overflow, ...narrow}
+      await capture('part2-narrow-responsive')
+      win.setSize(1080, 830)
+    }
+    report.completed = Object.values(report.journeys).every((j) => j.ok === true)
     save()
   }
 }

@@ -624,6 +624,7 @@ export function openV4Runtime({root, chatStore, emit = () => {}, authorize = asy
         ],
         authorize,
         signal,
+        onToken: () => {},
       })
       return {text: text.trim(), source: 'live-local-model'}
     }
