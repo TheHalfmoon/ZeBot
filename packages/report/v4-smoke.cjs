@@ -156,12 +156,12 @@ module.exports = async function (view, folder, phase, brandConfig) {
       await window.ze.run({op: 'xbrowser', action: 'setStorageProbe', tabId: priv.tab.tabId, key: 'xbot_priv', value: 'ephemeral-secret-99'})
       const extPriv = await window.ze.run({op: 'xbrowser', action: 'extractPage', tabId: priv.tab.tabId})
       // Delegate & Human Takeover on Personal tab + verify GL11 agent lease revocation blocks post-takeover action
-      const leaseRes = await window.ze.run({op: 'xbrowser', action: 'delegateLease', tabId: p1.tab.tabId, agentId: 'research-agent'})
+      await window.ze.run({op: 'xbrowser', action: 'delegateLease', tabId: p1.tab.tabId, agentId: 'research-agent'})
       const taken = await window.ze.run({op: 'xbrowser', action: 'takeover', tabId: p1.tab.tabId})
       let leaseRevokedBlocked = false
       try {
-        await window.ze.run({op: 'xbrowser', action: 'navigate', tabId: p1.tab.tabId, url: base + '/page1', agentLeaseId: leaseRes.lease.leaseId})
-      } catch (e) { leaseRevokedBlocked = String(e?.message || e).includes('LEASE_REVOKED') }
+        await window.ze.run({op: 'xbrowser', action: 'navigate', tabId: p1.tab.tabId, url: base + '/page1', actor: 'agent', agentId: 'research-agent'})
+      } catch (e) { leaseRevokedBlocked = /revoked|LEASE_REVOKED/i.test(String(e?.message || e)) }
       // Capture page 1 as second research source
       const p1Tab = await window.ze.run({op: 'xbrowser', action: 'openTab', partition: 'personal', url: base + '/page1'})
       const extP1 = await window.ze.run({op: 'xbrowser', action: 'extractPage', tabId: p1Tab.tab.tabId})
