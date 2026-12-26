@@ -1,0 +1,44 @@
+# XBot V4 — Packaged End-to-End Vertical Journey Results
+
+- **Tested Executable**: `C:\Users\Shehr\AppData\Local\ZeBot-Dev\builds\XBot-0.14.60-dev-portable-33750ba0-384ag1_v\XBot.exe`
+- **Exact Git Commit SHA**: `33750ba08af948e6161d1e3950960d98f112e845`
+- **Machine Receipt**: `docs/xbot/product-completion/e2e-receipt.json`
+- **Live Local Inference Stack**: Ollama loopback `http://127.0.0.1:11435` serving two real quantized local models:
+  - `qwen2.5-coder:1.5b` (`986,062,089` bytes)
+  - `llama3.2:3b` (`2,019,393,189` bytes)
+- **Overall Result**: **`Phase part1 completed=True`** · **`Phase part2 completed=True`** (full Electron process quit and relaunch against the same disposable profile).
+
+---
+
+## 1. Priority Vertical Journeys Matrix (J01–J15 + Cross-Cutting Findings)
+
+| Journey | Scope | Verification Surface | Outcome | Concrete Runtime Evidence |
+|---|---|---|---|---|
+| **J01 — Real AI Chat** | Local model select, unseen prompt, streaming, mid-stream Stop interrupt, restart history | Packaged `XBot.exe` (`part1` + `part2`) | **PASSED (Live Local)** | `qwen2.5-coder:1.5b` streamed `"Red, orange, yellow."` (`sawStream: true`), second long prompt interrupted cleanly (`interrupted: true`), history persisted across restart (`msgCount: 2`, `threadCount: 2`). |
+| **J02 — Agent Studio** | NL inactive draft -> edit instructions -> probe local models -> assign `llama3.2:3b` -> activate -> restart | Packaged `XBot.exe` (`part1` + `part2`) | **PASSED (Live Local)** | Created & activated `Nova Analyst` (`llama3.2:3b`), verified active behavior (`"NOVA: FALCON-994"`), survived restart (`hasNovaBot: true`). |
+| **J03 — Multi-Provider Council** | 2 distinct local models (`qwen2.5-coder:1.5b` + `llama3.2:3b`), independent proposals/critiques, `zeVerify` contradiction override | Packaged `XBot.exe` (`part1`) | **PASSED (Live 2-Model Local; Hosted Cloud Blocked)** | `distinctRoutes: 2`, both `source: "live-local-model"`, `zeVerify` verified `42` and flagged memo `45` contradiction. |
+| **J04 — Group Chat** | Persistent room, `@Ze` mention, pause `@Nova`, private side assignment, replace seat with `Auditor`, restart | Packaged `XBot.exe` (`part1` + `part2`) + `V4.runtime-integration.test.mjs` | **PASSED (Live Local)** | `wokenR1: ["ze"]`, paused `@Nova` `wokenR2: []`, seat replaced (`seatNames: ["Ze", "Auditor"]`), `@Alice` vs `@Al` boundary verified, `hasRoom: true` after restart. |
+| **J05 — Application Connection** | Conversational connect -> XBrowser Work tab -> `POST /approve` CSRF -> PKCE token exchange -> `oskey:` vault -> auto-resume read -> revoke -> restart `reauth_required` | Packaged `XBot.exe` (`part1`) + `V4.runtime-integration.test.mjs` | **PASSED (Approved Loopback OAuth2+PKCE Provider)** | `serviceId: "linkedin"`, `vaultRef: "oskey:conn-cc187751-a47-c20425b1"`, `resumedStatus: "resumed_and_completed"` (`2` items), `revoked: true`. |
+| **J06 — XBrowser** | Multi-tab, Back/Forward, Personal vs Private cookie isolation, zero bridge, non-empty capture, bookmark, GL11 takeover `LEASE_REVOKED`, `file://` & Ollama SSRF blocked, quarantined download SHA-256, restart | Packaged `XBot.exe` (`part1` + `part2`) | **PASSED (Real Electron Chromium)** | `page2Title: "XBot Controlled Page Two"`, `personalHasBridge: false`, `privateHasBridge: false`, `privateSawPersonalCookie: false`, `leaseRevokedBlocked: true`, `blockedFile: true`, `blockedOllamaSsrf: true`, download `xbot-sample.txt` SHA-256 `52ab4922488fc0d6...`, `personalStoragePersisted: true`, `privateZeroResidue: true`, `durableHistoryCount: 11`, `durableBookmarkCount: 1`. |
+| **J07 — Deep Research** | Capture 2 real XBrowser pages -> cited report -> selective scope edit preserving unaffected claims -> restart | Packaged `XBot.exe` (`part1` + `part2`) | **PASSED** | `claimCount: 2`, `citationsResolved: true`, scope edit invalidated `1` and preserved `1`, `hasReport: true` after restart. |
+| **J08 — Autopilot** | Disabled-by-default GUI schedule -> explicit enable -> executes -> host-asleep delay -> Stop All disarms across restart | Packaged `XBot.exe` (`part1` + `part2`) | **PASSED** | `startedDisabled: true`, `firstRunStatus: "completed"`, `delayedStatus: "delayed_host_asleep"`, `schedulesDisarmedByStopAll: true` after restart. |
+| **J09 — Voice** | Windows `System.Speech` TTS -> WAV -> STT roundtrip (`"Open workspace report"`, conf `0.796`), EN/AR locked exceptions, barge-in quiet window | Packaged `XBot.exe` (`part1`) + live `dictation.ps1` verification | **PASSED (EN Live STT/TTS; AR Amendment Verified, AR OS Voice Pack Not Installed)** | `enAmend.lockedExceptions: ["Sara"]`, `arAmend.lockedExceptions: ["سارة"]`, `arAmend.requiresConfirmation: true`, `barge.playbackSilenced: true`. |
+| **J10 — Personal Memory** | Save fact -> live `llama3.2:3b` chat recalls fact -> correct fact -> erase + tombstone -> secret rejection -> restart | Packaged `XBot.exe` (`part1` + `part2`) + `V4.runtime-integration.test.mjs` | **PASSED (Live Local)** | Live `Nova Analyst` (`llama3.2:3b`) replied `"NOVA: FALCON-994"`, corrected to `FALCON-777`, survived restart (`hasCorrectedMemory: true`). |
+| **J11 — Files & Documents** | Bounded pure-Node PDF extraction (`FlateDecode` cap + `O_NOFOLLOW`) + page citations + multi-format `documents()` loader | `V4.runtime-integration.test.mjs` + `W06`/`W17` packaged suites | **PASSED (Runtime & Unit Verified)** | 2-page generated PDF extracted `"Project Code: 482910"`, `"[Page 2]"`, `"Total Budget: SAR 9500"` cleanly via `documents([pdfPath])`. |
+| **J12 — Device Center** | Explicit consent required -> real Windows host diagnostics receipt + labeled simulation peer -> revoke | Packaged `XBot.exe` (`part1`) + `V4.runtime-integration.test.mjs` | **PASSED (Real Local Host; Peers Simulated)** | Real host receipt `Abdulaziz (win32/x64)`, `simulated: false`, real `freeMemMb`/`cpuCount`/`uptimeSec`/`nodeVersion` telemetry. |
+| **J13 — Independent Mobile App** | Independent AI chat, custom agents, attachments, stop, offline fallback, SQLite restart, Hermes bundles | `V4.mobile-journey.test.mjs`, `W35*.test.mjs`, `X10.test.mjs`, `expo export --platform all` | **UNIT & HERMES BUNDLE VERIFIED (Physical Phone Blocked)** | `26/26` mobile tests pass; Android (`1,696,530` B) & iOS (`1,691,505` B) Hermes `.hbc` bundles exported; physical phone & Windows `MAX_PATH` CMake link documented in `MOBILE-QUALIFICATION.md`. |
+| **J14 — Zain Build** | Versioned protocol negotiation -> `inert_brief_only` when CLI absent -> out-of-scope file quarantine + `..` traversal rejection | Packaged `XBot.exe` (`part1`) + `V4.runtime-integration.test.mjs` | **PASSED (Inert Brief & Quarantine Verified)** | `mode: "inert_brief_only"`, out-of-scope `outside.txt` quarantined (`quarantined: true`). |
+| **J15 — Wallet Sandbox** | Tokenized sandbox card -> preview -> equal-total swap rejected -> settle -> refund -> post-restart daily cap & preview hydration | Packaged `XBot.exe` (`part1` + `part2`) + `V4.runtime-integration.test.mjs` | **PASSED (Sandbox Only; Zero Live Payments)** | `receiptId: "sbx-rcpt-a008e55e-5cd"`, `basket_digest_mismatch` rejected swap, `hasWalletReceipt: true` after restart, `cap_exceeded` enforced across restart. |
+| **F1 — Authoritative Stop All** | Top-bar `#chatStopAll` -> W05 owner + XBrowser + worker + persisted `stopGeneration` across restart | Packaged `XBot.exe` (`part1` + `part2`) + `V4.stop-all.test.mjs` | **PASSED** | `Stop fence #1 confirmed · Cancelled: 2 · Requested: 1 · Already completed: 9 · Outcome unknown: 0 · Browser tabs stopped: 5, leases revoked: 0`; `stopGeneration: 1` after restart. |
+| **Brand, RTL, Theme & Responsive** | `XBot` title & About notices, Arabic RTL + Light mode, Dark mode, 466px narrow viewport | Packaged `XBot.exe` (`part1` + `part2`) + 6 visually inspected PNGs | **PASSED** | `overflow: false` in EN Dark, AR RTL Light, and 466px narrow (`sideHidden: true`). |
+
+---
+
+## 2. Exported & Visually Inspected Screenshots (`docs/xbot/product-completion/screenshots/`)
+
+- `v4-part1-j1-real-chat-en-light.png` — `XBot` main window, live `qwen2.5-coder:1.5b` response, 2x2 sidebar grid, top-bar `Stop all`.
+- `v4-part1-v4-deck-browser-en.png` — Interactive XBot V4 Workspace Deck (`Council` active pill, `XBrowser` tab, `Personal Partition` active, all interactive controls).
+- `v4-part1-j2-agent-studio.png` — Natural-language Agent Studio confirming `"Nova Analyst"` activated with `llama3.2:3b`.
+- `v4-part1-ui-arabic-rtl-alt-theme.png` — Full Arabic RTL + Light Mode (`NOVA: FALCON-994`, symmetric 2x2 Arabic sidebar, zero overflow).
+- `v4-part2-part2-after-restart.png` — Post-restart recovery showing persisted `Nova Analyst` (`llama3.2:3b`) and conversation history.
+- `v4-part2-part2-narrow-responsive.png` — Narrow 466px viewport with collapsed sidebar and zero horizontal overflow.

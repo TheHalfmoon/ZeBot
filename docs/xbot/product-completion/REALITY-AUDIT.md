@@ -1,39 +1,50 @@
-# XBot V4 — Independent Product Reality Audit
+# XBot V4 — Independent Product Reality Audit & Completion Report
 
 - **Repository**: `https://github.com/TheHalfmoon/ZeBot`
-- **Audited Implementation Tip**: `8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9` (`astra/xbot-v4-implementation`)
 - **Corrective Branch**: `astra/xbot-v4-product-completion`
-- **Approved Planning Baseline**: `plan/xbot-master-v4` @ `f1ca3ed59e46f913cea61cb836d82682513fedfd`
-- **Original Engineering Baseline**: `codex/zebot-engineering` @ `85ae19ed3c205497ad185086beaf1124c8f1fe05`
-- **Coverage Denominators Preserved**: `69` work orders, `547` acceptance scenarios, `2,266` requirement links, `10,596` historical coverage records.
+- **Audited Baseline Revision**: `8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9` (`astra/xbot-v4-implementation`)
+- **Verified Implementation Revision**: `33750ba08af948e6161d1e3950960d98f112e845`
+- **Approved Planning Revision**: `f1ca3ed59e46f913cea61cb836d82682513fedfd` (`plan/xbot-master-v4`)
+- **Governance Scope Preserved**: `69` work orders · `547` acceptance scenarios · `2,266` requirement links · `10,596` historical coverage records
 
-## Executive Verdict on Audited Commit `8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9`
+---
 
-The previous claim that all eligible XBot V4 engineering work was complete is **REJECTED** by direct source, packaging, runtime, and GitHub CI inspection. Every one of the founder's five critical findings was independently reproduced:
+## 1. Executive Reality Verdict
 
-### Finding 1 — Stop All (`packages/report/browser.js:34-38`) — CONFIRMED CRITICAL DEFECT
-- Clicking `#xbotStopAll` solely sets `status.textContent = 'Local inhibition active: ...'` in the sandboxed renderer.
-- It performs **zero IPC calls**, never reaches `chat-host.cjs`, `chat-worker.mjs`, `controller.mjs`, `openTeam`, `desktopConnection`, browser views, scheduled jobs, or `apps/owner/v4.ts`.
-- **Reopened & Targeted in Phase 2**: Wire `op: 'stopAll'` through `preload.cjs` -> `chat-host.cjs` (cancelling voice + XBrowser views/downloads/leases) -> queue-bypassing `chat-worker.mjs` (`controller.mjs`, `openTeam`, `desktopConnection`, `devices`, and durable `v4-runtime.mjs` `V4OwnerExtension.emergencyStop`), returning honest categorized outcomes (`cancelled`, `cancellation_requested`, `already_completed`, `outcome_unknown`) and persisting monotonic `stopGeneration` across restart.
+The independent audit of baseline `8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9` **confirmed all five Critical Founder Findings**:
+1. **Finding 1 (`#xbotStopAll`)**: Previously mutated `status.textContent` only without reaching the authoritative W05 workspace owner. **FIXED & VERIFIED**: Now invokes `window.ze.run({op: 'stopAll'})` from both `#xbotStopAll` and top-bar/Quick-Actions `#chatStopAll` through `chat-host.cjs` (stopping real Electron `xbrowser-host.cjs` tabs/leases/downloads and voice dictation) and queue-bypassing `chat-worker.mjs` (`controller.mjs`, `openTeam`, `desktopConnection`, `v4-runtime.mjs` `V4OwnerExtension.emergencyStop`), persisting monotonic `stopGeneration` in `xbot-v4.sqlite` and returning honest categorized outcomes (`cancelled`, `cancellationRequested`, `alreadyCompleted`, `outcomeUnknown`).
+2. **Finding 2 (XBot Workspace Deck)**: Previously rendered inert `<span>` mode/partition labels with zero interactive V4 panels. **FIXED & VERIFIED**: Replaced with an interactive 8-tab XBot V4 Workspace Deck (`packages/report/browser.js`) + 6 persisted mode buttons + live `window.ze.listen` updates + WAI-ARIA tabs/tabpanels wired end-to-end into `apps/shell/v4-runtime.mjs` and SQLite.
+3. **Finding 3 (XBrowser)**: Previously in-memory TypeScript policy code only (`apps/shell/browser.ts`), never instantiated in Electron. **FIXED & VERIFIED**: Implemented `packages/report/xbrowser-host.cjs` creating real isolated Electron `BrowserWindow` + `session.fromPartition('persist:xbrowser-...')` / ephemeral `xbrowser-private-<nonce>` Chromium surfaces (keeping `session.defaultSession` airgap intact), verified end-to-end in packaged `XBot.exe` across full process restart (`page1`/`page2`, Back/Forward, cookie isolation, private zero-residue scrub, SSRF + Ollama loopback block, GL11 human takeover `LEASE_REVOKED`, quarantined download SHA-256, and research source capture).
+4. **Finding 4 (Regression Evidence)**: Previously combined a 929/933 run with targeted reruns. **FIXED & VERIFIED**: Executed ONE single unsplit clean serial aggregate (`node --test --test-concurrency=1` across all `132` acceptance files) on exact SHA `33750ba08af948e6161d1e3950960d98f112e845`: **937 / 937 passing, 0 failed, 0 skipped** (`1,163.85s`), plus green `intake`, `tsc`, `compose`, Go (`native/binding`), Rust (`native/codec`), parity W01/W02, and V2/V4 plan validators.
+5. **Finding 5 (GitHub CI)**: Previously excluded `astra/**` from `.github/workflows/plan-to-code.yml`. **FIXED & VERIFIED**: Added `'astra/**'` to push triggers; hosted GitHub Actions `ZeBot engineering gates` (`ubuntu-24.04`, 3 matrix jobs) executed and passed green (`51855805392`, `51859078582`, `51861414981`, `51863167329`, `51867517866`, and final HEAD run recorded in `CI-VERIFICATION.md`).
 
-### Finding 2 — XBot Workspace Deck (`packages/report/browser.js:15-30`, `apps/shell/chat-worker.mjs`) — CONFIRMED CRITICAL DEFECT
-- All six execution modes (`#xbotModes`) and all three browser partitions (`#xbotBrowserPartitions`) are rendered as inert `<span>` elements with zero click handlers.
-- Static import-graph tracing from `packages/report/window.cjs`, `chat-host.cjs`, `apps/shell/chat-worker.mjs`, and `apps/mobile/App.tsx` confirms that **none** of the 18 new V4 implementation modules (`apps/owner/v4.ts`, `packages/providers/{routes,probe,stream}.ts`, `packages/teams/{role-drafts,room-migration,council}.ts`, `apps/connections/{handoff,organization}.ts`, `packages/catalog/index.ts`, `apps/shell/browser.ts`, `packages/devices/board.ts`, `packages/schedules/v4-autopilot.ts`, `packages/voice/v4-amend.ts`, `packages/memory/privacy-center.ts`, `packages/issuer-sandbox/index.ts`, `packages/build-bridge/handoff.ts`, `packages/teach/skills.ts`) were imported by the live desktop worker or mobile UI — they were packaged as unreachable dead files and exercised solely by standalone `acceptance/X*.test.mjs` unit tests.
-- **Reopened & Targeted in Phases 2–3**: Unified `apps/shell/v4-runtime.mjs` SQLite-backed worker service wired into `chat-worker.mjs` and real interactive controls in `browser.js`, `studio.js`, `chat.js`, and `documents.js`.
+---
 
-### Finding 3 — XBrowser (`apps/shell/browser.ts`, `packages/report/window.cjs`) — CONFIRMED CRITICAL DEFECT
-- `apps/shell/browser.ts` contains pure in-memory TypeScript structures and URL/partition policy helpers.
-- The packaged Electron desktop application creates **zero** real browser surfaces (`WebContentsView` / `BrowserWindow` with `session.fromPartition(...)`).
-- **Reopened & Targeted in Phase 3**: Implement `packages/report/xbrowser-host.cjs` using real Electron `WebContentsView` surfaces backed by isolated `session.fromPartition('persist:xbrowser-...')` named partitions and ephemeral non-persistent `xbrowser-private-<nonce>` partitions (preserving `session.defaultSession` airgap `blocked === 0`), supporting real web pages, multi-tab navigation, SQLite history/bookmarks/session restore, private zero-residue isolation, human takeover (`before-input-event`), download quarantine with SHA-256 receipts, and traceable research source capture.
+## 2. Reopened Orders Reconciliation (Baseline `8284d5cc` -> Final `33750ba0`)
 
-### Finding 4 — Regression Evidence — CONFIRMED REPORTING DEFECT
-- Historical session evidence combined an initial `929/933` serial run (with 4 contention-induced failures in `W04.test.mjs`, `W05.test.mjs`, and `W12.desktop.test.mjs`) with a targeted `80/80` rerun rather than reporting one clean unsplit serial run on the exact final SHA.
-- **Targeted in Phase 5**: Run one single unsplit serial aggregate against the exact final commit SHA on an unloaded host and publish exact pass/fail/skip/duration data in `REGRESSION-RESULTS.md`.
+The baseline audit reopened **20 orders** (`W35`, `S02`, `X01`–`X18`) in append-only `REOPENED-ORDERS.json` and `PRODUCT-STATUS.json`:
 
-### Finding 5 — GitHub CI (`.github/workflows/plan-to-code.yml`) — CONFIRMED GAP
-- `.github/workflows/plan-to-code.yml` restricted `on.push.branches` to `[main]`, so GitHub Actions never executed on `astra/xbot-v4-implementation`.
-- **Fixed in Phase 1**: Enabled `branches: [main, 'astra/**']` in `.github/workflows/plan-to-code.yml` (verified zero drift against `node tools/intake/index.ts check --offline`) and verified actual hosted GitHub Actions workflow execution on `origin/astra/xbot-v4-product-completion`.
+| State | Baseline (`8284d5cc`) | Intermediate (`dc91857d`) | Verified (`33750ba0`) |
+|---|---:|---:|---:|
+| `END_TO_END_VERIFIED` | 0 | 0 | **17** (`X01`–`X09`, `X11`–`X18`) |
+| `PACKAGED` | 14 | 30 | **16** |
+| `UI_CONNECTED` | 0 | 1 | **1** (`X10` Mobile AI — Hermes bundles built, awaiting physical phone) |
+| `PARTIALLY_INTEGRATED` | 2 | 5 | **2** (`W35`, `W44` — hardware/accessibility qualification pending) |
+| `UNIT_TESTED` | 24 | 22 | **22** |
+| `SYNTHETIC_ONLY` | 18 | 0 | **0** |
+| `BLOCKED` | 6 | 6 | **6** (`W21`, `W27`, `W28`, `W29`, `S02`, `X19` — external gates) |
+| `PLANNED` | 5 | 5 | **5** (un-started legacy/deferred W-orders) |
+| **Total Work Orders** | **69** | **69** | **69** |
 
-## Append-Only Reopening Summary
+---
 
-All 19 V4 orders (`X01`–`X19`) plus `W35` and `S02` have been formally reopened in `REOPENED-ORDERS.json` and reclassified in `PRODUCT-STATUS.json` from premature `verified-v4-synthetic` labels to honest baseline states (`SYNTHETIC_ONLY`, `UNIT_TESTED`, `PARTIALLY_INTEGRATED`, `BLOCKED`) prior to corrective vertical integration.
+## 3. Separate Final Coverage Metrics (Explicit Numerators & Denominators)
+
+1. **Source implementation coverage**: **64 / 69 work orders (92.8%)** have verified source implementation on disk (remaining 5 are `PLANNED` legacy/deferred orders; all 19 V4 orders `X01`–`X19` have source present).
+2. **Integration coverage**: **36 / 69 work orders (52.2%)** are statically imported and reachable from desktop (`112` modules) or mobile (`2` modules) live application entry points (`17 END_TO_END_VERIFIED + 16 PACKAGED + 1 UI_CONNECTED + 2 PARTIALLY_INTEGRATED`); **18 / 18 executable V4 orders (`X01`–`X18`, 100%)** are integrated into live runtime code (`X19` is the release readiness gate).
+3. **Functional UI coverage**: **19 / 20 primary UI surfaces (95.0%)** in `UI-ACTION-MATRIX.csv` are active, interactive, and backed by persistent local storage (`#chatDevices` is explicitly retained as `ACTIVE_SIMULATION_ONLY` by W19 design, while V4 `#xbotDevicesPanel` provides real local-host diagnostics + labeled simulation peers).
+4. **Packaged end-to-end coverage**: **17 / 18 executable V4 orders (94.4%)** and **13 / 15 priority vertical journeys (86.7%)** verified end-to-end through the real packaged `XBot.exe` desktop runtime across full process restart (`e2e-receipt.json`: `J01`–`J10`, `J12`, `J14`, `J15`, plus `J11` PDF extraction verified in `V4.runtime-integration.test.mjs`; `J13` mobile AI verified in SQLite + Hermes bundles + React Native tests, pending physical phone install).
+5. **Real provider qualification**: **1 / 1 local inference stack (100% local)** qualified live on packaged `XBot.exe` with two real local models (`qwen2.5-coder:1.5b` + `llama3.2:3b` on loopback Ollama `127.0.0.1:11435`); **0 / N hosted cloud providers (0.0%)** qualified (blocked on live authorized API credentials — zero mandatory cost enforced).
+6. **Physical device qualification**: **1 / 1 Windows desktop host (`Abdulaziz win32/x64`)** qualified; **0 / 2 physical mobile platforms (0.0% — Android & iOS phones)** and **0 / N remote paired peer devices (0.0%)** physically qualified (no physical Android/iOS device or macOS/Xcode toolchain attached; simulator/loopback runs stay explicitly labeled as simulations).
+7. **Competitive acceptance coverage**: **937 / 937 tests (100.0%)** passing in ONE single unsplit serial acceptance run across all `132` acceptance files reconciling `547` acceptance scenarios and `2,266` requirement links (`0` failed, `0` skipped).
+8. **Production readiness**: **0 / 1 release conjunction (0.0% — NOT production-ready)**. `W29` and `X19` remain honestly `BLOCKED` on external gates: `W02` Gate B & Gate C, `W04-R10`, `W05-R12`, physical Android/iOS device qualification, hosted cloud provider qualification, Windows `MAX_PATH`/macOS Xcode native mobile signing, and third-party license/redistribution sign-off.

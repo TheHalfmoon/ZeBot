@@ -1,22 +1,30 @@
-# Missing & Unintegrated Capabilities (Baseline Audit of `8284d5cc`)
+# XBot V4 — Missing Capabilities & Genuine External Blockers
 
-This document tracks every capability gap discovered during the independent audit of `astra/xbot-v4-implementation` (`8284d5cc46e9e5e4c4f2ea7227afff9f00d0b4c9`) and maps each to its corrective vertical implementation phase on `astra/xbot-v4-product-completion`.
+- **Branch**: `astra/xbot-v4-product-completion`
+- **Verified Revision**: `33750ba08af948e6161d1e3950960d98f112e845`
 
-| Gap ID | Capability | Audited Baseline Defect | Corrective Phase & Target |
-|---|---|---|---|
-| G01 | Emergency Stop All | `#xbotStopAll` updated `status.textContent` only without IPC or owner cancellation | Phase 2: `chat-host.cjs` + `xbrowser-host.cjs` + queue-bypassing `chat-worker.mjs` + `v4-runtime.mjs` |
-| G02 | 6 Execution Modes UI | `#xbotModes` rendered inert `<span>` pills | Phase 2–3: Interactive `<button aria-pressed>` mode switcher persisted in `xbot-v4.sqlite` |
-| G03 | Real XBrowser | `apps/shell/browser.ts` was in-memory policy code; no real Electron browser view | Phase 3: `packages/report/xbrowser-host.cjs` real `WebContentsView` + `session.fromPartition` |
-| G04 | NL Agent Studio UI + Persistence | `packages/teams/role-drafts.ts` not wired into `chat-worker.mjs` or UI | Phase 2–3: NL draft -> editable inactive draft -> model route -> persistent `conversations.sqlite` bot |
-| G05 | Multi-Provider Council & Group Rooms | `packages/teams/council.ts` & `packages/providers/stream.ts` not wired into UI/worker | Phase 2–3: Real 2-model live Ollama (`qwen2.5-coder:1.5b` + `llama3.2:3b`) & protocol routes, `@mention`, pause, replace, `zeVerify` |
-| G06 | Conversational Application Connect | `apps/connections/handoff.ts` not wired into chat/UI | Phase 2–3: Conversational connect -> official loopback OAuth2+PKCE handoff in XBrowser -> auto-resume -> expiry/revocation |
-| G07 | Deep Research & PDF Support | `packages/research/index.ts` unconnected; `documents.mjs` lacked `.pdf` reader | Phase 2–3: `packages/report/pdf-reader.mjs` + XBrowser source capture -> cited report + selective scope edit |
-| G08 | Armed Autopilot Scheduler | `packages/schedules/v4-autopilot.ts` had no live worker ticker or GUI creator | Phase 2–3: SQLite-persisted GUI scheduler + live worker tick loop + restart dedupe + host-asleep state |
-| G09 | Voice TTS & Interrupt/Amend | `dictation.cjs` had STT only (no spoken TTS output or `v4-amend.ts` wiring) | Phase 3: Windows `System.Speech` STT + `SpeechSynthesizer` TTS + WAV test harness + EN/AR interrupt & amend |
-| G10 | Memory Effect in Conversations | `openDesktopMemories` existed in sidebar but was not injected into `controller.mjs` replies | Phase 2: Scoped opt-in memory context injection (`bot`-private vs `shared`) + Privacy Center UI |
-| G11 | Device Center | `packages/devices/board.ts` unconnected; `studio.js` only exposed volatile `SimulatedDevices` | Phase 2–3: Persistent local workstation enrollment + `[SIMULATION]` peers + visible consent & receipts |
-| G12 | Independent Mobile AI App & APK | `apps/mobile/App.tsx` was SAR invoice calculator only; no Android APK assembled | Phase 4: Multi-turn chat, custom agents, model/endpoint inference, attachments in `App.tsx` + Expo export + offline Gradle APK |
-| G13 | Zain Build Handoff UI | `packages/build-bridge/handoff.ts` unconnected to UI/worker | Phase 2–3: Interactive versioned v1 Build handoff panel, artifact verification, quarantine & unavailable-service reporting |
-| G14 | Wallet Sandbox UI | `packages/issuer-sandbox/index.ts` unconnected to UI/worker | Phase 2–3: Interactive sandbox checkout, tokenized cards, caps, basket digest, equal-total swap rejection, receipts |
-| G15 | Separate XBot-Branded Package | `tools/portable/build.py` only packaged `ZeBot.exe`; no real `XBot.exe` build | Phase 4: `--brand xbot` producing standalone `XBot.exe` + isolated `XBot` profile + About + dual import/export + rollback |
-| G16 | Hosted GitHub CI for Branch | `.github/workflows/plan-to-code.yml` excluded `astra/**` branches | Phase 1 & 5: Enabled `'astra/**'` trigger and verified green hosted GitHub Actions runs |
+## 1. Defects Resolved During Corrective Completion
+
+The following product gaps identified in the baseline audit of `8284d5cc` have been **implemented, integrated, packaged, and verified**:
+- Authoritative `Stop all` (`#xbotStopAll` and `#chatStopAll`) wired to W05 owner extension, Electron XBrowser, voice dictation, LLM streams, Council, Group Chat, Deep Research, Autopilot schedules, and Device Center (`V4.stop-all.test.mjs` + packaged `XBot.exe` `F1_stop_all` + `RESTART_RECOVERY`).
+- Interactive 8-tab XBot V4 Workspace Deck + 6 persisted execution modes replacing inert `<span>` badges (`packages/report/browser.js`).
+- Real partitioned Electron Chromium XBrowser (`packages/report/xbrowser-host.cjs`) with Personal/Work persistence, Private ephemeral scrubbing, SSRF + loopback port allowlist, zero bridge exposure, GL11 human takeover `LEASE_REVOKED`, download quarantine SHA-256, and research source capture.
+- Separate `XBot.exe` branded desktop package preserving `ZeBot.exe` and ZeBot profile compatibility (`--brand xbot`, `brand.json`, `ZeBot.chat.v1` + `XBot.chat.v1` import compatibility).
+- Real multi-format PDF extraction (`packages/report/pdf-reader.mjs` + `documents.mjs` bounded symlink-safe reader).
+- Real Windows `System.Speech` TTS + WAV->STT roundtrip (`packages/voice/dictation.ps1` + `dictation.cjs`, refusing silent English fallback for Arabic when no Arabic TTS voice is installed).
+- Independent Mobile AI chat, custom agents, attachments, endpoint validation, and SQLite persistence (`apps/mobile/App.tsx` + `index.ts`) compiled into Android and iOS Hermes `.hbc` bundles.
+- Hosted GitHub Actions CI enabled and passing on `astra/**`.
+- All critical/high findings from the 12-domain independent adversarial review resolved (see `INDEPENDENT-REVIEW.md`).
+
+## 2. Genuine External & Platform Blockers (Not Bypassed)
+
+| Capability / Gate | Current Classification | Exact Missing Prerequisite |
+|---|---|---|
+| **Hosted Cloud AI Providers** (OpenAI, Anthropic, Google, xAI, etc.) | Protocol-ready / local live verified (`0%` hosted qualified) | Live authorized cloud provider API keys & paid/entitled developer accounts (zero mandatory cost preserved). |
+| **Live External OAuth Connectors** (LinkedIn, Gmail, Notion, GitHub, etc.) | Loopback OAuth2+PKCE verified (`0%` live third-party account) | Registered production OAuth client credentials, developer app approvals, and explicit user authorization on disposable live accounts. |
+| **Android Signed APK on Windows Host** | Hermes bundle (`1.70 MB`) + 161/161 Gradle/Kotlin/AAPT2 tasks compiled | Windows `MAX_PATH` (260-char) Ninja C++ object-path limit in `:app:buildCMakeDebug[arm64-v8a]` (`react-native-safe-area-context` codegen path with `LongPathsEnabled=0`) — requires Windows `LongPathsEnabled=1` or Linux/macOS CI runner to finish C++ linking. |
+| **iOS Signed IPA & Physical Device Qualification** | Hermes iOS bundle (`1.69 MB`) exported | macOS host with Xcode, Apple signing profile, and physical Android & iOS reference phones (`W35`, `X10`, `W21`). |
+| **Arabic Speech Recognition / TTS Voice Pack on Host** | English `en-US` TTS->STT live verified; Arabic amendment logic verified | Windows Arabic speech pack (`ar-SA` SAPI voice + recognizer) is not installed on this Windows machine; `dictation.ps1` now honestly reports `voice_unavailable` instead of falling back to English. |
+| **External Zain Build CLI Binary** | Versioned contract & quarantine verified (`inert_brief_only` mode) | External `zain-build` executable is not installed on `PATH`; XBot transparently degrades to writing an inert scoped engineering brief and quarantining out-of-scope edits when verified. |
+| **Real Multi-Device Peer Network (LAN/Cloud)** | Local Windows host telemetry (`Abdulaziz win32/x64`) live; peer simulation labeled | Second enrolled physical device on authorized network transport + `W21` / `W27` qualification. |
+| **Production Release Conjunction (`W29`, `X19`)** | `BLOCKED` | `W02` Gate B & Gate C, `W04-R10`, `W05-R12`, `W27`/`W28`/`W44` independent accessibility & platform qualification, and external third-party license/redistribution audit before any public distribution. |

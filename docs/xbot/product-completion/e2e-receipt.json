@@ -1,0 +1,195 @@
+{
+  "executable": "XBot.exe",
+  "evidenceDir": "C:\\Users\\Shehr\\AppData\\Local\\Temp\\ze-chat-9fddee752ab5eea725486792a1c3bb3e",
+  "phases": {
+    "part1": {
+      "phase": "part1",
+      "brand": "XBot",
+      "startedAt": "2026-12-26T01:18:55.215Z",
+      "journeys": {
+        "brand": {
+          "ok": true,
+          "title": "XBot",
+          "aboutText": "XBotXBot Development Desktop \u00b7 Local-first multi-agent workspace with isolated XBrowser, deterministic verification, and preserved ZeBot compatibility.Data compatibility: Imports both ZeBot.chat.v1 and XBot.chat.v1 archives. Existing ZeBot installations and profiles stay untouched.Notices & Provenance: Internal development preview under AUTH-1. Incorporates MIT/Apache-2.0/BSD-licensed components (Electron, Chromium, Node.js, OpenWorker, PocketPal, Zain Build, Golam/Orcel/Arcan/Gomri/Wispral/Nod patterns). External redistribution requires third-party license audit.",
+          "overflow": false
+        },
+        "J01_real_chat": {
+          "ok": true,
+          "sawStream": true,
+          "replyPreview": "Red, orange, yellow.",
+          "interrupted": true
+        },
+        "J06_xbrowser": {
+          "ok": true,
+          "page2Title": "XBot Controlled Page Two",
+          "backUrl": "http://127.0.0.1:6298/page1",
+          "fwdUrl": "http://127.0.0.1:6298/page2",
+          "personalHasBridge": false,
+          "privateHasBridge": false,
+          "privateSawPersonalCookie": false,
+          "previewNonEmpty": true,
+          "bookmarked": true,
+          "takeoverRevoked": true,
+          "leaseRevokedBlocked": true,
+          "blockedFile": true,
+          "blockedOllamaSsrf": true,
+          "downloadCount": 1,
+          "downloads": [
+            {
+              "filename": "xbot-sample.txt",
+              "status": "quarantined_ready",
+              "sha256": "52ab4922488fc0d61e420aeb75387984e8e05205c92e829f12791332ce659560"
+            }
+          ]
+        },
+        "J02_agent_studio": {
+          "ok": true,
+          "agentName": "Nova Analyst",
+          "model": "llama3.2:3b"
+        },
+        "J03_council": {
+          "ok": true,
+          "distinctRoutes": 2,
+          "verifiedValue": "42",
+          "models": [
+            "qwen2.5-coder:1.5b",
+            "llama3.2:3b"
+          ]
+        },
+        "J04_group_chat": {
+          "ok": true,
+          "roomId": "room-dab19ec0-e",
+          "wokenR1": [
+            "ze"
+          ],
+          "wokenR2": [],
+          "seatNames": [
+            "Ze",
+            "Auditor"
+          ]
+        },
+        "J05_connections": {
+          "ok": true,
+          "serviceId": "linkedin",
+          "vaultRef": "oskey:conn-cc187751-a47-c20425b1",
+          "resumedStatus": "resumed_and_completed",
+          "resumedCount": 2,
+          "revoked": true
+        },
+        "J07_deep_research": {
+          "ok": true,
+          "claimCount": 2,
+          "citationsResolved": true,
+          "invalidated": 1,
+          "preserved": 1
+        },
+        "J08_autopilot": {
+          "ok": true,
+          "startedDisabled": true,
+          "firstRunStatus": "completed",
+          "delayedStatus": "delayed_host_asleep"
+        },
+        "J09_voice": {
+          "ok": true,
+          "enAmend": {
+            "utteranceId": "utt-96031ac3",
+            "status": "ready_to_amend",
+            "dispatched": false,
+            "requiresConfirmation": false,
+            "lowConfidenceSlots": [],
+            "routeDropped": false,
+            "lockedExceptions": [
+              "Sara"
+            ]
+          },
+          "arAmend": {
+            "utteranceId": "utt-2f1e04fc",
+            "status": "awaiting_typed_confirmation",
+            "dispatched": false,
+            "requiresConfirmation": true,
+            "lowConfidenceSlots": [],
+            "routeDropped": false,
+            "lockedExceptions": [
+              "\u0633\u0627\u0631\u0629"
+            ]
+          },
+          "barge": {
+            "playbackSilenced": true,
+            "quietUntilMs": 1798248085786,
+            "freshTicketRequired": true
+          }
+        },
+        "J10_memory": {
+          "ok": true,
+          "reply": "NOVA: FALCON-994",
+          "factId": "fact-6c9396fc-3"
+        },
+        "J12_devices": {
+          "ok": true,
+          "host": "Abdulaziz (win32/x64)"
+        },
+        "J14_zain_build": {
+          "ok": true,
+          "mode": "inert_brief_only"
+        },
+        "J15_wallet_sandbox": {
+          "ok": true,
+          "receiptId": "sbx-rcpt-a008e55e-5cd"
+        },
+        "F1_stop_all": {
+          "ok": true,
+          "statusText": "Stop fence #1 confirmed \u00b7 Cancelled: 2 \u00b7 Requested: 1 \u00b7 Already completed: 9 \u00b7 Outcome unknown: 0 \u00b7 Browser tabs stopped: 5, leases revoked: 0"
+        },
+        "UI_rtl_theme": {
+          "ok": true,
+          "dir": "rtl",
+          "lang": "ar",
+          "dark": false,
+          "overflow": false
+        }
+      },
+      "screenshots": [
+        "v4-part1-j1-real-chat-en-light.png",
+        "v4-part1-v4-deck-browser-en.png",
+        "v4-part1-j2-agent-studio.png",
+        "v4-part1-ui-arabic-rtl-alt-theme.png"
+      ],
+      "completed": true
+    },
+    "part2": {
+      "phase": "part2",
+      "brand": "XBot",
+      "startedAt": "2026-12-26T01:22:18.374Z",
+      "journeys": {
+        "RESTART_RECOVERY": {
+          "ok": true,
+          "stopGeneration": 1,
+          "mode": "Council",
+          "hasNovaBot": true,
+          "msgCount": 2,
+          "threadCount": 2,
+          "hasRoom": true,
+          "hasReport": true,
+          "hasCorrectedMemory": true,
+          "hasWalletReceipt": true,
+          "schedulesDisarmedByStopAll": true,
+          "personalStoragePersisted": true,
+          "privateZeroResidue": true,
+          "durableHistoryCount": 11,
+          "durableBookmarkCount": 1
+        },
+        "UI_narrow_responsive": {
+          "ok": true,
+          "width": 466,
+          "overflow": false,
+          "sideHidden": true
+        }
+      },
+      "screenshots": [
+        "v4-part2-part2-after-restart.png",
+        "v4-part2-part2-narrow-responsive.png"
+      ],
+      "completed": true
+    }
+  }
+}
