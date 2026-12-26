@@ -70,8 +70,12 @@ exports.installChat=function({ipcMain,view,bridge,root,selectTransfer,confirmVoi
       const {op}=envelope.payload
       if(typeof op!=='string'||op==='privateMemoryFile')return {error:'DENIED'}
       if(op==='xbrowser'){
-        const val=await xbrowser.run(envelope.payload)
-        return auth.valid()?{value:val}:{error:'DENIED'}
+        try{
+          const val=await xbrowser.run(envelope.payload)
+          return auth.valid()?{value:val}:{error:'DENIED'}
+        }catch(err){
+          return {error:typeof err?.code==='string'?err.code:(err instanceof Error?err.message:'XBROWSER_ERROR')}
+        }
       }
       if(op==='dictation')return {value:await voice.run(envelope.payload,auth.valid)}
       if(op==='stopAll'){
