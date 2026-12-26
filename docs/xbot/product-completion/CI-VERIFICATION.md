@@ -16,7 +16,7 @@
 | `51863167329` | `3316489` | `push` | **SUCCESS** | `9m 46s` | All 3 matrix jobs passed | Live Council `onToken` fix |
 | `51866880940` | `f5ca028` | `push` | **FAILURE** (remediated) | `1m 15s` | `intake (workspace)` failed `W30.actions.test.mjs` (4 tests) | Caught `stopAllTop` closure reference in `actionList()` under `node:vm` |
 | `51867517866` | `eadadef` | `push` | **SUCCESS** | `1m 1s` | All 3 matrix jobs passed (`0` failures) | Verified `$('chatStopAll')` fix immediately green |
-| *(Pending final push)* | `HEAD` | `push` | *(Updated after push)* | — | Will be updated with exact final hosted CI run ID & URL once pushed | — |
+| `51881718648` | `4a23292` | `push` | **SUCCESS** | `1m 23s` | `intake (mcp)` 40s · `intake (workspace)` 1m 23s · `intake (historical)` 57s | Full hardened code + all 17 evidence docs + screenshots ([Run 51881718648](https://github.com/TheHalfmoon/ZeBot/actions/runs/51881718648)) |
 
 ---
 

@@ -31,7 +31,7 @@
   - Android: `1,696,530` bytes, SHA-256 `71DF6E676EBA2E25ADF91CF998001511D8F979948D50175C0EE1C5AF3C4DA3B1`
   - iOS: `1,691,505` bytes, SHA-256 `FA21CCEF73A3EDF5C90C9CD5842FA3C3C0362C2DC4A1B2BF5F10F524E8F374B8`
 - **Unsplit Clean Serial Regression (`33750ba0`)**: **`937 / 937` PASS** (`0` failed, `0` skipped, `132` files, `19m 23.9s`) + `intake` PASS + `tsc` PASS + `compose` PASS + Go PASS + Rust PASS + V2/V4 plan validators PASS.
-- **Hosted GitHub Actions CI**: Latest verified green run recorded in `CI-VERIFICATION.md`.
+- **Hosted GitHub Actions CI**: **PASSED** on `4a23292285560cde60edf332b61e7a87b95d72b6` — Run [`51881718648`](https://github.com/TheHalfmoon/ZeBot/actions/runs/51881718648) (`intake (mcp)` 40s, `intake (workspace)` 1m 23s, `intake (historical)` 57s on `ubuntu-24.04`).
 
 ---
 
